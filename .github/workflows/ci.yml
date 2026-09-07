@@ -19,6 +19,7 @@ jobs:
   changes:
     name: Detect changed paths
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       mobile: ${{ steps.filter.outputs.mobile }}
     steps:
@@ -34,6 +35,7 @@ jobs:
   typecheck:
     name: TypeScript
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,6 +48,7 @@ jobs:
   lint:
     name: ESLint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,6 +61,7 @@ jobs:
   frontend-tests:
     name: Frontend unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -70,6 +74,7 @@ jobs:
   backend:
     name: Backend tests
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # Backend tests use Testcontainers for isolated PostgreSQL and Redis instances.
     steps:
       - uses: actions/checkout@v4
@@ -84,6 +89,7 @@ jobs:
   mobile:
     name: Flutter quality and Android build
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     needs: changes
     if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.mobile == 'true'
     continue-on-error: true
@@ -155,6 +161,10 @@ jobs:
   mobile-integration:
     name: Android integration smoke test
     runs-on: ubuntu-latest
+    # Runs the emulator up to twice (see the retry steps below) — each
+    # attempt does a real Gradle build plus emulator boot, so this needs
+    # more headroom than the other jobs.
+    timeout-minutes: 40
     needs: changes
     if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.mobile == 'true'
     continue-on-error: true
@@ -228,6 +238,7 @@ jobs:
   mobile-api-drift:
     name: Mobile OpenAPI generated-client drift
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: changes
     if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.mobile == 'true'
     continue-on-error: true
@@ -251,6 +262,7 @@ jobs:
   mobile-ios:
     name: Flutter iOS simulator build
     runs-on: macos-latest
+    timeout-minutes: 25
     needs: changes
     if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.mobile == 'true'
     continue-on-error: true
@@ -281,6 +293,7 @@ jobs:
   secret-scan:
     name: Secret scan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -292,6 +305,12 @@ jobs:
   e2e:
     name: E2E tests
     runs-on: ubuntu-latest
+    # A hung Playwright test, a stalled backend boot, or a stuck npm/apt
+    # install would otherwise sit here for GitHub's own 360-minute
+    # default before anyone noticed (istifadəçi: "45m 8s ago... hələ də
+    # davam edir", 2026-09-07) — bound it to something a genuinely slow
+    # but healthy run comfortably fits inside.
+    timeout-minutes: 30
     needs: [backend, typecheck]
     services:
       postgres:
