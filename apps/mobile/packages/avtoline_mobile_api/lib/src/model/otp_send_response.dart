@@ -17,23 +17,23 @@ part 'otp_send_response.g.dart';
 )
 class OtpSendResponse {
   /// Returns a new [OtpSendResponse] instance.
-  OtpSendResponse({this.message, this.code});
-
-  @JsonKey(name: r'message', required: false, includeIfNull: false)
-  final String? message;
+  OtpSendResponse({this.code, this.message});
 
   @JsonKey(name: r'code', required: false, includeIfNull: false)
   final String? code;
+
+  @JsonKey(name: r'message', required: false, includeIfNull: false)
+  final String? message;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is OtpSendResponse &&
-          other.message == message &&
-          other.code == code;
+          other.code == code &&
+          other.message == message;
 
   @override
-  int get hashCode => message.hashCode + code.hashCode;
+  int get hashCode => code.hashCode + message.hashCode;
 
   factory OtpSendResponse.fromJson(Map<String, dynamic> json) =>
       _$OtpSendResponseFromJson(json);

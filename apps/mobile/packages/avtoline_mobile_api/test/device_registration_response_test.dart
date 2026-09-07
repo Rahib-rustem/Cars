@@ -8,13 +8,13 @@ void main() {
   // TODO add properties to the entity
 
   group(DeviceRegistrationResponse, () {
-    // String deviceId
-    test('to test the property `deviceId`', () async {
+    // String appVersion
+    test('to test the property `appVersion`', () async {
       // TODO
     });
 
-    // String platform
-    test('to test the property `platform`', () async {
+    // String deviceId
+    test('to test the property `deviceId`', () async {
       // TODO
     });
 
@@ -23,8 +23,8 @@ void main() {
       // TODO
     });
 
-    // String appVersion
-    test('to test the property `appVersion`', () async {
+    // String platform
+    test('to test the property `platform`', () async {
       // TODO
     });
 

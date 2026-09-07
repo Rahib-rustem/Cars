@@ -7,8 +7,18 @@ void main() {
   // TODO add properties to the entity
 
   group(RegisterDeviceRequest, () {
+    // String appVersion
+    test('to test the property `appVersion`', () async {
+      // TODO
+    });
+
     // String deviceId
     test('to test the property `deviceId`', () async {
+      // TODO
+    });
+
+    // String locale
+    test('to test the property `locale`', () async {
       // TODO
     });
 
@@ -19,16 +29,6 @@ void main() {
 
     // String pushToken
     test('to test the property `pushToken`', () async {
-      // TODO
-    });
-
-    // String locale
-    test('to test the property `locale`', () async {
-      // TODO
-    });
-
-    // String appVersion
-    test('to test the property `appVersion`', () async {
       // TODO
     });
   });

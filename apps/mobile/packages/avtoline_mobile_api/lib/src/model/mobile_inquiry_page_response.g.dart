@@ -7,6 +7,8 @@ part of 'mobile_inquiry_page_response.dart';
 // **************************************************************************
 
 abstract class _$MobileInquiryPageResponseCWProxy {
+  MobileInquiryPageResponse hasNextPage(bool? hasNextPage);
+
   MobileInquiryPageResponse items(List<InquiryResponse>? items);
 
   MobileInquiryPageResponse page(int? page);
@@ -17,8 +19,6 @@ abstract class _$MobileInquiryPageResponseCWProxy {
 
   MobileInquiryPageResponse totalPages(int? totalPages);
 
-  MobileInquiryPageResponse hasNextPage(bool? hasNextPage);
-
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileInquiryPageResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -26,12 +26,12 @@ abstract class _$MobileInquiryPageResponseCWProxy {
   /// MobileInquiryPageResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileInquiryPageResponse call({
+    bool? hasNextPage,
     List<InquiryResponse>? items,
     int? page,
     int? size,
     int? totalItems,
     int? totalPages,
-    bool? hasNextPage,
   });
 }
 
@@ -41,6 +41,10 @@ class _$MobileInquiryPageResponseCWProxyImpl
   const _$MobileInquiryPageResponseCWProxyImpl(this._value);
 
   final MobileInquiryPageResponse _value;
+
+  @override
+  MobileInquiryPageResponse hasNextPage(bool? hasNextPage) =>
+      this(hasNextPage: hasNextPage);
 
   @override
   MobileInquiryPageResponse items(List<InquiryResponse>? items) =>
@@ -61,10 +65,6 @@ class _$MobileInquiryPageResponseCWProxyImpl
       this(totalPages: totalPages);
 
   @override
-  MobileInquiryPageResponse hasNextPage(bool? hasNextPage) =>
-      this(hasNextPage: hasNextPage);
-
-  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileInquiryPageResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -72,14 +72,18 @@ class _$MobileInquiryPageResponseCWProxyImpl
   /// MobileInquiryPageResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileInquiryPageResponse call({
+    Object? hasNextPage = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
     Object? page = const $CopyWithPlaceholder(),
     Object? size = const $CopyWithPlaceholder(),
     Object? totalItems = const $CopyWithPlaceholder(),
     Object? totalPages = const $CopyWithPlaceholder(),
-    Object? hasNextPage = const $CopyWithPlaceholder(),
   }) {
     return MobileInquiryPageResponse(
+      hasNextPage: hasNextPage == const $CopyWithPlaceholder()
+          ? _value.hasNextPage
+          // ignore: cast_nullable_to_non_nullable
+          : hasNextPage as bool?,
       items: items == const $CopyWithPlaceholder()
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
@@ -100,10 +104,6 @@ class _$MobileInquiryPageResponseCWProxyImpl
           ? _value.totalPages
           // ignore: cast_nullable_to_non_nullable
           : totalPages as int?,
-      hasNextPage: hasNextPage == const $CopyWithPlaceholder()
-          ? _value.hasNextPage
-          // ignore: cast_nullable_to_non_nullable
-          : hasNextPage as bool?,
     );
   }
 }
@@ -123,6 +123,7 @@ MobileInquiryPageResponse _$MobileInquiryPageResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('MobileInquiryPageResponse', json, ($checkedConvert) {
   final val = MobileInquiryPageResponse(
+    hasNextPage: $checkedConvert('hasNextPage', (v) => v as bool?),
     items: $checkedConvert(
       'items',
       (v) => (v as List<dynamic>?)
@@ -133,7 +134,6 @@ MobileInquiryPageResponse _$MobileInquiryPageResponseFromJson(
     size: $checkedConvert('size', (v) => (v as num?)?.toInt()),
     totalItems: $checkedConvert('totalItems', (v) => (v as num?)?.toInt()),
     totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
-    hasNextPage: $checkedConvert('hasNextPage', (v) => v as bool?),
   );
   return val;
 });
@@ -141,10 +141,10 @@ MobileInquiryPageResponse _$MobileInquiryPageResponseFromJson(
 Map<String, dynamic> _$MobileInquiryPageResponseToJson(
   MobileInquiryPageResponse instance,
 ) => <String, dynamic>{
+  'hasNextPage': ?instance.hasNextPage,
   'items': ?instance.items?.map((e) => e.toJson()).toList(),
   'page': ?instance.page,
   'size': ?instance.size,
   'totalItems': ?instance.totalItems,
   'totalPages': ?instance.totalPages,
-  'hasNextPage': ?instance.hasNextPage,
 };

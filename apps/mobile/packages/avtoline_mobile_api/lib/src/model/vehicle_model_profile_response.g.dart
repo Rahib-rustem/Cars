@@ -7,23 +7,11 @@ part of 'vehicle_model_profile_response.dart';
 // **************************************************************************
 
 abstract class _$VehicleModelProfileResponseCWProxy {
-  VehicleModelProfileResponse makeId(String? makeId);
-
-  VehicleModelProfileResponse modelId(String? modelId);
-
-  VehicleModelProfileResponse years(List<int>? years);
-
-  VehicleModelProfileResponse seats(List<int>? seats);
-
-  VehicleModelProfileResponse doors(List<int>? doors);
-
-  VehicleModelProfileResponse generations(
-    List<VehicleGenerationResponse>? generations,
-  );
-
   VehicleModelProfileResponse categories(
     List<VehicleOptionResponse>? categories,
   );
+
+  VehicleModelProfileResponse doors(List<int>? doors);
 
   VehicleModelProfileResponse fuelTypes(
     List<VehicleFuelTypeResponse>? fuelTypes,
@@ -31,15 +19,27 @@ abstract class _$VehicleModelProfileResponseCWProxy {
 
   VehicleModelProfileResponse gears(List<VehicleOptionResponse>? gears);
 
-  VehicleModelProfileResponse transmissions(
-    List<VehicleOptionResponse>? transmissions,
+  VehicleModelProfileResponse generations(
+    List<VehicleGenerationResponse>? generations,
   );
+
+  VehicleModelProfileResponse makeId(String? makeId);
+
+  VehicleModelProfileResponse modelId(String? modelId);
 
   VehicleModelProfileResponse modifications(
     List<VehicleModificationResponse>? modifications,
   );
 
+  VehicleModelProfileResponse seats(List<int>? seats);
+
+  VehicleModelProfileResponse transmissions(
+    List<VehicleOptionResponse>? transmissions,
+  );
+
   VehicleModelProfileResponse variants(List<VehicleVariantResponse>? variants);
+
+  VehicleModelProfileResponse years(List<int>? years);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `VehicleModelProfileResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -48,18 +48,18 @@ abstract class _$VehicleModelProfileResponseCWProxy {
   /// VehicleModelProfileResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   VehicleModelProfileResponse call({
-    String? makeId,
-    String? modelId,
-    List<int>? years,
-    List<int>? seats,
-    List<int>? doors,
-    List<VehicleGenerationResponse>? generations,
     List<VehicleOptionResponse>? categories,
+    List<int>? doors,
     List<VehicleFuelTypeResponse>? fuelTypes,
     List<VehicleOptionResponse>? gears,
-    List<VehicleOptionResponse>? transmissions,
+    List<VehicleGenerationResponse>? generations,
+    String? makeId,
+    String? modelId,
     List<VehicleModificationResponse>? modifications,
+    List<int>? seats,
+    List<VehicleOptionResponse>? transmissions,
     List<VehicleVariantResponse>? variants,
+    List<int>? years,
   });
 }
 
@@ -71,30 +71,12 @@ class _$VehicleModelProfileResponseCWProxyImpl
   final VehicleModelProfileResponse _value;
 
   @override
-  VehicleModelProfileResponse makeId(String? makeId) => this(makeId: makeId);
-
-  @override
-  VehicleModelProfileResponse modelId(String? modelId) =>
-      this(modelId: modelId);
-
-  @override
-  VehicleModelProfileResponse years(List<int>? years) => this(years: years);
-
-  @override
-  VehicleModelProfileResponse seats(List<int>? seats) => this(seats: seats);
-
-  @override
-  VehicleModelProfileResponse doors(List<int>? doors) => this(doors: doors);
-
-  @override
-  VehicleModelProfileResponse generations(
-    List<VehicleGenerationResponse>? generations,
-  ) => this(generations: generations);
-
-  @override
   VehicleModelProfileResponse categories(
     List<VehicleOptionResponse>? categories,
   ) => this(categories: categories);
+
+  @override
+  VehicleModelProfileResponse doors(List<int>? doors) => this(doors: doors);
 
   @override
   VehicleModelProfileResponse fuelTypes(
@@ -106,9 +88,16 @@ class _$VehicleModelProfileResponseCWProxyImpl
       this(gears: gears);
 
   @override
-  VehicleModelProfileResponse transmissions(
-    List<VehicleOptionResponse>? transmissions,
-  ) => this(transmissions: transmissions);
+  VehicleModelProfileResponse generations(
+    List<VehicleGenerationResponse>? generations,
+  ) => this(generations: generations);
+
+  @override
+  VehicleModelProfileResponse makeId(String? makeId) => this(makeId: makeId);
+
+  @override
+  VehicleModelProfileResponse modelId(String? modelId) =>
+      this(modelId: modelId);
 
   @override
   VehicleModelProfileResponse modifications(
@@ -116,9 +105,20 @@ class _$VehicleModelProfileResponseCWProxyImpl
   ) => this(modifications: modifications);
 
   @override
+  VehicleModelProfileResponse seats(List<int>? seats) => this(seats: seats);
+
+  @override
+  VehicleModelProfileResponse transmissions(
+    List<VehicleOptionResponse>? transmissions,
+  ) => this(transmissions: transmissions);
+
+  @override
   VehicleModelProfileResponse variants(
     List<VehicleVariantResponse>? variants,
   ) => this(variants: variants);
+
+  @override
+  VehicleModelProfileResponse years(List<int>? years) => this(years: years);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `VehicleModelProfileResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -128,48 +128,28 @@ class _$VehicleModelProfileResponseCWProxyImpl
   /// VehicleModelProfileResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   VehicleModelProfileResponse call({
-    Object? makeId = const $CopyWithPlaceholder(),
-    Object? modelId = const $CopyWithPlaceholder(),
-    Object? years = const $CopyWithPlaceholder(),
-    Object? seats = const $CopyWithPlaceholder(),
-    Object? doors = const $CopyWithPlaceholder(),
-    Object? generations = const $CopyWithPlaceholder(),
     Object? categories = const $CopyWithPlaceholder(),
+    Object? doors = const $CopyWithPlaceholder(),
     Object? fuelTypes = const $CopyWithPlaceholder(),
     Object? gears = const $CopyWithPlaceholder(),
-    Object? transmissions = const $CopyWithPlaceholder(),
+    Object? generations = const $CopyWithPlaceholder(),
+    Object? makeId = const $CopyWithPlaceholder(),
+    Object? modelId = const $CopyWithPlaceholder(),
     Object? modifications = const $CopyWithPlaceholder(),
+    Object? seats = const $CopyWithPlaceholder(),
+    Object? transmissions = const $CopyWithPlaceholder(),
     Object? variants = const $CopyWithPlaceholder(),
+    Object? years = const $CopyWithPlaceholder(),
   }) {
     return VehicleModelProfileResponse(
-      makeId: makeId == const $CopyWithPlaceholder()
-          ? _value.makeId
-          // ignore: cast_nullable_to_non_nullable
-          : makeId as String?,
-      modelId: modelId == const $CopyWithPlaceholder()
-          ? _value.modelId
-          // ignore: cast_nullable_to_non_nullable
-          : modelId as String?,
-      years: years == const $CopyWithPlaceholder()
-          ? _value.years
-          // ignore: cast_nullable_to_non_nullable
-          : years as List<int>?,
-      seats: seats == const $CopyWithPlaceholder()
-          ? _value.seats
-          // ignore: cast_nullable_to_non_nullable
-          : seats as List<int>?,
-      doors: doors == const $CopyWithPlaceholder()
-          ? _value.doors
-          // ignore: cast_nullable_to_non_nullable
-          : doors as List<int>?,
-      generations: generations == const $CopyWithPlaceholder()
-          ? _value.generations
-          // ignore: cast_nullable_to_non_nullable
-          : generations as List<VehicleGenerationResponse>?,
       categories: categories == const $CopyWithPlaceholder()
           ? _value.categories
           // ignore: cast_nullable_to_non_nullable
           : categories as List<VehicleOptionResponse>?,
+      doors: doors == const $CopyWithPlaceholder()
+          ? _value.doors
+          // ignore: cast_nullable_to_non_nullable
+          : doors as List<int>?,
       fuelTypes: fuelTypes == const $CopyWithPlaceholder()
           ? _value.fuelTypes
           // ignore: cast_nullable_to_non_nullable
@@ -178,18 +158,38 @@ class _$VehicleModelProfileResponseCWProxyImpl
           ? _value.gears
           // ignore: cast_nullable_to_non_nullable
           : gears as List<VehicleOptionResponse>?,
-      transmissions: transmissions == const $CopyWithPlaceholder()
-          ? _value.transmissions
+      generations: generations == const $CopyWithPlaceholder()
+          ? _value.generations
           // ignore: cast_nullable_to_non_nullable
-          : transmissions as List<VehicleOptionResponse>?,
+          : generations as List<VehicleGenerationResponse>?,
+      makeId: makeId == const $CopyWithPlaceholder()
+          ? _value.makeId
+          // ignore: cast_nullable_to_non_nullable
+          : makeId as String?,
+      modelId: modelId == const $CopyWithPlaceholder()
+          ? _value.modelId
+          // ignore: cast_nullable_to_non_nullable
+          : modelId as String?,
       modifications: modifications == const $CopyWithPlaceholder()
           ? _value.modifications
           // ignore: cast_nullable_to_non_nullable
           : modifications as List<VehicleModificationResponse>?,
+      seats: seats == const $CopyWithPlaceholder()
+          ? _value.seats
+          // ignore: cast_nullable_to_non_nullable
+          : seats as List<int>?,
+      transmissions: transmissions == const $CopyWithPlaceholder()
+          ? _value.transmissions
+          // ignore: cast_nullable_to_non_nullable
+          : transmissions as List<VehicleOptionResponse>?,
       variants: variants == const $CopyWithPlaceholder()
           ? _value.variants
           // ignore: cast_nullable_to_non_nullable
           : variants as List<VehicleVariantResponse>?,
+      years: years == const $CopyWithPlaceholder()
+          ? _value.years
+          // ignore: cast_nullable_to_non_nullable
+          : years as List<int>?,
     );
   }
 }
@@ -209,29 +209,6 @@ VehicleModelProfileResponse _$VehicleModelProfileResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('VehicleModelProfileResponse', json, ($checkedConvert) {
   final val = VehicleModelProfileResponse(
-    makeId: $checkedConvert('makeId', (v) => v as String?),
-    modelId: $checkedConvert('modelId', (v) => v as String?),
-    years: $checkedConvert(
-      'years',
-      (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
-    ),
-    seats: $checkedConvert(
-      'seats',
-      (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
-    ),
-    doors: $checkedConvert(
-      'doors',
-      (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
-    ),
-    generations: $checkedConvert(
-      'generations',
-      (v) => (v as List<dynamic>?)
-          ?.map(
-            (e) =>
-                VehicleGenerationResponse.fromJson(e as Map<String, dynamic>),
-          )
-          .toList(),
-    ),
     categories: $checkedConvert(
       'categories',
       (v) => (v as List<dynamic>?)
@@ -239,6 +216,10 @@ VehicleModelProfileResponse _$VehicleModelProfileResponseFromJson(
             (e) => VehicleOptionResponse.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
+    ),
+    doors: $checkedConvert(
+      'doors',
+      (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
     ),
     fuelTypes: $checkedConvert(
       'fuelTypes',
@@ -256,20 +237,35 @@ VehicleModelProfileResponse _$VehicleModelProfileResponseFromJson(
           )
           .toList(),
     ),
-    transmissions: $checkedConvert(
-      'transmissions',
+    generations: $checkedConvert(
+      'generations',
       (v) => (v as List<dynamic>?)
           ?.map(
-            (e) => VehicleOptionResponse.fromJson(e as Map<String, dynamic>),
+            (e) =>
+                VehicleGenerationResponse.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
     ),
+    makeId: $checkedConvert('makeId', (v) => v as String?),
+    modelId: $checkedConvert('modelId', (v) => v as String?),
     modifications: $checkedConvert(
       'modifications',
       (v) => (v as List<dynamic>?)
           ?.map(
             (e) =>
                 VehicleModificationResponse.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
+    ),
+    seats: $checkedConvert(
+      'seats',
+      (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
+    ),
+    transmissions: $checkedConvert(
+      'transmissions',
+      (v) => (v as List<dynamic>?)
+          ?.map(
+            (e) => VehicleOptionResponse.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
     ),
@@ -281,6 +277,10 @@ VehicleModelProfileResponse _$VehicleModelProfileResponseFromJson(
           )
           .toList(),
     ),
+    years: $checkedConvert(
+      'years',
+      (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
+    ),
   );
   return val;
 });
@@ -288,16 +288,16 @@ VehicleModelProfileResponse _$VehicleModelProfileResponseFromJson(
 Map<String, dynamic> _$VehicleModelProfileResponseToJson(
   VehicleModelProfileResponse instance,
 ) => <String, dynamic>{
-  'makeId': ?instance.makeId,
-  'modelId': ?instance.modelId,
-  'years': ?instance.years,
-  'seats': ?instance.seats,
-  'doors': ?instance.doors,
-  'generations': ?instance.generations?.map((e) => e.toJson()).toList(),
   'categories': ?instance.categories?.map((e) => e.toJson()).toList(),
+  'doors': ?instance.doors,
   'fuelTypes': ?instance.fuelTypes?.map((e) => e.toJson()).toList(),
   'gears': ?instance.gears?.map((e) => e.toJson()).toList(),
-  'transmissions': ?instance.transmissions?.map((e) => e.toJson()).toList(),
+  'generations': ?instance.generations?.map((e) => e.toJson()).toList(),
+  'makeId': ?instance.makeId,
+  'modelId': ?instance.modelId,
   'modifications': ?instance.modifications?.map((e) => e.toJson()).toList(),
+  'seats': ?instance.seats,
+  'transmissions': ?instance.transmissions?.map((e) => e.toJson()).toList(),
   'variants': ?instance.variants?.map((e) => e.toJson()).toList(),
+  'years': ?instance.years,
 };

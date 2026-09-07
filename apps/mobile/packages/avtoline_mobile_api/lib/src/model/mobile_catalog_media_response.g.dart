@@ -7,19 +7,19 @@ part of 'mobile_catalog_media_response.dart';
 // **************************************************************************
 
 abstract class _$MobileCatalogMediaResponseCWProxy {
+  MobileCatalogMediaResponse displayOrder(int? displayOrder);
+
+  MobileCatalogMediaResponse height(int? height);
+
   MobileCatalogMediaResponse id(int? id);
-
-  MobileCatalogMediaResponse url(String? url);
-
-  MobileCatalogMediaResponse type(MobileCatalogMediaResponseTypeEnum? type);
 
   MobileCatalogMediaResponse primary(bool? primary);
 
-  MobileCatalogMediaResponse displayOrder(int? displayOrder);
+  MobileCatalogMediaResponse type(MobileCatalogMediaResponseTypeEnum? type);
+
+  MobileCatalogMediaResponse url(String? url);
 
   MobileCatalogMediaResponse width(int? width);
-
-  MobileCatalogMediaResponse height(int? height);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogMediaResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -28,13 +28,13 @@ abstract class _$MobileCatalogMediaResponseCWProxy {
   /// MobileCatalogMediaResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileCatalogMediaResponse call({
-    int? id,
-    String? url,
-    MobileCatalogMediaResponseTypeEnum? type,
-    bool? primary,
     int? displayOrder,
-    int? width,
     int? height,
+    int? id,
+    bool? primary,
+    MobileCatalogMediaResponseTypeEnum? type,
+    String? url,
+    int? width,
   });
 }
 
@@ -46,27 +46,27 @@ class _$MobileCatalogMediaResponseCWProxyImpl
   final MobileCatalogMediaResponse _value;
 
   @override
+  MobileCatalogMediaResponse displayOrder(int? displayOrder) =>
+      this(displayOrder: displayOrder);
+
+  @override
+  MobileCatalogMediaResponse height(int? height) => this(height: height);
+
+  @override
   MobileCatalogMediaResponse id(int? id) => this(id: id);
 
   @override
-  MobileCatalogMediaResponse url(String? url) => this(url: url);
+  MobileCatalogMediaResponse primary(bool? primary) => this(primary: primary);
 
   @override
   MobileCatalogMediaResponse type(MobileCatalogMediaResponseTypeEnum? type) =>
       this(type: type);
 
   @override
-  MobileCatalogMediaResponse primary(bool? primary) => this(primary: primary);
-
-  @override
-  MobileCatalogMediaResponse displayOrder(int? displayOrder) =>
-      this(displayOrder: displayOrder);
+  MobileCatalogMediaResponse url(String? url) => this(url: url);
 
   @override
   MobileCatalogMediaResponse width(int? width) => this(width: width);
-
-  @override
-  MobileCatalogMediaResponse height(int? height) => this(height: height);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileCatalogMediaResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -76,43 +76,43 @@ class _$MobileCatalogMediaResponseCWProxyImpl
   /// MobileCatalogMediaResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileCatalogMediaResponse call({
-    Object? id = const $CopyWithPlaceholder(),
-    Object? url = const $CopyWithPlaceholder(),
-    Object? type = const $CopyWithPlaceholder(),
-    Object? primary = const $CopyWithPlaceholder(),
     Object? displayOrder = const $CopyWithPlaceholder(),
-    Object? width = const $CopyWithPlaceholder(),
     Object? height = const $CopyWithPlaceholder(),
+    Object? id = const $CopyWithPlaceholder(),
+    Object? primary = const $CopyWithPlaceholder(),
+    Object? type = const $CopyWithPlaceholder(),
+    Object? url = const $CopyWithPlaceholder(),
+    Object? width = const $CopyWithPlaceholder(),
   }) {
     return MobileCatalogMediaResponse(
-      id: id == const $CopyWithPlaceholder()
-          ? _value.id
-          // ignore: cast_nullable_to_non_nullable
-          : id as int?,
-      url: url == const $CopyWithPlaceholder()
-          ? _value.url
-          // ignore: cast_nullable_to_non_nullable
-          : url as String?,
-      type: type == const $CopyWithPlaceholder()
-          ? _value.type
-          // ignore: cast_nullable_to_non_nullable
-          : type as MobileCatalogMediaResponseTypeEnum?,
-      primary: primary == const $CopyWithPlaceholder()
-          ? _value.primary
-          // ignore: cast_nullable_to_non_nullable
-          : primary as bool?,
       displayOrder: displayOrder == const $CopyWithPlaceholder()
           ? _value.displayOrder
           // ignore: cast_nullable_to_non_nullable
           : displayOrder as int?,
-      width: width == const $CopyWithPlaceholder()
-          ? _value.width
-          // ignore: cast_nullable_to_non_nullable
-          : width as int?,
       height: height == const $CopyWithPlaceholder()
           ? _value.height
           // ignore: cast_nullable_to_non_nullable
           : height as int?,
+      id: id == const $CopyWithPlaceholder()
+          ? _value.id
+          // ignore: cast_nullable_to_non_nullable
+          : id as int?,
+      primary: primary == const $CopyWithPlaceholder()
+          ? _value.primary
+          // ignore: cast_nullable_to_non_nullable
+          : primary as bool?,
+      type: type == const $CopyWithPlaceholder()
+          ? _value.type
+          // ignore: cast_nullable_to_non_nullable
+          : type as MobileCatalogMediaResponseTypeEnum?,
+      url: url == const $CopyWithPlaceholder()
+          ? _value.url
+          // ignore: cast_nullable_to_non_nullable
+          : url as String?,
+      width: width == const $CopyWithPlaceholder()
+          ? _value.width
+          // ignore: cast_nullable_to_non_nullable
+          : width as int?,
     );
   }
 }
@@ -132,17 +132,17 @@ MobileCatalogMediaResponse _$MobileCatalogMediaResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('MobileCatalogMediaResponse', json, ($checkedConvert) {
   final val = MobileCatalogMediaResponse(
+    displayOrder: $checkedConvert('displayOrder', (v) => (v as num?)?.toInt()),
+    height: $checkedConvert('height', (v) => (v as num?)?.toInt()),
     id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
-    url: $checkedConvert('url', (v) => v as String?),
+    primary: $checkedConvert('primary', (v) => v as bool?),
     type: $checkedConvert(
       'type',
       (v) =>
           $enumDecodeNullable(_$MobileCatalogMediaResponseTypeEnumEnumMap, v),
     ),
-    primary: $checkedConvert('primary', (v) => v as bool?),
-    displayOrder: $checkedConvert('displayOrder', (v) => (v as num?)?.toInt()),
+    url: $checkedConvert('url', (v) => v as String?),
     width: $checkedConvert('width', (v) => (v as num?)?.toInt()),
-    height: $checkedConvert('height', (v) => (v as num?)?.toInt()),
   );
   return val;
 });
@@ -150,13 +150,13 @@ MobileCatalogMediaResponse _$MobileCatalogMediaResponseFromJson(
 Map<String, dynamic> _$MobileCatalogMediaResponseToJson(
   MobileCatalogMediaResponse instance,
 ) => <String, dynamic>{
-  'id': ?instance.id,
-  'url': ?instance.url,
-  'type': ?_$MobileCatalogMediaResponseTypeEnumEnumMap[instance.type],
-  'primary': ?instance.primary,
   'displayOrder': ?instance.displayOrder,
-  'width': ?instance.width,
   'height': ?instance.height,
+  'id': ?instance.id,
+  'primary': ?instance.primary,
+  'type': ?_$MobileCatalogMediaResponseTypeEnumEnumMap[instance.type],
+  'url': ?instance.url,
+  'width': ?instance.width,
 };
 
 const _$MobileCatalogMediaResponseTypeEnumEnumMap = {

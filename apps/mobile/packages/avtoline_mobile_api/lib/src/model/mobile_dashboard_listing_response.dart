@@ -22,21 +22,21 @@ class MobileDashboardListingResponse {
 
     this.make,
 
-    this.model,
+    this.mileage,
 
-    this.year,
+    this.mileageUnit,
+
+    this.model,
 
     this.price,
 
     this.priceCurrency,
 
-    this.mileage,
-
-    this.mileageUnit,
+    this.primaryImageUrl,
 
     this.status,
 
-    this.primaryImageUrl,
+    this.year,
   });
 
   @JsonKey(name: r'id', required: false, includeIfNull: false)
@@ -45,11 +45,14 @@ class MobileDashboardListingResponse {
   @JsonKey(name: r'make', required: false, includeIfNull: false)
   final String? make;
 
+  @JsonKey(name: r'mileage', required: false, includeIfNull: false)
+  final int? mileage;
+
+  @JsonKey(name: r'mileageUnit', required: false, includeIfNull: false)
+  final MobileDashboardListingResponseMileageUnitEnum? mileageUnit;
+
   @JsonKey(name: r'model', required: false, includeIfNull: false)
   final String? model;
-
-  @JsonKey(name: r'year', required: false, includeIfNull: false)
-  final int? year;
 
   @JsonKey(name: r'price', required: false, includeIfNull: false)
   final num? price;
@@ -57,17 +60,14 @@ class MobileDashboardListingResponse {
   @JsonKey(name: r'priceCurrency', required: false, includeIfNull: false)
   final MobileDashboardListingResponsePriceCurrencyEnum? priceCurrency;
 
-  @JsonKey(name: r'mileage', required: false, includeIfNull: false)
-  final int? mileage;
-
-  @JsonKey(name: r'mileageUnit', required: false, includeIfNull: false)
-  final MobileDashboardListingResponseMileageUnitEnum? mileageUnit;
+  @JsonKey(name: r'primaryImageUrl', required: false, includeIfNull: false)
+  final String? primaryImageUrl;
 
   @JsonKey(name: r'status', required: false, includeIfNull: false)
   final MobileDashboardListingResponseStatusEnum? status;
 
-  @JsonKey(name: r'primaryImageUrl', required: false, includeIfNull: false)
-  final String? primaryImageUrl;
+  @JsonKey(name: r'year', required: false, includeIfNull: false)
+  final int? year;
 
   @override
   bool operator ==(Object other) =>
@@ -75,27 +75,27 @@ class MobileDashboardListingResponse {
       other is MobileDashboardListingResponse &&
           other.id == id &&
           other.make == make &&
-          other.model == model &&
-          other.year == year &&
-          other.price == price &&
-          other.priceCurrency == priceCurrency &&
           other.mileage == mileage &&
           other.mileageUnit == mileageUnit &&
+          other.model == model &&
+          other.price == price &&
+          other.priceCurrency == priceCurrency &&
+          other.primaryImageUrl == primaryImageUrl &&
           other.status == status &&
-          other.primaryImageUrl == primaryImageUrl;
+          other.year == year;
 
   @override
   int get hashCode =>
       id.hashCode +
       make.hashCode +
-      model.hashCode +
-      year.hashCode +
-      price.hashCode +
-      priceCurrency.hashCode +
       mileage.hashCode +
       mileageUnit.hashCode +
+      model.hashCode +
+      price.hashCode +
+      priceCurrency.hashCode +
+      primaryImageUrl.hashCode +
       status.hashCode +
-      primaryImageUrl.hashCode;
+      year.hashCode;
 
   factory MobileDashboardListingResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileDashboardListingResponseFromJson(json);
@@ -108,6 +108,20 @@ class MobileDashboardListingResponse {
   }
 }
 
+enum MobileDashboardListingResponseMileageUnitEnum {
+  @JsonValue(r'km')
+  km(r'km'),
+  @JsonValue(r'mi')
+  mi(r'mi');
+
+  const MobileDashboardListingResponseMileageUnitEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
 enum MobileDashboardListingResponsePriceCurrencyEnum {
   @JsonValue(r'AZN')
   AZN(r'AZN'),
@@ -117,20 +131,6 @@ enum MobileDashboardListingResponsePriceCurrencyEnum {
   EUR(r'EUR');
 
   const MobileDashboardListingResponsePriceCurrencyEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
-}
-
-enum MobileDashboardListingResponseMileageUnitEnum {
-  @JsonValue(r'km')
-  km(r'km'),
-  @JsonValue(r'mi')
-  mi(r'mi');
-
-  const MobileDashboardListingResponseMileageUnitEnum(this.value);
 
   final String value;
 

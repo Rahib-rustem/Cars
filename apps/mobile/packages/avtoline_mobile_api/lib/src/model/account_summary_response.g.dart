@@ -7,9 +7,19 @@ part of 'account_summary_response.dart';
 // **************************************************************************
 
 abstract class _$AccountSummaryResponseCWProxy {
-  AccountSummaryResponse userId(int? userId);
+  AccountSummaryResponse activeListings(int? activeListings);
 
-  AccountSummaryResponse phone(String? phone);
+  AccountSummaryResponse businessType(
+    AccountSummaryResponseBusinessTypeEnum? businessType,
+  );
+
+  AccountSummaryResponse canDeleteAccount(bool? canDeleteAccount);
+
+  AccountSummaryResponse companyName(String? companyName);
+
+  AccountSummaryResponse dealerId(int? dealerId);
+
+  AccountSummaryResponse dealerVerified(bool? dealerVerified);
 
   AccountSummaryResponse email(String? email);
 
@@ -19,25 +29,15 @@ abstract class _$AccountSummaryResponseCWProxy {
 
   AccountSummaryResponse lastName(String? lastName);
 
-  AccountSummaryResponse role(AccountSummaryResponseRoleEnum? role);
-
-  AccountSummaryResponse activeListings(int? activeListings);
-
   AccountSummaryResponse pendingListings(int? pendingListings);
+
+  AccountSummaryResponse phone(String? phone);
+
+  AccountSummaryResponse role(AccountSummaryResponseRoleEnum? role);
 
   AccountSummaryResponse totalListings(int? totalListings);
 
-  AccountSummaryResponse canDeleteAccount(bool? canDeleteAccount);
-
-  AccountSummaryResponse dealerId(int? dealerId);
-
-  AccountSummaryResponse companyName(String? companyName);
-
-  AccountSummaryResponse businessType(
-    AccountSummaryResponseBusinessTypeEnum? businessType,
-  );
-
-  AccountSummaryResponse dealerVerified(bool? dealerVerified);
+  AccountSummaryResponse userId(int? userId);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AccountSummaryResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -46,21 +46,21 @@ abstract class _$AccountSummaryResponseCWProxy {
   /// AccountSummaryResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   AccountSummaryResponse call({
-    int? userId,
-    String? phone,
+    int? activeListings,
+    AccountSummaryResponseBusinessTypeEnum? businessType,
+    bool? canDeleteAccount,
+    String? companyName,
+    int? dealerId,
+    bool? dealerVerified,
     String? email,
     bool? emailVerified,
     String? firstName,
     String? lastName,
-    AccountSummaryResponseRoleEnum? role,
-    int? activeListings,
     int? pendingListings,
+    String? phone,
+    AccountSummaryResponseRoleEnum? role,
     int? totalListings,
-    bool? canDeleteAccount,
-    int? dealerId,
-    String? companyName,
-    AccountSummaryResponseBusinessTypeEnum? businessType,
-    bool? dealerVerified,
+    int? userId,
   });
 }
 
@@ -72,10 +72,28 @@ class _$AccountSummaryResponseCWProxyImpl
   final AccountSummaryResponse _value;
 
   @override
-  AccountSummaryResponse userId(int? userId) => this(userId: userId);
+  AccountSummaryResponse activeListings(int? activeListings) =>
+      this(activeListings: activeListings);
 
   @override
-  AccountSummaryResponse phone(String? phone) => this(phone: phone);
+  AccountSummaryResponse businessType(
+    AccountSummaryResponseBusinessTypeEnum? businessType,
+  ) => this(businessType: businessType);
+
+  @override
+  AccountSummaryResponse canDeleteAccount(bool? canDeleteAccount) =>
+      this(canDeleteAccount: canDeleteAccount);
+
+  @override
+  AccountSummaryResponse companyName(String? companyName) =>
+      this(companyName: companyName);
+
+  @override
+  AccountSummaryResponse dealerId(int? dealerId) => this(dealerId: dealerId);
+
+  @override
+  AccountSummaryResponse dealerVerified(bool? dealerVerified) =>
+      this(dealerVerified: dealerVerified);
 
   @override
   AccountSummaryResponse email(String? email) => this(email: email);
@@ -92,40 +110,22 @@ class _$AccountSummaryResponseCWProxyImpl
   AccountSummaryResponse lastName(String? lastName) => this(lastName: lastName);
 
   @override
-  AccountSummaryResponse role(AccountSummaryResponseRoleEnum? role) =>
-      this(role: role);
-
-  @override
-  AccountSummaryResponse activeListings(int? activeListings) =>
-      this(activeListings: activeListings);
-
-  @override
   AccountSummaryResponse pendingListings(int? pendingListings) =>
       this(pendingListings: pendingListings);
+
+  @override
+  AccountSummaryResponse phone(String? phone) => this(phone: phone);
+
+  @override
+  AccountSummaryResponse role(AccountSummaryResponseRoleEnum? role) =>
+      this(role: role);
 
   @override
   AccountSummaryResponse totalListings(int? totalListings) =>
       this(totalListings: totalListings);
 
   @override
-  AccountSummaryResponse canDeleteAccount(bool? canDeleteAccount) =>
-      this(canDeleteAccount: canDeleteAccount);
-
-  @override
-  AccountSummaryResponse dealerId(int? dealerId) => this(dealerId: dealerId);
-
-  @override
-  AccountSummaryResponse companyName(String? companyName) =>
-      this(companyName: companyName);
-
-  @override
-  AccountSummaryResponse businessType(
-    AccountSummaryResponseBusinessTypeEnum? businessType,
-  ) => this(businessType: businessType);
-
-  @override
-  AccountSummaryResponse dealerVerified(bool? dealerVerified) =>
-      this(dealerVerified: dealerVerified);
+  AccountSummaryResponse userId(int? userId) => this(userId: userId);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AccountSummaryResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -135,31 +135,47 @@ class _$AccountSummaryResponseCWProxyImpl
   /// AccountSummaryResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   AccountSummaryResponse call({
-    Object? userId = const $CopyWithPlaceholder(),
-    Object? phone = const $CopyWithPlaceholder(),
+    Object? activeListings = const $CopyWithPlaceholder(),
+    Object? businessType = const $CopyWithPlaceholder(),
+    Object? canDeleteAccount = const $CopyWithPlaceholder(),
+    Object? companyName = const $CopyWithPlaceholder(),
+    Object? dealerId = const $CopyWithPlaceholder(),
+    Object? dealerVerified = const $CopyWithPlaceholder(),
     Object? email = const $CopyWithPlaceholder(),
     Object? emailVerified = const $CopyWithPlaceholder(),
     Object? firstName = const $CopyWithPlaceholder(),
     Object? lastName = const $CopyWithPlaceholder(),
-    Object? role = const $CopyWithPlaceholder(),
-    Object? activeListings = const $CopyWithPlaceholder(),
     Object? pendingListings = const $CopyWithPlaceholder(),
+    Object? phone = const $CopyWithPlaceholder(),
+    Object? role = const $CopyWithPlaceholder(),
     Object? totalListings = const $CopyWithPlaceholder(),
-    Object? canDeleteAccount = const $CopyWithPlaceholder(),
-    Object? dealerId = const $CopyWithPlaceholder(),
-    Object? companyName = const $CopyWithPlaceholder(),
-    Object? businessType = const $CopyWithPlaceholder(),
-    Object? dealerVerified = const $CopyWithPlaceholder(),
+    Object? userId = const $CopyWithPlaceholder(),
   }) {
     return AccountSummaryResponse(
-      userId: userId == const $CopyWithPlaceholder()
-          ? _value.userId
+      activeListings: activeListings == const $CopyWithPlaceholder()
+          ? _value.activeListings
           // ignore: cast_nullable_to_non_nullable
-          : userId as int?,
-      phone: phone == const $CopyWithPlaceholder()
-          ? _value.phone
+          : activeListings as int?,
+      businessType: businessType == const $CopyWithPlaceholder()
+          ? _value.businessType
           // ignore: cast_nullable_to_non_nullable
-          : phone as String?,
+          : businessType as AccountSummaryResponseBusinessTypeEnum?,
+      canDeleteAccount: canDeleteAccount == const $CopyWithPlaceholder()
+          ? _value.canDeleteAccount
+          // ignore: cast_nullable_to_non_nullable
+          : canDeleteAccount as bool?,
+      companyName: companyName == const $CopyWithPlaceholder()
+          ? _value.companyName
+          // ignore: cast_nullable_to_non_nullable
+          : companyName as String?,
+      dealerId: dealerId == const $CopyWithPlaceholder()
+          ? _value.dealerId
+          // ignore: cast_nullable_to_non_nullable
+          : dealerId as int?,
+      dealerVerified: dealerVerified == const $CopyWithPlaceholder()
+          ? _value.dealerVerified
+          // ignore: cast_nullable_to_non_nullable
+          : dealerVerified as bool?,
       email: email == const $CopyWithPlaceholder()
           ? _value.email
           // ignore: cast_nullable_to_non_nullable
@@ -176,42 +192,26 @@ class _$AccountSummaryResponseCWProxyImpl
           ? _value.lastName
           // ignore: cast_nullable_to_non_nullable
           : lastName as String?,
-      role: role == const $CopyWithPlaceholder()
-          ? _value.role
-          // ignore: cast_nullable_to_non_nullable
-          : role as AccountSummaryResponseRoleEnum?,
-      activeListings: activeListings == const $CopyWithPlaceholder()
-          ? _value.activeListings
-          // ignore: cast_nullable_to_non_nullable
-          : activeListings as int?,
       pendingListings: pendingListings == const $CopyWithPlaceholder()
           ? _value.pendingListings
           // ignore: cast_nullable_to_non_nullable
           : pendingListings as int?,
+      phone: phone == const $CopyWithPlaceholder()
+          ? _value.phone
+          // ignore: cast_nullable_to_non_nullable
+          : phone as String?,
+      role: role == const $CopyWithPlaceholder()
+          ? _value.role
+          // ignore: cast_nullable_to_non_nullable
+          : role as AccountSummaryResponseRoleEnum?,
       totalListings: totalListings == const $CopyWithPlaceholder()
           ? _value.totalListings
           // ignore: cast_nullable_to_non_nullable
           : totalListings as int?,
-      canDeleteAccount: canDeleteAccount == const $CopyWithPlaceholder()
-          ? _value.canDeleteAccount
+      userId: userId == const $CopyWithPlaceholder()
+          ? _value.userId
           // ignore: cast_nullable_to_non_nullable
-          : canDeleteAccount as bool?,
-      dealerId: dealerId == const $CopyWithPlaceholder()
-          ? _value.dealerId
-          // ignore: cast_nullable_to_non_nullable
-          : dealerId as int?,
-      companyName: companyName == const $CopyWithPlaceholder()
-          ? _value.companyName
-          // ignore: cast_nullable_to_non_nullable
-          : companyName as String?,
-      businessType: businessType == const $CopyWithPlaceholder()
-          ? _value.businessType
-          // ignore: cast_nullable_to_non_nullable
-          : businessType as AccountSummaryResponseBusinessTypeEnum?,
-      dealerVerified: dealerVerified == const $CopyWithPlaceholder()
-          ? _value.dealerVerified
-          // ignore: cast_nullable_to_non_nullable
-          : dealerVerified as bool?,
+          : userId as int?,
     );
   }
 }
@@ -231,31 +231,10 @@ AccountSummaryResponse _$AccountSummaryResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('AccountSummaryResponse', json, ($checkedConvert) {
   final val = AccountSummaryResponse(
-    userId: $checkedConvert('userId', (v) => (v as num?)?.toInt()),
-    phone: $checkedConvert('phone', (v) => v as String?),
-    email: $checkedConvert('email', (v) => v as String?),
-    emailVerified: $checkedConvert('emailVerified', (v) => v as bool?),
-    firstName: $checkedConvert('firstName', (v) => v as String?),
-    lastName: $checkedConvert('lastName', (v) => v as String?),
-    role: $checkedConvert(
-      'role',
-      (v) => $enumDecodeNullable(_$AccountSummaryResponseRoleEnumEnumMap, v),
-    ),
     activeListings: $checkedConvert(
       'activeListings',
       (v) => (v as num?)?.toInt(),
     ),
-    pendingListings: $checkedConvert(
-      'pendingListings',
-      (v) => (v as num?)?.toInt(),
-    ),
-    totalListings: $checkedConvert(
-      'totalListings',
-      (v) => (v as num?)?.toInt(),
-    ),
-    canDeleteAccount: $checkedConvert('canDeleteAccount', (v) => v as bool?),
-    dealerId: $checkedConvert('dealerId', (v) => (v as num?)?.toInt()),
-    companyName: $checkedConvert('companyName', (v) => v as String?),
     businessType: $checkedConvert(
       'businessType',
       (v) => $enumDecodeNullable(
@@ -263,7 +242,28 @@ AccountSummaryResponse _$AccountSummaryResponseFromJson(
         v,
       ),
     ),
+    canDeleteAccount: $checkedConvert('canDeleteAccount', (v) => v as bool?),
+    companyName: $checkedConvert('companyName', (v) => v as String?),
+    dealerId: $checkedConvert('dealerId', (v) => (v as num?)?.toInt()),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
+    email: $checkedConvert('email', (v) => v as String?),
+    emailVerified: $checkedConvert('emailVerified', (v) => v as bool?),
+    firstName: $checkedConvert('firstName', (v) => v as String?),
+    lastName: $checkedConvert('lastName', (v) => v as String?),
+    pendingListings: $checkedConvert(
+      'pendingListings',
+      (v) => (v as num?)?.toInt(),
+    ),
+    phone: $checkedConvert('phone', (v) => v as String?),
+    role: $checkedConvert(
+      'role',
+      (v) => $enumDecodeNullable(_$AccountSummaryResponseRoleEnumEnumMap, v),
+    ),
+    totalListings: $checkedConvert(
+      'totalListings',
+      (v) => (v as num?)?.toInt(),
+    ),
+    userId: $checkedConvert('userId', (v) => (v as num?)?.toInt()),
   );
   return val;
 });
@@ -271,30 +271,30 @@ AccountSummaryResponse _$AccountSummaryResponseFromJson(
 Map<String, dynamic> _$AccountSummaryResponseToJson(
   AccountSummaryResponse instance,
 ) => <String, dynamic>{
-  'userId': ?instance.userId,
-  'phone': ?instance.phone,
+  'activeListings': ?instance.activeListings,
+  'businessType':
+      ?_$AccountSummaryResponseBusinessTypeEnumEnumMap[instance.businessType],
+  'canDeleteAccount': ?instance.canDeleteAccount,
+  'companyName': ?instance.companyName,
+  'dealerId': ?instance.dealerId,
+  'dealerVerified': ?instance.dealerVerified,
   'email': ?instance.email,
   'emailVerified': ?instance.emailVerified,
   'firstName': ?instance.firstName,
   'lastName': ?instance.lastName,
-  'role': ?_$AccountSummaryResponseRoleEnumEnumMap[instance.role],
-  'activeListings': ?instance.activeListings,
   'pendingListings': ?instance.pendingListings,
+  'phone': ?instance.phone,
+  'role': ?_$AccountSummaryResponseRoleEnumEnumMap[instance.role],
   'totalListings': ?instance.totalListings,
-  'canDeleteAccount': ?instance.canDeleteAccount,
-  'dealerId': ?instance.dealerId,
-  'companyName': ?instance.companyName,
-  'businessType':
-      ?_$AccountSummaryResponseBusinessTypeEnumEnumMap[instance.businessType],
-  'dealerVerified': ?instance.dealerVerified,
+  'userId': ?instance.userId,
+};
+
+const _$AccountSummaryResponseBusinessTypeEnumEnumMap = {
+  AccountSummaryResponseBusinessTypeEnum.SHOWROOM: 'SHOWROOM',
 };
 
 const _$AccountSummaryResponseRoleEnumEnumMap = {
   AccountSummaryResponseRoleEnum.BUYER: 'BUYER',
   AccountSummaryResponseRoleEnum.DEALER: 'DEALER',
   AccountSummaryResponseRoleEnum.ADMIN: 'ADMIN',
-};
-
-const _$AccountSummaryResponseBusinessTypeEnumEnumMap = {
-  AccountSummaryResponseBusinessTypeEnum.SHOWROOM: 'SHOWROOM',
 };

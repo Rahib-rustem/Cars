@@ -18,13 +18,18 @@ void main() {
       // TODO
     });
 
-    // String model
-    test('to test the property `model`', () async {
+    // int mileage
+    test('to test the property `mileage`', () async {
       // TODO
     });
 
-    // int year
-    test('to test the property `year`', () async {
+    // String mileageUnit
+    test('to test the property `mileageUnit`', () async {
+      // TODO
+    });
+
+    // String model
+    test('to test the property `model`', () async {
       // TODO
     });
 
@@ -38,13 +43,8 @@ void main() {
       // TODO
     });
 
-    // int mileage
-    test('to test the property `mileage`', () async {
-      // TODO
-    });
-
-    // String mileageUnit
-    test('to test the property `mileageUnit`', () async {
+    // String primaryImageUrl
+    test('to test the property `primaryImageUrl`', () async {
       // TODO
     });
 
@@ -53,8 +53,8 @@ void main() {
       // TODO
     });
 
-    // String primaryImageUrl
-    test('to test the property `primaryImageUrl`', () async {
+    // int year
+    test('to test the property `year`', () async {
       // TODO
     });
   });

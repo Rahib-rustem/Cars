@@ -7,13 +7,13 @@ part of 'device_registration_response.dart';
 // **************************************************************************
 
 abstract class _$DeviceRegistrationResponseCWProxy {
-  DeviceRegistrationResponse deviceId(String? deviceId);
+  DeviceRegistrationResponse appVersion(String? appVersion);
 
-  DeviceRegistrationResponse platform(String? platform);
+  DeviceRegistrationResponse deviceId(String? deviceId);
 
   DeviceRegistrationResponse locale(String? locale);
 
-  DeviceRegistrationResponse appVersion(String? appVersion);
+  DeviceRegistrationResponse platform(String? platform);
 
   DeviceRegistrationResponse registeredAt(DateTime? registeredAt);
 
@@ -24,10 +24,10 @@ abstract class _$DeviceRegistrationResponseCWProxy {
   /// DeviceRegistrationResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   DeviceRegistrationResponse call({
-    String? deviceId,
-    String? platform,
-    String? locale,
     String? appVersion,
+    String? deviceId,
+    String? locale,
+    String? platform,
     DateTime? registeredAt,
   });
 }
@@ -40,19 +40,19 @@ class _$DeviceRegistrationResponseCWProxyImpl
   final DeviceRegistrationResponse _value;
 
   @override
-  DeviceRegistrationResponse deviceId(String? deviceId) =>
-      this(deviceId: deviceId);
+  DeviceRegistrationResponse appVersion(String? appVersion) =>
+      this(appVersion: appVersion);
 
   @override
-  DeviceRegistrationResponse platform(String? platform) =>
-      this(platform: platform);
+  DeviceRegistrationResponse deviceId(String? deviceId) =>
+      this(deviceId: deviceId);
 
   @override
   DeviceRegistrationResponse locale(String? locale) => this(locale: locale);
 
   @override
-  DeviceRegistrationResponse appVersion(String? appVersion) =>
-      this(appVersion: appVersion);
+  DeviceRegistrationResponse platform(String? platform) =>
+      this(platform: platform);
 
   @override
   DeviceRegistrationResponse registeredAt(DateTime? registeredAt) =>
@@ -66,29 +66,29 @@ class _$DeviceRegistrationResponseCWProxyImpl
   /// DeviceRegistrationResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   DeviceRegistrationResponse call({
-    Object? deviceId = const $CopyWithPlaceholder(),
-    Object? platform = const $CopyWithPlaceholder(),
-    Object? locale = const $CopyWithPlaceholder(),
     Object? appVersion = const $CopyWithPlaceholder(),
+    Object? deviceId = const $CopyWithPlaceholder(),
+    Object? locale = const $CopyWithPlaceholder(),
+    Object? platform = const $CopyWithPlaceholder(),
     Object? registeredAt = const $CopyWithPlaceholder(),
   }) {
     return DeviceRegistrationResponse(
-      deviceId: deviceId == const $CopyWithPlaceholder()
-          ? _value.deviceId
-          // ignore: cast_nullable_to_non_nullable
-          : deviceId as String?,
-      platform: platform == const $CopyWithPlaceholder()
-          ? _value.platform
-          // ignore: cast_nullable_to_non_nullable
-          : platform as String?,
-      locale: locale == const $CopyWithPlaceholder()
-          ? _value.locale
-          // ignore: cast_nullable_to_non_nullable
-          : locale as String?,
       appVersion: appVersion == const $CopyWithPlaceholder()
           ? _value.appVersion
           // ignore: cast_nullable_to_non_nullable
           : appVersion as String?,
+      deviceId: deviceId == const $CopyWithPlaceholder()
+          ? _value.deviceId
+          // ignore: cast_nullable_to_non_nullable
+          : deviceId as String?,
+      locale: locale == const $CopyWithPlaceholder()
+          ? _value.locale
+          // ignore: cast_nullable_to_non_nullable
+          : locale as String?,
+      platform: platform == const $CopyWithPlaceholder()
+          ? _value.platform
+          // ignore: cast_nullable_to_non_nullable
+          : platform as String?,
       registeredAt: registeredAt == const $CopyWithPlaceholder()
           ? _value.registeredAt
           // ignore: cast_nullable_to_non_nullable
@@ -112,10 +112,10 @@ DeviceRegistrationResponse _$DeviceRegistrationResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('DeviceRegistrationResponse', json, ($checkedConvert) {
   final val = DeviceRegistrationResponse(
-    deviceId: $checkedConvert('deviceId', (v) => v as String?),
-    platform: $checkedConvert('platform', (v) => v as String?),
-    locale: $checkedConvert('locale', (v) => v as String?),
     appVersion: $checkedConvert('appVersion', (v) => v as String?),
+    deviceId: $checkedConvert('deviceId', (v) => v as String?),
+    locale: $checkedConvert('locale', (v) => v as String?),
+    platform: $checkedConvert('platform', (v) => v as String?),
     registeredAt: $checkedConvert(
       'registeredAt',
       (v) => v == null ? null : DateTime.parse(v as String),
@@ -127,9 +127,9 @@ DeviceRegistrationResponse _$DeviceRegistrationResponseFromJson(
 Map<String, dynamic> _$DeviceRegistrationResponseToJson(
   DeviceRegistrationResponse instance,
 ) => <String, dynamic>{
-  'deviceId': ?instance.deviceId,
-  'platform': ?instance.platform,
-  'locale': ?instance.locale,
   'appVersion': ?instance.appVersion,
+  'deviceId': ?instance.deviceId,
+  'locale': ?instance.locale,
+  'platform': ?instance.platform,
   'registeredAt': ?instance.registeredAt?.toIso8601String(),
 };

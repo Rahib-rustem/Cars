@@ -25,25 +25,25 @@ class VehicleMetaResponse {
 
     this.colors,
 
-    this.years,
-
     this.engineVolumes,
 
-    this.fuelTypes,
+    this.extras,
 
-    this.transmissions,
+    this.fetchedAt,
+
+    this.fuelTypes,
 
     this.gears,
 
     this.markets,
 
-    this.extras,
-
     this.seats,
 
     this.source_,
 
-    this.fetchedAt,
+    this.transmissions,
+
+    this.years,
   });
 
   @JsonKey(name: r'categories', required: false, includeIfNull: false)
@@ -52,17 +52,17 @@ class VehicleMetaResponse {
   @JsonKey(name: r'colors', required: false, includeIfNull: false)
   final List<VehicleColorResponse>? colors;
 
-  @JsonKey(name: r'years', required: false, includeIfNull: false)
-  final List<int>? years;
-
   @JsonKey(name: r'engineVolumes', required: false, includeIfNull: false)
   final List<int>? engineVolumes;
 
+  @JsonKey(name: r'extras', required: false, includeIfNull: false)
+  final List<VehicleOptionResponse>? extras;
+
+  @JsonKey(name: r'fetchedAt', required: false, includeIfNull: false)
+  final String? fetchedAt;
+
   @JsonKey(name: r'fuelTypes', required: false, includeIfNull: false)
   final List<VehicleFuelTypeResponse>? fuelTypes;
-
-  @JsonKey(name: r'transmissions', required: false, includeIfNull: false)
-  final List<VehicleOptionResponse>? transmissions;
 
   @JsonKey(name: r'gears', required: false, includeIfNull: false)
   final List<VehicleOptionResponse>? gears;
@@ -70,17 +70,17 @@ class VehicleMetaResponse {
   @JsonKey(name: r'markets', required: false, includeIfNull: false)
   final List<VehicleOptionResponse>? markets;
 
-  @JsonKey(name: r'extras', required: false, includeIfNull: false)
-  final List<VehicleOptionResponse>? extras;
-
   @JsonKey(name: r'seats', required: false, includeIfNull: false)
   final List<VehicleOptionResponse>? seats;
 
   @JsonKey(name: r'source', required: false, includeIfNull: false)
   final String? source_;
 
-  @JsonKey(name: r'fetchedAt', required: false, includeIfNull: false)
-  final String? fetchedAt;
+  @JsonKey(name: r'transmissions', required: false, includeIfNull: false)
+  final List<VehicleOptionResponse>? transmissions;
+
+  @JsonKey(name: r'years', required: false, includeIfNull: false)
+  final List<int>? years;
 
   @override
   bool operator ==(Object other) =>
@@ -88,31 +88,31 @@ class VehicleMetaResponse {
       other is VehicleMetaResponse &&
           other.categories == categories &&
           other.colors == colors &&
-          other.years == years &&
           other.engineVolumes == engineVolumes &&
+          other.extras == extras &&
+          other.fetchedAt == fetchedAt &&
           other.fuelTypes == fuelTypes &&
-          other.transmissions == transmissions &&
           other.gears == gears &&
           other.markets == markets &&
-          other.extras == extras &&
           other.seats == seats &&
           other.source_ == source_ &&
-          other.fetchedAt == fetchedAt;
+          other.transmissions == transmissions &&
+          other.years == years;
 
   @override
   int get hashCode =>
       categories.hashCode +
       colors.hashCode +
-      years.hashCode +
       engineVolumes.hashCode +
+      extras.hashCode +
+      fetchedAt.hashCode +
       fuelTypes.hashCode +
-      transmissions.hashCode +
       gears.hashCode +
       markets.hashCode +
-      extras.hashCode +
       seats.hashCode +
       source_.hashCode +
-      fetchedAt.hashCode;
+      transmissions.hashCode +
+      years.hashCode;
 
   factory VehicleMetaResponse.fromJson(Map<String, dynamic> json) =>
       _$VehicleMetaResponseFromJson(json);

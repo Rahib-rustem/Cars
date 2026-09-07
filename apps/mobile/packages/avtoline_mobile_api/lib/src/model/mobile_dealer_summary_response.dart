@@ -18,65 +18,59 @@ part 'mobile_dealer_summary_response.g.dart';
 class MobileDealerSummaryResponse {
   /// Returns a new [MobileDealerSummaryResponse] instance.
   MobileDealerSummaryResponse({
-    this.id,
-
-    this.companyName,
-
-    this.tagline,
-
-    this.description,
-
-    this.businessType,
-
-    this.logoUrl,
-
-    this.coverPhotoUrl,
+    this.activeListingCount,
 
     this.address,
 
+    this.businessType,
+
     this.city,
 
-    this.slug,
+    this.companyName,
 
-    this.verified,
+    this.coverPhotoUrl,
+
+    this.description,
+
+    this.id,
+
+    this.logoUrl,
 
     this.officialRepresentative,
 
-    this.activeListingCount,
+    this.slug,
+
+    this.tagline,
+
+    this.verified,
   });
 
-  @JsonKey(name: r'id', required: false, includeIfNull: false)
-  final int? id;
-
-  @JsonKey(name: r'companyName', required: false, includeIfNull: false)
-  final String? companyName;
-
-  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
-  final String? tagline;
-
-  @JsonKey(name: r'description', required: false, includeIfNull: false)
-  final String? description;
-
-  @JsonKey(name: r'businessType', required: false, includeIfNull: false)
-  final String? businessType;
-
-  @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
-  final String? logoUrl;
-
-  @JsonKey(name: r'coverPhotoUrl', required: false, includeIfNull: false)
-  final String? coverPhotoUrl;
+  @JsonKey(name: r'activeListingCount', required: false, includeIfNull: false)
+  final int? activeListingCount;
 
   @JsonKey(name: r'address', required: false, includeIfNull: false)
   final String? address;
 
+  @JsonKey(name: r'businessType', required: false, includeIfNull: false)
+  final String? businessType;
+
   @JsonKey(name: r'city', required: false, includeIfNull: false)
   final String? city;
 
-  @JsonKey(name: r'slug', required: false, includeIfNull: false)
-  final String? slug;
+  @JsonKey(name: r'companyName', required: false, includeIfNull: false)
+  final String? companyName;
 
-  @JsonKey(name: r'verified', required: false, includeIfNull: false)
-  final bool? verified;
+  @JsonKey(name: r'coverPhotoUrl', required: false, includeIfNull: false)
+  final String? coverPhotoUrl;
+
+  @JsonKey(name: r'description', required: false, includeIfNull: false)
+  final String? description;
+
+  @JsonKey(name: r'id', required: false, includeIfNull: false)
+  final int? id;
+
+  @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
+  final String? logoUrl;
 
   @JsonKey(
     name: r'officialRepresentative',
@@ -85,42 +79,48 @@ class MobileDealerSummaryResponse {
   )
   final bool? officialRepresentative;
 
-  @JsonKey(name: r'activeListingCount', required: false, includeIfNull: false)
-  final int? activeListingCount;
+  @JsonKey(name: r'slug', required: false, includeIfNull: false)
+  final String? slug;
+
+  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
+  final String? tagline;
+
+  @JsonKey(name: r'verified', required: false, includeIfNull: false)
+  final bool? verified;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MobileDealerSummaryResponse &&
-          other.id == id &&
-          other.companyName == companyName &&
-          other.tagline == tagline &&
-          other.description == description &&
-          other.businessType == businessType &&
-          other.logoUrl == logoUrl &&
-          other.coverPhotoUrl == coverPhotoUrl &&
+          other.activeListingCount == activeListingCount &&
           other.address == address &&
+          other.businessType == businessType &&
           other.city == city &&
-          other.slug == slug &&
-          other.verified == verified &&
+          other.companyName == companyName &&
+          other.coverPhotoUrl == coverPhotoUrl &&
+          other.description == description &&
+          other.id == id &&
+          other.logoUrl == logoUrl &&
           other.officialRepresentative == officialRepresentative &&
-          other.activeListingCount == activeListingCount;
+          other.slug == slug &&
+          other.tagline == tagline &&
+          other.verified == verified;
 
   @override
   int get hashCode =>
-      id.hashCode +
-      companyName.hashCode +
-      tagline.hashCode +
-      description.hashCode +
-      businessType.hashCode +
-      logoUrl.hashCode +
-      coverPhotoUrl.hashCode +
+      activeListingCount.hashCode +
       address.hashCode +
+      businessType.hashCode +
       city.hashCode +
-      slug.hashCode +
-      verified.hashCode +
+      companyName.hashCode +
+      coverPhotoUrl.hashCode +
+      description.hashCode +
+      id.hashCode +
+      logoUrl.hashCode +
       officialRepresentative.hashCode +
-      activeListingCount.hashCode;
+      slug.hashCode +
+      tagline.hashCode +
+      verified.hashCode;
 
   factory MobileDealerSummaryResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileDealerSummaryResponseFromJson(json);

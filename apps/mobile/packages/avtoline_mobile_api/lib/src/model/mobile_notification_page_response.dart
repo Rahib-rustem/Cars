@@ -19,6 +19,8 @@ part 'mobile_notification_page_response.g.dart';
 class MobileNotificationPageResponse {
   /// Returns a new [MobileNotificationPageResponse] instance.
   MobileNotificationPageResponse({
+    this.hasNextPage,
+
     this.items,
 
     this.page,
@@ -28,9 +30,10 @@ class MobileNotificationPageResponse {
     this.totalItems,
 
     this.totalPages,
-
-    this.hasNextPage,
   });
+
+  @JsonKey(name: r'hasNextPage', required: false, includeIfNull: false)
+  final bool? hasNextPage;
 
   @JsonKey(name: r'items', required: false, includeIfNull: false)
   final List<MobileNotificationResponse>? items;
@@ -47,28 +50,25 @@ class MobileNotificationPageResponse {
   @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
   final int? totalPages;
 
-  @JsonKey(name: r'hasNextPage', required: false, includeIfNull: false)
-  final bool? hasNextPage;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MobileNotificationPageResponse &&
+          other.hasNextPage == hasNextPage &&
           other.items == items &&
           other.page == page &&
           other.size == size &&
           other.totalItems == totalItems &&
-          other.totalPages == totalPages &&
-          other.hasNextPage == hasNextPage;
+          other.totalPages == totalPages;
 
   @override
   int get hashCode =>
+      hasNextPage.hashCode +
       items.hashCode +
       page.hashCode +
       size.hashCode +
       totalItems.hashCode +
-      totalPages.hashCode +
-      hasNextPage.hashCode;
+      totalPages.hashCode;
 
   factory MobileNotificationPageResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileNotificationPageResponseFromJson(json);

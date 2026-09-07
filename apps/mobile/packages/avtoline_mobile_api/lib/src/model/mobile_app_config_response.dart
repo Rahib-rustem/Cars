@@ -18,21 +18,24 @@ part 'mobile_app_config_response.g.dart';
 class MobileAppConfigResponse {
   /// Returns a new [MobileAppConfigResponse] instance.
   MobileAppConfigResponse({
-    this.platform,
-
-    this.minimumSupportedVersion,
-
-    this.updateRequired,
-
     this.maintenance,
 
     this.maintenanceMessage,
 
+    this.minimumSupportedVersion,
+
+    this.platform,
+
     this.storeUrl,
+
+    this.updateRequired,
   });
 
-  @JsonKey(name: r'platform', required: false, includeIfNull: false)
-  final String? platform;
+  @JsonKey(name: r'maintenance', required: false, includeIfNull: false)
+  final bool? maintenance;
+
+  @JsonKey(name: r'maintenanceMessage', required: false, includeIfNull: false)
+  final String? maintenanceMessage;
 
   @JsonKey(
     name: r'minimumSupportedVersion',
@@ -41,37 +44,34 @@ class MobileAppConfigResponse {
   )
   final String? minimumSupportedVersion;
 
-  @JsonKey(name: r'updateRequired', required: false, includeIfNull: false)
-  final bool? updateRequired;
-
-  @JsonKey(name: r'maintenance', required: false, includeIfNull: false)
-  final bool? maintenance;
-
-  @JsonKey(name: r'maintenanceMessage', required: false, includeIfNull: false)
-  final String? maintenanceMessage;
+  @JsonKey(name: r'platform', required: false, includeIfNull: false)
+  final String? platform;
 
   @JsonKey(name: r'storeUrl', required: false, includeIfNull: false)
   final String? storeUrl;
+
+  @JsonKey(name: r'updateRequired', required: false, includeIfNull: false)
+  final bool? updateRequired;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MobileAppConfigResponse &&
-          other.platform == platform &&
-          other.minimumSupportedVersion == minimumSupportedVersion &&
-          other.updateRequired == updateRequired &&
           other.maintenance == maintenance &&
           other.maintenanceMessage == maintenanceMessage &&
-          other.storeUrl == storeUrl;
+          other.minimumSupportedVersion == minimumSupportedVersion &&
+          other.platform == platform &&
+          other.storeUrl == storeUrl &&
+          other.updateRequired == updateRequired;
 
   @override
   int get hashCode =>
-      platform.hashCode +
-      minimumSupportedVersion.hashCode +
-      updateRequired.hashCode +
       maintenance.hashCode +
       maintenanceMessage.hashCode +
-      storeUrl.hashCode;
+      minimumSupportedVersion.hashCode +
+      platform.hashCode +
+      storeUrl.hashCode +
+      updateRequired.hashCode;
 
   factory MobileAppConfigResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileAppConfigResponseFromJson(json);

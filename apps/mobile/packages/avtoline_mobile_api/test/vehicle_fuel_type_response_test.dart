@@ -8,6 +8,11 @@ void main() {
   // TODO add properties to the entity
 
   group(VehicleFuelTypeResponse, () {
+    // List<String> dependentFields
+    test('to test the property `dependentFields`', () async {
+      // TODO
+    });
+
     // String id
     test('to test the property `id`', () async {
       // TODO
@@ -15,11 +20,6 @@ void main() {
 
     // String name
     test('to test the property `name`', () async {
-      // TODO
-    });
-
-    // List<String> dependentFields
-    test('to test the property `dependentFields`', () async {
       // TODO
     });
   });

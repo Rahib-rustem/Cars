@@ -18,28 +18,28 @@ part 'device_registration_response.g.dart';
 class DeviceRegistrationResponse {
   /// Returns a new [DeviceRegistrationResponse] instance.
   DeviceRegistrationResponse({
-    this.deviceId,
+    this.appVersion,
 
-    this.platform,
+    this.deviceId,
 
     this.locale,
 
-    this.appVersion,
+    this.platform,
 
     this.registeredAt,
   });
 
+  @JsonKey(name: r'appVersion', required: false, includeIfNull: false)
+  final String? appVersion;
+
   @JsonKey(name: r'deviceId', required: false, includeIfNull: false)
   final String? deviceId;
-
-  @JsonKey(name: r'platform', required: false, includeIfNull: false)
-  final String? platform;
 
   @JsonKey(name: r'locale', required: false, includeIfNull: false)
   final String? locale;
 
-  @JsonKey(name: r'appVersion', required: false, includeIfNull: false)
-  final String? appVersion;
+  @JsonKey(name: r'platform', required: false, includeIfNull: false)
+  final String? platform;
 
   @JsonKey(name: r'registeredAt', required: false, includeIfNull: false)
   final DateTime? registeredAt;
@@ -48,18 +48,18 @@ class DeviceRegistrationResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is DeviceRegistrationResponse &&
-          other.deviceId == deviceId &&
-          other.platform == platform &&
-          other.locale == locale &&
           other.appVersion == appVersion &&
+          other.deviceId == deviceId &&
+          other.locale == locale &&
+          other.platform == platform &&
           other.registeredAt == registeredAt;
 
   @override
   int get hashCode =>
-      deviceId.hashCode +
-      platform.hashCode +
-      locale.hashCode +
       appVersion.hashCode +
+      deviceId.hashCode +
+      locale.hashCode +
+      platform.hashCode +
       registeredAt.hashCode;
 
   factory DeviceRegistrationResponse.fromJson(Map<String, dynamic> json) =>

@@ -18,26 +18,50 @@ part 'auth_response.g.dart';
 class AuthResponse {
   /// Returns a new [AuthResponse] instance.
   AuthResponse({
-    this.token,
-
-    this.userId,
+    this.dealerId,
 
     this.email,
 
     this.firstName,
 
+    this.isSuperAdmin,
+
     this.lastName,
+
+    this.permissions,
 
     this.phone,
 
     this.role,
 
-    this.dealerId,
+    this.token,
 
-    this.isSuperAdmin,
-
-    this.permissions,
+    this.userId,
   });
+
+  @JsonKey(name: r'dealerId', required: false, includeIfNull: false)
+  final int? dealerId;
+
+  @JsonKey(name: r'email', required: false, includeIfNull: false)
+  final String? email;
+
+  @JsonKey(name: r'firstName', required: false, includeIfNull: false)
+  final String? firstName;
+
+  @JsonKey(name: r'isSuperAdmin', required: false, includeIfNull: false)
+  final bool? isSuperAdmin;
+
+  @JsonKey(name: r'lastName', required: false, includeIfNull: false)
+  final String? lastName;
+
+  @JsonKey(name: r'permissions', required: false, includeIfNull: false)
+  final List<String>? permissions;
+
+  @JsonKey(name: r'phone', required: false, includeIfNull: false)
+  final String? phone;
+
+  @JsonKey(name: r'role', required: false, includeIfNull: false)
+  final AuthResponseRoleEnum? role;
 
   @Deprecated('token has been deprecated')
   @JsonKey(name: r'token', required: false, includeIfNull: false)
@@ -46,57 +70,33 @@ class AuthResponse {
   @JsonKey(name: r'userId', required: false, includeIfNull: false)
   final int? userId;
 
-  @JsonKey(name: r'email', required: false, includeIfNull: false)
-  final String? email;
-
-  @JsonKey(name: r'firstName', required: false, includeIfNull: false)
-  final String? firstName;
-
-  @JsonKey(name: r'lastName', required: false, includeIfNull: false)
-  final String? lastName;
-
-  @JsonKey(name: r'phone', required: false, includeIfNull: false)
-  final String? phone;
-
-  @JsonKey(name: r'role', required: false, includeIfNull: false)
-  final AuthResponseRoleEnum? role;
-
-  @JsonKey(name: r'dealerId', required: false, includeIfNull: false)
-  final int? dealerId;
-
-  @JsonKey(name: r'isSuperAdmin', required: false, includeIfNull: false)
-  final bool? isSuperAdmin;
-
-  @JsonKey(name: r'permissions', required: false, includeIfNull: false)
-  final List<String>? permissions;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is AuthResponse &&
-          other.token == token &&
-          other.userId == userId &&
+          other.dealerId == dealerId &&
           other.email == email &&
           other.firstName == firstName &&
+          other.isSuperAdmin == isSuperAdmin &&
           other.lastName == lastName &&
+          other.permissions == permissions &&
           other.phone == phone &&
           other.role == role &&
-          other.dealerId == dealerId &&
-          other.isSuperAdmin == isSuperAdmin &&
-          other.permissions == permissions;
+          other.token == token &&
+          other.userId == userId;
 
   @override
   int get hashCode =>
-      token.hashCode +
-      userId.hashCode +
+      dealerId.hashCode +
       email.hashCode +
       firstName.hashCode +
+      isSuperAdmin.hashCode +
       lastName.hashCode +
+      permissions.hashCode +
       phone.hashCode +
       role.hashCode +
-      dealerId.hashCode +
-      isSuperAdmin.hashCode +
-      permissions.hashCode;
+      token.hashCode +
+      userId.hashCode;
 
   factory AuthResponse.fromJson(Map<String, dynamic> json) =>
       _$AuthResponseFromJson(json);

@@ -7,6 +7,8 @@ part of 'mobile_dealer_summary_page_response.dart';
 // **************************************************************************
 
 abstract class _$MobileDealerSummaryPageResponseCWProxy {
+  MobileDealerSummaryPageResponse hasNextPage(bool? hasNextPage);
+
   MobileDealerSummaryPageResponse items(
     List<MobileDealerSummaryResponse>? items,
   );
@@ -19,8 +21,6 @@ abstract class _$MobileDealerSummaryPageResponseCWProxy {
 
   MobileDealerSummaryPageResponse totalPages(int? totalPages);
 
-  MobileDealerSummaryPageResponse hasNextPage(bool? hasNextPage);
-
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileDealerSummaryPageResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -28,12 +28,12 @@ abstract class _$MobileDealerSummaryPageResponseCWProxy {
   /// MobileDealerSummaryPageResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileDealerSummaryPageResponse call({
+    bool? hasNextPage,
     List<MobileDealerSummaryResponse>? items,
     int? page,
     int? size,
     int? totalItems,
     int? totalPages,
-    bool? hasNextPage,
   });
 }
 
@@ -43,6 +43,10 @@ class _$MobileDealerSummaryPageResponseCWProxyImpl
   const _$MobileDealerSummaryPageResponseCWProxyImpl(this._value);
 
   final MobileDealerSummaryPageResponse _value;
+
+  @override
+  MobileDealerSummaryPageResponse hasNextPage(bool? hasNextPage) =>
+      this(hasNextPage: hasNextPage);
 
   @override
   MobileDealerSummaryPageResponse items(
@@ -64,10 +68,6 @@ class _$MobileDealerSummaryPageResponseCWProxyImpl
       this(totalPages: totalPages);
 
   @override
-  MobileDealerSummaryPageResponse hasNextPage(bool? hasNextPage) =>
-      this(hasNextPage: hasNextPage);
-
-  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileDealerSummaryPageResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -75,14 +75,18 @@ class _$MobileDealerSummaryPageResponseCWProxyImpl
   /// MobileDealerSummaryPageResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileDealerSummaryPageResponse call({
+    Object? hasNextPage = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
     Object? page = const $CopyWithPlaceholder(),
     Object? size = const $CopyWithPlaceholder(),
     Object? totalItems = const $CopyWithPlaceholder(),
     Object? totalPages = const $CopyWithPlaceholder(),
-    Object? hasNextPage = const $CopyWithPlaceholder(),
   }) {
     return MobileDealerSummaryPageResponse(
+      hasNextPage: hasNextPage == const $CopyWithPlaceholder()
+          ? _value.hasNextPage
+          // ignore: cast_nullable_to_non_nullable
+          : hasNextPage as bool?,
       items: items == const $CopyWithPlaceholder()
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
@@ -103,10 +107,6 @@ class _$MobileDealerSummaryPageResponseCWProxyImpl
           ? _value.totalPages
           // ignore: cast_nullable_to_non_nullable
           : totalPages as int?,
-      hasNextPage: hasNextPage == const $CopyWithPlaceholder()
-          ? _value.hasNextPage
-          // ignore: cast_nullable_to_non_nullable
-          : hasNextPage as bool?,
     );
   }
 }
@@ -127,6 +127,7 @@ MobileDealerSummaryPageResponse _$MobileDealerSummaryPageResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('MobileDealerSummaryPageResponse', json, ($checkedConvert) {
   final val = MobileDealerSummaryPageResponse(
+    hasNextPage: $checkedConvert('hasNextPage', (v) => v as bool?),
     items: $checkedConvert(
       'items',
       (v) => (v as List<dynamic>?)
@@ -140,7 +141,6 @@ MobileDealerSummaryPageResponse _$MobileDealerSummaryPageResponseFromJson(
     size: $checkedConvert('size', (v) => (v as num?)?.toInt()),
     totalItems: $checkedConvert('totalItems', (v) => (v as num?)?.toInt()),
     totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
-    hasNextPage: $checkedConvert('hasNextPage', (v) => v as bool?),
   );
   return val;
 });
@@ -148,10 +148,10 @@ MobileDealerSummaryPageResponse _$MobileDealerSummaryPageResponseFromJson(
 Map<String, dynamic> _$MobileDealerSummaryPageResponseToJson(
   MobileDealerSummaryPageResponse instance,
 ) => <String, dynamic>{
+  'hasNextPage': ?instance.hasNextPage,
   'items': ?instance.items?.map((e) => e.toJson()).toList(),
   'page': ?instance.page,
   'size': ?instance.size,
   'totalItems': ?instance.totalItems,
   'totalPages': ?instance.totalPages,
-  'hasNextPage': ?instance.hasNextPage,
 };

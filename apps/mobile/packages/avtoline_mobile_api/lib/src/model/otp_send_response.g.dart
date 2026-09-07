@@ -7,9 +7,9 @@ part of 'otp_send_response.dart';
 // **************************************************************************
 
 abstract class _$OtpSendResponseCWProxy {
-  OtpSendResponse message(String? message);
-
   OtpSendResponse code(String? code);
+
+  OtpSendResponse message(String? message);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OtpSendResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -17,7 +17,7 @@ abstract class _$OtpSendResponseCWProxy {
   /// ```dart
   /// OtpSendResponse(...).copyWith(id: 12, name: "My name")
   /// ````
-  OtpSendResponse call({String? message, String? code});
+  OtpSendResponse call({String? code, String? message});
 }
 
 /// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfOtpSendResponse.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfOtpSendResponse.copyWith.fieldName(...)`
@@ -27,10 +27,10 @@ class _$OtpSendResponseCWProxyImpl implements _$OtpSendResponseCWProxy {
   final OtpSendResponse _value;
 
   @override
-  OtpSendResponse message(String? message) => this(message: message);
+  OtpSendResponse code(String? code) => this(code: code);
 
   @override
-  OtpSendResponse code(String? code) => this(code: code);
+  OtpSendResponse message(String? message) => this(message: message);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OtpSendResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -40,18 +40,18 @@ class _$OtpSendResponseCWProxyImpl implements _$OtpSendResponseCWProxy {
   /// OtpSendResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   OtpSendResponse call({
-    Object? message = const $CopyWithPlaceholder(),
     Object? code = const $CopyWithPlaceholder(),
+    Object? message = const $CopyWithPlaceholder(),
   }) {
     return OtpSendResponse(
-      message: message == const $CopyWithPlaceholder()
-          ? _value.message
-          // ignore: cast_nullable_to_non_nullable
-          : message as String?,
       code: code == const $CopyWithPlaceholder()
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
           : code as String?,
+      message: message == const $CopyWithPlaceholder()
+          ? _value.message
+          // ignore: cast_nullable_to_non_nullable
+          : message as String?,
     );
   }
 }
@@ -69,11 +69,11 @@ extension $OtpSendResponseCopyWith on OtpSendResponse {
 OtpSendResponse _$OtpSendResponseFromJson(Map<String, dynamic> json) =>
     $checkedCreate('OtpSendResponse', json, ($checkedConvert) {
       final val = OtpSendResponse(
-        message: $checkedConvert('message', (v) => v as String?),
         code: $checkedConvert('code', (v) => v as String?),
+        message: $checkedConvert('message', (v) => v as String?),
       );
       return val;
     });
 
 Map<String, dynamic> _$OtpSendResponseToJson(OtpSendResponse instance) =>
-    <String, dynamic>{'message': ?instance.message, 'code': ?instance.code};
+    <String, dynamic>{'code': ?instance.code, 'message': ?instance.message};

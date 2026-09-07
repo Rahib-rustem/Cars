@@ -8,6 +8,11 @@ void main() {
   // TODO add properties to the entity
 
   group(MobileInquiryPageResponse, () {
+    // bool hasNextPage
+    test('to test the property `hasNextPage`', () async {
+      // TODO
+    });
+
     // List<InquiryResponse> items
     test('to test the property `items`', () async {
       // TODO
@@ -30,11 +35,6 @@ void main() {
 
     // int totalPages
     test('to test the property `totalPages`', () async {
-      // TODO
-    });
-
-    // bool hasNextPage
-    test('to test the property `hasNextPage`', () async {
       // TODO
     });
   });

@@ -17,23 +17,23 @@ void main() {
       // TODO
     });
 
-    // List<int> years
-    test('to test the property `years`', () async {
-      // TODO
-    });
-
     // List<int> engineVolumes
     test('to test the property `engineVolumes`', () async {
       // TODO
     });
 
-    // List<VehicleFuelTypeResponse> fuelTypes
-    test('to test the property `fuelTypes`', () async {
+    // List<VehicleOptionResponse> extras
+    test('to test the property `extras`', () async {
       // TODO
     });
 
-    // List<VehicleOptionResponse> transmissions
-    test('to test the property `transmissions`', () async {
+    // String fetchedAt
+    test('to test the property `fetchedAt`', () async {
+      // TODO
+    });
+
+    // List<VehicleFuelTypeResponse> fuelTypes
+    test('to test the property `fuelTypes`', () async {
       // TODO
     });
 
@@ -47,11 +47,6 @@ void main() {
       // TODO
     });
 
-    // List<VehicleOptionResponse> extras
-    test('to test the property `extras`', () async {
-      // TODO
-    });
-
     // List<VehicleOptionResponse> seats
     test('to test the property `seats`', () async {
       // TODO
@@ -62,8 +57,13 @@ void main() {
       // TODO
     });
 
-    // String fetchedAt
-    test('to test the property `fetchedAt`', () async {
+    // List<VehicleOptionResponse> transmissions
+    test('to test the property `transmissions`', () async {
+      // TODO
+    });
+
+    // List<int> years
+    test('to test the property `years`', () async {
       // TODO
     });
   });

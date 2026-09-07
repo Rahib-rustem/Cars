@@ -17,7 +17,10 @@ part 'sort_object.g.dart';
 )
 class SortObject {
   /// Returns a new [SortObject] instance.
-  SortObject({this.sorted, this.unsorted, this.empty});
+  SortObject({this.empty, this.sorted, this.unsorted});
+
+  @JsonKey(name: r'empty', required: false, includeIfNull: false)
+  final bool? empty;
 
   @JsonKey(name: r'sorted', required: false, includeIfNull: false)
   final bool? sorted;
@@ -25,19 +28,16 @@ class SortObject {
   @JsonKey(name: r'unsorted', required: false, includeIfNull: false)
   final bool? unsorted;
 
-  @JsonKey(name: r'empty', required: false, includeIfNull: false)
-  final bool? empty;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is SortObject &&
+          other.empty == empty &&
           other.sorted == sorted &&
-          other.unsorted == unsorted &&
-          other.empty == empty;
+          other.unsorted == unsorted;
 
   @override
-  int get hashCode => sorted.hashCode + unsorted.hashCode + empty.hashCode;
+  int get hashCode => empty.hashCode + sorted.hashCode + unsorted.hashCode;
 
   factory SortObject.fromJson(Map<String, dynamic> json) =>
       _$SortObjectFromJson(json);

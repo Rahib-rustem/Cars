@@ -17,23 +17,23 @@ part 'confirm_upload_request.g.dart';
 )
 class ConfirmUploadRequest {
   /// Returns a new [ConfirmUploadRequest] instance.
-  ConfirmUploadRequest({required this.publicUrl, required this.mediaType});
-
-  @JsonKey(name: r'publicUrl', required: true, includeIfNull: false)
-  final String publicUrl;
+  ConfirmUploadRequest({required this.mediaType, required this.publicUrl});
 
   @JsonKey(name: r'mediaType', required: true, includeIfNull: false)
   final String mediaType;
+
+  @JsonKey(name: r'publicUrl', required: true, includeIfNull: false)
+  final String publicUrl;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ConfirmUploadRequest &&
-          other.publicUrl == publicUrl &&
-          other.mediaType == mediaType;
+          other.mediaType == mediaType &&
+          other.publicUrl == publicUrl;
 
   @override
-  int get hashCode => publicUrl.hashCode + mediaType.hashCode;
+  int get hashCode => mediaType.hashCode + publicUrl.hashCode;
 
   factory ConfirmUploadRequest.fromJson(Map<String, dynamic> json) =>
       _$ConfirmUploadRequestFromJson(json);

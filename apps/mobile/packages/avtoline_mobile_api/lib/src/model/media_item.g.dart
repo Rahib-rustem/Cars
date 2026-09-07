@@ -7,19 +7,19 @@ part of 'media_item.dart';
 // **************************************************************************
 
 abstract class _$MediaItemCWProxy {
-  MediaItem id(int? id);
-
-  MediaItem url(String? url);
-
-  MediaItem mediaType(MediaItemMediaTypeEnum? mediaType);
-
   MediaItem displayOrder(int? displayOrder);
-
-  MediaItem width(int? width);
 
   MediaItem height(int? height);
 
+  MediaItem id(int? id);
+
+  MediaItem mediaType(MediaItemMediaTypeEnum? mediaType);
+
   MediaItem primary(bool? primary);
+
+  MediaItem url(String? url);
+
+  MediaItem width(int? width);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MediaItem(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -28,13 +28,13 @@ abstract class _$MediaItemCWProxy {
   /// MediaItem(...).copyWith(id: 12, name: "My name")
   /// ````
   MediaItem call({
-    int? id,
-    String? url,
-    MediaItemMediaTypeEnum? mediaType,
     int? displayOrder,
-    int? width,
     int? height,
+    int? id,
+    MediaItemMediaTypeEnum? mediaType,
     bool? primary,
+    String? url,
+    int? width,
   });
 }
 
@@ -45,26 +45,26 @@ class _$MediaItemCWProxyImpl implements _$MediaItemCWProxy {
   final MediaItem _value;
 
   @override
-  MediaItem id(int? id) => this(id: id);
+  MediaItem displayOrder(int? displayOrder) => this(displayOrder: displayOrder);
 
   @override
-  MediaItem url(String? url) => this(url: url);
+  MediaItem height(int? height) => this(height: height);
+
+  @override
+  MediaItem id(int? id) => this(id: id);
 
   @override
   MediaItem mediaType(MediaItemMediaTypeEnum? mediaType) =>
       this(mediaType: mediaType);
 
   @override
-  MediaItem displayOrder(int? displayOrder) => this(displayOrder: displayOrder);
+  MediaItem primary(bool? primary) => this(primary: primary);
+
+  @override
+  MediaItem url(String? url) => this(url: url);
 
   @override
   MediaItem width(int? width) => this(width: width);
-
-  @override
-  MediaItem height(int? height) => this(height: height);
-
-  @override
-  MediaItem primary(bool? primary) => this(primary: primary);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MediaItem(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -74,43 +74,43 @@ class _$MediaItemCWProxyImpl implements _$MediaItemCWProxy {
   /// MediaItem(...).copyWith(id: 12, name: "My name")
   /// ````
   MediaItem call({
-    Object? id = const $CopyWithPlaceholder(),
-    Object? url = const $CopyWithPlaceholder(),
-    Object? mediaType = const $CopyWithPlaceholder(),
     Object? displayOrder = const $CopyWithPlaceholder(),
-    Object? width = const $CopyWithPlaceholder(),
     Object? height = const $CopyWithPlaceholder(),
+    Object? id = const $CopyWithPlaceholder(),
+    Object? mediaType = const $CopyWithPlaceholder(),
     Object? primary = const $CopyWithPlaceholder(),
+    Object? url = const $CopyWithPlaceholder(),
+    Object? width = const $CopyWithPlaceholder(),
   }) {
     return MediaItem(
-      id: id == const $CopyWithPlaceholder()
-          ? _value.id
-          // ignore: cast_nullable_to_non_nullable
-          : id as int?,
-      url: url == const $CopyWithPlaceholder()
-          ? _value.url
-          // ignore: cast_nullable_to_non_nullable
-          : url as String?,
-      mediaType: mediaType == const $CopyWithPlaceholder()
-          ? _value.mediaType
-          // ignore: cast_nullable_to_non_nullable
-          : mediaType as MediaItemMediaTypeEnum?,
       displayOrder: displayOrder == const $CopyWithPlaceholder()
           ? _value.displayOrder
           // ignore: cast_nullable_to_non_nullable
           : displayOrder as int?,
-      width: width == const $CopyWithPlaceholder()
-          ? _value.width
-          // ignore: cast_nullable_to_non_nullable
-          : width as int?,
       height: height == const $CopyWithPlaceholder()
           ? _value.height
           // ignore: cast_nullable_to_non_nullable
           : height as int?,
+      id: id == const $CopyWithPlaceholder()
+          ? _value.id
+          // ignore: cast_nullable_to_non_nullable
+          : id as int?,
+      mediaType: mediaType == const $CopyWithPlaceholder()
+          ? _value.mediaType
+          // ignore: cast_nullable_to_non_nullable
+          : mediaType as MediaItemMediaTypeEnum?,
       primary: primary == const $CopyWithPlaceholder()
           ? _value.primary
           // ignore: cast_nullable_to_non_nullable
           : primary as bool?,
+      url: url == const $CopyWithPlaceholder()
+          ? _value.url
+          // ignore: cast_nullable_to_non_nullable
+          : url as String?,
+      width: width == const $CopyWithPlaceholder()
+          ? _value.width
+          // ignore: cast_nullable_to_non_nullable
+          : width as int?,
     );
   }
 }
@@ -128,31 +128,31 @@ extension $MediaItemCopyWith on MediaItem {
 MediaItem _$MediaItemFromJson(Map<String, dynamic> json) =>
     $checkedCreate('MediaItem', json, ($checkedConvert) {
       final val = MediaItem(
-        id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
-        url: $checkedConvert('url', (v) => v as String?),
-        mediaType: $checkedConvert(
-          'mediaType',
-          (v) => $enumDecodeNullable(_$MediaItemMediaTypeEnumEnumMap, v),
-        ),
         displayOrder: $checkedConvert(
           'displayOrder',
           (v) => (v as num?)?.toInt(),
         ),
-        width: $checkedConvert('width', (v) => (v as num?)?.toInt()),
         height: $checkedConvert('height', (v) => (v as num?)?.toInt()),
+        id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
+        mediaType: $checkedConvert(
+          'mediaType',
+          (v) => $enumDecodeNullable(_$MediaItemMediaTypeEnumEnumMap, v),
+        ),
         primary: $checkedConvert('primary', (v) => v as bool?),
+        url: $checkedConvert('url', (v) => v as String?),
+        width: $checkedConvert('width', (v) => (v as num?)?.toInt()),
       );
       return val;
     });
 
 Map<String, dynamic> _$MediaItemToJson(MediaItem instance) => <String, dynamic>{
-  'id': ?instance.id,
-  'url': ?instance.url,
-  'mediaType': ?_$MediaItemMediaTypeEnumEnumMap[instance.mediaType],
   'displayOrder': ?instance.displayOrder,
-  'width': ?instance.width,
   'height': ?instance.height,
+  'id': ?instance.id,
+  'mediaType': ?_$MediaItemMediaTypeEnumEnumMap[instance.mediaType],
   'primary': ?instance.primary,
+  'url': ?instance.url,
+  'width': ?instance.width,
 };
 
 const _$MediaItemMediaTypeEnumEnumMap = {

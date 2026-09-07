@@ -7,6 +7,11 @@ void main() {
   // TODO add properties to the entity
 
   group(ImageDimension, () {
+    // int height
+    test('to test the property `height`', () async {
+      // TODO
+    });
+
     // String url
     test('to test the property `url`', () async {
       // TODO
@@ -14,11 +19,6 @@ void main() {
 
     // int width
     test('to test the property `width`', () async {
-      // TODO
-    });
-
-    // int height
-    test('to test the property `height`', () async {
       // TODO
     });
   });

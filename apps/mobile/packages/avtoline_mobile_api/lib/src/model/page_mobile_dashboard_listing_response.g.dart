@@ -7,29 +7,29 @@ part of 'page_mobile_dashboard_listing_response.dart';
 // **************************************************************************
 
 abstract class _$PageMobileDashboardListingResponseCWProxy {
-  PageMobileDashboardListingResponse totalElements(int? totalElements);
+  PageMobileDashboardListingResponse content(
+    List<MobileDashboardListingResponse>? content,
+  );
 
-  PageMobileDashboardListingResponse totalPages(int? totalPages);
-
-  PageMobileDashboardListingResponse pageable(PageableObject? pageable);
-
-  PageMobileDashboardListingResponse numberOfElements(int? numberOfElements);
+  PageMobileDashboardListingResponse empty(bool? empty);
 
   PageMobileDashboardListingResponse first(bool? first);
 
   PageMobileDashboardListingResponse last(bool? last);
 
-  PageMobileDashboardListingResponse size(int? size);
-
-  PageMobileDashboardListingResponse content(
-    List<MobileDashboardListingResponse>? content,
-  );
-
   PageMobileDashboardListingResponse number(int? number);
+
+  PageMobileDashboardListingResponse numberOfElements(int? numberOfElements);
+
+  PageMobileDashboardListingResponse pageable(PageableObject? pageable);
+
+  PageMobileDashboardListingResponse size(int? size);
 
   PageMobileDashboardListingResponse sort(SortObject? sort);
 
-  PageMobileDashboardListingResponse empty(bool? empty);
+  PageMobileDashboardListingResponse totalElements(int? totalElements);
+
+  PageMobileDashboardListingResponse totalPages(int? totalPages);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PageMobileDashboardListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -38,17 +38,17 @@ abstract class _$PageMobileDashboardListingResponseCWProxy {
   /// PageMobileDashboardListingResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageMobileDashboardListingResponse call({
-    int? totalElements,
-    int? totalPages,
-    PageableObject? pageable,
-    int? numberOfElements,
+    List<MobileDashboardListingResponse>? content,
+    bool? empty,
     bool? first,
     bool? last,
-    int? size,
-    List<MobileDashboardListingResponse>? content,
     int? number,
+    int? numberOfElements,
+    PageableObject? pageable,
+    int? size,
     SortObject? sort,
-    bool? empty,
+    int? totalElements,
+    int? totalPages,
   });
 }
 
@@ -60,20 +60,12 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
   final PageMobileDashboardListingResponse _value;
 
   @override
-  PageMobileDashboardListingResponse totalElements(int? totalElements) =>
-      this(totalElements: totalElements);
+  PageMobileDashboardListingResponse content(
+    List<MobileDashboardListingResponse>? content,
+  ) => this(content: content);
 
   @override
-  PageMobileDashboardListingResponse totalPages(int? totalPages) =>
-      this(totalPages: totalPages);
-
-  @override
-  PageMobileDashboardListingResponse pageable(PageableObject? pageable) =>
-      this(pageable: pageable);
-
-  @override
-  PageMobileDashboardListingResponse numberOfElements(int? numberOfElements) =>
-      this(numberOfElements: numberOfElements);
+  PageMobileDashboardListingResponse empty(bool? empty) => this(empty: empty);
 
   @override
   PageMobileDashboardListingResponse first(bool? first) => this(first: first);
@@ -82,22 +74,30 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
   PageMobileDashboardListingResponse last(bool? last) => this(last: last);
 
   @override
-  PageMobileDashboardListingResponse size(int? size) => this(size: size);
-
-  @override
-  PageMobileDashboardListingResponse content(
-    List<MobileDashboardListingResponse>? content,
-  ) => this(content: content);
-
-  @override
   PageMobileDashboardListingResponse number(int? number) =>
       this(number: number);
+
+  @override
+  PageMobileDashboardListingResponse numberOfElements(int? numberOfElements) =>
+      this(numberOfElements: numberOfElements);
+
+  @override
+  PageMobileDashboardListingResponse pageable(PageableObject? pageable) =>
+      this(pageable: pageable);
+
+  @override
+  PageMobileDashboardListingResponse size(int? size) => this(size: size);
 
   @override
   PageMobileDashboardListingResponse sort(SortObject? sort) => this(sort: sort);
 
   @override
-  PageMobileDashboardListingResponse empty(bool? empty) => this(empty: empty);
+  PageMobileDashboardListingResponse totalElements(int? totalElements) =>
+      this(totalElements: totalElements);
+
+  @override
+  PageMobileDashboardListingResponse totalPages(int? totalPages) =>
+      this(totalPages: totalPages);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PageMobileDashboardListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -107,35 +107,27 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
   /// PageMobileDashboardListingResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   PageMobileDashboardListingResponse call({
-    Object? totalElements = const $CopyWithPlaceholder(),
-    Object? totalPages = const $CopyWithPlaceholder(),
-    Object? pageable = const $CopyWithPlaceholder(),
-    Object? numberOfElements = const $CopyWithPlaceholder(),
+    Object? content = const $CopyWithPlaceholder(),
+    Object? empty = const $CopyWithPlaceholder(),
     Object? first = const $CopyWithPlaceholder(),
     Object? last = const $CopyWithPlaceholder(),
-    Object? size = const $CopyWithPlaceholder(),
-    Object? content = const $CopyWithPlaceholder(),
     Object? number = const $CopyWithPlaceholder(),
+    Object? numberOfElements = const $CopyWithPlaceholder(),
+    Object? pageable = const $CopyWithPlaceholder(),
+    Object? size = const $CopyWithPlaceholder(),
     Object? sort = const $CopyWithPlaceholder(),
-    Object? empty = const $CopyWithPlaceholder(),
+    Object? totalElements = const $CopyWithPlaceholder(),
+    Object? totalPages = const $CopyWithPlaceholder(),
   }) {
     return PageMobileDashboardListingResponse(
-      totalElements: totalElements == const $CopyWithPlaceholder()
-          ? _value.totalElements
+      content: content == const $CopyWithPlaceholder()
+          ? _value.content
           // ignore: cast_nullable_to_non_nullable
-          : totalElements as int?,
-      totalPages: totalPages == const $CopyWithPlaceholder()
-          ? _value.totalPages
+          : content as List<MobileDashboardListingResponse>?,
+      empty: empty == const $CopyWithPlaceholder()
+          ? _value.empty
           // ignore: cast_nullable_to_non_nullable
-          : totalPages as int?,
-      pageable: pageable == const $CopyWithPlaceholder()
-          ? _value.pageable
-          // ignore: cast_nullable_to_non_nullable
-          : pageable as PageableObject?,
-      numberOfElements: numberOfElements == const $CopyWithPlaceholder()
-          ? _value.numberOfElements
-          // ignore: cast_nullable_to_non_nullable
-          : numberOfElements as int?,
+          : empty as bool?,
       first: first == const $CopyWithPlaceholder()
           ? _value.first
           // ignore: cast_nullable_to_non_nullable
@@ -144,26 +136,34 @@ class _$PageMobileDashboardListingResponseCWProxyImpl
           ? _value.last
           // ignore: cast_nullable_to_non_nullable
           : last as bool?,
-      size: size == const $CopyWithPlaceholder()
-          ? _value.size
-          // ignore: cast_nullable_to_non_nullable
-          : size as int?,
-      content: content == const $CopyWithPlaceholder()
-          ? _value.content
-          // ignore: cast_nullable_to_non_nullable
-          : content as List<MobileDashboardListingResponse>?,
       number: number == const $CopyWithPlaceholder()
           ? _value.number
           // ignore: cast_nullable_to_non_nullable
           : number as int?,
+      numberOfElements: numberOfElements == const $CopyWithPlaceholder()
+          ? _value.numberOfElements
+          // ignore: cast_nullable_to_non_nullable
+          : numberOfElements as int?,
+      pageable: pageable == const $CopyWithPlaceholder()
+          ? _value.pageable
+          // ignore: cast_nullable_to_non_nullable
+          : pageable as PageableObject?,
+      size: size == const $CopyWithPlaceholder()
+          ? _value.size
+          // ignore: cast_nullable_to_non_nullable
+          : size as int?,
       sort: sort == const $CopyWithPlaceholder()
           ? _value.sort
           // ignore: cast_nullable_to_non_nullable
           : sort as SortObject?,
-      empty: empty == const $CopyWithPlaceholder()
-          ? _value.empty
+      totalElements: totalElements == const $CopyWithPlaceholder()
+          ? _value.totalElements
           // ignore: cast_nullable_to_non_nullable
-          : empty as bool?,
+          : totalElements as int?,
+      totalPages: totalPages == const $CopyWithPlaceholder()
+          ? _value.totalPages
+          // ignore: cast_nullable_to_non_nullable
+          : totalPages as int?,
     );
   }
 }
@@ -186,23 +186,6 @@ PageMobileDashboardListingResponse _$PageMobileDashboardListingResponseFromJson(
   $checkedConvert,
 ) {
   final val = PageMobileDashboardListingResponse(
-    totalElements: $checkedConvert(
-      'totalElements',
-      (v) => (v as num?)?.toInt(),
-    ),
-    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
-    pageable: $checkedConvert(
-      'pageable',
-      (v) =>
-          v == null ? null : PageableObject.fromJson(v as Map<String, dynamic>),
-    ),
-    numberOfElements: $checkedConvert(
-      'numberOfElements',
-      (v) => (v as num?)?.toInt(),
-    ),
-    first: $checkedConvert('first', (v) => v as bool?),
-    last: $checkedConvert('last', (v) => v as bool?),
-    size: $checkedConvert('size', (v) => (v as num?)?.toInt()),
     content: $checkedConvert(
       'content',
       (v) => (v as List<dynamic>?)
@@ -213,12 +196,29 @@ PageMobileDashboardListingResponse _$PageMobileDashboardListingResponseFromJson(
           )
           .toList(),
     ),
+    empty: $checkedConvert('empty', (v) => v as bool?),
+    first: $checkedConvert('first', (v) => v as bool?),
+    last: $checkedConvert('last', (v) => v as bool?),
     number: $checkedConvert('number', (v) => (v as num?)?.toInt()),
+    numberOfElements: $checkedConvert(
+      'numberOfElements',
+      (v) => (v as num?)?.toInt(),
+    ),
+    pageable: $checkedConvert(
+      'pageable',
+      (v) =>
+          v == null ? null : PageableObject.fromJson(v as Map<String, dynamic>),
+    ),
+    size: $checkedConvert('size', (v) => (v as num?)?.toInt()),
     sort: $checkedConvert(
       'sort',
       (v) => v == null ? null : SortObject.fromJson(v as Map<String, dynamic>),
     ),
-    empty: $checkedConvert('empty', (v) => v as bool?),
+    totalElements: $checkedConvert(
+      'totalElements',
+      (v) => (v as num?)?.toInt(),
+    ),
+    totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
   );
   return val;
 });
@@ -226,15 +226,15 @@ PageMobileDashboardListingResponse _$PageMobileDashboardListingResponseFromJson(
 Map<String, dynamic> _$PageMobileDashboardListingResponseToJson(
   PageMobileDashboardListingResponse instance,
 ) => <String, dynamic>{
-  'totalElements': ?instance.totalElements,
-  'totalPages': ?instance.totalPages,
-  'pageable': ?instance.pageable?.toJson(),
-  'numberOfElements': ?instance.numberOfElements,
+  'content': ?instance.content?.map((e) => e.toJson()).toList(),
+  'empty': ?instance.empty,
   'first': ?instance.first,
   'last': ?instance.last,
-  'size': ?instance.size,
-  'content': ?instance.content?.map((e) => e.toJson()).toList(),
   'number': ?instance.number,
+  'numberOfElements': ?instance.numberOfElements,
+  'pageable': ?instance.pageable?.toJson(),
+  'size': ?instance.size,
   'sort': ?instance.sort?.toJson(),
-  'empty': ?instance.empty,
+  'totalElements': ?instance.totalElements,
+  'totalPages': ?instance.totalPages,
 };

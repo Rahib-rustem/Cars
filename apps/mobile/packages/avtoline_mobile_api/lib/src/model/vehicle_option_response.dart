@@ -17,7 +17,10 @@ part 'vehicle_option_response.g.dart';
 )
 class VehicleOptionResponse {
   /// Returns a new [VehicleOptionResponse] instance.
-  VehicleOptionResponse({this.id, this.name, this.iconUrl});
+  VehicleOptionResponse({this.iconUrl, this.id, this.name});
+
+  @JsonKey(name: r'iconUrl', required: false, includeIfNull: false)
+  final String? iconUrl;
 
   @JsonKey(name: r'id', required: false, includeIfNull: false)
   final String? id;
@@ -25,19 +28,16 @@ class VehicleOptionResponse {
   @JsonKey(name: r'name', required: false, includeIfNull: false)
   final String? name;
 
-  @JsonKey(name: r'iconUrl', required: false, includeIfNull: false)
-  final String? iconUrl;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is VehicleOptionResponse &&
+          other.iconUrl == iconUrl &&
           other.id == id &&
-          other.name == name &&
-          other.iconUrl == iconUrl;
+          other.name == name;
 
   @override
-  int get hashCode => id.hashCode + name.hashCode + iconUrl.hashCode;
+  int get hashCode => iconUrl.hashCode + id.hashCode + name.hashCode;
 
   factory VehicleOptionResponse.fromJson(Map<String, dynamic> json) =>
       _$VehicleOptionResponseFromJson(json);

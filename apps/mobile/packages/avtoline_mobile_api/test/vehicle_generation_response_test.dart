@@ -18,8 +18,13 @@ void main() {
       // TODO
     });
 
-    // String yearsLabel
-    test('to test the property `yearsLabel`', () async {
+    // String photoUrl
+    test('to test the property `photoUrl`', () async {
+      // TODO
+    });
+
+    // String thumbnailUrl
+    test('to test the property `thumbnailUrl`', () async {
       // TODO
     });
 
@@ -33,13 +38,8 @@ void main() {
       // TODO
     });
 
-    // String photoUrl
-    test('to test the property `photoUrl`', () async {
-      // TODO
-    });
-
-    // String thumbnailUrl
-    test('to test the property `thumbnailUrl`', () async {
+    // String yearsLabel
+    test('to test the property `yearsLabel`', () async {
       // TODO
     });
   });

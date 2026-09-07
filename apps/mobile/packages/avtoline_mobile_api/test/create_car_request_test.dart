@@ -7,58 +7,13 @@ void main() {
   // TODO add properties to the entity
 
   group(CreateCarRequest, () {
-    // String make
-    test('to test the property `make`', () async {
+    // bool availableByOrder
+    test('to test the property `availableByOrder`', () async {
       // TODO
     });
 
-    // String model
-    test('to test the property `model`', () async {
-      // TODO
-    });
-
-    // int year
-    test('to test the property `year`', () async {
-      // TODO
-    });
-
-    // num price
-    test('to test the property `price`', () async {
-      // TODO
-    });
-
-    // String priceCurrency
-    test('to test the property `priceCurrency`', () async {
-      // TODO
-    });
-
-    // int mileage
-    test('to test the property `mileage`', () async {
-      // TODO
-    });
-
-    // String mileageUnit
-    test('to test the property `mileageUnit`', () async {
-      // TODO
-    });
-
-    // String color
-    test('to test the property `color`', () async {
-      // TODO
-    });
-
-    // String fuelType
-    test('to test the property `fuelType`', () async {
-      // TODO
-    });
-
-    // String transmission
-    test('to test the property `transmission`', () async {
-      // TODO
-    });
-
-    // String condition
-    test('to test the property `condition`', () async {
+    // bool barterPossible
+    test('to test the property `barterPossible`', () async {
       // TODO
     });
 
@@ -67,68 +22,18 @@ void main() {
       // TODO
     });
 
-    // int engineSize
-    test('to test the property `engineSize`', () async {
+    // String color
+    test('to test the property `color`', () async {
       // TODO
     });
 
-    // int horsepower
-    test('to test the property `horsepower`', () async {
+    // String condition
+    test('to test the property `condition`', () async {
       // TODO
     });
 
-    // int doors
-    test('to test the property `doors`', () async {
-      // TODO
-    });
-
-    // int seats
-    test('to test the property `seats`', () async {
-      // TODO
-    });
-
-    // String generationId
-    test('to test the property `generationId`', () async {
-      // TODO
-    });
-
-    // String modificationId
-    test('to test the property `modificationId`', () async {
-      // TODO
-    });
-
-    // String drivetrain
-    test('to test the property `drivetrain`', () async {
-      // TODO
-    });
-
-    // String marketId
-    test('to test the property `marketId`', () async {
-      // TODO
-    });
-
-    // List<String> extras
-    test('to test the property `extras`', () async {
-      // TODO
-    });
-
-    // String description
-    test('to test the property `description`', () async {
-      // TODO
-    });
-
-    // String vin
-    test('to test the property `vin`', () async {
-      // TODO
-    });
-
-    // String location
-    test('to test the property `location`', () async {
-      // TODO
-    });
-
-    // String country
-    test('to test the property `country`', () async {
+    // String contactEmail
+    test('to test the property `contactEmail`', () async {
       // TODO
     });
 
@@ -142,33 +47,8 @@ void main() {
       // TODO
     });
 
-    // String contactEmail
-    test('to test the property `contactEmail`', () async {
-      // TODO
-    });
-
-    // bool isOfficial
-    test('to test the property `isOfficial`', () async {
-      // TODO
-    });
-
-    // bool hasShowroom
-    test('to test the property `hasShowroom`', () async {
-      // TODO
-    });
-
-    // bool vinVerified
-    test('to test the property `vinVerified`', () async {
-      // TODO
-    });
-
-    // bool availableByOrder
-    test('to test the property `availableByOrder`', () async {
-      // TODO
-    });
-
-    // bool customsIncluded
-    test('to test the property `customsIncluded`', () async {
+    // String country
+    test('to test the property `country`', () async {
       // TODO
     });
 
@@ -182,18 +62,33 @@ void main() {
       // TODO
     });
 
-    // bool barterPossible
-    test('to test the property `barterPossible`', () async {
+    // bool customsIncluded
+    test('to test the property `customsIncluded`', () async {
       // TODO
     });
 
-    // bool hasHit
-    test('to test the property `hasHit`', () async {
+    // String description
+    test('to test the property `description`', () async {
       // TODO
     });
 
-    // bool painted
-    test('to test the property `painted`', () async {
+    // int doors
+    test('to test the property `doors`', () async {
+      // TODO
+    });
+
+    // String drivetrain
+    test('to test the property `drivetrain`', () async {
+      // TODO
+    });
+
+    // int engineSize
+    test('to test the property `engineSize`', () async {
+      // TODO
+    });
+
+    // List<String> extras
+    test('to test the property `extras`', () async {
       // TODO
     });
 
@@ -202,8 +97,103 @@ void main() {
       // TODO
     });
 
+    // String fuelType
+    test('to test the property `fuelType`', () async {
+      // TODO
+    });
+
+    // String generationId
+    test('to test the property `generationId`', () async {
+      // TODO
+    });
+
+    // bool hasHit
+    test('to test the property `hasHit`', () async {
+      // TODO
+    });
+
+    // bool hasShowroom
+    test('to test the property `hasShowroom`', () async {
+      // TODO
+    });
+
+    // int horsepower
+    test('to test the property `horsepower`', () async {
+      // TODO
+    });
+
+    // List<ImageDimension> imageDimensions
+    test('to test the property `imageDimensions`', () async {
+      // TODO
+    });
+
     // List<String> imageUrls
     test('to test the property `imageUrls`', () async {
+      // TODO
+    });
+
+    // bool isOfficial
+    test('to test the property `isOfficial`', () async {
+      // TODO
+    });
+
+    // String location
+    test('to test the property `location`', () async {
+      // TODO
+    });
+
+    // String make
+    test('to test the property `make`', () async {
+      // TODO
+    });
+
+    // String marketId
+    test('to test the property `marketId`', () async {
+      // TODO
+    });
+
+    // int mileage
+    test('to test the property `mileage`', () async {
+      // TODO
+    });
+
+    // String mileageUnit
+    test('to test the property `mileageUnit`', () async {
+      // TODO
+    });
+
+    // String model
+    test('to test the property `model`', () async {
+      // TODO
+    });
+
+    // String modificationId
+    test('to test the property `modificationId`', () async {
+      // TODO
+    });
+
+    // bool painted
+    test('to test the property `painted`', () async {
+      // TODO
+    });
+
+    // num price
+    test('to test the property `price`', () async {
+      // TODO
+    });
+
+    // String priceCurrency
+    test('to test the property `priceCurrency`', () async {
+      // TODO
+    });
+
+    // int seats
+    test('to test the property `seats`', () async {
+      // TODO
+    });
+
+    // String transmission
+    test('to test the property `transmission`', () async {
       // TODO
     });
 
@@ -212,8 +202,18 @@ void main() {
       // TODO
     });
 
-    // List<ImageDimension> imageDimensions
-    test('to test the property `imageDimensions`', () async {
+    // String vin
+    test('to test the property `vin`', () async {
+      // TODO
+    });
+
+    // bool vinVerified
+    test('to test the property `vinVerified`', () async {
+      // TODO
+    });
+
+    // int year
+    test('to test the property `year`', () async {
       // TODO
     });
   });

@@ -18,19 +18,25 @@ part 'register_device_request.g.dart';
 class RegisterDeviceRequest {
   /// Returns a new [RegisterDeviceRequest] instance.
   RegisterDeviceRequest({
+    required this.appVersion,
+
     required this.deviceId,
+
+    required this.locale,
 
     required this.platform,
 
     required this.pushToken,
-
-    required this.locale,
-
-    required this.appVersion,
   });
+
+  @JsonKey(name: r'appVersion', required: true, includeIfNull: false)
+  final String appVersion;
 
   @JsonKey(name: r'deviceId', required: true, includeIfNull: false)
   final String deviceId;
+
+  @JsonKey(name: r'locale', required: true, includeIfNull: false)
+  final String locale;
 
   @JsonKey(name: r'platform', required: true, includeIfNull: false)
   final String platform;
@@ -38,29 +44,23 @@ class RegisterDeviceRequest {
   @JsonKey(name: r'pushToken', required: true, includeIfNull: false)
   final String pushToken;
 
-  @JsonKey(name: r'locale', required: true, includeIfNull: false)
-  final String locale;
-
-  @JsonKey(name: r'appVersion', required: true, includeIfNull: false)
-  final String appVersion;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is RegisterDeviceRequest &&
+          other.appVersion == appVersion &&
           other.deviceId == deviceId &&
-          other.platform == platform &&
-          other.pushToken == pushToken &&
           other.locale == locale &&
-          other.appVersion == appVersion;
+          other.platform == platform &&
+          other.pushToken == pushToken;
 
   @override
   int get hashCode =>
+      appVersion.hashCode +
       deviceId.hashCode +
-      platform.hashCode +
-      pushToken.hashCode +
       locale.hashCode +
-      appVersion.hashCode;
+      platform.hashCode +
+      pushToken.hashCode;
 
   factory RegisterDeviceRequest.fromJson(Map<String, dynamic> json) =>
       _$RegisterDeviceRequestFromJson(json);
