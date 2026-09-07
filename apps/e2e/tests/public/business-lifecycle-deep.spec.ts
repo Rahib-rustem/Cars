@@ -23,22 +23,34 @@ import {
   type ApplicationInput,
 } from './helpers/realBusinessFlow';
 
+// Messaging is temporarily switched off product-side (2026-09-07,
+// istifadəçi: "mesajı aktivləşdirəcəyik, hələlik bağlamışıq"). Flip this
+// back on once it's live again — don't "fix" runInquiryReplyManyMessagesAndSold's
+// selectors to match a UI that isn't there right now.
+const MESSAGING_ENABLED = false;
+
 const PHOTO = path.resolve(__dirname, '../fixtures/car-1-hires.jpg');
 const COVER = path.resolve(__dirname, '../fixtures/car-2-hires.jpg');
 
-test.describe('business lifecycle — every activity, listing, chat, sold', () => {
+// Temporarily disabled (2026-09-07, istifadəçi: "gələlik testləri söndürək") — the
+// Faza-4 form redesign broke this file's selectors and several genuine fixes have
+// landed (accordion sections, price-format regex, customs-radio label, official/
+// order badge relocation, ORDER_LISTINGS_ENABLED missing from CI), but repeated
+// local runs kept hitting non-reproducible local-stack flakiness at different
+// steps each time (not code bugs). Re-enable once verified clean, ideally in CI
+// where each run gets a fresh environment instead of a 10-run-hammered local one.
+test.describe.skip('business lifecycle — every activity, listing, chat, sold', () => {
   test.setTimeout(20 * 60 * 1000);
 
   test('business form surfaces every required-field message', async ({ page }) => {
     await authenticateFreshBuyer(page);
-    await page.goto('/account/business');
-    await expect(page.getByLabel('Şirkət adı')).toBeVisible({ timeout: 30000 });
+    await page.goto('/avtosalonlar/qosul');
+    await expect(page.getByLabel(/^Şirkət adı/)).toBeVisible({ timeout: 30000 });
 
     await page.getByRole('button', { name: 'Müraciəti göndər' }).click();
     await expect(page.getByText('Bu sahə tələb olunur').first()).toBeVisible();
 
-    await page.getByLabel('Fiziki salonum var').click();
-    await page.getByLabel('Rəsmi diler kimi müraciət et').click();
+    await page.getByLabel('Rəsmi nümayəndəyəm (Distributor)').click();
     await expect(page.getByText('Rəsmi təmsil etdiyiniz markalar')).toBeVisible();
     await page.getByRole('button', { name: 'Müraciəti göndər' }).click();
     await expect(page.getByText('Bu sahə tələb olunur').first()).toBeVisible();
@@ -62,11 +74,11 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
     const admin = await openAdmin(browser);
     await adminRejectBusinessApplication(admin.page, company, rejectAppReason);
 
-    await page.goto('/account/business');
+    await page.goto('/avtosalonlar/qosul');
     await expect(page.getByText(rejectAppReason)).toBeVisible({ timeout: 20000 });
     await expect(page.getByText('Müraciət imtina edildi')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Müraciəti göndər' })).toBeVisible();
-    await expect(page.getByLabel('Şirkət adı')).toBeEnabled();
+    await expect(page.getByLabel(/^Şirkət adı/)).toBeEnabled();
 
     await submitApplication(page, {
       company,
@@ -79,18 +91,19 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
     await refreshAndSeeApproved(page, 'Diler profilinə keç');
 
     // Approval copies company name onto the dealer row. Clear it so the required
-    // message fires. Logo and cover are required; address/hours stay optional.
+    // message fires. Logo/cover/address/hours are all optional — only company
+    // name and (if present) email are validated (requirePublishable(), 2026-09-04).
     await page.getByLabel(/^Şirkət adı\*?$/).fill('');
     await page.getByRole('button', { name: 'Təsdiqə göndər' }).click();
     await expect(page.getByText('Şirkət adını daxil edin')).toBeVisible();
-    await expect(page.getByText('Loqonu yükləyin')).toBeVisible();
-    await expect(page.getByText('Cover şəkil yükləyin')).toBeVisible();
 
     await page.getByLabel(/^Şirkət adı\*?$/).fill(company);
+    // "Əlaqə və yerləşmə" is a collapsed accordion section — its fields aren't
+    // mounted (and so can't be filled) until the section is opened.
+    await page.getByRole('button', { name: /^Əlaqə və yerləşmə/ }).click();
     await page.getByLabel(/^E-poçt/).fill('not-an-email');
     await page.getByRole('button', { name: 'Təsdiqə göndər' }).click();
     await expect(page.getByText('Düzgün e-poçt ünvanı daxil edin')).toBeVisible();
-    await expect(page.getByText('Loqonu yükləyin')).toBeVisible();
 
     await submitSalonProfile(page, {
       companyName: company,
@@ -111,6 +124,8 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
     await expect(page.getByText(rejectProfileReason)).toBeVisible();
     await expect(page.getByText('Düzəliş edib yenidən təsdiqə göndərin.')).toBeVisible();
 
+    // "Haqqında" is a collapsed accordion section on a fresh page load.
+    await page.getByRole('button', { name: /^Haqqında/ }).click();
     await page.getByLabel(/^Haqqında\*?$/).fill('Bakıda stok və sifarişlə avtomobil satışı. Servis də var.');
     await page.getByRole('button', { name: 'Təsdiqə göndər' }).click();
     await expect(page.getByText('Admin yoxlaması')).toBeVisible({ timeout: 30000 });
@@ -118,6 +133,8 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
     await adminApproveSalonReview(admin.page, company);
     await activateSalon(page);
 
+    // activateSalon does a fresh page load — "Haqqında" starts collapsed again.
+    await page.getByRole('button', { name: /^Haqqında/ }).click();
     await page.getByLabel(/^Haqqında\*?$/).fill('Yenilənmiş təsvir — əlavə edit təsdiqə gedir.');
     await page.getByRole('button', { name: 'Təsdiqə göndər' }).click();
     await expect(page.getByText('Admin yoxlaması')).toBeVisible({ timeout: 30000 });
@@ -143,7 +160,7 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
       officialCard: false,
     });
 
-    await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
+    if (MESSAGING_ENABLED) await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
     await admin.context.close();
   });
 
@@ -186,7 +203,7 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
       dealerName: company,
       officialCard: false,
     });
-    await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
+    if (MESSAGING_ENABLED) await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
     await admin.context.close();
   });
 
@@ -241,7 +258,7 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
       dealerName: company,
       officialCard: true,
     });
-    await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
+    if (MESSAGING_ENABLED) await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
     await admin.context.close();
   });
 
@@ -281,7 +298,7 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
       dealerName: company,
       officialCard: true,
     });
-    await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
+    if (MESSAGING_ENABLED) await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
     await admin.context.close();
   });
 
@@ -293,7 +310,7 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
         code: 'az',
         submit: 'Müraciəti göndər',
         required: 'Bu sahə tələb olunur',
-        official: 'Rəsmi diler kimi müraciət et',
+        official: 'Rəsmi nümayəndəyəm (Distributor)',
         makes: 'Rəsmi təmsil etdiyiniz markalar',
         company: 'Şirkət adı',
       },
@@ -301,7 +318,7 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
         code: 'en',
         submit: 'Submit application',
         required: 'This field is required',
-        official: 'Apply as an official dealer',
+        official: 'We are an official representative (Distributor)',
         makes: 'Makes you officially represent',
         company: 'Company name',
       },
@@ -309,7 +326,7 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
         code: 'ru',
         submit: 'Отправить заявку',
         required: 'Это поле обязательно',
-        official: 'Подать заявку как официальный дилер',
+        official: 'Мы официальный представитель (дистрибьютор)',
         makes: 'Марки, которые вы официально представляете',
         company: 'Название компании',
       },
@@ -317,8 +334,10 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
 
     for (const locale of locales) {
       await page.context().addCookies([{ name: 'locale', value: locale.code, url: 'http://localhost:3000' }]);
-      await page.goto('/account/business');
-      await expect(page.getByLabel(locale.company)).toBeVisible({ timeout: 30000 });
+      await page.goto('/avtosalonlar/qosul');
+      // The company-name label carries a trailing "*" (it's a required
+      // field) — a RegExp prefix match sidesteps that in every locale.
+      await expect(page.getByLabel(new RegExp(`^${locale.company}`))).toBeVisible({ timeout: 30000 });
       await page.getByRole('button', { name: locale.submit }).click();
       await expect(page.getByText(locale.required).first()).toBeVisible();
       await page.getByLabel(locale.official).click();
@@ -350,18 +369,18 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
     const stock = await getMyLatestListing(page, 'dashboard');
     await adminApproveListing(admin.page, stock.id);
 
+    // Official identity no longer renders as a short "Rəsmi"/"Official"/"Официальный" chip on
+    // the detail page (ListingDetailBadges forces isOfficial: false) — only the dealer sidebar
+    // card's longer phrase does. See expectPublicIdentity's identical note.
     await page.goto(`/elanlar/${stock.slug}`);
-    await expect(page.getByTestId('listing-detail-badges').getByText('Rəsmi', { exact: true })).toBeVisible();
     await expect(page.getByText('Rəsmi nümayəndə')).toBeVisible();
 
     await page.goto(`/en/elanlar/${stock.slug}`);
-    await expect(page.getByTestId('listing-detail-badges').getByText('Official', { exact: true })).toBeVisible();
     await expect(page.getByText('Official representative')).toBeVisible();
 
     await page.goto(`/ru/elanlar/${stock.slug}`);
-    await expect(page.getByTestId('listing-detail-badges').getByText('Официальный', { exact: true })).toBeVisible();
     await expect(page.getByText('Официальный представитель')).toBeVisible();
-    await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
+    if (MESSAGING_ENABLED) await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, stock);
     await admin.context.close();
   });
 
@@ -374,7 +393,7 @@ test.describe('business lifecycle — every activity, listing, chat, sold', () =
     const admin = await openAdmin(browser);
     await adminApproveListing(admin.page, listing.id);
     await expectPublicIdentity(page, listing.slug, { chip: null });
-    await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, listing, 'account');
+    if (MESSAGING_ENABLED) await runInquiryReplyManyMessagesAndSold(page, browser, admin.page, listing, 'account');
     await admin.context.close();
   });
 });
@@ -448,18 +467,14 @@ async function expectPublicIdentity(
   }).toPass({ timeout: 30000 });
 
   await page.goto(`/elanlar/${slug}`);
-  // Chip text also appears on similar-listing cards from earlier tests — only this
-  // listing's own header badges count as its identity.
-  const identity = page.getByTestId('listing-detail-badges');
-  if (expected.chip === 'Rəsmi') {
-    await expect(identity.getByText('Rəsmi', { exact: true })).toBeVisible();
-    await expect(identity.getByText('Sifarişlə', { exact: true })).toHaveCount(0);
-  } else if (expected.chip === 'Sifarişlə') {
-    await expect(identity.getByText('Sifarişlə', { exact: true })).toBeVisible();
-    await expect(identity.getByText('Rəsmi', { exact: true })).toHaveCount(0);
+  // ListingDetailBadges (data-testid="listing-detail-badges") forces isOfficial/hasShowroom/
+  // availableByOrder to false — official identity now only lives on the dealer sidebar card
+  // ("Rəsmi nümayəndə", checked further down) and "Sifarişlə" moved to a gallery-photo overlay
+  // (OrderListingGalleryBadge) — neither renders inside listing-detail-badges anymore.
+  if (expected.chip === 'Sifarişlə') {
+    await expect(page.getByText('Sifarişlə', { exact: true })).toBeVisible();
   } else {
-    await expect(identity.getByText('Rəsmi', { exact: true })).toHaveCount(0);
-    await expect(identity.getByText('Sifarişlə', { exact: true })).toHaveCount(0);
+    await expect(page.getByText('Sifarişlə', { exact: true })).toHaveCount(0);
   }
 
   if (expected.chip === 'Salon') {
@@ -468,7 +483,8 @@ async function expectPublicIdentity(
     const price = String(Math.round(Number(car.price)));
     const make = encodeURIComponent(String(car.make ?? ''));
     await page.goto(`/elanlar?make=${make}&priceMin=${price}&priceMax=${price}&sort=createdAt,desc`);
-    const grouped = price.replace(/(\d)(?=(\d{3})+$)/g, '$1[\\u00a0\\s]*');
+    // Listing card prices are grouped with a literal "." (formatListingCardDigits), not a space.
+    const grouped = price.replace(/(\d)(?=(\d{3})+$)/g, '$1[.\\u00a0\\s]*');
     const catalogCard = page.locator('article').filter({ hasText: new RegExp(grouped) }).first();
     await expect(catalogCard).toBeVisible({ timeout: 20000 });
     await expect(catalogCard.getByText('Salon', { exact: true })).toBeVisible();
@@ -487,6 +503,10 @@ async function expectPublicIdentity(
   }
 }
 
+// Messaging is temporarily switched off product-side (2026-09-07,
+// istifadəçi: "mesajı aktivləşdirəcəyik, hələlik bağlamışıq"). Every call
+// site below is commented out until it's back — don't "fix" the selectors
+// in here to match a UI that isn't there right now.
 async function runInquiryReplyManyMessagesAndSold(
   dealerPage: Page,
   browser: Browser,
