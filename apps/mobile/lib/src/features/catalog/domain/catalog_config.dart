@@ -8,8 +8,8 @@ final class CatalogConfig {
   });
 
   const CatalogConfig.fallback()
-      : orderListingsEnabled = publicOrderListingsEnabled,
-        showroomProgramEnabled = publicShowroomProgramEnabled;
+    : orderListingsEnabled = publicOrderListingsEnabled,
+      showroomProgramEnabled = publicShowroomProgramEnabled;
 
   final bool orderListingsEnabled;
   final bool showroomProgramEnabled;

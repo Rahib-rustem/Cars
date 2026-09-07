@@ -73,44 +73,12 @@ void main() {
     );
   }
 
-  testWidgets(
-    'an anonymous caller sees a sign-in prompt instead of the grid',
-    (tester) async {
-      await pumpScreen(
-        tester,
-        repository: _FakeFavoritesRepository(
-          const Success(
-            CatalogPage(
-              items: [],
-              page: 0,
-              totalPages: 0,
-              totalItems: 0,
-              hasNextPage: false,
-            ),
-          ),
-        ),
-        authenticated: false,
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('Daxil ol'), findsOneWidget);
-    },
-  );
-
-  testWidgets(
-    'shows card-shaped skeleton placeholders while loading',
-    (tester) async {
-      final pending = Completer<Result<CatalogPage>>();
-      await pumpScreen(
-        tester,
-        repository: _StallingFavoritesRepository(pending),
-      );
-      await tester.pump();
-
-      expect(find.byType(CatalogSkeletonCard), findsWidgets);
-      expect(find.byType(CircularProgressIndicator), findsNothing);
-
-      pending.complete(
+  testWidgets('an anonymous caller sees a sign-in prompt instead of the grid', (
+    tester,
+  ) async {
+    await pumpScreen(
+      tester,
+      repository: _FakeFavoritesRepository(
         const Success(
           CatalogPage(
             items: [],
@@ -120,10 +88,37 @@ void main() {
             hasNextPage: false,
           ),
         ),
-      );
-      await tester.pumpAndSettle();
-    },
-  );
+      ),
+      authenticated: false,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Daxil ol'), findsOneWidget);
+  });
+
+  testWidgets('shows card-shaped skeleton placeholders while loading', (
+    tester,
+  ) async {
+    final pending = Completer<Result<CatalogPage>>();
+    await pumpScreen(tester, repository: _StallingFavoritesRepository(pending));
+    await tester.pump();
+
+    expect(find.byType(CatalogSkeletonCard), findsWidgets);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+
+    pending.complete(
+      const Success(
+        CatalogPage(
+          items: [],
+          page: 0,
+          totalPages: 0,
+          totalItems: 0,
+          hasNextPage: false,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  });
 
   testWidgets('shows an empty state with a link to the catalog', (
     tester,
@@ -157,35 +152,34 @@ void main() {
     expect(find.text('İnternet bağlantısı yoxdur'), findsOneWidget);
   });
 
-  testWidgets(
-    'renders favorited listings and navigates to the tapped one',
-    (tester) async {
-      const listing = CatalogListing(id: 5, make: 'Toyota', model: 'Camry');
-      await pumpScreen(
-        tester,
-        repository: _FakeFavoritesRepository(
-          const Success(
-            CatalogPage(
-              items: [listing],
-              page: 0,
-              totalPages: 1,
-              totalItems: 1,
-              hasNextPage: false,
-            ),
+  testWidgets('renders favorited listings and navigates to the tapped one', (
+    tester,
+  ) async {
+    const listing = CatalogListing(id: 5, make: 'Toyota', model: 'Camry');
+    await pumpScreen(
+      tester,
+      repository: _FakeFavoritesRepository(
+        const Success(
+          CatalogPage(
+            items: [listing],
+            page: 0,
+            totalPages: 1,
+            totalItems: 1,
+            hasNextPage: false,
           ),
-          favoriteIds: {5},
         ),
-      );
-      await tester.pumpAndSettle();
+        favoriteIds: {5},
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      expect(find.text('Toyota Camry'), findsOneWidget);
+    expect(find.text('Toyota Camry'), findsOneWidget);
 
-      await tester.tap(find.text('Toyota Camry'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Toyota Camry'));
+    await tester.pumpAndSettle();
 
-      expect(find.text('detail-stub'), findsOneWidget);
-    },
-  );
+    expect(find.text('detail-stub'), findsOneWidget);
+  });
 
   testWidgets(
     'unfavoriting a card removes it from the list immediately — the list '
@@ -237,8 +231,10 @@ final class _FakeFavoritesRepository implements FavoritesRepository {
   }) async => const Success(null);
 
   @override
-  Future<Result<CatalogPage>> getFavorites({int page = 0, int size = 20}) async =>
-      _result;
+  Future<Result<CatalogPage>> getFavorites({
+    int page = 0,
+    int size = 20,
+  }) async => _result;
 }
 
 final class _StallingFavoritesRepository implements FavoritesRepository {

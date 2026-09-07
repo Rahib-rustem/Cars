@@ -10,9 +10,11 @@ String formatListingPostedTime(AppLocalizations l10n, DateTime date) {
   final locale = l10n.localeName;
   final time = DateFormat.Hm(locale).format(local);
   final now = DateTime.now();
-  final daysAgo = DateTime(now.year, now.month, now.day)
-      .difference(DateTime(local.year, local.month, local.day))
-      .inDays;
+  final daysAgo = DateTime(
+    now.year,
+    now.month,
+    now.day,
+  ).difference(DateTime(local.year, local.month, local.day)).inDays;
 
   if (daysAgo == 0) return '${l10n.dateToday}, $time';
   if (daysAgo == 1) return '${l10n.dateYesterday}, $time';

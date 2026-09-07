@@ -13,10 +13,7 @@ void main() {
       String? submitted;
       await tester.pumpWidget(
         _app(
-          OtpPhoneForm(
-            loading: false,
-            onSubmit: (value) => submitted = value,
-          ),
+          OtpPhoneForm(loading: false, onSubmit: (value) => submitted = value),
         ),
       );
 

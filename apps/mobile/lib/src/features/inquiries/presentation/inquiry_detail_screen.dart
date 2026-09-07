@@ -82,7 +82,10 @@ class _InquiryDetailScreenState extends ConsumerState<InquiryDetailScreen> {
     }
     return Column(
       children: [
-        _InquiryHeader(thread: thread, phoneDialer: ref.read(phoneDialerProvider)),
+        _InquiryHeader(
+          thread: thread,
+          phoneDialer: ref.read(phoneDialerProvider),
+        ),
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.all(AppSpacing.md),
@@ -147,8 +150,9 @@ class _InquiryHeader extends StatelessWidget {
           children: [
             if (showListing)
               InkWell(
-                onTap: () =>
-                    CatalogDetailRoute(listingId: thread.listingId!).push(context),
+                onTap: () => CatalogDetailRoute(
+                  listingId: thread.listingId!,
+                ).push(context),
                 child: Row(
                   children: [
                     ClipRRect(
@@ -197,8 +201,9 @@ class _InquiryHeader extends StatelessWidget {
                     Expanded(
                       child: Text(
                         thread.contactName,
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(fontWeight: FontWeight.w600),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   if (showCall)

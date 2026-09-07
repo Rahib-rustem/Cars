@@ -107,11 +107,15 @@ class _CatalogConnectedRangeState extends State<CatalogConnectedRange> {
                   color: theme.colorScheme.surfaceContainerHighest,
                   border: Border(right: BorderSide(color: borderColor)),
                   borderRadius: const BorderRadius.horizontal(
-                    left: Radius.circular(CatalogFilterMetrics.borderRadius - 1),
+                    left: Radius.circular(
+                      CatalogFilterMetrics.borderRadius - 1,
+                    ),
                   ),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs,
+                  ),
                   child: Center(
                     child: Text(
                       widget.leadingLabel!,

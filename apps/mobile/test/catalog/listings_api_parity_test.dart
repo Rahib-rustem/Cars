@@ -101,15 +101,15 @@ void main() {
       publicShowroomProgramEnabled,
       flags['PUBLIC_SHOWROOM_PROGRAM_ENABLED'],
     );
-    expect(
-      publicOrderListingsEnabled,
-      flags['PUBLIC_ORDER_LISTINGS_ENABLED'],
-    );
+    expect(publicOrderListingsEnabled, flags['PUBLIC_ORDER_LISTINGS_ENABLED']);
   });
 
   test('mobile default page size matches contract', () {
     final pagination = contract['pagination'] as Map<String, dynamic>;
-    expect(pagination['webDefaultPageSize'], pagination['mobileDefaultPageSize']);
+    expect(
+      pagination['webDefaultPageSize'],
+      pagination['mobileDefaultPageSize'],
+    );
     expect(pagination['mobileDefaultPageSize'], 12);
   });
 }

@@ -163,8 +163,14 @@ class _CatalogFilterSuggestFieldState extends State<CatalogFilterSuggestField> {
               children: [
                 if (hasValue && !widget.disabled)
                   IconButton(
-                    tooltip: MaterialLocalizations.of(context).clearButtonTooltip,
-                    icon: Icon(Icons.close, size: 16, color: AppColors.mutedInk),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).clearButtonTooltip,
+                    icon: Icon(
+                      Icons.close,
+                      size: 16,
+                      color: AppColors.mutedInk,
+                    ),
                     onPressed: _clear,
                     visualDensity: VisualDensity.compact,
                     padding: EdgeInsets.zero,

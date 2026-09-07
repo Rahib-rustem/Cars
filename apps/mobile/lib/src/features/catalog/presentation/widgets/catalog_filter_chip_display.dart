@@ -14,13 +14,15 @@ List<CatalogFilterChipDisplay> catalogFilterChipDisplays(
   AppLocalizations l10n,
 ) {
   final chips = <CatalogFilterChipDisplay>[];
-  void add(String key, String label) => chips.add(CatalogFilterChipDisplay(key: key, label: label));
+  void add(String key, String label) =>
+      chips.add(CatalogFilterChipDisplay(key: key, label: label));
 
   if (filter.id case final id?) {
     add('id', '${l10n.catalogFilterId}: $id');
   }
   if (filter.make case final make?) add('make', '${l10n.catalogMake}: $make');
-  if (filter.model case final model?) add('model', '${l10n.catalogModel}: $model');
+  if (filter.model case final model?)
+    add('model', '${l10n.catalogModel}: $model');
   if (filter.location case final location?) {
     add('location', '${l10n.catalogFilterLocation}: $location');
   }
@@ -41,23 +43,31 @@ List<CatalogFilterChipDisplay> catalogFilterChipDisplays(
   } else if (filter.availableByOrder == true) {
     add('availableByOrder', l10n.catalogAvailabilityByOrder);
   }
-  if (filter.creditAvailable ?? false) add('creditAvailable', l10n.catalogFilterCredit);
-  if (filter.barterPossible ?? false) add('barterPossible', l10n.catalogFilterBarter);
-  if (filter.bodyType case final body?) add('bodyType', '${l10n.catalogFilterBodyType}: $body');
-  if (filter.fuelType case final fuel?) add('fuelType', '${l10n.catalogFilterFuelType}: $fuel');
+  if (filter.creditAvailable ?? false)
+    add('creditAvailable', l10n.catalogFilterCredit);
+  if (filter.barterPossible ?? false)
+    add('barterPossible', l10n.catalogFilterBarter);
+  if (filter.bodyType case final body?)
+    add('bodyType', '${l10n.catalogFilterBodyType}: $body');
+  if (filter.fuelType case final fuel?)
+    add('fuelType', '${l10n.catalogFilterFuelType}: $fuel');
   if (filter.transmission case final value?) {
     add('transmission', '${l10n.catalogFilterTransmission}: $value');
   }
-  if (filter.color case final value?) add('color', '${l10n.catalogFilterColor}: $value');
+  if (filter.color case final value?)
+    add('color', '${l10n.catalogFilterColor}: $value');
   if (filter.drivetrain case final value?) {
     add('drivetrain', '${l10n.catalogFilterDrivetrain}: $value');
   }
   if (filter.hasHit == false) add('hasHit', l10n.catalogFilterNoHit);
   if (filter.painted == false) add('painted', l10n.catalogFilterNoPainted);
   if (filter.forParts == false) add('forParts', l10n.catalogFilterNoForParts);
-  if (filter.vinVerified == true) add('vinVerified', l10n.catalogFilterVinVerified);
-  if (filter.sellerType == 'dealer') add('sellerType', l10n.catalogFilterSellerDealer);
-  if (filter.sellerType == 'private') add('sellerType', l10n.catalogFilterSellerPrivate);
+  if (filter.vinVerified == true)
+    add('vinVerified', l10n.catalogFilterVinVerified);
+  if (filter.sellerType == 'dealer')
+    add('sellerType', l10n.catalogFilterSellerDealer);
+  if (filter.sellerType == 'private')
+    add('sellerType', l10n.catalogFilterSellerPrivate);
   for (final extra in filter.extras) {
     add('extra:$extra', extra);
   }
@@ -286,7 +296,9 @@ CatalogFilter removeCatalogFilterChip(CatalogFilter filter, String key) {
       condition: key == 'condition' ? null : filter.condition,
       bodyType: key == 'bodyType' ? null : filter.bodyType,
       location: key == 'location' ? null : filter.location,
-      availableByOrder: key == 'availableByOrder' ? null : filter.availableByOrder,
+      availableByOrder: key == 'availableByOrder'
+          ? null
+          : filter.availableByOrder,
       creditAvailable: key == 'creditAvailable' ? null : filter.creditAvailable,
       barterPossible: key == 'barterPossible' ? null : filter.barterPossible,
       color: key == 'color' ? null : filter.color,

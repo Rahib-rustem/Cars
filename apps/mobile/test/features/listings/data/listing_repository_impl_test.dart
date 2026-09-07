@@ -44,38 +44,35 @@ void main() {
     expect(page.items.single.bumpedAt, DateTime(2026, 1, 5));
   });
 
-  test(
-    'engine size formats a whole-litre value with no decimal, and blanks '
-    'out entirely when the listing has none on file',
-    () async {
-      final wholeLiters = await ListingRepositoryImpl(
-        _Remote(
-          MobileListingPageResponse(),
-          editResponse: CarResponse(
-            id: 7,
-            makeId: 'bmw',
-            modelId: 'x5',
-            engineSize: 2000,
-            horsepower: 150,
-          ),
+  test('engine size formats a whole-litre value with no decimal, and blanks '
+      'out entirely when the listing has none on file', () async {
+    final wholeLiters = await ListingRepositoryImpl(
+      _Remote(
+        MobileListingPageResponse(),
+        editResponse: CarResponse(
+          id: 7,
+          makeId: 'bmw',
+          modelId: 'x5',
+          engineSize: 2000,
+          horsepower: 150,
         ),
-        const FailureMapper(),
-      ).editDraft(7);
-      expect((wholeLiters as Success).value.vehicle.engineSize, '2');
+      ),
+      const FailureMapper(),
+    ).editDraft(7);
+    expect((wholeLiters as Success).value.vehicle.engineSize, '2');
 
-      final none =
-          await ListingRepositoryImpl(
-                _Remote(
-                  MobileListingPageResponse(),
-                  editResponse: CarResponse(id: 7, makeId: 'bmw', modelId: 'x5'),
-                ),
-                const FailureMapper(),
-              ).editDraft(7)
-              as Success;
-      expect(none.value.vehicle.engineSize, '');
-      expect(none.value.vehicle.horsepower, '');
-    },
-  );
+    final none =
+        await ListingRepositoryImpl(
+              _Remote(
+                MobileListingPageResponse(),
+                editResponse: CarResponse(id: 7, makeId: 'bmw', modelId: 'x5'),
+              ),
+              const FailureMapper(),
+            ).editDraft(7)
+            as Success;
+    expect(none.value.vehicle.engineSize, '');
+    expect(none.value.vehicle.horsepower, '');
+  });
 
   test('hydrates an editable draft with ordered existing media', () async {
     final repository = ListingRepositoryImpl(

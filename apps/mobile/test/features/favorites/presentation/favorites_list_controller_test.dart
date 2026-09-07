@@ -70,28 +70,31 @@ void main() {
     expect(controller.page?.hasNextPage, isFalse);
   });
 
-  test('a loadMore failure keeps existing items and sets partialFailure', () async {
-    final repository = _QueuedFavoritesRepository([
-      const Success(
-        CatalogPage(
-          items: [CatalogListing(id: 1, make: 'BMW', model: 'X5')],
-          page: 0,
-          totalPages: 2,
-          totalItems: 2,
-          hasNextPage: true,
+  test(
+    'a loadMore failure keeps existing items and sets partialFailure',
+    () async {
+      final repository = _QueuedFavoritesRepository([
+        const Success(
+          CatalogPage(
+            items: [CatalogListing(id: 1, make: 'BMW', model: 'X5')],
+            page: 0,
+            totalPages: 2,
+            totalItems: 2,
+            hasNextPage: true,
+          ),
         ),
-      ),
-      const Failure(NetworkFailure()),
-    ]);
-    final controller = FavoritesListController(repository);
+        const Failure(NetworkFailure()),
+      ]);
+      final controller = FavoritesListController(repository);
 
-    await controller.load();
-    await controller.loadMore();
+      await controller.load();
+      await controller.loadMore();
 
-    expect(controller.page?.items.single.id, 1);
-    expect(controller.partialFailure, isTrue);
-    expect(controller.failure, isNull);
-  });
+      expect(controller.page?.items.single.id, 1);
+      expect(controller.partialFailure, isTrue);
+      expect(controller.failure, isNull);
+    },
+  );
 
   test('loadMore is a no-op when there is no next page', () async {
     final repository = _QueuedFavoritesRepository([
@@ -131,7 +134,10 @@ final class _QueuedFavoritesRepository implements FavoritesRepository {
   }) async => const Success(null);
 
   @override
-  Future<Result<CatalogPage>> getFavorites({int page = 0, int size = 20}) async {
+  Future<Result<CatalogPage>> getFavorites({
+    int page = 0,
+    int size = 20,
+  }) async {
     pageRequests.add(page);
     return _results[_index++];
   }

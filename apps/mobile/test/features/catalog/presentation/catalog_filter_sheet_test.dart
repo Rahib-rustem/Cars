@@ -173,17 +173,18 @@ void main() {
     expect(filter!.hasHit, isNull);
   });
 
-  testWidgets('condition chips are single-select and toggle off on repeat tap', (
-    tester,
-  ) async {
-    final filter = await openAndApply(
-      tester,
-      repository: _FakeCatalogRepository(richMeta),
-      interact: (tester) async => _tapVisible(tester, find.text('Yeni')),
-    );
+  testWidgets(
+    'condition chips are single-select and toggle off on repeat tap',
+    (tester) async {
+      final filter = await openAndApply(
+        tester,
+        repository: _FakeCatalogRepository(richMeta),
+        interact: (tester) async => _tapVisible(tester, find.text('Yeni')),
+      );
 
-    expect(filter!.condition, 'NEW');
-  });
+      expect(filter!.condition, 'NEW');
+    },
+  );
 
   testWidgets('credit and barter chips set their booleans independently', (
     tester,
@@ -285,8 +286,7 @@ void main() {
       final filter = await openAndApply(
         tester,
         repository: _FakeCatalogRepository(richMeta),
-        interact: (tester) async =>
-            _tapVisible(tester, find.text('Sifarişlə')),
+        interact: (tester) async => _tapVisible(tester, find.text('Sifarişlə')),
       );
 
       expect(filter!.availableByOrder, isTrue);
@@ -342,7 +342,9 @@ void main() {
     },
   );
 
-  testWidgets('listing id filter parses into the applied filter', (tester) async {
+  testWidgets('listing id filter parses into the applied filter', (
+    tester,
+  ) async {
     final filter = await openAndApply(
       tester,
       repository: _FakeCatalogRepository(richMeta),

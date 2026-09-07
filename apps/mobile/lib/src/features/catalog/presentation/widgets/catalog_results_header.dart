@@ -52,8 +52,9 @@ class CatalogResultsHeader extends StatelessWidget {
                       child: InputChip(
                         label: Text(chip.label),
                         visualDensity: VisualDensity.compact,
-                        onDeleted: () =>
-                            onRemoveChip(removeCatalogFilterChip(filter, chip.key)),
+                        onDeleted: () => onRemoveChip(
+                          removeCatalogFilterChip(filter, chip.key),
+                        ),
                       ),
                     ),
                   ActionChip(

@@ -41,9 +41,7 @@ class ListingFormGroupCard extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: colors.surfaceContainerLow,
-              border: Border(
-                bottom: BorderSide(color: colors.outlineVariant),
-              ),
+              border: Border(bottom: BorderSide(color: colors.outlineVariant)),
             ),
             child: ListingSectionTitle(title),
           ),

@@ -6,15 +6,13 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 enum OrderListingBadgeStyle {
   /// Violet text chip on listing cards (bottom-right of photo).
   card,
+
   /// Violet pill on the detail gallery overlay (same contrast as card).
   gallery,
 }
 
 class OrderListingBadge extends StatelessWidget {
-  const OrderListingBadge({
-    required this.style,
-    super.key,
-  });
+  const OrderListingBadge({required this.style, super.key});
 
   final OrderListingBadgeStyle style;
 
@@ -25,16 +23,16 @@ class OrderListingBadge extends StatelessWidget {
     final label = context.l10n.catalogBadgeAvailableByOrder;
     return switch (style) {
       OrderListingBadgeStyle.card => _VioletBadge(label: label, compact: true),
-      OrderListingBadgeStyle.gallery => _VioletBadge(label: label, compact: false),
+      OrderListingBadgeStyle.gallery => _VioletBadge(
+        label: label,
+        compact: false,
+      ),
     };
   }
 }
 
 class _VioletBadge extends StatelessWidget {
-  const _VioletBadge({
-    required this.label,
-    required this.compact,
-  });
+  const _VioletBadge({required this.label, required this.compact});
 
   final String label;
   final bool compact;
@@ -65,21 +63,18 @@ class _VioletBadge extends StatelessWidget {
                 child: Center(child: _label(context)),
               ),
             )
-          : Padding(
-              padding: padding,
-              child: _label(context),
-            ),
+          : Padding(padding: padding, child: _label(context)),
     );
   }
 
   Widget _label(BuildContext context) => Text(
-        label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.w600,
-              fontSize: 12,
-              height: 1.1,
-              letterSpacing: compact ? 0.2 : 0,
-            ),
-      );
+    label,
+    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+      color: Colors.white,
+      fontWeight: FontWeight.w600,
+      fontSize: 12,
+      height: 1.1,
+      letterSpacing: compact ? 0.2 : 0,
+    ),
+  );
 }

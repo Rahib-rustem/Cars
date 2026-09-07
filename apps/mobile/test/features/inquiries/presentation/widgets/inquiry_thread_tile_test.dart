@@ -89,26 +89,25 @@ void main() {
     },
   );
 
-  testWidgets(
-    'the dot disappears once the thread is read, date stays',
-    (tester) async {
-      final read = InquiryThread(
-        id: 1,
-        role: InquiryRole.seller,
-        messages: const [],
-        read: true,
-        canSend: true,
-        awaitingYourReply: false,
-        contactName: 'Elvin',
-        listingTitle: 'Toyota Camry 2026',
-        preview: 'Salam',
-        lastMessageAt: DateTime(2026, 8, 16, 14, 30),
-      );
+  testWidgets('the dot disappears once the thread is read, date stays', (
+    tester,
+  ) async {
+    final read = InquiryThread(
+      id: 1,
+      role: InquiryRole.seller,
+      messages: const [],
+      read: true,
+      canSend: true,
+      awaitingYourReply: false,
+      contactName: 'Elvin',
+      listingTitle: 'Toyota Camry 2026',
+      preview: 'Salam',
+      lastMessageAt: DateTime(2026, 8, 16, 14, 30),
+    );
 
-      await pump(tester, read);
+    await pump(tester, read);
 
-      expect(find.byIcon(Icons.circle), findsNothing);
-      expect(find.textContaining('16'), findsOneWidget);
-    },
-  );
+    expect(find.byIcon(Icons.circle), findsNothing);
+    expect(find.textContaining('16'), findsOneWidget);
+  });
 }

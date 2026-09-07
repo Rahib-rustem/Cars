@@ -73,15 +73,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets(
-    'renders nothing at all when there are no similar listings',
-    (tester) async {
-      await pumpWidget(tester, _FakeCatalogRepository(byModel: [], byMake: []));
+  testWidgets('renders nothing at all when there are no similar listings', (
+    tester,
+  ) async {
+    await pumpWidget(tester, _FakeCatalogRepository(byModel: [], byMake: []));
 
-      expect(find.text('Oxşar elanlar'), findsNothing);
-      expect(find.byType(CatalogSimilarListings), findsOneWidget);
-    },
-  );
+    expect(find.text('Oxşar elanlar'), findsNothing);
+    expect(find.byType(CatalogSimilarListings), findsOneWidget);
+  });
 
   testWidgets(
     'shows same make+model listings first, excluding the viewed listing',
@@ -200,8 +199,10 @@ final class _FakeFavoritesRepository implements FavoritesRepository {
   Future<Result<Set<int>>> getFavoriteIds() async => const Success({});
 
   @override
-  Future<Result<void>> setFavorite(int listingId, {required bool favorite}) async =>
-      const Success(null);
+  Future<Result<void>> setFavorite(
+    int listingId, {
+    required bool favorite,
+  }) async => const Success(null);
 
   @override
   Future<Result<CatalogPage>> getFavorites({int page = 0, int size = 20}) =>

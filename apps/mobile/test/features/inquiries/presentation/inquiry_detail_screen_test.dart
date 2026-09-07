@@ -216,7 +216,8 @@ final class _StallingRepository implements InquiriesRepository {
       throw UnimplementedError();
 
   @override
-  Future<Result<InquiryThread>> markRead(int id) async => const Success(_thread);
+  Future<Result<InquiryThread>> markRead(int id) async =>
+      const Success(_thread);
 
   @override
   Future<Result<int>> getUnreadCount() async => const Success(0);
@@ -250,7 +251,8 @@ final class _FakeRepository implements InquiriesRepository {
       throw UnimplementedError();
 
   @override
-  Future<Result<InquiryThread>> markRead(int id) async => const Success(_thread);
+  Future<Result<InquiryThread>> markRead(int id) async =>
+      const Success(_thread);
 
   @override
   Future<Result<int>> getUnreadCount() async => const Success(0);

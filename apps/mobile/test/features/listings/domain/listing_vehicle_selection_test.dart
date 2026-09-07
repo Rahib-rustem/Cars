@@ -10,9 +10,7 @@ void main() {
       fuelTypeName: 'Benzin',
     );
 
-    final updated = selection
-        .updateEngineSize('2.5')
-        .updateHorsepower('249');
+    final updated = selection.updateEngineSize('2.5').updateHorsepower('249');
 
     expect(updated.engineSize, '2.5');
     expect(updated.horsepower, '249');
@@ -20,35 +18,30 @@ void main() {
     expect(updated.fuelTypeName, 'Benzin');
   });
 
-  test(
-    'engineSize and horsepower survive every select* cascade step — free '
-    'entry, never reset by an earlier catalog field changing',
-    () {
-      final selection = const ListingVehicleSelection(
-        engineSize: '2.0',
-        horsepower: '150',
-      );
+  test('engineSize and horsepower survive every select* cascade step — free '
+      'entry, never reset by an earlier catalog field changing', () {
+    final selection = const ListingVehicleSelection(
+      engineSize: '2.0',
+      horsepower: '150',
+    );
 
-      final afterCascade = selection
-          .selectCategory(const ListingCatalogOption(id: 'suv', name: 'SUV'))
-          .selectGeneration(
-            const ListingCatalogOption(id: 'g1', name: 'Nəsil 1'),
-          )
-          .selectFuelType(
-            const ListingCatalogOption(id: 'petrol', name: 'Benzin'),
-          )
-          .selectGear(const ListingCatalogOption(id: 'awd', name: 'Tam'))
-          .selectTransmission(
-            const ListingCatalogOption(id: 'at', name: 'Avtomat'),
-          )
-          .selectModification(
-            const ListingCatalogOption(id: 'mod1', name: '2.0 AT'),
-          );
+    final afterCascade = selection
+        .selectCategory(const ListingCatalogOption(id: 'suv', name: 'SUV'))
+        .selectGeneration(const ListingCatalogOption(id: 'g1', name: 'Nəsil 1'))
+        .selectFuelType(
+          const ListingCatalogOption(id: 'petrol', name: 'Benzin'),
+        )
+        .selectGear(const ListingCatalogOption(id: 'awd', name: 'Tam'))
+        .selectTransmission(
+          const ListingCatalogOption(id: 'at', name: 'Avtomat'),
+        )
+        .selectModification(
+          const ListingCatalogOption(id: 'mod1', name: '2.0 AT'),
+        );
 
-      expect(afterCascade.engineSize, '2.0');
-      expect(afterCascade.horsepower, '150');
-    },
-  );
+    expect(afterCascade.engineSize, '2.0');
+    expect(afterCascade.horsepower, '150');
+  });
 
   test('toJson/fromJson round-trips engineSize and horsepower', () {
     const selection = ListingVehicleSelection(

@@ -174,7 +174,8 @@ void main() {
     expect(
       find.byType(GridView),
       findsNothing,
-      reason: 'a short icon list (e.g. body types) sizes to its own '
+      reason:
+          'a short icon list (e.g. body types) sizes to its own '
           'content instead of stretching into a 4-column grid',
     );
 
@@ -217,7 +218,8 @@ void main() {
       expect(
         delegate.crossAxisCount,
         4,
-        reason: 'fills the row edge to edge in 4 even columns instead of '
+        reason:
+            'fills the row edge to edge in 4 even columns instead of '
             'leaving a gap on the right the way a fixed tile width does',
       );
 
