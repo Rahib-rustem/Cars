@@ -103,7 +103,14 @@ jobs:
         run: flutter analyze --fatal-infos --fatal-warnings
       - name: Run mobile unit and widget tests
         working-directory: apps/mobile
-        run: flutter test --coverage
+        # Golden (pixel-comparison) tests are tagged 'golden' and excluded
+        # here on purpose — they're generated and only meaningful on
+        # macOS (see listing_vehicle_section_golden_test.dart's own doc
+        # comment: font rasterization differs enough between macOS and
+        # this job's Linux runner that every run would fail regardless of
+        # whether the actual layout is correct). Run them locally on
+        # macOS instead: `flutter test --tags=golden`.
+        run: flutter test --coverage --exclude-tags=golden
       - name: Analyze and test generated API package
         working-directory: apps/mobile/packages/avtoline_mobile_api
         run: |
