@@ -6,6 +6,11 @@ import az from '@cars/shared/i18n/translations/az';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { DealerAccountView } from './DealerAccountView';
 
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }),
+  usePathname: () => '/dashboard/account',
+}));
+
 vi.mock('next/link', () => ({
   default: ({ children, href }: { children: ReactNode; href: string }) => (
     <a href={href}>{children}</a>
@@ -62,9 +67,9 @@ describe('DealerAccountView — profile (name + email)', () => {
   it('prefills first/last name and email from the account, and shows the phone read-only in the banner', () => {
     renderView();
 
-    expect(screen.getByLabelText(az['auth.name.first'], { exact: false })).toHaveValue('Rəşad');
-    expect(screen.getByLabelText(az['auth.name.last'], { exact: false })).toHaveValue('Məmmədov');
-    expect(screen.getByLabelText(az['account.email.optional'], { exact: false })).toHaveValue('rashad@example.com');
+    expect(screen.getByLabelText(az['auth.name.first'])).toHaveValue('Rəşad');
+    expect(screen.getByLabelText(az['auth.name.last'])).toHaveValue('Məmmədov');
+    expect(screen.getByLabelText(az['account.email.optional'])).toHaveValue('rashad@example.com');
     expect(screen.getByText('+994551233456')).toBeInTheDocument();
   });
 
@@ -75,7 +80,7 @@ describe('DealerAccountView — profile (name + email)', () => {
     const saveButton = screen.getByRole('button', { name: az['account.profile.saveChanges'] });
     expect(saveButton).toBeDisabled();
 
-    await user.type(screen.getByLabelText(az['auth.name.first'], { exact: false }), 'x');
+    await user.type(screen.getByLabelText(az['auth.name.first']), 'x');
     expect(saveButton).toBeEnabled();
   });
 
@@ -83,10 +88,10 @@ describe('DealerAccountView — profile (name + email)', () => {
     const user = userEvent.setup();
     renderView();
 
-    const firstNameInput = screen.getByLabelText(az['auth.name.first'], { exact: false });
+    const firstNameInput = screen.getByLabelText(az['auth.name.first']);
     await user.clear(firstNameInput);
     // A no-op edit to a different field re-enables Save so the click below reaches validation.
-    await user.type(screen.getByLabelText(az['auth.name.last'], { exact: false }), 'v');
+    await user.type(screen.getByLabelText(az['auth.name.last']), 'v');
     await user.click(screen.getByRole('button', { name: az['account.profile.saveChanges'] }));
 
     expect(await screen.findByText(az['common.fieldRequired'])).toBeInTheDocument();
@@ -110,7 +115,7 @@ describe('DealerAccountView — profile (name + email)', () => {
     });
     renderView();
 
-    const firstNameInput = screen.getByLabelText(az['auth.name.first'], { exact: false });
+    const firstNameInput = screen.getByLabelText(az['auth.name.first']);
     await user.clear(firstNameInput);
     await user.type(firstNameInput, 'Elvin');
     await user.click(screen.getByRole('button', { name: az['account.profile.saveChanges'] }));
