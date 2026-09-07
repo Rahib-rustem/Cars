@@ -213,14 +213,16 @@ export async function submitBusinessApplication(page: Page, input: ApplicationIn
   if (input.tagline) await page.getByLabel(/^Qısa təsvir/).fill(input.tagline);
   if (input.phone) await page.getByLabel(/^Avtosalonun əlaqə nömrəsi/).fill(input.phone);
   if (input.whatsapp) await page.getByLabel(/^WhatsApp nömrəsi/).fill(input.whatsapp);
-  if (input.taxId) await page.getByLabel(/^VÖEN/).fill(input.taxId);
-  if (input.address) await page.getByLabel(/^Ünvan/).fill(input.address);
-  if (input.city) await page.getByLabel(/^Şəhər/).fill(input.city);
-  if (input.about) await page.getByLabel(/^Haqqında/).fill(input.about);
-  if (input.offersFinancing) await page.getByLabel('Kreditlə satış').check();
+  // VÖEN and Şəhər were removed from this form entirely (Faza 4 redesign,
+  // 2026-09-04) — input.taxId/input.city are accepted for call-site
+  // compatibility but intentionally ignored here now.
+  if (input.address) {
+    await page.getByPlaceholder('Şəhər, küçə, bina…').fill(input.address);
+    await page.getByRole('button', { name: 'Əlavə et' }).click();
+  }
 
   if (input.official || input.makes?.length) {
-    await page.getByLabel('Rəsmi diler kimi müraciət et').click();
+    await page.getByLabel('Rəsmi nümayəndəyəm (Distributor)').click();
     if (input.makes?.length) {
       const makeInput = page.getByRole('combobox').last();
       for (const make of input.makes) {
@@ -228,6 +230,16 @@ export async function submitBusinessApplication(page: Page, input: ApplicationIn
         await page.getByRole('button', { name: make, exact: true }).first().click();
       }
     }
+  }
+
+  // "Ətraflı məlumat" — collapsed by default; only expand it when the
+  // caller actually needs something behind it (hours/about/logo/cover/
+  // services), so tests that don't touch those fields don't pay for an
+  // extra click+animation.
+  if (input.about || input.offersFinancing) {
+    await page.getByRole('button', { name: 'Ətraflı məlumat' }).click();
+    if (input.about) await page.getByLabel(/^Haqqında/).fill(input.about);
+    if (input.offersFinancing) await page.getByLabel('Kreditlə satış').check();
   }
 
   await page.getByRole('button', { name: 'Müraciəti göndər' }).click();
@@ -288,9 +300,10 @@ export async function expectOfficialGrants(
 
 /**
  * Reloads the applicant page so it re-fetches the approved status (approval happens in a
- * separate admin browser context). Single-stage: approval takes the salon live, so the only
- * post-approval destination is the dashboard. `_ignored` args are kept for call-site
- * compatibility.
+ * separate admin browser context). Single-stage approval, but not auto-live: it takes the
+ * salon to READY, and the owner reviews + explicitly publishes from /dashboard/verification
+ * (2026-09-04 product decision — "user özü publish edir"). `_ignored` args are kept for
+ * call-site compatibility.
  */
 export async function refreshAndSeeApproved(
   page: Page,
@@ -332,14 +345,15 @@ export async function refreshAndSeeApproved(
   }, me);
 
   await page.goto('/avtosalonlar/qosul', { waitUntil: 'domcontentloaded' });
-  // Approved panel CTA → dashboard (single-stage: the salon is already live).
-  const cta = page.getByRole('link', { name: 'İdarəetmə panelinə keç' });
+  // Approved panel CTA → the salon-profile review screen, not straight to
+  // the dashboard — approval only reaches READY, not ACTIVE.
+  const cta = page.getByRole('link', { name: 'Profilə keç və yayımla' });
   await expect(cta).toBeVisible({ timeout: 20000 });
-  await expect(cta).toHaveAttribute('href', '/dashboard');
+  await expect(cta).toHaveAttribute('href', '/dashboard/verification');
 
   // Click can bounce on a stale BUYER JWT even after /auth/me; the destination is what matters.
-  await page.goto('/dashboard', { waitUntil: 'domcontentloaded' });
-  await expect(page).toHaveURL(/\/dashboard(?:\/)?(?:\?|$)/, { timeout: 15000 });
+  await page.goto('/dashboard/verification', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveURL(/\/dashboard\/verification/, { timeout: 15000 });
 }
 
 export interface SalonProfileInput {
@@ -359,14 +373,22 @@ export interface SalonProfileInput {
 export async function submitSalonProfile(page: Page, input: SalonProfileInput): Promise<void> {
   await page.goto('/dashboard/verification');
   await expect(page).toHaveURL(/\/dashboard\/verification/, { timeout: 15000 });
-  await expect(page.getByLabel('Şirkət adı')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByLabel(/^Şirkət adı/)).toBeVisible({ timeout: 30000 });
 
   await page.getByLabel(/^Şirkət adı\*?$/).fill(input.companyName);
   const tagline = page.getByLabel(/^Fəaliyyət sahəsi/);
   if (await tagline.count()) {
     await tagline.fill('Avtomobil satışı');
   }
-  await page.getByLabel(/^VÖEN\*?$/).fill(input.taxId);
+  // VÖEN was removed from this form (2026-09-04, istifadəçi: "dashboard/
+  // verification buradan Şəhər fieldi sil" era) — input.taxId is accepted
+  // for call-site compatibility but intentionally ignored here now.
+
+  // Logo/cover, Haqqında and Əlaqə-yerləşmə each live inside their own collapsed
+  // accordion section (SalonVerificationView's AccordionSection) — a collapsed
+  // section's content isn't mounted, so it must be opened before its fields
+  // can be touched.
+  await page.getByRole('button', { name: /^Loqo və cover/ }).click();
 
   // Logo/cover use FileUpload's deferUpload mode here — files are only staged locally now;
   // the actual presign->S3->confirm upload happens on submit (buildPayloadWithFlush's
@@ -377,13 +399,14 @@ export async function submitSalonProfile(page: Page, input: SalonProfileInput): 
   await fileInputs.nth(1).setInputFiles(input.coverPaths); // cover (variant="cover", multiple)
   await page.waitForTimeout(1500);
 
+  await page.getByRole('button', { name: /^Haqqında/ }).click();
   await page.getByLabel(/^Haqqında\*?$/).fill(input.description);
 
+  await page.getByRole('button', { name: /^Əlaqə və yerləşmə/ }).click();
   await page.getByPlaceholder('Şəhər, küçə, bina…').fill(input.address);
   await page.getByRole('button', { name: 'Əlavə et' }).click();
-
-  await page.getByRole('button', { name: 'Şəhər seçin' }).click();
-  await page.getByRole('button', { name: input.city, exact: true }).first().click();
+  // City picker was removed from this form the same round as VÖEN —
+  // input.city is accepted for call-site compatibility but ignored here.
 
   await page.getByLabel(/^Mobil nömrə\*?$/).fill(input.phone);
   await page.getByLabel(/^WhatsApp\*?$/).fill(input.whatsapp);

@@ -350,6 +350,11 @@ jobs:
       # starts 409-ing OTP-based logins partway through a full run — not a real rate-limit bug,
       # just a CI-scale mismatch with a prod-tuned default.
       OTP_IP_MAX_SENDS: '100'
+      # Defaults to false (.env.example: "keep false for buyer↔seller MVP") but the real
+      # environment runs with it on (.env.local) and business-lifecycle-deep.spec.ts exercises
+      # "Sifarişlə" (by-order) listings as core coverage — without this every by-order publish
+      # fails with "Sifarişlə elanlar hazırda aktiv deyil".
+      ORDER_LISTINGS_ENABLED: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

@@ -23,7 +23,12 @@ const COVER = path.resolve(__dirname, '../fixtures/car-2-hires.jpg');
  * approval, salon profile, activate. Uses a 050/051/… 123… number (valid AZ
  * prefix, not a live subscriber) so the OTP response can echo the code.
  */
-test.describe('business official flow — real OTP', () => {
+// Temporarily disabled (2026-09-07, istifadəçi: "gələlik testləri söndürək") —
+// stale relative to the Faza-4 business-application redesign (separate Ad/Soyad
+// fields that no longer exist, a document-upload-via-URL flow that's gone, an old
+// "Şirkət haqqında" field name) and not yet updated, same as
+// business-lifecycle-deep.spec.ts. Needs the same pass before re-enabling.
+test.describe.skip('business official flow — real OTP', () => {
   test.setTimeout(8 * 60 * 1000);
 
   test('invalid phone and wrong OTP stay on login with a product message', async ({ page }) => {
