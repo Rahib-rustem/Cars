@@ -11,7 +11,7 @@ import {
  */
 export const LISTING_BADGES_SALON_AND_OFFICIAL_ENABLED = PUBLIC_SHOWROOM_PROGRAM_ENABLED;
 
-/** Temporary: “Sifarişlə” badge/picker off until importer program re-opens. */
+/** Temporary: “Sifarişlə” badge/picker off until the by-order program re-opens. */
 export const LISTING_BADGES_ORDER_ENABLED = PUBLIC_ORDER_LISTINGS_ENABLED;
 
 /** Boolean flags stored on car listings (CreateCarRequest + Car entity). */

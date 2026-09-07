@@ -3,86 +3,67 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 
 void main() {
-  const complete = SalonProfile(
+  const publishable = SalonProfile(
     companyName: 'Berlin Avto Test',
+    phone: '+994501234567',
     description: 'Etibarlı avtosalon.',
-    logoUrl: 'https://cdn/logo.png',
-    coverPhotoUrls: ['https://cdn/cover.jpg'],
     addresses: ['Bakı, Nərimanov'],
     city: 'Bakı',
     workingHours: '09:00 - 18:00',
   );
 
-  group('isComplete', () {
-    test('is true once every required field is present', () {
-      expect(complete.isComplete, isTrue);
+  group('isPublishable', () {
+    test('is true with just a company name and a phone', () {
+      expect(publishable.isPublishable, isTrue);
     });
 
-    test('taxId is not required for completeness', () {
-      const withoutTaxId = complete;
+    test(
+      'logo and cover are not required — same minimal gate as backend requirePublishable()',
+      () {
+        expect(publishable.logoUrl, isNull);
+        expect(publishable.coverPhotoUrls, isEmpty);
+        expect(publishable.isPublishable, isTrue);
+      },
+    );
+
+    test('taxId is not required', () {
       const withTaxId = SalonProfile(
         companyName: 'Berlin Avto Test',
-        description: 'Etibarlı avtosalon.',
-        logoUrl: 'https://cdn/logo.png',
-        coverPhotoUrls: ['https://cdn/cover.jpg'],
-        addresses: ['Bakı, Nərimanov'],
-        city: 'Bakı',
-        workingHours: '09:00 - 18:00',
+        phone: '+994501234567',
         taxId: '1234567890',
       );
-      expect(withoutTaxId.isComplete, isTrue);
-      expect(withTaxId.isComplete, isTrue);
+      expect(withTaxId.isPublishable, isTrue);
     });
 
-    test('phone and whatsapp are not required, matching the backend', () {
-      expect(complete.phone, isNull);
-      expect(complete.whatsapp, isNull);
-      expect(complete.isComplete, isTrue);
+    test('address, city, hours and description are not required', () {
+      expect(
+        const SalonProfile(
+          companyName: 'Berlin Avto Test',
+          phone: '+994501234567',
+        ).isPublishable,
+        isTrue,
+      );
     });
 
     test('is false when companyName is missing', () {
-      expect(
-        const SalonProfile(
-          description: 'x',
-          logoUrl: 'x',
-          coverPhotoUrls: ['x'],
-          addresses: ['x'],
-          city: 'x',
-          workingHours: 'x',
-        ).isComplete,
-        isFalse,
-      );
+      expect(const SalonProfile(phone: '+994501234567').isPublishable, isFalse);
     });
 
-    test('is false with only a company name', () {
-      expect(const SalonProfile(companyName: 'x').isComplete, isFalse);
+    test('is false when phone is missing', () {
+      expect(const SalonProfile(companyName: 'x').isPublishable, isFalse);
     });
 
-    test('is false when logo or cover is missing', () {
+    test('is false with neither companyName nor phone', () {
+      expect(const SalonProfile().isPublishable, isFalse);
+    });
+
+    test('tagline is optional and does not affect publishability', () {
       expect(
         const SalonProfile(
           companyName: 'x',
-          logoUrl: 'https://cdn/logo.png',
-        ).isComplete,
-        isFalse,
-      );
-      expect(
-        const SalonProfile(
-          companyName: 'x',
-          coverPhotoUrls: ['https://cdn/cover.jpg'],
-        ).isComplete,
-        isFalse,
-      );
-    });
-
-    test('tagline is optional and does not affect completeness', () {
-      expect(
-        const SalonProfile(
-          companyName: 'x',
-          logoUrl: 'https://cdn/logo.png',
-          coverPhotoUrls: ['https://cdn/cover.jpg'],
+          phone: '+994501234567',
           tagline: 'Lizing',
-        ).isComplete,
+        ).isPublishable,
         isTrue,
       );
     });

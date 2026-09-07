@@ -71,6 +71,13 @@ Phases 2 and 3 can run in parallel — design system doesn't depend on backend c
 | [`04-listings.md`](./phase-4-public-app/04-listings.md) | Homepage, search, listing detail, create listing |
 | [`05-dealers.md`](./phase-4-public-app/05-dealers.md) | Dealer list, dealer profile page |
 | [`06-dashboard.md`](./phase-4-public-app/06-dashboard.md) | Dealer dashboard (my listings, inquiries, account) |
+| [`07-auto-services-hub.md`](./phase-4-public-app/07-auto-services-hub.md) | "Avto xidmətlər" hub-u (banner + 4 tab, yalnız Avtosalon aktiv), sadə 4-sahəli avtosalon qoşulma forması, köhnə `/account/business` kabinet girişinin silinməsi, footer dəyişiklikləri. Branch: `codex/auto-services-flow`. Ümumi sənədlər: `docs/SHOWROOM_JOIN_FLOW.md`, `docs/AUTO_SERVICES_PRODUCT_FLOW.md` |
+
+### Paused content workstream
+
+| Status | Task | Branch | Scope |
+|---|---|---|---|
+| `[-]` | Existing Chinese-vehicle blog audit and improvement | `feature/vehicle-model-content-guides` | Keep the current drafts unchanged for now. When resumed, improve the existing BYD, Li Auto, Zeekr, Xiaomi, Changan, Haval, Geely, Chery, GWM and Jetour material; do not add new models. The detailed queue lives in `docs/MODEL_CONTENT_AUDIT.md` inside that branch. |
 
 ---
 

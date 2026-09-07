@@ -120,6 +120,17 @@ export function Navbar() {
         </Button>
 
         <nav className="flex items-center gap-2.5 sm:gap-3" aria-label={t('nav.primary')}>
+          {/* Avto xidmətlər hub — the only top-level entry into /avtosalonlar; desktop
+              only (the bar has no room for it below lg, where the footer link covers it). */}
+          <Button
+            variant="ghost"
+            size="sm"
+            asChild
+            className="hidden text-gray-700 hover:bg-primary-50 lg:inline-flex"
+          >
+            <Link href={localizeHref(locale, '/avtosalonlar')}>{t('autoServices.title')}</Link>
+          </Button>
+
           {/* authHint (cookie-based, available on first render) instead of `user` (resolves
               async after mount) — otherwise the bell mounts a beat late on every refresh,
               same flash `showAccount` already avoids for the avatar button below. */}

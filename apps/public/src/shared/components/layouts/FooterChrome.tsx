@@ -3,7 +3,6 @@ import { AvtolineLogo } from '@cars/ui/brand';
 import {
   SITE_BUSINESS_EMAIL,
   PATH_DEALERS_HELP,
-  PATH_IMPORTER_HELP,
   withLocale,
 } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
@@ -24,7 +23,7 @@ interface FooterLink {
     | 'footer.resources'
     | 'footer.blog'
     | 'footer.dealersHelp'
-    | 'footer.importerHelp'
+    | 'footer.autoServices'
     | 'footer.businessApply';
 }
 
@@ -61,9 +60,9 @@ const FOOTER_GROUPS: {
   {
     titleKey: 'footer.corporate',
     links: [
+      { href: '/avtosalonlar', labelKey: 'footer.autoServices' },
       { href: PATH_DEALERS_HELP, labelKey: 'footer.dealersHelp' },
-      { href: PATH_IMPORTER_HELP, labelKey: 'footer.importerHelp' },
-      { href: '/account/business', labelKey: 'footer.businessApply' },
+      { href: '/avtosalonlar/qosul', labelKey: 'footer.businessApply' },
     ],
   },
 ];

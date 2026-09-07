@@ -20,10 +20,13 @@ import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Coverage for requireCompleteProfile() (indirectly, via submit()). Company name,
- * logo and at least one cover are required; address, hours and description stay optional.
+ * Coverage for submit() and activate() — both gated by the same minimal requirePublishable()
+ * check: company name + a reachable phone. Logo, cover, address, hours and description are
+ * all optional on both actions (product decision, 2026-09-04) — they fall back to the car
+ * glyph / name text on every public surface.
  */
 @SpringBootTest
 class DealerSalonServiceTest {
@@ -112,18 +115,26 @@ class DealerSalonServiceTest {
     }
 
     @Test
-    void submit_missingLogo_rejected() {
-        User user = newDealerUser("nologo");
-        submitAndExpect(user, r -> r.setLogoUrl("   "), ErrorCode.SALON_LOGO_REQUIRED);
+    void submit_missingLogoAndCover_stillSucceeds() {
+        // "Təsdiqə göndər" must never block on logo/cover — they fall back to the car glyph /
+        // name text everywhere (product decision, 2026-09-04). Only company name + a phone
+        // (here, the account's own — newDealerUser always sets one) are required.
+        User user = newDealerUser("nologocover");
+        SalonProfileRequest request = completeRequest();
+        request.setLogoUrl(null);
+        request.setCoverPhotoUrl(null);
+        request.setCoverPhotoUrls(List.of());
+
+        DealerSalonResponse response = dealerSalonService.submit(user.getId(), request);
+
+        assertEquals(SalonStatus.PENDING_REVIEW, response.getSalonStatus());
     }
 
     @Test
-    void submit_missingCover_rejected() {
-        User user = newDealerUser("nocover");
-        submitAndExpect(user, r -> {
-            r.setCoverPhotoUrl(null);
-            r.setCoverPhotoUrls(List.of());
-        }, ErrorCode.SALON_COVER_REQUIRED);
+    void submit_noReachablePhone_rejected() {
+        User user = newDealerUser("nophonesubmit");
+        jdbcTemplate.update("UPDATE users SET phone = '' WHERE id = ?", user.getId());
+        submitAndExpect(user, r -> r.setPhone(null), ErrorCode.SALON_PHONE_REQUIRED);
     }
 
     @Test
@@ -146,5 +157,60 @@ class DealerSalonServiceTest {
         DealerSalonResponse response = dealerSalonService.submit(user.getId(), request);
 
         assertEquals("info@salontest.az", response.getPending().getEmail());
+    }
+
+    // ── activate() — the actual "go live" gate; deliberately lighter than submit()'s: a
+    // name and a reachable phone. Logo/cover fall back gracefully on every public page. ──
+
+    private void markReady(User user) {
+        Dealer dealer = dealerRepository.findByUserId(user.getId()).orElseThrow();
+        dealer.setSalonStatus(SalonStatus.READY);
+        dealerRepository.save(dealer);
+    }
+
+    @Test
+    void activate_notReady_rejected() {
+        User user = newDealerUser("notready");
+        // newDealerUser leaves salonStatus at its default (NONE) — never submitted.
+
+        ApiException ex = assertThrows(ApiException.class, () -> dealerSalonService.activate(user.getId()));
+        assertEquals(ErrorCode.SALON_NOT_READY, ex.getErrorCode());
+    }
+
+    @Test
+    void activate_missingCompanyName_rejected() {
+        User user = newDealerUser("readynocompany");
+        Dealer dealer = dealerRepository.findByUserId(user.getId()).orElseThrow();
+        dealer.setCompanyName("   ");
+        dealer.setSalonStatus(SalonStatus.READY);
+        dealerRepository.save(dealer);
+
+        ApiException ex = assertThrows(ApiException.class, () -> dealerSalonService.activate(user.getId()));
+        assertEquals(ErrorCode.SALON_COMPANY_REQUIRED, ex.getErrorCode());
+    }
+
+    @Test
+    void activate_noReachablePhone_rejected() {
+        User user = newDealerUser("readynophone");
+        markReady(user);
+        // No dealer.phone, and no account phone either — nothing for a buyer to call.
+        jdbcTemplate.update("UPDATE users SET phone = '' WHERE id = ?", user.getId());
+
+        ApiException ex = assertThrows(ApiException.class, () -> dealerSalonService.activate(user.getId()));
+        assertEquals(ErrorCode.SALON_PHONE_REQUIRED, ex.getErrorCode());
+    }
+
+    @Test
+    void activate_companyAndAccountPhoneOnly_succeeds_evenWithoutLogoOrCoverOrAddress() {
+        User user = newDealerUser("readyminimal");
+        markReady(user);
+        // No dealer.phone set explicitly — publishedFrom() falls back to the account phone,
+        // and that alone must be enough to publish; no logo, cover, address or description.
+
+        DealerSalonResponse response = dealerSalonService.activate(user.getId());
+
+        assertEquals(SalonStatus.ACTIVE, response.getSalonStatus());
+        Dealer dealer = dealerRepository.findByUserId(user.getId()).orElseThrow();
+        assertTrue(dealer.isVerified(), "activating a salon marks it verified — same as the owner's own publish click");
     }
 }

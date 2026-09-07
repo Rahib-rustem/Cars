@@ -5,11 +5,11 @@ import com.cars.car.CarService;
 import com.cars.car.PriceCurrency;
 import com.cars.dealer.DealerBusinessType;
 import com.cars.dealer.DealerPublicService;
-import com.cars.dealer.ImporterApplicationService;
-import com.cars.dealer.ImporterApplicationStatus;
+import com.cars.dealer.BusinessApplicationService;
+import com.cars.dealer.BusinessApplicationStatus;
 import com.cars.dealer.dto.DealerPublicResponse;
-import com.cars.dealer.dto.ImporterApplicationRequest;
-import com.cars.dealer.dto.ImporterApplicationResponse;
+import com.cars.dealer.dto.BusinessApplicationRequest;
+import com.cars.dealer.dto.BusinessApplicationResponse;
 import com.cars.user.Role;
 import com.cars.user.User;
 import org.junit.jupiter.api.BeforeEach;
@@ -31,15 +31,15 @@ import static org.mockito.Mockito.when;
 
 /**
  * Same style as MobileAccountControllerTest — this controller is a thin mirror of
- * DealerController's importer-application endpoints under the mobile Bearer-token
+ * DealerController's business-application endpoints under the mobile Bearer-token
  * namespace (see its class javadoc for why a separate mobile copy exists at all);
- * ImporterApplicationServiceTest already covers the actual business rules
- * (makes required for IMPORTER, resubmitting a PENDING application updates it in
+ * BusinessApplicationServiceTest already covers the actual business rules
+ * (makes required when the applicant requests Distributor status, resubmitting a PENDING application updates it in
  * place, etc.), so this only needs to prove the controller delegates correctly.
  */
 class MobileDealerControllerTest {
 
-    private ImporterApplicationService importerApplicationService;
+    private BusinessApplicationService businessApplicationService;
     private DealerPublicService dealerPublicService;
     private CarService carService;
     private MobileDealerController controller;
@@ -47,60 +47,63 @@ class MobileDealerControllerTest {
 
     @BeforeEach
     void setUp() {
-        importerApplicationService = mock(ImporterApplicationService.class);
+        businessApplicationService = mock(BusinessApplicationService.class);
         dealerPublicService = mock(DealerPublicService.class);
         carService = mock(CarService.class);
-        controller = new MobileDealerController(importerApplicationService, dealerPublicService, carService);
+        controller = new MobileDealerController(businessApplicationService, dealerPublicService, carService);
         user = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 
     @Test
-    void getImporterApplication_returnsNoContentWhenNoneExists() {
-        when(importerApplicationService.getForDealer(42L)).thenReturn(null);
+    void getBusinessApplication_returnsNoContentWhenNoneExists() {
+        when(businessApplicationService.getForDealer(42L)).thenReturn(null);
 
-        var response = controller.getImporterApplication(user);
+        var response = controller.getBusinessApplication(user);
 
         assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
         assertNull(response.getBody());
     }
 
     @Test
-    void getImporterApplication_returnsTheApplicantsMostRecentApplication() {
-        var application = new ImporterApplicationResponse(
-                1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null,
-                "Salon proqramına qoşulmaq istəyirik.", DealerBusinessType.SHOWROOM,
-                List.of(), false, true, List.of(), ImporterApplicationStatus.PENDING,
+    void getBusinessApplication_returnsTheApplicantsMostRecentApplication() {
+        var application = new BusinessApplicationResponse(
+                1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null, null, null,
+                null, null, "Salon proqramına qoşulmaq istəyirik.", null, null, null, false, false, false, false,
+                DealerBusinessType.SHOWROOM,
+                List.of(), false, true, List.of(), BusinessApplicationStatus.PENDING,
                 null, null, LocalDateTime.now(), "Rahib Rustemzade", "+994501112233", "rahib@example.com",
                 "+994501112233"
         );
-        when(importerApplicationService.getForDealer(42L)).thenReturn(application);
+        when(businessApplicationService.getForDealer(42L)).thenReturn(application);
 
-        var response = controller.getImporterApplication(user);
+        var response = controller.getBusinessApplication(user);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(application, response.getBody());
     }
 
     @Test
-    void submitImporterApplication_delegatesToServiceForThisUser() {
-        var request = new ImporterApplicationRequest(
-                "Rahib", "Rustemzade", "rahib@example.com", "Avtoline Motors", "1234567890",
-                null, null, "Salon proqramına qoşulmaq istəyirik.", DealerBusinessType.SHOWROOM,
-                List.of("BMW", "Audi"), List.of(), null, true, "+994501112233"
+    void submitBusinessApplication_delegatesToServiceForThisUser() {
+        var request = new BusinessApplicationRequest(
+                "Rahib", "Rustemzade", "rahib@example.com", null, "Avtoline Motors", "1234567890",
+                null, null, null, "Salon proqramına qoşulmaq istəyirik.",
+                List.of("BMW", "Audi"), List.of(), true, "+994501112233",
+                null, null, null, null, null, null, null, null, null, null, null
         );
-        var expected = new ImporterApplicationResponse(
-                1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null,
-                request.notes(), DealerBusinessType.SHOWROOM, request.makes(), false, true, request.documents(),
-                ImporterApplicationStatus.PENDING, null, null, LocalDateTime.now(),
+        var expected = new BusinessApplicationResponse(
+                1L, null, "Avtoline Motors", "1234567890", null, null, null, null, null, null, null,
+                null, null, request.notes(), null, null, null, false, false, false, false,
+                DealerBusinessType.SHOWROOM, request.makes(), true, true, request.documents(),
+                BusinessApplicationStatus.PENDING, null, null, LocalDateTime.now(),
                 "Rahib Rustemzade", "+994501112233", "rahib@example.com", request.whatsapp()
         );
-        when(importerApplicationService.submit(42L, request)).thenReturn(expected);
+        when(businessApplicationService.submit(42L, request)).thenReturn(expected);
 
-        var response = controller.submitImporterApplication(request, user);
+        var response = controller.submitBusinessApplication(request, user);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(expected, response.getBody());
-        verify(importerApplicationService).submit(42L, request);
+        verify(businessApplicationService).submit(42L, request);
     }
 
     @Test

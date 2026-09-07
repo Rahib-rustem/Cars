@@ -1,26 +1,33 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
-
 abstract interface class BusinessApplicationRemoteDataSource {
   /// Null (mapped from the API's 204 No Content) when the caller has never
   /// applied.
-  Future<ImporterApplicationResponse?> getApplication();
+  Future<BusinessApplicationResponse?> getApplication();
 
-  Future<ImporterApplicationResponse> submit({
-    required String firstName,
-    required String lastName,
-    required String email,
+  Future<BusinessApplicationResponse> submit({
+    required String applicantName,
     required String companyName,
-    required String taxId,
-    required String notes,
-    required BusinessType businessType,
+    String? tagline,
+    String? taxId,
     String? businessRegNo,
+    String? phone,
+    String? address,
+    List<String>? addresses,
+    String? city,
     String? website,
+    String? contactEmail,
+    String? workingHours,
+    String? about,
+    String? logoUrl,
+    List<String>? coverPhotoUrls,
+    bool offersFinancing = false,
+    bool offersTradeIn = false,
+    bool offersWarranty = false,
+    bool offersTestDrive = false,
     required List<String> makes,
-    required String whatsapp,
+    String? whatsapp,
     bool officialRequested = false,
-    bool? operatesSalon,
   });
 }
 
@@ -31,39 +38,58 @@ final class ApiBusinessApplicationRemoteDataSource
   final MobileDealerApi _api;
 
   @override
-  Future<ImporterApplicationResponse?> getApplication() async =>
-      (await _api.getImporterApplication()).data;
+  Future<BusinessApplicationResponse?> getApplication() async =>
+      (await _api.getBusinessApplication()).data;
 
   @override
-  Future<ImporterApplicationResponse> submit({
-    required String firstName,
-    required String lastName,
-    required String email,
+  Future<BusinessApplicationResponse> submit({
+    required String applicantName,
     required String companyName,
-    required String taxId,
-    required String notes,
-    required BusinessType businessType,
+    String? tagline,
+    String? taxId,
     String? businessRegNo,
+    String? phone,
+    String? address,
+    List<String>? addresses,
+    String? city,
     String? website,
+    String? contactEmail,
+    String? workingHours,
+    String? about,
+    String? logoUrl,
+    List<String>? coverPhotoUrls,
+    bool offersFinancing = false,
+    bool offersTradeIn = false,
+    bool offersWarranty = false,
+    bool offersTestDrive = false,
     required List<String> makes,
-    required String whatsapp,
+    String? whatsapp,
     bool officialRequested = false,
-    bool? operatesSalon,
   }) async {
-    final response = await _api.submitImporterApplication(
-      importerApplicationRequest: ImporterApplicationRequest(
-        firstName: firstName,
-        lastName: lastName,
-        email: email,
+    final resolvedAddresses = addresses != null && addresses.isNotEmpty
+        ? addresses
+        : (address == null || address.isEmpty ? null : [address]);
+    final response = await _api.submitBusinessApplication(
+      businessApplicationRequest: BusinessApplicationRequest(
+        applicantName: applicantName,
         companyName: companyName,
+        tagline: tagline,
         taxId: taxId,
         businessRegNo: businessRegNo,
+        phone: phone,
+        addresses: resolvedAddresses,
+        city: city,
         website: website,
-        notes: notes,
-        // New applications never use IMPORTER; activity is operatesSalon.
-        businessType: ImporterApplicationRequestBusinessTypeEnum.SHOWROOM,
+        contactEmail: contactEmail,
+        workingHours: workingHours,
+        notes: about,
+        logoUrl: logoUrl,
+        coverPhotoUrls: coverPhotoUrls,
+        offersFinancing: offersFinancing,
+        offersTradeIn: offersTradeIn,
+        offersWarranty: offersWarranty,
+        offersTestDrive: offersTestDrive,
         officialRequested: officialRequested,
-        operatesSalon: operatesSalon,
         makes: makes,
         documents: const [],
         whatsapp: whatsapp,

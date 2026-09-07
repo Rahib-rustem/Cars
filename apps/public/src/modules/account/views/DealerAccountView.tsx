@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { z } from 'zod';
 import { Button, Input, Alert } from '@/design-system';
 import { LockIcon, UserIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -17,45 +18,86 @@ interface Props {
 }
 
 /**
- * Login credentials only (email + password). Company/contact/salon fields live on the
- * Salon profile page (/dashboard/verification) — that's the customer-facing data with
- * its own review/publish lifecycle, not account identity.
+ * Login credentials: name, email + password. The mobile phone (login identity, OTP) is
+ * read-only here — shown in the banner, changed nowhere in-app. Company/contact/salon
+ * fields live on the Salon profile page (/dashboard/verification) — that's the
+ * customer-facing data with its own review/publish lifecycle, not account identity.
  */
 export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
   const { t } = useI18n();
   const { user, patchUser } = useAuth();
 
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
-  const [emailStatus, setEmailStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
-  const [emailError, setEmailError] = useState('');
+  const [profileStatus, setProfileStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
+  const [profileError, setProfileError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const [pwStatus, setPwStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [pwError, setPwError] = useState('');
   const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
 
   useEffect(() => {
-    const stored = user?.email?.endsWith('@otp.placeholder') ? '' : (user?.email ?? '');
-    setEmail(stored);
-  }, [user?.email]);
+    setFirstName(user?.firstName ?? '');
+    setLastName(user?.lastName ?? '');
+    const storedEmail = user?.email?.endsWith('@otp.placeholder') ? '' : (user?.email ?? '');
+    setEmail(storedEmail);
+  }, [user?.firstName, user?.lastName, user?.email]);
 
-  async function handleSaveEmail(e: React.FormEvent) {
+  const profileSchema = useMemo(
+    () =>
+      z.object({
+        firstName: z.string().trim().min(1, t('common.fieldRequired')).max(80, t('account.profile.nameTooLong')),
+        lastName: z.string().trim().max(80, t('account.profile.nameTooLong')),
+        email: z
+          .string()
+          .trim()
+          .max(255, t('account.profile.emailTooLong'))
+          .refine((value) => !value || isValidOptionalEmail(value), t('account.email.invalid')),
+      }),
+    [t],
+  );
+
+  const profileUpdate = useMemo(() => {
+    const nextFirstName = firstName.trim();
+    const nextLastName = lastName.trim();
+    const nextEmail = email.trim();
+    return {
+      ...(nextFirstName !== (user?.firstName ?? '') ? { firstName: nextFirstName } : {}),
+      ...(nextLastName !== (user?.lastName ?? '') ? { lastName: nextLastName } : {}),
+      ...(nextEmail && nextEmail !== (user?.email ?? '') ? { email: nextEmail } : {}),
+    };
+  }, [firstName, lastName, email, user?.firstName, user?.lastName, user?.email]);
+  const hasChanges = Object.keys(profileUpdate).length > 0;
+
+  async function handleSaveProfile(e: React.FormEvent) {
     e.preventDefault();
-    setEmailError('');
-    if (!isValidOptionalEmail(email)) {
-      setEmailError(t('account.email.invalid'));
+    setProfileError('');
+    const parsed = profileSchema.safeParse({ firstName, lastName, email });
+    if (!parsed.success) {
+      setFieldErrors(Object.fromEntries(
+        parsed.error.issues.map((issue) => [issue.path[0], issue.message]),
+      ) as Record<string, string>);
       return;
     }
-    const trimmed = email.trim();
-    if (!trimmed) return;
-    setEmailStatus(AsyncStatus.LOADING);
+    setFieldErrors({});
+    if (!hasChanges) return;
+    setProfileStatus(AsyncStatus.LOADING);
     try {
-      const updated = await accountApi.updateProfile({ email: trimmed });
-      if (updated.email) patchUser({ email: updated.email });
+      const updated = await accountApi.updateProfile(profileUpdate);
+      setFirstName(updated.firstName);
+      setLastName(updated.lastName);
       setEmail(updated.email ?? '');
-      setEmailStatus(AsyncStatus.SUCCESS);
+      patchUser({
+        firstName: updated.firstName,
+        lastName: updated.lastName,
+        ...(updated.email ? { email: updated.email } : {}),
+      });
+      setProfileStatus(AsyncStatus.SUCCESS);
     } catch (err: unknown) {
-      setEmailError(getApiErrorMessage(err, t('common.error'), t));
-      setEmailStatus(AsyncStatus.ERROR);
+      setProfileError(getApiErrorMessage(err, t('common.error'), t));
+      setProfileStatus(AsyncStatus.ERROR);
     }
   }
 
@@ -110,7 +152,7 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
         <p className="mt-1 text-sm text-gray-500">{t('account.dealer.subtitle')}</p>
       </div>
 
-      {/* Identity — profile header banner + email form */}
+      {/* Identity — profile header banner + name/email form */}
       <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
         <div className="flex items-center gap-4 border-b border-gray-100 bg-gradient-to-r from-primary-50 to-white px-5 py-5">
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary-600 text-lg font-bold text-white">
@@ -126,36 +168,59 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
           </div>
         </div>
 
-        <form noValidate onSubmit={handleSaveEmail} className="space-y-4 p-5 sm:p-6">
-          <div>
-            <h2 className="text-sm font-semibold text-gray-900">{t('account.section.identity')}</h2>
-          </div>
-          <div className="max-w-xs sm:max-w-sm">
+        <form noValidate onSubmit={handleSaveProfile} className="space-y-4 p-5 sm:p-6">
+          <div className="grid gap-4 sm:grid-cols-2">
             <Input
-              label={t('account.email.optional')}
-              type="email"
-              value={email}
+              label={t('auth.name.first')}
+              value={firstName}
               onChange={(e) => {
-                setEmail(e.target.value);
-                setEmailStatus(AsyncStatus.IDLE);
-                setEmailError('');
+                setFirstName(e.target.value);
+                setProfileStatus(AsyncStatus.IDLE);
+                setProfileError('');
+                setFieldErrors((errors) => ({ ...errors, firstName: '' }));
               }}
-              placeholder={t('account.email.placeholder')}
-              hint={t('account.email.hint')}
-              error={emailError || undefined}
-              autoComplete="email"
+              autoComplete="given-name"
+              error={fieldErrors.firstName}
+            />
+            <Input
+              label={t('auth.name.last')}
+              value={lastName}
+              onChange={(e) => {
+                setLastName(e.target.value);
+                setProfileStatus(AsyncStatus.IDLE);
+                setProfileError('');
+                setFieldErrors((errors) => ({ ...errors, lastName: '' }));
+              }}
+              autoComplete="family-name"
+              error={fieldErrors.lastName}
             />
           </div>
-          {emailStatus === AsyncStatus.SUCCESS && (
-            <Alert variant="success">{t('account.email.saved')}</Alert>
+          <Input
+            label={t('account.email.optional')}
+            type="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setProfileStatus(AsyncStatus.IDLE);
+              setProfileError('');
+              setFieldErrors((errors) => ({ ...errors, email: '' }));
+            }}
+            placeholder={t('account.email.placeholder')}
+            hint={t('account.email.hint')}
+            error={fieldErrors.email}
+            autoComplete="email"
+          />
+          {profileError && <Alert variant="error">{profileError}</Alert>}
+          {profileStatus === AsyncStatus.SUCCESS && (
+            <Alert variant="success">{t('account.profileSaved')}</Alert>
           )}
-          <div className="flex justify-end border-t border-gray-100 pt-4">
+          <div className="flex justify-end">
             <Button
               type="submit"
-              isLoading={emailStatus === AsyncStatus.LOADING}
-              disabled={!email.trim()}
+              isLoading={profileStatus === AsyncStatus.LOADING}
+              disabled={!hasChanges}
             >
-              {t('action.save')}
+              {t('account.profile.saveChanges')}
             </Button>
           </div>
         </form>
@@ -173,7 +238,7 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
               <p className="mt-0.5 text-sm text-gray-500">{t('account.changePassword')}</p>
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             <Input
               label={t('account.currentPassword')}
               type="password"
@@ -203,7 +268,7 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
           {pwStatus === AsyncStatus.SUCCESS && (
             <Alert variant="success">{t('account.passwordSaved')}</Alert>
           )}
-          <div className="flex justify-end border-t border-gray-100 pt-4">
+          <div className="flex justify-end">
             <Button
               type="submit"
               variant="secondary"

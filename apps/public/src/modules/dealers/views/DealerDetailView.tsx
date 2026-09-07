@@ -3,15 +3,15 @@ import { Suspense } from 'react';
 import { dealerSchema, withLocale } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { BadgeCheckIcon, BuildingIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
+import { BadgeCheckIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
 import type { DealerPublic } from '@cars/types';
 import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkeleton';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
-import { ListingImage } from '@/shared/components/ListingImage';
 import { serverApiGet } from '@/shared/libs/api/server';
 import { DealerContactCard } from '../components/DealerContactCard';
 import { DealerCoverSlider } from '../components/DealerCoverSlider';
+import { DealerLogo } from '../components/DealerLogo';
 import { DealerListingGrid } from '../components/DealerListingGrid';
 
 /**
@@ -58,13 +58,8 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
   const dealerPath = dealer.slug
     ? `/avtosalonlar/${dealer.slug}`
     : `/avtosalonlar/${dealer.id}`;
-  // Importers have no salon catalog to be "part of" (no browse/list page) — the middle
-  // "Avtosalonlar" crumb would incorrectly label them as a showroom, so it's omitted.
-  // That leaves them with only their own name, which is why the trail is conditional.
   const crumbItems = [
-    ...(dealer.businessType === 'IMPORTER'
-      ? []
-      : [{ label: t('dealers.page.title'), href: withLocale(locale, '/avtosalonlar') }]),
+    { label: t('dealers.page.title'), href: withLocale(locale, '/avtosalonlar') },
     { label: dealer.companyName, href: withLocale(locale, dealerPath) },
   ];
 
@@ -110,20 +105,12 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
 
               <div className="relative px-4 sm:px-6 lg:px-8">
                 <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-5">
-                  <div className="relative z-10 -mt-12 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border-[3px] border-white bg-white shadow-lg sm:-mt-16 sm:h-28 sm:w-28">
-                    {dealer.logoUrl ? (
-                      <ListingImage
-                        src={dealer.logoUrl}
-                        alt={dealer.companyName}
-                        fill
-                        className="object-contain p-2"
-                        sizes="112px"
-                        priority
-                      />
-                    ) : (
-                      <BuildingIcon size={40} className="text-gray-300" />
-                    )}
-                  </div>
+                  <DealerLogo
+                    url={dealer.logoUrl}
+                    name={dealer.companyName}
+                    sizes="112px"
+                    className="relative z-10 -mt-12 h-24 w-24 shrink-0 rounded-xl border-[3px] border-white text-3xl shadow-lg sm:-mt-16 sm:h-28 sm:w-28"
+                  />
                   <div className="min-w-0 flex-1 pt-1 sm:pb-0.5 sm:pt-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">

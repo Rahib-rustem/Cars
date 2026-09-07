@@ -10,6 +10,7 @@ const LABELS = {
   select: 'Select',
   dayFrom: 'Start day',
   dayTo: 'End day',
+  everyDay: 'Every day',
   days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
 };
 
@@ -107,6 +108,7 @@ describe('WorkingHoursPicker', () => {
       select: 'Select',
       dayFrom: 'Start day',
       dayTo: 'End day',
+      everyDay: 'Every day',
       days: ['Bazar ertəsi', 'Çərşənbə axşamı', 'Çərşənbə', 'Cümə axşamı', 'Cümə', 'Şənbə', 'Bazar'],
     };
     render(<ControlledPicker value="B.e, C | 09:00 - 18:00" labels={fullNameLabels} />);
@@ -142,5 +144,31 @@ describe('WorkingHoursPicker', () => {
     expect(screen.getByLabelText('End day')).toBeDisabled();
     expect(screen.getByLabelText('From')).toBeDisabled();
     expect(screen.getByLabelText('To')).toBeDisabled();
+  });
+
+  it('"Every day" ticks Mon–Sun, locks the day selects, and commits once times are set', async () => {
+    const user = userEvent.setup();
+    const onValue = vi.fn();
+    render(<ControlledPicker onValue={onValue} />);
+
+    await user.click(screen.getByLabelText('Every day'));
+    expect(screen.getByLabelText('Start day')).toBeDisabled();
+    expect(screen.getByLabelText('End day')).toBeDisabled();
+    expect(screen.getByLabelText('Start day')).toHaveValue('0');
+    expect(screen.getByLabelText('End day')).toHaveValue('6');
+
+    await user.selectOptions(screen.getByLabelText('From'), '09:00');
+    await user.selectOptions(screen.getByLabelText('To'), '18:00');
+    expect(onValue).toHaveBeenLastCalledWith('Mon → Sun | 09:00 - 18:00');
+
+    // Unticking frees the day selects again.
+    await user.click(screen.getByLabelText('Every day'));
+    expect(screen.getByLabelText('Start day')).toBeEnabled();
+  });
+
+  it('shows "Every day" pre-checked when the saved value already spans Mon–Sun', () => {
+    render(<ControlledPicker value="Mon → Sun | 10:00 - 19:00" />);
+    expect(screen.getByLabelText('Every day')).toBeChecked();
+    expect(screen.getByLabelText('Start day')).toBeDisabled();
   });
 });

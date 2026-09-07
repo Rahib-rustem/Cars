@@ -15,7 +15,6 @@ interface LegalPageViewProps {
     | 'safety'
     | 'posting-rules'
     | 'dealers-help'
-    | 'importer-help'
     | 'order-recommendations'
   >;
   initialContent?: InfoPageContent;
@@ -32,7 +31,7 @@ export function LegalPageView({ pageId, initialContent }: LegalPageViewProps) {
       subtitle={content.hero.subtitle}
       lastUpdated={content.hero.lastUpdated}
       document
-      hideSupport={pageId === 'dealers-help' || pageId === 'importer-help'}
+      hideSupport={pageId === 'dealers-help'}
     >
       <LegalDocument
         sections={content.sections}

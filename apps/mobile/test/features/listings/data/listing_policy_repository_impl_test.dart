@@ -8,11 +8,11 @@ import 'package:avtoline_mobile/src/features/listings/data/listing_policy_reposi
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
 
 void main() {
-  test('maps complete importer policy without client-side defaults', () async {
+  test('maps a complete showroom policy without client-side defaults', () async {
     final repository = ListingPolicyRepositoryImpl(
       _Remote(
         MobileListingPolicyResponse(
-          sellerType: MobileListingPolicyResponseSellerTypeEnum.IMPORTER,
+          sellerType: MobileListingPolicyResponseSellerTypeEnum.SHOWROOM,
           listingCreationAllowed: true,
           orderListingsEnabled: true,
           orderListingRequired: true,
@@ -28,7 +28,7 @@ void main() {
 
     expect(result, isA<Success<ListingPolicy>>());
     final policy = (result as Success<ListingPolicy>).value;
-    expect(policy.sellerType, ListingSellerType.importer);
+    expect(policy.sellerType, ListingSellerType.showroom);
     expect(policy.minimumImages(availableByOrder: true), 7);
     expect(policy.isOrderEligible(' bmw '), isTrue);
   });

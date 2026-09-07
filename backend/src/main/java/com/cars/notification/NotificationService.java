@@ -138,22 +138,20 @@ public class NotificationService {
     }
 
     /**
-     * Importer approval is final (verified immediately) — SUCCESS/green. Showroom approval only
-     * opens the salon-profile step (still unverified, salonStatus=DRAFT), so it's framed as
-     * in-progress — WARNING/amber — rather than a completed confirmation. The real "confirmed"
-     * notification for showrooms is {@link #dealerVerified}, sent once admin approves the salon
-     * profile itself.
+     * Single-stage approval. The salon page is <b>not</b> published automatically — the owner
+     * previews the seeded profile and publishes it themselves ({@code published == false}),
+     * unless the admin ticked "publish now" ({@code published == true}). The verified-trust
+     * badge is a separate, optional flow ({@link #dealerVerified}).
      */
-    public void businessApplicationApproved(Long userId, String companyName, boolean importer) {
-        String title = importer ? "Biznes müraciətiniz təsdiqləndi" : "Biznes müraciətiniz qəbul edildi";
-        String message = importer
-                ? "\"" + companyName + "\" üçün idxalçı statusu aktivləşdirildi. İdarəetmə panelindən sifarişlə elan yerləşdirə bilərsiniz."
-                : "\"" + companyName + "\" üçün müraciətiniz qəbul edilib və icra prosesindədir. Salon profilinizi tamamlayaraq təsdiqə göndərin.";
-        send(userId, importer ? NotificationType.SUCCESS : NotificationType.WARNING, NotificationCategory.BUSINESS_APPROVED,
-                title,
+    public void businessApplicationApproved(Long userId, String companyName, boolean published) {
+        String message = published
+                ? "\"" + companyName + "\" təsdiqləndi və yayımlandı. Profili idarəetmə panelindən istənilən vaxt tamamlaya bilərsiniz."
+                : "\"" + companyName + "\" təsdiqləndi. Səhifəniz hazırdır — idarəetmə panelindən nəzərdən keçirib \"Yayımla\" düyməsi ilə canlıya çıxarın.";
+        send(userId, NotificationType.SUCCESS, NotificationCategory.BUSINESS_APPROVED,
+                "Səhifəniz təsdiqləndi",
                 message,
-                "/account/business",
-                Map.of("companyName", companyName, "importer", importer));
+                "/dashboard",
+                Map.of("companyName", companyName));
     }
 
     public void businessApplicationRejected(Long userId, String companyName, String reason) {
@@ -163,7 +161,7 @@ public class NotificationService {
         send(userId, NotificationType.ERROR, NotificationCategory.BUSINESS_REJECTED,
                 "Biznes müraciətiniz imtina edildi",
                 message,
-                "/account/business",
+                "/dashboard",
                 reason != null ? Map.of("companyName", companyName, "reason", reason) : Map.of("companyName", companyName));
     }
 

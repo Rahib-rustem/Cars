@@ -12,6 +12,7 @@ import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dar
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_summary.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_directory_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
+import 'package:avtoline_mobile/src/features/dealer/presentation/widgets/dealer_grid_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -52,7 +53,7 @@ void main() {
     );
   }
 
-  testWidgets('shows row-shaped skeleton placeholders while loading', (
+  testWidgets('shows grid-shaped skeleton placeholders while loading', (
     tester,
   ) async {
     final pending = Completer<Result<DealerPage>>();
@@ -60,24 +61,35 @@ void main() {
     await tester.pump();
 
     expect(find.byType(ShimmerBox), findsWidgets);
+    expect(find.byType(GridView), findsOneWidget);
     expect(find.byType(CircularProgressIndicator), findsNothing);
 
     pending.complete(
       const Success(
-        DealerPage(items: [], page: 0, totalPages: 0, totalItems: 0, hasNextPage: false),
+        DealerPage(
+          items: [],
+          page: 0,
+          totalPages: 0,
+          totalItems: 0,
+          hasNextPage: false,
+        ),
       ),
     );
     await tester.pumpAndSettle();
   });
 
-  testWidgets('shows an empty state when there are no dealers', (
-    tester,
-  ) async {
+  testWidgets('shows an empty state when there are no dealers', (tester) async {
     await pumpScreen(
       tester,
       _FakeDealerRepository(
         const Success(
-          DealerPage(items: [], page: 0, totalPages: 0, totalItems: 0, hasNextPage: false),
+          DealerPage(
+            items: [],
+            page: 0,
+            totalPages: 0,
+            totalItems: 0,
+            hasNextPage: false,
+          ),
         ),
       ),
     );
@@ -97,23 +109,30 @@ void main() {
   });
 
   testWidgets(
-    'renders dealer cards and navigates to the tapped dealer',
+    'renders dealer cards in a 2-column grid and navigates to the tapped dealer',
     (tester) async {
-      const dealer = DealerSummary(
-        id: 1,
-        companyName: 'Avtoline Motors',
-        slug: 'avtoline-motors',
-        verified: true,
-      );
+      const dealers = [
+        DealerSummary(
+          id: 1,
+          companyName: 'Avtoline Motors',
+          slug: 'avtoline-motors',
+          verified: true,
+        ),
+        DealerSummary(
+          id: 2,
+          companyName: 'Nərgiz Motors',
+          slug: 'nergiz-motors',
+        ),
+      ];
       await pumpScreen(
         tester,
         _FakeDealerRepository(
           const Success(
             DealerPage(
-              items: [dealer],
+              items: dealers,
               page: 0,
               totalPages: 1,
-              totalItems: 1,
+              totalItems: 2,
               hasNextPage: false,
             ),
           ),
@@ -121,9 +140,24 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Avtoline Motors'), findsOneWidget);
+      // Row-paired via IntrinsicHeight, not a fixed-aspect-ratio SliverGrid
+      // (2026-09-05 — a uniform cell height either overflowed rich cards
+      // or left sparse ones full of empty space) — both cards should sit
+      // side by side at the same vertical position.
+      expect(find.byType(DealerGridCard), findsNWidgets(2));
+      expect(find.byType(IntrinsicHeight), findsOneWidget);
+      final positions = find
+          .byType(DealerGridCard)
+          .evaluate()
+          .map((element) => tester.getTopLeft(find.byWidget(element.widget)))
+          .toList();
+      expect(positions[0].dy, positions[1].dy);
+      expect(positions[0].dx, isNot(positions[1].dx));
+      expect(tester.takeException(), isNull);
 
-      await tester.tap(find.text('Avtoline Motors'));
+      // 'Avtoline Motors' has 2 matches with no cover photo set — the
+      // card's own title and the cover-fallback text both show the name.
+      await tester.tap(find.byType(DealerGridCard).first);
       await tester.pumpAndSettle();
 
       expect(find.text('dealer-page-avtoline-motors'), findsOneWidget);

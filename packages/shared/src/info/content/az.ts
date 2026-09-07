@@ -148,17 +148,17 @@ const az: InfoPageContentMap = {
       },
       {
         id: 'business',
-        title: 'Avtosalon və idxalçılar üçün',
+        title: 'Avtosalonlar üçün',
         items: [
           {
             id: 'business-apply',
             question: 'Biznes hesabına necə müraciət edə bilərəm?',
-            answer: 'Hesabınıza daxil olun, Hesabım → Biznes bölməsindən «Avtosalon» və ya «İdxalçı» növünü seçin, şirkət məlumatlarını və tələb olunan sənədləri təqdim edin. Müraciətin vəziyyətini eyni bölmədən izləyə bilərsiniz.',
+            answer: 'Avtosalonlar → «Qoşul» səhifəsindən müraciət edin: fəaliyyət növü, ad, mobil nömrə və şirkət adını qeyd edin. Admin təsdiqindən sonra səhifəniz dərhal yayımlanır. Müraciətin vəziyyətini eyni səhifədən izləyə bilərsiniz.',
           },
           {
             id: 'business-types',
-            question: 'Avtosalon və İdxalçı hesablarının fərqi nədir?',
-            answer: 'Avtosalon hesabı fiziki satış ünvanı və salon profili olan bizneslər üçündür. İdxalçı hesabı avtomobilləri əvvəlcədən sifariş əsasında gətirən bizneslər üçündür və təsdiqlənmiş markalar üzrə elanlar «Sifarişlə» göstərilir.',
+            question: 'Diler və Distributor arasında fərq nədir?',
+            answer: 'Hər ikisi Avtosalon hesabıdır. Diler adi avtosalondur. Distributor rəsmi nümayəndədir — təmsil etdiyi markalar üzrə elanlarında «Rəsmi» nişanı görünür. Hər iki halda elanı «Sifarişlə» kimi işarələmək mümkündür.',
           },
           {
             id: 'business-cost',
@@ -344,42 +344,6 @@ const az: InfoPageContentMap = {
         title: '2. Müraciət',
         paragraphs: [
           'Hesabım → Biznes bölməsindən «Avtosalon» seçərək müraciət edin. Şirkət məlumatlarınız və sənədləriniz yoxlanıldıqdan sonra biznes statusu aktivləşdirilir. Daha sonra salon profilinizi idarəetmə panelindən tamamlaya bilərsiniz.',
-        ],
-      },
-      {
-        id: 'support',
-        title: '3. Dəstək',
-        paragraphs: ['Biznes sualları üçün: businesses@avtoline.az'],
-      },
-    ],
-  },
-
-  'importer-help': {
-    type: 'legal',
-    meta: {
-      title: 'İdxalçı təlimatı — Avtoline',
-      description: 'İdxalçı statusunun üstünlükləri və Avtoline-də biznesinizi necə qurmaq olar.',
-    },
-    hero: {
-      title: 'İdxalçı təlimatı',
-      subtitle: 'Sifariş əsasında gətirdiyiniz avtomobilləri şəffaf və düzgün statusla təqdim edin.',
-    },
-    sections: [
-      {
-        id: 'benefits',
-        title: '1. Üstünlüklər',
-        paragraphs: ['İdxalçı statusu sizə aşağıdakıları təmin edir:'],
-        bullets: [
-          'Təsdiqlənmiş markalarınız üzrə bütün elanların avtomatik «Sifarişlə» formatında yerləşməsi',
-          'İdarəetmə panelinə tam giriş və biznes statusu',
-          'Şirkət məlumatlarının yoxlanılması ilə alıcılar üçün daha şəffaf təqdimat',
-        ],
-      },
-      {
-        id: 'apply',
-        title: '2. Müraciət',
-        paragraphs: [
-          'Hesabım → Biznes bölməsindən «İdxalçı» seçərək müraciət edə bilərsiniz. Müraciətiniz təsdiqləndikdən sonra idarəetmə panelinə giriş açılır.',
         ],
       },
       {

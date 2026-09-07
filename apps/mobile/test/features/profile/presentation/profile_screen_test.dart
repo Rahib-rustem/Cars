@@ -104,34 +104,8 @@ void main() {
     );
   });
 
-  testWidgets(
-    'an Importer dealer sees the Dashboard link but not Salon — importers '
-    'have no public storefront, matching web\'s sidebar restriction',
-    (tester) async {
-      await pumpProfile(
-        tester,
-        profile: const AccountProfile(
-          id: 3573,
-          phone: '+994501112200',
-          role: 'DEALER',
-          activeListings: 0,
-          pendingListings: 0,
-          totalListings: 0,
-          canDeleteAccount: true,
-          dealerId: 170,
-          companyName: 'Avtoline Import',
-          businessType: 'IMPORTER',
-          dealerVerified: true,
-        ),
-      );
-
-      expect(find.text('Ümumi baxış'), findsOneWidget);
-      expect(find.text('Salon profili'), findsNothing);
-    },
-  );
-
-  testWidgets('a plain buyer sees the "become a business" entry and no dealer '
-      'identity card', (tester) async {
+  testWidgets('a plain buyer sees no dealer identity card and no business '
+      'entry (that moved to the Avto xidmətlər banner)', (tester) async {
     await pumpProfile(
       tester,
       profile: const AccountProfile(
@@ -145,7 +119,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Avtosalon olun'), findsOneWidget);
+    expect(find.text('Avtosalon olun'), findsNothing);
     expect(find.byIcon(Icons.storefront), findsNothing);
   });
 

@@ -78,10 +78,11 @@ class _CatalogSimilarListingsState extends State<CatalogSimilarListings> {
           final columns = constraints.maxWidth >= 700 ? 4 : 2;
           final width =
               (constraints.maxWidth - AppSpacing.sm * (columns - 1)) / columns;
-          // Keep the exact same card extents as the main catalog grid. The
-          // previous 238px mobile extent was 10px shorter and caused the
-          // footer to overflow when both price rows were present.
-          final height = constraints.maxWidth >= 700 ? 278.0 : 248.0;
+          // Same formula as the main catalog/dealer/favorites grids — see
+          // catalogListingCardHeight's doc comment for why a flat constant
+          // isn't safe here (the photo grows with cell width, the text
+          // below it doesn't).
+          final height = catalogListingCardHeight(width);
           return Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,

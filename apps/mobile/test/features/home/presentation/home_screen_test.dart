@@ -51,7 +51,7 @@ void main() {
     (tester) async {
       await pumpApp(tester);
 
-      expect(find.byType(GridView), findsOneWidget);
+      expect(find.byKey(HomeScreen.actionGridKey), findsOneWidget);
       expect(find.text('Elanlarım'), findsOneWidget);
       expect(find.text('Mesajlar'), findsNothing);
       expect(find.text('Profil'), findsOneWidget);
@@ -70,6 +70,55 @@ void main() {
     expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
     final badge = tester.widget<Badge>(find.byType(Badge));
     expect(badge.label, isNull);
+  });
+
+  testWidgets(
+    'the Avto xidmətlər hub has an entry in the actions grid, alongside '
+    'browse/create-listing/profile — one grid, not several separate '
+    'button groups (2026-09-05, istifadəçi: "grid formada daha cool, daha '
+    'müasir formada düzəldək")',
+    (tester) async {
+      await pumpApp(tester);
+
+      expect(find.byKey(HomeScreen.actionGridKey), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(HomeScreen.actionGridKey),
+          matching: find.text('Avto xidmətlər'),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('the browse-listings hero CTA is the one visually distinct '
+      'action, everything else sits in the grid below it', (tester) async {
+    await pumpApp(tester);
+
+    expect(find.widgetWithText(InkWell, 'Elanlara bax'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(HomeScreen.actionGridKey),
+        matching: find.text('Elanlara bax'),
+      ),
+      findsNothing,
+    );
+  });
+
+  testWidgets('a guest sees a sign-in tile in the grid instead of the '
+      'authenticated quick actions', (tester) async {
+    session = SessionController(_Auth());
+    await session.restore();
+    await pumpApp(tester);
+
+    expect(
+      find.descendant(
+        of: find.byKey(HomeScreen.actionGridKey),
+        matching: find.text('Daxil ol'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Elanlarım'), findsNothing);
   });
 }
 

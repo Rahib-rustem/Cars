@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import { serverApiGet } from '@/shared/libs/api/server';
 import { DealerCard, DealerCardSkeleton } from '../components/DealerCard';
+import { AutoServicesBanner } from '../components/AutoServicesBanner';
+import { AutoServicesTabs } from '../components/AutoServicesTabs';
 import { Button, EmptyState, Input } from '@/design-system';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { PaginationNav } from '@/shared/components/PaginationNav';
@@ -100,12 +102,12 @@ export async function DealersListView({ searchParams }: Props) {
   const search = (searchParams.search ?? '').trim();
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="mb-6 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold text-gray-900">
-            {t('dealers.page.title')}
+            {t('autoServices.title')}
           </h1>
-          <p className="mt-1 text-sm text-gray-500">{t('dealers.page.desc')}</p>
+          <p className="mt-1 text-sm text-gray-500">{t('autoServices.subtitle')}</p>
         </div>
 
         <form
@@ -125,6 +127,14 @@ export async function DealersListView({ searchParams }: Props) {
             {t('action.search')}
           </Button>
         </form>
+      </div>
+
+      <div className="mb-6">
+        <AutoServicesBanner />
+      </div>
+
+      <div className="mb-6">
+        <AutoServicesTabs />
       </div>
 
       <Suspense fallback={<DealersGridSkeleton />}>

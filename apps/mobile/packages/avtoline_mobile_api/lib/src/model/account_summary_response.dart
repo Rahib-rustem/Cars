@@ -161,9 +161,7 @@ enum AccountSummaryResponseRoleEnum {
 
 enum AccountSummaryResponseBusinessTypeEnum {
   @JsonValue(r'SHOWROOM')
-  SHOWROOM(r'SHOWROOM'),
-  @JsonValue(r'IMPORTER')
-  IMPORTER(r'IMPORTER');
+  SHOWROOM(r'SHOWROOM');
 
   const AccountSummaryResponseBusinessTypeEnum(this.value);
 

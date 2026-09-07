@@ -7,7 +7,7 @@ import com.cars.auth.PasswordResetTokenRepository;
 import com.cars.auth.RefreshTokenService;
 import com.cars.car.CarRepository;
 import com.cars.car.CarService;
-import com.cars.dealer.ImporterApplicationRepository;
+import com.cars.dealer.BusinessApplicationRepository;
 import com.cars.inquiry.InquiryRepository;
 import com.cars.report.ListingReportRepository;
 import com.cars.user.User;
@@ -31,7 +31,7 @@ public class UserDataDeletionService {
     private final CarService carService;
     private final InquiryRepository inquiryRepository;
     private final ListingReportRepository listingReportRepository;
-    private final ImporterApplicationRepository importerApplicationRepository;
+    private final BusinessApplicationRepository businessApplicationRepository;
     private final OtpRepository otpRepository;
     private final PasswordResetTokenRepository passwordResetTokenRepository;
     private final RefreshTokenService refreshTokenService;
@@ -55,7 +55,7 @@ public class UserDataDeletionService {
         listingReportRepository.deleteByReporterId(userId);
         aiModerationEventRepository.deleteByUserId(userId);
         aiUsageLogRepository.deleteByUserId(userId);
-        importerApplicationRepository.deleteByUserId(userId);
+        businessApplicationRepository.deleteByUserId(userId);
 
         List<Long> carIds = carRepository.findAllIdsBySellerUserId(userId);
         for (Long carId : carIds) {

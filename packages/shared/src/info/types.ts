@@ -10,7 +10,6 @@ export type InfoPageId =
   | 'safety'
   | 'posting-rules'
   | 'dealers-help'
-  | 'importer-help'
   | 'law'
   | 'order-recommendations';
 

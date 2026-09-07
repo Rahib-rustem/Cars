@@ -1,4 +1,5 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
@@ -7,166 +8,161 @@ import 'package:avtoline_mobile/src/features/business/data/business_application_
 import 'package:avtoline_mobile/src/features/business/data/business_application_repository_impl.dart';
 import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 
+// uploadImage's HTTP flow isn't unit-tested here — same rationale as
+// salon_repository_impl_test.dart: presign/PUT/confirm is a thin,
+// unconditional pass-through with nothing this repository branches on.
 void main() {
   BusinessApplicationRepositoryImpl repository(_FakeRemote remote) =>
-      BusinessApplicationRepositoryImpl(remote, const FailureMapper());
+      BusinessApplicationRepositoryImpl(
+        remote,
+        MobileMediaApi(Dio()),
+        Dio(),
+        const FailureMapper(),
+      );
 
-  test('getApplication maps null (no prior application) to a null domain value', () async {
-    final result = await repository(_FakeRemote(application: null)).getApplication();
+  test('getApplication maps null to a null domain value', () async {
+    final result = await repository(_FakeRemote()).getApplication();
 
     expect(result, isA<Success<BusinessApplication?>>());
     expect((result as Success<BusinessApplication?>).value, isNull);
   });
 
-  test('getApplication maps every field, including the IMPORTER business type', () async {
-    final response = ImporterApplicationResponse(
-      companyName: 'Avtoline Motors',
-      taxId: '1234567890',
-      businessRegNo: 'REG-1',
-      website: 'https://avtoline.az',
-      notes: 'Salon proqramına qoşulmaq istəyirik.',
-      businessType: ImporterApplicationResponseBusinessTypeEnum.IMPORTER,
-      makes: const ['BMW', 'Audi'],
-      whatsapp: '+994501234567',
-      documents: const ['https://cdn/doc1.pdf'],
-      status: ImporterApplicationResponseStatusEnum.PENDING,
-      createdAt: DateTime(2026, 1, 15),
-    );
-
-    final result = await repository(
-      _FakeRemote(application: response),
-    ).getApplication();
-
-    final application = (result as Success<BusinessApplication?>).value!;
-    expect(application.companyName, 'Avtoline Motors');
-    expect(application.businessType, BusinessType.importer);
-    expect(application.status, BusinessApplicationStatus.pending);
-    expect(application.makes, ['BMW', 'Audi']);
-    expect(application.whatsapp, '+994501234567');
-    expect(application.documents, ['https://cdn/doc1.pdf']);
-    expect(application.createdAt, DateTime(2026, 1, 15));
-  });
-
-  test('getApplication maps APPROVED and REJECTED statuses distinctly', () async {
-    Future<BusinessApplicationStatus> statusFor(
-      ImporterApplicationResponseStatusEnum status,
-    ) async {
-      final response = ImporterApplicationResponse(
-        companyName: 'X',
-        businessType: ImporterApplicationResponseBusinessTypeEnum.SHOWROOM,
-        status: status,
-      );
-      final result = await repository(
-        _FakeRemote(application: response),
-      ).getApplication();
-      return (result as Success<BusinessApplication?>).value!.status;
-    }
-
-    expect(
-      await statusFor(ImporterApplicationResponseStatusEnum.APPROVED),
-      BusinessApplicationStatus.approved,
-    );
-    expect(
-      await statusFor(ImporterApplicationResponseStatusEnum.REJECTED),
-      BusinessApplicationStatus.rejected,
-    );
-  });
-
-  test('getApplication maps a transport error to a typed failure', () async {
-    final result = await repository(
-      _FakeRemote(getError: const SocketExceptionStub()),
-    ).getApplication();
-
-    expect(result, isA<Failure<BusinessApplication?>>());
-  });
-
-  test('submit sends the trimmed draft and maps the created application back', () async {
-    final remote = _FakeRemote();
-    const draft = BusinessApplicationDraft(
-      firstName: '  Rahib  ',
-      lastName: ' Rustemzade ',
-      email: ' rahib@example.com ',
-      companyName: ' Avtoline Motors ',
-      taxId: ' 1234567890 ',
-      notes: ' Salon proqramına qoşulmaq istəyirik. ',
-      businessType: BusinessType.showroom,
-      operatesSalon: true,
-      whatsapp: '0501234567',
-    );
-
-    final result = await repository(remote).submit(draft);
-
-    expect(result, isA<Success<BusinessApplication>>());
-    expect(remote.lastSubmitFirstName, 'Rahib');
-    expect(remote.lastSubmitLastName, 'Rustemzade');
-    expect(remote.lastSubmitEmail, 'rahib@example.com');
-    expect(remote.lastSubmitCompanyName, 'Avtoline Motors');
-    expect(remote.lastSubmitOfficialRequested, isFalse);
-    expect(remote.lastSubmitOperatesSalon, isTrue);
-    expect(remote.lastSubmitMakes, isEmpty);
-    expect(remote.lastSubmitWhatsapp, '+994501234567');
-  });
-
-  test('submit forwards officialRequested and only then sends makes', () async {
-    final remote = _FakeRemote();
-    const draft = BusinessApplicationDraft(
-      firstName: 'Rahib',
-      lastName: 'Rustemzade',
-      email: 'rahib@example.com',
-      companyName: 'Avtoline Motors',
-      taxId: '1234567890',
-      notes: 'Rəsmi diler müraciəti.',
-      businessType: BusinessType.showroom,
-      officialRequested: true,
-      operatesSalon: true,
-      makes: ['BMW', 'Audi'],
-      whatsapp: '+994501234567',
-    );
-
-    await repository(remote).submit(draft);
-
-    expect(remote.lastSubmitOfficialRequested, isTrue);
-    expect(remote.lastSubmitMakes, ['BMW', 'Audi']);
-  });
-
-  test('submit drops makes when officialRequested is off', () async {
-    final remote = _FakeRemote();
-    const draft = BusinessApplicationDraft(
-      firstName: 'Rahib',
-      lastName: 'Rustemzade',
-      email: 'rahib@example.com',
-      companyName: 'Avtoline Motors',
-      taxId: '1234567890',
-      notes: 'Adi salon.',
-      businessType: BusinessType.showroom,
-      officialRequested: false,
-      operatesSalon: true,
-      makes: ['BMW'],
-      whatsapp: '+994501234567',
-    );
-
-    await repository(remote).submit(draft);
-
-    expect(remote.lastSubmitOfficialRequested, isFalse);
-    expect(remote.lastSubmitMakes, isEmpty);
-  });
-
-  test('submit maps a remote failure instead of throwing', () async {
-    final result = await repository(
-      _FakeRemote(submitError: const SocketExceptionStub()),
-    ).submit(
-      const BusinessApplicationDraft(
-        firstName: 'A',
-        lastName: 'B',
-        email: 'a@b.com',
-        companyName: 'C',
-        taxId: 'D',
-        notes: 'E',
-        businessType: BusinessType.showroom,
-        operatesSalon: true,
-        whatsapp: '+994501234567',
+  test('getApplication maps an APPROVED response with a tagline', () async {
+    final remote = _FakeRemote(
+      application: BusinessApplicationResponse(
+        companyName: 'Mitsubishi Azerbaijan',
+        tagline: 'Avtomobillərin xaricdən gətirilməsi',
+        status: BusinessApplicationResponseStatusEnum.APPROVED,
+        officialRequested: true,
+        makes: const ['Toyota'],
       ),
     );
+
+    final value =
+        ((await repository(remote).getApplication()) as Success).value
+            as BusinessApplication;
+
+    expect(value.status, BusinessApplicationStatus.approved);
+    expect(value.tagline, 'Avtomobillərin xaricdən gətirilməsi');
+    expect(value.officialRequested, isTrue);
+    expect(value.makes, ['Toyota']);
+  });
+
+  test(
+    'submit sends applicantName/companyName/tagline and drops makes for a Diler',
+    () async {
+      final remote = _FakeRemote();
+      await repository(remote).submit(
+        const BusinessApplicationDraft(
+          applicantName: '  Rəşad Məmmədov  ',
+          companyName: '  Test Salon  ',
+          tagline: 'Bakıda satış',
+          taxId: '',
+          makes: ['BMW'],
+        ),
+      );
+
+      expect(remote.lastApplicantName, 'Rəşad Məmmədov');
+      expect(remote.lastCompanyName, 'Test Salon');
+      expect(remote.lastTagline, 'Bakıda satış');
+      expect(remote.lastTaxId, isNull);
+      expect(remote.lastOfficialRequested, isFalse);
+      expect(remote.lastMakes, isEmpty);
+    },
+  );
+
+  test(
+    'submit forwards the full (optional) salon profile, trimming blanks to null',
+    () async {
+      final remote = _FakeRemote();
+      await repository(remote).submit(
+        const BusinessApplicationDraft(
+          applicantName: 'Rəşad',
+          companyName: 'Prime Auto',
+          address: '  Nizami küç. 10  ',
+          city: 'Bakı',
+          workingHours: '10:00–19:00',
+          about: '  Premium salon.  ',
+          offersFinancing: true,
+          offersTestDrive: true,
+        ),
+      );
+
+      expect(remote.lastAddress, 'Nizami küç. 10');
+      expect(remote.lastCity, 'Bakı');
+      expect(remote.lastWorkingHours, '10:00–19:00');
+      expect(remote.lastAbout, 'Premium salon.');
+      expect(remote.lastOffersFinancing, isTrue);
+    },
+  );
+
+  test(
+    'submit keeps makes for a Distributor and normalizes an entered WhatsApp',
+    () async {
+      final remote = _FakeRemote();
+      await repository(remote).submit(
+        const BusinessApplicationDraft(
+          applicantName: 'Rauf',
+          companyName: 'Nərgiz Motors',
+          officialRequested: true,
+          makes: ['Changan', 'BYD'],
+          whatsapp: '0501234567',
+        ),
+      );
+
+      expect(remote.lastOfficialRequested, isTrue);
+      expect(remote.lastMakes, ['Changan', 'BYD']);
+      expect(remote.lastWhatsapp, '+994501234567');
+    },
+  );
+
+  test(
+    'submit forwards multiple addresses, website, contact email and media',
+    () async {
+      final remote = _FakeRemote();
+      await repository(remote).submit(
+        const BusinessApplicationDraft(
+          applicantName: 'Aygün',
+          companyName: 'Prime Auto',
+          addresses: ['Nizami küç. 10', 'Nizami küç. 12'],
+          website: '  https://prime.az  ',
+          contactEmail: '  salon@prime.az  ',
+          logoUrl: 'https://cdn/logo.png',
+          coverPhotoUrls: ['https://cdn/cover1.jpg', 'https://cdn/cover2.jpg'],
+        ),
+      );
+
+      expect(remote.lastAddresses, ['Nizami küç. 10', 'Nizami küç. 12']);
+      expect(remote.lastWebsite, 'https://prime.az');
+      expect(remote.lastContactEmail, 'salon@prime.az');
+      expect(remote.lastLogoUrl, 'https://cdn/logo.png');
+      expect(remote.lastCoverPhotoUrls, [
+        'https://cdn/cover1.jpg',
+        'https://cdn/cover2.jpg',
+      ]);
+    },
+  );
+
+  test('submit dedupes and trims addresses, dropping blanks', () async {
+    final remote = _FakeRemote();
+    await repository(remote).submit(
+      const BusinessApplicationDraft(
+        applicantName: 'Aygün',
+        companyName: 'Prime Auto',
+        addresses: ['  Nizami küç. 10  ', 'Nizami küç. 10', '   '],
+      ),
+    );
+
+    expect(remote.lastAddresses, ['Nizami küç. 10']);
+  });
+
+  test('submit maps a network error to a Failure', () async {
+    final result =
+        await repository(
+          _FakeRemote(submitError: const SocketExceptionStub()),
+        ).submit(
+          const BusinessApplicationDraft(applicantName: 'A', companyName: 'B'),
+        );
 
     expect(result, isA<Failure<BusinessApplication>>());
   });
@@ -177,58 +173,81 @@ final class SocketExceptionStub implements Exception {
 }
 
 final class _FakeRemote implements BusinessApplicationRemoteDataSource {
-  _FakeRemote({this.application, this.getError, this.submitError});
+  _FakeRemote({this.application, this.submitError});
 
-  final ImporterApplicationResponse? application;
-  final Object? getError;
+  final BusinessApplicationResponse? application;
   final Object? submitError;
 
-  String? lastSubmitFirstName;
-  String? lastSubmitLastName;
-  String? lastSubmitEmail;
-  String? lastSubmitCompanyName;
-  bool? lastSubmitOfficialRequested;
-  bool? lastSubmitOperatesSalon;
-  List<String>? lastSubmitMakes;
-  String? lastSubmitWhatsapp;
+  String? lastApplicantName;
+  String? lastCompanyName;
+  String? lastTagline;
+  String? lastTaxId;
+  String? lastPhone;
+  String? lastAddress;
+  List<String>? lastAddresses;
+  String? lastCity;
+  String? lastWebsite;
+  String? lastContactEmail;
+  String? lastWorkingHours;
+  String? lastAbout;
+  String? lastLogoUrl;
+  List<String>? lastCoverPhotoUrls;
+  bool? lastOffersFinancing;
+  bool? lastOfficialRequested;
+  List<String>? lastMakes;
+  String? lastWhatsapp;
 
   @override
-  Future<ImporterApplicationResponse?> getApplication() async {
-    if (getError case final error?) throw error;
-    return application;
-  }
+  Future<BusinessApplicationResponse?> getApplication() async => application;
 
   @override
-  Future<ImporterApplicationResponse> submit({
-    required String firstName,
-    required String lastName,
-    required String email,
+  Future<BusinessApplicationResponse> submit({
+    required String applicantName,
     required String companyName,
-    required String taxId,
-    required String notes,
-    required BusinessType businessType,
+    String? tagline,
+    String? taxId,
     String? businessRegNo,
+    String? phone,
+    String? address,
+    List<String>? addresses,
+    String? city,
     String? website,
+    String? contactEmail,
+    String? workingHours,
+    String? about,
+    String? logoUrl,
+    List<String>? coverPhotoUrls,
+    bool offersFinancing = false,
+    bool offersTradeIn = false,
+    bool offersWarranty = false,
+    bool offersTestDrive = false,
     required List<String> makes,
-    required String whatsapp,
+    String? whatsapp,
     bool officialRequested = false,
-    bool? operatesSalon,
   }) async {
     if (submitError case final error?) throw error;
-    lastSubmitFirstName = firstName;
-    lastSubmitLastName = lastName;
-    lastSubmitEmail = email;
-    lastSubmitCompanyName = companyName;
-    lastSubmitOfficialRequested = officialRequested;
-    lastSubmitOperatesSalon = operatesSalon;
-    lastSubmitMakes = makes;
-    lastSubmitWhatsapp = whatsapp;
-    return ImporterApplicationResponse(
+    lastApplicantName = applicantName;
+    lastCompanyName = companyName;
+    lastTagline = tagline;
+    lastTaxId = taxId;
+    lastPhone = phone;
+    lastAddress = address;
+    lastAddresses = addresses;
+    lastCity = city;
+    lastWebsite = website;
+    lastContactEmail = contactEmail;
+    lastWorkingHours = workingHours;
+    lastAbout = about;
+    lastLogoUrl = logoUrl;
+    lastCoverPhotoUrls = coverPhotoUrls;
+    lastOffersFinancing = offersFinancing;
+    lastOfficialRequested = officialRequested;
+    lastMakes = makes;
+    lastWhatsapp = whatsapp;
+    return BusinessApplicationResponse(
       companyName: companyName,
-      businessType: businessType == BusinessType.importer
-          ? ImporterApplicationResponseBusinessTypeEnum.IMPORTER
-          : ImporterApplicationResponseBusinessTypeEnum.SHOWROOM,
-      status: ImporterApplicationResponseStatusEnum.PENDING,
+      status: BusinessApplicationResponseStatusEnum.PENDING,
+      officialRequested: officialRequested,
       whatsapp: whatsapp,
     );
   }

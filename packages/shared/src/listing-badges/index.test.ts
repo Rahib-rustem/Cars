@@ -44,7 +44,7 @@ describe('listing chip identity — mutually exclusive Rəsmi / Salon / Sifariş
     expect(activeListingBadgeKeys(car)).toEqual(['availableByOrder']);
   });
 
-  it('still shows Sifarişlə for a non-official importer/order listing', () => {
+  it('still shows Sifarişlə for a non-official by-order listing', () => {
     const car = { isOfficial: false, dealerVerified: false, availableByOrder: true };
 
     expect(isOfficialBadgeActive(car)).toBe(false);

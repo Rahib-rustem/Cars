@@ -21,6 +21,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get browseListings => 'Browse listings';
 
   @override
+  String get homeBrowseHint => 'Thousands of car listings';
+
+  @override
   String get catalogTitle => 'Vehicles';
 
   @override
@@ -413,6 +416,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Search dealers';
 
   @override
+  String get autoServicesTitle => 'Auto services';
+
+  @override
+  String get autoServicesBannerTitle => 'Open your showroom on Avtoline';
+
+  @override
+  String get autoServicesBannerDesc =>
+      'A free showroom page: all your stock in one place, in front of thousands of buyers.';
+
+  @override
+  String get autoServicesCreatePage => 'Create showroom';
+
+  @override
+  String get autoServicesBannerSoon =>
+      'Store, service and rental — coming soon';
+
+  @override
+  String get autoServicesComingSoon => 'coming soon';
+
+  @override
+  String get autoServicesTabStore => 'Parts store';
+
+  @override
+  String get autoServicesTabService => 'Service';
+
+  @override
+  String get autoServicesTabRental => 'Rental';
+
+  @override
   String get dealerDirectoryEmptyTitle => 'No dealers found';
 
   @override
@@ -421,6 +453,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String dealerListingsCount(int count) {
     return '$count listings';
+  }
+
+  @override
+  String dealerActiveListingsCount(int count) {
+    return '$count active listings';
   }
 
   @override
@@ -765,19 +802,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Activity type only affects the listing badge. After approval you fill in the profile, publish it, and appear in the dealers list.';
 
   @override
-  String get businessActivitySalon => 'I have a physical showroom';
-
-  @override
   String get businessActivityNoSalon => 'I do not have a physical showroom';
 
   @override
   String get businessTypeShowroom => 'Showroom';
 
   @override
-  String get businessTypeImporter => 'Importer';
-
-  @override
-  String get businessOfficialCheckbox => 'Apply as an official dealer';
+  String get businessOfficialCheckbox =>
+      'We are an official representative (Distributor)';
 
   @override
   String get businessOfficialHint =>
@@ -787,10 +819,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessOfficialMakesLabel => 'Makes you officially represent';
 
   @override
+  String get multiSelectPlaceholder => 'Select';
+
+  @override
+  String multiSelectCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get multiSelectConfirm => 'Confirm';
+
+  @override
+  String multiSelectConfirmCount(int count) {
+    return 'Confirm ($count)';
+  }
+
+  @override
+  String get businessApplicantName => 'Applicant name';
+
+  @override
+  String get businessTagline => 'Short description';
+
+  @override
   String get businessCompanyName => 'Company name';
 
   @override
-  String get businessTaxId => 'Tax ID';
+  String get businessAddress => 'Address';
+
+  @override
+  String get businessSectionApplicant => 'Applicant';
+
+  @override
+  String get businessSectionBusiness => 'Showroom details';
+
+  @override
+  String get businessPhone => 'Showroom contact number';
+
+  @override
+  String get businessSectionDetails => 'More details';
+
+  @override
+  String get businessSectionDetailsHint => 'Hours, description, photos';
 
   @override
   String get businessRegNo => 'Registration number';
@@ -825,6 +894,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Buyers will be able to reach you on WhatsApp.';
 
   @override
+  String get businessOtpPrompt =>
+      'Confirm your mobile number to send the application';
+
+  @override
   String get businessSubmit => 'Submit application';
 
   @override
@@ -833,6 +906,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get businessAlreadyHasType =>
       'This account already has a business type. To switch, delete the account and reapply.';
+
+  @override
+  String get businessCompanyNameTaken =>
+      'A page with this name already exists. Choose a different name.';
+
+  @override
+  String get mediaDuplicateImageError =>
+      'This image has already been added — it can\'t be used as both the logo and a cover, or added as a cover twice.';
 
   @override
   String get businessStatusPending => 'Under review';
@@ -872,6 +953,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salonCoverPhotos => 'Cover photos';
+
+  @override
+  String get salonSectionEmpty => 'Not filled in';
+
+  @override
+  String get salonSectionBasic => 'Basic info';
+
+  @override
+  String get salonSectionBasicHint =>
+      'Your company’s official name and short description';
+
+  @override
+  String get salonSectionMedia => 'Logo & cover';
+
+  @override
+  String get salonSectionMediaHint =>
+      'The first images customers see on your profile';
+
+  @override
+  String get salonSectionAbout => 'About';
+
+  @override
+  String get salonSectionAboutHint =>
+      'Introduce your showroom in a few sentences';
+
+  @override
+  String get salonSectionContact => 'Contact & location';
+
+  @override
+  String get salonSectionContactHint =>
+      'Where customers find you and how they reach you';
+
+  @override
+  String get salonSectionServicesHint => 'Pick what you offer customers';
+
+  @override
+  String salonContactFilledCount(int count, int total) {
+    return '$count/$total filled in';
+  }
+
+  @override
+  String salonServicesSelectedCount(int count) {
+    return '$count service(s) selected';
+  }
+
+  @override
+  String get salonHasLogo => 'Has a logo';
+
+  @override
+  String salonCoverCount(int count) {
+    return '$count photo(s)';
+  }
+
+  @override
+  String get salonLoginPhone => 'The number you log in with';
+
+  @override
+  String get salonLoginPhoneHint =>
+      'This number can\'t be changed — it\'s used for login. The fields below are extra, optional contact numbers.';
 
   @override
   String get salonCompanyName => 'Company name';
@@ -936,7 +1076,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Enter the company name and upload a logo and cover photo before submitting.';
+      'Enter the company name and a phone number before submitting.';
 
   @override
   String get salonSaveError =>
@@ -1621,11 +1761,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Price excludes transport and customs duty';
 
   @override
-  String get listingOrderRequiredTitle => 'Importer listing — By order';
+  String get listingOrderRequiredTitle => 'By-order listing';
 
   @override
   String get listingOrderRequiredDescription =>
-      'Importer listings are published by order and only for approved makes.';
+      'This listing is published by order and only for approved makes.';
 
   @override
   String listingMediaMinimumDescription(int count) {
@@ -1638,5 +1778,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingPolicyCreationBlocked =>
-      'Importer listing creation is currently unavailable. Check your approved makes and whether the By order service is active.';
+      'Listing creation is currently unavailable. Check your approved makes and whether the By order service is active.';
 }

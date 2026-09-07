@@ -9,8 +9,8 @@ import 'dart:convert';
 import 'package:avtoline_mobile_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:avtoline_mobile_api/src/model/importer_application_request.dart';
-import 'package:avtoline_mobile_api/src/model/importer_application_response.dart';
+import 'package:avtoline_mobile_api/src/model/business_application_request.dart';
+import 'package:avtoline_mobile_api/src/model/business_application_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_catalog_page_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_dealer_profile_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_dealer_summary_page_response.dart';
@@ -20,6 +20,80 @@ class MobileDealerApi {
   final Dio _dio;
 
   const MobileDealerApi(this._dio);
+
+  /// getBusinessApplication
+  ///
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [BusinessApplicationResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<BusinessApplicationResponse>> getBusinessApplication({
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mobile/v1/dealer/me/business-application';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'mobileBearerAuth'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    BusinessApplicationResponse? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              BusinessApplicationResponse,
+              BusinessApplicationResponse
+            >(rawData, 'BusinessApplicationResponse', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<BusinessApplicationResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// getDealerListings
   ///
@@ -192,80 +266,6 @@ class MobileDealerApi {
     );
   }
 
-  /// getImporterApplication
-  ///
-  ///
-  /// Parameters:
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [ImporterApplicationResponse] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<ImporterApplicationResponse>> getImporterApplication({
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final _path = r'/api/mobile/v1/dealer/me/importer-application';
-    final _options = Options(
-      method: r'GET',
-      headers: <String, dynamic>{...?headers},
-      extra: <String, dynamic>{
-        'secure': <Map<String, String>>[
-          {'type': 'http', 'scheme': 'bearer', 'name': 'mobileBearerAuth'},
-        ],
-        ...?extra,
-      },
-      validateStatus: validateStatus,
-    );
-
-    final _response = await _dio.request<Object>(
-      _path,
-      options: _options,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    ImporterApplicationResponse? _responseData;
-
-    try {
-      final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<
-              ImporterApplicationResponse,
-              ImporterApplicationResponse
-            >(rawData, 'ImporterApplicationResponse', growable: true);
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<ImporterApplicationResponse>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
-  }
-
   /// getProfile
   ///
   ///
@@ -347,11 +347,11 @@ class MobileDealerApi {
     );
   }
 
-  /// submitImporterApplication
+  /// submitBusinessApplication
   ///
   ///
   /// Parameters:
-  /// * [importerApplicationRequest]
+  /// * [businessApplicationRequest]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -359,10 +359,10 @@ class MobileDealerApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ImporterApplicationResponse] as data
+  /// Returns a [Future] containing a [Response] with a [BusinessApplicationResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ImporterApplicationResponse>> submitImporterApplication({
-    required ImporterApplicationRequest importerApplicationRequest,
+  Future<Response<BusinessApplicationResponse>> submitBusinessApplication({
+    required BusinessApplicationRequest businessApplicationRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -370,7 +370,7 @@ class MobileDealerApi {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/api/mobile/v1/dealer/me/importer-application';
+    final _path = r'/api/mobile/v1/dealer/me/business-application';
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{...?headers},
@@ -387,7 +387,7 @@ class MobileDealerApi {
     dynamic _bodyData;
 
     try {
-      _bodyData = jsonEncode(importerApplicationRequest);
+      _bodyData = jsonEncode(businessApplicationRequest);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _options.compose(_dio.options, _path),
@@ -406,16 +406,16 @@ class MobileDealerApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ImporterApplicationResponse? _responseData;
+    BusinessApplicationResponse? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              ImporterApplicationResponse,
-              ImporterApplicationResponse
-            >(rawData, 'ImporterApplicationResponse', growable: true);
+              BusinessApplicationResponse,
+              BusinessApplicationResponse
+            >(rawData, 'BusinessApplicationResponse', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -426,7 +426,7 @@ class MobileDealerApi {
       );
     }
 
-    return Response<ImporterApplicationResponse>(
+    return Response<BusinessApplicationResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

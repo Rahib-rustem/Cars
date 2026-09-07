@@ -5,7 +5,6 @@ import 'package:dio/dio.dart';
 
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/salon/data/salon_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_repository.dart';
@@ -135,10 +134,6 @@ final class SalonRepositoryImpl implements SalonRepository {
       tier: source.tier == DealerSalonResponseTierEnum.tIER2
           ? SalonTier.tier2
           : SalonTier.tier1,
-      businessType:
-          source.businessType == DealerSalonResponseBusinessTypeEnum.IMPORTER
-          ? BusinessType.importer
-          : BusinessType.showroom,
       slug: source.slug,
       published: _mapProfile(source.published) ?? const SalonProfile(),
       pending: _mapProfile(source.pending),

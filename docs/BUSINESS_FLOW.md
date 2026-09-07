@@ -6,6 +6,45 @@
 > **Bu sənəd** `docs/DEALERS.md`-dəki köhnə iki-yol (SHOWROOM vs IMPORTER) modelini
 > əvəz edir. Köhnə sənəd tarixçi qalır; yeni qərar üçün buranı oxuyun.
 
+> ### ⚠️ Aşağıdakı §0/§1 köhnəlib — cari axın burada (2026-09-04)
+>
+> Biznes müraciəti **bir mərhələli**dir və §0/§1-də təsvir olunan
+> `PENDING_REVIEW → admin salon yoxlaması → READY → Aktiv et` addımı ilkin
+> müraciət üçün **artıq yoxdur** (o addım yalnız canlı salonun profil
+> DƏYİŞİKLİYini admin nəzərdən keçirəndə — `profileChangeStatus` — işə düşür).
+>
+> - Müraciət (əsas + istəyə bağlı bütün sahələr birlikdə) → **admin təsdiqi
+>   (bir dəfə)** → salon `READY`-ə keçir — **dərhal `ACTIVE` OLMUR**. Sahib
+>   `/dashboard/verification`-dan profili nəzərdən keçirib "Yayımla" düyməsi
+>   ilə özü canlıya çıxarır (`activate()`, `dash.salon.form` UI).
+> - Admin approve dialoqunda **"Təsdiqlə və dərhal yayımla"** checkbox-u var —
+>   işarələnsə və minimal məlumat (şirkət adı + telefon) varsa, seed elə həmin
+>   anda `ACTIVE` olur; yoxsa `READY` qalır.
+> - **Yayımlama (`activate()`) qapısı bilərəkdən minimaldır: yalnız şirkət adı
+>   + əlaqə telefonu.** Loqo/cover/ünvan/təsvir optional — loqo yoxdursa
+>   default avtomobil ikonası, cover yoxdursa ad mətni göstərilir (§6.3).
+>   (Bu, `submit()`-in tələb etdiyi tam profil — ad+loqo+cover — ilə **eyni
+>   deyil**; o, salon profilini admin-ə göndərmək üçün ayrı, daha ağır bir
+>   qapıdır və dəyişməyib.)
+> - `verified` etimad nişanı ayrı/sonrakı proses olaraq qalır.
+> - Forma sahələri: loqo/cover **optional** (yoxdursa default avtomobil
+>   ikonası / ad mətni göstərilir); dublikat Avtosalon adı yoxlanılır;
+>   "Rəsmi nümayəndə" marka multi-select var.
+> - **"Avtosalon vs İmporter" bölgüsü ləğv** — bir tip (Avtosalon, `SHOWROOM`),
+>   içində iki rol: **Diler** (adi) və **Distributor** (`officialRepresentative`
+>   + `OFFICIAL_REPRESENTATIVE` marka qrantı). "İdxal edirəm" fəaliyyəti ayrıca tip
+>   deyil — optional **subtitle** (`tagline`) mətnidir. Mövcud IMPORTER dealer-lər
+>   Flyway ilə `SHOWROOM`-a (qrantlar qalır). `DealerBusinessType.IMPORTER`, admin
+>   `/idxalcilar`, `help/importer`, importer i18n, footer `İdxalçı üçün`, mobil
+>   seller-type IMPORTER — silinir. `DealerBusinessType` enum + `ImporterApplication*`
+>   adları saxlanılır (task §15A).
+> - **Admin:** 3 ayrı bölmə → **bir "Səhifə müraciətləri" növbəsi + tip/status
+>   çipləri** (task §15). Gələcək tiplər eyni növbəyə düşür.
+>
+> Detal və açıq suallar: [`SHOWROOM_JOIN_FLOW.md`](./SHOWROOM_JOIN_FLOW.md) §0/§5/§6,
+> [`tasks/phase-4-public-app/07-auto-services-hub.md`](../tasks/phase-4-public-app/07-auto-services-hub.md) §6, §15, §15A.
+> Bu sənəd implementasiyadan sonra yenilənəcək.
+
 ---
 
 ## 0. Məhsul qərarı (bir cümlə)

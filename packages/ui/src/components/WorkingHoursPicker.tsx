@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '../cn';
+import { Checkbox } from './Checkbox';
 import { CalendarIcon, ClockIcon } from './icons';
 
 export interface WorkingHoursPickerLabels {
@@ -12,6 +13,8 @@ export interface WorkingHoursPickerLabels {
   dayFrom: string;
   /** Label for the "end day" select. */
   dayTo: string;
+  /** "Every day" shortcut — ticking it means Mon–Sun and locks the day selects. */
+  everyDay: string;
   days: string[];
 }
 
@@ -149,13 +152,26 @@ export function WorkingHoursPicker({ value, onChange, disabled, error, labels }:
     commit(fromDayIndex, raw === '' ? null : Number(raw), from, to);
   }
 
+  const everyDay = fromDayIndex === 0 && toDayIndex === DAY_KEYS.length - 1;
+
   return (
     <div className="flex flex-col gap-1.5">
+      <Checkbox
+        className="w-fit"
+        checked={everyDay}
+        disabled={disabled}
+        onChange={(e) =>
+          e.target.checked
+            ? commit(0, DAY_KEYS.length - 1, from, to)
+            : commit(null, null, from, to)
+        }
+        label={labels.everyDay}
+      />
       <div
         className={cn(
           'flex items-center gap-1.5 rounded-xl border bg-white pl-3 pr-2 transition-colors',
           error ? 'border-red-300' : 'border-gray-200 focus-within:border-primary-600',
-          disabled && 'bg-gray-50',
+          (disabled || everyDay) && 'bg-gray-50',
         )}
       >
         <CalendarIcon size={16} className="shrink-0 text-gray-400" />
@@ -163,7 +179,7 @@ export function WorkingHoursPicker({ value, onChange, disabled, error, labels }:
           aria-label={labels.dayFrom}
           value={fromDayIndex ?? ''}
           onChange={(e) => handleFromDayChange(e.target.value)}
-          disabled={disabled}
+          disabled={disabled || everyDay}
           className={selectClass}
         >
           <option value="">{labels.select}</option>
@@ -176,7 +192,7 @@ export function WorkingHoursPicker({ value, onChange, disabled, error, labels }:
           aria-label={labels.dayTo}
           value={toDayIndex ?? ''}
           onChange={(e) => handleToDayChange(e.target.value)}
-          disabled={disabled}
+          disabled={disabled || everyDay}
           className={selectClass}
         >
           <option value="">{labels.select}</option>

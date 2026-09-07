@@ -63,9 +63,9 @@ export type PriceBadge = 'GREAT_DEAL' | 'GOOD_PRICE' | 'FAIR' | 'HIGH_PRICE' | '
 
 export type DealerTier = 'TIER_1' | 'TIER_2';
 export type DealerBrandAuthorizationStatus = 'PENDING' | 'ACTIVE' | 'REVOKED';
-export type DealerBusinessType = 'SHOWROOM' | 'IMPORTER';
+export type DealerBusinessType = 'SHOWROOM';
 export type DealerBrandAuthorizationType = 'OFFICIAL_REPRESENTATIVE' | 'ORDER_LISTING';
-export type ImporterApplicationStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+export type BusinessApplicationStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
 export type SalonStatus = 'NONE' | 'DRAFT' | 'PENDING_REVIEW' | 'READY' | 'ACTIVE';
 
@@ -661,7 +661,7 @@ export interface DealerBrandAuthorization {
   createdAt: string;
 }
 
-export interface ImporterApplication {
+export interface BusinessApplication {
   id: number;
   dealerId: number | null;
   companyName: string;
@@ -669,18 +669,33 @@ export interface ImporterApplication {
   businessRegNo: string | null;
   city: string | null;
   address: string | null;
+  addresses: string[] | null;
   website: string | null;
+  contactEmail: string | null;
+  /** One-line activity subtitle (e.g. "Avtomobillərin xaricdən gətirilməsi"). */
+  tagline: string | null;
   contactPersonName: string | null;
   notes: string | null;
+  /** Full (optional) salon profile — collected on the application form, completed later if left blank. */
+  /** Public salon contact number (buyer-facing) — not the applicant's own account phone. */
+  phone: string | null;
+  workingHours: string | null;
+  logoUrl: string | null;
+  coverPhotoUrls: string[] | null;
+  offersFinancing: boolean;
+  offersTradeIn: boolean;
+  offersWarranty: boolean;
+  offersTestDrive: boolean;
+  /** Always 'SHOWROOM'. Diler vs Distributor is `officialRequested` + brand grants. */
   businessType: DealerBusinessType;
   makes: string[];
-  /** Applicant asked to be the official representative for `makes`. */
+  /** Ticked the "Rəsmi nümayəndəyik" box → Distributor; `makes` become OFFICIAL_REPRESENTATIVE grants. */
   officialRequested?: boolean;
-  /** Optional physical location. Does not gate the Salon listing chip. */
+  /** Legacy field — always true now. */
   operatesSalon?: boolean;
   documents: string[];
   whatsapp?: string | null;
-  status: ImporterApplicationStatus;
+  status: BusinessApplicationStatus;
   reviewNote: string | null;
   reviewedAt: string | null;
   createdAt: string;

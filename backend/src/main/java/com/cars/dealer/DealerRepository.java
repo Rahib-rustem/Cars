@@ -22,6 +22,9 @@ public interface DealerRepository extends JpaRepository<Dealer, Long>, JpaSpecif
 
     boolean existsBySlug(String slug);
 
+    /** Case-insensitive company-name uniqueness across all dealers (any status). */
+    boolean existsByCompanyNameIgnoreCase(String companyName);
+
     Page<Dealer> findByVerified(boolean verified, Pageable pageable);
 
     Page<Dealer> findByTier(DealerTier tier, Pageable pageable);

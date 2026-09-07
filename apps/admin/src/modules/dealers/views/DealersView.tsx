@@ -740,7 +740,7 @@ function DealersTab({
         data={page?.content ?? []}
         labels={getTableLabels()}
         loading={isLoading || isFetching}
-        storageKey={businessType === 'IMPORTER' ? 'admin-importers' : 'admin-dealers'}
+        storageKey="admin-dealers"
         selectable
         serverSide
         searchValue={table.search}
@@ -981,15 +981,16 @@ function SalonReviewsTab() {
   );
 }
 
-export function DealersView({ businessType }: { businessType: DealerBusinessType }) {
+export function DealersView() {
+  const businessType = 'SHOWROOM' as const;
   const { hasPermission } = usePermissions();
   const canCreate = hasPermission('dealers.create');
-  const showSalonTabs = businessType === 'SHOWROOM';
+  const showSalonTabs = true;
   const [tab, setTab] = useState('dealers');
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<AdminDealer | null>(null);
 
-  const title = businessType === 'IMPORTER' ? t('admin.importers.title') : t('admin.dealers.title');
+  const title = t('admin.dealers.title');
 
   return (
     <div className="space-y-5">

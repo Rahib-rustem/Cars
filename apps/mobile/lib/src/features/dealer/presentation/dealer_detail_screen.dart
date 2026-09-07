@@ -203,13 +203,15 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
                 : width >= 700
                 ? 3
                 : 2;
+            final cellWidth =
+                (width - AppSpacing.md * (columns - 1)) / columns;
             return SliverGrid.builder(
               itemCount: items.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: columns,
                 mainAxisSpacing: AppSpacing.md,
                 crossAxisSpacing: AppSpacing.md,
-                mainAxisExtent: width >= 700 ? 278 : 248,
+                mainAxisExtent: catalogListingCardHeight(cellWidth),
               ),
               itemBuilder: (context, index) => CatalogListingCard(
                 listing: items[index],
@@ -414,10 +416,7 @@ class _DealerContent extends StatelessWidget {
                     child: Text(profile.description!.trim()),
                   ),
               ],
-              // An importer has no physical showroom — address/hours would
-              // be misleading, matching the same rule the backend already
-              // applies to what counts as "active" for one at all.
-              if (!profile.isImporter) ...[
+              ...[
                 if (profile.address?.trim().isNotEmpty ??
                     false || (profile.city?.trim().isNotEmpty ?? false)) ...[
                   const SizedBox(height: AppSpacing.md),

@@ -1,4 +1,3 @@
-import 'package:avtoline_mobile/src/core/product/product_flags.dart';
 
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 

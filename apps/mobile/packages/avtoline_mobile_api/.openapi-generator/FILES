@@ -6,6 +6,8 @@ build.yaml
 doc/AccountProfileUpdateRequest.md
 doc/AccountSummaryResponse.md
 doc/AuthResponse.md
+doc/BusinessApplicationRequest.md
+doc/BusinessApplicationResponse.md
 doc/CarResponse.md
 doc/CityResponse.md
 doc/ConfirmUploadRequest.md
@@ -17,8 +19,6 @@ doc/DeviceRegistrationResponse.md
 doc/DiscardUploadRequest.md
 doc/FavoriteStatusResponse.md
 doc/ImageDimension.md
-doc/ImporterApplicationRequest.md
-doc/ImporterApplicationResponse.md
 doc/InquiryMessageResponse.md
 doc/InquiryResponse.md
 doc/MediaItem.md
@@ -106,6 +106,8 @@ lib/src/deserialize.dart
 lib/src/model/account_profile_update_request.dart
 lib/src/model/account_summary_response.dart
 lib/src/model/auth_response.dart
+lib/src/model/business_application_request.dart
+lib/src/model/business_application_response.dart
 lib/src/model/car_response.dart
 lib/src/model/city_response.dart
 lib/src/model/confirm_upload_request.dart
@@ -117,8 +119,6 @@ lib/src/model/device_registration_response.dart
 lib/src/model/discard_upload_request.dart
 lib/src/model/favorite_status_response.dart
 lib/src/model/image_dimension.dart
-lib/src/model/importer_application_request.dart
-lib/src/model/importer_application_response.dart
 lib/src/model/inquiry_message_response.dart
 lib/src/model/inquiry_response.dart
 lib/src/model/media_item.dart
@@ -173,6 +173,8 @@ pubspec.yaml
 test/account_profile_update_request_test.dart
 test/account_summary_response_test.dart
 test/auth_response_test.dart
+test/business_application_request_test.dart
+test/business_application_response_test.dart
 test/car_response_test.dart
 test/city_response_test.dart
 test/confirm_upload_request_test.dart
@@ -184,8 +186,6 @@ test/device_registration_response_test.dart
 test/discard_upload_request_test.dart
 test/favorite_status_response_test.dart
 test/image_dimension_test.dart
-test/importer_application_request_test.dart
-test/importer_application_response_test.dart
 test/inquiry_message_response_test.dart
 test/inquiry_response_test.dart
 test/media_item_test.dart

@@ -1,6 +1,7 @@
-/// The subset of [DealerProfile] a directory grid item shows — same shape
-/// [DealerInfoCard] already renders on a listing's detail page, so the
-/// directory reuses that exact widget instead of a bespoke one.
+/// The subset of [DealerProfile] a directory grid item (`DealerGridCard`)
+/// shows. Includes `description`/`coverPhotoUrl` even though those were
+/// originally dropped as "detail-only" — the grid card shows both now
+/// (2026-09-05, user: cover/description-visible card redesign).
 final class DealerSummary {
   const DealerSummary({
     required this.id,
@@ -8,7 +9,9 @@ final class DealerSummary {
     required this.slug,
     this.businessType,
     this.tagline,
+    this.description,
     this.logoUrl,
+    this.coverPhotoUrl,
     this.address,
     this.city,
     this.verified = false,
@@ -21,7 +24,9 @@ final class DealerSummary {
   final String slug;
   final String? businessType;
   final String? tagline;
+  final String? description;
   final String? logoUrl;
+  final String? coverPhotoUrl;
   final String? address;
   final String? city;
   final bool verified;

@@ -6,16 +6,14 @@ import {
   setUnseenBusinessApplications,
   setUnseenSalonReviews,
   setUnseenShowroomDealers,
-  setUnseenImporterDealers,
   selectPendingModeration,
   selectUnseenBusinessApplications,
   selectUnseenSalonReviews,
   selectUnseenShowroomDealers,
-  selectUnseenImporterDealers,
 } from '@/store/slices/sidebarSlice';
 import { useGetModerationCountQuery } from '@/services/endpoints/cars/carsApi';
 import {
-  useGetImporterApplicationsCountQuery,
+  useGetBusinessApplicationsCountQuery,
   useGetSalonReviewsCountQuery,
 } from '@/services/endpoints/dealers/dealersApi';
 import { selectIsAuthenticated } from '@/store/slices/authSlice';
@@ -45,14 +43,13 @@ export function useSidebarPendingCounts() {
   const unseenBusinessApplications = useAppSelector(selectUnseenBusinessApplications);
   const unseenSalonReviews = useAppSelector(selectUnseenSalonReviews);
   const unseenShowroomDealers = useAppSelector(selectUnseenShowroomDealers);
-  const unseenImporterDealers = useAppSelector(selectUnseenImporterDealers);
 
   const { data: apiCount } = useGetModerationCountQuery(undefined, {
     skip: !isAuthenticated || !canSeeModeration,
     pollingInterval: 60_000,
   });
 
-  const { data: businessPending } = useGetImporterApplicationsCountQuery(undefined, {
+  const { data: businessPending } = useGetBusinessApplicationsCountQuery(undefined, {
     skip: !isAuthenticated || !canSeeDealers,
     pollingInterval: 60_000,
   });
@@ -70,7 +67,6 @@ export function useSidebarPendingCounts() {
       countUnseenSalonReviews(salonPending?.ids ?? []),
     ));
     dispatch(setUnseenShowroomDealers(countUnseenDealers('SHOWROOM')));
-    dispatch(setUnseenImporterDealers(countUnseenDealers('IMPORTER')));
   }, [businessPending?.ids, salonPending?.ids, dispatch]);
 
   useEffect(() => {
@@ -110,7 +106,6 @@ export function useSidebarPendingCounts() {
     unseenBusinessApplications,
     unseenSalonReviews,
     unseenShowroomDealers,
-    unseenImporterDealers,
     markBusinessAppSeen,
     markDealerAsSeen,
     markSalonReviewAsSeen,

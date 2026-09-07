@@ -61,9 +61,9 @@ export function MakeMultiChipPicker({
 
   return (
     <ChipMultiSelect
-      label={label ?? t('importer.makes')}
-      hint={hint ?? t('importer.makesHint')}
-      placeholder={t('importer.makesSearchPlaceholder')}
+      label={label ?? t('business.makes')}
+      hint={hint ?? t('business.makesHint')}
+      placeholder={t('business.makesSearchPlaceholder')}
       emptyMessage={t('common.noResults')}
       options={options}
       value={value}

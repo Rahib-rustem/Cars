@@ -1,5 +1,3 @@
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
-
 /// Mirrors backend `SalonStatus` — see `DealerSalonService`'s state machine
 /// (NONE → DRAFT → PENDING_REVIEW → READY → ACTIVE; deactivate goes
 /// ACTIVE → READY, never back to DRAFT).
@@ -57,11 +55,12 @@ final class SalonProfile {
   final bool offersWarranty;
   final bool offersTestDrive;
 
-  /// Same completeness gate as `DealerSalonResponse.isProfileComplete` —
-  /// company name, logo and at least one cover are required. Address, hours
-  /// and description stay optional.
-  bool get isComplete =>
-      _hasText(companyName) && _hasText(logoUrl) && coverPhotoUrls.any(_hasText);
+  /// Same minimal "go live" gate as backend `requirePublishable()`
+  /// (2026-09-05, replacing the old company+logo+cover check) — a name and
+  /// a phone customers can call. Logo, cover, address, hours and
+  /// description are all optional and fall back gracefully (initial/name
+  /// text) on every public surface.
+  bool get isPublishable => _hasText(companyName) && _hasText(phone);
 
   /// Same optional-but-must-be-valid-if-present rule as web's
   /// `isValidOptionalEmail` — an empty email is fine, a malformed one isn't.
@@ -85,7 +84,6 @@ final class DealerSalon {
     this.profileRejectReason,
     required this.verified,
     required this.tier,
-    required this.businessType,
     this.slug,
     required this.published,
     this.pending,
@@ -101,7 +99,6 @@ final class DealerSalon {
   final String? profileRejectReason;
   final bool verified;
   final SalonTier tier;
-  final BusinessType businessType;
   final String? slug;
   final SalonProfile published;
   final SalonProfile? pending;

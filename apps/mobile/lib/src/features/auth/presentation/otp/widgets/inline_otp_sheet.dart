@@ -8,17 +8,21 @@ import 'package:avtoline_mobile/src/features/auth/presentation/otp/widgets/otp_f
 
 /// Presents the OTP flow as a bottom sheet on top of the current screen,
 /// instead of navigating away, so in-progress state (e.g. a half-filled
-/// listing form) survives the login interruption. Resolves to `true` once
-/// authenticated, or `false` if the sheet is dismissed without logging in.
+/// listing or business-application form) survives the login interruption.
+/// Resolves to `true` once authenticated, or `false` if the sheet is
+/// dismissed without logging in.
 class InlineOtpSheet extends ConsumerWidget {
-  const InlineOtpSheet({super.key});
+  const InlineOtpSheet({super.key, this.prompt});
 
-  static Future<bool> show(BuildContext context) async {
+  /// Overrides the default "sign in to publish your listing" headline.
+  final String? prompt;
+
+  static Future<bool> show(BuildContext context, {String? prompt}) async {
     final result = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => const InlineOtpSheet(),
+      builder: (_) => InlineOtpSheet(prompt: prompt),
     );
     return result ?? false;
   }
@@ -32,7 +36,7 @@ class InlineOtpSheet extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: OtpFlowBody(
           headline: Text(
-            context.l10n.listingSubmitLoginPrompt,
+            prompt ?? context.l10n.listingSubmitLoginPrompt,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           onAuthenticated: (user) {

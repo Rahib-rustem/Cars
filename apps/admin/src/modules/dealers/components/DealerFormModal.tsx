@@ -11,7 +11,7 @@ import {
 import type { AdminDealer, SalonProfileData } from '@cars/types';
 import { displayEmail } from '@/shared/utils/otpEmail';
 import { Alert, Button, Input, PageLoader, Textarea, AddressChipInput, WorkingHoursPicker } from '@cars/ui/components';
-import { ImporterApplicationSummary } from './ImporterApplicationSummary';
+import { BusinessApplicationSummary } from './BusinessApplicationSummary';
 import { Checkbox } from '@cars/ui/data-table';
 import { FileUpload, type FileUploadHandle } from '@cars/ui/file-upload';
 import { Modal, useToast } from '@cars/ui/overlays';
@@ -49,8 +49,8 @@ function ServiceToggle({
   );
 }
 
-/** Importers have no salon profile to edit — this shows the business application they were approved from instead, read-only. */
-function ImporterApplicationSection({ dealerId }: { dealerId: number }) {
+/** Dealers have no salon profile to edit — this shows the business application they were approved from instead, read-only. */
+function BusinessApplicationSection({ dealerId }: { dealerId: number }) {
   const { data, isFetching } = useGetDealerApplicationQuery(dealerId);
 
   if (isFetching && !data) {
@@ -71,7 +71,7 @@ function ImporterApplicationSection({ dealerId }: { dealerId: number }) {
       <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
         {t('admin.business.applicationId', { id: String(data.id) })}
       </h3>
-      <ImporterApplicationSummary detail={data} />
+      <BusinessApplicationSummary detail={data} />
     </section>
   );
 }
@@ -485,12 +485,9 @@ export function DealerFormModal({ dealer, onClose }: Props) {
           )}
         </section>
 
-        {isEdit && source?.businessType === 'IMPORTER' && (
-          <ImporterApplicationSection dealerId={source.id} />
-        )}
-
-        {isEdit && source?.businessType === 'SHOWROOM' && (
+        {isEdit && source && (
           <>
+            <BusinessApplicationSection dealerId={source.id} />
             <section className="space-y-3">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                 {t('dash.salon.section.basic')}
@@ -556,6 +553,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                       select: t('dash.salon.form.hoursSelect'),
                       dayFrom: t('dash.salon.form.hoursDayFrom'),
                       dayTo: t('dash.salon.form.hoursDayTo'),
+                      everyDay: t('dash.salon.form.hoursEveryDay'),
                       days: [
                         t('dash.salon.form.hoursDay.mon'),
                         t('dash.salon.form.hoursDay.tue'),

@@ -18,26 +18,6 @@ void main() {
       // TODO
     });
 
-    // int size
-    test('to test the property `size`', () async {
-      // TODO
-    });
-
-    // List<DashboardInquiryResponse> content
-    test('to test the property `content`', () async {
-      // TODO
-    });
-
-    // int number
-    test('to test the property `number`', () async {
-      // TODO
-    });
-
-    // SortObject sort
-    test('to test the property `sort`', () async {
-      // TODO
-    });
-
     // PageableObject pageable
     test('to test the property `pageable`', () async {
       // TODO
@@ -55,6 +35,26 @@ void main() {
 
     // bool last
     test('to test the property `last`', () async {
+      // TODO
+    });
+
+    // int size
+    test('to test the property `size`', () async {
+      // TODO
+    });
+
+    // List<DashboardInquiryResponse> content
+    test('to test the property `content`', () async {
+      // TODO
+    });
+
+    // int number
+    test('to test the property `number`', () async {
+      // TODO
+    });
+
+    // SortObject sort
+    test('to test the property `sort`', () async {
       // TODO
     });
 

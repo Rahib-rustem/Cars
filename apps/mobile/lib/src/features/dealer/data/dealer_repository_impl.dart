@@ -60,10 +60,13 @@ final class DealerRepositoryImpl implements DealerRepository {
       slug: source.slug ?? '',
       businessType: source.businessType,
       tagline: source.tagline,
+      description: source.description,
       logoUrl: source.logoUrl,
+      coverPhotoUrl: source.coverPhotoUrl,
       address: source.address,
       city: source.city,
       verified: source.verified ?? false,
+      officialRepresentative: source.officialRepresentative ?? false,
       activeListingCount: source.activeListingCount ?? 0,
     );
   }

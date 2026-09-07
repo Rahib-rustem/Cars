@@ -94,7 +94,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   const isSold = car.status === 'SOLD';
   // dealerSlug alone isn't enough to decide (it doesn't tell us if THIS business type is
   // publicly visible) — getDealer() itself 404s→null for anything DealerPublicService's
-  // requireActive() rejects (unverified importer, deactivated/pending salon), so its result
+  // requireActive() rejects (unverified dealer, deactivated/pending salon), so its result
   // is the single source of truth for whether the info card renders. Do NOT gate this on
   // car.dealerVerified — that field is narrowly salon-only (see CarResponse.java).
   const salonDealer = car.dealerSlug ? await getDealer(car.dealerSlug) : null;

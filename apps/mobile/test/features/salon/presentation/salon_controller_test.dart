@@ -4,10 +4,20 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_repository.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_controller.dart';
+
+/// A real file with distinct byte content per `label` — `setLogo`/
+/// `addCoverPhoto` hash the file's actual bytes to catch duplicates, so a
+/// bare fake path (the old fixture style) throws instead of exercising
+/// that logic; two calls with the same label return files with identical
+/// content, on purpose, for the duplicate-rejection tests.
+File _tempImage(String label) {
+  final file = File('${Directory.systemTemp.path}/salon_test_$label.jpg');
+  file.writeAsStringSync('content-$label');
+  return file;
+}
 
 void main() {
   DealerSalon salon({
@@ -23,7 +33,6 @@ void main() {
     profileChangeStatus: SalonProfileChangeStatus.none,
     verified: false,
     tier: SalonTier.tier1,
-    businessType: BusinessType.showroom,
     published: published,
     pending: pending,
     canActivate: canActivate,
@@ -73,37 +82,41 @@ void main() {
     },
   );
 
-  test('tagline is optional and is sent even when cleared so the published line can be wiped', () async {
-    final controller = SalonController(_FakeRepository(salonResult: salon()));
-    await controller.load();
-    controller.companyName = 'Berlin Avto Test';
-    controller.tagline = '  Lizing  ';
+  test(
+    'tagline is optional and is sent even when cleared so the published line can be wiped',
+    () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
+      controller.companyName = 'Berlin Avto Test';
+      controller.tagline = '  Lizing  ';
 
-    expect(controller.isComplete, isFalse);
-    expect(controller.draft.tagline, 'Lizing');
+      expect(controller.isPublishable, isFalse);
+      expect(controller.draft.tagline, 'Lizing');
 
-    controller.logoUrl = 'https://cdn/logo.png';
-    controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
-    expect(controller.isComplete, isTrue);
+      controller.phone = '+994501234567';
+      expect(controller.isPublishable, isTrue);
 
-    controller.tagline = '   ';
-    expect(controller.draft.tagline, '');
-    expect(controller.isComplete, isTrue);
-  });
+      controller.tagline = '   ';
+      expect(controller.draft.tagline, '');
+      expect(controller.isPublishable, isTrue);
+    },
+  );
 
-  test('isComplete mirrors the backend completeness gate exactly', () async {
-    final controller = SalonController(_FakeRepository(salonResult: salon()));
-    await controller.load();
+  test(
+    'isPublishable mirrors the backend requirePublishable() gate exactly',
+    () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
 
-    expect(controller.isComplete, isFalse);
+      expect(controller.isPublishable, isFalse);
 
-    controller.companyName = 'Berlin Avto Test';
-    expect(controller.isComplete, isFalse);
+      controller.companyName = 'Berlin Avto Test';
+      expect(controller.isPublishable, isFalse);
 
-    controller.logoUrl = 'https://cdn/logo.png';
-    controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
-    expect(controller.isComplete, isTrue);
-  });
+      controller.phone = '+994501234567';
+      expect(controller.isPublishable, isTrue);
+    },
+  );
 
   test('addAddress ignores blanks and duplicates', () async {
     final controller = SalonController(_FakeRepository(salonResult: salon()));
@@ -139,11 +152,11 @@ void main() {
       await controller.load();
 
       for (var i = 0; i < SalonController.maxCovers; i++) {
-        await controller.addCoverPhoto(File('cover$i.jpg'));
+        await controller.addCoverPhoto(_tempImage('cover$i'));
       }
       expect(controller.coverPhotoUrls.length, SalonController.maxCovers);
 
-      await controller.addCoverPhoto(File('overflow.jpg'));
+      await controller.addCoverPhoto(_tempImage('overflow'));
       expect(controller.coverPhotoUrls.length, SalonController.maxCovers);
     },
   );
@@ -158,10 +171,50 @@ void main() {
     );
     await controller.load();
 
-    await controller.setLogo(File('logo.jpg'));
+    await controller.setLogo(_tempImage('logo'));
 
     expect(controller.logoUrl, isNull);
     expect(controller.failure, isA<UnexpectedFailure>());
+  });
+
+  group('duplicate image detection', () {
+    test('rejects the same image being added as a cover twice', () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
+      await controller.addCoverPhoto(_tempImage('beach'));
+      expect(controller.coverPhotoUrls.length, 1);
+
+      await controller.addCoverPhoto(_tempImage('beach'));
+
+      expect(controller.coverPhotoUrls.length, 1);
+      expect(controller.failure, isA<ValidationFailure>());
+      expect(
+        (controller.failure as ValidationFailure).code,
+        'media.duplicate_image',
+      );
+    });
+
+    test('rejects a cover photo identical to the already-set logo', () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
+      await controller.setLogo(_tempImage('shared'));
+
+      await controller.addCoverPhoto(_tempImage('shared'));
+
+      expect(controller.coverPhotoUrls, isEmpty);
+      expect(controller.failure, isA<ValidationFailure>());
+    });
+
+    test('rejects a logo identical to an already-added cover photo', () async {
+      final controller = SalonController(_FakeRepository(salonResult: salon()));
+      await controller.load();
+      await controller.addCoverPhoto(_tempImage('shared'));
+
+      await controller.setLogo(_tempImage('shared'));
+
+      expect(controller.logoUrl, isNull);
+      expect(controller.failure, isA<ValidationFailure>());
+    });
   });
 
   test('removeLogo clears the currently-set logo', () async {
@@ -206,14 +259,13 @@ void main() {
       await controller.load();
       controller.companyName = 'Berlin Avto Test';
       controller.description = 'Etibarlı avtosalon';
-      controller.logoUrl = 'https://cdn/logo.png';
-      controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
+      controller.phone = '+994501234567';
       controller.addAddress('Bakı, Nərimanov');
       controller.setCity('Bakı');
       controller.workingHours = '09:00 - 18:00';
       controller.email = 'not-an-email';
 
-      expect(controller.isComplete, isTrue);
+      expect(controller.isPublishable, isTrue);
       expect(controller.hasValidEmail, isFalse);
       final submitted = await controller.submit();
 
@@ -244,8 +296,7 @@ void main() {
       await controller.load();
       controller.companyName = 'Berlin Avto Test';
       controller.description = 'Etibarlı avtosalon';
-      controller.logoUrl = 'https://cdn/logo.png';
-      controller.coverPhotoUrls = ['https://cdn/cover.jpg'];
+      controller.phone = '+994501234567';
       controller.addAddress('Bakı, Nərimanov');
       controller.setCity('Bakı');
       controller.workingHours = '09:00 - 18:00';

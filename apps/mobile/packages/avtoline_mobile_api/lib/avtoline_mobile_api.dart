@@ -25,6 +25,8 @@ export 'package:avtoline_mobile_api/src/api/mobile_notifications_api.dart';
 export 'package:avtoline_mobile_api/src/model/account_profile_update_request.dart';
 export 'package:avtoline_mobile_api/src/model/account_summary_response.dart';
 export 'package:avtoline_mobile_api/src/model/auth_response.dart';
+export 'package:avtoline_mobile_api/src/model/business_application_request.dart';
+export 'package:avtoline_mobile_api/src/model/business_application_response.dart';
 export 'package:avtoline_mobile_api/src/model/car_response.dart';
 export 'package:avtoline_mobile_api/src/model/city_response.dart';
 export 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
@@ -36,8 +38,6 @@ export 'package:avtoline_mobile_api/src/model/device_registration_response.dart'
 export 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
 export 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
 export 'package:avtoline_mobile_api/src/model/image_dimension.dart';
-export 'package:avtoline_mobile_api/src/model/importer_application_request.dart';
-export 'package:avtoline_mobile_api/src/model/importer_application_response.dart';
 export 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 export 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
 export 'package:avtoline_mobile_api/src/model/media_item.dart';

@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { BuildingIcon, HeartIcon, ListIcon, UserIcon } from '@cars/ui/icons';
-import { useBusinessTabAttention } from '../hooks/useBusinessTabAttention';
+import { HeartIcon, ListIcon, UserIcon } from '@cars/ui/icons';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 interface NavItem {
@@ -20,13 +19,11 @@ const TABS: NavItem[] = [
   { href: '/account', labelKey: 'account.myListings', Icon: ListIcon, exact: true },
   { href: '/account/favorites', labelKey: 'favorites.title', Icon: HeartIcon },
   { href: '/account/profile', labelKey: 'account.personalInfo', Icon: UserIcon },
-  { href: '/account/business', labelKey: 'business.nav', Icon: BuildingIcon },
 ];
 
 export function AccountTabs() {
   const pathname = usePathname();
   const { t } = useI18n();
-  const { showBadge: businessAttention, kind: businessKind } = useBusinessTabAttention();
 
   return (
     <nav
@@ -35,7 +32,6 @@ export function AccountTabs() {
     >
       {TABS.map(({ href, labelKey, Icon, exact }) => {
         const isActive = exact ? pathname === href : pathname.startsWith(href);
-        const showBusinessBadge = href === '/account/business' && businessAttention;
         return (
           <Link
             key={href}
@@ -51,15 +47,6 @@ export function AccountTabs() {
               <Icon size={16} className={isActive ? 'text-primary-600' : 'text-gray-400'} />
             </span>
             {t(labelKey)}
-            {showBusinessBadge && (
-              <span
-                role="status"
-                aria-label={t(businessKind === 'pending' ? 'business.tab.pending' : 'business.tab.attention')}
-                className="flex h-4 min-w-4 items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold leading-none text-amber-950"
-              >
-                1
-              </span>
-            )}
           </Link>
         );
       })}

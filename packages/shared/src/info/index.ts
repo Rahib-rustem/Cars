@@ -4,7 +4,6 @@ import {
   PATH_CONTACT,
   PATH_COOKIES,
   PATH_DEALERS_HELP,
-  PATH_IMPORTER_HELP,
   PATH_FAQ,
   PATH_LAW,
   PATH_ORDER_TIPS,
@@ -64,7 +63,6 @@ export const INFO_PAGE_PATHS: Record<InfoPageId, string> = {
   safety: PATH_SAFETY,
   'posting-rules': PATH_RULES,
   'dealers-help': PATH_DEALERS_HELP,
-  'importer-help': PATH_IMPORTER_HELP,
   law: PATH_LAW,
   'order-recommendations': PATH_ORDER_TIPS,
 };
@@ -87,7 +85,6 @@ export const INFO_ROUTE_ALIASES: Record<string, InfoPageId> = {
   '/pages/law': 'law',
   '/pages/order-recommendations': 'order-recommendations',
   '/help/dealers': 'dealers-help',
-  '/help/importer': 'importer-help',
 };
 
 /** Public sitemap — excludes paused showroom program pages. */

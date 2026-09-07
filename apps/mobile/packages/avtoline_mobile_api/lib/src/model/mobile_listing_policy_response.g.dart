@@ -200,5 +200,4 @@ Map<String, dynamic> _$MobileListingPolicyResponseToJson(
 const _$MobileListingPolicyResponseSellerTypeEnumEnumMap = {
   MobileListingPolicyResponseSellerTypeEnum.PERSONAL: 'PERSONAL',
   MobileListingPolicyResponseSellerTypeEnum.SHOWROOM: 'SHOWROOM',
-  MobileListingPolicyResponseSellerTypeEnum.IMPORTER: 'IMPORTER',
 };

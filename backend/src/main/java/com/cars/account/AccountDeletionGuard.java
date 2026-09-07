@@ -3,8 +3,8 @@ package com.cars.account;
 import com.cars.car.CarRepository;
 import com.cars.dealer.Dealer;
 import com.cars.dealer.DealerVerificationRepository;
-import com.cars.dealer.ImporterApplicationRepository;
-import com.cars.dealer.ImporterApplicationStatus;
+import com.cars.dealer.BusinessApplicationRepository;
+import com.cars.dealer.BusinessApplicationStatus;
 import com.cars.dealer.ProfileChangeStatus;
 import com.cars.dealer.SalonStatus;
 import com.cars.user.User;
@@ -22,7 +22,7 @@ import java.util.Set;
 public class AccountDeletionGuard {
 
     private final CarRepository carRepository;
-    private final ImporterApplicationRepository importerApplicationRepository;
+    private final BusinessApplicationRepository businessApplicationRepository;
     private final DealerVerificationRepository dealerVerificationRepository;
     private final UserRepository userRepository;
 
@@ -37,7 +37,7 @@ public class AccountDeletionGuard {
             reasons.add(AccountDeleteBlockReason.LISTINGS);
         }
 
-        if (importerApplicationRepository.existsByUserIdAndStatus(userId, ImporterApplicationStatus.PENDING)) {
+        if (businessApplicationRepository.existsByUserIdAndStatus(userId, BusinessApplicationStatus.PENDING)) {
             reasons.add(AccountDeleteBlockReason.BUSINESS_APPLICATION);
         }
 

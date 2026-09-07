@@ -11,7 +11,7 @@ import {
 } from '@/services/endpoints/dealers/dealersApi';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { t } from '@/shared/utils/t';
-import type { DealerBrandAuthorizationType, DealerBusinessType } from '@cars/types';
+import type { DealerBrandAuthorizationType } from '@cars/types';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 const STATUS_LABELS = {
@@ -56,15 +56,6 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
     }
   }
 
-  async function updateBusinessType(businessType: DealerBusinessType) {
-    if (!dealerId) return;
-    try {
-      await updateDealer({ id: dealerId, body: { businessType } }).unwrap();
-    } catch (error) {
-      toast.error(getApiErrorMessage(error, t('common.error'), t));
-    }
-  }
-
   async function updateOfficial(officialRepresentative: boolean) {
     if (!dealerId) return;
     try {
@@ -86,23 +77,6 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
   return (
     <Modal open={dealerId != null} onClose={onClose} title={t('admin.dealers.brandAuthorizations')}>
       <div className="space-y-4 px-5 py-4">
-        <div>
-          <p className="mb-2 text-sm font-medium text-gray-700">{t('admin.dealers.businessType')}</p>
-          <div className="flex gap-2">
-            {(['SHOWROOM', 'IMPORTER'] as const).map((businessType) => (
-              <Button
-                key={businessType}
-                type="button"
-                size="sm"
-                variant={dealer?.businessType === businessType ? 'primary' : 'secondary'}
-                onClick={() => void updateBusinessType(businessType)}
-                isLoading={isUpdatingDealer}
-              >
-                {t(`admin.dealers.businessType.${businessType.toLowerCase()}` as TranslationKey)}
-              </Button>
-            ))}
-          </div>
-        </div>
         <div className="flex items-center justify-between rounded-lg border border-gray-100 bg-gray-50/50 p-3">
           <div>
             <p className="text-sm font-medium text-gray-900">{t('admin.business.officialRequested')}</p>

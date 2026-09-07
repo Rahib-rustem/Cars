@@ -6,7 +6,6 @@ const SEEN_BUSINESS_APPS_KEY = 'admin_seen_business_application_ids';
 const SEEN_SALON_REVIEWS_KEY = 'admin_seen_salon_review_dealer_ids';
 const UNSEEN_DEALERS_KEY: Record<DealerBusinessType, string> = {
   SHOWROOM: 'admin_unseen_dealer_ids_showroom',
-  IMPORTER: 'admin_unseen_dealer_ids_importer',
 };
 export const ADMIN_UNSEEN_CHANGED_EVENT = 'admin-unseen-changed';
 

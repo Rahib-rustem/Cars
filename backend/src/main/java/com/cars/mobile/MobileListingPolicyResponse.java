@@ -15,17 +15,10 @@ public record MobileListingPolicyResponse(
 ) {
     public enum SellerType {
         PERSONAL,
-        SHOWROOM,
-        IMPORTER
+        SHOWROOM
     }
 
     static SellerType sellerType(DealerBusinessType businessType) {
-        if (businessType == null) {
-            return SellerType.PERSONAL;
-        }
-        return switch (businessType) {
-            case SHOWROOM -> SellerType.SHOWROOM;
-            case IMPORTER -> SellerType.IMPORTER;
-        };
+        return businessType == null ? SellerType.PERSONAL : SellerType.SHOWROOM;
     }
 }

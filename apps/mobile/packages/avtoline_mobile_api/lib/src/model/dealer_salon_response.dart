@@ -189,9 +189,7 @@ enum DealerSalonResponseTierEnum {
 
 enum DealerSalonResponseBusinessTypeEnum {
   @JsonValue(r'SHOWROOM')
-  SHOWROOM(r'SHOWROOM'),
-  @JsonValue(r'IMPORTER')
-  IMPORTER(r'IMPORTER');
+  SHOWROOM(r'SHOWROOM');
 
   const DealerSalonResponseBusinessTypeEnum(this.value);
 

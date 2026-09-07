@@ -13,7 +13,6 @@ import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_repository.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_providers.dart';
@@ -34,7 +33,6 @@ void main() {
     profileChangeStatus: profileChangeStatus,
     verified: false,
     tier: SalonTier.tier1,
-    businessType: BusinessType.showroom,
     published: published,
     canActivate: canActivate,
     canDeactivate: canDeactivate,
@@ -142,12 +140,107 @@ void main() {
       );
       expect(submitButton.onPressed, isNull);
       expect(
-        find.widgetWithText(OutlinedButton, 'Ön izləmə'),
+        find.widgetWithText(TextButton, 'Ön izləmə'),
         findsOneWidget,
         reason:
             'Preview must be a clearly-labeled button, not just a bare '
-            'icon whose tooltip is invisible on touch devices',
+            'icon whose tooltip is invisible on touch devices — now sits '
+            'inline with the status chip instead of a second AppBar-icon '
+            'entry point (2026-09-05)',
       );
+    },
+  );
+
+  testWidgets('there is no VÖEN input on the salon form', (tester) async {
+    await pump(tester, repository: _FakeRepository(response: salon()));
+
+    expect(find.text('VÖEN'), findsNothing);
+  });
+
+  testWidgets(
+    'there is no city field either — removed to match web, which dropped '
+    'it from this form (2026-09-05)',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+      await tester.tap(find.text('Əlaqə və yerləşmə'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Şəhər'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'logo/cover picking is its own collapsed "Loqo və örtük" section, not '
+    'pinned open above everything else (2026-09-05, istifadəçi: "daxil '
+    'oland kimi örtük şəkili açılır, nə haradadır bilinmir")',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+
+      expect(find.text('Loqo və örtük'), findsOneWidget);
+      expect(find.text('Örtük şəkillər'), findsNothing);
+
+      await tester.tap(find.text('Loqo və örtük'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Örtük şəkillər'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'description lives in its own "Haqqında" section, separate from the '
+    'always-visible company name/tagline',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+
+      expect(find.text('Təsvir'), findsNothing);
+
+      await tester.tap(find.text('Haqqında'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Təsvir'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'the account login phone shows read-only inside Contact, distinct from '
+    'the editable salon phone below it',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+      await tester.tap(find.text('Əlaqə və yerləşmə'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('+994123612964'), findsOneWidget);
+      expect(
+        find.widgetWithText(TextFormField, 'Telefon'),
+        findsOneWidget,
+        reason: 'the editable salon phone is a separate field',
+      );
+    },
+  );
+
+  testWidgets(
+    'submit enables once a company name and phone are set — no logo/cover required',
+    (tester) async {
+      await pump(tester, repository: _FakeRepository(response: salon()));
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Şirkət adı'),
+        'Berlin Avto Test',
+      );
+      // Phone lives in the collapsed "Əlaqə və yerləşmə" group — expand it
+      // first.
+      await tester.tap(find.text('Əlaqə və yerləşmə'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Telefon'),
+        '+994501234567',
+      );
+      await tester.pumpAndSettle();
+
+      final submitButton = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Təsdiqə göndər'),
+      );
+      expect(submitButton.onPressed, isNotNull);
     },
   );
 

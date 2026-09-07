@@ -1,4 +1,4 @@
-enum ListingSellerType { personal, showroom, importer }
+enum ListingSellerType { personal, showroom }
 
 final class ListingPolicy {
   const ListingPolicy({

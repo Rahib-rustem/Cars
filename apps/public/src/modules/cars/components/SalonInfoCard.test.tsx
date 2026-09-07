@@ -80,7 +80,7 @@ describe('SalonInfoCard', () => {
   it('shows official identity and description on official dealer card', () => {
     render(
       <SalonInfoCard
-        dealer={{ ...dealer, businessType: 'IMPORTER', description: 'Rəsmi distribütor haqqında ətraflı məlumat' }}
+        dealer={{ ...dealer, businessType: 'SHOWROOM', description: 'Rəsmi distribütor haqqında ətraflı məlumat' }}
         official
         t={t}
       />,

@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
-import 'package:avtoline_mobile/src/features/business/domain/business_application.dart';
 import 'package:avtoline_mobile/src/features/salon/data/salon_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/salon/data/salon_repository_impl.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
@@ -27,7 +26,6 @@ void main() {
     profileChangeStatus: DealerSalonResponseProfileChangeStatusEnum.NONE,
     verified: true,
     tier: DealerSalonResponseTierEnum.tIER2,
-    businessType: DealerSalonResponseBusinessTypeEnum.SHOWROOM,
     slug: 'berlin-avto-test',
     published: SalonProfileData(
       companyName: 'Berlin Avto Test',
@@ -55,7 +53,6 @@ void main() {
     expect(salon.profileChangeStatus, SalonProfileChangeStatus.none);
     expect(salon.verified, isTrue);
     expect(salon.tier, SalonTier.tier2);
-    expect(salon.businessType, BusinessType.showroom);
     expect(salon.slug, 'berlin-avto-test');
     expect(salon.published.companyName, 'Berlin Avto Test');
     expect(salon.published.coverPhotoUrls, ['https://cdn/cover1.jpg']);
@@ -72,7 +69,6 @@ void main() {
       profileChangeStatus: DealerSalonResponseProfileChangeStatusEnum.PENDING,
       verified: response.verified,
       tier: response.tier,
-      businessType: response.businessType,
       slug: response.slug,
       published: response.published,
       pending: SalonProfileData(companyName: 'Berlin Avto Test 2'),

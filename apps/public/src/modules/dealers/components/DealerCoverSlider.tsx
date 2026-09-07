@@ -49,7 +49,9 @@ export function DealerCoverSlider({ urls, alt, labels }: Props) {
 
   if (count === 0) {
     return (
-      <div className="h-full w-full bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50" />
+      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50 px-8 text-center">
+        <span className="line-clamp-2 text-base font-semibold text-slate-500 sm:text-lg">{alt}</span>
+      </div>
     );
   }
 

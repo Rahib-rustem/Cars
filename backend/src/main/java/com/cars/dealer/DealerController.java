@@ -4,8 +4,8 @@ import com.cars.dealer.dto.DealerPublicResponse;
 import com.cars.dealer.dto.DealerSalonResponse;
 import com.cars.dealer.dto.DealerVerificationStatusResponse;
 import com.cars.dealer.dto.DealerVerificationSubmitRequest;
-import com.cars.dealer.dto.ImporterApplicationRequest;
-import com.cars.dealer.dto.ImporterApplicationResponse;
+import com.cars.dealer.dto.BusinessApplicationRequest;
+import com.cars.dealer.dto.BusinessApplicationResponse;
 import com.cars.dealer.dto.SalonProfileRequest;
 import com.cars.user.User;
 import jakarta.validation.Valid;
@@ -27,7 +27,7 @@ public class DealerController {
     private final DealerService dealerService;
     private final DealerPublicService dealerPublicService;
     private final DealerSalonService dealerSalonService;
-    private final ImporterApplicationService importerApplicationService;
+    private final BusinessApplicationService businessApplicationService;
 
     @GetMapping
     public ResponseEntity<Page<DealerPublicResponse>> getDealers(
@@ -61,24 +61,24 @@ public class DealerController {
 
     // Read-only — still open to an existing DEALER, who needs this to see their own past
     // application's outcome (the approved/rejected status panel on /account/business). Only
-    // submitting a *new* one is BUYER-only; see submitImporterApplication below.
-    @GetMapping("/me/importer-application")
+    // submitting a *new* one is BUYER-only; see submitBusinessApplication below.
+    @GetMapping("/me/business-application")
     @PreAuthorize("hasAnyRole('BUYER', 'DEALER')")
-    public ResponseEntity<ImporterApplicationResponse> getImporterApplication(@AuthenticationPrincipal User user) {
-        ImporterApplicationResponse response = importerApplicationService.getForDealer(user.getId());
+    public ResponseEntity<BusinessApplicationResponse> getBusinessApplication(@AuthenticationPrincipal User user) {
+        BusinessApplicationResponse response = businessApplicationService.getForDealer(user.getId());
         return response == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(response);
     }
 
     // Business type is exclusive and BUYER-only to apply — an existing DEALER can't add/switch
-    // to the other type in place (see ImporterApplicationService#submit); they must delete their
+    // to the other type in place (see BusinessApplicationService#submit); they must delete their
     // account and reapply fresh.
-    @PostMapping("/me/importer-application")
+    @PostMapping("/me/business-application")
     @PreAuthorize("hasRole('BUYER')")
-    public ResponseEntity<ImporterApplicationResponse> submitImporterApplication(
-            @Valid @RequestBody ImporterApplicationRequest request,
+    public ResponseEntity<BusinessApplicationResponse> submitBusinessApplication(
+            @Valid @RequestBody BusinessApplicationRequest request,
             @AuthenticationPrincipal User user
     ) {
-        return ResponseEntity.ok(importerApplicationService.submit(user.getId(), request));
+        return ResponseEntity.ok(businessApplicationService.submit(user.getId(), request));
     }
 
     @PutMapping("/me/salon")

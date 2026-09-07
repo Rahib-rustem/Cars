@@ -15,6 +15,18 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listin
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_spec_labels.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/widgets/favorite_button.dart';
 
+/// Grid cell height for a [cellWidth]-wide card: the 4:3 photo plus the
+/// worst-case text below it (2-line foreign-currency price + title + spec
+/// + footer). Every grid this card sits in used to pass one fixed
+/// `mainAxisExtent` constant regardless of actual cell width — but the
+/// photo grows with cell width (`AspectRatio` 4/3) while the text below it
+/// does not, so wider cells (bigger phones, or 3-4 column tablets) left
+/// less room for the same three lines and overflowed at the bottom
+/// (reported 2026-09-05 on both the home catalog grid and a dealer's own
+/// listings grid). `122` is the measured fixed content height (padding +
+/// 2-line price row + title + spec + footer) plus a small safety margin.
+double catalogListingCardHeight(double cellWidth) => cellWidth * 3 / 4 + 122;
+
 /// Buyer listing card — layout mirrors web `CarCard.tsx` / `ListingCardFeatureIcons`.
 class CatalogListingCard extends ConsumerWidget {
   const CatalogListingCard({required this.listing, this.onTap, super.key});

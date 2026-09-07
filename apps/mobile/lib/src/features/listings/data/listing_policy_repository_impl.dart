@@ -21,8 +21,6 @@ final class ListingPolicyRepositoryImpl implements ListingPolicyRepository {
           ListingSellerType.personal,
         MobileListingPolicyResponseSellerTypeEnum.SHOWROOM =>
           ListingSellerType.showroom,
-        MobileListingPolicyResponseSellerTypeEnum.IMPORTER =>
-          ListingSellerType.importer,
         _ => throw const FormatException('Incomplete listing policy'),
       };
       final regularMinimum = value.regularMinimumImages;
