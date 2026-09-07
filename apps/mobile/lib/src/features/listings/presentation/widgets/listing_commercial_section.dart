@@ -186,25 +186,27 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
-          RadioListTile<bool>(
-            key: const Key('listingCustomsIncluded'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(context.l10n.listingCustomsIncluded),
-            value: true,
+          RadioGroup<bool>(
             groupValue: details.customsIncluded,
             onChanged: (value) {
               if (value != null) widget.controller.setCustomsIncluded(value);
             },
-          ),
-          RadioListTile<bool>(
-            key: const Key('listingCustomsNotIncluded'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(context.l10n.listingCustomsNotIncluded),
-            value: false,
-            groupValue: details.customsIncluded,
-            onChanged: (value) {
-              if (value != null) widget.controller.setCustomsIncluded(value);
-            },
+            child: Column(
+              children: [
+                RadioListTile<bool>(
+                  key: const Key('listingCustomsIncluded'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(context.l10n.listingCustomsIncluded),
+                  value: true,
+                ),
+                RadioListTile<bool>(
+                  key: const Key('listingCustomsNotIncluded'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(context.l10n.listingCustomsNotIncluded),
+                  value: false,
+                ),
+              ],
+            ),
           ),
         ],
       ],

@@ -72,6 +72,19 @@ jobs:
       - name: Resolve mobile dependencies
         working-directory: apps/mobile
         run: flutter pub get
+      # assets/qa/ holds real local device-testing fixtures (photos for
+      # live AI-moderation/image-optimization integration runs) and is
+      # deliberately gitignored — never a build input, per .gitignore's
+      # own comment. pubspec.yaml still declares it as a bundled asset
+      # directory (those integration tests load it via rootBundle, which
+      # needs the pubspec entry when actually run on a device), so a
+      # fresh CI checkout trips `flutter analyze`'s "asset directory
+      # doesn't exist" check. An empty directory satisfies that check —
+      # the CI job here never runs those device-only tests, so no real
+      # fixture content is needed, just the directory's existence.
+      - name: Ensure local-only QA asset directory exists for analyze
+        working-directory: apps/mobile
+        run: mkdir -p assets/qa
       - name: Audit mobile dependency health
         run: dart scripts/audit-mobile-dependencies.dart
       - name: Verify privacy-safe telemetry configuration

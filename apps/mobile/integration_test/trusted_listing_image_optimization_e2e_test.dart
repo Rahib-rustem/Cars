@@ -96,9 +96,9 @@ void main() {
               'audi-a4-2020-4635210420.jpg',
             ]
           : [
-              '${dataset}-front.jpg',
-              '${dataset}-rear.jpg',
-              '${dataset}-interior.jpg',
+              '$dataset-front.jpg',
+              '$dataset-rear.jpg',
+              '$dataset-interior.jpg',
             ];
       for (final name in filenames) {
         final data = await rootBundle.load('assets/qa/$name');

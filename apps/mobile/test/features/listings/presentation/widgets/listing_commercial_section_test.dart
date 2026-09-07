@@ -8,6 +8,8 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_rep
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft_store.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_profile.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_commercial_section.dart';
@@ -178,6 +180,66 @@ void main() {
     expect(drafts.value?.commercial.barterPossible, isFalse);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'tapping a customs radio option calls setCustomsIncluded with the '
+    'tapped value — regression check for the RadioGroup migration '
+    '(groupValue/onChanged on Radio itself was deprecated)',
+    (tester) async {
+      final drafts = _Drafts();
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: const _Catalog(),
+        drafts: drafts,
+        autoSelectDelay: Duration.zero,
+        policyRepository: const _PolicyRepository(
+          ListingPolicy(
+            sellerType: ListingSellerType.showroom,
+            listingCreationAllowed: true,
+            orderListingsEnabled: true,
+            orderListingRequired: false,
+            regularMinimumImages: 3,
+            orderMinimumImages: 7,
+            eligibleOrderMakes: [],
+          ),
+        ),
+      );
+      await controller.initialize();
+      await controller.selectMake(
+        const ListingCatalogOption(id: 'bmw', name: 'BMW'),
+      );
+      await controller.setAvailableByOrder(true);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: AnimatedBuilder(
+                animation: controller,
+                builder: (context, _) =>
+                    ListingCommercialSection(controller: controller),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('listingCustomsIncluded')));
+      await tester.pumpAndSettle();
+
+      expect(drafts.value?.commercial.customsIncluded, isTrue);
+
+      await tester.tap(find.byKey(const Key('listingCustomsNotIncluded')));
+      await tester.pumpAndSettle();
+
+      expect(drafts.value?.commercial.customsIncluded, isFalse);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 final class _Catalog implements ListingCatalogRepository {
@@ -222,6 +284,15 @@ final class _Catalog implements ListingCatalogRepository {
   Future<Result<ListingVehicleProfile>> getProfile(
     ListingVehicleProfileQuery query,
   ) async => const Success(ListingVehicleProfile());
+}
+
+final class _PolicyRepository implements ListingPolicyRepository {
+  const _PolicyRepository(this.value);
+
+  final ListingPolicy value;
+
+  @override
+  Future<Result<ListingPolicy>> getPolicy() async => Success(value);
 }
 
 final class _Drafts implements ListingDraftStore {
