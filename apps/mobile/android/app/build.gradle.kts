@@ -6,7 +6,12 @@ plugins {
 
 android {
     namespace = "az.avtoline.avtoline_mobile"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android needs compileSdk 37+ (Flutter's own
+    // default, flutter.compileSdkVersion, only resolves to 36 on this
+    // Flutter version) — compileSdk only changes which APIs the build
+    // compiles against, not minSdk/targetSdk (device compatibility and
+    // runtime behavior, both untouched here).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
