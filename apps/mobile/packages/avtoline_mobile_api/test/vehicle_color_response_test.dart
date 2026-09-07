@@ -7,6 +7,11 @@ void main() {
   // TODO add properties to the entity
 
   group(VehicleColorResponse, () {
+    // String hex
+    test('to test the property `hex`', () async {
+      // TODO
+    });
+
     // String id
     test('to test the property `id`', () async {
       // TODO
@@ -14,11 +19,6 @@ void main() {
 
     // String name
     test('to test the property `name`', () async {
-      // TODO
-    });
-
-    // String hex
-    test('to test the property `hex`', () async {
       // TODO
     });
   });

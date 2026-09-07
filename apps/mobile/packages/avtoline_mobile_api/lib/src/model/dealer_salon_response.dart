@@ -19,64 +19,37 @@ part 'dealer_salon_response.g.dart';
 class DealerSalonResponse {
   /// Returns a new [DealerSalonResponse] instance.
   DealerSalonResponse({
-    this.dealerId,
-
-    this.salonStatus,
-
-    this.profileChangeStatus,
-
-    this.profileRejectReason,
-
-    this.verified,
-
-    this.tier,
-
     this.businessType,
-
-    this.slug,
-
-    this.published,
-
-    this.pending,
 
     this.canActivate,
 
     this.canDeactivate,
 
+    this.canEdit,
+
     this.canSubmit,
 
-    this.canEdit,
+    this.dealerId,
+
+    this.pending,
+
+    this.profileChangeStatus,
+
+    this.profileRejectReason,
+
+    this.published,
+
+    this.salonStatus,
+
+    this.slug,
+
+    this.tier,
+
+    this.verified,
   });
-
-  @JsonKey(name: r'dealerId', required: false, includeIfNull: false)
-  final int? dealerId;
-
-  @JsonKey(name: r'salonStatus', required: false, includeIfNull: false)
-  final DealerSalonResponseSalonStatusEnum? salonStatus;
-
-  @JsonKey(name: r'profileChangeStatus', required: false, includeIfNull: false)
-  final DealerSalonResponseProfileChangeStatusEnum? profileChangeStatus;
-
-  @JsonKey(name: r'profileRejectReason', required: false, includeIfNull: false)
-  final String? profileRejectReason;
-
-  @JsonKey(name: r'verified', required: false, includeIfNull: false)
-  final bool? verified;
-
-  @JsonKey(name: r'tier', required: false, includeIfNull: false)
-  final DealerSalonResponseTierEnum? tier;
 
   @JsonKey(name: r'businessType', required: false, includeIfNull: false)
   final DealerSalonResponseBusinessTypeEnum? businessType;
-
-  @JsonKey(name: r'slug', required: false, includeIfNull: false)
-  final String? slug;
-
-  @JsonKey(name: r'published', required: false, includeIfNull: false)
-  final SalonProfileData? published;
-
-  @JsonKey(name: r'pending', required: false, includeIfNull: false)
-  final SalonProfileData? pending;
 
   @JsonKey(name: r'canActivate', required: false, includeIfNull: false)
   final bool? canActivate;
@@ -84,47 +57,74 @@ class DealerSalonResponse {
   @JsonKey(name: r'canDeactivate', required: false, includeIfNull: false)
   final bool? canDeactivate;
 
+  @JsonKey(name: r'canEdit', required: false, includeIfNull: false)
+  final bool? canEdit;
+
   @JsonKey(name: r'canSubmit', required: false, includeIfNull: false)
   final bool? canSubmit;
 
-  @JsonKey(name: r'canEdit', required: false, includeIfNull: false)
-  final bool? canEdit;
+  @JsonKey(name: r'dealerId', required: false, includeIfNull: false)
+  final int? dealerId;
+
+  @JsonKey(name: r'pending', required: false, includeIfNull: false)
+  final SalonProfileData? pending;
+
+  @JsonKey(name: r'profileChangeStatus', required: false, includeIfNull: false)
+  final DealerSalonResponseProfileChangeStatusEnum? profileChangeStatus;
+
+  @JsonKey(name: r'profileRejectReason', required: false, includeIfNull: false)
+  final String? profileRejectReason;
+
+  @JsonKey(name: r'published', required: false, includeIfNull: false)
+  final SalonProfileData? published;
+
+  @JsonKey(name: r'salonStatus', required: false, includeIfNull: false)
+  final DealerSalonResponseSalonStatusEnum? salonStatus;
+
+  @JsonKey(name: r'slug', required: false, includeIfNull: false)
+  final String? slug;
+
+  @JsonKey(name: r'tier', required: false, includeIfNull: false)
+  final DealerSalonResponseTierEnum? tier;
+
+  @JsonKey(name: r'verified', required: false, includeIfNull: false)
+  final bool? verified;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is DealerSalonResponse &&
-          other.dealerId == dealerId &&
-          other.salonStatus == salonStatus &&
-          other.profileChangeStatus == profileChangeStatus &&
-          other.profileRejectReason == profileRejectReason &&
-          other.verified == verified &&
-          other.tier == tier &&
           other.businessType == businessType &&
-          other.slug == slug &&
-          other.published == published &&
-          other.pending == pending &&
           other.canActivate == canActivate &&
           other.canDeactivate == canDeactivate &&
+          other.canEdit == canEdit &&
           other.canSubmit == canSubmit &&
-          other.canEdit == canEdit;
+          other.dealerId == dealerId &&
+          other.pending == pending &&
+          other.profileChangeStatus == profileChangeStatus &&
+          other.profileRejectReason == profileRejectReason &&
+          other.published == published &&
+          other.salonStatus == salonStatus &&
+          other.slug == slug &&
+          other.tier == tier &&
+          other.verified == verified;
 
   @override
   int get hashCode =>
-      dealerId.hashCode +
-      salonStatus.hashCode +
-      profileChangeStatus.hashCode +
-      profileRejectReason.hashCode +
-      verified.hashCode +
-      tier.hashCode +
       businessType.hashCode +
-      slug.hashCode +
-      published.hashCode +
-      pending.hashCode +
       canActivate.hashCode +
       canDeactivate.hashCode +
+      canEdit.hashCode +
       canSubmit.hashCode +
-      canEdit.hashCode;
+      dealerId.hashCode +
+      pending.hashCode +
+      profileChangeStatus.hashCode +
+      profileRejectReason.hashCode +
+      published.hashCode +
+      salonStatus.hashCode +
+      slug.hashCode +
+      tier.hashCode +
+      verified.hashCode;
 
   factory DealerSalonResponse.fromJson(Map<String, dynamic> json) =>
       _$DealerSalonResponseFromJson(json);
@@ -137,19 +137,11 @@ class DealerSalonResponse {
   }
 }
 
-enum DealerSalonResponseSalonStatusEnum {
-  @JsonValue(r'NONE')
-  NONE(r'NONE'),
-  @JsonValue(r'DRAFT')
-  DRAFT(r'DRAFT'),
-  @JsonValue(r'PENDING_REVIEW')
-  PENDING_REVIEW(r'PENDING_REVIEW'),
-  @JsonValue(r'READY')
-  READY(r'READY'),
-  @JsonValue(r'ACTIVE')
-  ACTIVE(r'ACTIVE');
+enum DealerSalonResponseBusinessTypeEnum {
+  @JsonValue(r'SHOWROOM')
+  SHOWROOM(r'SHOWROOM');
 
-  const DealerSalonResponseSalonStatusEnum(this.value);
+  const DealerSalonResponseBusinessTypeEnum(this.value);
 
   final String value;
 
@@ -173,13 +165,19 @@ enum DealerSalonResponseProfileChangeStatusEnum {
   String toString() => value;
 }
 
-enum DealerSalonResponseTierEnum {
-  @JsonValue(r'TIER_1')
-  tIER1(r'TIER_1'),
-  @JsonValue(r'TIER_2')
-  tIER2(r'TIER_2');
+enum DealerSalonResponseSalonStatusEnum {
+  @JsonValue(r'NONE')
+  NONE(r'NONE'),
+  @JsonValue(r'DRAFT')
+  DRAFT(r'DRAFT'),
+  @JsonValue(r'PENDING_REVIEW')
+  PENDING_REVIEW(r'PENDING_REVIEW'),
+  @JsonValue(r'READY')
+  READY(r'READY'),
+  @JsonValue(r'ACTIVE')
+  ACTIVE(r'ACTIVE');
 
-  const DealerSalonResponseTierEnum(this.value);
+  const DealerSalonResponseSalonStatusEnum(this.value);
 
   final String value;
 
@@ -187,11 +185,13 @@ enum DealerSalonResponseTierEnum {
   String toString() => value;
 }
 
-enum DealerSalonResponseBusinessTypeEnum {
-  @JsonValue(r'SHOWROOM')
-  SHOWROOM(r'SHOWROOM');
+enum DealerSalonResponseTierEnum {
+  @JsonValue(r'TIER_1')
+  tIER1(r'TIER_1'),
+  @JsonValue(r'TIER_2')
+  tIER2(r'TIER_2');
 
-  const DealerSalonResponseBusinessTypeEnum(this.value);
+  const DealerSalonResponseTierEnum(this.value);
 
   final String value;
 

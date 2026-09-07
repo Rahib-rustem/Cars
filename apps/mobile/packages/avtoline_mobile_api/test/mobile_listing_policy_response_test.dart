@@ -8,8 +8,8 @@ void main() {
   // TODO add properties to the entity
 
   group(MobileListingPolicyResponse, () {
-    // String sellerType
-    test('to test the property `sellerType`', () async {
+    // List<String> eligibleOrderMakes
+    test('to test the property `eligibleOrderMakes`', () async {
       // TODO
     });
 
@@ -18,18 +18,13 @@ void main() {
       // TODO
     });
 
-    // bool orderListingsEnabled
-    test('to test the property `orderListingsEnabled`', () async {
-      // TODO
-    });
-
     // bool orderListingRequired
     test('to test the property `orderListingRequired`', () async {
       // TODO
     });
 
-    // int regularMinimumImages
-    test('to test the property `regularMinimumImages`', () async {
+    // bool orderListingsEnabled
+    test('to test the property `orderListingsEnabled`', () async {
       // TODO
     });
 
@@ -38,8 +33,13 @@ void main() {
       // TODO
     });
 
-    // List<String> eligibleOrderMakes
-    test('to test the property `eligibleOrderMakes`', () async {
+    // int regularMinimumImages
+    test('to test the property `regularMinimumImages`', () async {
+      // TODO
+    });
+
+    // String sellerType
+    test('to test the property `sellerType`', () async {
       // TODO
     });
   });

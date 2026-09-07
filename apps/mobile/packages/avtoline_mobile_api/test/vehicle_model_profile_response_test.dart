@@ -8,38 +8,13 @@ void main() {
   // TODO add properties to the entity
 
   group(VehicleModelProfileResponse, () {
-    // String makeId
-    test('to test the property `makeId`', () async {
-      // TODO
-    });
-
-    // String modelId
-    test('to test the property `modelId`', () async {
-      // TODO
-    });
-
-    // List<int> years
-    test('to test the property `years`', () async {
-      // TODO
-    });
-
-    // List<int> seats
-    test('to test the property `seats`', () async {
+    // List<VehicleOptionResponse> categories
+    test('to test the property `categories`', () async {
       // TODO
     });
 
     // List<int> doors
     test('to test the property `doors`', () async {
-      // TODO
-    });
-
-    // List<VehicleGenerationResponse> generations
-    test('to test the property `generations`', () async {
-      // TODO
-    });
-
-    // List<VehicleOptionResponse> categories
-    test('to test the property `categories`', () async {
       // TODO
     });
 
@@ -53,8 +28,18 @@ void main() {
       // TODO
     });
 
-    // List<VehicleOptionResponse> transmissions
-    test('to test the property `transmissions`', () async {
+    // List<VehicleGenerationResponse> generations
+    test('to test the property `generations`', () async {
+      // TODO
+    });
+
+    // String makeId
+    test('to test the property `makeId`', () async {
+      // TODO
+    });
+
+    // String modelId
+    test('to test the property `modelId`', () async {
       // TODO
     });
 
@@ -63,8 +48,23 @@ void main() {
       // TODO
     });
 
+    // List<int> seats
+    test('to test the property `seats`', () async {
+      // TODO
+    });
+
+    // List<VehicleOptionResponse> transmissions
+    test('to test the property `transmissions`', () async {
+      // TODO
+    });
+
     // List<VehicleVariantResponse> variants
     test('to test the property `variants`', () async {
+      // TODO
+    });
+
+    // List<int> years
+    test('to test the property `years`', () async {
       // TODO
     });
   });

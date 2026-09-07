@@ -18,85 +18,70 @@ part 'mobile_dealer_profile_response.g.dart';
 class MobileDealerProfileResponse {
   /// Returns a new [MobileDealerProfileResponse] instance.
   MobileDealerProfileResponse({
-    this.id,
-
-    this.companyName,
-
-    this.businessType,
-
-    this.description,
-
-    this.tagline,
-
-    this.logoUrl,
-
-    this.coverPhotoUrl,
+    this.activeListingCount,
 
     this.address,
 
+    this.businessType,
+
     this.city,
+
+    this.companyName,
 
     this.country,
 
+    this.coverPhotoUrl,
+
+    this.description,
+
+    this.id,
+
+    this.logoUrl,
+
+    this.officialRepresentative,
+
     this.phone,
+
+    this.slug,
+
+    this.tagline,
+
+    this.verified,
 
     this.whatsapp,
 
     this.workingHours,
-
-    this.slug,
-
-    this.verified,
-
-    this.officialRepresentative,
-
-    this.activeListingCount,
   });
 
-  @JsonKey(name: r'id', required: false, includeIfNull: false)
-  final int? id;
-
-  @JsonKey(name: r'companyName', required: false, includeIfNull: false)
-  final String? companyName;
-
-  @JsonKey(name: r'businessType', required: false, includeIfNull: false)
-  final String? businessType;
-
-  @JsonKey(name: r'description', required: false, includeIfNull: false)
-  final String? description;
-
-  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
-  final String? tagline;
-
-  @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
-  final String? logoUrl;
-
-  @JsonKey(name: r'coverPhotoUrl', required: false, includeIfNull: false)
-  final String? coverPhotoUrl;
+  @JsonKey(name: r'activeListingCount', required: false, includeIfNull: false)
+  final int? activeListingCount;
 
   @JsonKey(name: r'address', required: false, includeIfNull: false)
   final String? address;
 
+  @JsonKey(name: r'businessType', required: false, includeIfNull: false)
+  final String? businessType;
+
   @JsonKey(name: r'city', required: false, includeIfNull: false)
   final String? city;
+
+  @JsonKey(name: r'companyName', required: false, includeIfNull: false)
+  final String? companyName;
 
   @JsonKey(name: r'country', required: false, includeIfNull: false)
   final String? country;
 
-  @JsonKey(name: r'phone', required: false, includeIfNull: false)
-  final String? phone;
+  @JsonKey(name: r'coverPhotoUrl', required: false, includeIfNull: false)
+  final String? coverPhotoUrl;
 
-  @JsonKey(name: r'whatsapp', required: false, includeIfNull: false)
-  final String? whatsapp;
+  @JsonKey(name: r'description', required: false, includeIfNull: false)
+  final String? description;
 
-  @JsonKey(name: r'workingHours', required: false, includeIfNull: false)
-  final String? workingHours;
+  @JsonKey(name: r'id', required: false, includeIfNull: false)
+  final int? id;
 
-  @JsonKey(name: r'slug', required: false, includeIfNull: false)
-  final String? slug;
-
-  @JsonKey(name: r'verified', required: false, includeIfNull: false)
-  final bool? verified;
+  @JsonKey(name: r'logoUrl', required: false, includeIfNull: false)
+  final String? logoUrl;
 
   @JsonKey(
     name: r'officialRepresentative',
@@ -105,50 +90,65 @@ class MobileDealerProfileResponse {
   )
   final bool? officialRepresentative;
 
-  @JsonKey(name: r'activeListingCount', required: false, includeIfNull: false)
-  final int? activeListingCount;
+  @JsonKey(name: r'phone', required: false, includeIfNull: false)
+  final String? phone;
+
+  @JsonKey(name: r'slug', required: false, includeIfNull: false)
+  final String? slug;
+
+  @JsonKey(name: r'tagline', required: false, includeIfNull: false)
+  final String? tagline;
+
+  @JsonKey(name: r'verified', required: false, includeIfNull: false)
+  final bool? verified;
+
+  @JsonKey(name: r'whatsapp', required: false, includeIfNull: false)
+  final String? whatsapp;
+
+  @JsonKey(name: r'workingHours', required: false, includeIfNull: false)
+  final String? workingHours;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MobileDealerProfileResponse &&
-          other.id == id &&
-          other.companyName == companyName &&
-          other.businessType == businessType &&
-          other.description == description &&
-          other.tagline == tagline &&
-          other.logoUrl == logoUrl &&
-          other.coverPhotoUrl == coverPhotoUrl &&
+          other.activeListingCount == activeListingCount &&
           other.address == address &&
+          other.businessType == businessType &&
           other.city == city &&
+          other.companyName == companyName &&
           other.country == country &&
-          other.phone == phone &&
-          other.whatsapp == whatsapp &&
-          other.workingHours == workingHours &&
-          other.slug == slug &&
-          other.verified == verified &&
+          other.coverPhotoUrl == coverPhotoUrl &&
+          other.description == description &&
+          other.id == id &&
+          other.logoUrl == logoUrl &&
           other.officialRepresentative == officialRepresentative &&
-          other.activeListingCount == activeListingCount;
+          other.phone == phone &&
+          other.slug == slug &&
+          other.tagline == tagline &&
+          other.verified == verified &&
+          other.whatsapp == whatsapp &&
+          other.workingHours == workingHours;
 
   @override
   int get hashCode =>
-      id.hashCode +
-      companyName.hashCode +
-      businessType.hashCode +
-      description.hashCode +
-      tagline.hashCode +
-      logoUrl.hashCode +
-      coverPhotoUrl.hashCode +
+      activeListingCount.hashCode +
       address.hashCode +
+      businessType.hashCode +
       city.hashCode +
+      companyName.hashCode +
       country.hashCode +
-      phone.hashCode +
-      whatsapp.hashCode +
-      workingHours.hashCode +
-      slug.hashCode +
-      verified.hashCode +
+      coverPhotoUrl.hashCode +
+      description.hashCode +
+      id.hashCode +
+      logoUrl.hashCode +
       officialRepresentative.hashCode +
-      activeListingCount.hashCode;
+      phone.hashCode +
+      slug.hashCode +
+      tagline.hashCode +
+      verified.hashCode +
+      whatsapp.hashCode +
+      workingHours.hashCode;
 
   factory MobileDealerProfileResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileDealerProfileResponseFromJson(json);

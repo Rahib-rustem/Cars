@@ -7,6 +7,8 @@ part of 'mobile_notification_page_response.dart';
 // **************************************************************************
 
 abstract class _$MobileNotificationPageResponseCWProxy {
+  MobileNotificationPageResponse hasNextPage(bool? hasNextPage);
+
   MobileNotificationPageResponse items(List<MobileNotificationResponse>? items);
 
   MobileNotificationPageResponse page(int? page);
@@ -17,8 +19,6 @@ abstract class _$MobileNotificationPageResponseCWProxy {
 
   MobileNotificationPageResponse totalPages(int? totalPages);
 
-  MobileNotificationPageResponse hasNextPage(bool? hasNextPage);
-
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileNotificationPageResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -26,12 +26,12 @@ abstract class _$MobileNotificationPageResponseCWProxy {
   /// MobileNotificationPageResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileNotificationPageResponse call({
+    bool? hasNextPage,
     List<MobileNotificationResponse>? items,
     int? page,
     int? size,
     int? totalItems,
     int? totalPages,
-    bool? hasNextPage,
   });
 }
 
@@ -41,6 +41,10 @@ class _$MobileNotificationPageResponseCWProxyImpl
   const _$MobileNotificationPageResponseCWProxyImpl(this._value);
 
   final MobileNotificationPageResponse _value;
+
+  @override
+  MobileNotificationPageResponse hasNextPage(bool? hasNextPage) =>
+      this(hasNextPage: hasNextPage);
 
   @override
   MobileNotificationPageResponse items(
@@ -62,10 +66,6 @@ class _$MobileNotificationPageResponseCWProxyImpl
       this(totalPages: totalPages);
 
   @override
-  MobileNotificationPageResponse hasNextPage(bool? hasNextPage) =>
-      this(hasNextPage: hasNextPage);
-
-  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileNotificationPageResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -73,14 +73,18 @@ class _$MobileNotificationPageResponseCWProxyImpl
   /// MobileNotificationPageResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   MobileNotificationPageResponse call({
+    Object? hasNextPage = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
     Object? page = const $CopyWithPlaceholder(),
     Object? size = const $CopyWithPlaceholder(),
     Object? totalItems = const $CopyWithPlaceholder(),
     Object? totalPages = const $CopyWithPlaceholder(),
-    Object? hasNextPage = const $CopyWithPlaceholder(),
   }) {
     return MobileNotificationPageResponse(
+      hasNextPage: hasNextPage == const $CopyWithPlaceholder()
+          ? _value.hasNextPage
+          // ignore: cast_nullable_to_non_nullable
+          : hasNextPage as bool?,
       items: items == const $CopyWithPlaceholder()
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
@@ -101,10 +105,6 @@ class _$MobileNotificationPageResponseCWProxyImpl
           ? _value.totalPages
           // ignore: cast_nullable_to_non_nullable
           : totalPages as int?,
-      hasNextPage: hasNextPage == const $CopyWithPlaceholder()
-          ? _value.hasNextPage
-          // ignore: cast_nullable_to_non_nullable
-          : hasNextPage as bool?,
     );
   }
 }
@@ -125,6 +125,7 @@ MobileNotificationPageResponse _$MobileNotificationPageResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('MobileNotificationPageResponse', json, ($checkedConvert) {
   final val = MobileNotificationPageResponse(
+    hasNextPage: $checkedConvert('hasNextPage', (v) => v as bool?),
     items: $checkedConvert(
       'items',
       (v) => (v as List<dynamic>?)
@@ -138,7 +139,6 @@ MobileNotificationPageResponse _$MobileNotificationPageResponseFromJson(
     size: $checkedConvert('size', (v) => (v as num?)?.toInt()),
     totalItems: $checkedConvert('totalItems', (v) => (v as num?)?.toInt()),
     totalPages: $checkedConvert('totalPages', (v) => (v as num?)?.toInt()),
-    hasNextPage: $checkedConvert('hasNextPage', (v) => v as bool?),
   );
   return val;
 });
@@ -146,10 +146,10 @@ MobileNotificationPageResponse _$MobileNotificationPageResponseFromJson(
 Map<String, dynamic> _$MobileNotificationPageResponseToJson(
   MobileNotificationPageResponse instance,
 ) => <String, dynamic>{
+  'hasNextPage': ?instance.hasNextPage,
   'items': ?instance.items?.map((e) => e.toJson()).toList(),
   'page': ?instance.page,
   'size': ?instance.size,
   'totalItems': ?instance.totalItems,
   'totalPages': ?instance.totalPages,
-  'hasNextPage': ?instance.hasNextPage,
 };

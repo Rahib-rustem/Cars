@@ -18,13 +18,13 @@ part 'vehicle_makes_grouped_response.g.dart';
 )
 class VehicleMakesGroupedResponse {
   /// Returns a new [VehicleMakesGroupedResponse] instance.
-  VehicleMakesGroupedResponse({this.popular, this.other, this.totalCount});
-
-  @JsonKey(name: r'popular', required: false, includeIfNull: false)
-  final List<VehicleMakeResponse>? popular;
+  VehicleMakesGroupedResponse({this.other, this.popular, this.totalCount});
 
   @JsonKey(name: r'other', required: false, includeIfNull: false)
   final List<VehicleMakeResponse>? other;
+
+  @JsonKey(name: r'popular', required: false, includeIfNull: false)
+  final List<VehicleMakeResponse>? popular;
 
   @JsonKey(name: r'totalCount', required: false, includeIfNull: false)
   final int? totalCount;
@@ -33,12 +33,12 @@ class VehicleMakesGroupedResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is VehicleMakesGroupedResponse &&
-          other.popular == popular &&
           other.other == other &&
+          other.popular == popular &&
           other.totalCount == totalCount;
 
   @override
-  int get hashCode => popular.hashCode + other.hashCode + totalCount.hashCode;
+  int get hashCode => other.hashCode + popular.hashCode + totalCount.hashCode;
 
   factory VehicleMakesGroupedResponse.fromJson(Map<String, dynamic> json) =>
       _$VehicleMakesGroupedResponseFromJson(json);

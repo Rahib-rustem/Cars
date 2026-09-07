@@ -8,18 +8,8 @@ void main() {
   // TODO add properties to the entity
 
   group(VehicleVariantResponse, () {
-    // String sourceFuelTypeId
-    test('to test the property `sourceFuelTypeId`', () async {
-      // TODO
-    });
-
-    // String sourceFuelTypeName
-    test('to test the property `sourceFuelTypeName`', () async {
-      // TODO
-    });
-
-    // String fuelType
-    test('to test the property `fuelType`', () async {
+    // double batteryCapacity
+    test('to test the property `batteryCapacity`', () async {
       // TODO
     });
 
@@ -28,13 +18,23 @@ void main() {
       // TODO
     });
 
+    // String fuelType
+    test('to test the property `fuelType`', () async {
+      // TODO
+    });
+
     // int power
     test('to test the property `power`', () async {
       // TODO
     });
 
-    // double batteryCapacity
-    test('to test the property `batteryCapacity`', () async {
+    // String sourceFuelTypeId
+    test('to test the property `sourceFuelTypeId`', () async {
+      // TODO
+    });
+
+    // String sourceFuelTypeName
+    test('to test the property `sourceFuelTypeName`', () async {
       // TODO
     });
 

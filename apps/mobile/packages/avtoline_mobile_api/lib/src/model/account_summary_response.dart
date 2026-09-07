@@ -18,9 +18,17 @@ part 'account_summary_response.g.dart';
 class AccountSummaryResponse {
   /// Returns a new [AccountSummaryResponse] instance.
   AccountSummaryResponse({
-    this.userId,
+    this.activeListings,
 
-    this.phone,
+    this.businessType,
+
+    this.canDeleteAccount,
+
+    this.companyName,
+
+    this.dealerId,
+
+    this.dealerVerified,
 
     this.email,
 
@@ -30,30 +38,34 @@ class AccountSummaryResponse {
 
     this.lastName,
 
-    this.role,
-
-    this.activeListings,
-
     this.pendingListings,
+
+    this.phone,
+
+    this.role,
 
     this.totalListings,
 
-    this.canDeleteAccount,
-
-    this.dealerId,
-
-    this.companyName,
-
-    this.businessType,
-
-    this.dealerVerified,
+    this.userId,
   });
 
-  @JsonKey(name: r'userId', required: false, includeIfNull: false)
-  final int? userId;
+  @JsonKey(name: r'activeListings', required: false, includeIfNull: false)
+  final int? activeListings;
 
-  @JsonKey(name: r'phone', required: false, includeIfNull: false)
-  final String? phone;
+  @JsonKey(name: r'businessType', required: false, includeIfNull: false)
+  final AccountSummaryResponseBusinessTypeEnum? businessType;
+
+  @JsonKey(name: r'canDeleteAccount', required: false, includeIfNull: false)
+  final bool? canDeleteAccount;
+
+  @JsonKey(name: r'companyName', required: false, includeIfNull: false)
+  final String? companyName;
+
+  @JsonKey(name: r'dealerId', required: false, includeIfNull: false)
+  final int? dealerId;
+
+  @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
+  final bool? dealerVerified;
 
   @JsonKey(name: r'email', required: false, includeIfNull: false)
   final String? email;
@@ -67,70 +79,58 @@ class AccountSummaryResponse {
   @JsonKey(name: r'lastName', required: false, includeIfNull: false)
   final String? lastName;
 
-  @JsonKey(name: r'role', required: false, includeIfNull: false)
-  final AccountSummaryResponseRoleEnum? role;
-
-  @JsonKey(name: r'activeListings', required: false, includeIfNull: false)
-  final int? activeListings;
-
   @JsonKey(name: r'pendingListings', required: false, includeIfNull: false)
   final int? pendingListings;
+
+  @JsonKey(name: r'phone', required: false, includeIfNull: false)
+  final String? phone;
+
+  @JsonKey(name: r'role', required: false, includeIfNull: false)
+  final AccountSummaryResponseRoleEnum? role;
 
   @JsonKey(name: r'totalListings', required: false, includeIfNull: false)
   final int? totalListings;
 
-  @JsonKey(name: r'canDeleteAccount', required: false, includeIfNull: false)
-  final bool? canDeleteAccount;
-
-  @JsonKey(name: r'dealerId', required: false, includeIfNull: false)
-  final int? dealerId;
-
-  @JsonKey(name: r'companyName', required: false, includeIfNull: false)
-  final String? companyName;
-
-  @JsonKey(name: r'businessType', required: false, includeIfNull: false)
-  final AccountSummaryResponseBusinessTypeEnum? businessType;
-
-  @JsonKey(name: r'dealerVerified', required: false, includeIfNull: false)
-  final bool? dealerVerified;
+  @JsonKey(name: r'userId', required: false, includeIfNull: false)
+  final int? userId;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is AccountSummaryResponse &&
-          other.userId == userId &&
-          other.phone == phone &&
+          other.activeListings == activeListings &&
+          other.businessType == businessType &&
+          other.canDeleteAccount == canDeleteAccount &&
+          other.companyName == companyName &&
+          other.dealerId == dealerId &&
+          other.dealerVerified == dealerVerified &&
           other.email == email &&
           other.emailVerified == emailVerified &&
           other.firstName == firstName &&
           other.lastName == lastName &&
-          other.role == role &&
-          other.activeListings == activeListings &&
           other.pendingListings == pendingListings &&
+          other.phone == phone &&
+          other.role == role &&
           other.totalListings == totalListings &&
-          other.canDeleteAccount == canDeleteAccount &&
-          other.dealerId == dealerId &&
-          other.companyName == companyName &&
-          other.businessType == businessType &&
-          other.dealerVerified == dealerVerified;
+          other.userId == userId;
 
   @override
   int get hashCode =>
-      userId.hashCode +
-      phone.hashCode +
+      activeListings.hashCode +
+      businessType.hashCode +
+      canDeleteAccount.hashCode +
+      companyName.hashCode +
+      dealerId.hashCode +
+      dealerVerified.hashCode +
       email.hashCode +
       emailVerified.hashCode +
       firstName.hashCode +
       lastName.hashCode +
-      role.hashCode +
-      activeListings.hashCode +
       pendingListings.hashCode +
+      phone.hashCode +
+      role.hashCode +
       totalListings.hashCode +
-      canDeleteAccount.hashCode +
-      dealerId.hashCode +
-      companyName.hashCode +
-      businessType.hashCode +
-      dealerVerified.hashCode;
+      userId.hashCode;
 
   factory AccountSummaryResponse.fromJson(Map<String, dynamic> json) =>
       _$AccountSummaryResponseFromJson(json);
@@ -143,6 +143,18 @@ class AccountSummaryResponse {
   }
 }
 
+enum AccountSummaryResponseBusinessTypeEnum {
+  @JsonValue(r'SHOWROOM')
+  SHOWROOM(r'SHOWROOM');
+
+  const AccountSummaryResponseBusinessTypeEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
 enum AccountSummaryResponseRoleEnum {
   @JsonValue(r'BUYER')
   BUYER(r'BUYER'),
@@ -152,18 +164,6 @@ enum AccountSummaryResponseRoleEnum {
   ADMIN(r'ADMIN');
 
   const AccountSummaryResponseRoleEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
-}
-
-enum AccountSummaryResponseBusinessTypeEnum {
-  @JsonValue(r'SHOWROOM')
-  SHOWROOM(r'SHOWROOM');
-
-  const AccountSummaryResponseBusinessTypeEnum(this.value);
 
   final String value;
 

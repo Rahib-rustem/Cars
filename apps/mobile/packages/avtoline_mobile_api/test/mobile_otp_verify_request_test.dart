@@ -8,8 +8,8 @@ void main() {
   // TODO add properties to the entity
 
   group(MobileOtpVerifyRequest, () {
-    // String phone
-    test('to test the property `phone`', () async {
+    // String appVersion
+    test('to test the property `appVersion`', () async {
       // TODO
     });
 
@@ -23,13 +23,13 @@ void main() {
       // TODO
     });
 
-    // String platform
-    test('to test the property `platform`', () async {
+    // String phone
+    test('to test the property `phone`', () async {
       // TODO
     });
 
-    // String appVersion
-    test('to test the property `appVersion`', () async {
+    // String platform
+    test('to test the property `platform`', () async {
       // TODO
     });
   });

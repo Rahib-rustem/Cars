@@ -7,28 +7,8 @@ void main() {
   // TODO add properties to the entity
 
   group(MediaItem, () {
-    // int id
-    test('to test the property `id`', () async {
-      // TODO
-    });
-
-    // String url
-    test('to test the property `url`', () async {
-      // TODO
-    });
-
-    // String mediaType
-    test('to test the property `mediaType`', () async {
-      // TODO
-    });
-
     // int displayOrder
     test('to test the property `displayOrder`', () async {
-      // TODO
-    });
-
-    // int width
-    test('to test the property `width`', () async {
       // TODO
     });
 
@@ -37,8 +17,28 @@ void main() {
       // TODO
     });
 
+    // int id
+    test('to test the property `id`', () async {
+      // TODO
+    });
+
+    // String mediaType
+    test('to test the property `mediaType`', () async {
+      // TODO
+    });
+
     // bool primary
     test('to test the property `primary`', () async {
+      // TODO
+    });
+
+    // String url
+    test('to test the property `url`', () async {
+      // TODO
+    });
+
+    // int width
+    test('to test the property `width`', () async {
       // TODO
     });
   });

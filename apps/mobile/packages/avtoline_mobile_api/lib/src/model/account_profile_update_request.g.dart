@@ -7,11 +7,11 @@ part of 'account_profile_update_request.dart';
 // **************************************************************************
 
 abstract class _$AccountProfileUpdateRequestCWProxy {
+  AccountProfileUpdateRequest email(String? email);
+
   AccountProfileUpdateRequest firstName(String? firstName);
 
   AccountProfileUpdateRequest lastName(String? lastName);
-
-  AccountProfileUpdateRequest email(String? email);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AccountProfileUpdateRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -20,9 +20,9 @@ abstract class _$AccountProfileUpdateRequestCWProxy {
   /// AccountProfileUpdateRequest(...).copyWith(id: 12, name: "My name")
   /// ````
   AccountProfileUpdateRequest call({
+    String? email,
     String? firstName,
     String? lastName,
-    String? email,
   });
 }
 
@@ -34,15 +34,15 @@ class _$AccountProfileUpdateRequestCWProxyImpl
   final AccountProfileUpdateRequest _value;
 
   @override
+  AccountProfileUpdateRequest email(String? email) => this(email: email);
+
+  @override
   AccountProfileUpdateRequest firstName(String? firstName) =>
       this(firstName: firstName);
 
   @override
   AccountProfileUpdateRequest lastName(String? lastName) =>
       this(lastName: lastName);
-
-  @override
-  AccountProfileUpdateRequest email(String? email) => this(email: email);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AccountProfileUpdateRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -52,11 +52,15 @@ class _$AccountProfileUpdateRequestCWProxyImpl
   /// AccountProfileUpdateRequest(...).copyWith(id: 12, name: "My name")
   /// ````
   AccountProfileUpdateRequest call({
+    Object? email = const $CopyWithPlaceholder(),
     Object? firstName = const $CopyWithPlaceholder(),
     Object? lastName = const $CopyWithPlaceholder(),
-    Object? email = const $CopyWithPlaceholder(),
   }) {
     return AccountProfileUpdateRequest(
+      email: email == const $CopyWithPlaceholder()
+          ? _value.email
+          // ignore: cast_nullable_to_non_nullable
+          : email as String?,
       firstName: firstName == const $CopyWithPlaceholder()
           ? _value.firstName
           // ignore: cast_nullable_to_non_nullable
@@ -65,10 +69,6 @@ class _$AccountProfileUpdateRequestCWProxyImpl
           ? _value.lastName
           // ignore: cast_nullable_to_non_nullable
           : lastName as String?,
-      email: email == const $CopyWithPlaceholder()
-          ? _value.email
-          // ignore: cast_nullable_to_non_nullable
-          : email as String?,
     );
   }
 }
@@ -88,9 +88,9 @@ AccountProfileUpdateRequest _$AccountProfileUpdateRequestFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('AccountProfileUpdateRequest', json, ($checkedConvert) {
   final val = AccountProfileUpdateRequest(
+    email: $checkedConvert('email', (v) => v as String?),
     firstName: $checkedConvert('firstName', (v) => v as String?),
     lastName: $checkedConvert('lastName', (v) => v as String?),
-    email: $checkedConvert('email', (v) => v as String?),
   );
   return val;
 });
@@ -98,7 +98,7 @@ AccountProfileUpdateRequest _$AccountProfileUpdateRequestFromJson(
 Map<String, dynamic> _$AccountProfileUpdateRequestToJson(
   AccountProfileUpdateRequest instance,
 ) => <String, dynamic>{
+  'email': ?instance.email,
   'firstName': ?instance.firstName,
   'lastName': ?instance.lastName,
-  'email': ?instance.email,
 };

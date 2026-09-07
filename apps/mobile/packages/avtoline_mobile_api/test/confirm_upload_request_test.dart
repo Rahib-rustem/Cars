@@ -7,13 +7,13 @@ void main() {
   // TODO add properties to the entity
 
   group(ConfirmUploadRequest, () {
-    // String publicUrl
-    test('to test the property `publicUrl`', () async {
+    // String mediaType
+    test('to test the property `mediaType`', () async {
       // TODO
     });
 
-    // String mediaType
-    test('to test the property `mediaType`', () async {
+    // String publicUrl
+    test('to test the property `publicUrl`', () async {
       // TODO
     });
   });

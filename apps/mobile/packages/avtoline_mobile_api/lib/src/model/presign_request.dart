@@ -18,28 +18,28 @@ part 'presign_request.g.dart';
 class PresignRequest {
   /// Returns a new [PresignRequest] instance.
   PresignRequest({
-    required this.filename,
-
     required this.contentType,
 
-    required this.mediaType,
-
     required this.fileSize,
+
+    required this.filename,
+
+    required this.mediaType,
 
     this.uploadKey,
   });
 
-  @JsonKey(name: r'filename', required: true, includeIfNull: false)
-  final String filename;
-
   @JsonKey(name: r'contentType', required: true, includeIfNull: false)
   final String contentType;
 
-  @JsonKey(name: r'mediaType', required: true, includeIfNull: false)
-  final String mediaType;
-
   @JsonKey(name: r'fileSize', required: true, includeIfNull: false)
   final int fileSize;
+
+  @JsonKey(name: r'filename', required: true, includeIfNull: false)
+  final String filename;
+
+  @JsonKey(name: r'mediaType', required: true, includeIfNull: false)
+  final String mediaType;
 
   @JsonKey(name: r'uploadKey', required: false, includeIfNull: false)
   final String? uploadKey;
@@ -48,18 +48,18 @@ class PresignRequest {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PresignRequest &&
-          other.filename == filename &&
           other.contentType == contentType &&
-          other.mediaType == mediaType &&
           other.fileSize == fileSize &&
+          other.filename == filename &&
+          other.mediaType == mediaType &&
           other.uploadKey == uploadKey;
 
   @override
   int get hashCode =>
-      filename.hashCode +
       contentType.hashCode +
-      mediaType.hashCode +
       fileSize.hashCode +
+      filename.hashCode +
+      mediaType.hashCode +
       uploadKey.hashCode;
 
   factory PresignRequest.fromJson(Map<String, dynamic> json) =>

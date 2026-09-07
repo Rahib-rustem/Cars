@@ -17,7 +17,10 @@ part 'vehicle_color_response.g.dart';
 )
 class VehicleColorResponse {
   /// Returns a new [VehicleColorResponse] instance.
-  VehicleColorResponse({this.id, this.name, this.hex});
+  VehicleColorResponse({this.hex, this.id, this.name});
+
+  @JsonKey(name: r'hex', required: false, includeIfNull: false)
+  final String? hex;
 
   @JsonKey(name: r'id', required: false, includeIfNull: false)
   final String? id;
@@ -25,19 +28,16 @@ class VehicleColorResponse {
   @JsonKey(name: r'name', required: false, includeIfNull: false)
   final String? name;
 
-  @JsonKey(name: r'hex', required: false, includeIfNull: false)
-  final String? hex;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is VehicleColorResponse &&
+          other.hex == hex &&
           other.id == id &&
-          other.name == name &&
-          other.hex == hex;
+          other.name == name;
 
   @override
-  int get hashCode => id.hashCode + name.hashCode + hex.hashCode;
+  int get hashCode => hex.hashCode + id.hashCode + name.hashCode;
 
   factory VehicleColorResponse.fromJson(Map<String, dynamic> json) =>
       _$VehicleColorResponseFromJson(json);

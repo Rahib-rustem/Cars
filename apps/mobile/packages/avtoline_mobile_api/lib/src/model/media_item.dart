@@ -18,63 +18,63 @@ part 'media_item.g.dart';
 class MediaItem {
   /// Returns a new [MediaItem] instance.
   MediaItem({
-    this.id,
-
-    this.url,
-
-    this.mediaType,
-
     this.displayOrder,
-
-    this.width,
 
     this.height,
 
+    this.id,
+
+    this.mediaType,
+
     this.primary,
+
+    this.url,
+
+    this.width,
   });
-
-  @JsonKey(name: r'id', required: false, includeIfNull: false)
-  final int? id;
-
-  @JsonKey(name: r'url', required: false, includeIfNull: false)
-  final String? url;
-
-  @JsonKey(name: r'mediaType', required: false, includeIfNull: false)
-  final MediaItemMediaTypeEnum? mediaType;
 
   @JsonKey(name: r'displayOrder', required: false, includeIfNull: false)
   final int? displayOrder;
 
-  @JsonKey(name: r'width', required: false, includeIfNull: false)
-  final int? width;
-
   @JsonKey(name: r'height', required: false, includeIfNull: false)
   final int? height;
 
+  @JsonKey(name: r'id', required: false, includeIfNull: false)
+  final int? id;
+
+  @JsonKey(name: r'mediaType', required: false, includeIfNull: false)
+  final MediaItemMediaTypeEnum? mediaType;
+
   @JsonKey(name: r'primary', required: false, includeIfNull: false)
   final bool? primary;
+
+  @JsonKey(name: r'url', required: false, includeIfNull: false)
+  final String? url;
+
+  @JsonKey(name: r'width', required: false, includeIfNull: false)
+  final int? width;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MediaItem &&
-          other.id == id &&
-          other.url == url &&
-          other.mediaType == mediaType &&
           other.displayOrder == displayOrder &&
-          other.width == width &&
           other.height == height &&
-          other.primary == primary;
+          other.id == id &&
+          other.mediaType == mediaType &&
+          other.primary == primary &&
+          other.url == url &&
+          other.width == width;
 
   @override
   int get hashCode =>
-      id.hashCode +
-      url.hashCode +
-      mediaType.hashCode +
       displayOrder.hashCode +
-      width.hashCode +
       height.hashCode +
-      primary.hashCode;
+      id.hashCode +
+      mediaType.hashCode +
+      primary.hashCode +
+      url.hashCode +
+      width.hashCode;
 
   factory MediaItem.fromJson(Map<String, dynamic> json) =>
       _$MediaItemFromJson(json);

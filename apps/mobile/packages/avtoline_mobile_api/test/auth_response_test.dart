@@ -7,13 +7,8 @@ void main() {
   // TODO add properties to the entity
 
   group(AuthResponse, () {
-    // String token
-    test('to test the property `token`', () async {
-      // TODO
-    });
-
-    // int userId
-    test('to test the property `userId`', () async {
+    // int dealerId
+    test('to test the property `dealerId`', () async {
       // TODO
     });
 
@@ -27,8 +22,18 @@ void main() {
       // TODO
     });
 
+    // bool isSuperAdmin
+    test('to test the property `isSuperAdmin`', () async {
+      // TODO
+    });
+
     // String lastName
     test('to test the property `lastName`', () async {
+      // TODO
+    });
+
+    // List<String> permissions
+    test('to test the property `permissions`', () async {
       // TODO
     });
 
@@ -42,18 +47,13 @@ void main() {
       // TODO
     });
 
-    // int dealerId
-    test('to test the property `dealerId`', () async {
+    // String token
+    test('to test the property `token`', () async {
       // TODO
     });
 
-    // bool isSuperAdmin
-    test('to test the property `isSuperAdmin`', () async {
-      // TODO
-    });
-
-    // List<String> permissions
-    test('to test the property `permissions`', () async {
+    // int userId
+    test('to test the property `userId`', () async {
       // TODO
     });
   });

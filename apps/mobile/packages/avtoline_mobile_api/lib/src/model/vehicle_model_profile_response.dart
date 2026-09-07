@@ -23,51 +23,36 @@ part 'vehicle_model_profile_response.g.dart';
 class VehicleModelProfileResponse {
   /// Returns a new [VehicleModelProfileResponse] instance.
   VehicleModelProfileResponse({
-    this.makeId,
-
-    this.modelId,
-
-    this.years,
-
-    this.seats,
+    this.categories,
 
     this.doors,
-
-    this.generations,
-
-    this.categories,
 
     this.fuelTypes,
 
     this.gears,
 
-    this.transmissions,
+    this.generations,
+
+    this.makeId,
+
+    this.modelId,
 
     this.modifications,
 
+    this.seats,
+
+    this.transmissions,
+
     this.variants,
+
+    this.years,
   });
-
-  @JsonKey(name: r'makeId', required: false, includeIfNull: false)
-  final String? makeId;
-
-  @JsonKey(name: r'modelId', required: false, includeIfNull: false)
-  final String? modelId;
-
-  @JsonKey(name: r'years', required: false, includeIfNull: false)
-  final List<int>? years;
-
-  @JsonKey(name: r'seats', required: false, includeIfNull: false)
-  final List<int>? seats;
-
-  @JsonKey(name: r'doors', required: false, includeIfNull: false)
-  final List<int>? doors;
-
-  @JsonKey(name: r'generations', required: false, includeIfNull: false)
-  final List<VehicleGenerationResponse>? generations;
 
   @JsonKey(name: r'categories', required: false, includeIfNull: false)
   final List<VehicleOptionResponse>? categories;
+
+  @JsonKey(name: r'doors', required: false, includeIfNull: false)
+  final List<int>? doors;
 
   @JsonKey(name: r'fuelTypes', required: false, includeIfNull: false)
   final List<VehicleFuelTypeResponse>? fuelTypes;
@@ -75,46 +60,61 @@ class VehicleModelProfileResponse {
   @JsonKey(name: r'gears', required: false, includeIfNull: false)
   final List<VehicleOptionResponse>? gears;
 
-  @JsonKey(name: r'transmissions', required: false, includeIfNull: false)
-  final List<VehicleOptionResponse>? transmissions;
+  @JsonKey(name: r'generations', required: false, includeIfNull: false)
+  final List<VehicleGenerationResponse>? generations;
+
+  @JsonKey(name: r'makeId', required: false, includeIfNull: false)
+  final String? makeId;
+
+  @JsonKey(name: r'modelId', required: false, includeIfNull: false)
+  final String? modelId;
 
   @JsonKey(name: r'modifications', required: false, includeIfNull: false)
   final List<VehicleModificationResponse>? modifications;
 
+  @JsonKey(name: r'seats', required: false, includeIfNull: false)
+  final List<int>? seats;
+
+  @JsonKey(name: r'transmissions', required: false, includeIfNull: false)
+  final List<VehicleOptionResponse>? transmissions;
+
   @JsonKey(name: r'variants', required: false, includeIfNull: false)
   final List<VehicleVariantResponse>? variants;
+
+  @JsonKey(name: r'years', required: false, includeIfNull: false)
+  final List<int>? years;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is VehicleModelProfileResponse &&
-          other.makeId == makeId &&
-          other.modelId == modelId &&
-          other.years == years &&
-          other.seats == seats &&
-          other.doors == doors &&
-          other.generations == generations &&
           other.categories == categories &&
+          other.doors == doors &&
           other.fuelTypes == fuelTypes &&
           other.gears == gears &&
-          other.transmissions == transmissions &&
+          other.generations == generations &&
+          other.makeId == makeId &&
+          other.modelId == modelId &&
           other.modifications == modifications &&
-          other.variants == variants;
+          other.seats == seats &&
+          other.transmissions == transmissions &&
+          other.variants == variants &&
+          other.years == years;
 
   @override
   int get hashCode =>
-      makeId.hashCode +
-      modelId.hashCode +
-      years.hashCode +
-      seats.hashCode +
-      doors.hashCode +
-      generations.hashCode +
       categories.hashCode +
+      doors.hashCode +
       fuelTypes.hashCode +
       gears.hashCode +
-      transmissions.hashCode +
+      generations.hashCode +
+      makeId.hashCode +
+      modelId.hashCode +
       modifications.hashCode +
-      variants.hashCode;
+      seats.hashCode +
+      transmissions.hashCode +
+      variants.hashCode +
+      years.hashCode;
 
   factory VehicleModelProfileResponse.fromJson(Map<String, dynamic> json) =>
       _$VehicleModelProfileResponseFromJson(json);

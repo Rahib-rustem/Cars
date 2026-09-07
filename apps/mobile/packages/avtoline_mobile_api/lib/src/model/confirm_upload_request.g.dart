@@ -7,9 +7,9 @@ part of 'confirm_upload_request.dart';
 // **************************************************************************
 
 abstract class _$ConfirmUploadRequestCWProxy {
-  ConfirmUploadRequest publicUrl(String publicUrl);
-
   ConfirmUploadRequest mediaType(String mediaType);
+
+  ConfirmUploadRequest publicUrl(String publicUrl);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ConfirmUploadRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -17,7 +17,7 @@ abstract class _$ConfirmUploadRequestCWProxy {
   /// ```dart
   /// ConfirmUploadRequest(...).copyWith(id: 12, name: "My name")
   /// ````
-  ConfirmUploadRequest call({String publicUrl, String mediaType});
+  ConfirmUploadRequest call({String mediaType, String publicUrl});
 }
 
 /// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfConfirmUploadRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfConfirmUploadRequest.copyWith.fieldName(...)`
@@ -28,12 +28,12 @@ class _$ConfirmUploadRequestCWProxyImpl
   final ConfirmUploadRequest _value;
 
   @override
-  ConfirmUploadRequest publicUrl(String publicUrl) =>
-      this(publicUrl: publicUrl);
-
-  @override
   ConfirmUploadRequest mediaType(String mediaType) =>
       this(mediaType: mediaType);
+
+  @override
+  ConfirmUploadRequest publicUrl(String publicUrl) =>
+      this(publicUrl: publicUrl);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ConfirmUploadRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -43,18 +43,18 @@ class _$ConfirmUploadRequestCWProxyImpl
   /// ConfirmUploadRequest(...).copyWith(id: 12, name: "My name")
   /// ````
   ConfirmUploadRequest call({
-    Object? publicUrl = const $CopyWithPlaceholder(),
     Object? mediaType = const $CopyWithPlaceholder(),
+    Object? publicUrl = const $CopyWithPlaceholder(),
   }) {
     return ConfirmUploadRequest(
-      publicUrl: publicUrl == const $CopyWithPlaceholder()
-          ? _value.publicUrl
-          // ignore: cast_nullable_to_non_nullable
-          : publicUrl as String,
       mediaType: mediaType == const $CopyWithPlaceholder()
           ? _value.mediaType
           // ignore: cast_nullable_to_non_nullable
           : mediaType as String,
+      publicUrl: publicUrl == const $CopyWithPlaceholder()
+          ? _value.publicUrl
+          // ignore: cast_nullable_to_non_nullable
+          : publicUrl as String,
     );
   }
 }
@@ -73,10 +73,10 @@ extension $ConfirmUploadRequestCopyWith on ConfirmUploadRequest {
 ConfirmUploadRequest _$ConfirmUploadRequestFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('ConfirmUploadRequest', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['publicUrl', 'mediaType']);
+  $checkKeys(json, requiredKeys: const ['mediaType', 'publicUrl']);
   final val = ConfirmUploadRequest(
-    publicUrl: $checkedConvert('publicUrl', (v) => v as String),
     mediaType: $checkedConvert('mediaType', (v) => v as String),
+    publicUrl: $checkedConvert('publicUrl', (v) => v as String),
   );
   return val;
 });
@@ -84,6 +84,6 @@ ConfirmUploadRequest _$ConfirmUploadRequestFromJson(
 Map<String, dynamic> _$ConfirmUploadRequestToJson(
   ConfirmUploadRequest instance,
 ) => <String, dynamic>{
-  'publicUrl': instance.publicUrl,
   'mediaType': instance.mediaType,
+  'publicUrl': instance.publicUrl,
 };

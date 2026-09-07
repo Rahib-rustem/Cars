@@ -7,13 +7,13 @@ void main() {
   // TODO add properties to the entity
 
   group(OtpSendResponse, () {
-    // String message
-    test('to test the property `message`', () async {
+    // String code
+    test('to test the property `code`', () async {
       // TODO
     });
 
-    // String code
-    test('to test the property `code`', () async {
+    // String message
+    test('to test the property `message`', () async {
       // TODO
     });
   });

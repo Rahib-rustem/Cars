@@ -12,11 +12,6 @@ void main() {
       // TODO
     });
 
-    // String name
-    test('to test the property `name`', () async {
-      // TODO
-    });
-
     // String logoUrl
     test('to test the property `logoUrl`', () async {
       // TODO
@@ -24,6 +19,11 @@ void main() {
 
     // int modelCount
     test('to test the property `modelCount`', () async {
+      // TODO
+    });
+
+    // String name
+    test('to test the property `name`', () async {
       // TODO
     });
 

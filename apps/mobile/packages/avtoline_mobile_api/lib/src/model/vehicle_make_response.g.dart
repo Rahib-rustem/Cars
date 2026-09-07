@@ -9,11 +9,11 @@ part of 'vehicle_make_response.dart';
 abstract class _$VehicleMakeResponseCWProxy {
   VehicleMakeResponse id(String? id);
 
-  VehicleMakeResponse name(String? name);
-
   VehicleMakeResponse logoUrl(String? logoUrl);
 
   VehicleMakeResponse modelCount(int? modelCount);
+
+  VehicleMakeResponse name(String? name);
 
   VehicleMakeResponse popular(bool? popular);
 
@@ -25,9 +25,9 @@ abstract class _$VehicleMakeResponseCWProxy {
   /// ````
   VehicleMakeResponse call({
     String? id,
-    String? name,
     String? logoUrl,
     int? modelCount,
+    String? name,
     bool? popular,
   });
 }
@@ -42,14 +42,14 @@ class _$VehicleMakeResponseCWProxyImpl implements _$VehicleMakeResponseCWProxy {
   VehicleMakeResponse id(String? id) => this(id: id);
 
   @override
-  VehicleMakeResponse name(String? name) => this(name: name);
-
-  @override
   VehicleMakeResponse logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
 
   @override
   VehicleMakeResponse modelCount(int? modelCount) =>
       this(modelCount: modelCount);
+
+  @override
+  VehicleMakeResponse name(String? name) => this(name: name);
 
   @override
   VehicleMakeResponse popular(bool? popular) => this(popular: popular);
@@ -63,9 +63,9 @@ class _$VehicleMakeResponseCWProxyImpl implements _$VehicleMakeResponseCWProxy {
   /// ````
   VehicleMakeResponse call({
     Object? id = const $CopyWithPlaceholder(),
-    Object? name = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
     Object? modelCount = const $CopyWithPlaceholder(),
+    Object? name = const $CopyWithPlaceholder(),
     Object? popular = const $CopyWithPlaceholder(),
   }) {
     return VehicleMakeResponse(
@@ -73,10 +73,6 @@ class _$VehicleMakeResponseCWProxyImpl implements _$VehicleMakeResponseCWProxy {
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String?,
-      name: name == const $CopyWithPlaceholder()
-          ? _value.name
-          // ignore: cast_nullable_to_non_nullable
-          : name as String?,
       logoUrl: logoUrl == const $CopyWithPlaceholder()
           ? _value.logoUrl
           // ignore: cast_nullable_to_non_nullable
@@ -85,6 +81,10 @@ class _$VehicleMakeResponseCWProxyImpl implements _$VehicleMakeResponseCWProxy {
           ? _value.modelCount
           // ignore: cast_nullable_to_non_nullable
           : modelCount as int?,
+      name: name == const $CopyWithPlaceholder()
+          ? _value.name
+          // ignore: cast_nullable_to_non_nullable
+          : name as String?,
       popular: popular == const $CopyWithPlaceholder()
           ? _value.popular
           // ignore: cast_nullable_to_non_nullable
@@ -108,9 +108,9 @@ VehicleMakeResponse _$VehicleMakeResponseFromJson(Map<String, dynamic> json) =>
     $checkedCreate('VehicleMakeResponse', json, ($checkedConvert) {
       final val = VehicleMakeResponse(
         id: $checkedConvert('id', (v) => v as String?),
-        name: $checkedConvert('name', (v) => v as String?),
         logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
         modelCount: $checkedConvert('modelCount', (v) => (v as num?)?.toInt()),
+        name: $checkedConvert('name', (v) => v as String?),
         popular: $checkedConvert('popular', (v) => v as bool?),
       );
       return val;
@@ -120,8 +120,8 @@ Map<String, dynamic> _$VehicleMakeResponseToJson(
   VehicleMakeResponse instance,
 ) => <String, dynamic>{
   'id': ?instance.id,
-  'name': ?instance.name,
   'logoUrl': ?instance.logoUrl,
   'modelCount': ?instance.modelCount,
+  'name': ?instance.name,
   'popular': ?instance.popular,
 };

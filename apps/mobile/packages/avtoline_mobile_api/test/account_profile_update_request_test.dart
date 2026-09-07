@@ -8,6 +8,11 @@ void main() {
   // TODO add properties to the entity
 
   group(AccountProfileUpdateRequest, () {
+    // String email
+    test('to test the property `email`', () async {
+      // TODO
+    });
+
     // String firstName
     test('to test the property `firstName`', () async {
       // TODO
@@ -15,11 +20,6 @@ void main() {
 
     // String lastName
     test('to test the property `lastName`', () async {
-      // TODO
-    });
-
-    // String email
-    test('to test the property `email`', () async {
       // TODO
     });
   });

@@ -21,40 +21,34 @@ part 'page_mobile_dashboard_listing_response.g.dart';
 class PageMobileDashboardListingResponse {
   /// Returns a new [PageMobileDashboardListingResponse] instance.
   PageMobileDashboardListingResponse({
-    this.totalElements,
+    this.content,
 
-    this.totalPages,
-
-    this.pageable,
-
-    this.numberOfElements,
+    this.empty,
 
     this.first,
 
     this.last,
 
-    this.size,
-
-    this.content,
-
     this.number,
+
+    this.numberOfElements,
+
+    this.pageable,
+
+    this.size,
 
     this.sort,
 
-    this.empty,
+    this.totalElements,
+
+    this.totalPages,
   });
 
-  @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
-  final int? totalElements;
+  @JsonKey(name: r'content', required: false, includeIfNull: false)
+  final List<MobileDashboardListingResponse>? content;
 
-  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
-  final int? totalPages;
-
-  @JsonKey(name: r'pageable', required: false, includeIfNull: false)
-  final PageableObject? pageable;
-
-  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
-  final int? numberOfElements;
+  @JsonKey(name: r'empty', required: false, includeIfNull: false)
+  final bool? empty;
 
   @JsonKey(name: r'first', required: false, includeIfNull: false)
   final bool? first;
@@ -62,50 +56,56 @@ class PageMobileDashboardListingResponse {
   @JsonKey(name: r'last', required: false, includeIfNull: false)
   final bool? last;
 
-  @JsonKey(name: r'size', required: false, includeIfNull: false)
-  final int? size;
-
-  @JsonKey(name: r'content', required: false, includeIfNull: false)
-  final List<MobileDashboardListingResponse>? content;
-
   @JsonKey(name: r'number', required: false, includeIfNull: false)
   final int? number;
+
+  @JsonKey(name: r'numberOfElements', required: false, includeIfNull: false)
+  final int? numberOfElements;
+
+  @JsonKey(name: r'pageable', required: false, includeIfNull: false)
+  final PageableObject? pageable;
+
+  @JsonKey(name: r'size', required: false, includeIfNull: false)
+  final int? size;
 
   @JsonKey(name: r'sort', required: false, includeIfNull: false)
   final SortObject? sort;
 
-  @JsonKey(name: r'empty', required: false, includeIfNull: false)
-  final bool? empty;
+  @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
+  final int? totalElements;
+
+  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
+  final int? totalPages;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PageMobileDashboardListingResponse &&
-          other.totalElements == totalElements &&
-          other.totalPages == totalPages &&
-          other.pageable == pageable &&
-          other.numberOfElements == numberOfElements &&
+          other.content == content &&
+          other.empty == empty &&
           other.first == first &&
           other.last == last &&
-          other.size == size &&
-          other.content == content &&
           other.number == number &&
+          other.numberOfElements == numberOfElements &&
+          other.pageable == pageable &&
+          other.size == size &&
           other.sort == sort &&
-          other.empty == empty;
+          other.totalElements == totalElements &&
+          other.totalPages == totalPages;
 
   @override
   int get hashCode =>
-      totalElements.hashCode +
-      totalPages.hashCode +
-      pageable.hashCode +
-      numberOfElements.hashCode +
+      content.hashCode +
+      empty.hashCode +
       first.hashCode +
       last.hashCode +
-      size.hashCode +
-      content.hashCode +
       number.hashCode +
+      numberOfElements.hashCode +
+      pageable.hashCode +
+      size.hashCode +
       sort.hashCode +
-      empty.hashCode;
+      totalElements.hashCode +
+      totalPages.hashCode;
 
   factory PageMobileDashboardListingResponse.fromJson(
     Map<String, dynamic> json,

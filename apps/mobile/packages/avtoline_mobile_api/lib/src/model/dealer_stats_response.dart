@@ -20,15 +20,18 @@ class DealerStatsResponse {
   DealerStatsResponse({
     this.activeListings,
 
+    this.inquiriesThisMonth,
+
     this.pendingListings,
 
     this.totalViews,
-
-    this.inquiriesThisMonth,
   });
 
   @JsonKey(name: r'activeListings', required: false, includeIfNull: false)
   final int? activeListings;
+
+  @JsonKey(name: r'inquiriesThisMonth', required: false, includeIfNull: false)
+  final int? inquiriesThisMonth;
 
   @JsonKey(name: r'pendingListings', required: false, includeIfNull: false)
   final int? pendingListings;
@@ -36,24 +39,21 @@ class DealerStatsResponse {
   @JsonKey(name: r'totalViews', required: false, includeIfNull: false)
   final int? totalViews;
 
-  @JsonKey(name: r'inquiriesThisMonth', required: false, includeIfNull: false)
-  final int? inquiriesThisMonth;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is DealerStatsResponse &&
           other.activeListings == activeListings &&
+          other.inquiriesThisMonth == inquiriesThisMonth &&
           other.pendingListings == pendingListings &&
-          other.totalViews == totalViews &&
-          other.inquiriesThisMonth == inquiriesThisMonth;
+          other.totalViews == totalViews;
 
   @override
   int get hashCode =>
       activeListings.hashCode +
+      inquiriesThisMonth.hashCode +
       pendingListings.hashCode +
-      totalViews.hashCode +
-      inquiriesThisMonth.hashCode;
+      totalViews.hashCode;
 
   factory DealerStatsResponse.fromJson(Map<String, dynamic> json) =>
       _$DealerStatsResponseFromJson(json);

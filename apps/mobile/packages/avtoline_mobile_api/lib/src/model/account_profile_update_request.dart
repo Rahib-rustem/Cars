@@ -17,7 +17,10 @@ part 'account_profile_update_request.g.dart';
 )
 class AccountProfileUpdateRequest {
   /// Returns a new [AccountProfileUpdateRequest] instance.
-  AccountProfileUpdateRequest({this.firstName, this.lastName, this.email});
+  AccountProfileUpdateRequest({this.email, this.firstName, this.lastName});
+
+  @JsonKey(name: r'email', required: false, includeIfNull: false)
+  final String? email;
 
   @JsonKey(name: r'firstName', required: false, includeIfNull: false)
   final String? firstName;
@@ -25,19 +28,16 @@ class AccountProfileUpdateRequest {
   @JsonKey(name: r'lastName', required: false, includeIfNull: false)
   final String? lastName;
 
-  @JsonKey(name: r'email', required: false, includeIfNull: false)
-  final String? email;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is AccountProfileUpdateRequest &&
+          other.email == email &&
           other.firstName == firstName &&
-          other.lastName == lastName &&
-          other.email == email;
+          other.lastName == lastName;
 
   @override
-  int get hashCode => firstName.hashCode + lastName.hashCode + email.hashCode;
+  int get hashCode => email.hashCode + firstName.hashCode + lastName.hashCode;
 
   factory AccountProfileUpdateRequest.fromJson(Map<String, dynamic> json) =>
       _$AccountProfileUpdateRequestFromJson(json);

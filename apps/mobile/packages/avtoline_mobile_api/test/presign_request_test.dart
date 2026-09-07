@@ -7,23 +7,23 @@ void main() {
   // TODO add properties to the entity
 
   group(PresignRequest, () {
-    // String filename
-    test('to test the property `filename`', () async {
-      // TODO
-    });
-
     // String contentType
     test('to test the property `contentType`', () async {
       // TODO
     });
 
-    // String mediaType
-    test('to test the property `mediaType`', () async {
+    // int fileSize
+    test('to test the property `fileSize`', () async {
       // TODO
     });
 
-    // int fileSize
-    test('to test the property `fileSize`', () async {
+    // String filename
+    test('to test the property `filename`', () async {
+      // TODO
+    });
+
+    // String mediaType
+    test('to test the property `mediaType`', () async {
       // TODO
     });
 

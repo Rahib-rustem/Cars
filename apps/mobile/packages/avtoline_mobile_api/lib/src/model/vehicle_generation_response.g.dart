@@ -11,15 +11,15 @@ abstract class _$VehicleGenerationResponseCWProxy {
 
   VehicleGenerationResponse name(String? name);
 
-  VehicleGenerationResponse yearsLabel(String? yearsLabel);
+  VehicleGenerationResponse photoUrl(String? photoUrl);
+
+  VehicleGenerationResponse thumbnailUrl(String? thumbnailUrl);
 
   VehicleGenerationResponse yearFrom(int? yearFrom);
 
   VehicleGenerationResponse yearTo(int? yearTo);
 
-  VehicleGenerationResponse photoUrl(String? photoUrl);
-
-  VehicleGenerationResponse thumbnailUrl(String? thumbnailUrl);
+  VehicleGenerationResponse yearsLabel(String? yearsLabel);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `VehicleGenerationResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -30,11 +30,11 @@ abstract class _$VehicleGenerationResponseCWProxy {
   VehicleGenerationResponse call({
     String? id,
     String? name,
-    String? yearsLabel,
-    int? yearFrom,
-    int? yearTo,
     String? photoUrl,
     String? thumbnailUrl,
+    int? yearFrom,
+    int? yearTo,
+    String? yearsLabel,
   });
 }
 
@@ -52,8 +52,12 @@ class _$VehicleGenerationResponseCWProxyImpl
   VehicleGenerationResponse name(String? name) => this(name: name);
 
   @override
-  VehicleGenerationResponse yearsLabel(String? yearsLabel) =>
-      this(yearsLabel: yearsLabel);
+  VehicleGenerationResponse photoUrl(String? photoUrl) =>
+      this(photoUrl: photoUrl);
+
+  @override
+  VehicleGenerationResponse thumbnailUrl(String? thumbnailUrl) =>
+      this(thumbnailUrl: thumbnailUrl);
 
   @override
   VehicleGenerationResponse yearFrom(int? yearFrom) => this(yearFrom: yearFrom);
@@ -62,12 +66,8 @@ class _$VehicleGenerationResponseCWProxyImpl
   VehicleGenerationResponse yearTo(int? yearTo) => this(yearTo: yearTo);
 
   @override
-  VehicleGenerationResponse photoUrl(String? photoUrl) =>
-      this(photoUrl: photoUrl);
-
-  @override
-  VehicleGenerationResponse thumbnailUrl(String? thumbnailUrl) =>
-      this(thumbnailUrl: thumbnailUrl);
+  VehicleGenerationResponse yearsLabel(String? yearsLabel) =>
+      this(yearsLabel: yearsLabel);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `VehicleGenerationResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -79,11 +79,11 @@ class _$VehicleGenerationResponseCWProxyImpl
   VehicleGenerationResponse call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
-    Object? yearsLabel = const $CopyWithPlaceholder(),
-    Object? yearFrom = const $CopyWithPlaceholder(),
-    Object? yearTo = const $CopyWithPlaceholder(),
     Object? photoUrl = const $CopyWithPlaceholder(),
     Object? thumbnailUrl = const $CopyWithPlaceholder(),
+    Object? yearFrom = const $CopyWithPlaceholder(),
+    Object? yearTo = const $CopyWithPlaceholder(),
+    Object? yearsLabel = const $CopyWithPlaceholder(),
   }) {
     return VehicleGenerationResponse(
       id: id == const $CopyWithPlaceholder()
@@ -94,18 +94,6 @@ class _$VehicleGenerationResponseCWProxyImpl
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String?,
-      yearsLabel: yearsLabel == const $CopyWithPlaceholder()
-          ? _value.yearsLabel
-          // ignore: cast_nullable_to_non_nullable
-          : yearsLabel as String?,
-      yearFrom: yearFrom == const $CopyWithPlaceholder()
-          ? _value.yearFrom
-          // ignore: cast_nullable_to_non_nullable
-          : yearFrom as int?,
-      yearTo: yearTo == const $CopyWithPlaceholder()
-          ? _value.yearTo
-          // ignore: cast_nullable_to_non_nullable
-          : yearTo as int?,
       photoUrl: photoUrl == const $CopyWithPlaceholder()
           ? _value.photoUrl
           // ignore: cast_nullable_to_non_nullable
@@ -114,6 +102,18 @@ class _$VehicleGenerationResponseCWProxyImpl
           ? _value.thumbnailUrl
           // ignore: cast_nullable_to_non_nullable
           : thumbnailUrl as String?,
+      yearFrom: yearFrom == const $CopyWithPlaceholder()
+          ? _value.yearFrom
+          // ignore: cast_nullable_to_non_nullable
+          : yearFrom as int?,
+      yearTo: yearTo == const $CopyWithPlaceholder()
+          ? _value.yearTo
+          // ignore: cast_nullable_to_non_nullable
+          : yearTo as int?,
+      yearsLabel: yearsLabel == const $CopyWithPlaceholder()
+          ? _value.yearsLabel
+          // ignore: cast_nullable_to_non_nullable
+          : yearsLabel as String?,
     );
   }
 }
@@ -135,11 +135,11 @@ VehicleGenerationResponse _$VehicleGenerationResponseFromJson(
   final val = VehicleGenerationResponse(
     id: $checkedConvert('id', (v) => v as String?),
     name: $checkedConvert('name', (v) => v as String?),
-    yearsLabel: $checkedConvert('yearsLabel', (v) => v as String?),
-    yearFrom: $checkedConvert('yearFrom', (v) => (v as num?)?.toInt()),
-    yearTo: $checkedConvert('yearTo', (v) => (v as num?)?.toInt()),
     photoUrl: $checkedConvert('photoUrl', (v) => v as String?),
     thumbnailUrl: $checkedConvert('thumbnailUrl', (v) => v as String?),
+    yearFrom: $checkedConvert('yearFrom', (v) => (v as num?)?.toInt()),
+    yearTo: $checkedConvert('yearTo', (v) => (v as num?)?.toInt()),
+    yearsLabel: $checkedConvert('yearsLabel', (v) => v as String?),
   );
   return val;
 });
@@ -149,9 +149,9 @@ Map<String, dynamic> _$VehicleGenerationResponseToJson(
 ) => <String, dynamic>{
   'id': ?instance.id,
   'name': ?instance.name,
-  'yearsLabel': ?instance.yearsLabel,
-  'yearFrom': ?instance.yearFrom,
-  'yearTo': ?instance.yearTo,
   'photoUrl': ?instance.photoUrl,
   'thumbnailUrl': ?instance.thumbnailUrl,
+  'yearFrom': ?instance.yearFrom,
+  'yearTo': ?instance.yearTo,
+  'yearsLabel': ?instance.yearsLabel,
 };

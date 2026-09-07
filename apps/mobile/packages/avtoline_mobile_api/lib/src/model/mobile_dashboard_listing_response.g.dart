@@ -11,9 +11,13 @@ abstract class _$MobileDashboardListingResponseCWProxy {
 
   MobileDashboardListingResponse make(String? make);
 
-  MobileDashboardListingResponse model(String? model);
+  MobileDashboardListingResponse mileage(int? mileage);
 
-  MobileDashboardListingResponse year(int? year);
+  MobileDashboardListingResponse mileageUnit(
+    MobileDashboardListingResponseMileageUnitEnum? mileageUnit,
+  );
+
+  MobileDashboardListingResponse model(String? model);
 
   MobileDashboardListingResponse price(num? price);
 
@@ -21,17 +25,13 @@ abstract class _$MobileDashboardListingResponseCWProxy {
     MobileDashboardListingResponsePriceCurrencyEnum? priceCurrency,
   );
 
-  MobileDashboardListingResponse mileage(int? mileage);
-
-  MobileDashboardListingResponse mileageUnit(
-    MobileDashboardListingResponseMileageUnitEnum? mileageUnit,
-  );
+  MobileDashboardListingResponse primaryImageUrl(String? primaryImageUrl);
 
   MobileDashboardListingResponse status(
     MobileDashboardListingResponseStatusEnum? status,
   );
 
-  MobileDashboardListingResponse primaryImageUrl(String? primaryImageUrl);
+  MobileDashboardListingResponse year(int? year);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileDashboardListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -42,14 +42,14 @@ abstract class _$MobileDashboardListingResponseCWProxy {
   MobileDashboardListingResponse call({
     int? id,
     String? make,
-    String? model,
-    int? year,
-    num? price,
-    MobileDashboardListingResponsePriceCurrencyEnum? priceCurrency,
     int? mileage,
     MobileDashboardListingResponseMileageUnitEnum? mileageUnit,
-    MobileDashboardListingResponseStatusEnum? status,
+    String? model,
+    num? price,
+    MobileDashboardListingResponsePriceCurrencyEnum? priceCurrency,
     String? primaryImageUrl,
+    MobileDashboardListingResponseStatusEnum? status,
+    int? year,
   });
 }
 
@@ -67,10 +67,16 @@ class _$MobileDashboardListingResponseCWProxyImpl
   MobileDashboardListingResponse make(String? make) => this(make: make);
 
   @override
-  MobileDashboardListingResponse model(String? model) => this(model: model);
+  MobileDashboardListingResponse mileage(int? mileage) =>
+      this(mileage: mileage);
 
   @override
-  MobileDashboardListingResponse year(int? year) => this(year: year);
+  MobileDashboardListingResponse mileageUnit(
+    MobileDashboardListingResponseMileageUnitEnum? mileageUnit,
+  ) => this(mileageUnit: mileageUnit);
+
+  @override
+  MobileDashboardListingResponse model(String? model) => this(model: model);
 
   @override
   MobileDashboardListingResponse price(num? price) => this(price: price);
@@ -81,13 +87,8 @@ class _$MobileDashboardListingResponseCWProxyImpl
   ) => this(priceCurrency: priceCurrency);
 
   @override
-  MobileDashboardListingResponse mileage(int? mileage) =>
-      this(mileage: mileage);
-
-  @override
-  MobileDashboardListingResponse mileageUnit(
-    MobileDashboardListingResponseMileageUnitEnum? mileageUnit,
-  ) => this(mileageUnit: mileageUnit);
+  MobileDashboardListingResponse primaryImageUrl(String? primaryImageUrl) =>
+      this(primaryImageUrl: primaryImageUrl);
 
   @override
   MobileDashboardListingResponse status(
@@ -95,8 +96,7 @@ class _$MobileDashboardListingResponseCWProxyImpl
   ) => this(status: status);
 
   @override
-  MobileDashboardListingResponse primaryImageUrl(String? primaryImageUrl) =>
-      this(primaryImageUrl: primaryImageUrl);
+  MobileDashboardListingResponse year(int? year) => this(year: year);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MobileDashboardListingResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -108,14 +108,14 @@ class _$MobileDashboardListingResponseCWProxyImpl
   MobileDashboardListingResponse call({
     Object? id = const $CopyWithPlaceholder(),
     Object? make = const $CopyWithPlaceholder(),
-    Object? model = const $CopyWithPlaceholder(),
-    Object? year = const $CopyWithPlaceholder(),
-    Object? price = const $CopyWithPlaceholder(),
-    Object? priceCurrency = const $CopyWithPlaceholder(),
     Object? mileage = const $CopyWithPlaceholder(),
     Object? mileageUnit = const $CopyWithPlaceholder(),
-    Object? status = const $CopyWithPlaceholder(),
+    Object? model = const $CopyWithPlaceholder(),
+    Object? price = const $CopyWithPlaceholder(),
+    Object? priceCurrency = const $CopyWithPlaceholder(),
     Object? primaryImageUrl = const $CopyWithPlaceholder(),
+    Object? status = const $CopyWithPlaceholder(),
+    Object? year = const $CopyWithPlaceholder(),
   }) {
     return MobileDashboardListingResponse(
       id: id == const $CopyWithPlaceholder()
@@ -126,22 +126,6 @@ class _$MobileDashboardListingResponseCWProxyImpl
           ? _value.make
           // ignore: cast_nullable_to_non_nullable
           : make as String?,
-      model: model == const $CopyWithPlaceholder()
-          ? _value.model
-          // ignore: cast_nullable_to_non_nullable
-          : model as String?,
-      year: year == const $CopyWithPlaceholder()
-          ? _value.year
-          // ignore: cast_nullable_to_non_nullable
-          : year as int?,
-      price: price == const $CopyWithPlaceholder()
-          ? _value.price
-          // ignore: cast_nullable_to_non_nullable
-          : price as num?,
-      priceCurrency: priceCurrency == const $CopyWithPlaceholder()
-          ? _value.priceCurrency
-          // ignore: cast_nullable_to_non_nullable
-          : priceCurrency as MobileDashboardListingResponsePriceCurrencyEnum?,
       mileage: mileage == const $CopyWithPlaceholder()
           ? _value.mileage
           // ignore: cast_nullable_to_non_nullable
@@ -150,14 +134,30 @@ class _$MobileDashboardListingResponseCWProxyImpl
           ? _value.mileageUnit
           // ignore: cast_nullable_to_non_nullable
           : mileageUnit as MobileDashboardListingResponseMileageUnitEnum?,
-      status: status == const $CopyWithPlaceholder()
-          ? _value.status
+      model: model == const $CopyWithPlaceholder()
+          ? _value.model
           // ignore: cast_nullable_to_non_nullable
-          : status as MobileDashboardListingResponseStatusEnum?,
+          : model as String?,
+      price: price == const $CopyWithPlaceholder()
+          ? _value.price
+          // ignore: cast_nullable_to_non_nullable
+          : price as num?,
+      priceCurrency: priceCurrency == const $CopyWithPlaceholder()
+          ? _value.priceCurrency
+          // ignore: cast_nullable_to_non_nullable
+          : priceCurrency as MobileDashboardListingResponsePriceCurrencyEnum?,
       primaryImageUrl: primaryImageUrl == const $CopyWithPlaceholder()
           ? _value.primaryImageUrl
           // ignore: cast_nullable_to_non_nullable
           : primaryImageUrl as String?,
+      status: status == const $CopyWithPlaceholder()
+          ? _value.status
+          // ignore: cast_nullable_to_non_nullable
+          : status as MobileDashboardListingResponseStatusEnum?,
+      year: year == const $CopyWithPlaceholder()
+          ? _value.year
+          // ignore: cast_nullable_to_non_nullable
+          : year as int?,
     );
   }
 }
@@ -180,16 +180,6 @@ MobileDashboardListingResponse _$MobileDashboardListingResponseFromJson(
   final val = MobileDashboardListingResponse(
     id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
     make: $checkedConvert('make', (v) => v as String?),
-    model: $checkedConvert('model', (v) => v as String?),
-    year: $checkedConvert('year', (v) => (v as num?)?.toInt()),
-    price: $checkedConvert('price', (v) => v as num?),
-    priceCurrency: $checkedConvert(
-      'priceCurrency',
-      (v) => $enumDecodeNullable(
-        _$MobileDashboardListingResponsePriceCurrencyEnumEnumMap,
-        v,
-      ),
-    ),
     mileage: $checkedConvert('mileage', (v) => (v as num?)?.toInt()),
     mileageUnit: $checkedConvert(
       'mileageUnit',
@@ -198,6 +188,16 @@ MobileDashboardListingResponse _$MobileDashboardListingResponseFromJson(
         v,
       ),
     ),
+    model: $checkedConvert('model', (v) => v as String?),
+    price: $checkedConvert('price', (v) => v as num?),
+    priceCurrency: $checkedConvert(
+      'priceCurrency',
+      (v) => $enumDecodeNullable(
+        _$MobileDashboardListingResponsePriceCurrencyEnumEnumMap,
+        v,
+      ),
+    ),
+    primaryImageUrl: $checkedConvert('primaryImageUrl', (v) => v as String?),
     status: $checkedConvert(
       'status',
       (v) => $enumDecodeNullable(
@@ -205,7 +205,7 @@ MobileDashboardListingResponse _$MobileDashboardListingResponseFromJson(
         v,
       ),
     ),
-    primaryImageUrl: $checkedConvert('primaryImageUrl', (v) => v as String?),
+    year: $checkedConvert('year', (v) => (v as num?)?.toInt()),
   );
   return val;
 });
@@ -215,29 +215,29 @@ Map<String, dynamic> _$MobileDashboardListingResponseToJson(
 ) => <String, dynamic>{
   'id': ?instance.id,
   'make': ?instance.make,
-  'model': ?instance.model,
-  'year': ?instance.year,
-  'price': ?instance.price,
-  'priceCurrency':
-      ?_$MobileDashboardListingResponsePriceCurrencyEnumEnumMap[instance
-          .priceCurrency],
   'mileage': ?instance.mileage,
   'mileageUnit':
       ?_$MobileDashboardListingResponseMileageUnitEnumEnumMap[instance
           .mileageUnit],
-  'status': ?_$MobileDashboardListingResponseStatusEnumEnumMap[instance.status],
+  'model': ?instance.model,
+  'price': ?instance.price,
+  'priceCurrency':
+      ?_$MobileDashboardListingResponsePriceCurrencyEnumEnumMap[instance
+          .priceCurrency],
   'primaryImageUrl': ?instance.primaryImageUrl,
+  'status': ?_$MobileDashboardListingResponseStatusEnumEnumMap[instance.status],
+  'year': ?instance.year,
+};
+
+const _$MobileDashboardListingResponseMileageUnitEnumEnumMap = {
+  MobileDashboardListingResponseMileageUnitEnum.km: 'km',
+  MobileDashboardListingResponseMileageUnitEnum.mi: 'mi',
 };
 
 const _$MobileDashboardListingResponsePriceCurrencyEnumEnumMap = {
   MobileDashboardListingResponsePriceCurrencyEnum.AZN: 'AZN',
   MobileDashboardListingResponsePriceCurrencyEnum.USD: 'USD',
   MobileDashboardListingResponsePriceCurrencyEnum.EUR: 'EUR',
-};
-
-const _$MobileDashboardListingResponseMileageUnitEnumEnumMap = {
-  MobileDashboardListingResponseMileageUnitEnum.km: 'km',
-  MobileDashboardListingResponseMileageUnitEnum.mi: 'mi',
 };
 
 const _$MobileDashboardListingResponseStatusEnumEnumMap = {

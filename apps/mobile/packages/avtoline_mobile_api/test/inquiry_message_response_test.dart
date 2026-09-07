@@ -8,16 +8,6 @@ void main() {
   // TODO add properties to the entity
 
   group(InquiryMessageResponse, () {
-    // int id
-    test('to test the property `id`', () async {
-      // TODO
-    });
-
-    // String sender
-    test('to test the property `sender`', () async {
-      // TODO
-    });
-
     // String body
     test('to test the property `body`', () async {
       // TODO
@@ -25,6 +15,16 @@ void main() {
 
     // DateTime createdAt
     test('to test the property `createdAt`', () async {
+      // TODO
+    });
+
+    // int id
+    test('to test the property `id`', () async {
+      // TODO
+    });
+
+    // String sender
+    test('to test the property `sender`', () async {
       // TODO
     });
   });

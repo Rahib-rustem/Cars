@@ -18,42 +18,39 @@ part 'mobile_notification_response.g.dart';
 class MobileNotificationResponse {
   /// Returns a new [MobileNotificationResponse] instance.
   MobileNotificationResponse({
-    this.id,
-
-    this.type,
-
     this.category,
 
-    this.title,
+    this.createdAt,
 
-    this.message,
+    this.id,
 
     this.link,
+
+    this.message,
 
     this.metadata,
 
     this.read,
 
-    this.createdAt,
+    this.title,
+
+    this.type,
   });
-
-  @JsonKey(name: r'id', required: false, includeIfNull: false)
-  final String? id;
-
-  @JsonKey(name: r'type', required: false, includeIfNull: false)
-  final String? type;
 
   @JsonKey(name: r'category', required: false, includeIfNull: false)
   final String? category;
 
-  @JsonKey(name: r'title', required: false, includeIfNull: false)
-  final String? title;
+  @JsonKey(name: r'createdAt', required: false, includeIfNull: false)
+  final DateTime? createdAt;
 
-  @JsonKey(name: r'message', required: false, includeIfNull: false)
-  final String? message;
+  @JsonKey(name: r'id', required: false, includeIfNull: false)
+  final String? id;
 
   @JsonKey(name: r'link', required: false, includeIfNull: false)
   final String? link;
+
+  @JsonKey(name: r'message', required: false, includeIfNull: false)
+  final String? message;
 
   @JsonKey(name: r'metadata', required: false, includeIfNull: false)
   final Map<String, Object>? metadata;
@@ -61,34 +58,37 @@ class MobileNotificationResponse {
   @JsonKey(name: r'read', required: false, includeIfNull: false)
   final bool? read;
 
-  @JsonKey(name: r'createdAt', required: false, includeIfNull: false)
-  final DateTime? createdAt;
+  @JsonKey(name: r'title', required: false, includeIfNull: false)
+  final String? title;
+
+  @JsonKey(name: r'type', required: false, includeIfNull: false)
+  final String? type;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is MobileNotificationResponse &&
-          other.id == id &&
-          other.type == type &&
           other.category == category &&
-          other.title == title &&
-          other.message == message &&
+          other.createdAt == createdAt &&
+          other.id == id &&
           other.link == link &&
+          other.message == message &&
           other.metadata == metadata &&
           other.read == read &&
-          other.createdAt == createdAt;
+          other.title == title &&
+          other.type == type;
 
   @override
   int get hashCode =>
-      id.hashCode +
-      type.hashCode +
       category.hashCode +
-      title.hashCode +
-      message.hashCode +
+      createdAt.hashCode +
+      id.hashCode +
       link.hashCode +
+      message.hashCode +
       metadata.hashCode +
       read.hashCode +
-      createdAt.hashCode;
+      title.hashCode +
+      type.hashCode;
 
   factory MobileNotificationResponse.fromJson(Map<String, dynamic> json) =>
       _$MobileNotificationResponseFromJson(json);

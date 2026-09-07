@@ -7,9 +7,9 @@ part of 'vehicle_makes_grouped_response.dart';
 // **************************************************************************
 
 abstract class _$VehicleMakesGroupedResponseCWProxy {
-  VehicleMakesGroupedResponse popular(List<VehicleMakeResponse>? popular);
-
   VehicleMakesGroupedResponse other(List<VehicleMakeResponse>? other);
+
+  VehicleMakesGroupedResponse popular(List<VehicleMakeResponse>? popular);
 
   VehicleMakesGroupedResponse totalCount(int? totalCount);
 
@@ -20,8 +20,8 @@ abstract class _$VehicleMakesGroupedResponseCWProxy {
   /// VehicleMakesGroupedResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   VehicleMakesGroupedResponse call({
-    List<VehicleMakeResponse>? popular,
     List<VehicleMakeResponse>? other,
+    List<VehicleMakeResponse>? popular,
     int? totalCount,
   });
 }
@@ -34,12 +34,12 @@ class _$VehicleMakesGroupedResponseCWProxyImpl
   final VehicleMakesGroupedResponse _value;
 
   @override
-  VehicleMakesGroupedResponse popular(List<VehicleMakeResponse>? popular) =>
-      this(popular: popular);
-
-  @override
   VehicleMakesGroupedResponse other(List<VehicleMakeResponse>? other) =>
       this(other: other);
+
+  @override
+  VehicleMakesGroupedResponse popular(List<VehicleMakeResponse>? popular) =>
+      this(popular: popular);
 
   @override
   VehicleMakesGroupedResponse totalCount(int? totalCount) =>
@@ -53,19 +53,19 @@ class _$VehicleMakesGroupedResponseCWProxyImpl
   /// VehicleMakesGroupedResponse(...).copyWith(id: 12, name: "My name")
   /// ````
   VehicleMakesGroupedResponse call({
-    Object? popular = const $CopyWithPlaceholder(),
     Object? other = const $CopyWithPlaceholder(),
+    Object? popular = const $CopyWithPlaceholder(),
     Object? totalCount = const $CopyWithPlaceholder(),
   }) {
     return VehicleMakesGroupedResponse(
-      popular: popular == const $CopyWithPlaceholder()
-          ? _value.popular
-          // ignore: cast_nullable_to_non_nullable
-          : popular as List<VehicleMakeResponse>?,
       other: other == const $CopyWithPlaceholder()
           ? _value.other
           // ignore: cast_nullable_to_non_nullable
           : other as List<VehicleMakeResponse>?,
+      popular: popular == const $CopyWithPlaceholder()
+          ? _value.popular
+          // ignore: cast_nullable_to_non_nullable
+          : popular as List<VehicleMakeResponse>?,
       totalCount: totalCount == const $CopyWithPlaceholder()
           ? _value.totalCount
           // ignore: cast_nullable_to_non_nullable
@@ -89,14 +89,14 @@ VehicleMakesGroupedResponse _$VehicleMakesGroupedResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('VehicleMakesGroupedResponse', json, ($checkedConvert) {
   final val = VehicleMakesGroupedResponse(
-    popular: $checkedConvert(
-      'popular',
+    other: $checkedConvert(
+      'other',
       (v) => (v as List<dynamic>?)
           ?.map((e) => VehicleMakeResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
     ),
-    other: $checkedConvert(
-      'other',
+    popular: $checkedConvert(
+      'popular',
       (v) => (v as List<dynamic>?)
           ?.map((e) => VehicleMakeResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -109,7 +109,7 @@ VehicleMakesGroupedResponse _$VehicleMakesGroupedResponseFromJson(
 Map<String, dynamic> _$VehicleMakesGroupedResponseToJson(
   VehicleMakesGroupedResponse instance,
 ) => <String, dynamic>{
-  'popular': ?instance.popular?.map((e) => e.toJson()).toList(),
   'other': ?instance.other?.map((e) => e.toJson()).toList(),
+  'popular': ?instance.popular?.map((e) => e.toJson()).toList(),
   'totalCount': ?instance.totalCount,
 };

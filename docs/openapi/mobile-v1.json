@@ -2130,106 +2130,26 @@
         "required" : [ "color", "condition", "contactName", "contactPhone", "fuelType", "imageUrls", "make", "mileage", "model", "price", "transmission", "year" ],
         "type" : "object",
         "properties" : {
-          "make" : {
-            "minLength" : 1,
+          "availableByOrder" : {
+            "type" : "boolean"
+          },
+          "barterPossible" : {
+            "type" : "boolean"
+          },
+          "bodyType" : {
             "type" : "string"
-          },
-          "model" : {
-            "minLength" : 1,
-            "type" : "string"
-          },
-          "year" : {
-            "maximum" : 2030,
-            "minimum" : 1900,
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "price" : {
-            "minimum" : 0.01,
-            "exclusiveMinimum" : false,
-            "type" : "number"
-          },
-          "priceCurrency" : {
-            "type" : "string",
-            "enum" : [ "AZN", "USD", "EUR" ]
-          },
-          "mileage" : {
-            "minimum" : 0,
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "mileageUnit" : {
-            "type" : "string",
-            "enum" : [ "km", "mi" ]
           },
           "color" : {
             "minLength" : 1,
             "type" : "string"
           },
-          "fuelType" : {
-            "type" : "string",
-            "enum" : [ "GASOLINE", "DIESEL", "ELECTRIC", "HYBRID", "PLUG_IN_HYBRID", "LPG", "CNG" ]
-          },
-          "transmission" : {
-            "type" : "string",
-            "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
-          },
           "condition" : {
             "type" : "string",
             "enum" : [ "NEW", "USED", "CERTIFIED_PRE_OWNED" ]
           },
-          "bodyType" : {
-            "type" : "string"
-          },
-          "engineSize" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "horsepower" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "doors" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "seats" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "generationId" : {
-            "type" : "string"
-          },
-          "modificationId" : {
-            "type" : "string"
-          },
-          "drivetrain" : {
-            "type" : "string"
-          },
-          "marketId" : {
-            "type" : "string"
-          },
-          "extras" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
-          },
-          "description" : {
-            "maxLength" : 4000,
+          "contactEmail" : {
+            "maxLength" : 255,
             "minLength" : 0,
-            "type" : "string"
-          },
-          "vin" : {
-            "maxLength" : 17,
-            "minLength" : 0,
-            "pattern" : "^$|^[A-HJ-NPR-Z0-9]{17}$",
-            "type" : "string"
-          },
-          "location" : {
-            "type" : "string"
-          },
-          "country" : {
             "type" : "string"
           },
           "contactName" : {
@@ -2243,25 +2163,8 @@
             "pattern" : "^\\+994\\d{9}$",
             "type" : "string"
           },
-          "contactEmail" : {
-            "maxLength" : 255,
-            "minLength" : 0,
+          "country" : {
             "type" : "string"
-          },
-          "isOfficial" : {
-            "type" : "boolean"
-          },
-          "hasShowroom" : {
-            "type" : "boolean"
-          },
-          "vinVerified" : {
-            "type" : "boolean"
-          },
-          "availableByOrder" : {
-            "type" : "boolean"
-          },
-          "customsIncluded" : {
-            "type" : "boolean"
           },
           "creditAvailable" : {
             "type" : "boolean"
@@ -2273,17 +2176,56 @@
             "exclusiveMinimum" : false,
             "type" : "number"
           },
-          "barterPossible" : {
+          "customsIncluded" : {
             "type" : "boolean"
+          },
+          "description" : {
+            "maxLength" : 4000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "doors" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "drivetrain" : {
+            "type" : "string"
+          },
+          "engineSize" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "extras" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "forParts" : {
+            "type" : "boolean"
+          },
+          "fuelType" : {
+            "type" : "string",
+            "enum" : [ "GASOLINE", "DIESEL", "ELECTRIC", "HYBRID", "PLUG_IN_HYBRID", "LPG", "CNG" ]
+          },
+          "generationId" : {
+            "type" : "string"
           },
           "hasHit" : {
             "type" : "boolean"
           },
-          "painted" : {
+          "hasShowroom" : {
             "type" : "boolean"
           },
-          "forParts" : {
-            "type" : "boolean"
+          "horsepower" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "imageDimensions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ImageDimension"
+            }
           },
           "imageUrls" : {
             "maxItems" : 25,
@@ -2294,28 +2236,86 @@
               "type" : "string"
             }
           },
+          "isOfficial" : {
+            "type" : "boolean"
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "make" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "marketId" : {
+            "type" : "string"
+          },
+          "mileage" : {
+            "minimum" : 0,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "mileageUnit" : {
+            "type" : "string",
+            "enum" : [ "km", "mi" ]
+          },
+          "model" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "modificationId" : {
+            "type" : "string"
+          },
+          "painted" : {
+            "type" : "boolean"
+          },
+          "price" : {
+            "minimum" : 0.01,
+            "exclusiveMinimum" : false,
+            "type" : "number"
+          },
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "seats" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "transmission" : {
+            "type" : "string",
+            "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
+          },
           "videoUrl" : {
             "type" : "string"
           },
-          "imageDimensions" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/ImageDimension"
-            }
+          "vin" : {
+            "maxLength" : 17,
+            "minLength" : 0,
+            "pattern" : "^$|^[A-HJ-NPR-Z0-9]{17}$",
+            "type" : "string"
+          },
+          "vinVerified" : {
+            "type" : "boolean"
+          },
+          "year" : {
+            "maximum" : 2030,
+            "minimum" : 1900,
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
       "ImageDimension" : {
         "type" : "object",
         "properties" : {
+          "height" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "url" : {
             "type" : "string"
           },
           "width" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "height" : {
             "type" : "integer",
             "format" : "int32"
           }
@@ -2324,32 +2324,149 @@
       "CarResponse" : {
         "type" : "object",
         "properties" : {
+          "availableByOrder" : {
+            "type" : "boolean"
+          },
+          "barterPossible" : {
+            "type" : "boolean"
+          },
+          "bodyType" : {
+            "type" : "string"
+          },
+          "bumpedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "color" : {
+            "type" : "string"
+          },
+          "condition" : {
+            "type" : "string",
+            "enum" : [ "NEW", "USED", "CERTIFIED_PRE_OWNED" ]
+          },
+          "contactEmail" : {
+            "type" : "string"
+          },
+          "contactName" : {
+            "type" : "string"
+          },
+          "contactPhone" : {
+            "type" : "string"
+          },
+          "country" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "creditAvailable" : {
+            "type" : "boolean"
+          },
+          "creditRate" : {
+            "type" : "number"
+          },
+          "customsIncluded" : {
+            "type" : "boolean"
+          },
+          "dealerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "dealerName" : {
+            "type" : "string"
+          },
+          "dealerOfficialRepresentative" : {
+            "type" : "boolean"
+          },
+          "dealerPhone" : {
+            "type" : "string"
+          },
+          "dealerSlug" : {
+            "type" : "string"
+          },
+          "dealerVerified" : {
+            "type" : "boolean"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "doors" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "drivetrain" : {
+            "type" : "string"
+          },
+          "engineSize" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "estimatedFairPrice" : {
+            "type" : "number"
+          },
+          "extraCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "extras" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "forParts" : {
+            "type" : "boolean"
+          },
+          "fuelType" : {
+            "type" : "string",
+            "enum" : [ "GASOLINE", "DIESEL", "ELECTRIC", "HYBRID", "PLUG_IN_HYBRID", "LPG", "CNG" ]
+          },
+          "generationId" : {
+            "type" : "string"
+          },
+          "generationName" : {
+            "type" : "string"
+          },
+          "hasHit" : {
+            "type" : "boolean"
+          },
+          "hasShowroom" : {
+            "type" : "boolean"
+          },
+          "horsepower" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "id" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "make" : {
+          "isOfficial" : {
+            "type" : "boolean"
+          },
+          "location" : {
             "type" : "string"
           },
-          "model" : {
+          "make" : {
             "type" : "string"
           },
           "makeId" : {
             "type" : "string"
           },
-          "modelId" : {
+          "marketId" : {
             "type" : "string"
           },
-          "year" : {
-            "type" : "integer",
-            "format" : "int32"
+          "marketName" : {
+            "type" : "string"
           },
-          "price" : {
-            "type" : "number"
-          },
-          "priceCurrency" : {
-            "type" : "string",
-            "enum" : [ "AZN", "USD", "EUR" ]
+          "media" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MediaItem"
+            }
           },
           "mileage" : {
             "type" : "integer",
@@ -2359,169 +2476,16 @@
             "type" : "string",
             "enum" : [ "km", "mi" ]
           },
-          "color" : {
+          "model" : {
             "type" : "string"
           },
-          "fuelType" : {
-            "type" : "string",
-            "enum" : [ "GASOLINE", "DIESEL", "ELECTRIC", "HYBRID", "PLUG_IN_HYBRID", "LPG", "CNG" ]
-          },
-          "transmission" : {
-            "type" : "string",
-            "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
-          },
-          "condition" : {
-            "type" : "string",
-            "enum" : [ "NEW", "USED", "CERTIFIED_PRE_OWNED" ]
-          },
-          "status" : {
-            "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
-          },
-          "bodyType" : {
-            "type" : "string"
-          },
-          "engineSize" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "horsepower" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "doors" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "seats" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "generationId" : {
+          "modelId" : {
             "type" : "string"
           },
           "modificationId" : {
             "type" : "string"
           },
-          "generationName" : {
-            "type" : "string"
-          },
           "modificationName" : {
-            "type" : "string"
-          },
-          "drivetrain" : {
-            "type" : "string"
-          },
-          "marketId" : {
-            "type" : "string"
-          },
-          "marketName" : {
-            "type" : "string"
-          },
-          "extras" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
-          },
-          "extraCodes" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "vin" : {
-            "type" : "string"
-          },
-          "location" : {
-            "type" : "string"
-          },
-          "country" : {
-            "type" : "string"
-          },
-          "contactName" : {
-            "type" : "string"
-          },
-          "contactPhone" : {
-            "type" : "string"
-          },
-          "contactEmail" : {
-            "type" : "string"
-          },
-          "viewCount" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "bumpedAt" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "isOfficial" : {
-            "type" : "boolean"
-          },
-          "hasShowroom" : {
-            "type" : "boolean"
-          },
-          "vinVerified" : {
-            "type" : "boolean"
-          },
-          "availableByOrder" : {
-            "type" : "boolean"
-          },
-          "customsIncluded" : {
-            "type" : "boolean"
-          },
-          "creditAvailable" : {
-            "type" : "boolean"
-          },
-          "creditRate" : {
-            "type" : "number"
-          },
-          "barterPossible" : {
-            "type" : "boolean"
-          },
-          "hasHit" : {
-            "type" : "boolean"
-          },
-          "painted" : {
-            "type" : "boolean"
-          },
-          "forParts" : {
-            "type" : "boolean"
-          },
-          "priceBadge" : {
-            "type" : "string",
-            "enum" : [ "GREAT_DEAL", "GOOD_PRICE", "FAIR", "HIGH_PRICE", "OVERPRICED", "INSUFFICIENT_DATA" ]
-          },
-          "estimatedFairPrice" : {
-            "type" : "number"
-          },
-          "slug" : {
-            "type" : "string"
-          },
-          "rejectionReason" : {
-            "type" : "string"
-          },
-          "dealerId" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "dealerName" : {
-            "type" : "string"
-          },
-          "dealerSlug" : {
-            "type" : "string"
-          },
-          "dealerVerified" : {
-            "type" : "boolean"
-          },
-          "dealerOfficialRepresentative" : {
-            "type" : "boolean"
-          },
-          "dealerPhone" : {
             "type" : "string"
           },
           "ownerId" : {
@@ -2534,40 +2498,61 @@
           "ownerPhone" : {
             "type" : "string"
           },
+          "painted" : {
+            "type" : "boolean"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "priceBadge" : {
+            "type" : "string",
+            "enum" : [ "GREAT_DEAL", "GOOD_PRICE", "FAIR", "HIGH_PRICE", "OVERPRICED", "INSUFFICIENT_DATA" ]
+          },
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
           "primaryImageUrl" : {
             "type" : "string"
           },
-          "media" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/MediaItem"
-            }
+          "rejectionReason" : {
+            "type" : "string"
           },
-          "createdAt" : {
+          "seats" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "status" : {
             "type" : "string",
-            "format" : "date-time"
+            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
+          },
+          "transmission" : {
+            "type" : "string",
+            "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
+          },
+          "viewCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "vin" : {
+            "type" : "string"
+          },
+          "vinVerified" : {
+            "type" : "boolean"
+          },
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
       "MediaItem" : {
         "type" : "object",
         "properties" : {
-          "id" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "url" : {
-            "type" : "string"
-          },
-          "mediaType" : {
-            "type" : "string",
-            "enum" : [ "IMAGE", "VIDEO" ]
-          },
           "displayOrder" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "width" : {
             "type" : "integer",
             "format" : "int32"
           },
@@ -2575,8 +2560,23 @@
             "type" : "integer",
             "format" : "int32"
           },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "mediaType" : {
+            "type" : "string",
+            "enum" : [ "IMAGE", "VIDEO" ]
+          },
           "primary" : {
             "type" : "boolean"
+          },
+          "url" : {
+            "type" : "string"
+          },
+          "width" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
@@ -2591,23 +2591,31 @@
       "SalonProfileRequest" : {
         "type" : "object",
         "properties" : {
+          "address" : {
+            "maxLength" : 500,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "addresses" : {
+            "type" : "array",
+            "items" : {
+              "maxLength" : 500,
+              "minLength" : 0,
+              "type" : "string"
+            }
+          },
+          "businessRegNo" : {
+            "maxLength" : 100,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "city" : {
+            "maxLength" : 100,
+            "minLength" : 0,
+            "type" : "string"
+          },
           "companyName" : {
             "maxLength" : 200,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "description" : {
-            "maxLength" : 4000,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "tagline" : {
-            "maxLength" : 80,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "logoUrl" : {
-            "maxLength" : 1000,
             "minLength" : 0,
             "type" : "string"
           },
@@ -2624,36 +2632,56 @@
               "type" : "string"
             }
           },
-          "website" : {
-            "maxLength" : 500,
+          "description" : {
+            "maxLength" : 4000,
             "minLength" : 0,
             "type" : "string"
           },
-          "address" : {
-            "maxLength" : 500,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "addresses" : {
+          "documents" : {
             "type" : "array",
             "items" : {
-              "maxLength" : 500,
-              "minLength" : 0,
               "type" : "string"
             }
           },
-          "city" : {
-            "maxLength" : 100,
+          "email" : {
+            "maxLength" : 255,
             "minLength" : 0,
             "type" : "string"
+          },
+          "logoUrl" : {
+            "maxLength" : 1000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "offersFinancing" : {
+            "type" : "boolean"
+          },
+          "offersTestDrive" : {
+            "type" : "boolean"
+          },
+          "offersTradeIn" : {
+            "type" : "boolean"
+          },
+          "offersWarranty" : {
+            "type" : "boolean"
           },
           "phone" : {
             "maxLength" : 30,
             "minLength" : 0,
             "type" : "string"
           },
-          "email" : {
-            "maxLength" : 255,
+          "tagline" : {
+            "maxLength" : 80,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "taxId" : {
+            "maxLength" : 50,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "website" : {
+            "maxLength" : 500,
             "minLength" : 0,
             "type" : "string"
           },
@@ -2666,47 +2694,34 @@
             "maxLength" : 200,
             "minLength" : 0,
             "type" : "string"
-          },
-          "offersFinancing" : {
-            "type" : "boolean"
-          },
-          "offersTradeIn" : {
-            "type" : "boolean"
-          },
-          "offersWarranty" : {
-            "type" : "boolean"
-          },
-          "offersTestDrive" : {
-            "type" : "boolean"
-          },
-          "businessRegNo" : {
-            "maxLength" : 100,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "taxId" : {
-            "maxLength" : 50,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "documents" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
           }
         }
       },
       "DealerSalonResponse" : {
         "type" : "object",
         "properties" : {
+          "businessType" : {
+            "type" : "string",
+            "enum" : [ "SHOWROOM" ]
+          },
+          "canActivate" : {
+            "type" : "boolean"
+          },
+          "canDeactivate" : {
+            "type" : "boolean"
+          },
+          "canEdit" : {
+            "type" : "boolean"
+          },
+          "canSubmit" : {
+            "type" : "boolean"
+          },
           "dealerId" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "salonStatus" : {
-            "type" : "string",
-            "enum" : [ "NONE", "DRAFT", "PENDING_REVIEW", "READY", "ACTIVE" ]
+          "pending" : {
+            "$ref" : "#/components/schemas/SalonProfileData"
           },
           "profileChangeStatus" : {
             "type" : "string",
@@ -2715,36 +2730,21 @@
           "profileRejectReason" : {
             "type" : "string"
           },
-          "verified" : {
-            "type" : "boolean"
+          "published" : {
+            "$ref" : "#/components/schemas/SalonProfileData"
+          },
+          "salonStatus" : {
+            "type" : "string",
+            "enum" : [ "NONE", "DRAFT", "PENDING_REVIEW", "READY", "ACTIVE" ]
+          },
+          "slug" : {
+            "type" : "string"
           },
           "tier" : {
             "type" : "string",
             "enum" : [ "TIER_1", "TIER_2" ]
           },
-          "businessType" : {
-            "type" : "string",
-            "enum" : [ "SHOWROOM" ]
-          },
-          "slug" : {
-            "type" : "string"
-          },
-          "published" : {
-            "$ref" : "#/components/schemas/SalonProfileData"
-          },
-          "pending" : {
-            "$ref" : "#/components/schemas/SalonProfileData"
-          },
-          "canActivate" : {
-            "type" : "boolean"
-          },
-          "canDeactivate" : {
-            "type" : "boolean"
-          },
-          "canSubmit" : {
-            "type" : "boolean"
-          },
-          "canEdit" : {
+          "verified" : {
             "type" : "boolean"
           }
         }
@@ -2752,16 +2752,22 @@
       "SalonProfileData" : {
         "type" : "object",
         "properties" : {
+          "address" : {
+            "type" : "string"
+          },
+          "addresses" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "businessRegNo" : {
+            "type" : "string"
+          },
+          "city" : {
+            "type" : "string"
+          },
           "companyName" : {
-            "type" : "string"
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "tagline" : {
-            "type" : "string"
-          },
-          "logoUrl" : {
             "type" : "string"
           },
           "coverPhotoUrl" : {
@@ -2773,34 +2779,25 @@
               "type" : "string"
             }
           },
-          "website" : {
+          "description" : {
             "type" : "string"
           },
-          "address" : {
-            "type" : "string"
-          },
-          "addresses" : {
+          "documents" : {
             "type" : "array",
             "items" : {
               "type" : "string"
             }
           },
-          "city" : {
-            "type" : "string"
-          },
-          "phone" : {
-            "type" : "string"
-          },
           "email" : {
             "type" : "string"
           },
-          "whatsapp" : {
-            "type" : "string"
-          },
-          "workingHours" : {
+          "logoUrl" : {
             "type" : "string"
           },
           "offersFinancing" : {
+            "type" : "boolean"
+          },
+          "offersTestDrive" : {
             "type" : "boolean"
           },
           "offersTradeIn" : {
@@ -2809,26 +2806,34 @@
           "offersWarranty" : {
             "type" : "boolean"
           },
-          "offersTestDrive" : {
-            "type" : "boolean"
+          "phone" : {
+            "type" : "string"
           },
-          "businessRegNo" : {
+          "tagline" : {
             "type" : "string"
           },
           "taxId" : {
             "type" : "string"
           },
-          "documents" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
+          "website" : {
+            "type" : "string"
+          },
+          "whatsapp" : {
+            "type" : "string"
+          },
+          "workingHours" : {
+            "type" : "string"
           }
         }
       },
       "AccountProfileUpdateRequest" : {
         "type" : "object",
         "properties" : {
+          "email" : {
+            "maxLength" : 255,
+            "minLength" : 0,
+            "type" : "string"
+          },
           "firstName" : {
             "maxLength" : 80,
             "minLength" : 0,
@@ -2838,23 +2843,32 @@
             "maxLength" : 80,
             "minLength" : 0,
             "type" : "string"
-          },
-          "email" : {
-            "maxLength" : 255,
-            "minLength" : 0,
-            "type" : "string"
           }
         }
       },
       "AccountSummaryResponse" : {
         "type" : "object",
         "properties" : {
-          "userId" : {
+          "activeListings" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "phone" : {
+          "businessType" : {
+            "type" : "string",
+            "enum" : [ "SHOWROOM" ]
+          },
+          "canDeleteAccount" : {
+            "type" : "boolean"
+          },
+          "companyName" : {
             "type" : "string"
+          },
+          "dealerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "dealerVerified" : {
+            "type" : "boolean"
           },
           "email" : {
             "type" : "string"
@@ -2868,38 +2882,24 @@
           "lastName" : {
             "type" : "string"
           },
-          "role" : {
-            "type" : "string",
-            "enum" : [ "BUYER", "DEALER", "ADMIN" ]
-          },
-          "activeListings" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
           "pendingListings" : {
             "type" : "integer",
             "format" : "int64"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "BUYER", "DEALER", "ADMIN" ]
           },
           "totalListings" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "canDeleteAccount" : {
-            "type" : "boolean"
-          },
-          "dealerId" : {
+          "userId" : {
             "type" : "integer",
             "format" : "int64"
-          },
-          "companyName" : {
-            "type" : "string"
-          },
-          "businessType" : {
-            "type" : "string",
-            "enum" : [ "SHOWROOM" ]
-          },
-          "dealerVerified" : {
-            "type" : "boolean"
           }
         }
       },
@@ -2907,11 +2907,15 @@
         "required" : [ "contentType", "fileSize", "filename", "mediaType" ],
         "type" : "object",
         "properties" : {
-          "filename" : {
+          "contentType" : {
             "minLength" : 1,
             "type" : "string"
           },
-          "contentType" : {
+          "fileSize" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "filename" : {
             "minLength" : 1,
             "type" : "string"
           },
@@ -2919,10 +2923,6 @@
             "minLength" : 1,
             "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO|COVER)$",
             "type" : "string"
-          },
-          "fileSize" : {
-            "type" : "integer",
-            "format" : "int64"
           },
           "uploadKey" : {
             "maxLength" : 64,
@@ -2935,17 +2935,17 @@
       "PresignResponse" : {
         "type" : "object",
         "properties" : {
-          "uploadUrl" : {
-            "type" : "string"
+          "height" : {
+            "type" : "integer",
+            "format" : "int32"
           },
           "publicUrl" : {
             "type" : "string"
           },
-          "width" : {
-            "type" : "integer",
-            "format" : "int32"
+          "uploadUrl" : {
+            "type" : "string"
           },
-          "height" : {
+          "width" : {
             "type" : "integer",
             "format" : "int32"
           }
@@ -2966,14 +2966,14 @@
         "required" : [ "mediaType", "publicUrl" ],
         "type" : "object",
         "properties" : {
-          "publicUrl" : {
-            "maxLength" : 2000,
-            "minLength" : 0,
-            "type" : "string"
-          },
           "mediaType" : {
             "minLength" : 1,
             "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO|COVER)$",
+            "type" : "string"
+          },
+          "publicUrl" : {
+            "maxLength" : 2000,
+            "minLength" : 0,
             "type" : "string"
           }
         }
@@ -2992,6 +2992,13 @@
       "InquiryMessageResponse" : {
         "type" : "object",
         "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
           "id" : {
             "type" : "integer",
             "format" : "int64"
@@ -2999,74 +3006,67 @@
           "sender" : {
             "type" : "string",
             "enum" : [ "BUYER", "SELLER" ]
-          },
-          "body" : {
-            "type" : "string"
-          },
-          "createdAt" : {
-            "type" : "string",
-            "format" : "date-time"
           }
         }
       },
       "InquiryResponse" : {
         "type" : "object",
         "properties" : {
-          "id" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "message" : {
-            "type" : "string"
-          },
-          "contactName" : {
-            "type" : "string"
-          },
-          "contactEmail" : {
-            "type" : "string"
-          },
-          "contactPhone" : {
-            "type" : "string"
-          },
-          "read" : {
+          "awaitingYourReply" : {
             "type" : "boolean"
           },
           "canSend" : {
             "type" : "boolean"
           },
-          "awaitingYourReply" : {
-            "type" : "boolean"
-          },
-          "viewerRole" : {
-            "type" : "string",
-            "enum" : [ "BUYER", "SELLER" ]
-          },
           "carId" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "carTitle" : {
+          "carImageUrl" : {
             "type" : "string"
           },
           "carSlug" : {
             "type" : "string"
           },
-          "carImageUrl" : {
+          "carTitle" : {
+            "type" : "string"
+          },
+          "contactEmail" : {
+            "type" : "string"
+          },
+          "contactName" : {
+            "type" : "string"
+          },
+          "contactPhone" : {
             "type" : "string"
           },
           "createdAt" : {
             "type" : "string",
             "format" : "date-time"
           },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
           "lastMessageAt" : {
             "type" : "string",
             "format" : "date-time"
+          },
+          "message" : {
+            "type" : "string"
           },
           "messages" : {
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/InquiryMessageResponse"
             }
+          },
+          "read" : {
+            "type" : "boolean"
+          },
+          "viewerRole" : {
+            "type" : "string",
+            "enum" : [ "BUYER", "SELLER" ]
           }
         }
       },
@@ -3082,9 +3082,19 @@
         "required" : [ "appVersion", "deviceId", "locale", "platform", "pushToken" ],
         "type" : "object",
         "properties" : {
+          "appVersion" : {
+            "maxLength" : 32,
+            "minLength" : 1,
+            "type" : "string"
+          },
           "deviceId" : {
             "maxLength" : 128,
             "minLength" : 1,
+            "type" : "string"
+          },
+          "locale" : {
+            "minLength" : 1,
+            "pattern" : "az|en|ru",
             "type" : "string"
           },
           "platform" : {
@@ -3096,32 +3106,22 @@
             "maxLength" : 4096,
             "minLength" : 20,
             "type" : "string"
-          },
-          "locale" : {
-            "minLength" : 1,
-            "pattern" : "az|en|ru",
-            "type" : "string"
-          },
-          "appVersion" : {
-            "maxLength" : 32,
-            "minLength" : 1,
-            "type" : "string"
           }
         }
       },
       "DeviceRegistrationResponse" : {
         "type" : "object",
         "properties" : {
-          "deviceId" : {
+          "appVersion" : {
             "type" : "string"
           },
-          "platform" : {
+          "deviceId" : {
             "type" : "string"
           },
           "locale" : {
             "type" : "string"
           },
-          "appVersion" : {
+          "platform" : {
             "type" : "string"
           },
           "registeredAt" : {
@@ -3134,33 +3134,16 @@
         "required" : [ "companyName" ],
         "type" : "object",
         "properties" : {
-          "firstName" : {
-            "maxLength" : 100,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "lastName" : {
-            "maxLength" : 100,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "email" : {
-            "maxLength" : 255,
-            "minLength" : 0,
-            "type" : "string"
+          "addresses" : {
+            "type" : "array",
+            "items" : {
+              "maxLength" : 500,
+              "minLength" : 0,
+              "type" : "string"
+            }
           },
           "applicantName" : {
             "maxLength" : 150,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "companyName" : {
-            "maxLength" : 200,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "taxId" : {
-            "maxLength" : 50,
             "minLength" : 0,
             "type" : "string"
           },
@@ -3169,25 +3152,25 @@
             "minLength" : 0,
             "type" : "string"
           },
-          "website" : {
-            "maxLength" : 300,
+          "city" : {
+            "maxLength" : 100,
             "minLength" : 0,
             "type" : "string"
           },
-          "tagline" : {
-            "maxLength" : 80,
+          "companyName" : {
+            "maxLength" : 200,
             "minLength" : 0,
             "type" : "string"
           },
-          "notes" : {
-            "maxLength" : 2000,
+          "contactEmail" : {
+            "maxLength" : 255,
             "minLength" : 0,
             "type" : "string"
           },
-          "makes" : {
+          "coverPhotoUrls" : {
             "type" : "array",
             "items" : {
-              "maxLength" : 100,
+              "maxLength" : 500,
               "minLength" : 0,
               "type" : "string"
             }
@@ -3200,34 +3183,18 @@
               "type" : "string"
             }
           },
-          "officialRequested" : {
-            "type" : "boolean"
-          },
-          "whatsapp" : {
-            "maxLength" : 20,
+          "email" : {
+            "maxLength" : 255,
             "minLength" : 0,
             "type" : "string"
           },
-          "phone" : {
-            "maxLength" : 30,
-            "minLength" : 0,
-            "type" : "string"
-          },
-          "addresses" : {
-            "type" : "array",
-            "items" : {
-              "maxLength" : 500,
-              "minLength" : 0,
-              "type" : "string"
-            }
-          },
-          "city" : {
+          "firstName" : {
             "maxLength" : 100,
             "minLength" : 0,
             "type" : "string"
           },
-          "workingHours" : {
-            "maxLength" : 2000,
+          "lastName" : {
+            "maxLength" : 100,
             "minLength" : 0,
             "type" : "string"
           },
@@ -3236,15 +3203,23 @@
             "minLength" : 0,
             "type" : "string"
           },
-          "coverPhotoUrls" : {
+          "makes" : {
             "type" : "array",
             "items" : {
-              "maxLength" : 500,
+              "maxLength" : 100,
               "minLength" : 0,
               "type" : "string"
             }
           },
+          "notes" : {
+            "maxLength" : 2000,
+            "minLength" : 0,
+            "type" : "string"
+          },
           "offersFinancing" : {
+            "type" : "boolean"
+          },
+          "offersTestDrive" : {
             "type" : "boolean"
           },
           "offersTradeIn" : {
@@ -3253,11 +3228,36 @@
           "offersWarranty" : {
             "type" : "boolean"
           },
-          "offersTestDrive" : {
+          "officialRequested" : {
             "type" : "boolean"
           },
-          "contactEmail" : {
-            "maxLength" : 255,
+          "phone" : {
+            "maxLength" : 30,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "tagline" : {
+            "maxLength" : 80,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "taxId" : {
+            "maxLength" : 50,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "website" : {
+            "maxLength" : 300,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "whatsapp" : {
+            "maxLength" : 20,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "workingHours" : {
+            "maxLength" : 2000,
             "minLength" : 0,
             "type" : "string"
           }
@@ -3266,26 +3266,6 @@
       "BusinessApplicationResponse" : {
         "type" : "object",
         "properties" : {
-          "id" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "dealerId" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "companyName" : {
-            "type" : "string"
-          },
-          "taxId" : {
-            "type" : "string"
-          },
-          "businessRegNo" : {
-            "type" : "string"
-          },
-          "city" : {
-            "type" : "string"
-          },
           "address" : {
             "type" : "string"
           },
@@ -3295,28 +3275,32 @@
               "type" : "string"
             }
           },
-          "website" : {
+          "applicantEmail" : {
+            "type" : "string"
+          },
+          "applicantName" : {
+            "type" : "string"
+          },
+          "applicantPhone" : {
+            "type" : "string"
+          },
+          "businessRegNo" : {
+            "type" : "string"
+          },
+          "businessType" : {
+            "type" : "string",
+            "enum" : [ "SHOWROOM" ]
+          },
+          "city" : {
+            "type" : "string"
+          },
+          "companyName" : {
             "type" : "string"
           },
           "contactEmail" : {
             "type" : "string"
           },
-          "tagline" : {
-            "type" : "string"
-          },
           "contactPersonName" : {
-            "type" : "string"
-          },
-          "phone" : {
-            "type" : "string"
-          },
-          "notes" : {
-            "type" : "string"
-          },
-          "workingHours" : {
-            "type" : "string"
-          },
-          "logoUrl" : {
             "type" : "string"
           },
           "coverPhotoUrls" : {
@@ -3325,7 +3309,40 @@
               "type" : "string"
             }
           },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "dealerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "documents" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "makes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "notes" : {
+            "type" : "string"
+          },
           "offersFinancing" : {
+            "type" : "boolean"
+          },
+          "offersTestDrive" : {
             "type" : "boolean"
           },
           "offersTradeIn" : {
@@ -3334,34 +3351,14 @@
           "offersWarranty" : {
             "type" : "boolean"
           },
-          "offersTestDrive" : {
-            "type" : "boolean"
-          },
-          "businessType" : {
-            "type" : "string",
-            "enum" : [ "SHOWROOM" ]
-          },
-          "makes" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
-          },
           "officialRequested" : {
             "type" : "boolean"
           },
           "operatesSalon" : {
             "type" : "boolean"
           },
-          "documents" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
-          },
-          "status" : {
-            "type" : "string",
-            "enum" : [ "PENDING", "APPROVED", "REJECTED" ]
+          "phone" : {
+            "type" : "string"
           },
           "reviewNote" : {
             "type" : "string"
@@ -3370,20 +3367,23 @@
             "type" : "string",
             "format" : "date-time"
           },
-          "createdAt" : {
+          "status" : {
             "type" : "string",
-            "format" : "date-time"
+            "enum" : [ "PENDING", "APPROVED", "REJECTED" ]
           },
-          "applicantName" : {
+          "tagline" : {
             "type" : "string"
           },
-          "applicantPhone" : {
+          "taxId" : {
             "type" : "string"
           },
-          "applicantEmail" : {
+          "website" : {
             "type" : "string"
           },
           "whatsapp" : {
+            "type" : "string"
+          },
+          "workingHours" : {
             "type" : "string"
           }
         }
@@ -3401,11 +3401,7 @@
       "AuthResponse" : {
         "type" : "object",
         "properties" : {
-          "token" : {
-            "type" : "string",
-            "deprecated" : true
-          },
-          "userId" : {
+          "dealerId" : {
             "type" : "integer",
             "format" : "int64"
           },
@@ -3415,8 +3411,17 @@
           "firstName" : {
             "type" : "string"
           },
+          "isSuperAdmin" : {
+            "type" : "boolean"
+          },
           "lastName" : {
             "type" : "string"
+          },
+          "permissions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
           },
           "phone" : {
             "type" : "string"
@@ -3425,27 +3430,19 @@
             "type" : "string",
             "enum" : [ "BUYER", "DEALER", "ADMIN" ]
           },
-          "dealerId" : {
+          "token" : {
+            "type" : "string",
+            "deprecated" : true
+          },
+          "userId" : {
             "type" : "integer",
             "format" : "int64"
-          },
-          "isSuperAdmin" : {
-            "type" : "boolean"
-          },
-          "permissions" : {
-            "type" : "array",
-            "items" : {
-              "type" : "string"
-            }
           }
         }
       },
       "MobileTokenResponse" : {
         "type" : "object",
         "properties" : {
-          "tokenType" : {
-            "type" : "string"
-          },
           "accessToken" : {
             "type" : "string"
           },
@@ -3454,6 +3451,9 @@
             "format" : "int64"
           },
           "refreshToken" : {
+            "type" : "string"
+          },
+          "tokenType" : {
             "type" : "string"
           },
           "user" : {
@@ -3465,9 +3465,9 @@
         "required" : [ "appVersion", "code", "deviceId", "phone", "platform" ],
         "type" : "object",
         "properties" : {
-          "phone" : {
+          "appVersion" : {
+            "maxLength" : 32,
             "minLength" : 1,
-            "pattern" : "^(\\+?994|0)?(50|51|55|70|77|99)\\d{7}$",
             "type" : "string"
           },
           "code" : {
@@ -3480,14 +3480,14 @@
             "minLength" : 1,
             "type" : "string"
           },
+          "phone" : {
+            "minLength" : 1,
+            "pattern" : "^(\\+?994|0)?(50|51|55|70|77|99)\\d{7}$",
+            "type" : "string"
+          },
           "platform" : {
             "minLength" : 1,
             "pattern" : "IOS|ANDROID",
-            "type" : "string"
-          },
-          "appVersion" : {
-            "maxLength" : 32,
-            "minLength" : 1,
             "type" : "string"
           }
         }
@@ -3506,10 +3506,10 @@
       "OtpSendResponse" : {
         "type" : "object",
         "properties" : {
-          "message" : {
+          "code" : {
             "type" : "string"
           },
-          "code" : {
+          "message" : {
             "type" : "string"
           }
         }
@@ -3538,6 +3538,9 @@
       "MobileNotificationPageResponse" : {
         "type" : "object",
         "properties" : {
+          "hasNextPage" : {
+            "type" : "boolean"
+          },
           "items" : {
             "type" : "array",
             "items" : {
@@ -3559,31 +3562,26 @@
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
-          },
-          "hasNextPage" : {
-            "type" : "boolean"
           }
         }
       },
       "MobileNotificationResponse" : {
         "type" : "object",
         "properties" : {
-          "id" : {
-            "type" : "string"
-          },
-          "type" : {
-            "type" : "string"
-          },
           "category" : {
             "type" : "string"
           },
-          "title" : {
-            "type" : "string"
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
           },
-          "message" : {
+          "id" : {
             "type" : "string"
           },
           "link" : {
+            "type" : "string"
+          },
+          "message" : {
             "type" : "string"
           },
           "metadata" : {
@@ -3595,15 +3593,20 @@
           "read" : {
             "type" : "boolean"
           },
-          "createdAt" : {
-            "type" : "string",
-            "format" : "date-time"
+          "title" : {
+            "type" : "string"
+          },
+          "type" : {
+            "type" : "string"
           }
         }
       },
       "MobileListingPageResponse" : {
         "type" : "object",
         "properties" : {
+          "hasNextPage" : {
+            "type" : "boolean"
+          },
           "items" : {
             "type" : "array",
             "items" : {
@@ -3625,47 +3628,47 @@
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
-          },
-          "hasNextPage" : {
-            "type" : "boolean"
           }
         }
       },
       "MobileListingPolicyResponse" : {
         "type" : "object",
         "properties" : {
-          "sellerType" : {
-            "type" : "string",
-            "enum" : [ "PERSONAL", "SHOWROOM" ]
-          },
-          "listingCreationAllowed" : {
-            "type" : "boolean"
-          },
-          "orderListingsEnabled" : {
-            "type" : "boolean"
-          },
-          "orderListingRequired" : {
-            "type" : "boolean"
-          },
-          "regularMinimumImages" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "orderMinimumImages" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
           "eligibleOrderMakes" : {
             "type" : "array",
             "items" : {
               "type" : "string"
             }
+          },
+          "listingCreationAllowed" : {
+            "type" : "boolean"
+          },
+          "orderListingRequired" : {
+            "type" : "boolean"
+          },
+          "orderListingsEnabled" : {
+            "type" : "boolean"
+          },
+          "orderMinimumImages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "regularMinimumImages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sellerType" : {
+            "type" : "string",
+            "enum" : [ "PERSONAL", "SHOWROOM" ]
           }
         }
       },
       "MobileInquiryPageResponse" : {
         "type" : "object",
         "properties" : {
+          "hasNextPage" : {
+            "type" : "boolean"
+          },
           "items" : {
             "type" : "array",
             "items" : {
@@ -3687,9 +3690,6 @@
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
-          },
-          "hasNextPage" : {
-            "type" : "boolean"
           }
         }
       },
@@ -3705,19 +3705,56 @@
       "MobileCatalogListingResponse" : {
         "type" : "object",
         "properties" : {
+          "availableByOrder" : {
+            "type" : "boolean"
+          },
+          "barterPossible" : {
+            "type" : "boolean"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "creditAvailable" : {
+            "type" : "boolean"
+          },
+          "dealerName" : {
+            "type" : "string"
+          },
+          "dealerVerified" : {
+            "type" : "boolean"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "forParts" : {
+            "type" : "boolean"
+          },
+          "fuelType" : {
+            "type" : "string"
+          },
+          "hasShowroom" : {
+            "type" : "boolean"
+          },
           "id" : {
             "type" : "integer",
             "format" : "int64"
           },
+          "isOfficial" : {
+            "type" : "boolean"
+          },
+          "location" : {
+            "type" : "string"
+          },
           "make" : {
             "type" : "string"
           },
-          "model" : {
-            "type" : "string"
-          },
-          "year" : {
+          "mileage" : {
             "type" : "integer",
             "format" : "int32"
+          },
+          "model" : {
+            "type" : "string"
           },
           "price" : {
             "type" : "number"
@@ -3726,67 +3763,33 @@
             "type" : "string",
             "enum" : [ "AZN", "USD", "EUR" ]
           },
-          "mileage" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "location" : {
-            "type" : "string"
-          },
           "primaryImageUrl" : {
-            "type" : "string"
-          },
-          "dealerName" : {
             "type" : "string"
           },
           "slug" : {
             "type" : "string"
           },
-          "description" : {
-            "type" : "string"
-          },
-          "forParts" : {
-            "type" : "boolean"
-          },
-          "availableByOrder" : {
-            "type" : "boolean"
-          },
-          "dealerVerified" : {
-            "type" : "boolean"
-          },
-          "hasShowroom" : {
-            "type" : "boolean"
-          },
-          "isOfficial" : {
-            "type" : "boolean"
-          },
-          "fuelType" : {
+          "status" : {
             "type" : "string"
           },
           "transmission" : {
             "type" : "string"
           },
-          "creditAvailable" : {
-            "type" : "boolean"
-          },
-          "barterPossible" : {
-            "type" : "boolean"
-          },
           "vinVerified" : {
             "type" : "boolean"
           },
-          "status" : {
-            "type" : "string"
-          },
-          "createdAt" : {
-            "type" : "string",
-            "format" : "date-time"
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
       "MobileCatalogPageResponse" : {
         "type" : "object",
         "properties" : {
+          "hasNextPage" : {
+            "type" : "boolean"
+          },
           "items" : {
             "type" : "array",
             "items" : {
@@ -3808,15 +3811,15 @@
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
-          },
-          "hasNextPage" : {
-            "type" : "boolean"
           }
         }
       },
       "MobileDealerSummaryPageResponse" : {
         "type" : "object",
         "properties" : {
+          "hasNextPage" : {
+            "type" : "boolean"
+          },
           "items" : {
             "type" : "array",
             "items" : {
@@ -3838,113 +3841,110 @@
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
-          },
-          "hasNextPage" : {
-            "type" : "boolean"
           }
         }
       },
       "MobileDealerSummaryResponse" : {
         "type" : "object",
         "properties" : {
-          "id" : {
+          "activeListingCount" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "companyName" : {
-            "type" : "string"
-          },
-          "tagline" : {
-            "type" : "string"
-          },
-          "description" : {
+          "address" : {
             "type" : "string"
           },
           "businessType" : {
             "type" : "string"
           },
-          "logoUrl" : {
+          "city" : {
+            "type" : "string"
+          },
+          "companyName" : {
             "type" : "string"
           },
           "coverPhotoUrl" : {
             "type" : "string"
           },
-          "address" : {
+          "description" : {
             "type" : "string"
           },
-          "city" : {
-            "type" : "string"
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
           },
-          "slug" : {
+          "logoUrl" : {
             "type" : "string"
-          },
-          "verified" : {
-            "type" : "boolean"
           },
           "officialRepresentative" : {
             "type" : "boolean"
           },
-          "activeListingCount" : {
-            "type" : "integer",
-            "format" : "int64"
+          "slug" : {
+            "type" : "string"
+          },
+          "tagline" : {
+            "type" : "string"
+          },
+          "verified" : {
+            "type" : "boolean"
           }
         }
       },
       "MobileDealerProfileResponse" : {
         "type" : "object",
         "properties" : {
-          "id" : {
+          "activeListingCount" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "companyName" : {
+          "address" : {
             "type" : "string"
           },
           "businessType" : {
             "type" : "string"
           },
-          "description" : {
-            "type" : "string"
-          },
-          "tagline" : {
-            "type" : "string"
-          },
-          "logoUrl" : {
-            "type" : "string"
-          },
-          "coverPhotoUrl" : {
-            "type" : "string"
-          },
-          "address" : {
-            "type" : "string"
-          },
           "city" : {
+            "type" : "string"
+          },
+          "companyName" : {
             "type" : "string"
           },
           "country" : {
             "type" : "string"
           },
+          "coverPhotoUrl" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "logoUrl" : {
+            "type" : "string"
+          },
+          "officialRepresentative" : {
+            "type" : "boolean"
+          },
           "phone" : {
             "type" : "string"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "tagline" : {
+            "type" : "string"
+          },
+          "verified" : {
+            "type" : "boolean"
           },
           "whatsapp" : {
             "type" : "string"
           },
           "workingHours" : {
             "type" : "string"
-          },
-          "slug" : {
-            "type" : "string"
-          },
-          "verified" : {
-            "type" : "boolean"
-          },
-          "officialRepresentative" : {
-            "type" : "boolean"
-          },
-          "activeListingCount" : {
-            "type" : "integer",
-            "format" : "int64"
           }
         }
       },
@@ -3955,15 +3955,15 @@
             "type" : "integer",
             "format" : "int64"
           },
+          "inquiriesThisMonth" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
           "pendingListings" : {
             "type" : "integer",
             "format" : "int64"
           },
           "totalViews" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "inquiriesThisMonth" : {
             "type" : "integer",
             "format" : "int64"
           }
@@ -3979,20 +3979,6 @@
           "make" : {
             "type" : "string"
           },
-          "model" : {
-            "type" : "string"
-          },
-          "year" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "price" : {
-            "type" : "number"
-          },
-          "priceCurrency" : {
-            "type" : "string",
-            "enum" : [ "AZN", "USD", "EUR" ]
-          },
           "mileage" : {
             "type" : "integer",
             "format" : "int32"
@@ -4001,32 +3987,40 @@
             "type" : "string",
             "enum" : [ "km", "mi" ]
           },
+          "model" : {
+            "type" : "string"
+          },
+          "price" : {
+            "type" : "number"
+          },
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "primaryImageUrl" : {
+            "type" : "string"
+          },
           "status" : {
             "type" : "string",
             "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
           },
-          "primaryImageUrl" : {
-            "type" : "string"
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
       "PageMobileDashboardListingResponse" : {
         "type" : "object",
         "properties" : {
-          "totalElements" : {
-            "type" : "integer",
-            "format" : "int64"
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MobileDashboardListingResponse"
+            }
           },
-          "totalPages" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
+          "empty" : {
+            "type" : "boolean"
           },
           "first" : {
             "type" : "boolean"
@@ -4034,33 +4028,40 @@
           "last" : {
             "type" : "boolean"
           },
-          "size" : {
+          "number" : {
             "type" : "integer",
             "format" : "int32"
           },
-          "content" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/MobileDashboardListingResponse"
-            }
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
           },
-          "number" : {
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "size" : {
             "type" : "integer",
             "format" : "int32"
           },
           "sort" : {
             "$ref" : "#/components/schemas/SortObject"
           },
-          "empty" : {
-            "type" : "boolean"
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
       "PageableObject" : {
         "type" : "object",
         "properties" : {
-          "paged" : {
-            "type" : "boolean"
+          "offset" : {
+            "type" : "integer",
+            "format" : "int64"
           },
           "pageNumber" : {
             "type" : "integer",
@@ -4070,28 +4071,27 @@
             "type" : "integer",
             "format" : "int32"
           },
-          "unpaged" : {
+          "paged" : {
             "type" : "boolean"
-          },
-          "offset" : {
-            "type" : "integer",
-            "format" : "int64"
           },
           "sort" : {
             "$ref" : "#/components/schemas/SortObject"
+          },
+          "unpaged" : {
+            "type" : "boolean"
           }
         }
       },
       "SortObject" : {
         "type" : "object",
         "properties" : {
+          "empty" : {
+            "type" : "boolean"
+          },
           "sorted" : {
             "type" : "boolean"
           },
           "unsorted" : {
-            "type" : "boolean"
-          },
-          "empty" : {
             "type" : "boolean"
           }
         }
@@ -4099,77 +4099,71 @@
       "DashboardInquiryResponse" : {
         "type" : "object",
         "properties" : {
-          "id" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "message" : {
-            "type" : "string"
-          },
-          "contactName" : {
-            "type" : "string"
-          },
-          "contactEmail" : {
-            "type" : "string"
-          },
-          "contactPhone" : {
-            "type" : "string"
-          },
-          "read" : {
+          "awaitingYourReply" : {
             "type" : "boolean"
           },
           "canSend" : {
-            "type" : "boolean"
-          },
-          "awaitingYourReply" : {
             "type" : "boolean"
           },
           "carId" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "carTitle" : {
+          "carImageUrl" : {
             "type" : "string"
           },
           "carSlug" : {
             "type" : "string"
           },
-          "carImageUrl" : {
+          "carTitle" : {
+            "type" : "string"
+          },
+          "contactEmail" : {
+            "type" : "string"
+          },
+          "contactName" : {
+            "type" : "string"
+          },
+          "contactPhone" : {
             "type" : "string"
           },
           "createdAt" : {
             "type" : "string",
             "format" : "date-time"
           },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
           "lastMessageAt" : {
             "type" : "string",
             "format" : "date-time"
+          },
+          "message" : {
+            "type" : "string"
           },
           "messages" : {
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/InquiryMessageResponse"
             }
+          },
+          "read" : {
+            "type" : "boolean"
           }
         }
       },
       "PageDashboardInquiryResponse" : {
         "type" : "object",
         "properties" : {
-          "totalElements" : {
-            "type" : "integer",
-            "format" : "int64"
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DashboardInquiryResponse"
+            }
           },
-          "totalPages" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "pageable" : {
-            "$ref" : "#/components/schemas/PageableObject"
-          },
-          "numberOfElements" : {
-            "type" : "integer",
-            "format" : "int32"
+          "empty" : {
+            "type" : "boolean"
           },
           "first" : {
             "type" : "boolean"
@@ -4177,38 +4171,44 @@
           "last" : {
             "type" : "boolean"
           },
-          "size" : {
+          "number" : {
             "type" : "integer",
             "format" : "int32"
           },
-          "content" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/DashboardInquiryResponse"
-            }
+          "numberOfElements" : {
+            "type" : "integer",
+            "format" : "int32"
           },
-          "number" : {
+          "pageable" : {
+            "$ref" : "#/components/schemas/PageableObject"
+          },
+          "size" : {
             "type" : "integer",
             "format" : "int32"
           },
           "sort" : {
             "$ref" : "#/components/schemas/SortObject"
           },
-          "empty" : {
-            "type" : "boolean"
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
       "VehicleColorResponse" : {
         "type" : "object",
         "properties" : {
+          "hex" : {
+            "type" : "string"
+          },
           "id" : {
             "type" : "string"
           },
           "name" : {
-            "type" : "string"
-          },
-          "hex" : {
             "type" : "string"
           }
         }
@@ -4216,17 +4216,17 @@
       "VehicleFuelTypeResponse" : {
         "type" : "object",
         "properties" : {
-          "id" : {
-            "type" : "string"
-          },
-          "name" : {
-            "type" : "string"
-          },
           "dependentFields" : {
             "type" : "array",
             "items" : {
               "type" : "string"
             }
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
           }
         }
       },
@@ -4245,13 +4245,6 @@
               "$ref" : "#/components/schemas/VehicleColorResponse"
             }
           },
-          "years" : {
-            "type" : "array",
-            "items" : {
-              "type" : "integer",
-              "format" : "int32"
-            }
-          },
           "engineVolumes" : {
             "type" : "array",
             "items" : {
@@ -4259,16 +4252,19 @@
               "format" : "int32"
             }
           },
+          "extras" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/VehicleOptionResponse"
+            }
+          },
+          "fetchedAt" : {
+            "type" : "string"
+          },
           "fuelTypes" : {
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/VehicleFuelTypeResponse"
-            }
-          },
-          "transmissions" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/VehicleOptionResponse"
             }
           },
           "gears" : {
@@ -4283,12 +4279,6 @@
               "$ref" : "#/components/schemas/VehicleOptionResponse"
             }
           },
-          "extras" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/VehicleOptionResponse"
-            }
-          },
           "seats" : {
             "type" : "array",
             "items" : {
@@ -4298,21 +4288,31 @@
           "source" : {
             "type" : "string"
           },
-          "fetchedAt" : {
-            "type" : "string"
+          "transmissions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/VehicleOptionResponse"
+            }
+          },
+          "years" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int32"
+            }
           }
         }
       },
       "VehicleOptionResponse" : {
         "type" : "object",
         "properties" : {
+          "iconUrl" : {
+            "type" : "string"
+          },
           "id" : {
             "type" : "string"
           },
           "name" : {
-            "type" : "string"
-          },
-          "iconUrl" : {
             "type" : "string"
           }
         }
@@ -4323,15 +4323,15 @@
           "id" : {
             "type" : "string"
           },
-          "name" : {
-            "type" : "string"
-          },
           "logoUrl" : {
             "type" : "string"
           },
           "modelCount" : {
             "type" : "integer",
             "format" : "int32"
+          },
+          "name" : {
+            "type" : "string"
           },
           "popular" : {
             "type" : "boolean"
@@ -4375,7 +4375,10 @@
           "name" : {
             "type" : "string"
           },
-          "yearsLabel" : {
+          "photoUrl" : {
+            "type" : "string"
+          },
+          "thumbnailUrl" : {
             "type" : "string"
           },
           "yearFrom" : {
@@ -4386,10 +4389,7 @@
             "type" : "integer",
             "format" : "int32"
           },
-          "photoUrl" : {
-            "type" : "string"
-          },
-          "thumbnailUrl" : {
+          "yearsLabel" : {
             "type" : "string"
           }
         }
@@ -4397,24 +4397,10 @@
       "VehicleModelProfileResponse" : {
         "type" : "object",
         "properties" : {
-          "makeId" : {
-            "type" : "string"
-          },
-          "modelId" : {
-            "type" : "string"
-          },
-          "years" : {
+          "categories" : {
             "type" : "array",
             "items" : {
-              "type" : "integer",
-              "format" : "int32"
-            }
-          },
-          "seats" : {
-            "type" : "array",
-            "items" : {
-              "type" : "integer",
-              "format" : "int32"
+              "$ref" : "#/components/schemas/VehicleOptionResponse"
             }
           },
           "doors" : {
@@ -4422,18 +4408,6 @@
             "items" : {
               "type" : "integer",
               "format" : "int32"
-            }
-          },
-          "generations" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/VehicleGenerationResponse"
-            }
-          },
-          "categories" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/VehicleOptionResponse"
             }
           },
           "fuelTypes" : {
@@ -4448,11 +4422,17 @@
               "$ref" : "#/components/schemas/VehicleOptionResponse"
             }
           },
-          "transmissions" : {
+          "generations" : {
             "type" : "array",
             "items" : {
-              "$ref" : "#/components/schemas/VehicleOptionResponse"
+              "$ref" : "#/components/schemas/VehicleGenerationResponse"
             }
+          },
+          "makeId" : {
+            "type" : "string"
+          },
+          "modelId" : {
+            "type" : "string"
           },
           "modifications" : {
             "type" : "array",
@@ -4460,10 +4440,30 @@
               "$ref" : "#/components/schemas/VehicleModificationResponse"
             }
           },
+          "seats" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int32"
+            }
+          },
+          "transmissions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/VehicleOptionResponse"
+            }
+          },
           "variants" : {
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/VehicleVariantResponse"
+            }
+          },
+          "years" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int32"
             }
           }
         }
@@ -4471,50 +4471,15 @@
       "VehicleModificationResponse" : {
         "type" : "object",
         "properties" : {
-          "id" : {
-            "type" : "string"
-          },
-          "label" : {
-            "type" : "string"
-          },
-          "optionName" : {
-            "type" : "string"
-          },
-          "generationId" : {
-            "type" : "string"
-          },
-          "generationName" : {
-            "type" : "string"
-          },
           "categoryId" : {
             "type" : "string"
           },
           "categoryName" : {
             "type" : "string"
           },
-          "fuelTypeId" : {
-            "type" : "string"
-          },
-          "fuelTypeName" : {
-            "type" : "string"
-          },
-          "fuelType" : {
-            "type" : "string"
-          },
-          "gearId" : {
-            "type" : "string"
-          },
-          "gearName" : {
-            "type" : "string"
-          },
-          "transmissionId" : {
-            "type" : "string"
-          },
-          "transmissionName" : {
-            "type" : "string"
-          },
-          "transmission" : {
-            "type" : "string"
+          "doors" : {
+            "type" : "integer",
+            "format" : "int32"
           },
           "engineCapacityLiters" : {
             "type" : "number",
@@ -4524,6 +4489,36 @@
             "type" : "integer",
             "format" : "int32"
           },
+          "fuelType" : {
+            "type" : "string"
+          },
+          "fuelTypeId" : {
+            "type" : "string"
+          },
+          "fuelTypeName" : {
+            "type" : "string"
+          },
+          "gearId" : {
+            "type" : "string"
+          },
+          "gearName" : {
+            "type" : "string"
+          },
+          "generationId" : {
+            "type" : "string"
+          },
+          "generationName" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "optionName" : {
+            "type" : "string"
+          },
           "powerHp" : {
             "type" : "integer",
             "format" : "int32"
@@ -4532,35 +4527,40 @@
             "type" : "integer",
             "format" : "int32"
           },
-          "doors" : {
-            "type" : "integer",
-            "format" : "int32"
+          "transmission" : {
+            "type" : "string"
+          },
+          "transmissionId" : {
+            "type" : "string"
+          },
+          "transmissionName" : {
+            "type" : "string"
           }
         }
       },
       "VehicleVariantResponse" : {
         "type" : "object",
         "properties" : {
-          "sourceFuelTypeId" : {
-            "type" : "string"
-          },
-          "sourceFuelTypeName" : {
-            "type" : "string"
-          },
-          "fuelType" : {
-            "type" : "string"
+          "batteryCapacity" : {
+            "type" : "number",
+            "format" : "double"
           },
           "engineVolume" : {
             "type" : "integer",
             "format" : "int32"
           },
+          "fuelType" : {
+            "type" : "string"
+          },
           "power" : {
             "type" : "integer",
             "format" : "int32"
           },
-          "batteryCapacity" : {
-            "type" : "number",
-            "format" : "double"
+          "sourceFuelTypeId" : {
+            "type" : "string"
+          },
+          "sourceFuelTypeName" : {
+            "type" : "string"
           },
           "sourceTransmissionId" : {
             "type" : "string"
@@ -4576,13 +4576,13 @@
       "VehicleMakesGroupedResponse" : {
         "type" : "object",
         "properties" : {
-          "popular" : {
+          "other" : {
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/VehicleMakeResponse"
             }
           },
-          "other" : {
+          "popular" : {
             "type" : "array",
             "items" : {
               "$ref" : "#/components/schemas/VehicleMakeResponse"
@@ -4597,66 +4597,93 @@
       "MobileCatalogDetailResponse" : {
         "type" : "object",
         "properties" : {
-          "id" : {
-            "type" : "integer",
-            "format" : "int64"
+          "availableByOrder" : {
+            "type" : "boolean"
           },
-          "make" : {
-            "type" : "string"
+          "barterPossible" : {
+            "type" : "boolean"
           },
-          "model" : {
-            "type" : "string"
-          },
-          "year" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "price" : {
-            "type" : "number"
-          },
-          "priceCurrency" : {
-            "type" : "string",
-            "enum" : [ "AZN", "USD", "EUR" ]
-          },
-          "mileage" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "mileageUnit" : {
+          "bodyType" : {
             "type" : "string"
           },
           "color" : {
             "type" : "string"
           },
-          "fuelType" : {
-            "type" : "string"
-          },
-          "transmission" : {
-            "type" : "string"
-          },
           "condition" : {
             "type" : "string"
           },
-          "bodyType" : {
+          "contactName" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "creditAvailable" : {
+            "type" : "boolean"
+          },
+          "customsIncluded" : {
+            "type" : "boolean"
+          },
+          "dealerName" : {
+            "type" : "string"
+          },
+          "dealerOfficialRepresentative" : {
+            "type" : "boolean"
+          },
+          "dealerSlug" : {
+            "type" : "string"
+          },
+          "dealerVerified" : {
+            "type" : "boolean"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "doors" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "drivetrain" : {
             "type" : "string"
           },
           "engineSize" : {
             "type" : "integer",
             "format" : "int32"
           },
+          "extras" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "forParts" : {
+            "type" : "boolean"
+          },
+          "fuelType" : {
+            "type" : "string"
+          },
+          "hasHit" : {
+            "type" : "boolean"
+          },
+          "hasShowroom" : {
+            "type" : "boolean"
+          },
           "horsepower" : {
             "type" : "integer",
             "format" : "int32"
           },
-          "doors" : {
+          "id" : {
             "type" : "integer",
-            "format" : "int32"
+            "format" : "int64"
           },
-          "seats" : {
-            "type" : "integer",
-            "format" : "int32"
+          "isOfficial" : {
+            "type" : "boolean"
           },
-          "drivetrain" : {
+          "location" : {
+            "type" : "string"
+          },
+          "make" : {
             "type" : "string"
           },
           "marketId" : {
@@ -4665,75 +4692,40 @@
           "marketName" : {
             "type" : "string"
           },
-          "extras" : {
+          "media" : {
             "type" : "array",
             "items" : {
-              "type" : "string"
+              "$ref" : "#/components/schemas/MobileCatalogMediaResponse"
             }
           },
-          "hasHit" : {
-            "type" : "boolean"
+          "mileage" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "mileageUnit" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "ownerName" : {
+            "type" : "string"
           },
           "painted" : {
             "type" : "boolean"
           },
-          "forParts" : {
-            "type" : "boolean"
+          "price" : {
+            "type" : "number"
           },
-          "vinVerified" : {
-            "type" : "boolean"
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
           },
-          "availableByOrder" : {
-            "type" : "boolean"
-          },
-          "customsIncluded" : {
-            "type" : "boolean"
-          },
-          "creditAvailable" : {
-            "type" : "boolean"
-          },
-          "barterPossible" : {
-            "type" : "boolean"
-          },
-          "sellerType" : {
-            "type" : "string"
-          },
-          "viewCount" : {
+          "seats" : {
             "type" : "integer",
             "format" : "int32"
           },
-          "createdAt" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "location" : {
-            "type" : "string"
-          },
-          "description" : {
-            "type" : "string"
-          },
-          "dealerName" : {
-            "type" : "string"
-          },
-          "dealerSlug" : {
-            "type" : "string"
-          },
-          "dealerVerified" : {
-            "type" : "boolean"
-          },
-          "dealerOfficialRepresentative" : {
-            "type" : "boolean"
-          },
-          "isOfficial" : {
-            "type" : "boolean"
-          },
-          "hasShowroom" : {
-            "type" : "boolean"
-          },
-          "contactName" : {
-            "type" : "string"
-          },
-          "ownerName" : {
+          "sellerType" : {
             "type" : "string"
           },
           "slug" : {
@@ -4742,40 +4734,48 @@
           "status" : {
             "type" : "string"
           },
-          "media" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/MobileCatalogMediaResponse"
-            }
+          "transmission" : {
+            "type" : "string"
+          },
+          "viewCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "vinVerified" : {
+            "type" : "boolean"
+          },
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
           }
         }
       },
       "MobileCatalogMediaResponse" : {
         "type" : "object",
         "properties" : {
+          "displayOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "height" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
           "id" : {
             "type" : "integer",
             "format" : "int64"
           },
-          "url" : {
-            "type" : "string"
+          "primary" : {
+            "type" : "boolean"
           },
           "type" : {
             "type" : "string",
             "enum" : [ "IMAGE", "VIDEO" ]
           },
-          "primary" : {
-            "type" : "boolean"
-          },
-          "displayOrder" : {
-            "type" : "integer",
-            "format" : "int32"
+          "url" : {
+            "type" : "string"
           },
           "width" : {
-            "type" : "integer",
-            "format" : "int32"
-          },
-          "height" : {
             "type" : "integer",
             "format" : "int32"
           }
@@ -4818,23 +4818,23 @@
       "MobileAppConfigResponse" : {
         "type" : "object",
         "properties" : {
-          "platform" : {
-            "type" : "string"
-          },
-          "minimumSupportedVersion" : {
-            "type" : "string"
-          },
-          "updateRequired" : {
-            "type" : "boolean"
-          },
           "maintenance" : {
             "type" : "boolean"
           },
           "maintenanceMessage" : {
             "type" : "string"
           },
+          "minimumSupportedVersion" : {
+            "type" : "string"
+          },
+          "platform" : {
+            "type" : "string"
+          },
           "storeUrl" : {
             "type" : "string"
+          },
+          "updateRequired" : {
+            "type" : "boolean"
           }
         }
       },
