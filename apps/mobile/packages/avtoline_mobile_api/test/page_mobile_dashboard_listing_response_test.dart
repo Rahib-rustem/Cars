@@ -8,13 +8,13 @@ void main() {
   // TODO add properties to the entity
 
   group(PageMobileDashboardListingResponse, () {
-    // int totalPages
-    test('to test the property `totalPages`', () async {
+    // int totalElements
+    test('to test the property `totalElements`', () async {
       // TODO
     });
 
-    // int totalElements
-    test('to test the property `totalElements`', () async {
+    // int totalPages
+    test('to test the property `totalPages`', () async {
       // TODO
     });
 

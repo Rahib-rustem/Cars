@@ -21,9 +21,9 @@ part 'page_mobile_dashboard_listing_response.g.dart';
 class PageMobileDashboardListingResponse {
   /// Returns a new [PageMobileDashboardListingResponse] instance.
   PageMobileDashboardListingResponse({
-    this.totalPages,
-
     this.totalElements,
+
+    this.totalPages,
 
     this.pageable,
 
@@ -44,11 +44,11 @@ class PageMobileDashboardListingResponse {
     this.empty,
   });
 
-  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
-  final int? totalPages;
-
   @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
   final int? totalElements;
+
+  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
+  final int? totalPages;
 
   @JsonKey(name: r'pageable', required: false, includeIfNull: false)
   final PageableObject? pageable;
@@ -81,8 +81,8 @@ class PageMobileDashboardListingResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PageMobileDashboardListingResponse &&
-          other.totalPages == totalPages &&
           other.totalElements == totalElements &&
+          other.totalPages == totalPages &&
           other.pageable == pageable &&
           other.numberOfElements == numberOfElements &&
           other.first == first &&
@@ -95,8 +95,8 @@ class PageMobileDashboardListingResponse {
 
   @override
   int get hashCode =>
-      totalPages.hashCode +
       totalElements.hashCode +
+      totalPages.hashCode +
       pageable.hashCode +
       numberOfElements.hashCode +
       first.hashCode +
