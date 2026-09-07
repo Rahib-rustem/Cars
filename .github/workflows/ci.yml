@@ -165,8 +165,14 @@ jobs:
     # attempt does a real Gradle build plus emulator boot, so this needs
     # more headroom than the other jobs.
     timeout-minutes: 40
-    needs: changes
-    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.mobile == 'true'
+    # Manual-only, unlike the other 3 mobile jobs: GitHub-hosted runners'
+    # nested-virtualization Android emulator is known-flaky independent
+    # of anything in this repo (istifadəçi: emulator boot timed out on
+    # 2 consecutive attempts, 2026-09-07), and the app isn't shipping
+    # yet, so a real-device smoke test isn't worth the noise on every
+    # mobile change right now. Trigger from Actions → CI → Run workflow
+    # when it's actually worth checking (e.g. nearing a release).
+    if: github.event_name == 'workflow_dispatch'
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
