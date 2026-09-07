@@ -31,104 +31,131 @@ class HomeScreen extends ConsumerWidget {
           if (authed) const _NotificationBell(),
         ],
       ),
+      // A tall phone leaves this screen's own content (headline + one hero
+      // + a handful of tiles) far short of the viewport — top-anchored in
+      // a plain scroll view, that read as a big dead gap under the last
+      // card instead of deliberate breathing room. LayoutBuilder +
+      // minHeight + IntrinsicHeight lets a Spacer push the footer link
+      // down to the bottom of the viewport when there's slack, while
+      // still scrolling normally if content ever grows past it
+      // (istifadəçi: "aşağı hissə boşdur", 2026-09-07).
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Center(
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: AppSizes.contentMaxWidth,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      context.l10n.homeHeadline,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleLarge,
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: IntrinsicHeight(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppSizes.contentMaxWidth,
                     ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      context.l10n.homeDescription,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyLarge,
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    // One hero CTA (the core "browse cars" action) + a grid
-                    // of everything else — a stack of same-weight full-width
-                    // buttons made every action look equally important, when
-                    // one of them clearly isn't (2026-09-05, istifadəçi:
-                    // "grid formada daha cool, daha müasir formada
-                    // düzəldək").
-                    _HeroAction(
-                      icon: Icons.directions_car_rounded,
-                      title: context.l10n.browseListings,
-                      subtitle: context.l10n.homeBrowseHint,
-                      onTap: () => const CatalogRoute().go(context),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    _ActionTileGrid(
-                      key: HomeScreen.actionGridKey,
-                      tiles: [
-                        _ActionTile(
-                          icon: Icons.add_circle_outline,
-                          label: context.l10n.listingCreateTitle,
-                          tone: _ActionTone.amber,
-                          onTap: () =>
-                              const CreateListingRoute().push<void>(context),
-                        ),
-                        _ActionTile(
-                          icon: Icons.storefront_outlined,
-                          label: context.l10n.autoServicesTitle,
-                          tone: _ActionTone.violet,
-                          onTap: () =>
-                              const DealerDirectoryRoute().push<void>(context),
-                        ),
-                        if (authed) ...[
-                          _ActionTile(
-                            icon: Icons.receipt_long_outlined,
-                            label: context.l10n.managedListingsTitle,
-                            tone: _ActionTone.emerald,
-                            onTap: () => const ManagedListingsRoute()
-                                .push<void>(context),
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            context.l10n.homeHeadline,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.titleLarge,
                           ),
-                          _ActionTile(
-                            icon: Icons.person_outline,
-                            label: context.l10n.profileTitle,
-                            tone: _ActionTone.sky,
-                            onTap: () =>
-                                const ProfileRoute().push<void>(context),
+                          const SizedBox(height: AppSpacing.sm),
+                          Text(
+                            context.l10n.homeDescription,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyLarge,
                           ),
-                          _ActionTile(
-                            icon: Icons.settings_outlined,
-                            label: context.l10n.settingsTitle,
-                            tone: _ActionTone.rose,
-                            onTap: () =>
-                                const SettingsRoute().push<void>(context),
+                          const SizedBox(height: AppSpacing.lg),
+                          // One hero CTA (the core "browse cars" action) + a
+                          // grid of everything else — a stack of same-weight
+                          // full-width buttons made every action look
+                          // equally important, when one of them clearly
+                          // isn't (2026-09-05, istifadəçi: "grid formada
+                          // daha cool, daha müasir formada düzəldək").
+                          _HeroAction(
+                            icon: Icons.directions_car_rounded,
+                            title: context.l10n.browseListings,
+                            subtitle: context.l10n.homeBrowseHint,
+                            onTap: () => const CatalogRoute().go(context),
                           ),
-                        ] else if (session.status ==
-                            SessionStatus.restoring) ...[
-                          const _ActionTileSkeleton(),
-                        ] else ...[
-                          _ActionTile(
-                            icon: Icons.login,
-                            label: context.l10n.authSignIn,
-                            tone: _ActionTone.sky,
-                            onTap: () => const OtpRoute().push<void>(context),
+                          const SizedBox(height: AppSpacing.md),
+                          _ActionTileGrid(
+                            key: HomeScreen.actionGridKey,
+                            tiles: [
+                              _ActionTile(
+                                icon: Icons.add_circle_outline,
+                                label: context.l10n.listingCreateTitle,
+                                tone: _ActionTone.amber,
+                                onTap: () => const CreateListingRoute()
+                                    .push<void>(context),
+                              ),
+                              _ActionTile(
+                                icon: Icons.storefront_outlined,
+                                label: context.l10n.autoServicesTitle,
+                                tone: _ActionTone.violet,
+                                onTap: () => const DealerDirectoryRoute()
+                                    .push<void>(context),
+                              ),
+                              if (authed) ...[
+                                _ActionTile(
+                                  icon: Icons.receipt_long_outlined,
+                                  label: context.l10n.managedListingsTitle,
+                                  tone: _ActionTone.emerald,
+                                  onTap: () => const ManagedListingsRoute()
+                                      .push<void>(context),
+                                ),
+                                _ActionTile(
+                                  icon: Icons.person_outline,
+                                  label: context.l10n.profileTitle,
+                                  tone: _ActionTone.sky,
+                                  onTap: () =>
+                                      const ProfileRoute().push<void>(context),
+                                ),
+                                _ActionTile(
+                                  icon: Icons.settings_outlined,
+                                  label: context.l10n.settingsTitle,
+                                  tone: _ActionTone.rose,
+                                  onTap: () => const SettingsRoute()
+                                      .push<void>(context),
+                                ),
+                              ] else if (session.status ==
+                                  SessionStatus.restoring) ...[
+                                const _ActionTileSkeleton(),
+                              ] else ...[
+                                _ActionTile(
+                                  icon: Icons.login,
+                                  label: context.l10n.authSignIn,
+                                  tone: _ActionTone.sky,
+                                  onTap: () =>
+                                      const OtpRoute().push<void>(context),
+                                ),
+                              ],
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          // Only actually stretches on a tall/short-content
+                          // screen — IntrinsicHeight above gives this Column
+                          // real, bounded height to expand into instead of
+                          // the unbounded height a plain scroll view would
+                          // pass down.
+                          const Spacer(),
+                          const SizedBox(height: AppSpacing.md),
+                          Center(
+                            child: TextButton.icon(
+                              onPressed: () =>
+                                  const LegalRoute().push<void>(context),
+                              icon: const Icon(
+                                Icons.privacy_tip_outlined,
+                                size: 18,
+                              ),
+                              label: Text(context.l10n.legalTitle),
+                            ),
                           ),
                         ],
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Center(
-                      child: TextButton.icon(
-                        onPressed: () => const LegalRoute().push<void>(context),
-                        icon: const Icon(Icons.privacy_tip_outlined, size: 18),
-                        label: Text(context.l10n.legalTitle),
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
