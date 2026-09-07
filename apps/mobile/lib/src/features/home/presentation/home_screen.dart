@@ -34,17 +34,23 @@ class HomeScreen extends ConsumerWidget {
       // A tall phone leaves this screen's own content (headline + one hero
       // + a handful of tiles) far short of the viewport — top-anchored in
       // a plain scroll view, that read as a big dead gap under the last
-      // card instead of deliberate breathing room. LayoutBuilder +
-      // minHeight + IntrinsicHeight lets a Spacer push the footer link
-      // down to the bottom of the viewport when there's slack, while
-      // still scrolling normally if content ever grows past it
-      // (istifadəçi: "aşağı hissə boşdur", 2026-09-07).
+      // card instead of deliberate breathing room (istifadəçi: "aşağı
+      // hissə boşdur", 2026-09-07). The scrollable content sits in
+      // Expanded, with the footer link as its own fixed row below —
+      // that gives the scroll view a genuinely bounded viewport (so it
+      // scrolls instead of overflowing on a short screen/test window)
+      // while still pinning the footer to the bottom when content is
+      // short. An earlier LayoutBuilder + minHeight + IntrinsicHeight +
+      // Spacer version looked right on a real tall phone but overflowed
+      // on a small viewport — IntrinsicHeight's height guess for a Column
+      // with a flex child undercounts (Flutter's own docs call this
+      // combination unreliable), which only a genuinely short/small
+      // screen or test window ever exposed.
       body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: IntrinsicHeight(
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(
@@ -116,8 +122,8 @@ class HomeScreen extends ConsumerWidget {
                                   icon: Icons.settings_outlined,
                                   label: context.l10n.settingsTitle,
                                   tone: _ActionTone.rose,
-                                  onTap: () => const SettingsRoute()
-                                      .push<void>(context),
+                                  onTap: () =>
+                                      const SettingsRoute().push<void>(context),
                                 ),
                               ] else if (session.status ==
                                   SessionStatus.restoring) ...[
@@ -133,25 +139,6 @@ class HomeScreen extends ConsumerWidget {
                               ],
                             ],
                           ),
-                          const SizedBox(height: AppSpacing.md),
-                          // Only actually stretches on a tall/short-content
-                          // screen — IntrinsicHeight above gives this Column
-                          // real, bounded height to expand into instead of
-                          // the unbounded height a plain scroll view would
-                          // pass down.
-                          const Spacer(),
-                          const SizedBox(height: AppSpacing.md),
-                          Center(
-                            child: TextButton.icon(
-                              onPressed: () =>
-                                  const LegalRoute().push<void>(context),
-                              icon: const Icon(
-                                Icons.privacy_tip_outlined,
-                                size: 18,
-                              ),
-                              label: Text(context.l10n.legalTitle),
-                            ),
-                          ),
                         ],
                       ),
                     ),
@@ -159,7 +146,15 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             ),
-          ),
+            Center(
+              child: TextButton.icon(
+                onPressed: () => const LegalRoute().push<void>(context),
+                icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+                label: Text(context.l10n.legalTitle),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
         ),
       ),
     );
