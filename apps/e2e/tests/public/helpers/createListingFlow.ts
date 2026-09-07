@@ -127,7 +127,9 @@ export async function fillAndPublishDealerListing(
   await expect(orderToggle).toBeVisible({ timeout: 10000 });
   if (opts.availableByOrder) {
     await orderToggle.check();
-    await page.getByRole('radio', { name: 'Qiymətə daxildir' }).check();
+    // Full label is "Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir" (listing.customs.included) —
+    // match by the trailing word so it doesn't break again if the wording is tweaked.
+    await page.getByRole('radio', { name: /daxildir$/ }).check();
   }
 
   await expect(page.getByText('İrəliləyiş: 5/5')).toBeVisible({ timeout: 60000 });
