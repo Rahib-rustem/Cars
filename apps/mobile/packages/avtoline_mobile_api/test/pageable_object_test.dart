@@ -7,11 +7,6 @@ void main() {
   // TODO add properties to the entity
 
   group(PageableObject, () {
-    // bool unpaged
-    test('to test the property `unpaged`', () async {
-      // TODO
-    });
-
     // bool paged
     test('to test the property `paged`', () async {
       // TODO
@@ -24,6 +19,11 @@ void main() {
 
     // int pageSize
     test('to test the property `pageSize`', () async {
+      // TODO
+    });
+
+    // bool unpaged
+    test('to test the property `unpaged`', () async {
       // TODO
     });
 

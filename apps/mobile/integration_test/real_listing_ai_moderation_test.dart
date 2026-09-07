@@ -6,6 +6,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -83,8 +84,8 @@ void main() {
         ),
       )).data;
       expect(valid?.id, isNotNull);
-      print('QA_VALID_LISTING_ID=${valid!.id}');
-      print('QA_VALID_INITIAL_STATUS=${valid.status?.value}');
+      debugPrint('QA_VALID_LISTING_ID=${valid!.id}');
+      debugPrint('QA_VALID_INITIAL_STATUS=${valid.status?.value}');
 
       final mismatch = (await listings.createListing(
         idempotencyKey: 'qa-mismatch-${DateTime.now().microsecondsSinceEpoch}',
@@ -96,8 +97,8 @@ void main() {
         ),
       )).data;
       expect(mismatch?.id, isNotNull);
-      print('QA_MISMATCH_LISTING_ID=${mismatch!.id}');
-      print('QA_MISMATCH_INITIAL_STATUS=${mismatch.status?.value}');
+      debugPrint('QA_MISMATCH_LISTING_ID=${mismatch!.id}');
+      debugPrint('QA_MISMATCH_INITIAL_STATUS=${mismatch.status?.value}');
 
       final hiddenPhone =
           '+99455${List.generate(7, (_) => Random().nextInt(10)).join()}';
@@ -182,8 +183,8 @@ void main() {
         ),
       )).data;
       expect(hiddenUnrelated?.id, isNotNull);
-      print('QA_NINTH_UNRELATED_LISTING_ID=${hiddenUnrelated!.id}');
-      print(
+      debugPrint('QA_NINTH_UNRELATED_LISTING_ID=${hiddenUnrelated!.id}');
+      debugPrint(
         'QA_NINTH_UNRELATED_INITIAL_STATUS=${hiddenUnrelated.status?.value}',
       );
     },

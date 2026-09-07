@@ -21,9 +21,9 @@ part 'page_dashboard_inquiry_response.g.dart';
 class PageDashboardInquiryResponse {
   /// Returns a new [PageDashboardInquiryResponse] instance.
   PageDashboardInquiryResponse({
-    this.totalPages,
-
     this.totalElements,
+
+    this.totalPages,
 
     this.pageable,
 
@@ -44,11 +44,11 @@ class PageDashboardInquiryResponse {
     this.empty,
   });
 
-  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
-  final int? totalPages;
-
   @JsonKey(name: r'totalElements', required: false, includeIfNull: false)
   final int? totalElements;
+
+  @JsonKey(name: r'totalPages', required: false, includeIfNull: false)
+  final int? totalPages;
 
   @JsonKey(name: r'pageable', required: false, includeIfNull: false)
   final PageableObject? pageable;
@@ -81,8 +81,8 @@ class PageDashboardInquiryResponse {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is PageDashboardInquiryResponse &&
-          other.totalPages == totalPages &&
           other.totalElements == totalElements &&
+          other.totalPages == totalPages &&
           other.pageable == pageable &&
           other.numberOfElements == numberOfElements &&
           other.first == first &&
@@ -95,8 +95,8 @@ class PageDashboardInquiryResponse {
 
   @override
   int get hashCode =>
-      totalPages.hashCode +
       totalElements.hashCode +
+      totalPages.hashCode +
       pageable.hashCode +
       numberOfElements.hashCode +
       first.hashCode +
