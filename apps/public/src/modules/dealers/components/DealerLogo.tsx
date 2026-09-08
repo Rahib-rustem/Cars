@@ -39,7 +39,7 @@ export function DealerLogo({ url, name, className, sizes = '64px' }: DealerLogoP
   if (url) {
     return (
       <div className={cn('relative overflow-hidden bg-white', className)}>
-        <ListingImage src={url} alt={name} fill className="object-contain p-1.5" sizes={sizes} />
+        <ListingImage src={url} alt={name} fill className="object-contain p-[2%]" sizes={sizes} />
       </div>
     );
   }

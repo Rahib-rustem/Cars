@@ -9,7 +9,7 @@ import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkelet
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { serverApiGet } from '@/shared/libs/api/server';
-import { DealerContactCard } from '../components/DealerContactCard';
+import { DealerContactDetails } from '../components/DealerContactDetails';
 import { DealerCoverSlider } from '../components/DealerCoverSlider';
 import { DealerLogo } from '../components/DealerLogo';
 import { DealerListingGrid } from '../components/DealerListingGrid';
@@ -63,6 +63,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
     { label: dealer.companyName, href: withLocale(locale, dealerPath) },
   ];
 
+  const hasMobileContactActions = Boolean(dealer.phone?.trim() || dealer.whatsapp?.replace(/\D/g, ''));
   const coverUrls = resolveCoverUrls(dealer);
   const address = dealer.address?.trim() || null;
   const city = dealer.city?.trim() || null;
@@ -77,7 +78,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
     <>
       <JsonLd data={[dealerSchema(dealer)]} />
 
-      <div className="min-h-dvh bg-gray-50 pb-12">
+      <div className={`min-h-dvh bg-gray-50 ${hasMobileContactActions ? 'pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-12' : 'pb-12'}`}>
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
           {crumbItems.length > 1 ? (
             <Breadcrumbs
@@ -89,9 +90,9 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
             />
           ) : null}
 
-          <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start lg:gap-5">
-            <article className="rounded-xl border border-gray-200 bg-white shadow-sm lg:col-start-1 lg:row-start-1">
-              <div className="relative h-44 overflow-hidden rounded-t-xl bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50 sm:h-56 lg:h-64">
+          <div className="flex flex-col gap-5">
+            <article className="min-w-0 rounded-xl border border-gray-200 bg-white shadow-sm">
+              <div className="relative aspect-video overflow-hidden sm:aspect-auto rounded-t-xl bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50 sm:h-56 lg:h-64">
                 <DealerCoverSlider
                   urls={coverUrls}
                   alt={dealer.companyName}
@@ -103,119 +104,118 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                 />
               </div>
 
-              <div className="relative px-4 sm:px-6 lg:px-8">
-                <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-5">
-                  <DealerLogo
-                    url={dealer.logoUrl}
-                    name={dealer.companyName}
-                    sizes="112px"
-                    className="relative z-10 -mt-12 h-24 w-24 shrink-0 rounded-xl border-[3px] border-white text-3xl shadow-lg sm:-mt-16 sm:h-28 sm:w-28"
-                  />
-                  <div className="min-w-0 flex-1 pt-1 sm:pb-0.5 sm:pt-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-                        {dealer.companyName}
-                      </h1>
-                      {dealer.officialRepresentative ? (
-                        <span
-                          className="inline-flex text-primary-600"
-                          title={t('car.dealer.officialDistributor')}
-                          aria-label={t('car.dealer.officialDistributor')}
-                        >
-                          <VerifiedBadgeIcon size={26} />
-                        </span>
-                      ) : null}
+              <div className="grid min-w-0 gap-6 px-4 pb-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-10 lg:px-8 lg:pb-8">
+                <div className="min-w-0">
+                  <div className="relative">
+                    <div className="relative flex items-start gap-2 sm:items-end sm:gap-5">
+                      <DealerLogo
+                        url={dealer.logoUrl}
+                        name={dealer.companyName}
+                        sizes="112px"
+                        className="relative z-10 -mt-7 h-14 w-14 shrink-0 rounded-lg border-2 border-white text-xl shadow-md sm:-mt-16 sm:h-28 sm:w-28 sm:rounded-xl sm:border-[3px] sm:text-3xl sm:shadow-lg"
+                      />
+                      <div className="min-w-0 flex-1 pt-1 sm:pb-0.5 sm:pt-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h1 className="text-lg font-bold tracking-tight text-gray-900 sm:text-3xl">
+                            {dealer.companyName}
+                          </h1>
+                          {dealer.officialRepresentative ? (
+                            <span
+                              className="inline-flex text-primary-600"
+                              title={t('car.dealer.officialDistributor')}
+                              aria-label={t('car.dealer.officialDistributor')}
+                            >
+                              <VerifiedBadgeIcon size={26} />
+                            </span>
+                          ) : null}
+                        </div>
+                        {dealer.officialRepresentative ? (
+                          <p className="mt-1 text-sm text-gray-500">
+                            {t('car.dealer.officialDistributor')}
+                          </p>
+                        ) : null}
+                        {!dealer.officialRepresentative && dealer.tagline?.trim() ? (
+                          <p className="mt-2 text-sm font-semibold text-gray-900">{dealer.tagline.trim()}</p>
+                        ) : null}
+                      </div>
                     </div>
-                    {dealer.officialRepresentative ? (
-                      <p className="mt-1 text-sm text-gray-500">
-                        {t('car.dealer.officialDistributor')}
-                      </p>
-                    ) : null}
-                    <p className="mt-2 text-sm text-gray-500">
-                      {t('dealer.active.listings', {
-                        count: String(dealer.activeListingCount),
-                      })}
-                      {sinceYear ? ` · ${t('dealer.since', { year: String(sinceYear) })}` : ''}
-                    </p>
+                  </div>
+
+                  <div className="mt-6 space-y-5">
+                    <div className="lg:border-t lg:border-gray-100 lg:pt-5">
+                        <p className="text-sm text-gray-500">
+                          {t('dealer.active.listings', {
+                            count: String(dealer.activeListingCount),
+                          })}
+                          {sinceYear ? ` · ${t('dealer.since', { year: String(sinceYear) })}` : ''}
+                        </p>
+                        {dealer.description ? (
+                          <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-gray-600 sm:text-[15px]">
+                            {dealer.description}
+                          </p>
+                        ) : null}
+                    </div>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {(address || city) && (
+                        <div className="flex items-start gap-3 sm:rounded-lg sm:bg-gray-50 sm:px-3.5 sm:py-3">
+                          <LocationIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
+                          <div className="min-w-0">
+                            <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                              {t('dealer.location')}
+                            </p>
+                            {address && (
+                              <p className="mt-0.5 text-sm font-medium leading-snug text-gray-800">
+                                {address}
+                              </p>
+                            )}
+                            {city && (
+                              <p className={`text-sm text-gray-500 ${address ? 'mt-0.5' : 'mt-0.5 font-medium text-gray-800'}`}>
+                                {city}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {dealer.workingHours && (
+                        <div className="flex items-start gap-3 sm:rounded-lg sm:bg-gray-50 sm:px-3.5 sm:py-3">
+                          <ClockIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
+                          <div className="min-w-0">
+                            <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                              {t('account.workingHours')}
+                            </p>
+                            <p className="mt-0.5 whitespace-pre-wrap text-sm font-medium leading-snug text-gray-800">
+                              {dealer.workingHours}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {services.length > 0 && (
+                        <div className="flex items-start gap-3 sm:rounded-lg sm:bg-gray-50 sm:px-3.5 sm:py-3 sm:col-span-2">
+                          <BadgeCheckIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
+                          <div className="min-w-0">
+                            <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                              {t('dealer.services')}
+                            </p>
+                            <p className="mt-0.5 text-sm font-medium leading-snug text-gray-800">
+                              {services.join(' · ')}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+
                   </div>
                 </div>
-              </div>
-
-              <div className="mt-6 space-y-5 px-4 pb-6 sm:px-6 lg:px-8 lg:pb-8">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {(address || city) && (
-                    <div className="flex items-start gap-3 rounded-lg bg-gray-50 px-3.5 py-3">
-                      <LocationIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
-                      <div className="min-w-0">
-                        <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
-                          {t('dealer.location')}
-                        </p>
-                        {address && (
-                          <p className="mt-0.5 text-sm font-medium leading-snug text-gray-800">
-                            {address}
-                          </p>
-                        )}
-                        {city && (
-                          <p className={`text-sm text-gray-500 ${address ? 'mt-0.5' : 'mt-0.5 font-medium text-gray-800'}`}>
-                            {city}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
-                  {dealer.workingHours && (
-                    <div className="flex items-start gap-3 rounded-lg bg-gray-50 px-3.5 py-3">
-                      <ClockIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
-                      <div className="min-w-0">
-                        <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
-                          {t('account.workingHours')}
-                        </p>
-                        <p className="mt-0.5 whitespace-pre-wrap text-sm font-medium leading-snug text-gray-800">
-                          {dealer.workingHours}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {services.length > 0 && (
-                    <div className="flex items-start gap-3 rounded-lg bg-gray-50 px-3.5 py-3 sm:col-span-2">
-                      <BadgeCheckIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
-                      <div className="min-w-0">
-                        <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
-                          {t('dealer.services')}
-                        </p>
-                        <p className="mt-0.5 text-sm font-medium leading-snug text-gray-800">
-                          {services.join(' · ')}
-                        </p>
-                      </div>
-                    </div>
-                  )}
+                <div className="min-w-0 lg:pt-6">
+                  <DealerContactDetails dealer={dealer} />
                 </div>
-
-                {((!dealer.officialRepresentative && dealer.tagline?.trim()) || dealer.description) && (
-                  <div className="border-t border-gray-100 pt-5">
-                    {!dealer.officialRepresentative && dealer.tagline?.trim() ? (
-                      <p className="text-sm font-semibold text-gray-900">{dealer.tagline.trim()}</p>
-                    ) : (
-                      <h2 className="text-sm font-semibold text-gray-900">{t('dealer.about')}</h2>
-                    )}
-                    {dealer.description ? (
-                      <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-gray-600 sm:text-[15px]">
-                        {dealer.description}
-                      </p>
-                    ) : null}
-                  </div>
-                )}
               </div>
             </article>
 
-            {/* Sticky on desktop across profile + listings; in-flow on mobile between them */}
-            <aside className="z-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start lg:sticky lg:top-24">
-              <DealerContactCard dealer={dealer} />
-            </aside>
-
-            <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 lg:col-start-1 lg:row-start-2 lg:p-6">
+            <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 lg:p-6">
               <div className="mb-5 flex items-center justify-between gap-3 border-b border-gray-100 pb-3">
                 <h2 className="text-lg font-semibold text-gray-900">
                   {t('dealer.listings')}
