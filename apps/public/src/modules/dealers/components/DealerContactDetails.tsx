@@ -52,6 +52,22 @@ export function DealerContactDetails({ dealer }: Props) {
           )}
         </div>
       )}
+      {hasMobileActions && (dealer.contactEmail || dealer.website) && (
+        <div className="space-y-3 lg:hidden">
+          {dealer.contactEmail && (
+            <a href={`mailto:${dealer.contactEmail}`} className="flex min-h-11 items-center gap-3 text-sm text-gray-700 hover:text-primary-700">
+              <MailIcon size={18} className="shrink-0 text-gray-400" />
+              <span className="min-w-0 break-all">{dealer.contactEmail}</span>
+            </a>
+          )}
+          {dealer.website && (
+            <a href={dealer.website.startsWith('http') ? dealer.website : `https://${dealer.website}`} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 text-sm text-primary-700 hover:underline">
+              <GlobeIcon size={18} className="shrink-0" />
+              <span className="min-w-0 break-all">{dealer.website}</span>
+            </a>
+          )}
+        </div>
+      )}
     <section aria-labelledby="dealer-contact-heading" className={hasMobileActions ? "hidden min-w-0 space-y-4 lg:block" : "min-w-0 space-y-4"}>
       <h2 id="dealer-contact-heading" className="text-sm font-semibold text-gray-900">
         {t('dealer.contact')}

@@ -75,12 +75,12 @@ export async function DealerCard({ dealer }: Props) {
 
           <div className="h-12 min-w-0 shrink-0">
             {dealer.description && (
-              <p className="line-clamp-3 text-[10.5px] italic leading-4 text-gray-600 sm:text-xs sm:leading-4">{dealer.description}</p>
+              <p className="line-clamp-3 text-xs leading-4 text-gray-600">{dealer.description}</p>
             )}
           </div>
           <div className="h-8 min-w-0 shrink-0">
             {location && (
-              <p className="flex items-start gap-1 text-[11px] font-medium leading-4 text-gray-500 sm:text-xs sm:leading-4">
+              <p className="flex items-start gap-1 text-xs font-medium leading-4 text-gray-600">
                 <LocationIcon size={13} className="mt-0.5 shrink-0 text-gray-400" />
                 <span className="min-w-0 line-clamp-2">{location}</span>
               </p>
@@ -95,7 +95,7 @@ export async function DealerCard({ dealer }: Props) {
 
           <div className="mt-auto flex items-center justify-between gap-1 border-t border-gray-100 pt-2 text-[10px] sm:pt-3.5 sm:text-xs">
             <span className="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 font-semibold text-gray-700">
-              <span className="sm:hidden">{dealer.activeListingCount}</span>
+              <span className="sm:hidden">{t('dealer.listings.short', { count: String(dealer.activeListingCount) })}</span>
               <span className="hidden sm:inline">{t('dealer.active.listings', { count: String(dealer.activeListingCount) })}</span>
             </span>
             <span className="inline-flex items-center gap-1 font-semibold text-primary-700">

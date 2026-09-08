@@ -157,7 +157,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
                       {(address || city) && (
-                        <div className="flex items-start gap-3 sm:rounded-lg sm:bg-gray-50 sm:px-3.5 sm:py-3">
+                        <div className="flex items-start gap-3">
                           <LocationIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
                           <div className="min-w-0">
                             <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
@@ -173,12 +173,20 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                                 {city}
                               </p>
                             )}
+                            <a
+                              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([address, city, 'Azərbaycan'].filter(Boolean).join(', '))}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-1 inline-flex min-h-9 items-center text-xs font-semibold text-primary-700 hover:underline"
+                            >
+                              {t('dealer.openMap')}
+                            </a>
                           </div>
                         </div>
                       )}
 
                       {dealer.workingHours && (
-                        <div className="flex items-start gap-3 sm:rounded-lg sm:bg-gray-50 sm:px-3.5 sm:py-3">
+                        <div className="flex items-start gap-3">
                           <ClockIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
                           <div className="min-w-0">
                             <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
@@ -192,14 +200,16 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
                       )}
 
                       {services.length > 0 && (
-                        <div className="flex items-start gap-3 sm:rounded-lg sm:bg-gray-50 sm:px-3.5 sm:py-3 sm:col-span-2">
+                        <div className="flex items-start gap-3 sm:col-span-2">
                           <BadgeCheckIcon size={18} className="mt-0.5 shrink-0 text-primary-500" />
                           <div className="min-w-0">
                             <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
                               {t('dealer.services')}
                             </p>
-                            <p className="mt-0.5 text-sm font-medium leading-snug text-gray-800">
-                              {services.join(' · ')}
+                            <p className="mt-2 flex flex-wrap gap-2">
+                              {services.map((service) => (
+                                <span key={service} className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">{service}</span>
+                              ))}
                             </p>
                           </div>
                         </div>
