@@ -27,13 +27,11 @@ function renderBanner() {
 }
 
 describe('AutoServicesBanner', () => {
-  it('leads with the concrete Avtosalon offer, notes the other categories as "coming soon", and a "create showroom" CTA for a guest', () => {
+  it('leads with the concrete Avtosalon offer and a "create showroom" CTA for a guest', () => {
     authState.user = null;
     renderBanner();
 
     expect(screen.getByText(az['autoServices.banner.title'])).toBeInTheDocument();
-    expect(screen.getByText(az['autoServices.banner.desc'])).toBeInTheDocument();
-    expect(screen.getByText(az['autoServices.banner.soon'])).toBeInTheDocument();
 
     const cta = screen.getByRole('link', { name: new RegExp(az['autoServices.banner.cta']) });
     expect(cta).toHaveAttribute('href', '/avtosalonlar/qosul');

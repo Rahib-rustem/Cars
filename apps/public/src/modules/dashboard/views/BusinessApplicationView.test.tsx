@@ -63,7 +63,7 @@ describe('BusinessApplicationView', () => {
     getBusinessApplication.mockResolvedValue(null);
   });
 
-  it('renders a sectioned form: static Avtosalon type (no dropdown, no "coming soon" line), '
+  it('renders a sectioned form: static Avtosalon type (no dropdown), '
     + 'no personal-mobile field, and the Distributor checkbox near the top', async () => {
     renderView();
 
@@ -71,7 +71,6 @@ describe('BusinessApplicationView', () => {
     expect(screen.getByText(az['business.section.applicant'])).toBeInTheDocument();
     expect(screen.getByText(az['business.section.business'])).toBeInTheDocument();
     expect(screen.getByText(az['business.type.showroom'])).toBeInTheDocument();
-    expect(screen.queryByText(az['autoServices.banner.soon'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['business.publish.guestHint'])).not.toBeInTheDocument();
     // The applicant's personal number is no longer a form field.
     expect(screen.queryByLabelText(az['business.mobile'], { exact: false })).not.toBeInTheDocument();

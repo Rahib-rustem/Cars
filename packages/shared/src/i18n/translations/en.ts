@@ -288,8 +288,6 @@ const en: TranslationDictionary = {
   'autoServices.title': 'Auto services',
   'autoServices.subtitle': 'Showrooms, services and stores in one place',
   'autoServices.banner.title': 'Open your showroom on Avtoline',
-  'autoServices.banner.desc': 'A free showroom page: all your stock in one place, in front of thousands of buyers every day.',
-  'autoServices.banner.soon': 'Store, service and rental — coming soon',
   'autoServices.banner.cta': 'Create showroom',
   'autoServices.cta.status': 'Application status',
   'autoServices.cta.dashboard': 'Go to dashboard',

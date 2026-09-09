@@ -296,8 +296,6 @@ const az = {
   'autoServices.title': 'Avto xidmətlər',
   'autoServices.subtitle': 'Avtosalonlar, servislər və mağazalar bir arada',
   'autoServices.banner.title': 'Avtosalonunuzu Avtoline-da açın',
-  'autoServices.banner.desc': 'Pulsuz avtosalon səhifəsi: bütün stok elanlarınız bir yerdə, hər gün minlərlə alıcının qarşısında.',
-  'autoServices.banner.soon': 'Mağaza, servis və icarə — tezliklə',
   'autoServices.banner.cta': 'Avtosalon yarat',
   'autoServices.cta.status': 'Müraciətin vəziyyəti',
   'autoServices.cta.dashboard': 'İdarəetmə panelinə keç',

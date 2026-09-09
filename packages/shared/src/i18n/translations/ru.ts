@@ -273,8 +273,6 @@ const ru: TranslationDictionary = {
   'autoServices.title': 'Авто услуги',
   'autoServices.subtitle': 'Автосалоны, сервисы и магазины в одном месте',
   'autoServices.banner.title': 'Откройте автосалон на Avtoline',
-  'autoServices.banner.desc': 'Бесплатная страница автосалона: весь ваш сток в одном месте, каждый день перед тысячами покупателей.',
-  'autoServices.banner.soon': 'Магазин, сервис и аренда — скоро',
   'autoServices.banner.cta': 'Создать автосалон',
   'autoServices.cta.status': 'Статус заявки',
   'autoServices.cta.dashboard': 'В панель управления',
