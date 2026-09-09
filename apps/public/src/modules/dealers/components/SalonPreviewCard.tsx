@@ -25,7 +25,7 @@ export function SalonPreviewCard({ data }: { data: SalonPreviewData }) {
 
   return (
     <article className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-      <div className="relative h-44 bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50 sm:h-56 lg:h-64">
+      <div className="relative aspect-[2020/646] bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50">
         <DealerCoverSlider
           urls={coverUrls}
           alt={companyName ?? ''}

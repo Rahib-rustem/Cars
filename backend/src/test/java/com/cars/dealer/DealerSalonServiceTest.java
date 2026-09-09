@@ -65,12 +65,35 @@ class DealerSalonServiceTest {
         return user;
     }
 
+    @Test
+    void newExternalCoverCannotBypassUploadValidation() {
+        User user = newDealerUser("external-cover");
+        SalonProfileRequest request = completeRequest();
+        request.setCoverPhotoUrls(List.of("https://example.com/unvalidated.png"));
+        assertThrows(ApiException.class, () -> dealerSalonService.saveDraft(user.getId(), request));
+        assertThrows(ApiException.class, () -> dealerSalonService.submit(user.getId(), request));
+    }
+
+    @Test
+    void existingImportedCoverIsPreservedWhenEditingProfile() {
+        User user = newDealerUser("legacy-cover");
+        Dealer dealer = dealerRepository.findByUserId(user.getId()).orElseThrow();
+        String legacy = "https://legacy.example/imported.png";
+        dealer.setCoverPhotoUrl(legacy);
+        dealer.setCoverPhotoUrls(List.of(legacy));
+        dealerRepository.save(dealer);
+        SalonProfileRequest request = completeRequest();
+        request.setCoverPhotoUrls(List.of(legacy));
+        dealerSalonService.saveDraft(user.getId(), request);
+        assertEquals(List.of(legacy), dealerRepository.findByUserId(user.getId()).orElseThrow().getPendingProfile().getCoverPhotoUrls());
+    }
+
     private SalonProfileRequest completeRequest() {
         SalonProfileRequest request = new SalonProfileRequest();
         request.setCompanyName("Complete Salon");
         request.setDescription("A fully described salon.");
         request.setLogoUrl("https://example.com/logo.png");
-        request.setCoverPhotoUrls(List.of("https://example.com/cover.png"));
+        request.setCoverPhotoUrls(List.of());
         request.setAddresses(List.of("Nizami 1"));
         request.setCity("Baku");
         request.setWorkingHours("09:00 - 18:00");

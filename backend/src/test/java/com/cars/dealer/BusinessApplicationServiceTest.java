@@ -41,6 +41,15 @@ class BusinessApplicationServiceTest {
     @Autowired private DealerVerificationRepository verificationRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
 
+    @org.springframework.beans.factory.annotation.Value("${app.media.local.storage-path:./data/uploads}") private String mediaPath;
+    @org.springframework.beans.factory.annotation.Value("${app.media.local.public-url:http://localhost:8080/media/files}") private String mediaUrl;
+    private String testCover(Long userId) throws Exception {
+        var target = java.nio.file.Path.of(mediaPath, userId.toString(), "photos", "cover.png");
+        java.nio.file.Files.createDirectories(target.getParent());
+        javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(1010,323,java.awt.image.BufferedImage.TYPE_INT_RGB), "png", target.toFile());
+        return mediaUrl + "/" + userId + "/photos/cover.png";
+    }
+
     private final List<Long> createdUserIds = new ArrayList<>();
     /** Unique per test method (JUnit PER_METHOD lifecycle) — the company name is now globally
      *  unique, so a hard-coded literal would trip DEALER_COMPANY_NAME_TAKEN across tests. */
@@ -55,6 +64,10 @@ class BusinessApplicationServiceTest {
             jdbcTemplate.update("DELETE FROM dealers WHERE user_id = ?", userId);
             jdbcTemplate.update("DELETE FROM notifications WHERE user_id = ?", userId);
             jdbcTemplate.update("DELETE FROM users WHERE id = ?", userId);
+        }
+        for (Long userId : createdUserIds) {
+            try { java.nio.file.Files.deleteIfExists(java.nio.file.Path.of(mediaPath, userId.toString(), "photos", "cover.png")); }
+            catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
         }
         createdUserIds.clear();
     }
@@ -115,16 +128,17 @@ class BusinessApplicationServiceTest {
     }
 
     @Test
-    void submit_persistsFullSalonProfile_andApproveSeedsItOntoTheDealer() {
+    void submit_persistsFullSalonProfile_andApproveSeedsItOntoTheDealer() throws Exception {
         User buyer = newBuyer("fullprofile");
         User admin = newAdmin("a-full");
+        String cover = testCover(buyer.getId());
         BusinessApplicationRequest request = new BusinessApplicationRequest(
                 null, null, null, "Rəşad Məmmədov",
                 co, "1112223", null, "https://fullsalon.az", "Xarici avtomobil idxalı",
                 "Bakıda premium avtomobil salonu.",
                 List.of(), List.of(), false, "+994501234567",
                 "+994122223344", List.of("Nizami küç. 10", "Nizami küç. 12"), "Bakı", "B.e - Şənbə: 10:00 - 19:00",
-                "https://cdn/logo.png", List.of("https://cdn/cover.jpg", "https://cdn/cover2.jpg"),
+                "https://cdn/logo.png", List.of(cover),
                 true, false, true, true, "salon@prime.az");
 
         BusinessApplicationResponse submitted = businessApplicationService.submit(buyer.getId(), request);
@@ -134,7 +148,7 @@ class BusinessApplicationServiceTest {
         assertEquals("Bakı", submitted.city());
         assertEquals("B.e - Şənbə: 10:00 - 19:00", submitted.workingHours());
         assertEquals("https://cdn/logo.png", submitted.logoUrl());
-        assertEquals(List.of("https://cdn/cover.jpg", "https://cdn/cover2.jpg"), submitted.coverPhotoUrls());
+        assertEquals(List.of(cover), submitted.coverPhotoUrls());
         assertTrue(submitted.offersFinancing());
         assertFalse(submitted.offersTradeIn());
         assertTrue(submitted.offersWarranty());
@@ -149,8 +163,8 @@ class BusinessApplicationServiceTest {
         assertEquals("Bakı", dealer.getCity());
         assertEquals("B.e - Şənbə: 10:00 - 19:00", dealer.getWorkingHours());
         assertEquals("https://cdn/logo.png", dealer.getLogoUrl());
-        assertEquals(List.of("https://cdn/cover.jpg", "https://cdn/cover2.jpg"), dealer.getCoverPhotoUrls());
-        assertEquals("https://cdn/cover.jpg", dealer.getCoverPhotoUrl(), "primary cover mirrors the first list entry");
+        assertEquals(List.of(cover), dealer.getCoverPhotoUrls());
+        assertEquals(cover, dealer.getCoverPhotoUrl(), "primary cover mirrors the first list entry");
         assertEquals(Boolean.TRUE, dealer.getOffersFinancing());
         assertEquals(Boolean.FALSE, dealer.getOffersTradeIn());
         assertEquals(Boolean.TRUE, dealer.getOffersWarranty());

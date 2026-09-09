@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { Button } from '@/design-system';
 import { BuildingIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -22,31 +21,14 @@ export function AutoServicesBanner() {
     : { label: t('autoServices.banner.cta'), href: '/avtosalonlar/qosul' };
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-gray-900 text-white">
-      <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div className="flex gap-4">
-          <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 sm:flex">
-            <BuildingIcon size={22} className="text-white" />
-          </span>
-          <div className="min-w-0 space-y-2">
-            <p className="text-base font-bold sm:text-lg">{t('autoServices.banner.title')}</p>
-            <p className="max-w-prose text-sm leading-relaxed text-white/80">
-              {t('autoServices.banner.desc')}
-            </p>
-            <p className="flex items-center gap-1.5 text-xs text-white/50">
-              <span className="inline-block h-1 w-1 rounded-full bg-white/40" aria-hidden />
-              {t('autoServices.banner.soon')}
-            </p>
-          </div>
-        </div>
-        <Button
-          asChild
-          size="lg"
-          className="shrink-0 self-start bg-white font-semibold text-gray-900 hover:bg-white/90 sm:self-center"
-        >
-          <Link href={cta.href}>{cta.label} →</Link>
-        </Button>
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-primary-100 bg-primary-50/50 px-4 py-3">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <BuildingIcon size={18} className="shrink-0 text-primary-600" />
+        <p className="text-sm font-medium text-gray-800">{t('autoServices.banner.title')}</p>
       </div>
+      <Link href={cta.href} className="inline-flex min-h-9 items-center gap-1 rounded-md text-sm font-semibold text-primary-700 hover:text-primary-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600">
+        {cta.label}<span aria-hidden> →</span>
+      </Link>
     </div>
   );
 }

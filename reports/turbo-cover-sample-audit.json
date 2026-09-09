@@ -1,0 +1,1569 @@
+{
+  "checkedAt": "2026-09-09T07:17:50.383Z",
+  "selection": "50 evenly spaced entries from current 286-entry directory; convenience sample, not random",
+  "directoryCount": 286,
+  "salons": [
+    {
+      "page": "https://turbo.az/avtosalonlar/skoda-azerbaijan",
+      "name": "Skoda Azerbaijan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMDMvMTcvNDkvMTEvZWEzMGQyZGUtMGNiMy00NTI3LTgwMmItMGI4NGYzMDUyMTJkLzc3NzU5XzZSNHNubHR5N3pFanZ4TVE1YmpMOGcucG5nIl1d?sha=a1387b91084aed2d",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMjIvMTYvNDQvNDkvZjYxMmI5OTMtZmM3OS00ZDUzLTk1OTctNjFjNGY3NDE5NzZmLzcyNzU0X0diV3M5NjhYd2I1b0drVWJ3c2JmN3cucG5nIl1d?sha=97c878215f64be17",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMjIvMTYvNDQvNTAvNGI3Njc1ZGMtYWU0Ni00MjcwLTgxZGUtMjgzOWZmZDRjZTc0Lzc2OTBfdXJXQ1U5RTVaZzFvY1FDa0p0SDZwUS5wbmciXV0?sha=d95e0bb9de7a75ee"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/gac-azerbaijan",
+      "name": "GAC Azərbaycan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDYvMTEvMTUvNTAvMzMvMDUzNjhjMWMtZWRjNy00MGU1LTkzMWItYzMzMDVhZGVkMTgwLzY1NjQzX3RqVEFjTkIyZFg0TTFSemY4Tm9Oc2cucG5nIl1d?sha=63875aec01a15e1b",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDYvMTAvNTgvNTQvNGFjZjNhZTQtYzNkYS00MzNjLTgxMzQtMzg5YTcxMjQwYzY2LzE0MjM0X2c1cWE1RkFpVllETzNwWVZwQWNWeWcucG5nIl1d?sha=c5c65567043be3fc",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDYvMTAvNTgvNTMvNmZjOTI5NTQtNmI1ZS00YzUwLWE0YWYtZGJjMTRhZGMzZjIzLzE0MjAwXzVFWmpiWEZEWkFyNTlHeDRnZ19IY2cucG5nIl1d?sha=d916dfc52f9044e0",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTUvMTQvMzYvNTQvNjg4YjFmZjctODFjZC00ZDk5LTliNTMtOTI0NDYwZjhlOGQ1LzEyNTU0X1N6SlVtenJ5MVVZQVpNVnNMNmFVS1EucG5nIl1d?sha=39d25b18b1f0488f"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-155-cars",
+      "name": "155 Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjQvMDYvMDUvMTAvMDYvMTkvNTgwZTJjM2MtOTUwNS00OGRjLTgxOTEtYWUyMmM4YmFjNTRmL2Nvdi5qcGciXV0?sha=11b713a984b6d8c2"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-auto-city-xirdalan",
+      "name": "Auto City Xırdalan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjIvMDYvMjEvMTUvNTAvNTAvZWMzODU4YWEtNDZjOC00ZTk2LWIwZTItN2FiMTk2NWRhODYyL2NvdmVyZS5wbmciXV0?sha=d1e6a6ed126153c8"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-crown-avto",
+      "name": "Crown Avto",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMjgvMTQvMjYvNTUvZDQ2NTIwMmUtOTJiMy00Y2RhLWI4OTMtYmY4NTFjMTY5YjIxLzIwNzI5X1dJSUpaM3NnaUV3RnUxQlpWd1hwb0EucG5nIl1d?sha=aa5a6bfb4688acfe"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-900",
+      "name": "Avtosalon \"900\"",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMTcvMTAvMDIvMTMvMDUvMzUvODcvY292ZXIuanBnIl1d?sha=6e5bcae7c83effb0"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-777cars",
+      "name": "777 Cars Sumqayıt",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDEvMjMvMTcvNTAvNDEvNGNhODhiNWUtOWUzOS00NTg4LTliMTUtZGI4YThkNjYxMmQ5LzE0MjMwX1JEcW1maGkzd2VmQy1tWWdROTlPbHcucG5nIl1d?sha=ede0a455fe68ad03"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-vv-cars",
+      "name": "VV Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjIvMDMvMDQvMTEvMTgvMzYvYzBmYmEyYTUtOTVhMi00Mzg3LWIzNWItMTVjYmNlZDM5NWY1L3Z2Y292ZXIucG5nIl1d?sha=99eb8c85d3991f56"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-stock-cars",
+      "name": "Stock Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjMvMTEvMTYvMTIvNTAvMDkvZmM0Yzg2MzQtMDg5Zi00YTA4LWI5NmQtNDA0MzRhODliZmNlLzQ4LWF5YWTJmWsta3JlZGl0LnBuZyJdXQ?sha=06af819677685d0b"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/dx-motors-guneshli",
+      "name": "DX Motors Günəşli",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDYvMDIvMTYvMDcvMTcvODk2ZDJlODUtMmZmYS00MmY0LWFjMjMtZmNhYjhlMzEzYmIwLzc3MTczX01jV0tvQnFzNGdzMnN5R05CcVJWNGcucG5nIl1d?sha=37fc7c92f829e089"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/nissan-azerbaijan",
+      "name": "Nissan Azərbaycan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDcvMTYvMjkvNDYvZmNkYTIyY2ItZjExMS00N2Q4LWE5MmItYWE5MmI2MTlkN2VlLzYzNzk4X3FERkhjekVqWmRuVFJlLVRwek5MQ3cuanBnIl1d?sha=16e5c392f6632301",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjAvMDkvNDUvMDYvNjQwOGE5NTQtZGM1Ny00NmFmLTg4ODYtMWEyM2E4NTc0ZWVlLzUzMjAzX2dTcnBoaUNPdVJKUWJBVHFvNVhLancucG5nIl1d?sha=d3ef4ab6ec077658",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjAvMDkvNDUvMDYvYjZiN2NlZTgtMWU4YS00ZmQ5LTk3MTQtMTlmNjdhMWMwNmIxLzUzMTk4X3BPY3p6c2VSSzkyTXJVVWNfOU9MRWcucG5nIl1d?sha=079aae9e84f0ae07",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjMvMTEvMjMvMzIvYzhlZWQyNGQtNjkyMC00NTU4LWJhMGQtYjQwMGU1YjBiZDYwLzMwNDg0X3JGM3JmTktTVXFYWEN0b25yQS1fU2cucG5nIl1d?sha=8ef76687b7634530",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTEvMTUvMjIvNTUvM2QwMWIyOTgtNDAxYS00YTQzLTljYzEtMTQ5OGYyYzk1MGZjLzI5NDQzX2pQbFZ1bHdRZkR6X0tNMm5vTlFod2cucG5nIl1d?sha=375804174063ad76"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/ge-motors",
+      "name": "GE Motors",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTIvMDUvMTEvMzAvMjMvYzhmOWI5MTAtYzlmYS00OGU1LWFmMmUtYjE4ZmJlMWU0ZDE1Lzc0ODhfUkh3eC1OTFR2bTJVcWdJZkxablNLUS5wbmciXV0?sha=ffe2817a819289b6",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTIvMDUvMTEvMzAvMjMvZmZjOTI2YWEtN2Q4NS00MGNlLWFmN2UtMjE2MThiZTlmNmZkLzY3NDQxXzBoaGlvSmtQdTB0VzgyLUNrQ1I3cXcucG5nIl1d?sha=fb5841899b25797c",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTIvMDUvMTEvMzAvMjMvZDY0YWY2NjItZmViZi00N2Y1LTliMjYtMzllMGRiNjIxYzY5LzU5NzcyX3RmNHg4S1FnYUxCRzNEZlhHMDQ1dUEucG5nIl1d?sha=e559bbe5f1d98860"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-em-cars",
+      "name": "EM Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjQvMDUvMzEvMTQvNDQvMDUvNTEwNmZiMGItZGYyYy00NzdmLTk2YmYtNGIzYTliNDExMDAwL2NvdmVyLmpwZyJdXQ?sha=c4493e13224007fd"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-sun-cars",
+      "name": "Sun Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMDcvMTcvNDcvMDYvMGYyOGQ5OTAtNTdhYy00M2VjLTk5ZDQtNjYxMmJhNDE3NGQ4Lzk2MTlfTllrakxCQkMzQVRXOVNkRmRrcTYwQS5wbmciXV0?sha=019d04ead8ee569c",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMDcvMTAvMTEvMTYvZGIzYmJlZWUtNTIwYi00ZjA3LWJmMGQtZjNjNmM1NDE4Y2U0LzkwNjE4X0pFUEU5YWp4Q3ZXTkpzT0VjeFlackEucG5nIl1d?sha=9a5553fae9e35f59",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMDcvMTAvMTEvMTUvMWI5NTE4YjMtMzYzMy00YjY5LTlmZGItMDI0MGM4MmFiYWMxLzcwMTEzX1Q4bVVaVVBEVnZPZ1NjbXhrenBzZ3cucG5nIl1d?sha=7c8cbd7bd618c1e8"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/soueast-azerbaijan",
+      "name": "Soueast Azərbaycan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMDMvMTEvMjAvMzgvNjFkMTY0YzYtOWJlNC00M2Q3LTk1ZmMtMmUyZTY4ZWM1ODU0LzY0NDI5X1djODRnaWxzV1daTnpGYTRldEx6OWcucG5nIl1d?sha=38f162bd707a323e",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjQvMTgvMDQvMzMvZWE4Yzk0N2UtMDZkMS00YTZlLWI4N2UtZDM5OTcxYjU4MzY0LzgwMzEyX0pBZlVTa3NMUEhDdkQwWnAxRzRvWUEucG5nIl1d?sha=00213bac8c3b698a",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMDMvMTEvMjAvMzgvNzg2NTY4OTItZDBkMy00MDE5LTllZWQtMzAzYjExMzUwZjRjLzY0NDk2X25oY2ltTUdqZlAyUm5ybHNvZmZBTFEucG5nIl1d?sha=43e1d162b5e18894",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMDMvMTEvMjAvMzgvYTk2NDBjYzItZGMyYy00NWNkLWFjNTQtZDZiMjQxMGFlMTU3LzY0NDYzX1BLLUI2MEtCUlBIOE1xZUl5dkhTdEEucG5nIl1d?sha=c721eaa22216d9c2",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjQvMTgvMDQvMzMvMTlkYWYwMzgtN2FkYi00YWJkLTg5MWQtZjZmNTYyMTY3NTc4LzI0MTg0XzFUTVB4YWNDajZCWUx6SUNrUUJQYUEucG5nIl1d?sha=5a9347d9fda520d1"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-full-cars",
+      "name": "Full Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMTgvMDcvMDQvMTAvNTQvMjcvNmI1YTljOWUtZGI5Ni00NjgxLTg0NTItOTFiMjU3MGEwMjNkLzExMS5qcGciXV0?sha=92f43ac7f1a8266e"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/ducati-baku",
+      "name": "Ducati Baku",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvMTM1MjIzMmItZjgyNC00NDU1LWFiMWYtMDM5NGY2ZTlkNTY1LzU3NjIxX0NvUTF0YzNKczFvdFFJYWJ2V3gtUmcucG5nIl1d?sha=71bedf9201364fdc",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvMGI1YTRiZDAtMTdhYS00M2E4LWJiYWUtNTY5ZjM5MDE5MjcxLzc3NzcwX0RDTGcyOFVPM2RJOHVsMHltLS1BZGcucG5nIl1d?sha=f27ac4b539ba92bc",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvM2M1NGE3MTctZWRiMS00ZjRkLWExYTAtMjA0OWNjNmQ0ZGRiLzc3NzMzX0VvRDk0LWE2WU5jUFpEbHB2NUx6TWcucG5nIl1d?sha=f0f7c7f403d23102",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvMTYyNTM1MTUtYmQzYi00N2Y2LTgyMTktYmIzZjgxNmVjZmE1LzIwOTg0X0dfZkhIRWlNRGJnbjJCVXZXemlTelEucG5nIl1d?sha=172b1402358db53a",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvMjQzYjExNTctNjIwNy00ZDhiLWI5MjYtYTU5YWNlZjEwOTRmLzc3NzYxX0pHdG5ET0RxZVJnWlpXYWF5SDctYlEucG5nIl1d?sha=09bc4a3cbc2838ef"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/hyundai-babek",
+      "name": "Hyundai Babək Diler",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTIvMTgvMTUvNTYvZWIzZDVmZTUtN2Y3OS00ZDZlLTlhZDEtODA2Yjk3NzlmNDVlLzc3OTgxXzd3eks0XzNycENRUWdHMnJSdXpqeHcucG5nIl1d?sha=6508660e7be645d5",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDMvMTAvMDAvMjkvMmM5N2UyZGYtYjI2NS00NzgwLWE5ODEtMjliYzVjOWE5NjI5LzI0NzU3X0Y1My05bUNSZlRFaGh3M0tVSThHa1EucG5nIl1d?sha=4ddb05f398eeea0c",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDYvMTQvMjQvMjEvN2I3ZjIwOTQtYzA3Yi00NTNiLWIzOTAtYWYzMjhjNGNhMWE0LzM5NjdfRWxhNVByWEZmVGRjQTMxdkcyNmxPQS5wbmciXV0?sha=f115cd9bc13120d1",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDgvMjgvMTQvMzgvMzQvMjNkOWU2M2MtYjM1YS00YzdlLThkNTMtYmQ4ZTMyZjMwZjEzLzkyMzEzX3dMYnd5SkdKaTc1WDFMaWtRR1JKd2cucG5nIl1d?sha=007df19d48f46878"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/baic-azerbaijan",
+      "name": "BAIC Azərbaycan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDYvMzAvMTkvMDQvMjcvYzkxNTljM2EtMzAwOS00YWYxLTlmYzctOTgxNmE5NzY1NjZjLzQwNDgwXzNJS3dnX1F5RWc5dklLOEJCblNOdkEucG5nIl1d?sha=a88190bb964069e1",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTEvMjYvMTMvMDUvMjMvYjlkMjljM2QtNTBkNS00OWIyLTgwZGQtM2VmYzFmNTc2NmJmLzg5MDY4X0NmRmJIanJPRzVUSjBoY1VuR2JTZncucG5nIl1d?sha=3ccb5df97472f6b2",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTIvMDIvMTUvMTYvMTUvMzA0ZDMzYTItNWE3NC00MGQxLTkxMGMtOThmM2ZkZGFjMjRmLzk1MjgyX0hMNXQyWHE4bnhVQVpXQWpIeTZHX1EucG5nIl1d?sha=9b4f592ac310ede0"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-pro-cars",
+      "name": "Pro Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTcvMTQvMTAvMzIvMTMyNGZhNDMtMTU5NC00N2ZmLTlkYTItMzY0YTk2OWM0ZDRkLzIyODA0X1lYWnNBQVNSTWFfVHI1a1EtZUJvLXcucG5nIl1d?sha=e73b23541968a845",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTcvMTQvMTAvMzIvMTA4OTkxN2ItYTBiMy00YThjLTg1MDAtZmRlMjhkNjUxZGU4Lzc1NDMwX2RmbGxiZjlkVGhaRGJfOHpVa3ZNMFEucG5nIl1d?sha=c464b6cb223175a1"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-turbo-cars",
+      "name": "Turbo Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDEvMzEvMTAvNDgvMTEvOWUxYWY0MjctZGRiZS00NzQ2LTgyNDYtYzUzNWU3OTFkMGI1LzE1MjQ3X2VSdXo0RG81cFMwZzNTWTZqRjZSWmcucG5nIl1d?sha=0f75df5ac345fde8"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/nissan-salamzade",
+      "name": "Nissan Azərbaycan - Salamzadə küç. ",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDcvMTYvMjkvMzgvZjgwZmZkYTgtYjAwNy00NDE5LWJlYWItZDg1ZmUwNTU4M2U4LzYzNzgyX0FBR3MwVWFEaFYwNVF4V2dvWnREOFEuanBnIl1d?sha=96e47004583bc49d",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjAvMDkvNDQvNTgvZDQzZGJlNTAtNzIzMS00ZGUyLWE3MDgtNzczNDM2OTU3OTIxLzM1MDc2X2ppWXlmMEU5YkVtdFhyNWJmdExyd0EucG5nIl1d?sha=6d53b3fb591d3924",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjAvMDkvNDQvNTcvZWU3Y2YwZTgtNDhiZi00YjcxLWE3Y2EtNzM4NTFhMTU1Njc4LzUzMTg1X0lzdmRidDlEYU16MzdoVWl5bkJLZVEucG5nIl1d?sha=682bb14900d049ce",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjMvMTEvMjMvMTQvZjk5ZmJiZWQtNDhlMi00ZTYzLTlhZTktY2YwZTNhNTcyZTRiLzUyMTA0X0hGOEZfYTg4R2x0WWpIUzVfOXlEUGcucG5nIl1d?sha=ed605360eb27a899",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTEvMTUvMjIvNDIvMmQ4ZmI5NzktNDg3MS00YThjLWE1MjItN2NmYjY1YmJmZTkwLzE0MTU4X2pyQ3d2UGMwUnFZZVpsRjVpSDFHZXcucG5nIl1d?sha=e09802e8f2811130"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-008",
+      "name": "Avtosalon \"008\"",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjEvMTAvMDYvMTcvNDkvMDEvMjZkOTIyMzYtYTU4NC00ZDkzLWJmZTUtMjQ3NTQ4ZWNmOTBiL2NvdmVyZXJlcmUucG5nIl1d?sha=98b5499ad1941772"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/jac-trucks-azerbaijan",
+      "name": "JAC Trucks\tAzərbaycan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjQvMDMvMTgvMTcvMzEvMjMvM2JkMzdhOTgtMDljZS00NWIwLThlNjItYjViZjM5ZWQ1YTc5L2Jhbm5lci5qcGciXV0?sha=45ef8a8beaab1bbb",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMTIvNDUvZjllZGQxZjItN2I0NC00MWM4LTgwYTUtYjNmZTE0ZjlkNjRkLzMwOTQwX0hzWmdIbHJDd3NuOVREWXpCRDhJc2cucG5nIl1d?sha=9e48262fcfedda49",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMTIvNDUvODQyYjYwMDAtZDU0Ni00MTVjLTk3NzktNGM4YzYxZjk0ZmVjLzMwMDE5X3JWSEFYUGJNcnNKajNKUW9OdmdFVVEucG5nIl1d?sha=1655732a02c2ae40",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMTIvNDUvMWQ1ZTFkNDQtNzNhMC00ZjJjLWJiYmMtYzZhMmNmZDhkZThkLzMwMDY5X0VZa3l3bk9rNVkxdDNDNzRUN21ocUEucG5nIl1d?sha=dd737f92b5cb2c1b",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMTIvNDUvNGU1MjlhMDYtY2ZmMy00MGE2LWI0MDgtYTViMDVhNGJhNTZhLzM3OTE0X0FXbkxaUk9KUWdkbFhhVE1uQjBiOHcucG5nIl1d?sha=7532357eb9e50c5c"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/rox-motor-azerbaijan",
+      "name": "Rox Motor Azərbaycan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMDgvMTQvNTUvNTkvMTljNTk5ZmMtODk4NC00MzhhLThjYWEtM2JlYjU4ZDAwODE3LzQxMDU5Xzl2bUdqYnhHMUZCZzFqSDlxd25xZ2cucG5nIl1d?sha=0c66f6331d61d882",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTIvMTEvMjgvNDgvMTdlNDYyM2EtM2JhYS00OTI5LThmNmYtODUyODY3ZTY5MDJkLzI5NDQzXzFuYndSS1VkcFl5RERuVkpmWHlzU3cucG5nIl1d?sha=338e3465864a7885"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-carpax-europe",
+      "name": "Carpax Europe",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDQvMTEvMTYvMDQvMDYvMDNlNDJjNWEtN2FkNS00NmE1LWFjMDYtMjZjYzFkMWYzMWUzLzkwOTQxX3BFZHpWWE5fcUlrakpIazhtVkpmUkEucG5nIl1d?sha=685a166ebbcfba93"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/78-auto",
+      "name": "78 Auto",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTAvMTcvMTcvMTQvMzIvNWY2YjRlZjgtZDQ3OS00NDllLWI5MTAtZWRhMWMxZTUyM2U3Lzg5NjQ5X0lkaUpXaE40RjVFM1NTRVNZeXlxWmcucG5nIl1d?sha=2e543e8ddf593369",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTAvMTcvMTcvMTQvMzIvZGI2NTYxNjktNjJlOC00YTQxLWI2ZjktYTFmNDAxY2UwMDVjLzg5NjQ5X0lkaUpXaE40RjVFM1NTRVNZeXlxWmcucG5nIl1d?sha=5f59c4699738f985"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/volvo-cars",
+      "name": "Volvo Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDgvMTYvNDkvMDIvZDI0NDc2ZGYtMmM1Zi00ZjAxLWI4YzYtNzc5OTQzNzZhMjAzLzYzODE4X21iZVVpS3lTNUdXcWdvOHV5VDU2SEEuanBnIl1d?sha=22c86d98e9098fcd",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDgvMTYvNTUvMDAvNjVjY2NlNzMtMjU3OC00OTI1LWJlMDktMzA2MTkxOGY2YzM1LzYzODE0X0t0WFlEMlVsaTFMcEpOS2RMNVV1R2cuanBnIl1d?sha=cbf7ca0e84d5d527"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/gaz-distribyutor",
+      "name": "GAZ Distribütor",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjIvMDcvMTkvMTYvNTcvMTQvN2RiMjI3NWUtZTBhNi00MzExLWE0MDYtOTA2N2ZhMjYxODFjL2NvdmVyZXJlLnBuZyJdXQ?sha=d6c4662549d33504",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTIvMTUvMTgvNDYvZjQ4YWNhNDEtMDNiNC00MWZkLWIyOWUtMmU1OWQwMWQ1ZmY0LzY2NDg5X1lNWEhBX05WN3Q5cUdaVElkMDRGTVEucG5nIl1d?sha=ef80a5238a598feb",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTIvMTUvMTgvNDYvNzExMDM3ZmQtNGJkMy00NzQzLTgwMDctNTVhYjBhZTA4MjAzLzY5NzU2X191NW9ONUtLWUJPTlRTYlMwRE5WcncucG5nIl1d?sha=5d356c398e32559d",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTIvMTUvMTgvNDYvZmU5MjJlOTItY2UxOS00MDI1LWIyOGQtMzJlOGZhYmMyZmUyLzk5MTg0X1p2bVRRQ01fTjlodVBtRkxENGx3T1EucG5nIl1d?sha=655a1d9e05dafa0d",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTIvMTUvMTgvNDYvOGFjZjUzNDUtMGFhOC00MWM5LTkyYjMtNzJiZGExZGQzNDljLzcwMDZfdnUyek9QWVhFNm0zOGh5eEJnZXZFQS5wbmciXV0?sha=30d5a2a476bfd8cf"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-avto-cars-017",
+      "name": "Avto Cars 017",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjIvMDQvMjAvMTQvMzYvMjgvMjM1NzkzZGEtNzFmNS00MjQzLThkNjgtZjkzNWYyOGNhNGZmL2NvdmVyZS5wbmciXV0?sha=4f87a55456a6caca"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-100cars",
+      "name": "100 Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMTcvMTAvMjcvMTYvMzUvMDIvNTI0L2NvdmVyLmpwZyJdXQ?sha=c78bc4d4bc9b08e7"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-012-cars",
+      "name": "012 Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDIvMTMvMTYvMjUvNDYvNWY3M2RjMGUtNjNhYi00YzNlLWIzMDItMWY1ZDdiY2U2M2Q2LzE5NTdfUFRBazlYc2pROGhlNm1Ubnd4djhKUS5wbmciXV0?sha=c4bd792f6ee3a6c1"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-vvan-gold-cars",
+      "name": "VVAN Gold Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDEvMTYvMTcvMTgvNTcvMjkwODAwZDktZmJkOS00N2MyLWIxZDctZTNiMzk2YmNiYTA2LzY3OTAwX1ZzZnlFcXU5RzBjeHRkVVR3Q04xdFEucG5nIl1d?sha=9f74b08afab269cb"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-volt-avto",
+      "name": "Volt Avto",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTEvMDYvMTUvMDcvMTgvYTQ1MjM1YjgtYTlkYy00YTZjLWFlZWYtMTE5OWYzODVhMTBlLzYzNTkyX2tLdDdwZzI4U08wbGFaeUdpWU95Y3cucG5nIl1d?sha=316a217e5fef4516"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/importer-autonova-global",
+      "name": "Autonova Global",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMTMvMTEvMDQvMDEvN2UxZjcxYjQtMzRlNi00ZjI3LWI0NTctNTc3ZTUwMzdhNDM2LzQwMTQ5XzUwZkJpVkt6MjIySTJzOUwzSjVJdHcucG5nIl1d?sha=66d173d3d76de406"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-forsaj-mm",
+      "name": "Forsaj M.M",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMjEvMTAvMjkvMTUvNjQ3YjEwYzAtNTUzYi00YWQyLTk5MjgtYmQ3ZDg2MjA1MjMxLzg1NDE4XzQxWEJyVVFHb1RiMmFEWEt6RkhxT3cuanBnIl1d?sha=df14eade62637188"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/onvolt-im-motors",
+      "name": "IM Motors Azerbaijan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMTYvMTUvMzEvNDYvMmRjMDMwYjktNjVjYi00MzMzLTk5MDUtMjMzOWE2MmNhZDA3LzQwMDI4X1pEeDlXZVFZRnVldHJ0SEktVHJIYWcucG5nIl1d?sha=6767aa14f0323114",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMTYvMTUvMzEvNDYvN2M1N2QxOWEtZWRlMC00ZDAzLWI3ZTctMmNiNmQxNzE2NTJiLzczNDMxXzJpRjFTYU0taXp0cGJ4STBsWWVKaFEucG5nIl1d?sha=e2461c0ece906f02",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMTYvMTUvMzEvNDYvM2YxZTI1ZjAtMjUzNC00OTQ1LWEyZjUtYTM2ZmEzNTAyYzhiLzM5OTk5XzlhdTdkc0pDdnpvOXFvMVFfdFRFcEEucG5nIl1d?sha=ba77ebbb81a094a1",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMTYvMTUvMzEvNDYvYzhhYmI1YzAtOWYwMS00NTRhLWJlMmYtOWUwZGRhMmFlNmE5LzczNDMwX2xhVUVMNkd3bEtHd1VpZUZsc1lCMkEucG5nIl1d?sha=34b6fdf44463f64d"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-badamdar-filiali",
+      "name": "Badamdar Filialı",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDUvMTQvMTIvMTIvMDcvMmQxZjQ0OGYtN2ZkNy00NWM5LTgwY2EtNjgzNzUzZWFhMjQwLzY2MDA4Xy1mMWhwa2ViTDlGWXFuSENPYTNvV1EucG5nIl1d?sha=722b7fcf9ca0b091"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/autohouse-trade",
+      "name": "Autohouse Trade",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDQvMTgvMTYvMzIvNTcvM2ExNmFjZGEtNjIzYy00MGUxLWJlZWEtMzU2OGNkZTUwZDkwLzI3MzE0X25sNWhLNHpTbVBEUDJ5a0FqZm1XZmcucG5nIl1d?sha=d0f5ab08638f5af0"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/hyundai_truck_and_bus",
+      "name": "Hyundai Truck and Bus",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjMvMDkvMzAvMTEvNDcvNTMvMTMyNTYyYzMtNTk1NC00YTdlLTgwNjItNmJiYjRkZDFiODJiL2NvdmVyIFRydWNrIGFuZCBCdXMucG5nIl1d?sha=bf73e8046ab23ae1",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMjcvMTAvMTQzNTg2MzMtNTExNC00YTMyLTkwOGQtMzY1N2FjYjYwNDA2LzkxMDk4X1JKOExmS0kydVlhaHVjUW5IU0R6ZEEucG5nIl1d?sha=9f0afbe91cdfa468",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMjcvMTAvM2M4NGE0ZmEtODM2NC00YzBkLTlhOTctZjU3ZGE2MzcyYTEzLzY4MzcyX1R0NXlibmJ2NUhrRDFkVUJiU0xuTncucG5nIl1d?sha=6f2d9024eabce57b",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMzAvMzkvY2M1OTkwN2ItMDliNS00ZDAzLWIzYWQtMGE5YWMwOWQ3OGZkLzMwMDY5X3JQamhUZ0N6NExTcVB3ZGZzdGNRVHcucG5nIl1d?sha=c1ad0b7cf3d5af33",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMjcvMTAvYWNkNmIzM2UtZGZmZi00NWY0LWIwYWMtZDkyODVmYTdiNjY0LzM1MTY2X2dXUWg0YnNaNHRRVnlJSGR3alZXOFEucG5nIl1d?sha=da00633461b35c32"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-otogallery-by-pegasus-auto",
+      "name": "Otogallery by Pegasus Auto",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDQvMTQvMTYvMjAvMTUvOTY4NjkzYmYtNDAwMC00ZGI4LTgzYWYtYzJjMWM0NmI2MmQwLzQzODk3Xy1RNFAzeG9oekdvTnRCUWQ2ZGZmR3cucG5nIl1d?sha=787e96b2944b4d6e"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-011-cars",
+      "name": "011 Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDIvMjgvMTcvMDQvMTEvY2I2MWJjNzItNDcyYS00NGEwLWFmYjktYWY2MDBjODQ5MDhkLzgzNjAzX05uVmlwTzdrXzhvMm1SMHZocG1nYkEucG5nIl1d?sha=d2b3e54136d85ae8"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/bestune-azerbaijan",
+      "name": "Bestune Azərbaycan",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTMvMTQvMjYvNDAvNzhlNzQwMTUtYjc3OC00YjQwLWIzYWEtYzViZTcxMThlZGM3Lzg1MTY1X1d5QmhFM0ZoSnowMkFVcWFrYTZKbWcucG5nIl1d?sha=4c958bdda27ed5ff",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTMvMTQvMjYvNDAvNTBiYWVjMTgtMWQ0MC00ZGIwLTg3ZjAtNjViZDI0MmRlNjU0LzcwMDZfMFdMcDl2X2Z1X3VSV2hGWXI4aFpRQS5wbmciXV0?sha=853c258c4462a4ca",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTMvMTQvMjYvNDAvMzZhYmI1ODAtZTI4NS00ZWFiLWE1NWQtMTg3NjlhMTg3ZTUzLzk3MzE4X1dOLXpVMU5TdGNTdUo3QmJCMXBYV1EucG5nIl1d?sha=c8343030bf201e97",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjAvMTAvMzAvNTgvYTcyNzcyYjAtZDljYS00MTVmLWI1ZGEtNGM0ZDVlMTJjNTYzLzU1MTgyX2NTNlFJbVdhQnB2NUFtYl9jM0pzS3cucG5nIl1d?sha=ab7b5e4d97cbdef4",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjAvMTAvMzMvNDIvYWY4ZDE1MTQtMjQ5MS00ZWVlLWEzZjEtNzgzNDdjYzVlY2U4LzkxMDk4X1hoYkNHcjNObm9yOU9mN0Z1MVZQN2cucG5nIl1d?sha=03927cbbf8ce10bf"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-canub-avto",
+      "name": "Canub Avto",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjEvMDcvMjkvMTUvNDYvMTQvNTNjODlmNTUtMjI2MC00OTdmLTk3YjUtOGQwNmQ3MzcwYzU1L0NvdmVyLnBuZyJdXQ?sha=e80d7bf8bc31fd4d"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-xezer",
+      "name": "111 Xəzər",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMTcvMDkvMTUvMTIvMDMvNDQvMzUwL0NPVkVSMy5qcGciXV0?sha=a13003e5c599c70e"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/mercedes-benz-absheron",
+      "name": "Abşeron Mercedes-Benz",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDQvMTcvMTUvMjcvNzA4MzM0NjctOTMxYi00NTRhLWFkZDMtZjQ2OWQ1MjJmZTRhLzcyMjkxX2w0RUN2UnpDNjl2d1dkeHpyaUZVeFEuanBnIl1d?sha=b6048689b0e0b1f5",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDQvMTcvMTUvMjcvMTM1NWZjM2MtMmU1NC00YWMzLWE3NmUtMTljMzVhYjkzMzEyLzcyMzA1X2pzZmNhVVNuVVF2TVlIb1VtWFQwVFEuanBnIl1d?sha=b45e4240ec631135",
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDQvMTcvMTUvMjcvOTA5MDJhMzQtYTY2Ni00MGFmLTkyN2MtYjkyZDFkYTM2ZDQ0LzcyMzEzX1FsZW1HRTBnVW5fQU1adXRxdXZyVmcuanBnIl1d?sha=a690e438cb03813c"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/rr-333-cars",
+      "name": "RR 333 Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDYvMTUvMjYvMzYvYjIzYmI1Y2QtODlkOS00NDBjLTg2MGItNzE1ZTUxNGUxM2U2LzE0MTc1X1QyT3l1ZnAyX2VBLXdkYUtUSTlDZ0EucG5nIl1d?sha=dc1b1fe005627a10"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/auto-by-enzo",
+      "name": "Auto by Enzo",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDcvMjUvMTAvMjMvMTUvZTQ2NjNlMjgtYWVjMi00OTI0LWE1MzEtYTIxMmQ4YjRjNzNkLzkyMzEzX3dMYnd5SkdKaTc1WDFMaWtRR1JKd2cucG5nIl1d?sha=2c23ad14f04364f7"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/avtosalon-absheron-cars",
+      "name": "Abşeron Cars",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDIvMTcvMTYvNTMvNTAvMTAxNzU4YTAtOTljZC00ZGIyLThiNTItMzMxNDg2M2ViZmE5LzcxMF9uXzg0YlFOd1p2cEdTRVBQQ3ZKLW5nLnBuZyJdXQ?sha=a29942f7ffb0a176"
+      ]
+    },
+    {
+      "page": "https://turbo.az/avtosalonlar/drive-train-import",
+      "name": "Drive Train İmport",
+      "covers": [
+        "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTAvMjQvMTUvNTQvMTkvMzM3OTAzMDUtYTQ1Yy00ZTI0LWJiMjAtMmE0YjhkYjkzODE0LzM3MzAyX2tzQkFkOThZaXBucl8wQnpOcjF5SGcucG5nIl1d?sha=6425724a776516ef"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "Skoda Azerbaijan",
+      "page": "https://turbo.az/avtosalonlar/skoda-azerbaijan",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMjIvMTYvNDQvNDkvZjYxMmI5OTMtZmM3OS00ZDUzLTk1OTctNjFjNGY3NDE5NzZmLzcyNzU0X0diV3M5NjhYd2I1b0drVWJ3c2JmN3cucG5nIl1d?sha=97c878215f64be17",
+      "width": 3367,
+      "height": 1077,
+      "ratio": 3.12627669452182,
+      "bytes": 2846783,
+      "format": "png"
+    },
+    {
+      "name": "Skoda Azerbaijan",
+      "page": "https://turbo.az/avtosalonlar/skoda-azerbaijan",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMDMvMTcvNDkvMTEvZWEzMGQyZGUtMGNiMy00NTI3LTgwMmItMGI4NGYzMDUyMTJkLzc3NzU5XzZSNHNubHR5N3pFanZ4TVE1YmpMOGcucG5nIl1d?sha=a1387b91084aed2d",
+      "width": 3367,
+      "height": 1077,
+      "ratio": 3.12627669452182,
+      "bytes": 2365812,
+      "format": "png"
+    },
+    {
+      "name": "GAC Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/gac-azerbaijan",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDYvMTEvMTUvNTAvMzMvMDUzNjhjMWMtZWRjNy00MGU1LTkzMWItYzMzMDVhZGVkMTgwLzY1NjQzX3RqVEFjTkIyZFg0TTFSemY4Tm9Oc2cucG5nIl1d?sha=63875aec01a15e1b",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 643897,
+      "format": "png"
+    },
+    {
+      "name": "GAC Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/gac-azerbaijan",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDYvMTAvNTgvNTMvNmZjOTI5NTQtNmI1ZS00YzUwLWE0YWYtZGJjMTRhZGMzZjIzLzE0MjAwXzVFWmpiWEZEWkFyNTlHeDRnZ19IY2cucG5nIl1d?sha=d916dfc52f9044e0",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 470856,
+      "format": "png"
+    },
+    {
+      "name": "Skoda Azerbaijan",
+      "page": "https://turbo.az/avtosalonlar/skoda-azerbaijan",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMjIvMTYvNDQvNTAvNGI3Njc1ZGMtYWU0Ni00MjcwLTgxZGUtMjgzOWZmZDRjZTc0Lzc2OTBfdXJXQ1U5RTVaZzFvY1FDa0p0SDZwUS5wbmciXV0?sha=d95e0bb9de7a75ee",
+      "width": 3367,
+      "height": 1077,
+      "ratio": 3.12627669452182,
+      "bytes": 3739309,
+      "format": "png"
+    },
+    {
+      "name": "GAC Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/gac-azerbaijan",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTUvMTQvMzYvNTQvNjg4YjFmZjctODFjZC00ZDk5LTliNTMtOTI0NDYwZjhlOGQ1LzEyNTU0X1N6SlVtenJ5MVVZQVpNVnNMNmFVS1EucG5nIl1d?sha=39d25b18b1f0488f",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 928545,
+      "format": "png"
+    },
+    {
+      "name": "GAC Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/gac-azerbaijan",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDYvMTAvNTgvNTQvNGFjZjNhZTQtYzNkYS00MzNjLTgxMzQtMzg5YTcxMjQwYzY2LzE0MjM0X2c1cWE1RkFpVllETzNwWVZwQWNWeWcucG5nIl1d?sha=c5c65567043be3fc",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1639078,
+      "format": "png"
+    },
+    {
+      "name": "155 Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-155-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjQvMDYvMDUvMTAvMDYvMTkvNTgwZTJjM2MtOTUwNS00OGRjLTgxOTEtYWUyMmM4YmFjNTRmL2Nvdi5qcGciXV0?sha=11b713a984b6d8c2",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 595891,
+      "format": "jpeg"
+    },
+    {
+      "name": "Avtosalon \"900\"",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-900",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMTcvMTAvMDIvMTMvMDUvMzUvODcvY292ZXIuanBnIl1d?sha=6e5bcae7c83effb0",
+      "width": 1000,
+      "height": 266,
+      "ratio": 3.7593984962406015,
+      "bytes": 58273,
+      "format": "jpeg"
+    },
+    {
+      "name": "Auto City Xırdalan",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-auto-city-xirdalan",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjIvMDYvMjEvMTUvNTAvNTAvZWMzODU4YWEtNDZjOC00ZTk2LWIwZTItN2FiMTk2NWRhODYyL2NvdmVyZS5wbmciXV0?sha=d1e6a6ed126153c8",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1812410,
+      "format": "png"
+    },
+    {
+      "name": "Crown Avto",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-crown-avto",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMjgvMTQvMjYvNTUvZDQ2NTIwMmUtOTJiMy00Y2RhLWI4OTMtYmY4NTFjMTY5YjIxLzIwNzI5X1dJSUpaM3NnaUV3RnUxQlpWd1hwb0EucG5nIl1d?sha=aa5a6bfb4688acfe",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1400741,
+      "format": "png"
+    },
+    {
+      "name": "VV Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-vv-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjIvMDMvMDQvMTEvMTgvMzYvYzBmYmEyYTUtOTVhMi00Mzg3LWIzNWItMTVjYmNlZDM5NWY1L3Z2Y292ZXIucG5nIl1d?sha=99eb8c85d3991f56",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1723075,
+      "format": "png"
+    },
+    {
+      "name": "777 Cars Sumqayıt",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-777cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDEvMjMvMTcvNTAvNDEvNGNhODhiNWUtOWUzOS00NTg4LTliMTUtZGI4YThkNjYxMmQ5LzE0MjMwX1JEcW1maGkzd2VmQy1tWWdROTlPbHcucG5nIl1d?sha=ede0a455fe68ad03",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1851743,
+      "format": "png"
+    },
+    {
+      "name": "Nissan Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/nissan-azerbaijan",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDcvMTYvMjkvNDYvZmNkYTIyY2ItZjExMS00N2Q4LWE5MmItYWE5MmI2MTlkN2VlLzYzNzk4X3FERkhjekVqWmRuVFJlLVRwek5MQ3cuanBnIl1d?sha=16e5c392f6632301",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 256928,
+      "format": "jpeg"
+    },
+    {
+      "name": "Stock Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-stock-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjMvMTEvMTYvMTIvNTAvMDkvZmM0Yzg2MzQtMDg5Zi00YTA4LWI5NmQtNDA0MzRhODliZmNlLzQ4LWF5YWTJmWsta3JlZGl0LnBuZyJdXQ?sha=06af819677685d0b",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1919825,
+      "format": "png"
+    },
+    {
+      "name": "DX Motors Günəşli",
+      "page": "https://turbo.az/avtosalonlar/dx-motors-guneshli",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDYvMDIvMTYvMDcvMTcvODk2ZDJlODUtMmZmYS00MmY0LWFjMjMtZmNhYjhlMzEzYmIwLzc3MTczX01jV0tvQnFzNGdzMnN5R05CcVJWNGcucG5nIl1d?sha=37fc7c92f829e089",
+      "width": 3648,
+      "height": 1152,
+      "ratio": 3.1666666666666665,
+      "bytes": 5113174,
+      "format": "png"
+    },
+    {
+      "name": "Nissan Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/nissan-azerbaijan",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjAvMDkvNDUvMDYvNjQwOGE5NTQtZGM1Ny00NmFmLTg4ODYtMWEyM2E4NTc0ZWVlLzUzMjAzX2dTcnBoaUNPdVJKUWJBVHFvNVhLancucG5nIl1d?sha=d3ef4ab6ec077658",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1515352,
+      "format": "png"
+    },
+    {
+      "name": "Nissan Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/nissan-azerbaijan",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjMvMTEvMjMvMzIvYzhlZWQyNGQtNjkyMC00NTU4LWJhMGQtYjQwMGU1YjBiZDYwLzMwNDg0X3JGM3JmTktTVXFYWEN0b25yQS1fU2cucG5nIl1d?sha=8ef76687b7634530",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1423630,
+      "format": "png"
+    },
+    {
+      "name": "GE Motors",
+      "page": "https://turbo.az/avtosalonlar/ge-motors",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTIvMDUvMTEvMzAvMjMvYzhmOWI5MTAtYzlmYS00OGU1LWFmMmUtYjE4ZmJlMWU0ZDE1Lzc0ODhfUkh3eC1OTFR2bTJVcWdJZkxablNLUS5wbmciXV0?sha=ffe2817a819289b6",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 727205,
+      "format": "png"
+    },
+    {
+      "name": "Nissan Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/nissan-azerbaijan",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjAvMDkvNDUvMDYvYjZiN2NlZTgtMWU4YS00ZmQ5LTk3MTQtMTlmNjdhMWMwNmIxLzUzMTk4X3BPY3p6c2VSSzkyTXJVVWNfOU9MRWcucG5nIl1d?sha=079aae9e84f0ae07",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1923038,
+      "format": "png"
+    },
+    {
+      "name": "GE Motors",
+      "page": "https://turbo.az/avtosalonlar/ge-motors",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTIvMDUvMTEvMzAvMjMvZmZjOTI2YWEtN2Q4NS00MGNlLWFmN2UtMjE2MThiZTlmNmZkLzY3NDQxXzBoaGlvSmtQdTB0VzgyLUNrQ1I3cXcucG5nIl1d?sha=fb5841899b25797c",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 640979,
+      "format": "png"
+    },
+    {
+      "name": "GE Motors",
+      "page": "https://turbo.az/avtosalonlar/ge-motors",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTIvMDUvMTEvMzAvMjMvZDY0YWY2NjItZmViZi00N2Y1LTliMjYtMzllMGRiNjIxYzY5LzU5NzcyX3RmNHg4S1FnYUxCRzNEZlhHMDQ1dUEucG5nIl1d?sha=e559bbe5f1d98860",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 677532,
+      "format": "png"
+    },
+    {
+      "name": "EM Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-em-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjQvMDUvMzEvMTQvNDQvMDUvNTEwNmZiMGItZGYyYy00NzdmLTk2YmYtNGIzYTliNDExMDAwL2NvdmVyLmpwZyJdXQ?sha=c4493e13224007fd",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 694202,
+      "format": "jpeg"
+    },
+    {
+      "name": "Nissan Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/nissan-azerbaijan",
+      "index": 5,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTEvMTUvMjIvNTUvM2QwMWIyOTgtNDAxYS00YTQzLTljYzEtMTQ5OGYyYzk1MGZjLzI5NDQzX2pQbFZ1bHdRZkR6X0tNMm5vTlFod2cucG5nIl1d?sha=375804174063ad76",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 2177375,
+      "format": "png"
+    },
+    {
+      "name": "Sun Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-sun-cars",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMDcvMTAvMTEvMTYvZGIzYmJlZWUtNTIwYi00ZjA3LWJmMGQtZjNjNmM1NDE4Y2U0LzkwNjE4X0pFUEU5YWp4Q3ZXTkpzT0VjeFlackEucG5nIl1d?sha=9a5553fae9e35f59",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1109143,
+      "format": "png"
+    },
+    {
+      "name": "Soueast Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/soueast-azerbaijan",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMDMvMTEvMjAvMzgvNjFkMTY0YzYtOWJlNC00M2Q3LTk1ZmMtMmUyZTY4ZWM1ODU0LzY0NDI5X1djODRnaWxzV1daTnpGYTRldEx6OWcucG5nIl1d?sha=38f162bd707a323e",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 606451,
+      "format": "png"
+    },
+    {
+      "name": "Sun Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-sun-cars",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMDcvMTAvMTEvMTUvMWI5NTE4YjMtMzYzMy00YjY5LTlmZGItMDI0MGM4MmFiYWMxLzcwMTEzX1Q4bVVaVVBEVnZPZ1NjbXhrenBzZ3cucG5nIl1d?sha=7c8cbd7bd618c1e8",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1436975,
+      "format": "png"
+    },
+    {
+      "name": "Sun Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-sun-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMDcvMTcvNDcvMDYvMGYyOGQ5OTAtNTdhYy00M2VjLTk5ZDQtNjYxMmJhNDE3NGQ4Lzk2MTlfTllrakxCQkMzQVRXOVNkRmRrcTYwQS5wbmciXV0?sha=019d04ead8ee569c",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1242422,
+      "format": "png"
+    },
+    {
+      "name": "Soueast Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/soueast-azerbaijan",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjQvMTgvMDQvMzMvZWE4Yzk0N2UtMDZkMS00YTZlLWI4N2UtZDM5OTcxYjU4MzY0LzgwMzEyX0pBZlVTa3NMUEhDdkQwWnAxRzRvWUEucG5nIl1d?sha=00213bac8c3b698a",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 797984,
+      "format": "png"
+    },
+    {
+      "name": "Soueast Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/soueast-azerbaijan",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMDMvMTEvMjAvMzgvNzg2NTY4OTItZDBkMy00MDE5LTllZWQtMzAzYjExMzUwZjRjLzY0NDk2X25oY2ltTUdqZlAyUm5ybHNvZmZBTFEucG5nIl1d?sha=43e1d162b5e18894",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 594357,
+      "format": "png"
+    },
+    {
+      "name": "Soueast Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/soueast-azerbaijan",
+      "index": 5,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjQvMTgvMDQvMzMvMTlkYWYwMzgtN2FkYi00YWJkLTg5MWQtZjZmNTYyMTY3NTc4LzI0MTg0XzFUTVB4YWNDajZCWUx6SUNrUUJQYUEucG5nIl1d?sha=5a9347d9fda520d1",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 516829,
+      "format": "png"
+    },
+    {
+      "name": "Soueast Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/soueast-azerbaijan",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMDMvMTEvMjAvMzgvYTk2NDBjYzItZGMyYy00NWNkLWFjNTQtZDZiMjQxMGFlMTU3LzY0NDYzX1BLLUI2MEtCUlBIOE1xZUl5dkhTdEEucG5nIl1d?sha=c721eaa22216d9c2",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 706530,
+      "format": "png"
+    },
+    {
+      "name": "Full Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-full-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMTgvMDcvMDQvMTAvNTQvMjcvNmI1YTljOWUtZGI5Ni00NjgxLTg0NTItOTFiMjU3MGEwMjNkLzExMS5qcGciXV0?sha=92f43ac7f1a8266e",
+      "width": 1010,
+      "height": 323,
+      "ratio": 3.126934984520124,
+      "bytes": 225281,
+      "format": "jpeg"
+    },
+    {
+      "name": "Ducati Baku",
+      "page": "https://turbo.az/avtosalonlar/ducati-baku",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvMTM1MjIzMmItZjgyNC00NDU1LWFiMWYtMDM5NGY2ZTlkNTY1LzU3NjIxX0NvUTF0YzNKczFvdFFJYWJ2V3gtUmcucG5nIl1d?sha=71bedf9201364fdc",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 951372,
+      "format": "png"
+    },
+    {
+      "name": "Ducati Baku",
+      "page": "https://turbo.az/avtosalonlar/ducati-baku",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvMGI1YTRiZDAtMTdhYS00M2E4LWJiYWUtNTY5ZjM5MDE5MjcxLzc3NzcwX0RDTGcyOFVPM2RJOHVsMHltLS1BZGcucG5nIl1d?sha=f27ac4b539ba92bc",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1637606,
+      "format": "png"
+    },
+    {
+      "name": "Ducati Baku",
+      "page": "https://turbo.az/avtosalonlar/ducati-baku",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvMTYyNTM1MTUtYmQzYi00N2Y2LTgyMTktYmIzZjgxNmVjZmE1LzIwOTg0X0dfZkhIRWlNRGJnbjJCVXZXemlTelEucG5nIl1d?sha=172b1402358db53a",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 2013857,
+      "format": "png"
+    },
+    {
+      "name": "Ducati Baku",
+      "page": "https://turbo.az/avtosalonlar/ducati-baku",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvM2M1NGE3MTctZWRiMS00ZjRkLWExYTAtMjA0OWNjNmQ0ZGRiLzc3NzMzX0VvRDk0LWE2WU5jUFpEbHB2NUx6TWcucG5nIl1d?sha=f0f7c7f403d23102",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1677938,
+      "format": "png"
+    },
+    {
+      "name": "Hyundai Babək Diler",
+      "page": "https://turbo.az/avtosalonlar/hyundai-babek",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTIvMTgvMTUvNTYvZWIzZDVmZTUtN2Y3OS00ZDZlLTlhZDEtODA2Yjk3NzlmNDVlLzc3OTgxXzd3eks0XzNycENRUWdHMnJSdXpqeHcucG5nIl1d?sha=6508660e7be645d5",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 832182,
+      "format": "png"
+    },
+    {
+      "name": "Hyundai Babək Diler",
+      "page": "https://turbo.az/avtosalonlar/hyundai-babek",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDYvMTQvMjQvMjEvN2I3ZjIwOTQtYzA3Yi00NTNiLWIzOTAtYWYzMjhjNGNhMWE0LzM5NjdfRWxhNVByWEZmVGRjQTMxdkcyNmxPQS5wbmciXV0?sha=f115cd9bc13120d1",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1969865,
+      "format": "png"
+    },
+    {
+      "name": "Ducati Baku",
+      "page": "https://turbo.az/avtosalonlar/ducati-baku",
+      "index": 5,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTIvMTkvMzkvMDkvMjQzYjExNTctNjIwNy00ZDhiLWI5MjYtYTU5YWNlZjEwOTRmLzc3NzYxX0pHdG5ET0RxZVJnWlpXYWF5SDctYlEucG5nIl1d?sha=09bc4a3cbc2838ef",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 2510788,
+      "format": "png"
+    },
+    {
+      "name": "BAIC Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/baic-azerbaijan",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDYvMzAvMTkvMDQvMjcvYzkxNTljM2EtMzAwOS00YWYxLTlmYzctOTgxNmE5NzY1NjZjLzQwNDgwXzNJS3dnX1F5RWc5dklLOEJCblNOdkEucG5nIl1d?sha=a88190bb964069e1",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 557808,
+      "format": "png"
+    },
+    {
+      "name": "Hyundai Babək Diler",
+      "page": "https://turbo.az/avtosalonlar/hyundai-babek",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDgvMjgvMTQvMzgvMzQvMjNkOWU2M2MtYjM1YS00YzdlLThkNTMtYmQ4ZTMyZjMwZjEzLzkyMzEzX3dMYnd5SkdKaTc1WDFMaWtRR1JKd2cucG5nIl1d?sha=007df19d48f46878",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1713874,
+      "format": "png"
+    },
+    {
+      "name": "BAIC Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/baic-azerbaijan",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTEvMjYvMTMvMDUvMjMvYjlkMjljM2QtNTBkNS00OWIyLTgwZGQtM2VmYzFmNTc2NmJmLzg5MDY4X0NmRmJIanJPRzVUSjBoY1VuR2JTZncucG5nIl1d?sha=3ccb5df97472f6b2",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 575894,
+      "format": "png"
+    },
+    {
+      "name": "Hyundai Babək Diler",
+      "page": "https://turbo.az/avtosalonlar/hyundai-babek",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDMvMTAvMDAvMjkvMmM5N2UyZGYtYjI2NS00NzgwLWE5ODEtMjliYzVjOWE5NjI5LzI0NzU3X0Y1My05bUNSZlRFaGh3M0tVSThHa1EucG5nIl1d?sha=4ddb05f398eeea0c",
+      "width": 4040,
+      "height": 1292,
+      "ratio": 3.126934984520124,
+      "bytes": 4305688,
+      "format": "png"
+    },
+    {
+      "name": "BAIC Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/baic-azerbaijan",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTIvMDIvMTUvMTYvMTUvMzA0ZDMzYTItNWE3NC00MGQxLTkxMGMtOThmM2ZkZGFjMjRmLzk1MjgyX0hMNXQyWHE4bnhVQVpXQWpIeTZHX1EucG5nIl1d?sha=9b4f592ac310ede0",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 977230,
+      "format": "png"
+    },
+    {
+      "name": "Pro Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-pro-cars",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTcvMTQvMTAvMzIvMTA4OTkxN2ItYTBiMy00YThjLTg1MDAtZmRlMjhkNjUxZGU4Lzc1NDMwX2RmbGxiZjlkVGhaRGJfOHpVa3ZNMFEucG5nIl1d?sha=c464b6cb223175a1",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1061467,
+      "format": "png"
+    },
+    {
+      "name": "Pro Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-pro-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMTcvMTQvMTAvMzIvMTMyNGZhNDMtMTU5NC00N2ZmLTlkYTItMzY0YTk2OWM0ZDRkLzIyODA0X1lYWnNBQVNSTWFfVHI1a1EtZUJvLXcucG5nIl1d?sha=e73b23541968a845",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1066659,
+      "format": "png"
+    },
+    {
+      "name": "Nissan Azərbaycan - Salamzadə küç. ",
+      "page": "https://turbo.az/avtosalonlar/nissan-salamzade",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDcvMTYvMjkvMzgvZjgwZmZkYTgtYjAwNy00NDE5LWJlYWItZDg1ZmUwNTU4M2U4LzYzNzgyX0FBR3MwVWFEaFYwNVF4V2dvWnREOFEuanBnIl1d?sha=96e47004583bc49d",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 256928,
+      "format": "jpeg"
+    },
+    {
+      "name": "Turbo Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-turbo-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDEvMzEvMTAvNDgvMTEvOWUxYWY0MjctZGRiZS00NzQ2LTgyNDYtYzUzNWU3OTFkMGI1LzE1MjQ3X2VSdXo0RG81cFMwZzNTWTZqRjZSWmcucG5nIl1d?sha=0f75df5ac345fde8",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1321227,
+      "format": "png"
+    },
+    {
+      "name": "Nissan Azərbaycan - Salamzadə küç. ",
+      "page": "https://turbo.az/avtosalonlar/nissan-salamzade",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjMvMTEvMjMvMTQvZjk5ZmJiZWQtNDhlMi00ZTYzLTlhZTktY2YwZTNhNTcyZTRiLzUyMTA0X0hGOEZfYTg4R2x0WWpIUzVfOXlEUGcucG5nIl1d?sha=ed605360eb27a899",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1423630,
+      "format": "png"
+    },
+    {
+      "name": "Nissan Azərbaycan - Salamzadə küç. ",
+      "page": "https://turbo.az/avtosalonlar/nissan-salamzade",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjAvMDkvNDQvNTgvZDQzZGJlNTAtNzIzMS00ZGUyLWE3MDgtNzczNDM2OTU3OTIxLzM1MDc2X2ppWXlmMEU5YkVtdFhyNWJmdExyd0EucG5nIl1d?sha=6d53b3fb591d3924",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1515352,
+      "format": "png"
+    },
+    {
+      "name": "Nissan Azərbaycan - Salamzadə küç. ",
+      "page": "https://turbo.az/avtosalonlar/nissan-salamzade",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDcvMjAvMDkvNDQvNTcvZWU3Y2YwZTgtNDhiZi00YjcxLWE3Y2EtNzM4NTFhMTU1Njc4LzUzMTg1X0lzdmRidDlEYU16MzdoVWl5bkJLZVEucG5nIl1d?sha=682bb14900d049ce",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1923038,
+      "format": "png"
+    },
+    {
+      "name": "JAC Trucks\tAzərbaycan",
+      "page": "https://turbo.az/avtosalonlar/jac-trucks-azerbaijan",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjQvMDMvMTgvMTcvMzEvMjMvM2JkMzdhOTgtMDljZS00NWIwLThlNjItYjViZjM5ZWQ1YTc5L2Jhbm5lci5qcGciXV0?sha=45ef8a8beaab1bbb",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 640081,
+      "format": "jpeg"
+    },
+    {
+      "name": "Nissan Azərbaycan - Salamzadə küç. ",
+      "page": "https://turbo.az/avtosalonlar/nissan-salamzade",
+      "index": 5,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTEvMTUvMjIvNDIvMmQ4ZmI5NzktNDg3MS00YThjLWE1MjItN2NmYjY1YmJmZTkwLzE0MTU4X2pyQ3d2UGMwUnFZZVpsRjVpSDFHZXcucG5nIl1d?sha=e09802e8f2811130",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 2177375,
+      "format": "png"
+    },
+    {
+      "name": "Avtosalon \"008\"",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-008",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjEvMTAvMDYvMTcvNDkvMDEvMjZkOTIyMzYtYTU4NC00ZDkzLWJmZTUtMjQ3NTQ4ZWNmOTBiL2NvdmVyZXJlcmUucG5nIl1d?sha=98b5499ad1941772",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1412228,
+      "format": "png"
+    },
+    {
+      "name": "JAC Trucks\tAzərbaycan",
+      "page": "https://turbo.az/avtosalonlar/jac-trucks-azerbaijan",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMTIvNDUvODQyYjYwMDAtZDU0Ni00MTVjLTk3NzktNGM4YzYxZjk0ZmVjLzMwMDE5X3JWSEFYUGJNcnNKajNKUW9OdmdFVVEucG5nIl1d?sha=1655732a02c2ae40",
+      "width": 2216,
+      "height": 709,
+      "ratio": 3.1255289139633287,
+      "bytes": 1342640,
+      "format": "png"
+    },
+    {
+      "name": "JAC Trucks\tAzərbaycan",
+      "page": "https://turbo.az/avtosalonlar/jac-trucks-azerbaijan",
+      "index": 5,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMTIvNDUvNGU1MjlhMDYtY2ZmMy00MGE2LWI0MDgtYTViMDVhNGJhNTZhLzM3OTE0X0FXbkxaUk9KUWdkbFhhVE1uQjBiOHcucG5nIl1d?sha=7532357eb9e50c5c",
+      "width": 2216,
+      "height": 709,
+      "ratio": 3.1255289139633287,
+      "bytes": 1341082,
+      "format": "png"
+    },
+    {
+      "name": "JAC Trucks\tAzərbaycan",
+      "page": "https://turbo.az/avtosalonlar/jac-trucks-azerbaijan",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMTIvNDUvZjllZGQxZjItN2I0NC00MWM4LTgwYTUtYjNmZTE0ZjlkNjRkLzMwOTQwX0hzWmdIbHJDd3NuOVREWXpCRDhJc2cucG5nIl1d?sha=9e48262fcfedda49",
+      "width": 2216,
+      "height": 709,
+      "ratio": 3.1255289139633287,
+      "bytes": 1520652,
+      "format": "png"
+    },
+    {
+      "name": "Rox Motor Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/rox-motor-azerbaijan",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMDgvMTQvNTUvNTkvMTljNTk5ZmMtODk4NC00MzhhLThjYWEtM2JlYjU4ZDAwODE3LzQxMDU5Xzl2bUdqYnhHMUZCZzFqSDlxd25xZ2cucG5nIl1d?sha=0c66f6331d61d882",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1102823,
+      "format": "png"
+    },
+    {
+      "name": "Rox Motor Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/rox-motor-azerbaijan",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMTIvMTEvMjgvNDgvMTdlNDYyM2EtM2JhYS00OTI5LThmNmYtODUyODY3ZTY5MDJkLzI5NDQzXzFuYndSS1VkcFl5RERuVkpmWHlzU3cucG5nIl1d?sha=338e3465864a7885",
+      "width": 2166,
+      "height": 726,
+      "ratio": 2.9834710743801653,
+      "bytes": 641932,
+      "format": "png"
+    },
+    {
+      "name": "JAC Trucks\tAzərbaycan",
+      "page": "https://turbo.az/avtosalonlar/jac-trucks-azerbaijan",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMTIvNDUvMWQ1ZTFkNDQtNzNhMC00ZjJjLWJiYmMtYzZhMmNmZDhkZThkLzMwMDY5X0VZa3l3bk9rNVkxdDNDNzRUN21ocUEucG5nIl1d?sha=dd737f92b5cb2c1b",
+      "width": 2216,
+      "height": 709,
+      "ratio": 3.1255289139633287,
+      "bytes": 1918938,
+      "format": "png"
+    },
+    {
+      "name": "Carpax Europe",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-carpax-europe",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDQvMTEvMTYvMDQvMDYvMDNlNDJjNWEtN2FkNS00NmE1LWFjMDYtMjZjYzFkMWYzMWUzLzkwOTQxX3BFZHpWWE5fcUlrakpIazhtVkpmUkEucG5nIl1d?sha=685a166ebbcfba93",
+      "width": 2020,
+      "height": 640,
+      "ratio": 3.15625,
+      "bytes": 245271,
+      "format": "png"
+    },
+    {
+      "name": "Volvo Cars",
+      "page": "https://turbo.az/avtosalonlar/volvo-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDgvMTYvNDkvMDIvZDI0NDc2ZGYtMmM1Zi00ZjAxLWI4YzYtNzc5OTQzNzZhMjAzLzYzODE4X21iZVVpS3lTNUdXcWdvOHV5VDU2SEEuanBnIl1d?sha=22c86d98e9098fcd",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 251023,
+      "format": "jpeg"
+    },
+    {
+      "name": "Volvo Cars",
+      "page": "https://turbo.az/avtosalonlar/volvo-cars",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDgvMTYvNTUvMDAvNjVjY2NlNzMtMjU3OC00OTI1LWJlMDktMzA2MTkxOGY2YzM1LzYzODE0X0t0WFlEMlVsaTFMcEpOS2RMNVV1R2cuanBnIl1d?sha=cbf7ca0e84d5d527",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 221743,
+      "format": "jpeg"
+    },
+    {
+      "name": "GAZ Distribütor",
+      "page": "https://turbo.az/avtosalonlar/gaz-distribyutor",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjIvMDcvMTkvMTYvNTcvMTQvN2RiMjI3NWUtZTBhNi00MzExLWE0MDYtOTA2N2ZhMjYxODFjL2NvdmVyZXJlLnBuZyJdXQ?sha=d6c4662549d33504",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1631916,
+      "format": "png"
+    },
+    {
+      "name": "78 Auto",
+      "page": "https://turbo.az/avtosalonlar/78-auto",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTAvMTcvMTcvMTQvMzIvZGI2NTYxNjktNjJlOC00YTQxLWI2ZjktYTFmNDAxY2UwMDVjLzg5NjQ5X0lkaUpXaE40RjVFM1NTRVNZeXlxWmcucG5nIl1d?sha=5f59c4699738f985",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 2215531,
+      "format": "png"
+    },
+    {
+      "name": "78 Auto",
+      "page": "https://turbo.az/avtosalonlar/78-auto",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTAvMTcvMTcvMTQvMzIvNWY2YjRlZjgtZDQ3OS00NDllLWI5MTAtZWRhMWMxZTUyM2U3Lzg5NjQ5X0lkaUpXaE40RjVFM1NTRVNZeXlxWmcucG5nIl1d?sha=2e543e8ddf593369",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 2689390,
+      "format": "png"
+    },
+    {
+      "name": "GAZ Distribütor",
+      "page": "https://turbo.az/avtosalonlar/gaz-distribyutor",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTIvMTUvMTgvNDYvZjQ4YWNhNDEtMDNiNC00MWZkLWIyOWUtMmU1OWQwMWQ1ZmY0LzY2NDg5X1lNWEhBX05WN3Q5cUdaVElkMDRGTVEucG5nIl1d?sha=ef80a5238a598feb",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1475073,
+      "format": "png"
+    },
+    {
+      "name": "GAZ Distribütor",
+      "page": "https://turbo.az/avtosalonlar/gaz-distribyutor",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTIvMTUvMTgvNDYvNzExMDM3ZmQtNGJkMy00NzQzLTgwMDctNTVhYjBhZTA4MjAzLzY5NzU2X191NW9ONUtLWUJPTlRTYlMwRE5WcncucG5nIl1d?sha=5d356c398e32559d",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1132686,
+      "format": "png"
+    },
+    {
+      "name": "GAZ Distribütor",
+      "page": "https://turbo.az/avtosalonlar/gaz-distribyutor",
+      "index": 5,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTIvMTUvMTgvNDYvOGFjZjUzNDUtMGFhOC00MWM5LTkyYjMtNzJiZGExZGQzNDljLzcwMDZfdnUyek9QWVhFNm0zOGh5eEJnZXZFQS5wbmciXV0?sha=30d5a2a476bfd8cf",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1711423,
+      "format": "png"
+    },
+    {
+      "name": "GAZ Distribütor",
+      "page": "https://turbo.az/avtosalonlar/gaz-distribyutor",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTIvMTUvMTgvNDYvZmU5MjJlOTItY2UxOS00MDI1LWIyOGQtMzJlOGZhYmMyZmUyLzk5MTg0X1p2bVRRQ01fTjlodVBtRkxENGx3T1EucG5nIl1d?sha=655a1d9e05dafa0d",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1371179,
+      "format": "png"
+    },
+    {
+      "name": "100 Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-100cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMTcvMTAvMjcvMTYvMzUvMDIvNTI0L2NvdmVyLmpwZyJdXQ?sha=c78bc4d4bc9b08e7",
+      "width": 1280,
+      "height": 426,
+      "ratio": 3.004694835680751,
+      "bytes": 136831,
+      "format": "jpeg"
+    },
+    {
+      "name": "VVAN Gold Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-vvan-gold-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDEvMTYvMTcvMTgvNTcvMjkwODAwZDktZmJkOS00N2MyLWIxZDctZTNiMzk2YmNiYTA2LzY3OTAwX1ZzZnlFcXU5RzBjeHRkVVR3Q04xdFEucG5nIl1d?sha=9f74b08afab269cb",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1083710,
+      "format": "png"
+    },
+    {
+      "name": "Avto Cars 017",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-avto-cars-017",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjIvMDQvMjAvMTQvMzYvMjgvMjM1NzkzZGEtNzFmNS00MjQzLThkNjgtZjkzNWYyOGNhNGZmL2NvdmVyZS5wbmciXV0?sha=4f87a55456a6caca",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 2211266,
+      "format": "png"
+    },
+    {
+      "name": "Volt Avto",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-volt-avto",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTEvMDYvMTUvMDcvMTgvYTQ1MjM1YjgtYTlkYy00YTZjLWFlZWYtMTE5OWYzODVhMTBlLzYzNTkyX2tLdDdwZzI4U08wbGFaeUdpWU95Y3cucG5nIl1d?sha=316a217e5fef4516",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 527186,
+      "format": "png"
+    },
+    {
+      "name": "Forsaj M.M",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-forsaj-mm",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDgvMjEvMTAvMjkvMTUvNjQ3YjEwYzAtNTUzYi00YWQyLTk5MjgtYmQ3ZDg2MjA1MjMxLzg1NDE4XzQxWEJyVVFHb1RiMmFEWEt6RkhxT3cuanBnIl1d?sha=df14eade62637188",
+      "width": 2172,
+      "height": 724,
+      "ratio": 3,
+      "bytes": 357547,
+      "format": "jpeg"
+    },
+    {
+      "name": "012 Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-012-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDIvMTMvMTYvMjUvNDYvNWY3M2RjMGUtNjNhYi00YzNlLWIzMDItMWY1ZDdiY2U2M2Q2LzE5NTdfUFRBazlYc2pROGhlNm1Ubnd4djhKUS5wbmciXV0?sha=c4bd792f6ee3a6c1",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1742763,
+      "format": "png"
+    },
+    {
+      "name": "Autonova Global",
+      "page": "https://turbo.az/avtosalonlar/importer-autonova-global",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMTMvMTEvMDQvMDEvN2UxZjcxYjQtMzRlNi00ZjI3LWI0NTctNTc3ZTUwMzdhNDM2LzQwMTQ5XzUwZkJpVkt6MjIySTJzOUwzSjVJdHcucG5nIl1d?sha=66d173d3d76de406",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 814938,
+      "format": "png"
+    },
+    {
+      "name": "IM Motors Azerbaijan",
+      "page": "https://turbo.az/avtosalonlar/onvolt-im-motors",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMTYvMTUvMzEvNDYvN2M1N2QxOWEtZWRlMC00ZDAzLWI3ZTctMmNiNmQxNzE2NTJiLzczNDMxXzJpRjFTYU0taXp0cGJ4STBsWWVKaFEucG5nIl1d?sha=e2461c0ece906f02",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 697482,
+      "format": "png"
+    },
+    {
+      "name": "IM Motors Azerbaijan",
+      "page": "https://turbo.az/avtosalonlar/onvolt-im-motors",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMTYvMTUvMzEvNDYvM2YxZTI1ZjAtMjUzNC00OTQ1LWEyZjUtYTM2ZmEzNTAyYzhiLzM5OTk5XzlhdTdkc0pDdnpvOXFvMVFfdFRFcEEucG5nIl1d?sha=ba77ebbb81a094a1",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1210694,
+      "format": "png"
+    },
+    {
+      "name": "IM Motors Azerbaijan",
+      "page": "https://turbo.az/avtosalonlar/onvolt-im-motors",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMTYvMTUvMzEvNDYvMmRjMDMwYjktNjVjYi00MzMzLTk5MDUtMjMzOWE2MmNhZDA3LzQwMDI4X1pEeDlXZVFZRnVldHJ0SEktVHJIYWcucG5nIl1d?sha=6767aa14f0323114",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1747325,
+      "format": "png"
+    },
+    {
+      "name": "IM Motors Azerbaijan",
+      "page": "https://turbo.az/avtosalonlar/onvolt-im-motors",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDQvMTYvMTUvMzEvNDYvYzhhYmI1YzAtOWYwMS00NTRhLWJlMmYtOWUwZGRhMmFlNmE5LzczNDMwX2xhVUVMNkd3bEtHd1VpZUZsc1lCMkEucG5nIl1d?sha=34b6fdf44463f64d",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 815056,
+      "format": "png"
+    },
+    {
+      "name": "Autohouse Trade",
+      "page": "https://turbo.az/avtosalonlar/autohouse-trade",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDQvMTgvMTYvMzIvNTcvM2ExNmFjZGEtNjIzYy00MGUxLWJlZWEtMzU2OGNkZTUwZDkwLzI3MzE0X25sNWhLNHpTbVBEUDJ5a0FqZm1XZmcucG5nIl1d?sha=d0f5ab08638f5af0",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 820301,
+      "format": "png"
+    },
+    {
+      "name": "Badamdar Filialı",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-badamdar-filiali",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDUvMTQvMTIvMTIvMDcvMmQxZjQ0OGYtN2ZkNy00NWM5LTgwY2EtNjgzNzUzZWFhMjQwLzY2MDA4Xy1mMWhwa2ViTDlGWXFuSENPYTNvV1EucG5nIl1d?sha=722b7fcf9ca0b091",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1223908,
+      "format": "png"
+    },
+    {
+      "name": "Hyundai Truck and Bus",
+      "page": "https://turbo.az/avtosalonlar/hyundai_truck_and_bus",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjMvMDkvMzAvMTEvNDcvNTMvMTMyNTYyYzMtNTk1NC00YTdlLTgwNjItNmJiYjRkZDFiODJiL2NvdmVyIFRydWNrIGFuZCBCdXMucG5nIl1d?sha=bf73e8046ab23ae1",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1266374,
+      "format": "png"
+    },
+    {
+      "name": "Hyundai Truck and Bus",
+      "page": "https://turbo.az/avtosalonlar/hyundai_truck_and_bus",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMjcvMTAvMTQzNTg2MzMtNTExNC00YTMyLTkwOGQtMzY1N2FjYjYwNDA2LzkxMDk4X1JKOExmS0kydVlhaHVjUW5IU0R6ZEEucG5nIl1d?sha=9f0afbe91cdfa468",
+      "width": 1920,
+      "height": 800,
+      "ratio": 2.4,
+      "bytes": 1982500,
+      "format": "png"
+    },
+    {
+      "name": "Hyundai Truck and Bus",
+      "page": "https://turbo.az/avtosalonlar/hyundai_truck_and_bus",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMjcvMTAvM2M4NGE0ZmEtODM2NC00YzBkLTlhOTctZjU3ZGE2MzcyYTEzLzY4MzcyX1R0NXlibmJ2NUhrRDFkVUJiU0xuTncucG5nIl1d?sha=6f2d9024eabce57b",
+      "width": 1920,
+      "height": 600,
+      "ratio": 3.2,
+      "bytes": 1108141,
+      "format": "png"
+    },
+    {
+      "name": "Hyundai Truck and Bus",
+      "page": "https://turbo.az/avtosalonlar/hyundai_truck_and_bus",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMzAvMzkvY2M1OTkwN2ItMDliNS00ZDAzLWIzYWQtMGE5YWMwOWQ3OGZkLzMwMDY5X3JQamhUZ0N6NExTcVB3ZGZzdGNRVHcucG5nIl1d?sha=c1ad0b7cf3d5af33",
+      "width": 2216,
+      "height": 709,
+      "ratio": 3.1255289139633287,
+      "bytes": 876259,
+      "format": "png"
+    },
+    {
+      "name": "Otogallery by Pegasus Auto",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-otogallery-by-pegasus-auto",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDQvMTQvMTYvMjAvMTUvOTY4NjkzYmYtNDAwMC00ZGI4LTgzYWYtYzJjMWM0NmI2MmQwLzQzODk3Xy1RNFAzeG9oekdvTnRCUWQ2ZGZmR3cucG5nIl1d?sha=787e96b2944b4d6e",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1287168,
+      "format": "png"
+    },
+    {
+      "name": "Hyundai Truck and Bus",
+      "page": "https://turbo.az/avtosalonlar/hyundai_truck_and_bus",
+      "index": 5,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjEvMTEvMjcvMTAvYWNkNmIzM2UtZGZmZi00NWY0LWIwYWMtZDkyODVmYTdiNjY0LzM1MTY2X2dXUWg0YnNaNHRRVnlJSGR3alZXOFEucG5nIl1d?sha=da00633461b35c32",
+      "width": 1920,
+      "height": 600,
+      "ratio": 3.2,
+      "bytes": 2123638,
+      "format": "png"
+    },
+    {
+      "name": "Bestune Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/bestune-azerbaijan",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTMvMTQvMjYvNDAvNTBiYWVjMTgtMWQ0MC00ZGIwLTg3ZjAtNjViZDI0MmRlNjU0LzcwMDZfMFdMcDl2X2Z1X3VSV2hGWXI4aFpRQS5wbmciXV0?sha=853c258c4462a4ca",
+      "width": 2188,
+      "height": 719,
+      "ratio": 3.043115438108484,
+      "bytes": 2158556,
+      "format": "png"
+    },
+    {
+      "name": "Bestune Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/bestune-azerbaijan",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTMvMTQvMjYvNDAvNzhlNzQwMTUtYjc3OC00YjQwLWIzYWEtYzViZTcxMThlZGM3Lzg1MTY1X1d5QmhFM0ZoSnowMkFVcWFrYTZKbWcucG5nIl1d?sha=4c958bdda27ed5ff",
+      "width": 2216,
+      "height": 709,
+      "ratio": 3.1255289139633287,
+      "bytes": 1849462,
+      "format": "png"
+    },
+    {
+      "name": "Bestune Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/bestune-azerbaijan",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMTMvMTQvMjYvNDAvMzZhYmI1ODAtZTI4NS00ZWFiLWE1NWQtMTg3NjlhMTg3ZTUzLzk3MzE4X1dOLXpVMU5TdGNTdUo3QmJCMXBYV1EucG5nIl1d?sha=c8343030bf201e97",
+      "width": 2216,
+      "height": 709,
+      "ratio": 3.1255289139633287,
+      "bytes": 1864706,
+      "format": "png"
+    },
+    {
+      "name": "Bestune Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/bestune-azerbaijan",
+      "index": 5,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjAvMTAvMzMvNDIvYWY4ZDE1MTQtMjQ5MS00ZWVlLWEzZjEtNzgzNDdjYzVlY2U4LzkxMDk4X1hoYkNHcjNObm9yOU9mN0Z1MVZQN2cucG5nIl1d?sha=03927cbbf8ce10bf",
+      "width": 2213,
+      "height": 711,
+      "ratio": 3.1125175808720114,
+      "bytes": 2036459,
+      "format": "png"
+    },
+    {
+      "name": "Canub Avto",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-canub-avto",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjEvMDcvMjkvMTUvNDYvMTQvNTNjODlmNTUtMjI2MC00OTdmLTk3YjUtOGQwNmQ3MzcwYzU1L0NvdmVyLnBuZyJdXQ?sha=e80d7bf8bc31fd4d",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1132643,
+      "format": "png"
+    },
+    {
+      "name": "111 Xəzər",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-xezer",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMTcvMDkvMTUvMTIvMDMvNDQvMzUwL0NPVkVSMy5qcGciXV0?sha=a13003e5c599c70e",
+      "width": 1508,
+      "height": 401,
+      "ratio": 3.760598503740648,
+      "bytes": 275133,
+      "format": "jpeg"
+    },
+    {
+      "name": "Abşeron Mercedes-Benz",
+      "page": "https://turbo.az/avtosalonlar/mercedes-benz-absheron",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDQvMTcvMTUvMjcvNzA4MzM0NjctOTMxYi00NTRhLWFkZDMtZjQ2OWQ1MjJmZTRhLzcyMjkxX2w0RUN2UnpDNjl2d1dkeHpyaUZVeFEuanBnIl1d?sha=b6048689b0e0b1f5",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 273291,
+      "format": "jpeg"
+    },
+    {
+      "name": "011 Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-011-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDIvMjgvMTcvMDQvMTEvY2I2MWJjNzItNDcyYS00NGEwLWFmYjktYWY2MDBjODQ5MDhkLzgzNjAzX05uVmlwTzdrXzhvMm1SMHZocG1nYkEucG5nIl1d?sha=d2b3e54136d85ae8",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 2019360,
+      "format": "png"
+    },
+    {
+      "name": "Abşeron Mercedes-Benz",
+      "page": "https://turbo.az/avtosalonlar/mercedes-benz-absheron",
+      "index": 2,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDQvMTcvMTUvMjcvMTM1NWZjM2MtMmU1NC00YWMzLWE3NmUtMTljMzVhYjkzMzEyLzcyMzA1X2pzZmNhVVNuVVF2TVlIb1VtWFQwVFEuanBnIl1d?sha=b45e4240ec631135",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 342697,
+      "format": "jpeg"
+    },
+    {
+      "name": "Bestune Azərbaycan",
+      "page": "https://turbo.az/avtosalonlar/bestune-azerbaijan",
+      "index": 4,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDUvMjAvMTAvMzAvNTgvYTcyNzcyYjAtZDljYS00MTVmLWI1ZGEtNGM0ZDVlMTJjNTYzLzU1MTgyX2NTNlFJbVdhQnB2NUFtYl9jM0pzS3cucG5nIl1d?sha=ab7b5e4d97cbdef4",
+      "width": 2216,
+      "height": 710,
+      "ratio": 3.12112676056338,
+      "bytes": 2126874,
+      "format": "png"
+    },
+    {
+      "name": "Abşeron Mercedes-Benz",
+      "page": "https://turbo.az/avtosalonlar/mercedes-benz-absheron",
+      "index": 3,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDkvMDQvMTcvMTUvMjcvOTA5MDJhMzQtYTY2Ni00MGFmLTkyN2MtYjkyZDFkYTM2ZDQ0LzcyMzEzX1FsZW1HRTBnVW5fQU1adXRxdXZyVmcuanBnIl1d?sha=a690e438cb03813c",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 366371,
+      "format": "jpeg"
+    },
+    {
+      "name": "RR 333 Cars",
+      "page": "https://turbo.az/avtosalonlar/rr-333-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjYvMDMvMDYvMTUvMjYvMzYvYjIzYmI1Y2QtODlkOS00NDBjLTg2MGItNzE1ZTUxNGUxM2U2LzE0MTc1X1QyT3l1ZnAyX2VBLXdkYUtUSTlDZ0EucG5nIl1d?sha=dc1b1fe005627a10",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1486406,
+      "format": "png"
+    },
+    {
+      "name": "Auto by Enzo",
+      "page": "https://turbo.az/avtosalonlar/auto-by-enzo",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDcvMjUvMTAvMjMvMTUvZTQ2NjNlMjgtYWVjMi00OTI0LWE1MzEtYTIxMmQ4YjRjNzNkLzkyMzEzX3dMYnd5SkdKaTc1WDFMaWtRR1JKd2cucG5nIl1d?sha=2c23ad14f04364f7",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 986048,
+      "format": "png"
+    },
+    {
+      "name": "Drive Train İmport",
+      "page": "https://turbo.az/avtosalonlar/drive-train-import",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMTAvMjQvMTUvNTQvMTkvMzM3OTAzMDUtYTQ1Yy00ZTI0LWJiMjAtMmE0YjhkYjkzODE0LzM3MzAyX2tzQkFkOThZaXBucl8wQnpOcjF5SGcucG5nIl1d?sha=6425724a776516ef",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1167712,
+      "format": "png"
+    },
+    {
+      "name": "Abşeron Cars",
+      "page": "https://turbo.az/avtosalonlar/avtosalon-absheron-cars",
+      "index": 1,
+      "url": "https://turbo.azstatic.com/uploads/W1siZiIsIjIwMjUvMDIvMTcvMTYvNTMvNTAvMTAxNzU4YTAtOTljZC00ZGIyLThiNTItMzMxNDg2M2ViZmE5LzcxMF9uXzg0YlFOd1p2cEdTRVBQQ3ZKLW5nLnBuZyJdXQ?sha=a29942f7ffb0a176",
+      "width": 2020,
+      "height": 646,
+      "ratio": 3.126934984520124,
+      "bytes": 1635651,
+      "format": "png"
+    }
+  ]
+}

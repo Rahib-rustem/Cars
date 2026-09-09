@@ -159,7 +159,7 @@ public class MediaService {
             }
         }
 
-        String ext = extensionFromFilename(request.getFilename(), contentType);
+        String ext = extensionFromFilename(null, contentType);
         String folder = isVideo ? "videos" : isDocument ? "documents" : "photos";
         String objectId = StringUtils.hasText(request.getUploadKey())
                 ? request.getUploadKey().trim()
@@ -180,6 +180,7 @@ public class MediaService {
                 .bucket(bucketName)
                 .key(s3Key)
                 .contentType(contentType)
+                .contentLength(request.getFileSize())
                 .build();
 
         PutObjectPresignRequest presignRequest = PutObjectPresignRequest.builder()
@@ -580,17 +581,19 @@ public class MediaService {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
         }
 
-        // Sniff from magic bytes when header is missing/wrong
-        if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
-            contentType = MediaMagicBytes.sniffImageContentType(bytes);
-        }
+        // Remote Content-Type is untrusted, even when it claims an allowed image type.
+        contentType = MediaMagicBytes.sniffImageContentType(bytes);
         if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
 
         try {
-            MediaImageProbe.Dimensions dim = MediaImageProbe.readDimensions(bytes, contentType);
-            assertImageDimensionsWithinRange(dim, minEdgePxFor(mediaType));
+            if ("COVER".equalsIgnoreCase(mediaType)) {
+                CoverImageValidator.validate(bytes);
+            } else {
+                MediaImageProbe.Dimensions dim = MediaImageProbe.readDimensions(bytes, contentType);
+                assertImageDimensionsWithinRange(dim, minEdgePxFor(mediaType));
+            }
         } catch (ApiException e) {
             throw e;
         } catch (Exception e) {
@@ -1135,7 +1138,7 @@ public class MediaService {
                     }
 
                     temp = Files.createTempFile("media-validate-", ".bin");
-                    downloadS3Object(objectKey, temp);
+                    downloadS3Object(objectKey, temp, kind, maxBytes);
                     materialised = temp;
                 } catch (NoSuchKeyException e) {
                     throw ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND);
@@ -1180,6 +1183,12 @@ public class MediaService {
             if ("VIDEO".equals(kind)) {
                 assertVideoDuration(materialised);
                 return null;
+            } else if ("COVER".equals(kind)) {
+                try {
+                    return CoverImageValidator.validate(Files.readAllBytes(materialised));
+                } catch (IOException e) {
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
+                }
             } else if ("LOGO".equals(kind)) {
                 // Logos are small brand marks, not photos — skip the blur/framing/screenshot heuristics.
                 return assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
@@ -1282,13 +1291,23 @@ public class MediaService {
         }
     }
 
-    private void downloadS3Object(String objectKey, Path target) throws IOException {
+    private void downloadS3Object(String objectKey, Path target, String kind, long maxBytes) throws IOException {
         GetObjectRequest get = GetObjectRequest.builder()
                 .bucket(bucketName)
                 .key(objectKey)
                 .build();
         try (ResponseInputStream<GetObjectResponse> stream = s3Client.getObject(get)) {
-            Files.copy(stream, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            try (var out = Files.newOutputStream(target)) {
+                byte[] buffer = new byte[8192];
+                long total = 0;
+                int count;
+                while ((count = stream.read(buffer)) != -1) {
+                    total += count;
+                    if (total > maxBytes) { stream.abort(); assertSizeWithinLimit(total, kind, maxBytes); }
+                    out.write(buffer, 0, count);
+                }
+                assertSizeWithinLimit(total, kind, maxBytes);
+            }
         }
     }
 

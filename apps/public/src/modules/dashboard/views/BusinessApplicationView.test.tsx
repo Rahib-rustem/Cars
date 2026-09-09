@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import az from '@cars/shared/i18n/translations/az';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
@@ -78,6 +78,17 @@ describe('BusinessApplicationView', () => {
     expect(screen.getByLabelText(az['business.official.checkbox'], { exact: false })).toBeInTheDocument();
     // Optional profile is collapsed by default.
     expect(screen.queryByLabelText(az['dealer.about'], { exact: false })).not.toBeInTheDocument();
+  });
+
+  it('hides the tagline for official representatives and restores it when unchecked', async () => {
+    renderView();
+    const checkbox = await screen.findByLabelText(az['business.official.checkbox'], { exact: false });
+    const tagline = screen.getByLabelText(az['business.tagline'], { exact: false });
+    fireEvent.change(tagline, { target: { value: 'Avtomobil idxalı' } });
+    fireEvent.click(checkbox);
+    expect(screen.queryByLabelText(az['business.tagline'], { exact: false })).not.toBeInTheDocument();
+    fireEvent.click(checkbox);
+    expect(screen.getByLabelText(az['business.tagline'], { exact: false })).toHaveValue('Avtomobil idxalı');
   });
 
   it('a PENDING application locks the form and shows the status panel', async () => {

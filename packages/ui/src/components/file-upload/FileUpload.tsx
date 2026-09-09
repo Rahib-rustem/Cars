@@ -25,6 +25,7 @@ export interface FileUploadProps {
   onChange: (value: string | string[]) => void;
   /** Upload local file → returns our public URL */
   onUploadFile: (file: File) => Promise<string>;
+  validateFile?: (file: File) => Promise<void>;
   /**
    * Server-side import fallback when the browser cannot fetch the remote URL (CORS).
    * Prefer client fetch → File → onUploadFile when possible.
@@ -84,6 +85,7 @@ function FileUploadInner(
     value,
     onChange,
     onUploadFile,
+    validateFile,
     onImportUrl,
     multiple = false,
     maxFiles = 1,
@@ -169,6 +171,18 @@ function FileUploadInner(
     const list = Array.from(files).slice(0, maxFiles - displayUrls.length);
     if (!list.length) return;
 
+    if (validateFile) {
+      setBusy(true);
+      try {
+        for (const file of list) await validateFile(file);
+      } catch (error) {
+        onError?.(error instanceof Error ? error.message : String(error));
+        if (inputRef.current) inputRef.current.value = '';
+        return;
+      } finally {
+        setBusy(false);
+      }
+    }
     if (deferUpload) {
       const newPending: PendingPreview[] = list.map((file) => {
         const id = `pending-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;

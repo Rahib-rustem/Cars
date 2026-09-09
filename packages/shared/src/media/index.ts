@@ -22,3 +22,5 @@ export { sniffImageContentType, sniffVideoContentType, readFileHeader } from './
 export { inspectImageQuality, type ImageQualityIssue } from './imageQuality';
 export { urlToImageFile } from './urlToImageFile';
 export { resizeImageIfNeeded, type ResizeImageOptions } from './resizeImage';
+
+export { COVER_MEDIA, CoverValidationError, validateCoverFile } from './validateCoverFile';

@@ -111,6 +111,7 @@ public enum ErrorCode {
     MEDIA_PROBE_FAILED("media.probe_failed"),
     MEDIA_VIDEO_TOO_LARGE("media.video_too_large"),
     MEDIA_IMAGE_TOO_LARGE("media.image_too_large"),
+    MEDIA_COVER_DIMENSIONS("media.cover_dimensions"),
     MEDIA_IMAGE_DIMENSIONS("media.image_dimensions"),
     MEDIA_IMAGE_BLURRY("media.image_blurry"),
     MEDIA_IMAGE_FRAMED("media.image_framed"),

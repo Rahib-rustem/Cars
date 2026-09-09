@@ -1,0 +1,362 @@
+[
+  {
+    "salon": "030 Avto",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1863314,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/3aec8be2-41ec-4f06-93c8-5015ebd02f3e.png"
+  },
+  {
+    "salon": "111 Xəzər",
+    "index": 1,
+    "width": 1508,
+    "height": 401,
+    "ratio": 3.7606,
+    "format": "jpeg",
+    "bytes": 275133,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/6c6a9ff8-a702-43c9-bc4f-d92642a2e187.jpg"
+  },
+  {
+    "salon": "123 Avto",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1146588,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/f27ca972-fa03-4680-9ea0-b944dc0d30ef.png"
+  },
+  {
+    "salon": "Abşeron Mercedes-Benz",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "jpeg",
+    "bytes": 273291,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/dc337ed2-cc8b-44f2-b471-75b84ee598c4.jpg"
+  },
+  {
+    "salon": "Abşeron Mercedes-Benz",
+    "index": 2,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "jpeg",
+    "bytes": 342697,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/796447e3-293d-4ff2-be31-1a72523030e7.jpg"
+  },
+  {
+    "salon": "Abşeron Mercedes-Benz",
+    "index": 3,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "jpeg",
+    "bytes": 366371,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/e13d0f27-b408-42bf-8160-ac439bca8d76.jpg"
+  },
+  {
+    "salon": "Audi Azərbaycan",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1853819,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/4b2b1654-fb4a-4b9d-9b4d-b652947be7c8.png"
+  },
+  {
+    "salon": "Audi Azərbaycan",
+    "index": 2,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1243854,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/80f232b7-b173-4819-aff0-3fbaa8928507.png"
+  },
+  {
+    "salon": "Audi Azərbaycan",
+    "index": 3,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1109709,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/e17ca07a-dec4-4cde-baa0-f6cbd848da2e.png"
+  },
+  {
+    "salon": "Audi Azərbaycan",
+    "index": 4,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1331447,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/56ab0efa-78c7-4859-8122-e47d60122541.png"
+  },
+  {
+    "salon": "Auto Mall",
+    "index": 1,
+    "width": 1010,
+    "height": 323,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 569273,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/682454e6-b0ae-4191-8568-95d9005d0704.png"
+  },
+  {
+    "salon": "Autoport",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 883623,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/b21278c6-e2c1-4b85-a92a-4798aea601e6.png"
+  },
+  {
+    "salon": "Avto Drive",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 729409,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/987f4784-6e61-429c-bd09-deee8e99d4b7.png"
+  },
+  {
+    "salon": "AzCar Motors",
+    "index": 1,
+    "width": 4040,
+    "height": 1292,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 4924282,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/01dcb485-b003-41e7-a735-8254363c03a6.png"
+  },
+  {
+    "salon": "BMW Baku",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1520138,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/bda54dc2-f6ec-461f-97f1-d401d63d4bf9.png"
+  },
+  {
+    "salon": "BMW Baku",
+    "index": 2,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1402317,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/3c1e41d9-a965-4c6f-bab5-aea532f3b6d1.png"
+  },
+  {
+    "salon": "BMW Baku",
+    "index": 3,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1467743,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/ac752d26-a180-4842-be1d-fc04913fd3b3.png"
+  },
+  {
+    "salon": "BMW Baku",
+    "index": 4,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1614544,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/8af8ef63-0d80-420d-b85a-14e1da2510da.png"
+  },
+  {
+    "salon": "BMW Baku",
+    "index": 5,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 2010180,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/d03b153f-2885-4652-a50a-4c9e67588c1c.png"
+  },
+  {
+    "salon": "Chery Azərbaycan",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1137236,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/f89e3f7a-8c91-40da-8f98-bd975e097355.png"
+  },
+  {
+    "salon": "Chery Azərbaycan",
+    "index": 2,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1269787,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/f72bcb08-11a7-4871-b3cd-6d3cbae9f495.png"
+  },
+  {
+    "salon": "Chery Azərbaycan",
+    "index": 3,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1799815,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/19d1693d-62d7-4368-8068-eeb7651b7830.png"
+  },
+  {
+    "salon": "Hyundai Azerbaijan",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 832182,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/56027994-0d55-418a-a9e2-e98177e512d1.png"
+  },
+  {
+    "salon": "Hyundai Azerbaijan",
+    "index": 2,
+    "width": 4040,
+    "height": 1292,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 4305688,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/2322ca47-2869-4c2d-a842-4431712a8a29.png"
+  },
+  {
+    "salon": "Hyundai Azerbaijan",
+    "index": 3,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1969865,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/411622c9-7950-4d04-bc60-00c868b8dd62.png"
+  },
+  {
+    "salon": "Hyundai Azerbaijan",
+    "index": 4,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1713874,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/68730212-7ef9-44ab-b15e-e10c1b1bd8be.png"
+  },
+  {
+    "salon": "Kia Azərbaycan",
+    "index": 1,
+    "width": 2021,
+    "height": 646,
+    "ratio": 3.12848,
+    "format": "png",
+    "bytes": 1108783,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/807f7f78-7b21-45b3-8ae0-3f15b3c6ce53.png"
+  },
+  {
+    "salon": "Kia Azərbaycan",
+    "index": 2,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1433717,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/b5c4480a-1d9e-47f3-b4ef-458a77ab50c1.png"
+  },
+  {
+    "salon": "Kia Azərbaycan",
+    "index": 3,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1259272,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/5282fecf-187c-49c6-bf6c-5a5c1e71f495.png"
+  },
+  {
+    "salon": "Kia Azərbaycan",
+    "index": 4,
+    "width": 1600,
+    "height": 511,
+    "ratio": 3.13112,
+    "format": "jpeg",
+    "bytes": 163173,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/f7d10027-7da5-42e0-948b-b7fc5b49731e.jpg"
+  },
+  {
+    "salon": "Okean",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "jpeg",
+    "bytes": 536876,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/4b1e941b-4f73-488c-9933-a23251e9bce7.jpg"
+  },
+  {
+    "salon": "Toyota Abşeron Mərkəzi",
+    "index": 1,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "jpeg",
+    "bytes": 229492,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/01607adc-5696-493d-9bb0-55665c82a4e6.jpg"
+  },
+  {
+    "salon": "Toyota Abşeron Mərkəzi",
+    "index": 2,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1100410,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/53f5c638-16c4-423e-a854-2edee8f15f41.png"
+  },
+  {
+    "salon": "Toyota Abşeron Mərkəzi",
+    "index": 3,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 917863,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/c5618914-3041-4858-aae0-bdfb76288bb9.png"
+  },
+  {
+    "salon": "Toyota Abşeron Mərkəzi",
+    "index": 4,
+    "width": 2020,
+    "height": 646,
+    "ratio": 3.12693,
+    "format": "png",
+    "bytes": 1554412,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/d1281d3f-2f27-4f2f-96be-c12dffc2d62b.png"
+  },
+  {
+    "salon": "Toyota Abşeron Mərkəzi",
+    "index": 5,
+    "width": 2020,
+    "height": 640,
+    "ratio": 3.15625,
+    "format": "png",
+    "bytes": 852256,
+    "url": "https://cars-media-dev.s3.eu-north-1.amazonaws.com/uploads/7/photos/8383593b-9602-40da-86a1-e8bea6ca57fe.png"
+  }
+]
