@@ -294,7 +294,13 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
     }
     void load();
     return () => { cancelled = true; };
-  }, [t, login, authLoading, user]);
+    // Bootstrap once auth settles and again only if the signed-in identity itself
+    // changes. `login`/`t` are stable (memoised in their providers); depending on
+    // the whole `user` object instead re-ran this on every render that handed back
+    // a fresh reference, and the server-copy hydration below (fresh `[]` defaults)
+    // then looped setState -> re-render until the heap was exhausted.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, user?.id]);
 
   useEffect(() => {
     if (application?.status !== 'APPROVED') return;

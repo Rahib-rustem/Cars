@@ -4,12 +4,14 @@ import az from '@cars/shared/i18n/translations/az';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { BusinessApplicationView } from './BusinessApplicationView';
 
-// The interactive specs are split across sibling files so each jsdom worker only mounts a
-// couple of full forms — the whole set in one worker outgrows its heap:
+// The interactive specs live in sibling files, one concern each:
 //   .validation.test.tsx  — required fields, Distributor→make
 //   .submit.test.tsx      — authed submit, optional "Ətraflı məlumat" section
 //   .guest.test.tsx       — guest → OTP wizard (portal-heavy Modal)
 // This file keeps the static-render and locked-state checks.
+// (The split originally worked around a render loop that exhausted a worker's
+//  heap — fixed at source in BusinessApplicationView's bootstrap effect + the
+//  memoised AuthContext value; the files can be recombined if ever convenient.)
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }),
