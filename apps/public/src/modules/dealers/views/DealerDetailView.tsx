@@ -92,7 +92,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
 
           <div className="flex flex-col gap-5">
             <article className="min-w-0 rounded-xl border border-gray-200 bg-white shadow-sm">
-              <div className="relative aspect-video overflow-hidden sm:aspect-auto rounded-t-xl bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50 sm:h-56 lg:h-64">
+              <div className="relative aspect-[2020/646] overflow-hidden rounded-t-xl bg-gradient-to-br from-slate-200 via-slate-100 to-orange-50">
                 <DealerCoverSlider
                   urls={coverUrls}
                   alt={dealer.companyName}

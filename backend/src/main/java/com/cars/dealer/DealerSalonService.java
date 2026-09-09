@@ -31,6 +31,7 @@ public class DealerSalonService {
     private final CarRepository carRepository;
     private final SlugService slugService;
     private final NotificationService notificationService;
+    private final com.cars.media.MediaService mediaService;
 
     @Transactional(readOnly = true)
     public DealerSalonResponse getSalon(Long userId) {
@@ -417,6 +418,13 @@ public class DealerSalonService {
             covers = DealerSalonResponse.resolveCoverUrls(null, request.getCoverPhotoUrl());
         } else {
             covers = DealerSalonResponse.resolveCoverUrls(base.getCoverPhotoUrls(), base.getCoverPhotoUrl());
+        }
+
+        // Preserve legacy imports, but validate every newly attached cover independently of client mediaType.
+        var trustedCovers = new java.util.HashSet<>(DealerSalonResponse.resolveCoverUrls(base.getCoverPhotoUrls(), base.getCoverPhotoUrl()));
+        trustedCovers.addAll(DealerSalonResponse.resolveCoverUrls(dealer.getCoverPhotoUrls(), dealer.getCoverPhotoUrl()));
+        for (String cover : covers) {
+            if (!trustedCovers.contains(cover)) mediaService.confirmUpload(dealer.getUser().getId(), cover, "COVER");
         }
 
         List<String> addresses;

@@ -321,7 +321,7 @@ class MediaServiceValidationTest {
 
             ApiException ex = assertThrows(ApiException.class, () -> mediaService.confirmUpload(
                     TEST_USER_ID, localPublicUrl + "/" + relative, "COVER"));
-            assertEquals(ErrorCode.MEDIA_IMAGE_DIMENSIONS, ex.getErrorCode());
+            assertEquals(ErrorCode.MEDIA_COVER_DIMENSIONS, ex.getErrorCode());
         } finally {
             Files.deleteIfExists(stored);
         }

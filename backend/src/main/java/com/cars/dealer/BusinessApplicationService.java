@@ -76,6 +76,12 @@ public class BusinessApplicationService {
                 .findFirstByUserIdOrderByCreatedAtDesc(userId)
                 .filter(current -> current.getStatus() == BusinessApplicationStatus.PENDING)
                 .orElseGet(BusinessApplication::new);
+        if (request.coverPhotoUrls() != null) {
+            List<String> previous = application.getCoverPhotoUrls() == null ? List.of() : application.getCoverPhotoUrls();
+            for (String cover : request.coverPhotoUrls()) {
+                if (!previous.contains(cover.trim())) mediaService.confirmUpload(userId, cover.trim(), "COVER");
+            }
+        }
         application.setUser(user);
         // Every application is an Avtosalon; the Diler/Distributor distinction is officialRequested.
         application.setBusinessType(DealerBusinessType.SHOWROOM);

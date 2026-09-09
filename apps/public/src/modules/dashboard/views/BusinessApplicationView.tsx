@@ -1,5 +1,7 @@
 'use client';
 
+import { validateCoverFile } from '@cars/shared/media';
+
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Alert, Badge, Button, Card, CardBody, Checkbox, Input, Skeleton, Textarea } from '@/design-system';
@@ -371,7 +373,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
       const saved = await dashboardApi.submitBusinessApplication({
         applicantName: applicantName.trim(),
         companyName: companyName.trim(),
-        tagline: tagline.trim() || undefined,
+        tagline: officialRequested ? '' : tagline.trim() || undefined,
         website: website.trim() || undefined,
         contactEmail: contactEmail.trim() || undefined,
         phone: trimmedPhone ? normalizeAzPhone(trimmedPhone) : undefined,
@@ -565,6 +567,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                 error={fieldErrors.companyName}
               />
 
+              {!officialRequested && (
               <Input
                 label={t('business.tagline')}
                 leftIcon={<SparkleIcon {...iconProps} />}
@@ -573,6 +576,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                 onChange={(e) => setTagline(e.target.value)}
                 maxLength={80}
               />
+              )}
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <Input
@@ -692,6 +696,10 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                         ref={coverUploadRef}
                         deferUpload
                         variant="cover"
+                        validateFile={async (file) => {
+                          try { await validateCoverFile(file); }
+                          catch (error) { throw new Error(resolveMediaUploadErrorMessage(error, t('common.error'), t)); }
+                        }}
                         multiple
                         maxFiles={MAX_COVERS}
                         value={coverPhotoUrls}
