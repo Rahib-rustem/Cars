@@ -2625,6 +2625,8 @@
             "type" : "string"
           },
           "coverPhotoUrls" : {
+            "maxItems" : 5,
+            "minItems" : 0,
             "type" : "array",
             "items" : {
               "maxLength" : 1000,
@@ -3168,6 +3170,8 @@
             "type" : "string"
           },
           "coverPhotoUrls" : {
+            "maxItems" : 5,
+            "minItems" : 0,
             "type" : "array",
             "items" : {
               "maxLength" : 500,
