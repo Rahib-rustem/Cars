@@ -16,8 +16,6 @@ interface Props {
   sellerName?: string;
   showSellerRole?: boolean;
   sellerPhone?: string | null;
-  dealerSlug?: string | null;
-  isOfficial?: boolean | null;
   dealerId?: number | null;
   ownerId?: number | null;
   location?: string | null;
@@ -107,12 +105,12 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
       </div>
       {phoneError ? <p className="mt-2 text-xs text-red-600">{phoneError}</p> : null}
       <div className={cn('mt-4 hidden lg:grid', displayPhone ? 'grid-cols-2 gap-2' : '', embedded && !showIdentityRow && 'border-t border-gray-100 pt-4 lg:ml-[78px]')}>
-        {displayPhone ? (revealedPhone ? <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap')} asChild><a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a></Button> : <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap px-3')} isLoading={revealingPhone} onClick={() => void revealPhone()}>{t('car.contact.showPhone')}</Button>) : null}
+        {displayPhone ? (revealedPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap')} asChild><a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a></Button> : <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap px-3')} isLoading={revealingPhone} onClick={() => void revealPhone()}>{t('car.contact.showPhone')}</Button>) : null}
         {whatsappButton}
       </div>
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm lg:hidden">
         <div className={cn('mx-auto grid max-w-5xl gap-2', displayPhone ? 'grid-cols-2' : 'grid-cols-1')}>
-          {displayPhone ? <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap')} isLoading={revealingPhone} onClick={() => void handleCall()}><PhoneIcon size={16} className="mr-2" />{t('car.contact.call')}</Button> : null}
+          {displayPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap')} isLoading={revealingPhone} onClick={() => void handleCall()}><PhoneIcon size={16} className="mr-2" />{t('car.contact.call')}</Button> : null}
           {whatsappButton}
         </div>
       </div>

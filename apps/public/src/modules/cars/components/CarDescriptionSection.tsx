@@ -37,7 +37,7 @@ export function CarDescriptionSection({ html }: CarDescriptionSectionProps) {
       className="rounded-xl border border-gray-100 bg-white p-6 shadow-card"
       aria-labelledby="car-description-heading"
     >
-      <h2 id="car-description-heading" className="mb-3 font-semibold text-gray-900">
+      <h2 id="car-description-heading" className="mb-3 text-base font-bold text-gray-900">
         {t('car.description')}
       </h2>
 

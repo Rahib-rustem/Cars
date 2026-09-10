@@ -12,9 +12,15 @@ interface ShareListingButtonProps {
   title: string;
   slug: string;
   className?: string;
+  /**
+   * `overlay`: icon-only circular control that sits directly on the gallery photo
+   * (top-right, next to the favorite heart) — mirrors FavoriteButton's overlay
+   * variant and the mobile app's detail-screen share action.
+   */
+  variant?: 'default' | 'overlay';
 }
 
-export function ShareListingButton({ title, slug, className }: ShareListingButtonProps) {
+export function ShareListingButton({ title, slug, className, variant = 'default' }: ShareListingButtonProps) {
   const { t, locale } = useI18n();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
@@ -43,6 +49,29 @@ export function ShareListingButton({ title, slug, className }: ShareListingButto
     } finally {
       setBusy(false);
     }
+  }
+
+  if (variant === 'overlay') {
+    return (
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={handleShare}
+        disabled={busy}
+        aria-label={t('share.listing')}
+        title={t('share.listing')}
+        // White circular chip with a dark glyph — same treatment as FavoriteButton's
+        // default variant and the app's _GalleryActionSurface. Tap area ~44px.
+        className={cn(
+          'relative h-8 w-8 rounded-full border border-gray-200 bg-white/90 shadow-sm backdrop-blur-sm hover:bg-white disabled:opacity-60',
+          "before:absolute before:-inset-1.5 before:content-['']",
+          className,
+        )}
+      >
+        <ShareIcon size={16} className="text-gray-600" />
+      </Button>
+    );
   }
 
   return (
