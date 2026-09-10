@@ -27,6 +27,7 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
   const { hasPermission, loading } = usePermissions();
   const {
     pendingModeration,
+    pendingReports,
     unseenBusinessApplications,
     unseenSalonReviews,
     unseenShowroomDealers,
@@ -88,6 +89,11 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
               {to === '/moderation' && pendingModeration > 0 && (
                 <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
                   {pendingModeration > 99 ? '99+' : pendingModeration}
+                </span>
+              )}
+              {to === '/reports' && pendingReports > 0 && (
+                <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
+                  {pendingReports > 99 ? '99+' : pendingReports}
                 </span>
               )}
               {to === '/business-applications' && unseenBusinessApplications > 0 && (
