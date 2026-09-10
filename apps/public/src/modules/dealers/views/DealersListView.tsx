@@ -63,7 +63,7 @@ async function DealersGrid({
       <p className="text-sm text-gray-500">
         {t('common.total', { count: String(result.totalElements) })}
       </p>
-      <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
         {result.content.map((dealer) => (
           <DealerCard key={dealer.id} dealer={dealer} />
         ))}
@@ -83,7 +83,7 @@ async function DealersGrid({
 
 function DealersGridSkeleton() {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
       {Array.from({ length: 8 }).map((_, i) => (
         <DealerCardSkeleton key={i} />
       ))}

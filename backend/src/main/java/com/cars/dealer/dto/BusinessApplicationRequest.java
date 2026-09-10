@@ -52,7 +52,7 @@ public record BusinessApplicationRequest(
         @Size(max = 100) String city,
         @Size(max = 2000) String workingHours,
         @Size(max = 500) String logoUrl,
-        List<@NotBlank @Size(max = 500) String> coverPhotoUrls,
+        @Size(max = 5) List<@NotBlank @Size(max = 500) String> coverPhotoUrls,
         /** "Əlavə xidmətlər" toggles — null/false both mean "not offered". */
         Boolean offersFinancing,
         Boolean offersTradeIn,

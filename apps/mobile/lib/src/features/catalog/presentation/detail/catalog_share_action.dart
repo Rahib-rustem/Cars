@@ -44,7 +44,8 @@ class CatalogShareAction extends StatelessWidget {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             )
           : null,
-      icon: const Icon(Icons.ios_share_outlined),
+      // Connected-nodes share glyph — matches the web listing detail's share icon.
+      icon: const Icon(Icons.share_outlined),
     );
   }
 }

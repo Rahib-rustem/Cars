@@ -283,18 +283,19 @@ class _DetailContent extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
+            const SizedBox(width: AppSpacing.xs),
+            // Matches mobile web: the tag hugs its own width (shrink-wrap) so the
+            // title's Expanded keeps the rest of the row; a huge price clips at
+            // the edge rather than throwing an overflow.
+            UnconstrainedBox(
+              clipBehavior: Clip.hardEdge,
               child: Transform.translate(
                 offset: const Offset(AppSpacing.md, -AppSpacing.xs),
-                child: Align(
-                  alignment: Alignment.topRight,
-                  child: _DetailPriceRow(
-                    detail: detail,
-                    priceRow: priceRow,
-                    isApprox: isApprox,
-                    colors: Theme.of(context).colorScheme,
-                  ),
+                child: _DetailPriceRow(
+                  detail: detail,
+                  priceRow: priceRow,
+                  isApprox: isApprox,
+                  colors: Theme.of(context).colorScheme,
                 ),
               ),
             ),
@@ -390,7 +391,8 @@ class _DetailPriceRow extends StatelessWidget {
     child: ColoredBox(
       color: colors.primary,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 12, 10, 12),
+        // Mobile web's tag padding (pl-6 pr-5 py-3).
+        padding: const EdgeInsets.fromLTRB(24, 12, 20, 12),
         child: child,
       ),
     ),

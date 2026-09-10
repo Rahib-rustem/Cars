@@ -3,6 +3,7 @@
 import React, {
   createContext,
   useContext,
+  useMemo,
   useState,
   useLayoutEffect,
   useCallback,
@@ -226,21 +227,23 @@ export function AuthProvider({
     [],
   );
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isLoading,
-        isAuthenticated: !!user,
-        authHint: authHint || !!user,
-        login,
-        logout,
-        patchUser,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+  // Memoised so consumers (and their effect dep arrays) only see a new value
+  // when something actually changed — an unstable object here re-runs every
+  // `useAuth()` consumer's effects on every provider render.
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      user,
+      isLoading,
+      isAuthenticated: !!user,
+      authHint: authHint || !!user,
+      login,
+      logout,
+      patchUser,
+    }),
+    [user, isLoading, authHint, login, logout, patchUser],
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

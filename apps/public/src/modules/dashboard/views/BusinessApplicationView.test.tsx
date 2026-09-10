@@ -1,15 +1,17 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import az from '@cars/shared/i18n/translations/az';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { BusinessApplicationView } from './BusinessApplicationView';
 
-// The interactive specs are split across sibling files so each jsdom worker only mounts a
-// couple of full forms — the whole set in one worker outgrows its heap:
+// The interactive specs live in sibling files, one concern each:
 //   .validation.test.tsx  — required fields, Distributor→make
 //   .submit.test.tsx      — authed submit, optional "Ətraflı məlumat" section
 //   .guest.test.tsx       — guest → OTP wizard (portal-heavy Modal)
 // This file keeps the static-render and locked-state checks.
+// (The split originally worked around a render loop that exhausted a worker's
+//  heap — fixed at source in BusinessApplicationView's bootstrap effect + the
+//  memoised AuthContext value; the files can be recombined if ever convenient.)
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }),
@@ -63,7 +65,7 @@ describe('BusinessApplicationView', () => {
     getBusinessApplication.mockResolvedValue(null);
   });
 
-  it('renders a sectioned form: static Avtosalon type (no dropdown, no "coming soon" line), '
+  it('renders a sectioned form: static Avtosalon type (no dropdown), '
     + 'no personal-mobile field, and the Distributor checkbox near the top', async () => {
     renderView();
 
@@ -71,13 +73,23 @@ describe('BusinessApplicationView', () => {
     expect(screen.getByText(az['business.section.applicant'])).toBeInTheDocument();
     expect(screen.getByText(az['business.section.business'])).toBeInTheDocument();
     expect(screen.getByText(az['business.type.showroom'])).toBeInTheDocument();
-    expect(screen.queryByText(az['autoServices.banner.soon'])).not.toBeInTheDocument();
     expect(screen.queryByText(az['business.publish.guestHint'])).not.toBeInTheDocument();
     // The applicant's personal number is no longer a form field.
     expect(screen.queryByLabelText(az['business.mobile'], { exact: false })).not.toBeInTheDocument();
     expect(screen.getByLabelText(az['business.official.checkbox'], { exact: false })).toBeInTheDocument();
     // Optional profile is collapsed by default.
     expect(screen.queryByLabelText(az['dealer.about'], { exact: false })).not.toBeInTheDocument();
+  });
+
+  it('hides the tagline for official representatives and restores it when unchecked', async () => {
+    renderView();
+    const checkbox = await screen.findByLabelText(az['business.official.checkbox'], { exact: false });
+    const tagline = screen.getByLabelText(az['business.tagline'], { exact: false });
+    fireEvent.change(tagline, { target: { value: 'Avtomobil idxalı' } });
+    fireEvent.click(checkbox);
+    expect(screen.queryByLabelText(az['business.tagline'], { exact: false })).not.toBeInTheDocument();
+    fireEvent.click(checkbox);
+    expect(screen.getByLabelText(az['business.tagline'], { exact: false })).toHaveValue('Avtomobil idxalı');
   });
 
   it('a PENDING application locks the form and shows the status panel', async () => {

@@ -2,6 +2,9 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 interface SidebarState {
   pendingModeration: number;
+  /** Open listing reports awaiting an admin (the queue is delete-on-dismiss, so this
+   *  is simply the row count — shared across all admins, like pendingModeration). */
+  pendingReports: number;
   unseenBusinessApplications: number;
   /** Unseen pending salon profile reviews (Avtosalonlar). */
   unseenSalonReviews: number;
@@ -13,6 +16,7 @@ const sidebarSlice = createSlice({
   name: 'sidebar',
   initialState: {
     pendingModeration: 0,
+    pendingReports: 0,
     unseenBusinessApplications: 0,
     unseenSalonReviews: 0,
     unseenShowroomDealers: 0,
@@ -20,6 +24,9 @@ const sidebarSlice = createSlice({
   reducers: {
     setPendingModeration(state, action: PayloadAction<number>) {
       state.pendingModeration = action.payload;
+    },
+    setPendingReports(state, action: PayloadAction<number>) {
+      state.pendingReports = action.payload;
     },
     incrementPendingModeration(state) {
       state.pendingModeration += 1;
@@ -41,6 +48,7 @@ const sidebarSlice = createSlice({
 
 export const {
   setPendingModeration,
+  setPendingReports,
   incrementPendingModeration,
   decrementPendingModeration,
   setUnseenBusinessApplications,
@@ -52,6 +60,7 @@ export default sidebarSlice.reducer;
 
 interface SidebarSliceState { sidebar: SidebarState }
 export const selectPendingModeration = (s: SidebarSliceState) => s.sidebar.pendingModeration;
+export const selectPendingReports = (s: SidebarSliceState) => s.sidebar.pendingReports;
 export const selectUnseenBusinessApplications = (s: SidebarSliceState) =>
   s.sidebar.unseenBusinessApplications;
 export const selectUnseenSalonReviews = (s: SidebarSliceState) => s.sidebar.unseenSalonReviews;

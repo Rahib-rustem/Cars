@@ -3,15 +3,18 @@ import type { DealerBusinessType } from '@cars/types';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   setPendingModeration,
+  setPendingReports,
   setUnseenBusinessApplications,
   setUnseenSalonReviews,
   setUnseenShowroomDealers,
   selectPendingModeration,
+  selectPendingReports,
   selectUnseenBusinessApplications,
   selectUnseenSalonReviews,
   selectUnseenShowroomDealers,
 } from '@/store/slices/sidebarSlice';
 import { useGetModerationCountQuery } from '@/services/endpoints/cars/carsApi';
+import { useGetListingReportsCountQuery } from '@/services/endpoints/reports/reportsApi';
 import {
   useGetBusinessApplicationsCountQuery,
   useGetSalonReviewsCountQuery,
@@ -39,13 +42,20 @@ export function useSidebarPendingCounts() {
   const { hasPermission } = usePermissions();
   const canSeeModeration = hasPermission('moderation.read');
   const canSeeDealers = hasPermission('dealers.read');
+  const canSeeReports = hasPermission('reports.read');
   const pendingModeration = useAppSelector(selectPendingModeration);
+  const pendingReports = useAppSelector(selectPendingReports);
   const unseenBusinessApplications = useAppSelector(selectUnseenBusinessApplications);
   const unseenSalonReviews = useAppSelector(selectUnseenSalonReviews);
   const unseenShowroomDealers = useAppSelector(selectUnseenShowroomDealers);
 
   const { data: apiCount } = useGetModerationCountQuery(undefined, {
     skip: !isAuthenticated || !canSeeModeration,
+    pollingInterval: 60_000,
+  });
+
+  const { data: reportsCount } = useGetListingReportsCountQuery(undefined, {
+    skip: !isAuthenticated || !canSeeReports,
     pollingInterval: 60_000,
   });
 
@@ -76,6 +86,12 @@ export function useSidebarPendingCounts() {
   }, [apiCount, dispatch]);
 
   useEffect(() => {
+    if (reportsCount?.count !== undefined) {
+      dispatch(setPendingReports(reportsCount.count));
+    }
+  }, [reportsCount?.count, dispatch]);
+
+  useEffect(() => {
     syncUnseen();
   }, [syncUnseen]);
 
@@ -103,6 +119,7 @@ export function useSidebarPendingCounts() {
 
   return {
     pendingModeration,
+    pendingReports,
     unseenBusinessApplications,
     unseenSalonReviews,
     unseenShowroomDealers,

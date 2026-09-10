@@ -66,6 +66,7 @@ export const ERROR_I18N_KEYS = {
   'media.probe_failed': 'error.media.probe_failed',
   'media.video_too_large': 'error.media.video_too_large',
   'media.image_too_large': 'error.media.image_too_large',
+  'media.cover_dimensions': 'error.media.cover_dimensions',
   'media.image_dimensions': 'error.media.image_dimensions',
   'media.image_blurry': 'error.media.image_blurry',
   'media.image_framed': 'error.media.image_framed',

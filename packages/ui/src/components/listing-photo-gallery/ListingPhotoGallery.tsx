@@ -792,37 +792,16 @@ export function ListingPhotoGallery({
               />
             )}
 
+            {/* No inline prev/next arrows on the hero — navigation is swipe (touch),
+                the thumbnail strip below, or ArrowLeft/ArrowRight keys. Only the
+                photo counter stays. */}
             {showControls && (
-              <>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    goPrev();
-                  }}
-                  aria-label={labels.previous}
-                  className="absolute left-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition before:absolute before:-inset-0.5 before:content-[''] hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
-                >
-                  <ArrowLeftIcon size={20} />
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    goNext();
-                  }}
-                  aria-label={labels.next}
-                  className="absolute right-3 top-1/2 z-[2] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur-sm transition before:absolute before:-inset-0.5 before:content-[''] hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
-                >
-                  <ArrowRightIcon size={20} />
-                </button>
-                <span
-                  className="pointer-events-none absolute bottom-3 right-3 z-[2] rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm"
-                  aria-live="polite"
-                >
-                  {labels.photoOf(displayIndex + 1, photos.length)}
-                </span>
-              </>
+              <span
+                className="pointer-events-none absolute bottom-3 right-3 z-[2] rounded-full bg-black/45 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm"
+                aria-live="polite"
+              >
+                {labels.photoOf(displayIndex + 1, photos.length)}
+              </span>
             )}
 
             {overlay}

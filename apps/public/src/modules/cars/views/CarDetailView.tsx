@@ -37,8 +37,8 @@ import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhot
 import { GalleryMetaOverlay, ListingMetaRow } from '../components/GalleryMetaOverlay';
 import { ListingDetailActions } from '../components/ListingDetailActions';
 import { ListingIdChip } from '../components/ListingIdChip';
-import { ListingCardPriceRow } from '../components/ListingCardPriceRow';
-import { GalleryFavoriteOverlay } from '../components/GalleryFavoriteOverlay';
+import { ListingPriceDisplay } from '../components/ListingPriceDisplay';
+import { GalleryActionsOverlay } from '../components/GalleryActionsOverlay';
 import { SoldListingBanner, SoldListingStamp } from '../components/SoldListingNotice';
 import { ViewCountBeacon } from '../components/ViewCountBeacon';
 import { VinLookupRow } from '../components/VinLookupRow';
@@ -284,7 +284,11 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                     }
                   />
                   <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
-                  <GalleryFavoriteOverlay carId={car.id} />
+                  <GalleryActionsOverlay
+                    carId={car.id}
+                    shareSlug={canonicalSlug}
+                    shareTitle={`${car.year} ${car.make} ${car.model}`}
+                  />
                   <ListingMetaRow viewsText={viewsText} postedAt={postedAt} />
                   {isSold && (
                     <SoldListingStamp
@@ -302,26 +306,45 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                     </div>
                   )}
                   <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
-                  <GalleryFavoriteOverlay carId={car.id} />
+                  <GalleryActionsOverlay
+                    carId={car.id}
+                    shareSlug={canonicalSlug}
+                    shareTitle={`${car.year} ${car.make} ${car.model}`}
+                  />
                   <ListingMetaRow viewsText={viewsText} postedAt={postedAt} />
                   {isSold && <SoldListingStamp stamp={t('car.sold.stamp')} />}
                 </div>
               )}
             </div>
 
-            {/* Mobile-only duplicate of the header above — hidden at lg: and up, where the
-                desktop copy already covers it. Kept as one identical block (not reordered
-                via CSS) so the always-visible desktop header never risks a layout side effect
-                from this change. */}
-            <header className="mt-1.5 lg:hidden">
+            {/* Mobile header — hidden at lg: and up, where the desktop copy above covers it.
+                8px under the gallery (app's AppSpacing.xs). The title takes ALL the row
+                except the price tag's natural width (price is shrink-0, never widened),
+                and caps at 2 lines with an ellipsis — same as the app's maxLines: 2. */}
+            <header className="mt-2 lg:hidden">
               {isSold && (
                 <Badge variant="gray" className="mb-2 border-slate-300 bg-slate-900 text-white">
                   {t('status.sold')}
                 </Badge>
               )}
-              <div className="flex items-center gap-2">
-                <h1 className="min-w-0 text-lg font-bold text-gray-900">{listingTitle}</h1>
-                {car.hasHit && <AccidentStatus label={t('badge.accidentDamaged')} />}
+              <div className="flex items-start gap-2">
+                {/* pt-0.5 nudges the title just off the row top so it sits a hair
+                    below the price tag (which rides up) — app's visual balance. */}
+                <div className="flex min-w-0 flex-1 items-start gap-1 pt-0.5">
+                  {/* 16px/700 — matches the app's titleMedium+w700. */}
+                  <h1 className="line-clamp-2 min-w-0 flex-1 text-base font-bold leading-snug text-gray-900">
+                    {listingTitle}
+                  </h1>
+                  {car.hasHit && <AccidentStatus label={t('badge.accidentDamaged')} />}
+                </div>
+                <ListingPriceDisplay
+                  priceRow={priceRow}
+                  isApprox={isApprox}
+                  isSold={isSold}
+                  t={t}
+                  variant="tag"
+                  className="shrink-0"
+                />
               </div>
             </header>
           </div>
@@ -332,56 +355,20 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               desktop it takes the 3rd column and spans both content rows. */}
           <aside className="space-y-2.5 overflow-visible lg:col-span-3 lg:row-span-2 lg:sticky lg:top-3 lg:space-y-4 lg:self-start">
             <div className="rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-card sm:p-6">
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="min-w-0">
-                    <div
-                      className={cn(
-                        'relative w-fit max-w-full min-w-0 self-start',
-                        isApprox && !isSold && 'group/price',
-                      )}
-                      tabIndex={isApprox && !isSold ? 0 : undefined}
-                    >
-                      <ListingCardPriceRow
-                        foreignAmount={priceRow?.foreignAmount}
-                        foreignCurrency={priceRow?.foreignCurrency}
-                        foreignIsApprox={priceRow?.foreignIsApprox}
-                        primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
-                        primaryClassName={cn(
-                          'text-xl sm:text-2xl',
-                          isSold
-                            ? 'text-gray-400 line-through decoration-slate-400'
-                            : 'text-primary-600',
-                          isApprox && !isSold && 'cursor-help',
-                        )}
-                        foreignClassName="text-sm font-semibold sm:text-base"
-                        foreignSymbolClassName="text-sm sm:text-base"
-                      />
-                      {isApprox && !isSold && (
-                        <span
-                          role="tooltip"
-                          className={cn(
-                            'pointer-events-none absolute bottom-full right-0 z-50 mb-1.5',
-                            'whitespace-nowrap rounded-md bg-slate-900 px-2 py-1',
-                            'text-[11px] font-medium leading-none text-white shadow-lg',
-                            'opacity-0 transition-opacity duration-150 group-hover/price:opacity-100 group-focus-within/price:opacity-100',
-                            'after:absolute after:top-full after:right-3 after:border-4',
-                            'after:border-transparent after:border-t-slate-900',
-                          )}
-                        >
-                          {t('car.price.estimated')}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <ListingDetailActions
-                  slug={canonicalSlug}
-                  title={`${car.year} ${car.make} ${car.model}`}
+              {/* Desktop: price + secondary actions ride the top of the card. On mobile the
+                  price is on the title row above and "report" drops to the card footer. */}
+              <div className="hidden items-center justify-between gap-3 lg:flex">
+                <ListingPriceDisplay
+                  priceRow={priceRow}
+                  isApprox={isApprox}
+                  isSold={isSold}
+                  t={t}
+                  className="self-start"
                 />
+                <ListingDetailActions carId={car.id} />
               </div>
               {isSold ? (
-                <p className="mt-1 text-sm font-semibold text-slate-700">{t('car.sold.banner')}</p>
+                <p className="mt-1 text-sm font-semibold text-slate-700 lg:mt-1">{t('car.sold.banner')}</p>
               ) : null}
 
               <div
@@ -394,11 +381,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               {/* forParts alert — orthogonal to where view-count/posted-date live
                   (gallery overlay), so it shows the same way everywhere. */}
               {car.forParts && (
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 sm:mt-3">
+                <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:mt-3">
                   <p className="flex items-center gap-1 text-xs font-medium text-red-600">
                     <AlertIcon size={14} className="shrink-0" />
-                    {t('badge.accidentDamaged')}
+                    {t('car.condition.forParts')}
                   </p>
+                  <span className="text-xs text-gray-500">{t('car.condition.forParts.hint')}</span>
                 </div>
               )}
 
@@ -407,7 +395,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   {sideHighlights.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full bg-primary-50 px-3 py-1 text-sm font-medium text-primary-700"
+                      className="rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700 lg:text-sm lg:font-medium"
                     >
                       {item}
                     </span>
@@ -425,8 +413,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   sellerName={sellerName}
                   showSellerRole={false}
                   sellerPhone={sellerPhone}
-                  dealerSlug={car.dealerSlug}
-                  isOfficial={car.isOfficial}
                   dealerId={car.dealerId}
                   ownerId={car.ownerId}
                   location={car.location}
@@ -434,6 +420,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   embedded
                 />
               )}
+
+              {/* Mobile: the secondary "report" action lives at the foot of the card
+                  (on desktop it sits next to the price up top). */}
+              <div className="mt-3 flex justify-end lg:hidden">
+                <ListingDetailActions carId={car.id} />
+              </div>
             </div>
 
             {salonDealer && (
@@ -455,11 +447,10 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 actions={!isSold ? (
                   <ContactSellerSection
                     listingId={car.id}
+                    listingTitle={`${car.year} ${car.make} ${car.model}`}
                     sellerName={sellerName}
                     showSellerRole={false}
                     sellerPhone={sellerPhone}
-                    dealerSlug={car.dealerSlug}
-                    isOfficial={car.isOfficial}
                     dealerId={car.dealerId}
                     ownerId={car.ownerId}
                     location={car.location}
@@ -488,12 +479,14 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
             )}
 
             <section className="overflow-visible rounded-xl border border-gray-100 bg-white p-4 shadow-card sm:p-6" aria-labelledby="car-specs-heading">
-              <h2 id="car-specs-heading" className="mb-3 font-semibold text-gray-900">{t('car.specs')}</h2>
+              {/* Text sizes below track the mobile app (labelSmall / bodyMedium+w600),
+                  with lg: overrides that keep the desktop card unchanged. */}
+              <h2 id="car-specs-heading" className="mb-3 text-base font-bold text-gray-900">{t('car.specs')}</h2>
               <dl className="grid grid-cols-3 gap-x-3 gap-y-2.5 text-sm sm:gap-x-4 sm:gap-y-3">
                 {specs.map((s) => (
                   <div key={s.label} className="min-w-0">
-                    <dt className="text-xs text-gray-500">{s.label}</dt>
-                    <dd className="mt-0.5 font-medium text-gray-900">
+                    <dt className="text-[11px] font-medium text-gray-500 lg:text-xs lg:font-normal">{s.label}</dt>
+                    <dd className="mt-0.5 text-sm font-semibold text-gray-900 lg:text-base lg:font-medium">
                       <TruncatedText text={String(s.value)} expandLabel={t('car.specs.showFull')} />
                     </dd>
                   </div>
@@ -512,7 +505,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
 
             {extras.length > 0 && (
               <section className="rounded-xl border border-gray-100 bg-white p-4 shadow-card sm:p-6" aria-labelledby="car-extras-heading">
-                <h2 id="car-extras-heading" className="mb-3 font-semibold text-gray-900">{t('car.extras')}</h2>
+                <h2 id="car-extras-heading" className="mb-3 text-base font-bold text-gray-900">{t('car.extras')}</h2>
                 {/* grid-cols-2 unconditionally: the original was grid-cols-1 sm:grid-cols-2 —
                     already 2 columns from 640px up, so this only fixes mobile's single-column
                     waste and is a no-op at sm: and up (tablet/desktop stay pixel-identical). */}

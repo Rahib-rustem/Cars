@@ -1,5 +1,7 @@
 'use client';
 
+import { validateCoverFile } from '@cars/shared/media';
+
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Alert, Badge, Button, Card, CardBody, Checkbox, Input, Skeleton, Textarea } from '@/design-system';
@@ -292,7 +294,13 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
     }
     void load();
     return () => { cancelled = true; };
-  }, [t, login, authLoading, user]);
+    // Bootstrap once auth settles and again only if the signed-in identity itself
+    // changes. `login`/`t` are stable (memoised in their providers); depending on
+    // the whole `user` object instead re-ran this on every render that handed back
+    // a fresh reference, and the server-copy hydration below (fresh `[]` defaults)
+    // then looped setState -> re-render until the heap was exhausted.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, user?.id]);
 
   useEffect(() => {
     if (application?.status !== 'APPROVED') return;
@@ -371,7 +379,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
       const saved = await dashboardApi.submitBusinessApplication({
         applicantName: applicantName.trim(),
         companyName: companyName.trim(),
-        tagline: tagline.trim() || undefined,
+        tagline: officialRequested ? '' : tagline.trim() || undefined,
         website: website.trim() || undefined,
         contactEmail: contactEmail.trim() || undefined,
         phone: trimmedPhone ? normalizeAzPhone(trimmedPhone) : undefined,
@@ -565,6 +573,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                 error={fieldErrors.companyName}
               />
 
+              {!officialRequested && (
               <Input
                 label={t('business.tagline')}
                 leftIcon={<SparkleIcon {...iconProps} />}
@@ -573,6 +582,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                 onChange={(e) => setTagline(e.target.value)}
                 maxLength={80}
               />
+              )}
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <Input
@@ -692,6 +702,10 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                         ref={coverUploadRef}
                         deferUpload
                         variant="cover"
+                        validateFile={async (file) => {
+                          try { await validateCoverFile(file); }
+                          catch (error) { throw new Error(resolveMediaUploadErrorMessage(error, t('common.error'), t)); }
+                        }}
                         multiple
                         maxFiles={MAX_COVERS}
                         value={coverPhotoUrls}
