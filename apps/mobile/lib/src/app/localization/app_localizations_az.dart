@@ -1391,6 +1391,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingModification => 'Modifikasiya';
 
   @override
+  String get listingSeats => 'Yerlərin sayı';
+
+  @override
   String get listingVehicleGroupCore => 'Avtomobil';
 
   @override

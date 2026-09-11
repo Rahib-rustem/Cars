@@ -26,7 +26,7 @@ export function ChipPicker({ options, value, onChange }: Props) {
             variant="ghost"
             onClick={() => onChange(option)}
             className={cn(
-              'h-auto rounded-xl border px-4 py-2.5 text-sm font-medium shadow-none',
+              'h-auto rounded-full border px-4 py-2.5 text-sm font-medium shadow-none',
               selected
                 ? 'border-primary-500 bg-primary-50 text-primary-700 hover:bg-primary-50'
                 : 'border-gray-200 bg-white text-gray-800 hover:border-primary-300',

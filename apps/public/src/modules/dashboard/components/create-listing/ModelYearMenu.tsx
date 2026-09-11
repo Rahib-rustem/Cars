@@ -48,6 +48,25 @@ export function ModelYearMenu({
   const yearButton = (y: number) => {
     const key = String(y);
     const active = value === key;
+    if (embedded) {
+      // A year is one line of text; keep its card compact.
+      return (
+        <Button
+          key={key}
+          type="button"
+          variant="ghost"
+          onClick={() => onChange({ year: key })}
+          className={cn(
+            'h-10 min-h-10 items-center justify-center rounded-xl border-2 px-2 py-1.5 text-center font-normal shadow-none',
+            active
+              ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
+              : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
+          )}
+        >
+          <span className="text-sm font-medium text-gray-900">{y}</span>
+        </Button>
+      );
+    }
     return (
       <Button
         key={key}
@@ -55,37 +74,26 @@ export function ModelYearMenu({
         variant="ghost"
         onClick={() => {
           onChange({ year: key });
-          if (!embedded) setOpen(false);
+          setOpen(false);
         }}
         className={cn(
-          'h-auto font-normal shadow-none',
-          embedded
-            ? 'rounded-xl border-2 px-2 py-2.5 text-center text-sm font-semibold'
-            : 'flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm',
-          embedded
-            ? active
-              ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
-              : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40'
-            : active
-              ? 'bg-primary-50 text-primary-800 hover:bg-primary-50'
-              : 'hover:bg-gray-50',
+          'flex h-auto w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-normal shadow-none',
+          active ? 'bg-primary-50 text-primary-800 hover:bg-primary-50' : 'hover:bg-gray-50',
         )}
       >
-        {!embedded && (
-          <CalendarIcon size={16} className={active ? 'text-primary-600' : 'text-gray-400'} />
-        )}
-        <span className={embedded ? undefined : 'flex-1'}>{y}</span>
-        {!embedded && active && <CheckIcon size={14} className="text-primary-600" />}
+        <CalendarIcon size={16} className={active ? 'text-primary-600' : 'text-gray-400'} />
+        <span className="flex-1">{y}</span>
+        {active && <CheckIcon size={14} className="text-primary-600" />}
       </Button>
     );
   };
 
   const yearList = loading ? (
-    <ChipGridSkeleton count={12} className="grid-cols-4 sm:grid-cols-5 md:grid-cols-6" />
+    <ChipGridSkeleton count={12} className="grid-cols-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6" />
   ) : years.length === 0 ? (
     <p className="py-6 text-center text-sm text-gray-400">{t('common.noResults')}</p>
   ) : embedded ? (
-    <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-6">
+    <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
       {years.map(yearButton)}
     </div>
   ) : (

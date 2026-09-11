@@ -2692,6 +2692,12 @@ abstract class AppLocalizations {
   /// **'Modifikasiya'**
   String get listingModification;
 
+  /// No description provided for @listingSeats.
+  ///
+  /// In az, this message translates to:
+  /// **'Yerlərin sayı'**
+  String get listingSeats;
+
   /// No description provided for @listingVehicleGroupCore.
   ///
   /// In az, this message translates to:

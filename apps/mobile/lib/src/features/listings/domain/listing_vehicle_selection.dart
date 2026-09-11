@@ -16,6 +16,8 @@ final class ListingVehicleSelection {
     this.modificationName,
     this.engineSize = '',
     this.horsepower = '',
+    this.doors = '',
+    this.seats = '',
   });
 
   final String? generationId;
@@ -38,6 +40,16 @@ final class ListingVehicleSelection {
   final String engineSize;
   final String horsepower;
 
+  /// The picked modification's own door count — matches web, never shown
+  /// as its own field, only ever set via [selectModification]'s auto-fill.
+  final String doors;
+
+  /// Seat count — either the modification's own auto-filled value, or a
+  /// manual pick from the profile's own seat-count list (see
+  /// [selectSeats]/[ListingVehicleProfile.seats]), matching web offering
+  /// both: the user can confirm or override what the modification set.
+  final String seats;
+
   // Cascade order matches web's field sequence (body type, then
   // generation, then fuel/drivetrain/transmission/modification): each
   // select* keeps everything earlier in that order and resets whatever
@@ -48,6 +60,8 @@ final class ListingVehicleSelection {
         categoryName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        doors: doors,
+        seats: seats,
       );
 
   ListingVehicleSelection selectGeneration(ListingCatalogOption? value) =>
@@ -58,6 +72,8 @@ final class ListingVehicleSelection {
         generationName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        doors: doors,
+        seats: seats,
       );
 
   ListingVehicleSelection selectFuelType(ListingCatalogOption? value) =>
@@ -70,6 +86,8 @@ final class ListingVehicleSelection {
         fuelTypeName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        doors: doors,
+        seats: seats,
       );
 
   ListingVehicleSelection selectGear(ListingCatalogOption? value) =>
@@ -84,6 +102,8 @@ final class ListingVehicleSelection {
         gearName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        doors: doors,
+        seats: seats,
       );
 
   ListingVehicleSelection selectTransmission(ListingCatalogOption? value) =>
@@ -100,15 +120,18 @@ final class ListingVehicleSelection {
         transmissionName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        doors: doors,
+        seats: seats,
       );
 
-  // Auto-fills engine size/horsepower from the picked trim's own data —
-  // matches web's ModificationPicker.onChange exactly (`mod.engineCapacityLiters
-  // != null ? String(...) : form.engineSize`): overwrite with the
-  // modification's own value whenever it has one, otherwise keep whatever
-  // was there before (a manually-typed guess, or nothing). A modification
-  // with no structured spec data at all (id/name only) leaves both fields
-  // untouched, same as web falling back to `form.engineSize`.
+  // Auto-fills engine size/horsepower/doors/seats from the picked trim's
+  // own data — matches web's ModificationPicker.onChange exactly
+  // (`mod.engineCapacityLiters != null ? String(...) : form.engineSize`):
+  // overwrite with the modification's own value whenever it has one,
+  // otherwise keep whatever was there before (a manually-typed/picked
+  // value, or nothing). A modification with no structured spec data at
+  // all (id/name only) leaves all four fields untouched, same as web
+  // falling back to `form.<field>`.
   ListingVehicleSelection selectModification(ListingCatalogOption? value) =>
       ListingVehicleSelection(
         generationId: generationId,
@@ -129,6 +152,31 @@ final class ListingVehicleSelection {
         horsepower: value?.powerHp != null
             ? value!.powerHp.toString()
             : horsepower,
+        doors: value?.doors != null ? value!.doors.toString() : doors,
+        seats: value?.seats != null ? value!.seats.toString() : seats,
+      );
+
+  /// Manual seat-count pick from [ListingVehicleProfile.seats] — matches
+  /// web's own seats picker, which stays available even after a
+  /// modification has already set one, so the user can override it.
+  ListingVehicleSelection selectSeats(ListingCatalogOption? value) =>
+      ListingVehicleSelection(
+        generationId: generationId,
+        generationName: generationName,
+        categoryId: categoryId,
+        categoryName: categoryName,
+        fuelTypeId: fuelTypeId,
+        fuelTypeName: fuelTypeName,
+        gearId: gearId,
+        gearName: gearName,
+        transmissionId: transmissionId,
+        transmissionName: transmissionName,
+        modificationId: modificationId,
+        modificationName: modificationName,
+        engineSize: engineSize,
+        horsepower: horsepower,
+        doors: doors,
+        seats: value?.name ?? '',
       );
 
   ListingVehicleSelection updateEngineSize(String value) =>
@@ -147,6 +195,8 @@ final class ListingVehicleSelection {
         modificationName: modificationName,
         engineSize: value,
         horsepower: horsepower,
+        doors: doors,
+        seats: seats,
       );
 
   ListingVehicleSelection updateHorsepower(String value) =>
@@ -165,7 +215,50 @@ final class ListingVehicleSelection {
         modificationName: modificationName,
         engineSize: engineSize,
         horsepower: value,
+        doors: doors,
+        seats: seats,
       );
+
+  /// Plain carry-forward setter for [doors]/[seats], used by
+  /// [ListingFormController]'s cascade reconciliation to restore whatever
+  /// the caller already had — mirrors [updateEngineSize]/[updateHorsepower].
+  ListingVehicleSelection updateDoors(String value) => ListingVehicleSelection(
+    generationId: generationId,
+    generationName: generationName,
+    categoryId: categoryId,
+    categoryName: categoryName,
+    fuelTypeId: fuelTypeId,
+    fuelTypeName: fuelTypeName,
+    gearId: gearId,
+    gearName: gearName,
+    transmissionId: transmissionId,
+    transmissionName: transmissionName,
+    modificationId: modificationId,
+    modificationName: modificationName,
+    engineSize: engineSize,
+    horsepower: horsepower,
+    doors: value,
+    seats: seats,
+  );
+
+  ListingVehicleSelection updateSeats(String value) => ListingVehicleSelection(
+    generationId: generationId,
+    generationName: generationName,
+    categoryId: categoryId,
+    categoryName: categoryName,
+    fuelTypeId: fuelTypeId,
+    fuelTypeName: fuelTypeName,
+    gearId: gearId,
+    gearName: gearName,
+    transmissionId: transmissionId,
+    transmissionName: transmissionName,
+    modificationId: modificationId,
+    modificationName: modificationName,
+    engineSize: engineSize,
+    horsepower: horsepower,
+    doors: doors,
+    seats: value,
+  );
 
   Map<String, Object?> toJson() => {
     'generationId': generationId,
@@ -182,6 +275,8 @@ final class ListingVehicleSelection {
     'modificationName': modificationName,
     'engineSize': engineSize,
     'horsepower': horsepower,
+    'doors': doors,
+    'seats': seats,
   };
 
   factory ListingVehicleSelection.fromJson(Map<String, Object?> json) =>
@@ -200,6 +295,8 @@ final class ListingVehicleSelection {
         modificationName: json['modificationName'] as String?,
         engineSize: json['engineSize'] as String? ?? '',
         horsepower: json['horsepower'] as String? ?? '',
+        doors: json['doors'] as String? ?? '',
+        seats: json['seats'] as String? ?? '',
       );
 }
 

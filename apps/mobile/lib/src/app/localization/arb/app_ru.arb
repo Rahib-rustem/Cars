@@ -450,6 +450,7 @@
   "listingGear": "Привод",
   "listingTransmission": "Коробка передач",
   "listingModification": "Модификация",
+  "listingSeats": "Количество мест",
   "listingVehicleGroupCore": "Авто",
   "listingVehicleGroupBody": "Тип кузова и поколение",
   "listingVehicleGroupSpecs": "Характеристики",

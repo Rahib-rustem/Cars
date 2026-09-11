@@ -68,6 +68,14 @@ class ListingVehicleSection extends StatelessWidget {
             otherLabel: context.l10n.catalogAllModels,
             showOther: controller.allModelsRevealed,
             onShowOther: controller.revealAllModels,
+            // Models carry no logo of their own — same standard grid shape
+            // as make/body type anyway (columns, card, radius), instead of
+            // falling back to a plain chip list that read as a different,
+            // "however it comes" layout next to them. No icon slot either
+            // (fallbackIcon: null) — repeating one generic glyph on every
+            // cell was noise, not information.
+            forceIconGrid: true,
+            fallbackIcon: null,
           ),
         ),
       if (draft.modelId != null)
@@ -78,6 +86,8 @@ class ListingVehicleSection extends StatelessWidget {
           selectedId: draft.year?.toString(),
           onChanged: (option) => controller.selectYear(int.parse(option.id)),
           onClear: () => controller.selectYear(null),
+          forceIconGrid: true,
+          fallbackIcon: null,
         ),
     ];
     return Column(
@@ -312,6 +322,40 @@ class _VehicleDetailFields extends StatelessWidget {
             onChanged: controller.updateHorsepower,
           ),
         ]);
+      }
+      // Seat count — unlike engine size/horsepower, this stays available
+      // even once a modification has already set one (matches web's own
+      // seats picker, shown alongside — not instead of — the
+      // modification's auto-fill): the user can still confirm or override
+      // it. Sourced from the profile's own valid seat counts, same as the
+      // id-cascade fields, so it collapses to a pill once answered too.
+      //
+      // Gated on `unlocked` (every id-cascade field above it already
+      // answered), not just fuelTypeId — matches web's own gate
+      // (`vehicleCoreReady`, which requires generation/fuel/gear/
+      // transmission/modification all done first). The profile's seat
+      // counts are often resolvable from just make/model/year/generation,
+      // before fuel type is even picked — without this gate, seats could
+      // auto-select on its own the moment it had exactly one option,
+      // showing as answered while fuel type/gear/transmission right above
+      // it were still blank, reading as if the cascade had been answered
+      // out of order.
+      if (groupTitle == context.l10n.listingVehicleGroupSpecs &&
+          unlocked &&
+          controller.profile.seats.isNotEmpty) {
+        chips.add(
+          ListingOptionGrid(
+            key: const ValueKey('vehicle-field-seats'),
+            label: context.l10n.listingSeats,
+            values: [
+              for (final count in controller.profile.seats)
+                ListingCatalogOption(id: '$count', name: '$count'),
+            ],
+            selectedId: selected.seats.isEmpty ? null : selected.seats,
+            onChanged: controller.selectSeats,
+            onClear: () => controller.selectSeats(null),
+          ),
+        );
       }
       if (chips.isEmpty) continue;
       if (sections.isNotEmpty) {

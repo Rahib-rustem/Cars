@@ -1401,6 +1401,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingModification => 'Модификация';
 
   @override
+  String get listingSeats => 'Количество мест';
+
+  @override
   String get listingVehicleGroupCore => 'Авто';
 
   @override

@@ -107,12 +107,18 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
       {error && <p className="mb-2 text-xs text-red-600">{error}</p>}
 
       {loading && visibleModels.length === 0 ? (
-        <ChipGridSkeleton count={12} className="grid-cols-2 sm:grid-cols-3 md:grid-cols-4" />
+        <ChipGridSkeleton count={12} className="grid-cols-4 sm:grid-cols-4 md:grid-cols-5" />
       ) : visibleModels.length === 0 ? (
         <p className="py-8 text-center text-sm text-gray-400">{t('common.noResults')}</p>
       ) : (
         <div className="max-h-[min(560px,65vh)] w-full space-y-3 overflow-y-auto pr-1">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+          {/* Same standard grid and card shape as the make picker — a
+              centered, truncated name, no icon slot (models have no logo
+              of their own, and repeating a generic glyph on every cell
+              read as noise) — instead of the left-aligned text row this
+              used to be, which read as an ad-hoc, differently-shaped grid
+              next to markalar. */}
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
             {visibleModels.map((model) => {
               const active = model.id === modelId || model.name === value;
               return (
@@ -120,20 +126,17 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
                   key={model.id}
                   type="button"
                   variant="ghost"
-                  size="auto"
                   onClick={() => onSelect(model)}
                   className={cn(
-                    // min-h keeps every chip the same minimum height regardless of name
-                    // length — a 3-word model ("Land Cruiser Prado") no longer towers over
-                    // its 1-word neighbors in the same row; leading-snug keeps that wrapped
-                    // text compact instead of loosely spaced.
-                    'min-h-[3.5rem] rounded-xl border-2 px-3 py-3 text-left text-sm font-semibold leading-snug shadow-none',
+                    'h-auto min-h-[72px] items-center justify-center rounded-xl border-2 px-2 py-2.5 text-center font-normal shadow-none',
                     active
-                      ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
-                      : 'border-gray-100 bg-white text-gray-800 hover:border-primary-200 hover:bg-primary-50/40',
+                      ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
+                      : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
                   )}
                 >
-                  {model.name}
+                  <span className="w-full min-w-0 truncate text-sm font-medium text-gray-900">
+                    {model.name}
+                  </span>
                 </Button>
               );
             })}

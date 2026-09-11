@@ -66,7 +66,7 @@ export function BodyTypeMenu({
   }
 
   if (loading) {
-    return <ChipGridSkeleton count={6} className="grid-cols-2 sm:grid-cols-3" />;
+    return <ChipGridSkeleton count={6} className="grid-cols-4 sm:grid-cols-4" />;
   }
 
   if (options.length === 0) {
@@ -75,7 +75,7 @@ export function BodyTypeMenu({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+      <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 md:grid-cols-5">
         {options.map((opt) => {
           const selected = Boolean(valueId && valueId === opt.id) || value === opt.name;
           const icon = bodyCategoryIconUrl(opt.id, opt.iconUrl);

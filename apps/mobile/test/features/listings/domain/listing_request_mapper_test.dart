@@ -52,8 +52,8 @@ void main() {
     expect(request.availableByOrder, isFalse);
   });
 
-  test('maps engine size (litres → cc) and horsepower, and leaves both null '
-      'when left blank', () {
+  test('maps engine size (litres → cc), horsepower, doors and seats, and '
+      'leaves all four null when left blank', () {
     final withSpecs = const ListingRequestMapper().map(
       ListingDraft(
         makeName: 'BMW',
@@ -64,6 +64,8 @@ void main() {
           transmissionName: 'Avtomat (AT)',
           engineSize: '2.5',
           horsepower: '249',
+          doors: '4',
+          seats: '5',
         ),
         commercial: const ListingCommercialDetails(
           price: '45000',
@@ -82,6 +84,8 @@ void main() {
 
     expect(withSpecs.engineSize, 2500);
     expect(withSpecs.horsepower, 249);
+    expect(withSpecs.doors, 4);
+    expect(withSpecs.seats, 5);
 
     final withoutSpecs = const ListingRequestMapper().map(
       ListingDraft(
@@ -109,6 +113,8 @@ void main() {
 
     expect(withoutSpecs.engineSize, isNull);
     expect(withoutSpecs.horsepower, isNull);
+    expect(withoutSpecs.doors, isNull);
+    expect(withoutSpecs.seats, isNull);
   });
 
   test('maps by-order flag and enforces server-provided photo minimum', () {

@@ -9,6 +9,8 @@ final class ListingCatalogOption {
     this.featured = false,
     this.engineCapacityLiters,
     this.powerHp,
+    this.doors,
+    this.seats,
   });
 
   final String id;
@@ -44,6 +46,18 @@ final class ListingCatalogOption {
   /// [engineCapacityLiters].
   final int? powerHp;
 
+  /// The picked trim's own door count, when the option is a vehicle
+  /// modification — matches web's `mod.doors`. Never shown as its own
+  /// field (web doesn't either); it only ever reaches the backend via
+  /// this auto-fill.
+  final int? doors;
+
+  /// The picked trim's own seat count, when the option is a vehicle
+  /// modification — matches web's `mod.seats`, same auto-fill role as
+  /// [doors]. Also doubles as a plain option (id/name = the seat count,
+  /// no modification data attached) for the manual seats picker.
+  final int? seats;
+
   @override
   bool operator ==(Object other) =>
       other is ListingCatalogOption &&
@@ -55,7 +69,9 @@ final class ListingCatalogOption {
       other.photoUrl == photoUrl &&
       other.featured == featured &&
       other.engineCapacityLiters == engineCapacityLiters &&
-      other.powerHp == powerHp;
+      other.powerHp == powerHp &&
+      other.doors == doors &&
+      other.seats == seats;
 
   @override
   int get hashCode => Object.hash(
@@ -67,6 +83,6 @@ final class ListingCatalogOption {
     photoUrl,
     featured,
     engineCapacityLiters,
-    powerHp,
+    Object.hash(powerHp, doors, seats),
   );
 }

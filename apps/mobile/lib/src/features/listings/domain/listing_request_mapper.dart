@@ -75,6 +75,8 @@ final class ListingRequestMapper {
       drivetrain: draft.vehicle.gearName,
       engineSize: _engineSizeCc(draft.vehicle.engineSize),
       horsepower: int.tryParse(draft.vehicle.horsepower.trim()),
+      doors: int.tryParse(draft.vehicle.doors.trim()),
+      seats: int.tryParse(draft.vehicle.seats.trim()),
       description: _optional(contact.description),
       location: _optional(contact.location),
       country: 'AZ',

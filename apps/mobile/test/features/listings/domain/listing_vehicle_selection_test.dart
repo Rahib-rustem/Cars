@@ -18,11 +18,14 @@ void main() {
     expect(updated.fuelTypeName, 'Benzin');
   });
 
-  test('engineSize and horsepower survive every select* cascade step — free '
-      'entry, never reset by an earlier catalog field changing', () {
+  test('engineSize, horsepower, doors and seats survive every select* '
+      'cascade step — free entry/manual pick, never reset by an earlier '
+      'catalog field changing', () {
     final selection = const ListingVehicleSelection(
       engineSize: '2.0',
       horsepower: '150',
+      doors: '4',
+      seats: '5',
     );
 
     final afterCascade = selection
@@ -41,12 +44,15 @@ void main() {
 
     expect(afterCascade.engineSize, '2.0');
     expect(afterCascade.horsepower, '150');
+    expect(afterCascade.doors, '4');
+    expect(afterCascade.seats, '5');
   });
 
   test(
-    'picking a modification with real spec data auto-fills engine size '
-    'and horsepower — matches web\'s ModificationPicker.onChange, instead '
-    'of always requiring the user to type them by hand',
+    'picking a modification with real spec data auto-fills engine size, '
+    'horsepower, doors and seats — matches web\'s ModificationPicker.'
+    'onChange, instead of always requiring the user to type/pick them '
+    'by hand',
     () {
       const selection = ListingVehicleSelection();
 
@@ -56,11 +62,15 @@ void main() {
           name: '2.0 T AT 249 a.g.',
           engineCapacityLiters: 2.0,
           powerHp: 249,
+          doors: 4,
+          seats: 5,
         ),
       );
 
       expect(withModification.engineSize, '2');
       expect(withModification.horsepower, '249');
+      expect(withModification.doors, '4');
+      expect(withModification.seats, '5');
     },
   );
 
@@ -108,11 +118,13 @@ void main() {
 
   test(
     'a modification with no structured spec data at all leaves a '
-    'previously-typed engine size/horsepower alone',
+    'previously-typed/picked engine size/horsepower/doors/seats alone',
     () {
       const selection = ListingVehicleSelection(
         engineSize: '1.6',
         horsepower: '120',
+        doors: '4',
+        seats: '5',
       );
 
       final withModification = selection.selectModification(
@@ -121,19 +133,47 @@ void main() {
 
       expect(withModification.engineSize, '1.6');
       expect(withModification.horsepower, '120');
+      expect(withModification.doors, '4');
+      expect(withModification.seats, '5');
     },
   );
 
-  test('toJson/fromJson round-trips engineSize and horsepower', () {
+  test(
+    'selectSeats sets only the seats field, from the option\'s name — a '
+    'manual pick, independent of any modification, matching web\'s own '
+    'seats picker staying available alongside the modification auto-fill',
+    () {
+      const selection = ListingVehicleSelection(
+        categoryName: 'SUV',
+        engineSize: '2.0',
+      );
+
+      final withSeats = selection.selectSeats(
+        const ListingCatalogOption(id: '7', name: '7'),
+      );
+      expect(withSeats.seats, '7');
+      expect(withSeats.categoryName, 'SUV');
+      expect(withSeats.engineSize, '2.0');
+
+      final cleared = withSeats.selectSeats(null);
+      expect(cleared.seats, '');
+    },
+  );
+
+  test('toJson/fromJson round-trips engineSize, horsepower, doors and seats', () {
     const selection = ListingVehicleSelection(
       engineSize: '3.0',
       horsepower: '340',
+      doors: '2',
+      seats: '4',
     );
 
     final restored = ListingVehicleSelection.fromJson(selection.toJson());
 
     expect(restored.engineSize, '3.0');
     expect(restored.horsepower, '340');
+    expect(restored.doors, '2');
+    expect(restored.seats, '4');
   });
 
   test('fromJson defaults to empty strings when absent', () {
@@ -141,5 +181,7 @@ void main() {
 
     expect(restored.engineSize, '');
     expect(restored.horsepower, '');
+    expect(restored.doors, '');
+    expect(restored.seats, '');
   });
 }

@@ -51,6 +51,8 @@ class ListingOptionGrid extends StatefulWidget {
     this.showOther = false,
     this.loading = false,
     this.enabled = true,
+    this.forceIconGrid = false,
+    this.fallbackIcon = Icons.directions_car_outlined,
     super.key,
   });
 
@@ -60,6 +62,24 @@ class ListingOptionGrid extends StatefulWidget {
   final bool loading;
   final bool enabled;
   final ValueChanged<ListingCatalogOption> onChanged;
+
+  /// Renders as the standard card grid (see [_IconGrid]) even when none of
+  /// [values] carry a real logo/icon — a model or year has no artwork of
+  /// its own, but should still look like the same kind of picker as make/
+  /// body type (same columns, card shape, radius) instead of falling back
+  /// to a plain chip list, which read as an inconsistent, "however it
+  /// comes" layout next to them.
+  final bool forceIconGrid;
+
+  /// An icon to show in place of a missing per-option logo/icon — defaults
+  /// to a generic car glyph, matching the original behavior for make/body
+  /// type (real per-option artwork most of the time, this glyph only for
+  /// the rare option missing its own). Pass `null` explicitly for a field
+  /// with no artwork of its own at all (model, year — see
+  /// [forceIconGrid]): repeating one generic glyph on every single cell
+  /// there read as noise, not information, so those fields opt out of an
+  /// icon slot entirely instead of inheriting this default.
+  final IconData? fallbackIcon;
 
   /// Clears the field back to unanswered. Fields short enough to never
   /// collapse (see [searchThreshold]) don't need this.
@@ -149,6 +169,8 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
         otherLabel: widget.otherLabel,
         onShowOther: widget.onShowOther,
         showOther: widget.showOther,
+        forceIconGrid: widget.forceIconGrid,
+        fallbackIcon: widget.fallbackIcon,
       );
       // Any field still being picked — short or long — claims the full row,
       // explicitly sizing to the available width so it still lays out
@@ -229,6 +251,8 @@ class _Expanded extends StatelessWidget {
     this.otherLabel,
     this.onShowOther,
     this.showOther = false,
+    this.forceIconGrid = false,
+    this.fallbackIcon,
   });
 
   final String label;
@@ -245,6 +269,13 @@ class _Expanded extends StatelessWidget {
   final VoidCallback? onShowOther;
   final bool showOther;
 
+  /// Renders as the same icon+name grid as makes/body types even though
+  /// these options carry no logo/icon of their own (model, year) — matches
+  /// web standardizing every vehicle-identity picker onto one grid shape
+  /// instead of some being a plain chip list.
+  final bool forceIconGrid;
+  final IconData? fallbackIcon;
+
   @override
   Widget build(BuildContext context) {
     final normalizedQuery = query.trim().toLowerCase();
@@ -257,9 +288,9 @@ class _Expanded extends StatelessWidget {
               )
               .toList();
     final hasPhotos = values.any((value) => value.photoUrl != null);
-    final hasIcons = values.any(
-      (value) => value.logoUrl != null || value.iconUrl != null,
-    );
+    final hasIcons =
+        forceIconGrid ||
+        values.any((value) => value.logoUrl != null || value.iconUrl != null);
     final hasColors = values.any((value) => value.hex != null);
     final tappable = enabled && !loading;
     // Extra options beyond the curated default view only make sense
@@ -283,6 +314,7 @@ class _Expanded extends StatelessWidget {
           values: options,
           selectedId: selectedId,
           enabled: tappable,
+          fallbackIcon: fallbackIcon,
           onSelected: onSelected,
           // A long list (makes) fills the row edge-to-edge in even
           // columns, like a real grid; a short one (body types, usually
@@ -407,12 +439,14 @@ class _IconGrid extends StatelessWidget {
     required this.enabled,
     required this.onSelected,
     required this.dense,
+    this.fallbackIcon,
   });
 
   final List<ListingCatalogOption> values;
   final String? selectedId;
   final bool enabled;
   final ValueChanged<ListingCatalogOption> onSelected;
+  final IconData? fallbackIcon;
 
   /// A long list (makes) is a real 4-column grid that stretches edge to
   /// edge — no leftover gap on the right the way a fixed tile width
@@ -422,6 +456,17 @@ class _IconGrid extends StatelessWidget {
 
   static const _tileWidth = 74.0;
   static const _crossAxisCount = 4;
+
+  /// Every option here has real artwork of its own, or a fallback stands
+  /// in for whichever ones don't (make, body type) — the card needs room
+  /// for both the glyph and the name. A field with no artwork at all
+  /// (model, year — `fallbackIcon: null`) never shows an icon in any
+  /// cell, so its cards only ever hold one line of text and don't need
+  /// that same height — the icon-sized cell otherwise left excess empty
+  /// space under a single short line.
+  bool get _hasAnyGlyph =>
+      fallbackIcon != null ||
+      values.any((value) => value.logoUrl != null || value.iconUrl != null);
 
   @override
   Widget build(BuildContext context) {
@@ -437,6 +482,7 @@ class _IconGrid extends StatelessWidget {
                 option: option,
                 selected: option.id == selectedId,
                 onTap: enabled ? () => onSelected(option) : null,
+                fallbackIcon: fallbackIcon,
               ),
             ),
         ],
@@ -446,11 +492,11 @@ class _IconGrid extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: values.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: _crossAxisCount,
         crossAxisSpacing: AppSpacing.xs,
         mainAxisSpacing: AppSpacing.xs,
-        mainAxisExtent: 84,
+        mainAxisExtent: _hasAnyGlyph ? 84 : 40,
       ),
       itemBuilder: (context, index) {
         final option = values[index];
@@ -458,6 +504,7 @@ class _IconGrid extends StatelessWidget {
           option: option,
           selected: option.id == selectedId,
           onTap: enabled ? () => onSelected(option) : null,
+          fallbackIcon: fallbackIcon,
         );
       },
     );
@@ -469,14 +516,26 @@ class _IconCard extends StatelessWidget {
     required this.option,
     required this.selected,
     required this.onTap,
+    this.fallbackIcon,
   });
 
   final ListingCatalogOption option;
   final bool selected;
   final VoidCallback? onTap;
 
+  /// Shown in place of a missing [ListingCatalogOption.logoUrl]/[iconUrl].
+  /// `null` (the default) means: no icon slot at all for a field with no
+  /// real per-option artwork of its own (model, year) — just the name,
+  /// centered — rather than every cell repeating the same generic glyph,
+  /// which read as noise, not information.
+  final IconData? fallbackIcon;
+
   @override
   Widget build(BuildContext context) {
+    final hasGlyph =
+        option.logoUrl != null ||
+        option.iconUrl != null ||
+        fallbackIcon != null;
     return Material(
       color: selected ? AppColors.brandSoft : Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadii.md),
@@ -496,10 +555,17 @@ class _IconCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadii.md),
           ),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              _NetworkGlyph(url: option.logoUrl ?? option.iconUrl, size: 34),
-              const SizedBox(height: AppSpacing.xxs),
+              if (hasGlyph) ...[
+                _NetworkGlyph(
+                  url: option.logoUrl ?? option.iconUrl,
+                  size: 34,
+                  fallbackIcon: fallbackIcon,
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+              ],
               Text(
                 option.name,
                 maxLines: 1,
@@ -653,7 +719,7 @@ class _ColorGrid extends StatelessWidget {
   /// leaves a gap on the right once the row stops dividing evenly.
   final bool dense;
 
-  static const _tileWidth = 68.0;
+  static const _tileWidth = 72.0;
   static const _crossAxisCount = 4;
 
   @override
@@ -667,7 +733,7 @@ class _ColorGrid extends StatelessWidget {
           crossAxisCount: _crossAxisCount,
           crossAxisSpacing: AppSpacing.xs,
           mainAxisSpacing: AppSpacing.xs,
-          mainAxisExtent: 76,
+          mainAxisExtent: 96,
         ),
         itemBuilder: (context, index) {
           final option = values[index];
@@ -697,6 +763,11 @@ class _ColorGrid extends StatelessWidget {
   }
 }
 
+/// Matches web's `ColorMenu` exactly: no outer card/chip border — the round
+/// swatch itself is already the recognizable shape, and a rectangular
+/// border around it just adds visual noise (web's own comment on this).
+/// Selection shows as a ring around the swatch (with a visible gap, same
+/// as web's `ring-offset-2`) plus a checkmark, not a bordered box.
 class _ColorCard extends StatelessWidget {
   const _ColorCard({
     required this.option,
@@ -708,48 +779,83 @@ class _ColorCard extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
 
+  static const _diameter = 40.0;
+  static const _ringWidth = 2.0;
+  static const _ringGap = 2.0;
+
   @override
   Widget build(BuildContext context) {
+    final color = option.hex != null
+        ? parseSwatchHex(option.hex!)
+        : AppColors.border;
+    // Perceived brightness (YIQ), same threshold web's isLightColor uses —
+    // decides checkmark contrast on light swatches (e.g. white, yellow).
+    final isLight =
+        (color.r * 255 * 299 + color.g * 255 * 587 + color.b * 255 * 114) /
+            1000 >
+        168;
     return Material(
       color: selected ? AppColors.brandSoft : Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadii.md),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadii.md),
         onTap: onTap,
-        child: Container(
+        child: Padding(
           padding: const EdgeInsets.symmetric(
-            vertical: AppSpacing.xs,
+            vertical: 10,
             horizontal: AppSpacing.xxs,
-          ),
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: selected ? AppColors.brand : AppColors.border,
-              width: selected ? 1.5 : 1,
-            ),
-            borderRadius: BorderRadius.circular(AppRadii.md),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 24,
-                height: 24,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: option.hex != null
-                      ? parseSwatchHex(option.hex!)
-                      : AppColors.border,
-                  border: Border.all(color: AppColors.border),
+                width: _diameter,
+                height: _diameter,
+                decoration: selected
+                    ? BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.brand,
+                            spreadRadius: _ringWidth + _ringGap,
+                          ),
+                          BoxShadow(
+                            color: Colors.white,
+                            spreadRadius: _ringGap,
+                          ),
+                        ],
+                      )
+                    : null,
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: color,
+                    border: Border.all(
+                      color: isLight
+                          ? AppColors.border
+                          : Colors.black.withValues(alpha: 0.1),
+                    ),
+                    boxShadow: AppShadows.card,
+                  ),
+                  child: selected
+                      ? Icon(
+                          Icons.check,
+                          size: 16,
+                          color: isLight ? AppColors.ink : Colors.white,
+                        )
+                      : null,
                 ),
               ),
-              const SizedBox(height: AppSpacing.xxs),
+              const SizedBox(height: 6),
               Text(
                 option.name,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: selected ? AppColors.brand : AppColors.ink,
+                  fontSize: 11,
+                  height: 1.25,
+                  color: selected ? AppColors.brand : AppColors.mutedInk,
                   fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
                 ),
               ),
@@ -825,16 +931,26 @@ class _OptionChip extends StatelessWidget {
 }
 
 class _NetworkGlyph extends StatelessWidget {
-  const _NetworkGlyph({required this.url, required this.size});
+  const _NetworkGlyph({
+    required this.url,
+    required this.size,
+    this.fallbackIcon,
+  });
 
   final String? url;
   final double size;
+
+  /// Shown when there's no [url] at all, or the network/asset load fails.
+  /// Makes/body types fall back to a generic car glyph (see [_IconCard]'s
+  /// default); `null` renders nothing rather than a placeholder icon —
+  /// only reached here if [url] itself was non-null but failed to load.
+  final IconData? fallbackIcon;
 
   @override
   Widget build(BuildContext context) {
     final value = url;
     if (value == null) {
-      return Icon(Icons.directions_car_outlined, size: size);
+      return Icon(fallbackIcon, size: size);
     }
     // A bundled fallback icon (see body_category_icons.dart) is a local
     // asset path, not a network URL — anything else is fetched as usual.
@@ -848,7 +964,7 @@ class _NetworkGlyph extends StatelessWidget {
         // out of shape instead of scaling proportionally.
         fit: BoxFit.contain,
         errorBuilder: (context, error, stackTrace) =>
-            Icon(Icons.directions_car_outlined, size: size),
+            Icon(fallbackIcon, size: size),
       );
     }
     return Image.network(
@@ -857,7 +973,7 @@ class _NetworkGlyph extends StatelessWidget {
       width: size,
       fit: BoxFit.contain,
       errorBuilder: (context, error, stackTrace) =>
-          Icon(Icons.directions_car_outlined, size: size),
+          Icon(fallbackIcon, size: size),
     );
   }
 }

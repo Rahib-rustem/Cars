@@ -54,6 +54,8 @@ final class ListingRepositoryImpl implements ListingRepository {
         modificationName: source.modificationName,
         engineSize: _litersFromCc(source.engineSize),
         horsepower: source.horsepower?.toString() ?? '',
+        doors: source.doors?.toString() ?? '',
+        seats: source.seats?.toString() ?? '',
       ),
       commercial: ListingCommercialDetails(
         price: source.price?.toString() ?? '',

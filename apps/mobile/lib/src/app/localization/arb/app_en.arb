@@ -450,6 +450,7 @@
   "listingGear": "Drivetrain",
   "listingTransmission": "Gearbox",
   "listingModification": "Modification",
+  "listingSeats": "Seats",
   "listingVehicleGroupCore": "Vehicle",
   "listingVehicleGroupBody": "Body type and generation",
   "listingVehicleGroupSpecs": "Specifications",

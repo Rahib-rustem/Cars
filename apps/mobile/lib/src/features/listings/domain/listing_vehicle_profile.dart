@@ -56,6 +56,7 @@ final class ListingVehicleProfile {
     this.gears = const [],
     this.transmissions = const [],
     this.modifications = const [],
+    this.seats = const [],
   });
 
   final List<int> years;
@@ -65,6 +66,11 @@ final class ListingVehicleProfile {
   final List<ListingCatalogOption> gears;
   final List<ListingCatalogOption> transmissions;
   final List<ListingCatalogOption> modifications;
+
+  /// Valid seat counts for this vehicle — matches web's `profile.seats`,
+  /// which feeds its own manual picker (separate from the modification's
+  /// own auto-filled seat count; the user can still confirm/override it).
+  final List<int> seats;
 
   /// True only before any profile has ever loaded for the current
   /// model/year — used to tell a genuine first load (nothing to show yet,
@@ -79,5 +85,6 @@ final class ListingVehicleProfile {
       fuelTypes.isEmpty &&
       gears.isEmpty &&
       transmissions.isEmpty &&
-      modifications.isEmpty;
+      modifications.isEmpty &&
+      seats.isEmpty;
 }

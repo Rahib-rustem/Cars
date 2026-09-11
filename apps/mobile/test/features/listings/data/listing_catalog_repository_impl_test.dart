@@ -100,6 +100,11 @@ void main() {
       expect(modification.name, 'xDrive40i');
       expect(modification.engineCapacityLiters, 3.0);
       expect(modification.powerHp, 340);
+      expect(modification.doors, 4);
+      expect(modification.seats, 5);
+      // The profile's own valid seat counts (a plain option list, no
+      // modification data attached) feed the manual seats picker.
+      expect(profile.seats, [5, 7]);
     },
   );
 
@@ -278,8 +283,11 @@ final class _RemoteWithModificationSpecs
         label: 'xDrive40i',
         engineCapacityLiters: 3.0,
         powerHp: 340,
+        doors: 4,
+        seats: 5,
       ),
     ],
+    seats: const [5, 7],
   );
 }
 

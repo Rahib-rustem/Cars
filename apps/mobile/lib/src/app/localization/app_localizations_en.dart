@@ -1398,6 +1398,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingModification => 'Modification';
 
   @override
+  String get listingSeats => 'Seats';
+
+  @override
   String get listingVehicleGroupCore => 'Vehicle';
 
   @override
