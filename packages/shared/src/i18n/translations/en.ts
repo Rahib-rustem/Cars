@@ -650,6 +650,9 @@ const en: TranslationDictionary = {
   'listing.filters.suggestEmpty':     'No results',
   'listing.filters.maxMileagePreset': '≤ {{km}} km',
 
+  'listing.create.title': "Post an ad",
+  'listing.create.freeNote': "Listing is free",
+  'listing.create.infoTitle': "About posting an ad",
   'listing.create.subtitle':        'Listing is free — no fees. Fill in details, upload media, review.',
   'listing.create.limitsNote':      'Limits: 5 per hour, 10 per day; at most 5 pending review at once.',
   'listing.edit.subtitle':          'All fields on one page — change what you need and save.',

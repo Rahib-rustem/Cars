@@ -635,6 +635,9 @@ const ru: TranslationDictionary = {
   'listing.filters.suggestEmpty':     'Нет результатов',
   'listing.filters.maxMileagePreset': '≤ {{km}} км',
 
+  'listing.create.title': "Разместить объявление",
+  'listing.create.freeNote': "Размещение объявления бесплатно",
+  'listing.create.infoTitle': "О размещении объявления",
   'listing.create.subtitle':        'Размещение бесплатно — без комиссии. Заполните данные, загрузите медиа, проверьте.',
   'listing.create.limitsNote':      'Лимиты: 5 в час, 10 в сутки; одновременно на модерации — не более 5.',
   'listing.edit.subtitle':          'Все поля на одной странице — измените нужное и сохраните.',

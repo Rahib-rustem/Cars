@@ -33,6 +33,52 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_submi
 void main() {
   for (final width in [320.0, 390.0]) {
     testWidgets(
+      'color reveal stops at market heading instead of skipping to media at $width',
+      (tester) async {
+        tester.view.physicalSize = Size(width, 740);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final container = ProviderContainer(
+          overrides: [
+            listingCatalogRepositoryProvider.overrideWithValue(
+              const _Catalog(marketTest: true),
+            ),
+            listingDraftStoreProvider.overrideWithValue(_Drafts()),
+            listingRepositoryProvider.overrideWithValue(_Repo()),
+            authRepositoryProvider.overrideWithValue(_FakeAuth()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+            listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
+          ],
+        );
+        addTearDown(container.dispose);
+        await tester.pumpWidget(_app(container, const ListingFormScreen()));
+        await tester.pumpAndSettle();
+        final c = container.read(
+          listingFormControllerProvider((
+            ownerId: anonymousListingOwnerId,
+            listingId: null,
+          )),
+        );
+        await c.selectYear(2023);
+        await tester.pumpAndSettle();
+        await c.selectColor(
+          const ListingCatalogOption(id: 'black', name: 'Qara'),
+        );
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 650));
+        await tester.pumpAndSettle();
+        final heading = tester.getRect(find.text('Bazar').first);
+        final appbar = tester.getRect(find.byType(AppBar));
+        expect(heading.top, greaterThanOrEqualTo(appbar.bottom));
+        expect(heading.bottom, lessThan(740));
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
       'model reveal scrolls into view and repeats after make change at $width',
       (tester) async {
         tester.view.physicalSize = Size(width, 740);
@@ -117,6 +163,44 @@ void main() {
         find.text('Elan yerləşdirmək üçün hesabınıza daxil olun.'),
         findsNothing,
       );
+    },
+  );
+
+  testWidgets(
+    'info popover opens beside its icon and dismisses on outside tap',
+    (tester) async {
+      final container = ProviderContainer(
+        overrides: [
+          listingCatalogRepositoryProvider.overrideWithValue(const _Catalog()),
+          listingDraftStoreProvider.overrideWithValue(_Drafts()),
+          listingRepositoryProvider.overrideWithValue(_Repo()),
+          authRepositoryProvider.overrideWithValue(_FakeAuth()),
+          appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
+          listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(_app(container, const ListingFormScreen()));
+      await tester.pumpAndSettle();
+      expect(find.text('Elan yerləşdirmək pulsuzdur'), findsOneWidget);
+      expect(find.textContaining('Limitlər:'), findsNothing);
+      await tester.tap(find.byTooltip('Elan yerləşdirmə haqqında'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      final iconRect = tester.getRect(
+        find.byTooltip('Elan yerləşdirmə haqqında'),
+      );
+      final infoRect = tester.getRect(
+        find.byKey(const ValueKey('listing-info-popover')),
+      );
+      expect(infoRect.top, greaterThanOrEqualTo(iconRect.bottom));
+      expect(infoRect.top - iconRect.bottom, lessThan(32));
+      expect(infoRect.right, lessThanOrEqualTo(iconRect.right));
+      expect(find.textContaining('gündə 10'), findsOneWidget);
+      await tester.tapAt(const Offset(10, 500));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.textContaining('Limitlər:'), findsNothing);
     },
   );
 
@@ -378,15 +462,28 @@ const _assets = [
 ];
 
 final class _Catalog implements ListingCatalogRepository {
-  const _Catalog({this.scrollTest = false});
+  const _Catalog({this.scrollTest = false, this.marketTest = false});
+  final bool marketTest;
   final bool scrollTest;
 
   @override
-  Future<Result<List<ListingCatalogOption>>> getColors() async =>
-      const Success([ListingCatalogOption(id: 'black', name: 'Qara')]);
+  Future<Result<List<ListingCatalogOption>>> getColors() async => Success(
+    marketTest
+        ? const [
+            ListingCatalogOption(id: 'black', name: 'Qara'),
+            ListingCatalogOption(id: 'white', name: 'Ağ'),
+          ]
+        : const [ListingCatalogOption(id: 'black', name: 'Qara')],
+  );
   @override
-  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
-      const Success([]);
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async => Success(
+    marketTest
+        ? const [
+            ListingCatalogOption(id: 'eu', name: 'Avropa'),
+            ListingCatalogOption(id: 'us', name: 'Amerika'),
+          ]
+        : const [],
+  );
 
   @override
   Future<Result<List<ListingCatalogOption>>> getExtras() async =>

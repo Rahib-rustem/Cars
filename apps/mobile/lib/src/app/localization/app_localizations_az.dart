@@ -1341,6 +1341,20 @@ class AppLocalizationsAz extends AppLocalizations {
       'Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.';
 
   @override
+  String get listingFreeNote => 'Elan yerləşdirmək pulsuzdur';
+
+  @override
+  String get listingInfoTitle => 'Elan yerləşdirmə haqqında';
+
+  @override
+  String get listingLimitsNote =>
+      'Limitlər: saatda 5, gündə 10 yeni elan; eyni anda ən çox 5 gözləmədə.';
+
+  @override
+  String get listingInfoDescription =>
+      'Məlumatları doldurun, şəkilləri yükləyin və elanı yoxlayın. Komissiya yoxdur.';
+
+  @override
   String get listingCreateTitle => 'Elan yerləşdir';
 
   @override

@@ -661,6 +661,9 @@ const az = {
   'listing.filters.suggestEmpty':     'Nəticə yoxdur',
   'listing.filters.maxMileagePreset': '≤ {{km}} km',
 
+  'listing.create.title': "Elan yerləşdir",
+  'listing.create.freeNote': "Elan yerləşdirmək pulsuzdur",
+  'listing.create.infoTitle': "Elan yerləşdirmə haqqında",
   'listing.create.subtitle':        'Elan yerləşdirmək pulsuzdur — komissiya yoxdur. Məlumatları doldurun, media yükləyin, yoxlayın.',
   'listing.create.limitsNote':      'Limitlər: saatda 5, gündə 10 yeni elan; eyni anda ən çox 5 gözləmədə.',
   'listing.edit.subtitle':          'Bütün sahələr bir səhifədə — lazım olanı dəyişib yadda saxlayın.',

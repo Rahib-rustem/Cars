@@ -2596,6 +2596,30 @@ abstract class AppLocalizations {
   /// **'Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.'**
   String get authLegalConsent;
 
+  /// No description provided for @listingFreeNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yerləşdirmək pulsuzdur'**
+  String get listingFreeNote;
+
+  /// No description provided for @listingInfoTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yerləşdirmə haqqında'**
+  String get listingInfoTitle;
+
+  /// No description provided for @listingLimitsNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Limitlər: saatda 5, gündə 10 yeni elan; eyni anda ən çox 5 gözləmədə.'**
+  String get listingLimitsNote;
+
+  /// No description provided for @listingInfoDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlumatları doldurun, şəkilləri yükləyin və elanı yoxlayın. Komissiya yoxdur.'**
+  String get listingInfoDescription;
+
   /// No description provided for @listingCreateTitle.
   ///
   /// In az, this message translates to:

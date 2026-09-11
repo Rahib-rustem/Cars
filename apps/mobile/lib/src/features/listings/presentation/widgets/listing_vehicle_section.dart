@@ -14,6 +14,7 @@ import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listi
 class ListingVehicleSection extends StatelessWidget {
   const ListingVehicleSection({
     required this.controller,
+    this.showIntroduction = true,
     this.modelKey,
     this.detailsKey,
     this.detailsBottomKey,
@@ -21,6 +22,7 @@ class ListingVehicleSection extends StatelessWidget {
   });
 
   final ListingFormController controller;
+  final bool showIntroduction;
 
   /// Anchors used by the screen to auto-scroll once these blocks appear.
   final Key? modelKey;
@@ -93,19 +95,20 @@ class ListingVehicleSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ListingSectionTitle(context.l10n.listingVehicleStepTitle),
-        const SizedBox(height: AppSpacing.xxs),
-        Text(
-          context.l10n.listingVehicleStepDescription,
-          style: Theme.of(
-            context,
-          ).textTheme.bodySmall?.copyWith(color: AppColors.mutedInk),
-        ),
-        const SizedBox(height: AppSpacing.sm),
+        if (showIntroduction) ...[
+          ListingSectionTitle(context.l10n.listingVehicleStepTitle),
+          const SizedBox(height: AppSpacing.xxs),
+          Text(
+            context.l10n.listingVehicleStepDescription,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: AppColors.mutedInk),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
         // Same bordered card treatment as the body/specs groups below —
         // matches web's own outer FormGroup around make/model/year.
         ListingFormGroupCard(
-          title: context.l10n.listingVehicleGroupCore,
           // A Wrap, not a Column: an already-answered field (make: BMW) is
           // a compact pill that can sit right next to the next one instead
           // of claiming a full line of its own — only a field still being

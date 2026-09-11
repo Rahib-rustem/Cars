@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { InfoIcon } from '@cars/ui/icons';
+import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { useRouter } from 'next/navigation';
 import { Button, Alert } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -41,6 +43,9 @@ interface CreateListingViewProps {
 }
 
 export function CreateListingView({ successPath }: CreateListingViewProps) {
+  const [showInfo, setShowInfo] = useState(false);
+  const infoRef = useRef<HTMLDivElement>(null);
+  useDismissOnOutside(showInfo, infoRef, () => setShowInfo(false));
   const router = useRouter();
   const { t } = useI18n();
   const { user, login, isAuthenticated, isLoading: authLoading, patchUser } = useAuth();
@@ -268,15 +273,35 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
     <>
       <div
         className={cn(
-          'mx-auto w-full space-y-8',
+          'mx-auto w-full space-y-4',
           'max-w-2xl',
           sectionsUnlocked && 'pb-28 sm:pb-0',
         )}
       >
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">{t('nav.post')}</h1>
-          <p className="mt-1 text-sm text-gray-500">{t('listing.create.subtitle')}</p>
-          <p className="mt-1 text-xs text-gray-400">{t('listing.create.limitsNote')}</p>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-semibold text-gray-900">{t('listing.create.title')}</h1>
+            <p className="mt-0.5 text-xs text-gray-500">{t('listing.create.freeNote')}</p>
+          </div>
+          <div ref={infoRef} className="relative shrink-0" onKeyDown={(event) => {
+            if (event.key === 'Escape') { setShowInfo(false); event.stopPropagation(); }
+          }}>
+            <Button type="button" variant="ghost" className="h-10 w-10 p-0"
+              aria-label={t('listing.create.infoTitle')} aria-expanded={showInfo}
+              aria-controls={showInfo ? 'listing-info-popover' : undefined}
+              onClick={() => setShowInfo((value) => !value)}>
+              <InfoIcon size={20} />
+            </Button>
+            {showInfo && (
+              <div id="listing-info-popover" role="note" aria-label={t('listing.create.infoTitle')}
+                className="absolute right-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-gray-200 bg-white p-4 text-sm leading-relaxed text-gray-600 shadow-lg">
+                <span aria-hidden="true" className="absolute -top-1.5 right-3.5 h-3 w-3 rotate-45 border-l border-t border-gray-200 bg-white" />
+                <p className="mb-2 font-semibold text-gray-900">{t('listing.create.infoTitle')}</p>
+                <p>{t('listing.create.subtitle')}</p>
+                <p className="mt-2">{t('listing.create.limitsNote')}</p>
+              </div>
+            )}
+          </div>
         </div>
 
         <CreateListingProgress steps={progressSteps} />

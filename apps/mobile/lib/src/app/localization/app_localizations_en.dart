@@ -1349,6 +1349,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'By continuing, you accept the Terms of use and acknowledge the Privacy policy.';
 
   @override
+  String get listingFreeNote => 'Listing is free';
+
+  @override
+  String get listingInfoTitle => 'About posting an ad';
+
+  @override
+  String get listingLimitsNote =>
+      'Limits: 5 per hour, 10 per day; at most 5 pending review at once.';
+
+  @override
+  String get listingInfoDescription =>
+      'Fill in the details, upload photos and review your ad. There are no fees.';
+
+  @override
   String get listingCreateTitle => 'Create listing';
 
   @override

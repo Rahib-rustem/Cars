@@ -1352,6 +1352,20 @@ class AppLocalizationsRu extends AppLocalizations {
       'Продолжая, вы принимаете Условия использования и подтверждаете ознакомление с Политикой конфиденциальности.';
 
   @override
+  String get listingFreeNote => 'Размещение объявления бесплатно';
+
+  @override
+  String get listingInfoTitle => 'О размещении объявления';
+
+  @override
+  String get listingLimitsNote =>
+      'Лимиты: 5 в час, 10 в сутки; одновременно на модерации — не более 5.';
+
+  @override
+  String get listingInfoDescription =>
+      'Заполните данные, загрузите фотографии и проверьте объявление. Комиссии нет.';
+
+  @override
   String get listingCreateTitle => 'Разместить объявление';
 
   @override
