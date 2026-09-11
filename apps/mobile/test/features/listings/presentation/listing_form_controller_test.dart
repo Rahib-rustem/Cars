@@ -425,6 +425,50 @@ void main() {
     expect(controller.draft.vehicle.fuelTypeId, 'petrol');
   });
 
+  test(
+    'typed engine size and horsepower survive a later cascade step — '
+    'reconciling the profile after picking gear/transmission/etc. used to '
+    'silently reset them back to empty, since _reconcile rebuilt the whole '
+    'selection from a blank one instead of carrying the caller\'s values',
+    () async {
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: _Catalog(
+          makes: const [bmw],
+          models: const {
+            'bmw': [x5],
+          },
+        ),
+        drafts: _MemoryDraftStore(),
+        autoSelectDelay: Duration.zero,
+      );
+      await controller.initialize();
+      await controller.selectMake(bmw);
+      await controller.selectModel(x5);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      // _Catalog's default profile has exactly one fuel type and one
+      // transmission, both already auto-selected by now.
+      expect(controller.draft.vehicle.fuelTypeId, 'petrol');
+      expect(controller.draft.vehicle.transmissionId, 'automatic');
+
+      await controller.updateEngineSize('2.4');
+      await controller.updateHorsepower('188');
+      expect(controller.draft.vehicle.engineSize, '2.4');
+      expect(controller.draft.vehicle.horsepower, '188');
+
+      // Re-answering an earlier cascade field reloads and reconciles the
+      // profile against it — exactly what picking gear/transmission/
+      // modification for real does on every step, not just this one.
+      await controller.selectTransmission(
+        const ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
+      );
+
+      expect(controller.draft.vehicle.engineSize, '2.4');
+      expect(controller.draft.vehicle.horsepower, '188');
+    },
+  );
+
   test('a single available market auto-selects, matching every other '
       'single-option cascade field', () async {
     final controller = ListingFormController(

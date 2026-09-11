@@ -193,12 +193,14 @@ class _VehicleDetailFields extends StatelessWidget {
         context.l10n.listingVehicleGroupBody,
         [
           (
+            'category',
             context.l10n.listingBodyType,
             profile.categories,
             selected.categoryId,
             controller.selectCategory,
           ),
           (
+            'generation',
             context.l10n.listingGeneration,
             profile.generations,
             selected.generationId,
@@ -210,24 +212,28 @@ class _VehicleDetailFields extends StatelessWidget {
         context.l10n.listingVehicleGroupSpecs,
         [
           (
+            'fuelType',
             context.l10n.listingFuelType,
             profile.fuelTypes,
             selected.fuelTypeId,
             controller.selectFuelType,
           ),
           (
+            'gear',
             context.l10n.listingGear,
             profile.gears,
             selected.gearId,
             controller.selectGear,
           ),
           (
+            'transmission',
             context.l10n.listingTransmission,
             profile.transmissions,
             selected.transmissionId,
             controller.selectTransmission,
           ),
           (
+            'modification',
             context.l10n.listingModification,
             profile.modifications,
             selected.modificationId,
@@ -244,11 +250,23 @@ class _VehicleDetailFields extends StatelessWidget {
       // chip — no manual spacer item needed between them the way one was
       // when every field forced itself onto its own row regardless.
       final chips = <Widget>[];
-      for (final (label, values, selectedId, select) in fields) {
+      for (final (fieldId, label, values, selectedId, select) in fields) {
         if (values.isEmpty) continue;
         if (!unlocked) break;
         chips.add(
           ListingOptionGrid(
+            // Whether a field even appears here depends on this specific
+            // vehicle having catalog options for it (see the values.isEmpty
+            // check above) — for one model "gear" has options and sits at
+            // this Wrap's index 1, for another it's skipped entirely and
+            // "transmission" ends up at index 1 instead. Without a stable
+            // per-field key, Flutter matched same-type siblings by list
+            // position across rebuilds and handed transmission's widget
+            // gear's leftover expanded/selected state (and vice versa) the
+            // moment the user switched between two such vehicles — this key
+            // ties each field's State to what it actually is, not to
+            // whatever happens to sit at its index this render.
+            key: ValueKey('vehicle-field-$fieldId'),
             label: label,
             values: values,
             selectedId: selectedId,
@@ -311,7 +329,7 @@ class _VehicleDetailFields extends StatelessWidget {
   }
 }
 
-class _SpecTextField extends StatelessWidget {
+class _SpecTextField extends StatefulWidget {
   const _SpecTextField({
     required this.label,
     required this.hint,
@@ -325,14 +343,51 @@ class _SpecTextField extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
   @override
+  State<_SpecTextField> createState() => _SpecTextFieldState();
+}
+
+class _SpecTextFieldState extends State<_SpecTextField> {
+  // A controller, not TextFormField's initialValue — initialValue is only
+  // ever applied on the very first build of this Element, so a later
+  // external change to widget.value (e.g. the cascade reconciliation that
+  // runs on every subsequent field pick — see ListingFormController._
+  // reconcile) silently stopped showing on screen: the box kept whatever
+  // it displayed at first mount even after the real stored value changed
+  // out from under it, so typing something and then answering the next
+  // field made it impossible to tell whether this field was still set.
+  late final _controller = TextEditingController(text: widget.value);
+
+  @override
+  void didUpdateWidget(covariant _SpecTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Only sync in from the outside when it actually diverges from what's
+    // on screen — an unconditional `_controller.text = widget.value` on
+    // every rebuild would fight the user's own typing (every keystroke
+    // round-trips through onChanged -> widget.value -> here) and reset
+    // their cursor to the end of the field.
+    if (widget.value != oldWidget.value && widget.value != _controller.text) {
+      _controller.text = widget.value;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => SizedBox(
     width: 160,
     child: TextFormField(
-      key: ValueKey('spec-field-$label'),
-      initialValue: value,
-      onChanged: onChanged,
+      key: ValueKey('spec-field-${widget.label}'),
+      controller: _controller,
+      onChanged: widget.onChanged,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      decoration: InputDecoration(labelText: label, hintText: hint),
+      decoration: InputDecoration(
+        labelText: widget.label,
+        hintText: widget.hint,
+      ),
     ),
   );
 }

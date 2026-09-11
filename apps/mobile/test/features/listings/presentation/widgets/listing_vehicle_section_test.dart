@@ -129,6 +129,83 @@ void main() {
       expect(controller.draft.vehicle.horsepower, '249');
     },
   );
+
+  testWidgets(
+    'switching to a make whose profile has no gear options shows '
+    'transmission, correctly unanswered, in its place — instead of gear '
+    'and transmission sharing an unkeyed list position, which risked '
+    'Flutter handing transmission gear\'s leftover Element/State once gear '
+    'dropped out of the list at that same index for a different vehicle',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: const _TwoVehicleCatalog(),
+        drafts: _Drafts(),
+        autoSelectDelay: const Duration(milliseconds: 10),
+      );
+      await controller.initialize();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: AnimatedBuilder(
+                animation: controller,
+                builder: (context, _) =>
+                    ListingVehicleSection(controller: controller),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Hyundai'));
+      await tester.pumpAndSettle();
+
+      // Hyundai's profile has two gear options — a real, unanswered pick.
+      expect(controller.draft.vehicle.gearId, isNull);
+      expect(find.text('Tam'), findsOneWidget);
+      await tester.ensureVisible(find.text('Tam'));
+      await tester.tap(find.text('Tam'));
+      await tester.pumpAndSettle();
+
+      expect(controller.draft.vehicle.gearId, 'awd');
+      // Answered gear collapses to a summary pill and reveals transmission
+      // right after it (single option, auto-selects).
+      expect(controller.draft.vehicle.transmissionId, 'auto-h');
+
+      // Change the make — clears the whole vehicle cascade and re-fetches
+      // Kia's profile, whose gears list is empty. Tapping anywhere on the
+      // collapsed make pill (its whole InkWell, not just the small X)
+      // clears it back to the make picker.
+      await tester.ensureVisible(find.text('Hyundai'));
+      await tester.tap(find.text('Hyundai'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kia'));
+      await tester.pumpAndSettle();
+
+      expect(controller.draft.vehicle.gearId, isNull);
+      // Kia has no gear catalog data at all — the field must not exist,
+      // not linger as a stale answered pill from Hyundai.
+      expect(find.text('Tam'), findsNothing);
+      expect(find.text('Ön'), findsNothing);
+      // Transmission now sits where gear used to — it must show as its own,
+      // correctly-unanswered field (Kia's transmission has 2 real options),
+      // not inherit gear's collapsed/answered look.
+      expect(controller.draft.vehicle.transmissionId, isNull);
+      expect(find.text('Avtomat'), findsOneWidget);
+      expect(find.text('Mexaniki'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 final class _Catalog implements ListingCatalogRepository {
@@ -240,6 +317,92 @@ final class _SingleOptionCatalog implements ListingCatalogRepository {
       fuelTypes: [ListingCatalogOption(id: 'GASOLINE', name: 'Benzin')],
     ),
   );
+}
+
+/// Two makes whose profiles have a differently-shaped specs group — Hyundai
+/// has real gear/drivetrain options, Kia has none — so switching between
+/// them changes which fields appear in the Wrap, at what index.
+final class _TwoVehicleCatalog implements ListingCatalogRepository {
+  const _TwoVehicleCatalog();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
+      const Success([
+        ListingCatalogOption(id: 'hyundai', name: 'Hyundai'),
+        ListingCatalogOption(id: 'kia', name: 'Kia'),
+      ]);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
+      Success([
+        if (makeId == 'hyundai')
+          const ListingCatalogOption(id: 'santafe', name: 'Santa Fe')
+        else
+          const ListingCatalogOption(id: 'sorento', name: 'Sorento'),
+      ]);
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async {
+    if (query.makeId == 'hyundai') {
+      return const Success(
+        ListingVehicleProfile(
+          years: [2022],
+          generations: [ListingCatalogOption(id: 'g1', name: 'IV nəsil')],
+          categories: [ListingCatalogOption(id: 'suv1', name: 'SUV')],
+          fuelTypes: [ListingCatalogOption(id: 'GASOLINE', name: 'Benzin')],
+          gears: [
+            ListingCatalogOption(id: 'fwd', name: 'Ön'),
+            ListingCatalogOption(id: 'awd', name: 'Tam'),
+          ],
+          transmissions: [
+            ListingCatalogOption(id: 'auto-h', name: 'AT (avtomat)'),
+          ],
+        ),
+      );
+    }
+    return const Success(
+      ListingVehicleProfile(
+        years: [2023],
+        generations: [ListingCatalogOption(id: 'g2', name: 'IV Restaylinq')],
+        categories: [ListingCatalogOption(id: 'suv2', name: 'SUV')],
+        fuelTypes: [ListingCatalogOption(id: 'HYBRID', name: 'Hibrid')],
+        gears: [],
+        transmissions: [
+          ListingCatalogOption(id: 'auto', name: 'Avtomat'),
+          ListingCatalogOption(id: 'manual', name: 'Mexaniki'),
+        ],
+      ),
+    );
+  }
 }
 
 final class _Drafts implements ListingDraftStore {

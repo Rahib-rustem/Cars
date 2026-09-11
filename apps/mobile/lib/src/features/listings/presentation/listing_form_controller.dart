@@ -697,9 +697,20 @@ final class ListingFormController extends ChangeNotifier {
             current.transmissionName,
           ),
     );
-    return next.selectModification(
+    next = next.selectModification(
       _option(profile.modifications, current.modificationId),
     );
+    // Every select* above starts `next` from a blank ListingVehicleSelection
+    // and only ever forwards *its own* (still-blank) engineSize/horsepower
+    // along the chain — none of them read `current`'s. Left as-is, this
+    // silently wiped whatever the user had already typed on every single
+    // cascade step (picking gear, transmission, ...), not just on a real
+    // make/model switch — contradicting ListingVehicleSelection's own "never
+    // reset by an earlier field changing" contract and making the free-entry
+    // fields look unset right after being filled in.
+    return next
+        .updateEngineSize(current.engineSize)
+        .updateHorsepower(current.horsepower);
   }
 
   static ListingCatalogOption? _option(
