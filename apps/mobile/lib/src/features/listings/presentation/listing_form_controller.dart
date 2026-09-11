@@ -162,7 +162,8 @@ final class ListingFormController extends ChangeNotifier {
       draft.year! >= minimumYear &&
       draft.year! <= maximumYear &&
       draft.vehicle.fuelTypeId != null &&
-      draft.vehicle.transmissionId != null;
+      draft.vehicle.transmissionId != null &&
+      _specsCascadeAnswered;
 
   bool get canContinueAppearanceStep =>
       canContinueVehicleStep && draft.contact.colorId != null;

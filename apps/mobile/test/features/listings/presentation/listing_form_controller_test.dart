@@ -82,11 +82,13 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 10));
         expect(c.draft.vehicle.seats, isEmpty);
         expect(c.draft.vehicle.modificationId, isNull);
+        expect(c.canContinueVehicleStep, isFalse);
         await choose();
       }
       await Future<void>.delayed(const Duration(milliseconds: 10));
       expect(c.draft.vehicle.modificationId, 'mod');
       expect(c.draft.vehicle.seats, '5');
+      expect(c.canContinueVehicleStep, isTrue);
     },
   );
 
