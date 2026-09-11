@@ -7,6 +7,8 @@ import com.cars.car.CreateCarRequest;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.config.MobileOpenApiConfig;
+import com.cars.report.ListingReportService;
+import com.cars.report.ReportListingRequest;
 import com.cars.user.Role;
 import com.cars.user.User;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -42,6 +44,7 @@ public class MobileListingController {
     private final CarService carService;
     private final MobileListingSubmissionService submissionService;
     private final MobileListingPolicyService policyService;
+    private final ListingReportService listingReportService;
 
     @GetMapping("/policy")
     public ResponseEntity<MobileListingPolicyResponse> policy(
@@ -125,6 +128,18 @@ public class MobileListingController {
     ) {
         User authenticated = requireUser(user);
         carService.deleteCar(id, authenticated.getId(), authenticated.getRole() == Role.ADMIN);
+        return ResponseEntity.noContent().build();
+    }
+
+    /** Report ANY listing, not just the caller's own — reuses the same service (and
+     *  admin review queue) as the web report flow (POST /api/cars/{id}/reports). */
+    @PostMapping("/{id}/reports")
+    public ResponseEntity<Void> report(
+            @PathVariable Long id,
+            @Valid @RequestBody ReportListingRequest request,
+            @AuthenticationPrincipal User user
+    ) {
+        listingReportService.report(id, request.getMessage(), requireUser(user));
         return ResponseEntity.noContent().build();
     }
 

@@ -30,4 +30,8 @@ mixin CatalogRepositoryVehicleSearchStubs implements CatalogRepository {
     String makeId, {
     String query = '',
   }) async => getModels(makeId);
+
+  @override
+  Future<Result<void>> reportListing(int id, String message) async =>
+      const Success(null);
 }

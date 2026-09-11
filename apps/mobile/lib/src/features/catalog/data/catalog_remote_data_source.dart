@@ -13,6 +13,8 @@ abstract interface class CatalogRemoteDataSource {
 
   Future<MobileContactPhoneResponse> revealContactPhone(int id);
 
+  Future<void> reportListing(int id, String message);
+
   Future<List<VehicleMakeResponse>> getMakes();
 
   Future<List<VehicleMakeResponse>> searchMakes(String query);
@@ -34,9 +36,13 @@ abstract interface class CatalogRemoteDataSource {
 }
 
 final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
-  const ApiCatalogRemoteDataSource(this._api);
+  const ApiCatalogRemoteDataSource(this._api, this._listingsApi);
 
   final MobileCatalogControllerApi _api;
+  // Reports live on MobileListingController (POST /listings/{id}/reports) —
+  // a different generated client than the catalog browsing endpoints above,
+  // shared with the listings-authoring feature via mobileListingsApiProvider.
+  final MobileListingsApi _listingsApi;
 
   @override
   Future<MobileCatalogPageResponse> getListings({
@@ -100,6 +106,14 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
     final data = response.data;
     if (data == null) throw const FormatException('Empty phone response');
     return data;
+  }
+
+  @override
+  Future<void> reportListing(int id, String message) async {
+    await _listingsApi.report(
+      id: id,
+      reportListingRequest: ReportListingRequest(message: message),
+    );
   }
 
   @override

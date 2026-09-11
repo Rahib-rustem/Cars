@@ -5,6 +5,8 @@ import com.cars.car.CarService;
 import com.cars.car.CreateCarRequest;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
+import com.cars.report.ListingReportService;
+import com.cars.report.ReportListingRequest;
 import com.cars.user.Role;
 import com.cars.user.User;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,6 +24,7 @@ class MobileListingControllerTest {
     private MobileListingController controller;
     private MobileListingSubmissionService submissionService;
     private MobileListingPolicyService policyService;
+    private ListingReportService listingReportService;
     private User buyer;
 
     @BeforeEach
@@ -29,7 +32,9 @@ class MobileListingControllerTest {
         carService = mock(CarService.class);
         submissionService = mock(MobileListingSubmissionService.class);
         policyService = mock(MobileListingPolicyService.class);
-        controller = new MobileListingController(carService, submissionService, policyService);
+        listingReportService = mock(ListingReportService.class);
+        controller = new MobileListingController(
+                carService, submissionService, policyService, listingReportService);
         buyer = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 
@@ -111,5 +116,23 @@ class MobileListingControllerTest {
 
         assertEquals(policy, controller.policy(buyer).getBody());
         assertThrows(ApiException.class, () -> controller.policy(null));
+    }
+
+    @Test
+    void reportDelegatesToTheSharedReportServiceForAnyListingNotJustTheCallersOwn() {
+        var request = new ReportListingRequest();
+        request.setMessage("Saxta qiymət göstərilib");
+
+        // 314L is a stranger's listing, not something `buyer` owns — reporting must still work.
+        assertEquals(204, controller.report(314L, request, buyer).getStatusCode().value());
+        verify(listingReportService).report(314L, "Saxta qiymət göstərilib", buyer);
+    }
+
+    @Test
+    void reportRequiresAuthentication() {
+        var request = new ReportListingRequest();
+        request.setMessage("Saxta qiymət göstərilib");
+
+        assertThrows(ApiException.class, () -> controller.report(314L, request, null));
     }
 }

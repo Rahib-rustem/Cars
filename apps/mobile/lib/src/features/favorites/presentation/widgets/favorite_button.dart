@@ -35,13 +35,11 @@ class FavoriteButton extends ConsumerWidget {
         elevation: galleryOverlay ? 0 : 1,
         child: IconButton(
           tooltip: label,
-          iconSize: galleryOverlay ? 16 : 14,
+          iconSize: 14,
           // Material's default 48dp tap-target padding is disabled here —
           // at that size the button visually dominates a ~160px grid card.
           style: IconButton.styleFrom(
-            minimumSize: galleryOverlay
-                ? const Size.square(30)
-                : const Size.square(26),
+            minimumSize: const Size.square(26),
             padding: EdgeInsets.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),

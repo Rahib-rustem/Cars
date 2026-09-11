@@ -2,12 +2,17 @@ import 'dart:async';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/core/platform/whatsapp_launcher.dart';
 import 'package:avtoline_mobile/src/core/platform/content_sharer.dart';
 import 'package:avtoline_mobile/src/core/config/app_environment.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
+import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
+import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
@@ -17,6 +22,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart'
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_report_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_whatsapp_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
@@ -401,14 +407,29 @@ void main() {
 
   Future<void> pumpSeller(
     WidgetTester tester,
-    CatalogDetail detail,
-  ) => tester.pumpWidget(
+    CatalogDetail detail, {
+    CatalogRepository? repository,
+    SessionController? session,
+  }) => tester.pumpWidget(
     ProviderScope(
       overrides: [
-        catalogRepositoryProvider.overrideWithValue(_DetailRepository(detail)),
+        catalogRepositoryProvider.overrideWithValue(
+          repository ?? _DetailRepository(detail),
+        ),
         phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
         contentSharerProvider.overrideWithValue(_FakeContentSharer()),
         appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
+        // CatalogReportAction's inline sign-in step builds its own
+        // OtpController from this provider directly (not from the session
+        // override above), so the fake must be wired here too or the
+        // anonymous-report test silently hits the real network repository.
+        authRepositoryProvider.overrideWithValue(_Auth()),
+        sessionControllerProvider.overrideWith(
+          (ref) =>
+              session ??
+              (SessionController(_Auth())
+                ..authenticated(const AuthUser(id: 7, phone: '+994501112233'))),
+        ),
       ],
       child: MaterialApp(
         locale: const Locale('az'),
@@ -797,6 +818,141 @@ void main() {
       expect(find.byType(CatalogWhatsAppAction), findsOneWidget);
     },
   );
+
+  group('report listing', () {
+    const detail = CatalogDetail(
+      id: 42,
+      make: 'BMW',
+      model: 'X5',
+      media: [],
+    );
+
+    testWidgets(
+      'the close button dismisses the sheet — the default drag/tap-outside '
+      'dismiss alone left users stuck on it with the keyboard open',
+      (tester) async {
+        await pumpSeller(tester, detail, repository: _DetailRepository(detail));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.byType(CatalogReportAction));
+        await tester.pump();
+        await tester.tap(find.byType(CatalogReportAction));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Elanı şikayət et'), findsWidgets);
+        await tester.tap(find.byIcon(Icons.close));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Zəhmət olmasa qısa izahat yazın'), findsNothing);
+        expect(find.byType(TextField), findsNothing);
+      },
+    );
+
+    testWidgets('an empty message is blocked with the real reason shown', (
+      tester,
+    ) async {
+      final repository = _DetailRepository(detail);
+      await pumpSeller(tester, detail, repository: repository);
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.byType(CatalogReportAction));
+      await tester.pump();
+      await tester.tap(find.byType(CatalogReportAction));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Göndər'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Zəhmət olmasa qısa izahat yazın'), findsOneWidget);
+      expect(repository.lastReportedId, isNull);
+    });
+
+    testWidgets(
+      'a signed-in user submits a report and sees the success state',
+      (tester) async {
+        final repository = _DetailRepository(detail);
+        await pumpSeller(tester, detail, repository: repository);
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.byType(CatalogReportAction));
+        await tester.pump();
+        await tester.tap(find.byType(CatalogReportAction));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'Saxta qiymət göstərilib');
+        await tester.tap(find.text('Göndər'));
+        await tester.pumpAndSettle();
+
+        expect(repository.lastReportedId, 42);
+        expect(repository.lastReportedMessage, 'Saxta qiymət göstərilib');
+        expect(find.text('Şikayətiniz göndərildi'), findsOneWidget);
+      },
+    );
+
+    testWidgets('a failed submit keeps the sheet open with the real cause', (
+      tester,
+    ) async {
+      final repository = _DetailRepository(detail, reportShouldFail: true);
+      await pumpSeller(tester, detail, repository: repository);
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.byType(CatalogReportAction));
+      await tester.pump();
+      await tester.tap(find.byType(CatalogReportAction));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Saxta qiymət göstərilib');
+      await tester.tap(find.text('Göndər'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Şikayət göndərilmədi. Yenidən cəhd edin.'),
+        findsOneWidget,
+      );
+      expect(find.text('Şikayətiniz göndərildi'), findsNothing);
+    });
+
+    testWidgets(
+      'an anonymous user writes the message first, is only then asked to '
+      'sign in inline, and the report submits automatically once verified '
+      '— mirrors web\'s write-then-auth ReportListingModal order',
+      (tester) async {
+        final repository = _DetailRepository(detail);
+        final session = SessionController(_Auth())
+          ..status = SessionStatus.anonymous;
+        await pumpSeller(
+          tester,
+          detail,
+          repository: repository,
+          session: session,
+        );
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.byType(CatalogReportAction));
+        await tester.pump();
+        await tester.tap(find.byType(CatalogReportAction));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'Saxta qiymət göstərilib');
+        await tester.tap(find.text('Göndər'));
+        await tester.pumpAndSettle();
+
+        // No auth prompt before this point — the message form was reachable
+        // and usable with no sign-in gate up front.
+        expect(repository.lastReportedId, isNull);
+        expect(find.text('Mobil nömrə'), findsOneWidget);
+
+        await tester.enterText(find.byType(TextFormField), '994501112233');
+        await tester.tap(find.text('Kodu göndər'));
+        await tester.pumpAndSettle();
+
+        await tester.enterText(find.byType(TextFormField), '123456');
+        await tester.tap(find.text('Təsdiqlə'));
+        await tester.pumpAndSettle();
+
+        expect(session.status, SessionStatus.authenticated);
+        expect(repository.lastReportedId, 42);
+        expect(repository.lastReportedMessage, 'Saxta qiymət göstərilib');
+        expect(find.text('Şikayətiniz göndərildi'), findsOneWidget);
+      },
+    );
+  });
 }
 
 final class _FakeDealerRepository implements DealerRepository {
@@ -840,6 +996,30 @@ final class _FakePhoneDialer implements PhoneDialer {
     calls.add(phone);
     return true;
   }
+}
+
+/// pumpSeller's default session is already authenticated, so most tests
+/// never reach the OTP gate; the anonymous-report test below drives this
+/// fake's sendOtp/verifyOtp directly through the real inline OTP flow.
+final class _Auth implements AuthRepository {
+  @override
+  Future<Result<AuthUser?>> restoreSession() async => const Success(null);
+  @override
+  Future<void> clearLocalSession() async {}
+  @override
+  Future<Result<void>> logout() async => const Success(null);
+  @override
+  Future<Result<void>> logoutAll() async => const Success(null);
+  @override
+  Future<Result<String?>> sendOtp(String phone) async => const Success(null);
+  @override
+  Future<Result<AuthUser>> validateSession() async =>
+      const Success(AuthUser(id: 7, phone: '+994501112233'));
+  @override
+  Future<Result<AuthUser>> verifyOtp({
+    required String phone,
+    required String code,
+  }) async => const Success(AuthUser(id: 7, phone: '+994501112233'));
 }
 
 final class _FakeWhatsAppLauncher implements WhatsAppLauncher {
@@ -901,9 +1081,22 @@ final class _PendingDetailRepository
 final class _DetailRepository
     with CatalogRepositoryVehicleSearchStubs
     implements CatalogRepository {
-  const _DetailRepository(this.detail);
+  _DetailRepository(this.detail, {this.reportShouldFail = false});
 
   final CatalogDetail detail;
+  final bool reportShouldFail;
+  int? lastReportedId;
+  String? lastReportedMessage;
+
+  @override
+  Future<Result<void>> reportListing(int id, String message) async {
+    lastReportedId = id;
+    lastReportedMessage = message;
+    if (reportShouldFail) {
+      return const Failure(UnexpectedFailure());
+    }
+    return const Success(null);
+  }
 
   @override
   Future<Result<List<VehicleOption>>> getMakes() async => const Success([]);

@@ -159,6 +159,32 @@ void main() {
       expect(result, isA<Success<String>>());
       expect((result as Success<String>).value, '+994501234567');
     });
+
+    test('reports a listing and surfaces the message it sent', () async {
+      final remote = _FakeCatalogRemote();
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.reportListing(42, 'Saxta qiymət');
+
+      expect(result, isA<Success<void>>());
+      expect(remote.lastReportedId, 42);
+      expect(remote.lastReportedMessage, 'Saxta qiymət');
+    });
+
+    test('maps a failed report to a typed failure', () async {
+      final remote = _FakeCatalogRemote(
+        error: DioException(
+          requestOptions: RequestOptions(path: '/listings/42/reports'),
+          type: DioExceptionType.connectionError,
+        ),
+      );
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.reportListing(42, 'Saxta qiymət');
+
+      expect(result, isA<Failure>());
+      expect((result as Failure).failure, isA<NetworkFailure>());
+    });
   });
 }
 
@@ -170,6 +196,8 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
   final MobileContactPhoneResponse? phone;
   final Object? error;
   CatalogFilter lastFilter = const CatalogFilter();
+  int? lastReportedId;
+  String? lastReportedMessage;
 
   @override
   Future<MobileCatalogConfigResponse> getConfig() async =>
@@ -223,5 +251,12 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
   Future<MobileContactPhoneResponse> revealContactPhone(int id) async {
     if (error case final error?) throw error;
     return phone ?? MobileContactPhoneResponse(phone: '+994501234567');
+  }
+
+  @override
+  Future<void> reportListing(int id, String message) async {
+    if (error case final error?) throw error;
+    lastReportedId = id;
+    lastReportedMessage = message;
   }
 }
