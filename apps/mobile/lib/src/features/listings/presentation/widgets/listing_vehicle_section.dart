@@ -276,13 +276,28 @@ class _VehicleDetailFields extends StatelessWidget {
         );
         unlocked = selectedId != null;
       }
-      // Free-entry, not catalog-driven — always available once fuel type is
-      // answered, independent of whether gear/transmission/modification have
-      // catalog options for this model. Matches web's fallback engine-size/
+      // Free-entry, not catalog-driven — available once fuel type is
+      // answered, independent of whether gear/transmission have catalog
+      // options for this model. Matches web's fallback engine-size/
       // horsepower inputs, minus the "smart" variant-driven auto-narrowing
       // web only offers when full generation/variant data exists.
+      //
+      // Hidden once a modification has actually supplied both values
+      // (see ListingVehicleSelection.selectModification): the modification
+      // pill's own label already reads e.g. "1.6 l / 230 a.g.", so a
+      // separate, still-editable engine/hp box duplicated it and invited
+      // an accidental edit on top of the real trim data web itself never
+      // shows as a manual field once a modification answers it. A
+      // modification with no structured spec data at all (name only)
+      // leaves engineSize/horsepower exactly as they were, so this stays
+      // the fallback: the boxes keep showing for manual entry.
+      final modificationAnswered =
+          selected.modificationId != null &&
+          selected.engineSize.isNotEmpty &&
+          selected.horsepower.isNotEmpty;
       if (groupTitle == context.l10n.listingVehicleGroupSpecs &&
-          selected.fuelTypeId != null) {
+          selected.fuelTypeId != null &&
+          !modificationAnswered) {
         chips.addAll([
           _SpecTextField(
             label: context.l10n.listingEngineSize,

@@ -102,6 +102,13 @@ final class ListingVehicleSelection {
         horsepower: horsepower,
       );
 
+  // Auto-fills engine size/horsepower from the picked trim's own data —
+  // matches web's ModificationPicker.onChange exactly (`mod.engineCapacityLiters
+  // != null ? String(...) : form.engineSize`): overwrite with the
+  // modification's own value whenever it has one, otherwise keep whatever
+  // was there before (a manually-typed guess, or nothing). A modification
+  // with no structured spec data at all (id/name only) leaves both fields
+  // untouched, same as web falling back to `form.engineSize`.
   ListingVehicleSelection selectModification(ListingCatalogOption? value) =>
       ListingVehicleSelection(
         generationId: generationId,
@@ -116,8 +123,12 @@ final class ListingVehicleSelection {
         transmissionName: transmissionName,
         modificationId: value?.id,
         modificationName: value?.name,
-        engineSize: engineSize,
-        horsepower: horsepower,
+        engineSize: value?.engineCapacityLiters != null
+            ? formatLiters(value!.engineCapacityLiters!)
+            : engineSize,
+        horsepower: value?.powerHp != null
+            ? value!.powerHp.toString()
+            : horsepower,
       );
 
   ListingVehicleSelection updateEngineSize(String value) =>
@@ -191,3 +202,13 @@ final class ListingVehicleSelection {
         horsepower: json['horsepower'] as String? ?? '',
       );
 }
+
+/// Renders a modification's engine size the way web's `ccToLiters`/
+/// `String(mod.engineCapacityLiters)` does: no trailing ".0" for a whole
+/// number (`2` not `2.0`), one decimal place otherwise (`2.5`) — matches
+/// what the free-entry engine-size field expects a user to have typed by
+/// hand, so an auto-filled value reads exactly like a manually-typed one.
+String formatLiters(double liters) =>
+    liters == liters.roundToDouble()
+        ? liters.toStringAsFixed(0)
+        : liters.toStringAsFixed(1);

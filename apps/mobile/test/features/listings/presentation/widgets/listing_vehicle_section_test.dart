@@ -131,6 +131,122 @@ void main() {
   );
 
   testWidgets(
+    'auto-selecting a modification with real spec data fills engine size '
+    '/ horsepower on the controller and hides the manual boxes — the '
+    'modification\'s own collapsed pill ("xDrive40i") already carries '
+    'that data, matching web, which never shows a separate editable '
+    'field once a modification has answered it',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: const _ModificationAutoFillCatalog(),
+        drafts: _Drafts(),
+        autoSelectDelay: const Duration(milliseconds: 10),
+      );
+      await controller.initialize();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: AnimatedBuilder(
+                animation: controller,
+                builder: (context, _) =>
+                    ListingVehicleSection(controller: controller),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('BMW'));
+      await tester.pumpAndSettle();
+
+      // Every cascade field down to the single modification auto-selects
+      // on its own — nothing left for the user to tap or type.
+      expect(controller.draft.vehicle.modificationId, 'mod1');
+      expect(controller.draft.vehicle.engineSize, '3');
+      expect(controller.draft.vehicle.horsepower, '340');
+      // The modification's own pill carries the spec in its label.
+      expect(find.text('xDrive40i'), findsOneWidget);
+      // No separate, still-editable box duplicating (and inviting an
+      // accidental edit on top of) that same data.
+      expect(find.text('Mühərrik (L)'), findsNothing);
+      expect(find.text('At gücü'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'a modification with no structured spec data (a bare trim name, no '
+    'API-supplied engine size/horsepower) leaves the manual boxes visible '
+    '— the fallback holds for whatever this vehicle\'s catalog is missing',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: const _ModificationWithoutSpecsCatalog(),
+        drafts: _Drafts(),
+        autoSelectDelay: const Duration(milliseconds: 10),
+      );
+      await controller.initialize();
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: AnimatedBuilder(
+                animation: controller,
+                builder: (context, _) =>
+                    ListingVehicleSection(controller: controller),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('BMW'));
+      await tester.pumpAndSettle();
+
+      // The single, spec-less modification still auto-selects...
+      expect(controller.draft.vehicle.modificationId, 'baza');
+      // ...but with nothing to fill the free-entry fields from, so they
+      // must stay on screen for the user to type into by hand.
+      expect(controller.draft.vehicle.engineSize, isEmpty);
+      expect(controller.draft.vehicle.horsepower, isEmpty);
+      expect(find.text('Mühərrik (L)'), findsOneWidget);
+      expect(find.text('At gücü'), findsOneWidget);
+
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Mühərrik (L)'),
+        '2.2',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'At gücü'),
+        '199',
+      );
+      await tester.pump();
+
+      expect(controller.draft.vehicle.engineSize, '2.2');
+      expect(controller.draft.vehicle.horsepower, '199');
+    },
+  );
+
+  testWidgets(
     'switching to a make whose profile has no gear options shows '
     'transmission, correctly unanswered, in its place — instead of gear '
     'and transmission sharing an unkeyed list position, which risked '
@@ -322,6 +438,131 @@ final class _SingleOptionCatalog implements ListingCatalogRepository {
 /// Two makes whose profiles have a differently-shaped specs group — Hyundai
 /// has real gear/drivetrain options, Kia has none — so switching between
 /// them changes which fields appear in the Wrap, at what index.
+/// Every cascade field, including the modification, has exactly one option
+/// — the single modification carries real engineCapacityLiters/powerHp
+/// data, matching a vehicle whose catalog trim data is complete.
+final class _ModificationAutoFillCatalog implements ListingCatalogRepository {
+  const _ModificationAutoFillCatalog();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
+      const Success([ListingCatalogOption(id: 'bmw', name: 'BMW')]);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
+      const Success([ListingCatalogOption(id: 'x5', name: 'X5')]);
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => const Success(
+    ListingVehicleProfile(
+      years: [2024],
+      generations: [ListingCatalogOption(id: 'g1', name: 'G05')],
+      categories: [ListingCatalogOption(id: 'suv', name: 'SUV')],
+      fuelTypes: [ListingCatalogOption(id: 'GASOLINE', name: 'Benzin')],
+      gears: [ListingCatalogOption(id: 'awd', name: 'Tam')],
+      transmissions: [ListingCatalogOption(id: 'at', name: 'Avtomat')],
+      modifications: [
+        ListingCatalogOption(
+          id: 'mod1',
+          name: 'xDrive40i',
+          engineCapacityLiters: 3.0,
+          powerHp: 340,
+        ),
+      ],
+    ),
+  );
+}
+
+/// Same cascade as [_ModificationAutoFillCatalog], except the single
+/// modification is a bare trim name — no engineCapacityLiters/powerHp at
+/// all, matching a vehicle whose catalog entry never got that data typed
+/// in on the backend side.
+final class _ModificationWithoutSpecsCatalog
+    implements ListingCatalogRepository {
+  const _ModificationWithoutSpecsCatalog();
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getColors() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMarkets() async =>
+      const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getExtras() async =>
+      const Success([]);
+  @override
+  Future<Result<List<ListingCatalogOption>>> getCities({
+    String? search,
+  }) async => const Success([]);
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getMakes({String? search}) async =>
+      const Success([ListingCatalogOption(id: 'bmw', name: 'BMW')]);
+
+  @override
+  Future<Result<ListingCatalogGroupedOptions>> getMakesGrouped() async {
+    final result = await getMakes();
+    return switch (result) {
+      Success(value: final loaded) => Success((
+        popular: loaded,
+        other: const <ListingCatalogOption>[],
+      )),
+      Failure(failure: final f) => Failure(f),
+    };
+  }
+
+  @override
+  Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
+      const Success([ListingCatalogOption(id: 'x5', name: 'X5')]);
+
+  @override
+  Future<Result<ListingVehicleProfile>> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => const Success(
+    ListingVehicleProfile(
+      years: [2024],
+      generations: [ListingCatalogOption(id: 'g1', name: 'G05')],
+      categories: [ListingCatalogOption(id: 'suv', name: 'SUV')],
+      fuelTypes: [ListingCatalogOption(id: 'GASOLINE', name: 'Benzin')],
+      gears: [ListingCatalogOption(id: 'awd', name: 'Tam')],
+      transmissions: [ListingCatalogOption(id: 'at', name: 'Avtomat')],
+      modifications: [
+        ListingCatalogOption(id: 'baza', name: 'Baza'),
+      ],
+    ),
+  );
+}
+
 final class _TwoVehicleCatalog implements ListingCatalogRepository {
   const _TwoVehicleCatalog();
 

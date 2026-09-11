@@ -43,6 +43,87 @@ void main() {
     expect(afterCascade.horsepower, '150');
   });
 
+  test(
+    'picking a modification with real spec data auto-fills engine size '
+    'and horsepower — matches web\'s ModificationPicker.onChange, instead '
+    'of always requiring the user to type them by hand',
+    () {
+      const selection = ListingVehicleSelection();
+
+      final withModification = selection.selectModification(
+        const ListingCatalogOption(
+          id: 'mod1',
+          name: '2.0 T AT 249 a.g.',
+          engineCapacityLiters: 2.0,
+          powerHp: 249,
+        ),
+      );
+
+      expect(withModification.engineSize, '2');
+      expect(withModification.horsepower, '249');
+    },
+  );
+
+  test(
+    'a modification with a fractional engine size formats with one '
+    'decimal place, same as web',
+    () {
+      const selection = ListingVehicleSelection();
+
+      final withModification = selection.selectModification(
+        const ListingCatalogOption(
+          id: 'mod2',
+          name: '2.5 Hybrid',
+          engineCapacityLiters: 2.5,
+        ),
+      );
+
+      expect(withModification.engineSize, '2.5');
+    },
+  );
+
+  test(
+    'a modification\'s auto-filled spec overrides whatever the user had '
+    'already typed — matches web, which always trusts the picked trim\'s '
+    'own data over an earlier free-entry guess',
+    () {
+      const selection = ListingVehicleSelection(
+        engineSize: '1.6',
+        horsepower: '120',
+      );
+
+      final withModification = selection.selectModification(
+        const ListingCatalogOption(
+          id: 'mod3',
+          name: '3.0 AT',
+          engineCapacityLiters: 3.0,
+          powerHp: 300,
+        ),
+      );
+
+      expect(withModification.engineSize, '3');
+      expect(withModification.horsepower, '300');
+    },
+  );
+
+  test(
+    'a modification with no structured spec data at all leaves a '
+    'previously-typed engine size/horsepower alone',
+    () {
+      const selection = ListingVehicleSelection(
+        engineSize: '1.6',
+        horsepower: '120',
+      );
+
+      final withModification = selection.selectModification(
+        const ListingCatalogOption(id: 'mod4', name: 'Baza'),
+      );
+
+      expect(withModification.engineSize, '1.6');
+      expect(withModification.horsepower, '120');
+    },
+  );
+
   test('toJson/fromJson round-trips engineSize and horsepower', () {
     const selection = ListingVehicleSelection(
       engineSize: '3.0',

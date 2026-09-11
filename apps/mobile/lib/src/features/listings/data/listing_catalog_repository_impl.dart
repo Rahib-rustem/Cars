@@ -206,17 +206,23 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
               photoUrl: null,
             ),
           ),
-          modifications: _validOptions(
-            source.modifications,
-            (item) => (
-              id: item.id,
-              name: item.label ?? item.optionName,
-              logoUrl: null,
-              hex: null,
-              iconUrl: null,
-              photoUrl: null,
-            ),
-          ),
+          // Not routed through `_validOptions`/`_OptionFields` like the
+          // others: a modification carries its own engine size/horsepower
+          // (matches web's `mod.engineCapacityLiters`/`mod.powerHp`) that
+          // no other option kind has, used to auto-fill those free-entry
+          // fields the moment a modification with real data is picked.
+          modifications: [
+            for (final item in source.modifications ?? const [])
+              if ((item.id?.trim().isNotEmpty ?? false) &&
+                  ((item.label ?? item.optionName)?.trim().isNotEmpty ??
+                      false))
+                ListingCatalogOption(
+                  id: item.id!.trim(),
+                  name: (item.label ?? item.optionName)!.trim(),
+                  engineCapacityLiters: item.engineCapacityLiters,
+                  powerHp: item.powerHp,
+                ),
+          ],
         ),
       );
     } on Object catch (error) {

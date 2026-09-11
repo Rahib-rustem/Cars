@@ -28,12 +28,15 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_opt
 /// as web — instead of staying expanded forever, regardless of how many
 /// options it had: a short field (fuel type, gear, ...) with just one real
 /// choice still doesn't need to keep claiming a whole row for itself once
-/// that choice is made. [searchThreshold] only governs the *expanded*
-/// (still being picked) view — whether it wants a search box and the full
-/// row, which is genuinely about how many options there are to scan.
-/// There's no separate "reopen to change" affordance: tapping the pill
-/// clears the field (via [onClear]) and the grid reappears for a fresh
-/// pick, exactly like web's SelectedChip.
+/// that choice is made. [searchThreshold] only governs whether the
+/// *expanded* (still being picked) view wants a search box — a short list
+/// never does. The full-row width itself is unconditional for that view:
+/// an unanswered field sizing to its own content once sat inline right
+/// next to an *answered* field's collapsed pill in the same `Wrap` row,
+/// reading as if it were already part of that "chosen" group. There's no
+/// separate "reopen to change" affordance: tapping the pill clears the
+/// field (via [onClear]) and the grid reappears for a fresh pick, exactly
+/// like web's SelectedChip.
 class ListingOptionGrid extends StatefulWidget {
   const ListingOptionGrid({
     required this.label,
@@ -95,16 +98,6 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
   var _query = '';
   late var _expanded = widget.selectedId == null;
 
-  // Every answered field collapses to a compact pill, not just long
-  // searchable lists — a short field (fuel type, gear, ...) with only one
-  // real option still claimed a full row for its label + one chip, which
-  // stacked several such answered fields into a tall column of mostly
-  // blank space. searchThreshold now only decides whether the *expanded*
-  // (still being picked) view wants the full row and a search box, which
-  // is genuinely about how many options there are to scan.
-  bool get _wantsFullRowExpanded =>
-      widget.values.length > ListingOptionGrid.searchThreshold;
-
   @override
   void didUpdateWidget(covariant ListingOptionGrid oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -157,26 +150,20 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
         onShowOther: widget.onShowOther,
         showOther: widget.showOther,
       );
-      if (!_wantsFullRowExpanded) {
-        // A short field (fuel type, gear, ...) never has a search box and
-        // rarely has more than a couple of options — size it to its own
-        // content so it can sit next to other short fields in the parent's
-        // Wrap, instead of always claiming a full row to itself.
-        child = KeyedSubtree(
-          key: const ValueKey('expanded-inline'),
-          child: expanded,
-        );
-      } else {
-        // A long, actively-being-picked list (search box + many chips)
-        // wants the full row to itself — claim the available width
-        // explicitly so this still lays out correctly as a Wrap child (a
-        // Wrap gives children only as much width as they ask for).
-        child = LayoutBuilder(
-          key: const ValueKey('expanded-full'),
-          builder: (context, constraints) =>
-              SizedBox(width: constraints.maxWidth, child: expanded),
-        );
-      }
+      // Any field still being picked — short or long — claims the full row,
+      // explicitly sizing to the available width so it still lays out
+      // correctly as a Wrap child (a Wrap gives children only as much width
+      // as they ask for). A short unanswered field (gear, ...) used to size
+      // itself to its own content instead, so it sat inline right next to
+      // an already-*answered* field's collapsed pill in the same Wrap row —
+      // reading as if it were part of that "already chosen" group, when it
+      // was in fact still waiting on the user. Only a genuinely *answered*
+      // field (the branch above) stays a compact pill packed with others.
+      child = LayoutBuilder(
+        key: const ValueKey('expanded-full'),
+        builder: (context, constraints) =>
+            SizedBox(width: constraints.maxWidth, child: expanded),
+      );
     }
     // An auto-select (make → model → year → body type → ...) collapses
     // several fields into pills in quick succession; without this, each
