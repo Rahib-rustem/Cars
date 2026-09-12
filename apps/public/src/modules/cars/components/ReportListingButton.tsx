@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Button } from '@/design-system';
-import { AlertIcon } from '@cars/ui/icons';
+import { Button, cn } from '@/design-system';
+import { FlagIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { ReportListingModal } from './ReportListingModal';
 
@@ -17,8 +17,13 @@ export function ReportListingButton({ carId, className }: ReportListingButtonPro
 
   return (
     <>
-      <Button variant="secondary" size="sm" className={className} onClick={() => setOpen(true)}>
-        <AlertIcon size={16} />
+      {/* Quiet, matching the mobile app's own "Elanı şikayət et" action —
+          a plain muted text+icon link, not a bordered secondary button.
+          It's a low-priority, easy-to-misfire action (reporting someone's
+          listing) sitting right next to the primary contact actions, so it
+          shouldn't visually compete with them the way a bordered pill does. */}
+      <Button variant="ghost" size="sm" className={cn('gap-1.5 px-2 text-gray-500 hover:text-gray-700', className)} onClick={() => setOpen(true)}>
+        <FlagIcon size={15} />
         {t('listing.report.action')}
       </Button>
       <ReportListingModal open={open} onClose={() => setOpen(false)} carId={carId} />

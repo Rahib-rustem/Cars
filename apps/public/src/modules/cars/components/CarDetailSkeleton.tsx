@@ -14,6 +14,12 @@ export function CarDetailSkeleton() {
 
       <div className="mb-6">
         <Skeleton className="h-7 w-[min(34rem,90%)] sm:h-8" />
+        {/* view count/date/report line, right under the title on mobile —
+            matches CarDetailView's own header (not the price card below). */}
+        <div className="mt-1.5 flex items-center justify-between gap-2 lg:hidden">
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-8 w-8 rounded-full" />
+        </div>
       </div>
 
       <div className="grid gap-3 lg:grid-cols-7 lg:gap-8">
@@ -51,16 +57,20 @@ export function CarDetailSkeleton() {
                 <Skeleton className="h-8 w-20 rounded-full" />
               </div>
             </div>
-            {/* contact — view count / posted date live on the gallery, not here */}
-            <div className="mt-2 border-t border-gray-100 pt-2 lg:mt-4 lg:pt-4">
+            {/* contact — mirrors ContactSellerSection's own real markup: on
+                mobile the name/avatar/location live in the sticky bottom
+                bar instead (see that component), so nothing here has a
+                mobile skeleton either, or this card would show an empty,
+                bordered gap on mobile while the real content loads. */}
+            <div className="hidden lg:mt-4 lg:block lg:border-t lg:border-gray-100 lg:pt-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2">
                   <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
                   <Skeleton className="h-4 w-28" />
                 </div>
-                <Skeleton className="hidden h-5 w-28 lg:block" />
+                <Skeleton className="h-5 w-28" />
               </div>
-              <div className="mt-4 hidden grid-cols-2 gap-2 lg:grid">
+              <div className="mt-4 grid grid-cols-2 gap-2">
                 <Skeleton className="h-10 rounded-lg" />
                 <Skeleton className="h-10 rounded-lg" />
               </div>
