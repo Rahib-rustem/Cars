@@ -16,6 +16,7 @@ import { accountApi } from '@/modules/account/services/accountApi';
 import { splitDisplayName } from '@cars/shared';
 import {
   EMPTY_FORM,
+  classifyCascadePatch,
   contactPrefillFromUser,
   mergeContactPrefill,
   formToRequest,
@@ -51,6 +52,16 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
   const { user, login, isAuthenticated, isLoading: authLoading, patchUser } = useAuth();
 
   const [form, setForm] = useState<ListingFormState>(EMPTY_FORM);
+  // True from the moment the user explicitly clears a cascade field until
+  // they make a fresh pick anywhere — freezes the single-option auto-select
+  // (useAutoSelectSingleOption) and the reveal-scroll it drives in
+  // ListingDetailsForm. Without this, clearing e.g. fuel type reset every
+  // field after it, and — since several of those often have only one real
+  // option for this vehicle — auto-select immediately refilled them again
+  // behind the user's back, scrolling the page further down as if a new
+  // step had just been answered, right when the user had asked to change
+  // something they'd already picked.
+  const [cascadePaused, setCascadePaused] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<string[]>([]);
   const [validationAttempt, setValidationAttempt] = useState(0);
   const [submitStatus, setSubmitStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
@@ -155,6 +166,9 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
   );
 
   function patch(update: Partial<ListingFormState>) {
+    const cascadeChange = classifyCascadePatch(update);
+    if (cascadeChange === 'clear') setCascadePaused(true);
+    else if (cascadeChange === 'pick') setCascadePaused(false);
     setForm((f) => ({ ...f, ...update }));
     setFieldErrors((prev) => {
       if (prev.length === 0) return prev;
@@ -311,6 +325,7 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
             form={form}
             errors={fieldErrors}
             validationAttempt={validationAttempt}
+            cascadePaused={cascadePaused}
             onChange={patch}
           />
         </div>

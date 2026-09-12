@@ -211,7 +211,14 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     // screen looking mostly blank below it; pinning it near the bottom
     // instead keeps all of that visible above it, which is what "scroll
     // all the way down to what's been filled in" actually looks like.
-    if (draft.year != null) {
+    // Skipped while the controller is paused (see
+    // ListingFormController.cascadePaused): a clear can change this
+    // signature (any of these fields going back to null is a fresh,
+    // never-seen id, same as answering a new one) — without this guard,
+    // clearing e.g. fuel type immediately scrolled the view further down
+    // again, as if the user had just answered a step, when they'd in fact
+    // just asked to undo one.
+    if (draft.year != null && !controller.cascadePaused) {
       _reveal(
         'details-${_vehicleSignature(draft.vehicle)}',
         _detailsBottomKey,

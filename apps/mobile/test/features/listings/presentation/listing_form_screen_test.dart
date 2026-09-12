@@ -377,6 +377,164 @@ void main() {
       expect(repo.lastRequest!.make, 'BMW');
     },
   );
+
+  testWidgets(
+    'tapping an answered fuel type to clear it freezes the auto-select '
+    'cascade — transmission (its own single option) does not silently '
+    'refill itself until the user taps fuel type again, exactly like '
+    'tapping any other answered field to change one\'s mind',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final container = ProviderContainer(
+        overrides: [
+          listingCatalogRepositoryProvider.overrideWithValue(
+            const _Catalog(marketTest: true),
+          ),
+          listingDraftStoreProvider.overrideWithValue(_Drafts()),
+          listingRepositoryProvider.overrideWithValue(_Repo()),
+          authRepositoryProvider.overrideWithValue(_FakeAuth()),
+          appEnvironmentProvider.overrideWithValue(
+            AppEnvironment.development,
+          ),
+          listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(_app(container, const ListingFormScreen()));
+      await tester.pumpAndSettle();
+      final c = container.read(
+        listingFormControllerProvider((
+          ownerId: anonymousListingOwnerId,
+          listingId: null,
+        )),
+      );
+
+      await c.selectYear(2023);
+      await tester.pumpAndSettle();
+
+      // Fuel type ('Benzin') and transmission ('Avtomat') both have
+      // exactly one option in this catalog, so both auto-fill on their
+      // own once the year unlocks them.
+      expect(c.draft.vehicle.fuelTypeId, 'petrol');
+      expect(c.draft.vehicle.transmissionId, 'auto');
+      expect(find.text('Benzin'), findsOneWidget);
+      expect(find.text('Avtomat'), findsOneWidget);
+
+      // The user taps the answered fuel-type chip to clear it — the same
+      // gesture as clearing any other already-answered field.
+      await _tap(tester, find.text('Benzin'));
+
+      expect(c.cascadePaused, isTrue);
+      expect(c.draft.vehicle.fuelTypeId, isNull);
+      expect(c.draft.vehicle.transmissionId, isNull);
+
+      // Even past the auto-select delay, the sole fuel type and sole
+      // transmission must stay unanswered while paused — this is exactly
+      // the bug reported live: a single-option field silently refilling
+      // itself (and everything chained after it) the instant the user
+      // clears something, undoing the very thing they just asked to undo.
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpAndSettle();
+      expect(c.draft.vehicle.fuelTypeId, isNull);
+      expect(c.draft.vehicle.transmissionId, isNull);
+      expect(find.text('Benzin'), findsOneWidget);
+
+      // The user taps it again — a fresh pick — which must resume normal
+      // flow: fuel type answers itself, and transmission auto-fills right
+      // behind it again, same as the very first time.
+      await _tap(tester, find.text('Benzin'));
+
+      expect(c.cascadePaused, isFalse);
+      expect(c.draft.vehicle.fuelTypeId, 'petrol');
+      expect(c.draft.vehicle.transmissionId, 'auto');
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'clearing an already-picked color does not trigger a programmatic '
+    'scroll — only picking a *new* answer ever does',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 740);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final container = ProviderContainer(
+        overrides: [
+          listingCatalogRepositoryProvider.overrideWithValue(
+            const _Catalog(marketTest: true),
+          ),
+          listingDraftStoreProvider.overrideWithValue(_Drafts()),
+          listingRepositoryProvider.overrideWithValue(_Repo()),
+          authRepositoryProvider.overrideWithValue(_FakeAuth()),
+          appEnvironmentProvider.overrideWithValue(
+            AppEnvironment.development,
+          ),
+          listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(_app(container, const ListingFormScreen()));
+      await tester.pumpAndSettle();
+      final c = container.read(
+        listingFormControllerProvider((
+          ownerId: anonymousListingOwnerId,
+          listingId: null,
+        )),
+      );
+
+      await c.selectYear(2023);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 650));
+      await tester.pumpAndSettle();
+
+      await _tap(tester, find.text('Qara'));
+      await tester.pump(const Duration(milliseconds: 650));
+      await tester.pumpAndSettle();
+
+      final scroll = tester
+          .widget<ListView>(find.byType(ListView).first)
+          .controller!;
+      final offsetAfterPick = scroll.offset;
+
+      // Clear it — exactly what tapping the collapsed chip's onClear does
+      // (see listing_appearance_section.dart), called directly here so the
+      // scroll-position comparison isn't contaminated by the scrolling
+      // dragUntilVisible itself would need to do to re-find a chip that
+      // may have scrolled off-screen after the pick's own reveal.
+      await c.selectColor(null);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 650));
+      await tester.pumpAndSettle();
+
+      expect(c.cascadePaused, isTrue);
+      expect(c.draft.contact.colorId, isNull);
+      // Not an exact-offset match: clearing color also hides every section
+      // gated on it (market, extras, media, price, description, contact,
+      // review), so the page's total scrollable height genuinely shrinks —
+      // Flutter then clamps the scroll position down to whatever still
+      // fits, on its own, with no explicit scroll call involved. That's a
+      // real, separate visual jump (confirmed here: offset went from
+      // 595.2 all the way to 0 once nothing below the fold was left to
+      // scroll to), but it's physics-driven clamping, not the reveal-scroll
+      // regression this pause mechanism targets — so the assertion that
+      // actually matters is direction: clearing must never scroll the page
+      // *further forward*, i.e. never past where the pick had already
+      // settled, the way answering a brand-new step legitimately does.
+      expect(
+        scroll.offset,
+        lessThanOrEqualTo(offsetAfterPick),
+        reason:
+            'clearing an answer must never scroll further into the page, '
+            'as if a new step had just been answered — it may only ever '
+            'settle at or before where the pick left it',
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
 
 // The page is one continuous scroll (ListView), so content far from the

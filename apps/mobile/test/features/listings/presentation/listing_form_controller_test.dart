@@ -680,6 +680,76 @@ void main() {
     },
   );
 
+  test(
+    'clearing an answered field pauses the auto-select cascade — gear and '
+    'transmission (each with exactly one option) do not silently refill '
+    'themselves the moment fuel type is cleared, only once the user picks '
+    'fuel type again',
+    () async {
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: _Catalog(
+          makes: const [bmw],
+          models: const {
+            'bmw': [x5],
+          },
+          profile: const ListingVehicleProfile(
+            fuelTypes: [
+              ListingCatalogOption(id: 'petrol', name: 'Benzin'),
+              ListingCatalogOption(id: 'diesel', name: 'Dizel'),
+            ],
+            gears: [ListingCatalogOption(id: 'awd', name: 'Tam')],
+            transmissions: [
+              ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
+            ],
+          ),
+        ),
+        drafts: _MemoryDraftStore(),
+        autoSelectDelay: Duration.zero,
+      );
+      await controller.initialize();
+      await controller.selectMake(bmw);
+      await controller.selectModel(x5);
+      await controller.selectYear(2023);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      // Answer fuel type manually — gear and transmission auto-fill since
+      // each has exactly one option.
+      await controller.selectFuelType(
+        const ListingCatalogOption(id: 'petrol', name: 'Benzin'),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(controller.draft.vehicle.gearId, 'awd');
+      expect(controller.draft.vehicle.transmissionId, 'automatic');
+      expect(controller.cascadePaused, isFalse);
+
+      // Clear fuel type — this resets gear/transmission too (they no
+      // longer necessarily apply), and must pause the cascade.
+      await controller.selectFuelType(null);
+      expect(controller.cascadePaused, isTrue);
+      expect(controller.draft.vehicle.fuelTypeId, isNull);
+      expect(controller.draft.vehicle.gearId, isNull);
+      expect(controller.draft.vehicle.transmissionId, isNull);
+
+      // Even after the auto-select delay elapses, nothing refills itself
+      // while paused.
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(controller.draft.vehicle.gearId, isNull);
+      expect(controller.draft.vehicle.transmissionId, isNull);
+
+      // The user picks fuel type again — this is a real selection, so it
+      // resumes the cascade, and gear/transmission are free to auto-fill
+      // once more.
+      await controller.selectFuelType(
+        const ListingCatalogOption(id: 'petrol', name: 'Benzin'),
+      );
+      expect(controller.cascadePaused, isFalse);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(controller.draft.vehicle.gearId, 'awd');
+      expect(controller.draft.vehicle.transmissionId, 'automatic');
+    },
+  );
+
   test('a single available market auto-selects, matching every other '
       'single-option cascade field', () async {
     final controller = ListingFormController(

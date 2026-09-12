@@ -292,6 +292,47 @@ export function resetVehicleCascadeFields(): Partial<ListingFormState> {
   };
 }
 
+/** Every field a `patch()` call can touch that's relevant to the vehicle
+ * cascade's auto-select-and-scroll flow — used only to tell a fresh pick
+ * apart from an explicit clear (see {@link classifyCascadePatch}). */
+const CASCADE_KEYS: (keyof ListingFormState)[] = [
+  'makeId', 'make',
+  'modelId', 'model',
+  'year',
+  'bodyTypeId', 'bodyType',
+  'generationId',
+  'fuelTypeId', 'fuelType',
+  'drivetrainId', 'drivetrain',
+  'transmissionId', 'transmission',
+  'modificationId',
+  'color',
+  'marketId',
+  'seats',
+];
+
+export type CascadePatchKind = 'pick' | 'clear' | null;
+
+/**
+ * Classifies a `patch()` update as a fresh selection ("pick") or an
+ * explicit clear, looking only at the cascade-relevant keys it touches.
+ * Every picker in this form resets its downstream fields to '' in the
+ * *same* patch call as setting its own field (e.g. picking a body type
+ * also clears generation/fuelType/... in one call), and every clear
+ * button does the same in the other direction — so "any tracked field
+ * going truthy in this patch" is always exactly "the user made a new
+ * choice", even when other tracked fields in the same call are being
+ * reset to '' as a side effect of that choice.
+ */
+export function classifyCascadePatch(update: Partial<ListingFormState>): CascadePatchKind {
+  let sawClear = false;
+  for (const key of CASCADE_KEYS) {
+    if (!(key in update)) continue;
+    if (update[key]) return 'pick';
+    sawClear = true;
+  }
+  return sawClear ? 'clear' : null;
+}
+
 export function contactPrefillFromUser(user: {
   firstName: string;
   lastName: string;
