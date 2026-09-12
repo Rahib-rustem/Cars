@@ -429,22 +429,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoServicesCreatePage => 'Create showroom';
 
   @override
-  String get autoServicesBannerSoon =>
-      'Store, service and rental — coming soon';
-
-  @override
-  String get autoServicesComingSoon => 'coming soon';
-
-  @override
-  String get autoServicesTabStore => 'Parts store';
-
-  @override
-  String get autoServicesTabService => 'Service';
-
-  @override
-  String get autoServicesTabRental => 'Rental';
-
-  @override
   String get dealerDirectoryEmptyTitle => 'No dealers found';
 
   @override

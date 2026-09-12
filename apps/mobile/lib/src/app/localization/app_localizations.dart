@@ -916,36 +916,6 @@ abstract class AppLocalizations {
   /// **'Avtosalon yarat'**
   String get autoServicesCreatePage;
 
-  /// No description provided for @autoServicesBannerSoon.
-  ///
-  /// In az, this message translates to:
-  /// **'Mağaza, servis və icarə — tezliklə'**
-  String get autoServicesBannerSoon;
-
-  /// No description provided for @autoServicesComingSoon.
-  ///
-  /// In az, this message translates to:
-  /// **'tezliklə'**
-  String get autoServicesComingSoon;
-
-  /// No description provided for @autoServicesTabStore.
-  ///
-  /// In az, this message translates to:
-  /// **'Mağaza'**
-  String get autoServicesTabStore;
-
-  /// No description provided for @autoServicesTabService.
-  ///
-  /// In az, this message translates to:
-  /// **'Servis'**
-  String get autoServicesTabService;
-
-  /// No description provided for @autoServicesTabRental.
-  ///
-  /// In az, this message translates to:
-  /// **'İcarə'**
-  String get autoServicesTabRental;
-
   /// No description provided for @dealerDirectoryEmptyTitle.
   ///
   /// In az, this message translates to:

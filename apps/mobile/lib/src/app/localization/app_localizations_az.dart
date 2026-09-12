@@ -429,21 +429,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get autoServicesCreatePage => 'Avtosalon yarat';
 
   @override
-  String get autoServicesBannerSoon => 'Mağaza, servis və icarə — tezliklə';
-
-  @override
-  String get autoServicesComingSoon => 'tezliklə';
-
-  @override
-  String get autoServicesTabStore => 'Mağaza';
-
-  @override
-  String get autoServicesTabService => 'Servis';
-
-  @override
-  String get autoServicesTabRental => 'İcarə';
-
-  @override
   String get dealerDirectoryEmptyTitle => 'Salon tapılmadı';
 
   @override

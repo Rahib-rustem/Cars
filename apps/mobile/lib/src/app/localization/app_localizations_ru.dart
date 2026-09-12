@@ -430,21 +430,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get autoServicesCreatePage => 'Создать автосалон';
 
   @override
-  String get autoServicesBannerSoon => 'Магазин, сервис и аренда — скоро';
-
-  @override
-  String get autoServicesComingSoon => 'скоро';
-
-  @override
-  String get autoServicesTabStore => 'Магазин';
-
-  @override
-  String get autoServicesTabService => 'Сервис';
-
-  @override
-  String get autoServicesTabRental => 'Аренда';
-
-  @override
   String get dealerDirectoryEmptyTitle => 'Салоны не найдены';
 
   @override
