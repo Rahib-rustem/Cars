@@ -92,6 +92,77 @@ void main() {
     },
   );
 
+  test(
+    'pacing between cascade stages stays consistent even when a stage '
+    'needs no fresh profile fetch (modification) — a fixed settle delay '
+    'replaces the fetch as what paces it, instead of the reveal landing '
+    'right on the heels of the one before it and reading as "too fast, '
+    'not smooth like the earlier ones"',
+    () async {
+      const suv = ListingCatalogOption(id: 'suv', name: 'SUV');
+      const gen = ListingCatalogOption(id: 'g1', name: 'I');
+      const fuel = ListingCatalogOption(id: 'petrol', name: 'Benzin');
+      const gear = ListingCatalogOption(id: 'awd', name: 'Tam');
+      const trans = ListingCatalogOption(id: 'at', name: 'Avtomat (AT)');
+      const autoSelectDelay = Duration(milliseconds: 100);
+      final c = ListingFormController(
+        ownerId: 42,
+        drafts: _MemoryDraftStore(),
+        autoSelectDelay: autoSelectDelay,
+        catalog: const _Catalog(
+          makes: [bmw],
+          models: {
+            'bmw': [x5],
+          },
+          profile: ListingVehicleProfile(
+            categories: [suv],
+            generations: [gen],
+            fuelTypes: [fuel],
+            gears: [gear],
+            transmissions: [trans],
+            modifications: [
+              ListingCatalogOption(id: 'mod', name: '2.0', seats: 5),
+            ],
+            seats: [5],
+          ),
+        ),
+      );
+      addTearDown(c.dispose);
+      await c.initialize();
+      await c.selectMake(bmw);
+      await c.selectModel(x5);
+      await c.selectYear(2023);
+
+      DateTime? transmissionAt;
+      DateTime? modificationAt;
+      c.addListener(() {
+        if (transmissionAt == null && c.draft.vehicle.transmissionId != null) {
+          transmissionAt = DateTime.now();
+        }
+        if (modificationAt == null && c.draft.vehicle.modificationId != null) {
+          modificationAt = DateTime.now();
+        }
+      });
+
+      // Category, generation, fuel type, gear and transmission each have
+      // exactly one option here, so the whole chain auto-selects on its
+      // own, ending with modification (also single-option).
+      await Future<void>.delayed(const Duration(seconds: 2));
+
+      expect(transmissionAt, isNotNull);
+      expect(modificationAt, isNotNull);
+
+      final gap = modificationAt!.difference(transmissionAt!);
+      // Modification's own pick needs no profile re-fetch, so without the
+      // settle delay this gap would be just ~autoSelectDelay (~100ms) —
+      // the exact live-reported bug. The settle adds a fixed ~35ms on top
+      // (35% of autoSelectDelay), giving a comfortable, deterministic
+      // margin above the old, too-fast behavior.
+      expect(gap.inMilliseconds, greaterThanOrEqualTo(120));
+      expect(gap.inMilliseconds, lessThan(500));
+    },
+  );
+
   test('a brand-new listing never resumes a previously saved local draft '
       '(matches the web app, which keeps no memory of it either)', () async {
     final drafts = _MemoryDraftStore(

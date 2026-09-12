@@ -139,6 +139,65 @@ void main() {
   );
 
   test(
+    'explicitly clearing the modification (value == null) also clears the '
+    'engine size/horsepower/doors it auto-filled — unlike switching to a '
+    'spec-less modification, there is no trim left to justify keeping '
+    'them, and leaving them behind made mobile\'s free-entry engine/hp '
+    'boxes render as an editable input that already had a value in it',
+    () {
+      final withModification = const ListingVehicleSelection().selectModification(
+        const ListingCatalogOption(
+          id: 'mod1',
+          name: '2.0 T AT 249 a.g.',
+          engineCapacityLiters: 2.0,
+          powerHp: 249,
+          doors: 4,
+          seats: 5,
+        ),
+      );
+      expect(withModification.engineSize, '2');
+      expect(withModification.horsepower, '249');
+      expect(withModification.doors, '4');
+
+      final cleared = withModification.selectModification(null);
+
+      expect(cleared.modificationId, isNull);
+      expect(cleared.engineSize, isEmpty);
+      expect(cleared.horsepower, isEmpty);
+      expect(cleared.doors, isEmpty);
+      // Seats keeps its own always-available picker (selectSeats) — not
+      // tied exclusively to the modification, so it survives the clear.
+      expect(cleared.seats, '5');
+    },
+  );
+
+  test(
+    'clearing the modification does not resurrect an engine size/horsepower '
+    'the user had typed by hand before ever picking one — the clear always '
+    'means "nothing confirmed right now", never "go back to my old guess"',
+    () {
+      const selection = ListingVehicleSelection(
+        engineSize: '1.6',
+        horsepower: '120',
+      );
+      final withModification = selection.selectModification(
+        const ListingCatalogOption(
+          id: 'mod3',
+          name: '3.0 AT',
+          engineCapacityLiters: 3.0,
+          powerHp: 300,
+        ),
+      );
+      expect(withModification.engineSize, '3');
+
+      final cleared = withModification.selectModification(null);
+
+      expect(cleared.engineSize, isEmpty);
+      expect(cleared.horsepower, isEmpty);
+    },
+  );
+
+  test(
     'selectSeats sets only the seats field, from the option\'s name — a '
     'manual pick, independent of any modification, matching web\'s own '
     'seats picker staying available alongside the modification auto-fill',

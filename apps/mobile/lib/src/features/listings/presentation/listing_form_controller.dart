@@ -682,7 +682,36 @@ final class ListingFormController extends ChangeNotifier {
     _scheduleNextVehicleOption();
   }
 
+  // A stage whose own pick doesn't need a fresh profile fetch (modification,
+  // seats) used to hand off to the next auto-select immediately — with
+  // nothing else in between, that reveal landed right on the heels of the
+  // one before it, well under the network round-trip that quietly paced
+  // every id-cascade stage (each of those re-fetches a filtered profile
+  // before scheduling its own next stage). The gap was real but incidental:
+  // once a step's own fetch happened to come back fast (a warm connection,
+  // a cheap narrowed query), that stage raced ahead of the ones around it
+  // too — reported live as transmission/modification/seats specifically
+  // flying by "too fast, not smooth like the earlier ones". Adding this
+  // fixed settle here, in the one place every stage funnels through
+  // regardless of whether it just fetched anything, makes the pacing a
+  // deliberate constant instead of an accident of network timing — for
+  // every stage alike, not just the ones that happened to skip a fetch.
+  // Scales with [autoSelectDelay] so tests that pass Duration.zero (or a
+  // few milliseconds) for it stay just as fast as before.
+  Duration get _stageRevealSettle => Duration(
+    milliseconds: (autoSelectDelay.inMilliseconds * 0.35).round(),
+  );
+
   void _scheduleNextVehicleOption() {
+    unawaited(
+      Future<void>.delayed(_stageRevealSettle, () {
+        if (_disposed) return;
+        _dispatchNextVehicleOption();
+      }),
+    );
+  }
+
+  void _dispatchNextVehicleOption() {
     if (loadingProfile || failure != null || draft.year == null) return;
     final stages = [
       (profile.categories, () => draft.vehicle.categoryId, selectCategory),
