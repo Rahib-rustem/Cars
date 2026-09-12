@@ -471,6 +471,7 @@ const ru: TranslationDictionary = {
   'listing.media.imageBlurry':      'Фото слишком размытое — загрузите более чёткое изображение',
   'listing.media.imageFramed':      'Фото в рамках или с декоративными полями не принимаются',
   'listing.media.imageScreenshot':  'Скриншоты и снимки экрана не принимаются',
+  'listing.media.imageDuplicate':   'Это фото уже добавлено — нельзя загрузить одно и то же фото дважды.',
   'listing.media.videoSize':        'Видео слишком большое (макс. 200 МБ)',
   'listing.media.videoType':        'Допустимы только MP4 и MOV',
   'listing.media.videoEmpty':       'Пустой или повреждённый видеофайл',

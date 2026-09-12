@@ -497,6 +497,7 @@ const az = {
   'listing.media.imageBlurry':      'Şəkil çox bulanıqdır — daha aydın şəkil yükləyin',
   'listing.media.imageFramed':      'Çərçivəli və ya bəzəkli şəkillər qəbul edilmir',
   'listing.media.imageScreenshot':  'Skrinşot və ekran şəkilləri qəbul edilmir',
+  'listing.media.imageDuplicate':   'Bu şəkil artıq əlavə edilib — eyni şəkli iki dəfə yükləyə bilməzsiniz.',
   'listing.media.videoSize':        'Video çox böyükdür (maks. 200MB)',
   'listing.media.videoType':        'Yalnız MP4 və MOV qəbul edilir',
   'listing.media.videoEmpty':       'Boş və ya zədələnmiş video faylı',

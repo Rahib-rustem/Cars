@@ -3031,7 +3031,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingMediaPhotoWarning.
   ///
   /// In az, this message translates to:
-  /// **'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və maşına aid olmayan şəkillər.'**
+  /// **'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və avtomobilə aid olmayan şəkillər.'**
   String get listingMediaPhotoWarning;
 
   /// No description provided for @listingMediaPhotoLimits.

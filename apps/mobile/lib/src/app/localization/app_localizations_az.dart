@@ -1570,7 +1570,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingMediaPhotoWarning =>
-      'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və maşına aid olmayan şəkillər.';
+      'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və avtomobilə aid olmayan şəkillər.';
 
   @override
   String get listingMediaPhotoLimits => 'Minimum 3 şəkil, maksimum 25 şəkil.';

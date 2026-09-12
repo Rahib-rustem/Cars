@@ -486,6 +486,7 @@ const en: TranslationDictionary = {
   'listing.media.imageBlurry':      'Photo is too blurry — upload a clearer image',
   'listing.media.imageFramed':      'Framed or decorated photos are not allowed',
   'listing.media.imageScreenshot':  'Screenshots and screen captures are not allowed',
+  'listing.media.imageDuplicate':   "This photo has already been added — you can't upload the same photo twice.",
   'listing.media.videoSize':        'Video too large (max 200MB)',
   'listing.media.videoType':        'Only MP4 and MOV are accepted',
   'listing.media.videoEmpty':       'Empty or corrupted video file',
