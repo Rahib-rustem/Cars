@@ -1,10 +1,6 @@
 import Link from 'next/link';
 import { AvtolineLogo } from '@cars/ui/brand';
-import {
-  SITE_BUSINESS_EMAIL,
-  PATH_DEALERS_HELP,
-  withLocale,
-} from '@cars/shared/seo';
+import { PATH_DEALERS_HELP, withLocale } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 
@@ -172,12 +168,6 @@ export async function FooterChrome() {
                 </li>
               ))}
             </ul>
-            {group.titleKey === 'footer.corporate' && (
-              // text-primary-700 not -600: see docs/SEO_TODO.md's color-contrast note.
-              <a href={`mailto:${SITE_BUSINESS_EMAIL}`} className="mt-4 block break-all text-sm font-medium text-primary-700 hover:text-primary-800">
-                {SITE_BUSINESS_EMAIL}
-              </a>
-            )}
           </div>
         ))}
       </div>

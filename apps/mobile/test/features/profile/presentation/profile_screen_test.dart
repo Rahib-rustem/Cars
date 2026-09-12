@@ -105,7 +105,7 @@ void main() {
   });
 
   testWidgets('a plain buyer sees no dealer identity card and no business '
-      'entry (that moved to the Avto xidmətlər banner)', (tester) async {
+      'entry (that moved to the Salonlar banner)', (tester) async {
     await pumpProfile(
       tester,
       profile: const AccountProfile(

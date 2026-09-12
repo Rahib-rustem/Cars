@@ -85,13 +85,26 @@ export function Navbar() {
         {/* Visual size unchanged, tappable area expanded to ~44px via an invisible
             pseudo-element (vertical-only, avoids overlapping the switcher to its right) —
             see docs/SEO_TODO.md's mobile tap-target audit. */}
-        <Link
-          href={homeHref}
-          className="relative flex min-w-0 shrink-0 items-center justify-self-start before:absolute before:-inset-y-2 before:inset-x-0 before:content-['']"
-          aria-label={t('nav.brand')}
-        >
-          <AvtolineLogo />
-        </Link>
+        <div className="flex min-w-0 shrink-0 items-center gap-4 justify-self-start">
+          <Link
+            href={homeHref}
+            className="relative flex min-w-0 shrink-0 items-center before:absolute before:-inset-y-2 before:inset-x-0 before:content-['']"
+            aria-label={t('nav.brand')}
+          >
+            <AvtolineLogo />
+          </Link>
+
+          {/* Avtosalonlar hub — the only top-level entry into /avtosalonlar; desktop
+              only (the bar has no room for it below lg, where the footer link covers it). */}
+          <Button
+            variant="ghost"
+            size="sm"
+            asChild
+            className="hidden text-gray-700 hover:bg-primary-50 lg:inline-flex"
+          >
+            <Link href={localizeHref(locale, '/avtosalonlar')}>{t('autoServices.title')}</Link>
+          </Button>
+        </div>
 
         {/* Desktop only — Hamısı / Satışdadır / Sifarişlə; mobile uses the filter sheet. */}
         <div className="hidden justify-self-center lg:block">
@@ -120,17 +133,6 @@ export function Navbar() {
         </Button>
 
         <nav className="flex items-center gap-2.5 sm:gap-3" aria-label={t('nav.primary')}>
-          {/* Avto xidmətlər hub — the only top-level entry into /avtosalonlar; desktop
-              only (the bar has no room for it below lg, where the footer link covers it). */}
-          <Button
-            variant="ghost"
-            size="sm"
-            asChild
-            className="hidden text-gray-700 hover:bg-primary-50 lg:inline-flex"
-          >
-            <Link href={localizeHref(locale, '/avtosalonlar')}>{t('autoServices.title')}</Link>
-          </Button>
-
           {/* authHint (cookie-based, available on first render) instead of `user` (resolves
               async after mount) — otherwise the bell mounts a beat late on every refresh,
               same flash `showAccount` already avoids for the avatar button below. */}

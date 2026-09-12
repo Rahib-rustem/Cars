@@ -416,7 +416,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Salon axtar';
 
   @override
-  String get autoServicesTitle => 'Avto xidmətlər';
+  String get autoServicesTitle => 'Salonlar';
 
   @override
   String get autoServicesBannerTitle => 'Avtosalonunuzu Avtoline-da açın';

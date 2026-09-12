@@ -81,7 +81,7 @@ void main() {
           authRepositoryProvider.overrideWithValue(auth),
           appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
           // Never authenticated() — a guest opening the form straight from
-          // the Avto xidmətlər banner.
+          // the Salonlar banner.
           sessionControllerProvider.overrideWith(
             (ref) => SessionController(auth),
           ),

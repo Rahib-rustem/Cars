@@ -417,7 +417,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Поиск салонов';
 
   @override
-  String get autoServicesTitle => 'Автоуслуги';
+  String get autoServicesTitle => 'Автосалоны';
 
   @override
   String get autoServicesBannerTitle => 'Откройте автосалон на Avtoline';

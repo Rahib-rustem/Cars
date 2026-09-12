@@ -895,7 +895,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoServicesTitle.
   ///
   /// In az, this message translates to:
-  /// **'Avto xidmətlər'**
+  /// **'Salonlar'**
   String get autoServicesTitle;
 
   /// No description provided for @autoServicesBannerTitle.

@@ -73,7 +73,7 @@ void main() {
   });
 
   testWidgets(
-    'the Avto xidmətlər hub has an entry in the actions grid, alongside '
+    'the Salonlar hub has an entry in the actions grid, alongside '
     'browse/create-listing/profile — one grid, not several separate '
     'button groups (2026-09-05, istifadəçi: "grid formada daha cool, daha '
     'müasir formada düzəldək")',
@@ -84,7 +84,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(HomeScreen.actionGridKey),
-          matching: find.text('Avto xidmətlər'),
+          matching: find.text('Salonlar'),
         ),
         findsOneWidget,
       );

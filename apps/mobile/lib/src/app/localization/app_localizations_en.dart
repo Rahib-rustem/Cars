@@ -416,7 +416,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Search dealers';
 
   @override
-  String get autoServicesTitle => 'Auto services';
+  String get autoServicesTitle => 'Showrooms';
 
   @override
   String get autoServicesBannerTitle => 'Open your showroom on Avtoline';
