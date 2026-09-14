@@ -237,7 +237,7 @@ public class AuthService {
      */
     private void sendResetLink(User user, String resetUrl, String clientApp) {
         boolean isAdminClient = "admin".equalsIgnoreCase(clientApp != null ? clientApp.trim() : "");
-        if (!isAdminClient && user.getPhone() != null && whatsAppService.isResetTemplateConfigured()
+        if (!isAdminClient && user.getPhone() != null && whatsAppService.isEnabled()
                 && whatsAppService.sendResetLink(user.getPhone(), resetUrl)) {
             return;
         }

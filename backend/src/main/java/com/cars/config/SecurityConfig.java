@@ -85,8 +85,9 @@ public class SecurityConfig {
                     .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
                     // Low-stakes fire-and-forget view counter — anonymous visitors may not
                     // have a CSRF cookie yet on a cold first visit; not worth the fragility.
-                    // Telegram calls its webhook directly — it has no session/CSRF cookie at all.
-                    .ignoringRequestMatchers("/ws/**", "/api/cars/*/view", "/api/telegram/webhook", "/api/mobile/**")
+                    // Telegram/WhatsApp call their webhooks directly — no session/CSRF cookie at all.
+                    .ignoringRequestMatchers("/ws/**", "/api/cars/*/view", "/api/telegram/webhook",
+                            "/api/whatsapp/webhook", "/api/mobile/**")
             )
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -164,6 +165,7 @@ public class SecurityConfig {
                 auth.requestMatchers(HttpMethod.GET, "/api/cars", "/api/cars/**").permitAll();
                 auth.requestMatchers(HttpMethod.POST, "/api/cars/*/view").permitAll();
                 auth.requestMatchers("/api/telegram/webhook").permitAll();
+                auth.requestMatchers("/api/whatsapp/webhook").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/cities", "/api/cities/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/vehicle/**").permitAll();
                 auth.requestMatchers("/api/dealers/me/business-application").hasAnyRole("BUYER", "DEALER");

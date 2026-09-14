@@ -233,12 +233,14 @@ public class OtpService {
         return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 2);
     }
 
-    /** WhatsApp first (no linking step needed — see WhatsAppService), then Telegram if this
-     * phone has linked a chat, SMS otherwise — see docs/TELEGRAM.md. Each channel's failure
-     * falls through to the next rather than failing the whole request; only a fully
-     * unavailable SMS channel throws. */
+    /** WhatsApp first (no linking step needed — see WhatsAppService; before a real OTP template
+     * is approved, this only lands inside a 24h session the recipient opened by messaging the
+     * business number first — WhatsAppService#sendOtpCode falls back to that automatically),
+     * then Telegram if this phone has linked a chat, SMS otherwise — see docs/TELEGRAM.md. Each
+     * channel's failure falls through to the next rather than failing the whole request; only a
+     * fully unavailable SMS channel throws. */
     private void sendCode(String phone, String code) {
-        if (whatsAppService.isOtpTemplateConfigured() && whatsAppService.sendOtpCode(phone, code)) {
+        if (whatsAppService.isEnabled() && whatsAppService.sendOtpCode(phone, code)) {
             return;
         }
         String chatId = userRepository.findByPhone(phone)

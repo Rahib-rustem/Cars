@@ -56,18 +56,30 @@ public class WhatsAppService {
         return isEnabled() && !resetTemplateName.isBlank();
     }
 
-    /** Sends the configured OTP template with {@code code} as its first body parameter.
+    /** Sends the configured OTP template with {@code code} as its first body parameter — falls
+     * back to a freeform text message (see {@link #sendText}) when no template is configured
+     * yet, which only works inside a 24h customer-initiated session (recipient must have
+     * messaged this WhatsApp number first) but needs no Meta template approval, so it's usable
+     * for testing today.
      * @return true if WhatsApp accepted the message — never throws. */
     public boolean sendOtpCode(String phoneE164, String code) {
-        if (!isOtpTemplateConfigured()) return false;
-        return sendTemplate(phoneE164, otpTemplateName, otpTemplateLang, List.of(bodyParam(code)));
+        if (isOtpTemplateConfigured()) {
+            return sendTemplate(phoneE164, otpTemplateName, otpTemplateLang, List.of(bodyParam(code)));
+        }
+        return sendText(phoneE164, "Avtoline - Doğrulama kodu: " + code + ". 5 dəqiqə ərzində etibarlıdır.");
     }
 
     /** Sends the configured password-reset template with {@code resetUrl} as its first body
-     * parameter — needs its own approved template (a URL is not an OTP code). */
+     * parameter — falls back to freeform text (see {@link #sendText}) when no template is
+     * configured yet, same as {@link #sendOtpCode}. */
     public boolean sendResetLink(String phoneE164, String resetUrl) {
-        if (!isResetTemplateConfigured()) return false;
-        return sendTemplate(phoneE164, resetTemplateName, resetTemplateLang, List.of(bodyParam(resetUrl)));
+        if (isResetTemplateConfigured()) {
+            return sendTemplate(phoneE164, resetTemplateName, resetTemplateLang, List.of(bodyParam(resetUrl)));
+        }
+        return sendText(phoneE164, "Avtoline — Şifrə sıfırlama sorğusu.\n\n"
+                + "Aşağıdakı linkə klik edərək yeni şifrə təyin edin (1 saat ərzində etibarlıdır):\n\n"
+                + resetUrl + "\n\n"
+                + "Bu sorğunu siz göndərməmisinizsə, bu mesajı nəzərə almayın.");
     }
 
     private static Map<String, Object> bodyParam(String text) {
@@ -78,6 +90,35 @@ public class WhatsAppService {
      * default sample template, or any approved template that takes none. */
     public boolean sendTestTemplate(String phoneE164, String templateName, String languageCode) {
         return sendTemplate(phoneE164, templateName, languageCode, null);
+    }
+
+    /** Freeform text — only deliverable inside a 24h window opened by the recipient messaging
+     * this WhatsApp number first (Meta rejects it otherwise); needs no template/approval, so
+     * it's how OTP delivery gets tested today before a real approved template exists.
+     * @return true if WhatsApp accepted the message — never throws. */
+    public boolean sendText(String phoneE164, String text) {
+        if (!isEnabled()) return false;
+        try {
+            RestClient.builder()
+                    .baseUrl("https://graph.facebook.com/v25.0/" + phoneNumberId)
+                    .defaultHeader("Authorization", "Bearer " + accessToken)
+                    .build()
+                    .post()
+                    .uri("/messages")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(Map.of(
+                            "messaging_product", "whatsapp",
+                            "to", toWhatsAppFormat(phoneE164),
+                            "type", "text",
+                            "text", Map.of("body", text)
+                    ))
+                    .retrieve()
+                    .toBodilessEntity();
+            return true;
+        } catch (Exception e) {
+            log.warn("WhatsApp sendText failed for {}: {}", phoneE164, e.getMessage());
+            return false;
+        }
     }
 
     private boolean sendTemplate(String phoneE164, String templateName, String languageCode, List<Map<String, Object>> components) {
