@@ -69,6 +69,16 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   }
 
   @override
+  Future<Result<void>> reportListing(int id, String message) async {
+    try {
+      await _remote.reportListing(id, message);
+      return const Success(null);
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  @override
   Future<Result<List<VehicleOption>>> getMakes() =>
       _options(() => _remote.getMakes(), _makeOption);
 

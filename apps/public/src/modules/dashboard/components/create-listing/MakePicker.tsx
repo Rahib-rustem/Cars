@@ -26,7 +26,7 @@ function MakeGrid({
   onSelect: (make: VehicleMake) => void;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+    <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
       {makes.map((make) => {
         const active = make.id === makeId;
         return (
@@ -36,7 +36,11 @@ function MakeGrid({
             variant="ghost"
             onClick={() => onSelect(make)}
             className={cn(
-              'h-auto justify-start gap-2 rounded-xl border-2 px-3 py-2.5 text-left font-normal shadow-none',
+              // Icon above the name, both centered — matches the mobile
+              // app's card exactly (logo/name side by side used to get cut
+              // off once this grid went to 4 columns and each cell got
+              // narrow).
+              'h-auto min-h-[72px] flex-col items-center justify-center gap-1 rounded-xl border-2 px-2 py-2.5 text-center font-normal shadow-none',
               active
                 ? 'border-primary-500 bg-primary-50 hover:bg-primary-50'
                 : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
@@ -54,7 +58,7 @@ function MakeGrid({
                 <CarIcon size={14} />
               </span>
             )}
-            <span className="min-w-0 truncate text-sm font-medium text-gray-900">{make.name}</span>
+            <span className="w-full min-w-0 truncate text-sm font-medium text-gray-900">{make.name}</span>
           </Button>
         );
       })}

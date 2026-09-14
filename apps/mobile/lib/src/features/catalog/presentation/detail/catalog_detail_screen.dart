@@ -20,6 +20,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listin
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/order_listing_badge.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_report_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
@@ -73,7 +74,9 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        toolbarHeight: 44,
+        // A touch shorter than the default 44 so the back/favorite/share chips
+        // ride closer to the status bar instead of floating mid-gallery.
+        toolbarHeight: 38,
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         shadowColor: Colors.transparent,
@@ -85,9 +88,9 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
             child: IconButton(
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
               onPressed: () => Navigator.maybePop(context),
-              iconSize: 16,
+              iconSize: 14,
               style: IconButton.styleFrom(
-                minimumSize: const Size.square(30),
+                minimumSize: const Size.square(26),
                 padding: EdgeInsets.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
@@ -325,6 +328,10 @@ class _DetailContent extends StatelessWidget {
             official: detail.isOfficial,
             repository: dealerRepository,
           ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: CatalogReportAction(listingId: detail.id),
+        ),
         if (detail.isSold) ...[
           const SizedBox(height: AppSpacing.sm),
           _MetaRow(
@@ -717,7 +724,7 @@ class _GalleryActionSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
-    dimension: 38,
+    dimension: 34,
     child: Center(
       child: Material(
         color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.94),
@@ -725,7 +732,7 @@ class _GalleryActionSurface extends StatelessWidget {
         shadowColor: Colors.black26,
         shape: const CircleBorder(),
         clipBehavior: Clip.antiAlias,
-        child: SizedBox.square(dimension: 32, child: child),
+        child: SizedBox.square(dimension: 28, child: child),
       ),
     ),
   );

@@ -24,6 +24,87 @@ void main() {
     home: Scaffold(body: child),
   );
 
+  testWidgets('text-only year grid uses compact 40px rows at phone width', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      app(
+        SizedBox(
+          width: 320,
+          child: ListingOptionGrid(
+            label: 'İl',
+            values: [
+              for (var y = 2026; y >= 2015; y--)
+                ListingCatalogOption(id: '$y', name: '$y'),
+            ],
+            selectedId: null,
+            forceIconGrid: true,
+            fallbackIcon: null,
+            onChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+    final grid = tester.widget<GridView>(find.byType(GridView));
+    expect(
+      (grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+          .mainAxisExtent,
+      40,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'phone color grid has 40px swatches without rectangular borders',
+    (tester) async {
+      await tester.pumpWidget(
+        app(
+          SizedBox(
+            width: 320,
+            child: ListingOptionGrid(
+              label: 'Rəng',
+              values: [
+                for (var i = 0; i < 12; i++)
+                  ListingCatalogOption(
+                    id: '$i',
+                    name: 'Rəng $i',
+                    hex: '#ffffff',
+                  ),
+              ],
+              selectedId: null,
+              onChanged: (_) {},
+            ),
+          ),
+        ),
+      );
+      final circles = find.byWidgetPredicate(
+        (w) =>
+            w is Container &&
+            w.decoration is BoxDecoration &&
+            (w.decoration as BoxDecoration).shape == BoxShape.circle,
+      );
+      expect(circles, findsNWidgets(12));
+      for (final element in circles.evaluate()) {
+        expect(
+          tester.getSize(find.byWidget(element.widget)),
+          const Size(40, 40),
+        );
+      }
+      final rectangles = find.descendant(
+        of: _colorCards(),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is Container &&
+              w.decoration is BoxDecoration &&
+              (w.decoration as BoxDecoration).shape == BoxShape.rectangle &&
+              (w.decoration as BoxDecoration).border != null,
+        ),
+      );
+      expect(rectangles, findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets(
     'a short list stays expanded after a pick — nothing to declutter',
     (tester) async {
@@ -184,6 +265,64 @@ void main() {
 
     expect(selected?.id, 'audi');
   });
+
+  testWidgets('forceIconGrid renders the same icon+name card grid even when no '
+      'option carries a real logo/icon (model, year) — a generic fallback '
+      'glyph fills the icon slot instead of falling back to plain chips', (
+    tester,
+  ) async {
+    ListingCatalogOption? selected;
+    await tester.pumpWidget(
+      app(
+        ListingOptionGrid(
+          label: 'İl',
+          values: const [
+            ListingCatalogOption(id: '2024', name: '2024'),
+            ListingCatalogOption(id: '2023', name: '2023'),
+          ],
+          selectedId: null,
+          onChanged: (value) => selected = value,
+          forceIconGrid: true,
+          fallbackIcon: Icons.calendar_today_outlined,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(_optionChips(), findsNothing);
+    expect(find.text('2024'), findsOneWidget);
+    expect(find.text('2023'), findsOneWidget);
+    expect(find.byIcon(Icons.calendar_today_outlined), findsNWidgets(2));
+
+    await tester.tap(find.text('2023'));
+    await tester.pumpAndSettle();
+
+    expect(selected?.id, '2023');
+  });
+
+  testWidgets(
+    'forceIconGrid defaults to the generic car glyph when no fallbackIcon '
+    'is given',
+    (tester) async {
+      await tester.pumpWidget(
+        app(
+          ListingOptionGrid(
+            label: 'Model',
+            values: const [
+              ListingCatalogOption(id: 'x5', name: 'X5'),
+              ListingCatalogOption(id: 'x6', name: 'X6'),
+            ],
+            selectedId: null,
+            onChanged: (_) {},
+            forceIconGrid: true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byIcon(Icons.directions_car_outlined), findsNWidgets(2));
+    },
+  );
 
   testWidgets(
     'a long icon list (e.g. makes) stretches into a 4-column grid and '

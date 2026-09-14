@@ -22,6 +22,76 @@ void main() {
   const x5 = ListingCatalogOption(id: 'x5', name: 'X5');
   const a6 = ListingCatalogOption(id: 'a6', name: 'A6');
 
+  test(
+    'seats and modification wait at every unanswered vehicle stage',
+    () async {
+      const suv = ListingCatalogOption(id: 'suv', name: 'SUV');
+      const gen = ListingCatalogOption(id: 'g1', name: 'I');
+      const fuel = ListingCatalogOption(id: 'petrol', name: 'Benzin');
+      const gear = ListingCatalogOption(id: 'awd', name: 'Tam');
+      const trans = ListingCatalogOption(id: 'at', name: 'Avtomat (AT)');
+      final c = ListingFormController(
+        ownerId: 42,
+        drafts: _MemoryDraftStore(),
+        autoSelectDelay: Duration.zero,
+        catalog: const _Catalog(
+          makes: [bmw],
+          models: {
+            'bmw': [x5],
+          },
+          profile: ListingVehicleProfile(
+            categories: [
+              suv,
+              ListingCatalogOption(id: 'sedan', name: 'Sedan'),
+            ],
+            generations: [
+              gen,
+              ListingCatalogOption(id: 'g2', name: 'II'),
+            ],
+            fuelTypes: [
+              fuel,
+              ListingCatalogOption(id: 'diesel', name: 'Dizel'),
+            ],
+            gears: [
+              gear,
+              ListingCatalogOption(id: 'fwd', name: 'Ön'),
+            ],
+            transmissions: [
+              trans,
+              ListingCatalogOption(id: 'mt', name: 'Mexaniki'),
+            ],
+            modifications: [
+              ListingCatalogOption(id: 'mod', name: '2.0', seats: 5),
+            ],
+            seats: [5],
+          ),
+        ),
+      );
+      addTearDown(c.dispose);
+      await c.initialize();
+      await c.selectMake(bmw);
+      await c.selectModel(x5);
+      await c.selectYear(2023);
+      for (final choose in <Future<void> Function()>[
+        () => c.selectCategory(suv),
+        () => c.selectGeneration(gen),
+        () => c.selectFuelType(fuel),
+        () => c.selectGear(gear),
+        () => c.selectTransmission(trans),
+      ]) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+        expect(c.draft.vehicle.seats, isEmpty);
+        expect(c.draft.vehicle.modificationId, isNull);
+        expect(c.canContinueVehicleStep, isFalse);
+        await choose();
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(c.draft.vehicle.modificationId, 'mod');
+      expect(c.draft.vehicle.seats, '5');
+      expect(c.canContinueVehicleStep, isTrue);
+    },
+  );
+
   test('a brand-new listing never resumes a previously saved local draft '
       '(matches the web app, which keeps no memory of it either)', () async {
     final drafts = _MemoryDraftStore(
@@ -301,7 +371,7 @@ void main() {
       expect(controller.draft.modelId, 'x5');
       // The fake profile's single generation auto-selects too, while its
       // two categories are left for the user.
-      expect(controller.draft.vehicle.generationId, 'g05');
+      expect(controller.draft.vehicle.generationId, isNull);
       expect(controller.draft.vehicle.categoryId, isNull);
     },
   );
@@ -417,6 +487,7 @@ void main() {
     await controller.initialize();
     await controller.selectMake(bmw);
     await controller.selectModel(x5);
+    await controller.selectYear(2023);
     await Future<void>.delayed(const Duration(milliseconds: 10));
 
     expect(controller.profile.fuelTypes, [
@@ -424,6 +495,190 @@ void main() {
     ]);
     expect(controller.draft.vehicle.fuelTypeId, 'petrol');
   });
+
+  test(
+    'typed engine size and horsepower survive a later cascade step — '
+    'reconciling the profile after picking gear/transmission/etc. used to '
+    'silently reset them back to empty, since _reconcile rebuilt the whole '
+    'selection from a blank one instead of carrying the caller\'s values',
+    () async {
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: _Catalog(
+          makes: const [bmw],
+          models: const {
+            'bmw': [x5],
+          },
+        ),
+        drafts: _MemoryDraftStore(),
+        autoSelectDelay: Duration.zero,
+      );
+      await controller.initialize();
+      await controller.selectMake(bmw);
+      await controller.selectModel(x5);
+      await controller.selectYear(2023);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      // _Catalog's default profile has exactly one fuel type and one
+      // transmission, both already auto-selected by now.
+      expect(controller.draft.vehicle.fuelTypeId, 'petrol');
+      expect(controller.draft.vehicle.transmissionId, 'automatic');
+
+      await controller.updateEngineSize('2.4');
+      await controller.updateHorsepower('188');
+      expect(controller.draft.vehicle.engineSize, '2.4');
+      expect(controller.draft.vehicle.horsepower, '188');
+
+      // Re-answering an earlier cascade field reloads and reconciles the
+      // profile against it — exactly what picking gear/transmission/
+      // modification for real does on every step, not just this one.
+      await controller.selectTransmission(
+        const ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
+      );
+
+      expect(controller.draft.vehicle.engineSize, '2.4');
+      expect(controller.draft.vehicle.horsepower, '188');
+    },
+  );
+
+  test('doors and seats auto-filled from a modification survive a later '
+      'cascade step too — same reconciliation bug class as engine size/'
+      'horsepower, just reached through selectModification instead of '
+      'manual typing', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: _Catalog(
+        makes: const [bmw],
+        models: const {
+          'bmw': [x5],
+        },
+        profile: const ListingVehicleProfile(
+          fuelTypes: [ListingCatalogOption(id: 'petrol', name: 'Benzin')],
+          transmissions: [
+            ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
+          ],
+          modifications: [
+            ListingCatalogOption(
+              id: 'mod1',
+              name: 'xDrive40i',
+              doors: 4,
+              seats: 5,
+            ),
+          ],
+        ),
+      ),
+      drafts: _MemoryDraftStore(),
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+    await controller.selectMake(bmw);
+    await controller.selectModel(x5);
+    await controller.selectYear(2023);
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+
+    // Fuel type, transmission and the single modification all
+    // auto-select in sequence, the last one filling doors/seats.
+    expect(controller.draft.vehicle.modificationId, 'mod1');
+    expect(controller.draft.vehicle.doors, '4');
+    expect(controller.draft.vehicle.seats, '5');
+
+    // Re-answering an earlier cascade field reloads and reconciles the
+    // profile against it — must not clobber doors/seats either.
+    await controller.selectTransmission(
+      const ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
+    );
+
+    expect(controller.draft.vehicle.doors, '4');
+    expect(controller.draft.vehicle.seats, '5');
+  });
+
+  test('a single available seat count auto-selects, matching every other '
+      'single-option cascade field', () async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: _Catalog(
+        makes: const [bmw],
+        models: const {
+          'bmw': [x5],
+        },
+        profile: const ListingVehicleProfile(
+          fuelTypes: [ListingCatalogOption(id: 'petrol', name: 'Benzin')],
+          transmissions: [
+            ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
+          ],
+          seats: [5],
+        ),
+      ),
+      drafts: _MemoryDraftStore(),
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+    await controller.selectMake(bmw);
+    await controller.selectModel(x5);
+    await controller.selectYear(2023);
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+
+    expect(controller.draft.vehicle.seats, '5');
+  });
+
+  test(
+    'a single available seat count does NOT auto-select while fuel type '
+    '(a real, multi-option choice) is still unanswered — the profile\'s '
+    'seat counts are often resolvable before fuel type is even picked, '
+    'and seats answering itself first read as the cascade running out of '
+    'order, matching web\'s own gate (vehicleCoreReady) on this field',
+    () async {
+      final controller = ListingFormController(
+        ownerId: 42,
+        catalog: _Catalog(
+          makes: const [bmw],
+          models: const {
+            'bmw': [x5],
+          },
+          profile: const ListingVehicleProfile(
+            fuelTypes: [
+              ListingCatalogOption(id: 'petrol', name: 'Benzin'),
+              ListingCatalogOption(id: 'diesel', name: 'Dizel'),
+            ],
+            transmissions: [
+              ListingCatalogOption(id: 'automatic', name: 'Avtomat (AT)'),
+            ],
+            seats: [5],
+          ),
+        ),
+        drafts: _MemoryDraftStore(),
+        autoSelectDelay: Duration.zero,
+      );
+      await controller.initialize();
+      await controller.selectMake(bmw);
+      await controller.selectModel(x5);
+      await controller.selectYear(2023);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      expect(controller.draft.vehicle.fuelTypeId, isNull);
+      expect(
+        controller.draft.vehicle.seats,
+        isEmpty,
+        reason:
+            'seats must wait for fuel type (and the rest of the specs '
+            'cascade) to be answered first, even though it alone has '
+            'exactly one option',
+      );
+
+      await controller.selectFuelType(
+        const ListingCatalogOption(id: 'petrol', name: 'Benzin'),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      expect(
+        controller.draft.vehicle.seats,
+        '5',
+        reason:
+            'once the rest of the cascade catches up, seats is free to '
+            'auto-select on its own, same as any other single-option field',
+      );
+    },
+  );
 
   test('a single available market auto-selects, matching every other '
       'single-option cascade field', () async {

@@ -80,6 +80,51 @@ void main() {
     final colors = (result as Success<List<ListingCatalogOption>>).value;
     expect(colors.single.hex, '#1A1A1A');
   });
+
+  test(
+    'maps a modification\'s own engine size and horsepower, so the form '
+    'can auto-fill the free-entry fields from it — the trim carries this '
+    'data no other option kind has',
+    () async {
+      final repository = ListingCatalogRepositoryImpl(
+        _RemoteWithModificationSpecs(),
+        const FailureMapper(),
+      );
+
+      final result = await repository.getProfile(
+        const ListingVehicleProfileQuery(makeId: 'bmw', modelId: 'x5'),
+      );
+
+      final profile = (result as Success<ListingVehicleProfile>).value;
+      final modification = profile.modifications.single;
+      expect(modification.name, 'xDrive40i');
+      expect(modification.engineCapacityLiters, 3.0);
+      expect(modification.powerHp, 340);
+      expect(modification.doors, 4);
+      expect(modification.seats, 5);
+      // The profile's own valid seat counts (a plain option list, no
+      // modification data attached) feed the manual seats picker.
+      expect(profile.seats, [5, 7]);
+    },
+  );
+
+  test(
+    'a modification with no id or name is dropped, same as every other '
+    'option kind',
+    () async {
+      final repository = ListingCatalogRepositoryImpl(
+        _RemoteWithIncompleteModification(),
+        const FailureMapper(),
+      );
+
+      final result = await repository.getProfile(
+        const ListingVehicleProfileQuery(makeId: 'bmw', modelId: 'x5'),
+      );
+
+      final profile = (result as Success<ListingVehicleProfile>).value;
+      expect(profile.modifications, isEmpty);
+    },
+  );
 }
 
 final class _Remote implements ListingCatalogRemoteDataSource {
@@ -207,4 +252,73 @@ final class _RemoteWithColorHex implements ListingCatalogRemoteDataSource {
   Future<VehicleModelProfileResponse> getProfile(
     ListingVehicleProfileQuery query,
   ) async => VehicleModelProfileResponse();
+}
+
+final class _RemoteWithModificationSpecs
+    implements ListingCatalogRemoteDataSource {
+  @override
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async =>
+      const [];
+
+  @override
+  Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
+      VehicleMakesGroupedResponse(popular: const [], other: const []);
+
+  @override
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
+      const [];
+
+  @override
+  Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
+
+  @override
+  Future<VehicleModelProfileResponse> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => VehicleModelProfileResponse(
+    modifications: [
+      VehicleModificationResponse(
+        id: '40i',
+        label: 'xDrive40i',
+        engineCapacityLiters: 3.0,
+        powerHp: 340,
+        doors: 4,
+        seats: 5,
+      ),
+    ],
+    seats: const [5, 7],
+  );
+}
+
+final class _RemoteWithIncompleteModification
+    implements ListingCatalogRemoteDataSource {
+  @override
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async =>
+      const [];
+
+  @override
+  Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
+      VehicleMakesGroupedResponse(popular: const [], other: const []);
+
+  @override
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
+      const [];
+
+  @override
+  Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
+
+  @override
+  Future<VehicleModelProfileResponse> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => VehicleModelProfileResponse(
+    modifications: [
+      // No id and no label/optionName — nothing to key or show a picker
+      // chip by, so it must be dropped rather than surfaced as a blank
+      // option.
+      VehicleModificationResponse(engineCapacityLiters: 2.0, powerHp: 150),
+    ],
+  );
 }

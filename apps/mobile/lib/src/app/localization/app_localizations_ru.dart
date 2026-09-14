@@ -610,6 +610,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailShareError => 'Не удалось открыть меню «Поделиться».';
 
   @override
+  String get detailReportAction => 'Пожаловаться на объявление';
+
+  @override
+  String get detailReportPlaceholder => 'Кратко опишите проблему...';
+
+  @override
+  String get detailReportMessageRequired =>
+      'Пожалуйста, напишите краткое описание';
+
+  @override
+  String get detailReportSubmit => 'Отправить';
+
+  @override
+  String get detailReportSuccessTitle => 'Жалоба отправлена';
+
+  @override
+  String get detailReportSuccessHint =>
+      'Спасибо, мы рассмотрим её в ближайшее время.';
+
+  @override
+  String get detailReportError =>
+      'Не удалось отправить жалобу. Попробуйте ещё раз.';
+
+  @override
   String get authSignIn => 'Войти';
 
   @override
@@ -1375,6 +1399,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingModification => 'Модификация';
+
+  @override
+  String get listingSeats => 'Количество мест';
 
   @override
   String get listingVehicleGroupCore => 'Авто';

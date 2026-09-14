@@ -1246,6 +1246,48 @@ abstract class AppLocalizations {
   /// **'Paylaşma panelini açmaq mümkün olmadı.'**
   String get detailShareError;
 
+  /// No description provided for @detailReportAction.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı şikayət et'**
+  String get detailReportAction;
+
+  /// No description provided for @detailReportPlaceholder.
+  ///
+  /// In az, this message translates to:
+  /// **'Problemi qısaca izah edin...'**
+  String get detailReportPlaceholder;
+
+  /// No description provided for @detailReportMessageRequired.
+  ///
+  /// In az, this message translates to:
+  /// **'Zəhmət olmasa qısa izahat yazın'**
+  String get detailReportMessageRequired;
+
+  /// No description provided for @detailReportSubmit.
+  ///
+  /// In az, this message translates to:
+  /// **'Göndər'**
+  String get detailReportSubmit;
+
+  /// No description provided for @detailReportSuccessTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Şikayətiniz göndərildi'**
+  String get detailReportSuccessTitle;
+
+  /// No description provided for @detailReportSuccessHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Təşəkkür edirik, ən qısa zamanda araşdıracağıq.'**
+  String get detailReportSuccessHint;
+
+  /// No description provided for @detailReportError.
+  ///
+  /// In az, this message translates to:
+  /// **'Şikayət göndərilmədi. Yenidən cəhd edin.'**
+  String get detailReportError;
+
   /// No description provided for @authSignIn.
   ///
   /// In az, this message translates to:
@@ -2649,6 +2691,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Modifikasiya'**
   String get listingModification;
+
+  /// No description provided for @listingSeats.
+  ///
+  /// In az, this message translates to:
+  /// **'Yerlərin sayı'**
+  String get listingSeats;
 
   /// No description provided for @listingVehicleGroupCore.
   ///

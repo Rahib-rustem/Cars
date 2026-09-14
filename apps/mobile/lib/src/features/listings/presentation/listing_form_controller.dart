@@ -162,7 +162,8 @@ final class ListingFormController extends ChangeNotifier {
       draft.year! >= minimumYear &&
       draft.year! <= maximumYear &&
       draft.vehicle.fuelTypeId != null &&
-      draft.vehicle.transmissionId != null;
+      draft.vehicle.transmissionId != null &&
+      _specsCascadeAnswered;
 
   bool get canContinueAppearanceStep =>
       canContinueVehicleStep && draft.contact.colorId != null;
@@ -511,6 +512,16 @@ final class ListingFormController extends ChangeNotifier {
     draft = draft.copyWith(vehicle: draft.vehicle.selectModification(value));
     await _persistDraft();
     notifyListeners();
+    _scheduleNextVehicleOption();
+  }
+
+  /// Manual seat-count pick — no profile re-fetch needed (unlike the
+  /// id-cascade fields above), since seat count doesn't narrow any other
+  /// field the way fuel type/gear/transmission do.
+  Future<void> selectSeats(ListingCatalogOption? value) async {
+    draft = draft.copyWith(vehicle: draft.vehicle.selectSeats(value));
+    await _persistDraft();
+    notifyListeners();
   }
 
   Future<void> updateEngineSize(String value) async {
@@ -630,47 +641,73 @@ final class ListingFormController extends ChangeNotifier {
       (option) => selectYear(int.parse(option.id)),
       requestGuard: () => _profileRequest,
     );
-    // Getters, not a captured snapshot: draft.vehicle can keep changing
-    // (the user, or an earlier step of this very cascade, answering a
-    // field) while these deferred selects are still pending — reading it
-    // fresh at fire time is what actually lets a since-answered field
-    // skip itself instead of clobbering that answer.
+    _scheduleNextVehicleOption();
+  }
+
+  void _scheduleNextVehicleOption() {
+    if (loadingProfile || failure != null || draft.year == null) return;
+    final stages = [
+      (profile.categories, () => draft.vehicle.categoryId, selectCategory),
+      (profile.generations, () => draft.vehicle.generationId, selectGeneration),
+      (profile.fuelTypes, () => draft.vehicle.fuelTypeId, selectFuelType),
+      (profile.gears, () => draft.vehicle.gearId, selectGear),
+      (
+        profile.transmissions,
+        () => draft.vehicle.transmissionId,
+        selectTransmission,
+      ),
+      (
+        profile.modifications,
+        () => draft.vehicle.modificationId,
+        selectModification,
+      ),
+    ];
+    for (final (values, currentId, select) in stages) {
+      if (values.isEmpty || currentId() != null) continue;
+      _scheduleAutoSelect(
+        values,
+        currentId,
+        select,
+        requestGuard: () => _profileRequest,
+      );
+      return;
+    }
     _scheduleAutoSelect(
-      profile.generations,
-      () => draft.vehicle.generationId,
-      selectGeneration,
+      [
+        for (final count in profile.seats)
+          ListingCatalogOption(id: '$count', name: '$count'),
+      ],
+      () => draft.vehicle.seats.isEmpty ? null : draft.vehicle.seats,
+      selectSeats,
       requestGuard: () => _profileRequest,
+      canSelect: () => _specsCascadeAnswered,
     );
-    _scheduleAutoSelect(
-      profile.categories,
-      () => draft.vehicle.categoryId,
-      selectCategory,
-      requestGuard: () => _profileRequest,
-    );
-    _scheduleAutoSelect(
-      profile.fuelTypes,
-      () => draft.vehicle.fuelTypeId,
-      selectFuelType,
-      requestGuard: () => _profileRequest,
-    );
-    _scheduleAutoSelect(
-      profile.gears,
-      () => draft.vehicle.gearId,
-      selectGear,
-      requestGuard: () => _profileRequest,
-    );
-    _scheduleAutoSelect(
-      profile.transmissions,
-      () => draft.vehicle.transmissionId,
-      selectTransmission,
-      requestGuard: () => _profileRequest,
-    );
-    _scheduleAutoSelect(
-      profile.modifications,
-      () => draft.vehicle.modificationId,
-      selectModification,
-      requestGuard: () => _profileRequest,
-    );
+  }
+
+  /// Every id-cascade field the specs group can show (fuel type, gear,
+  /// transmission, modification) is either answered or has no catalog
+  /// options for this vehicle at all — the same "reached the end of the
+  /// cascade" state [ListingVehicleSection]'s own `unlocked` loop
+  /// variable ends up in, computed here so the seat-count auto-select can
+  /// wait on it too.
+  bool get _specsCascadeAnswered {
+    final vehicle = draft.vehicle;
+    if (draft.year == null || loadingProfile) return false;
+    if (profile.categories.isNotEmpty && vehicle.categoryId == null) {
+      return false;
+    }
+    if (profile.generations.isNotEmpty && vehicle.generationId == null) {
+      return false;
+    }
+    if (vehicle.fuelTypeId == null) return false;
+    if (profile.gears.isNotEmpty && vehicle.gearId == null) return false;
+    if (profile.transmissions.isNotEmpty && vehicle.transmissionId == null) {
+      return false;
+    }
+    if (profile.modifications.isNotEmpty && vehicle.modificationId == null) {
+      return false;
+    }
+    return true;
   }
 
   static ListingVehicleSelection _reconcile(
@@ -697,9 +734,23 @@ final class ListingFormController extends ChangeNotifier {
             current.transmissionName,
           ),
     );
-    return next.selectModification(
+    next = next.selectModification(
       _option(profile.modifications, current.modificationId),
     );
+    // Every select* above starts `next` from a blank ListingVehicleSelection
+    // and only ever forwards *its own* (still-blank) engineSize/horsepower/
+    // doors/seats along the chain — none of them read `current`'s. Left
+    // as-is, this silently wiped whatever the user had already typed or
+    // picked on every single cascade step (picking gear, transmission,
+    // ...), not just on a real make/model switch — contradicting
+    // ListingVehicleSelection's own "never reset by an earlier field
+    // changing" contract and making the free-entry/manual fields look
+    // unset right after being filled in.
+    return next
+        .updateEngineSize(current.engineSize)
+        .updateHorsepower(current.horsepower)
+        .updateDoors(current.doors)
+        .updateSeats(current.seats);
   }
 
   static ListingCatalogOption? _option(
@@ -728,6 +779,7 @@ final class ListingFormController extends ChangeNotifier {
     List<ListingCatalogOption> values,
     String? canonical,
   ) {
+    if (canonical == null || canonical.isEmpty) return null;
     for (final value in values) {
       if (mapListingFuelType(value.name)?.value == canonical) return value;
     }
@@ -738,6 +790,7 @@ final class ListingFormController extends ChangeNotifier {
     List<ListingCatalogOption> values,
     String? canonical,
   ) {
+    if (canonical == null || canonical.isEmpty) return null;
     for (final value in values) {
       if (mapListingTransmission(value.name)?.value == canonical) return value;
     }
@@ -783,13 +836,14 @@ final class ListingFormController extends ChangeNotifier {
     String? Function() currentId,
     Future<void> Function(ListingCatalogOption) select, {
     int Function()? requestGuard,
+    bool Function()? canSelect,
   }) {
     if (values.length != 1 || currentId() != null) return;
     final option = values.single;
     final expected = requestGuard?.call();
     unawaited(
       Future.delayed(autoSelectDelay, () {
-        if (_disposed) return;
+        if (_disposed || (canSelect != null && !canSelect())) return;
         if (requestGuard != null && requestGuard() != expected) return;
         if (currentId() != null) return;
         select(option);

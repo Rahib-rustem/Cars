@@ -18,6 +18,8 @@ abstract interface class CatalogRepository {
 
   Future<Result<String>> revealContactPhone(int id);
 
+  Future<Result<void>> reportListing(int id, String message);
+
   Future<Result<List<VehicleOption>>> getMakes();
 
   Future<Result<List<VehicleOption>>> searchMakes(String query);

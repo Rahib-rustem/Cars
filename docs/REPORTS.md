@@ -1,7 +1,9 @@
 # Reports — Elan Şikayətləri
 
-> Kodla doğrulanıb: `backend/src/main/java/com/cars/report/`, Flyway `V57__listing_reports.sql`,
-> frontend `ReportListingButton.tsx`/`ReportListingModal.tsx`.
+> Kodla doğrulanıb: `backend/src/main/java/com/cars/report/` +
+> `backend/src/main/java/com/cars/mobile/MobileListingController.java` (`report()`), Flyway
+> `V57__listing_reports.sql`, web `ReportListingButton.tsx`/`ReportListingModal.tsx`, mobil
+> `apps/mobile/lib/src/features/catalog/presentation/detail/widgets/catalog_report_action.dart`.
 
 ---
 
@@ -21,11 +23,15 @@ mətn sahəsidir (`message`, `@NotBlank @Size(max=1000)`). Əvvəlcədən təyin
 
 | Metod | Path | Auth | Təyinat |
 |---|---|---|---|
-| POST | `/api/cars/{carId}/reports` | **login tələb olunur** (anonim YOX) | Şikayət yaradır, 204 qaytarır |
+| POST | `/api/cars/{carId}/reports` | **login tələb olunur** (anonim YOX) | Web — şikayət yaradır, 204 qaytarır |
+| POST | `/api/mobile/v1/listings/{id}/reports` | **Bearer JWT tələb olunur** | Mobil app — eyni servisi çağırır, 204 qaytarır |
 
-`ListingReportService.report()` — elanı tapır (yoxdursa `404 CAR_NOT_FOUND`), mesajı `trim()`
-edib saxlayır. **Heç bir dublikat/rate-limit yoxlaması yoxdur** — eyni istifadəçi eyni elana
-istədiyi qədər şikayət yaza bilər.
+Hər iki endpoint eyni `ListingReportService.report()`-ə gedir (ayrıca mobil-only servis/məntiq
+yoxdur) — elanı tapır (yoxdursa `404 CAR_NOT_FOUND`), mesajı `trim()` edib saxlayır. Mobil
+endpoint istənilən elanı (təkcə çağıranın öz elanını yox) şikayət edə bilir, `MobileListingController`
+digər `/listings/**` (satıcının öz elanları) endpoint-ləri ilə eyni controller-də yaşasa da. **Heç
+bir dublikat/rate-limit yoxlaması yoxdur** — eyni istifadəçi eyni elana istədiyi qədər şikayət
+yaza bilər (hər iki kanalda).
 
 ---
 
@@ -53,26 +59,24 @@ silinəndə şikayətlərin təmizlənməsi əvvəlki kimi qalır
 
 ## 4. Frontend
 
+### Web
+
 `apps/public/src/modules/cars/components/ReportListingButton.tsx` +
-`ReportListingModal.tsx` — 500 simvollu mətn sahəsi olan real modal. Giriş etməmiş ziyarətçi
-üçün əvvəlcə OTP tez-giriş axını işə düşür (`write → auth → done`), sonra eyni `POST` çağırılır.
-**Bu, mailto linki DEYİL — real API çağırışıdır.**
+`ReportListingModal.tsx` — 500 simvollu mətn sahəsi olan real modal, `ListingDetailActions.tsx`-də
+(elan detal səhifəsinin əməliyyat düymələri) **aktiv, görünən düymə**. Addımlar: `write → auth →
+done` — əvvəlcə mesaj yazılır, "Göndər" basılanda YALNIZ giriş edilməyibsə (login-lisə birbaşa
+göndərilir) eyni modal daxilində OTP tez-giriş addımı açılır (`OtpAuthFlow`), təsdiqdən sonra
+avtomatik göndərilir. **Bu, mailto linki DEYİL — real API çağırışıdır.**
 
-**Diqqət — hazırda İCTİMAİ SƏHİFƏDƏ GÖRÜNMÜR.** `ListingDetailActions.tsx`-də (elan detal
-səhifəsinin əməliyyat düymələri) `<ReportListingButton>` **qəsdən şərh halına salınıb**:
+### Mobil app
 
-```tsx
-// TODO: re-enable once SMS/OTP is production-ready — the report flow's guest
-// path depends on it. See ReportListingButton / ReportListingModal.
-// import { ReportListingButton } from './ReportListingButton';
-```
-
-Yəni bu, sənədin əvvəlki versiyasında yanlış təqdim etdiyim kimi "canlı, işlək, sadəcə admin-i
-görməyən" bir flow deyil — **istifadəçi hazırda bu düyməni ümumiyyətlə görmür**, çünki qonaq
-(login etməmiş) axını SMS/OTP-nin production-a hazır olmasından asılıdır (bax `MASTER.md`
-TODO-1 — SMS provider hələ seçilməyib/test edilməyib). Backend endpoint-i (`POST
-/api/cars/{carId}/reports`) özü işləkdir və birbaşa çağırılsa cavab verər, sadəcə normal UX
-yolu ilə heç kim ora çata bilmir.
+`CatalogReportAction`/`_ReportListingSheet` (`catalog_report_action.dart`) — elan detal
+səhifəsində, satıcı kartının altında balaca bayraq ikonlu mətn düyməsi. Web ilə **eyni sıra**:
+sheet birbaşa mesaj formasına açılır (giriş yoxlanışı əvvəlcədən YOXDUR), "Göndər" basılanda
+login deyilsə eyni sheet daxilində inline OTP addımı (`OtpFlowBody` — paylaşılan komponent,
+başqa yerlərdə də istifadə olunur) göstərilir, təsdiqdən sonra avtomatik göndərilir. Sağ yuxarı
+küncdə explicit bağlama (X) düyməsi var — sheet klaviatura açıqkən bütün hündürlüyü tutduğu üçün
+default tap-outside/drag-to-dismiss kifayət deyildi.
 
 ---
 
@@ -82,16 +86,23 @@ yolu ilə heç kim ora çata bilmir.
 — 9 test, real DB-yə qarşı: `report()` (yaratma, trim, 404, çox-şikayətçi), `listAll`/`count`/
 `dismiss` (admin növbəsi, 404 dismiss-də), `deleteByReporterId`.
 
+**Mobil endpoint (2026-09-11):** `MobileListingControllerTest` — `report()`-in paylaşılan
+servisə düzgün delegasiya etdiyini və authentication tələb etdiyini yoxlayan 2 test. Mobil
+widget tərəfi: `catalog_detail_screen_test.dart`-da `group('report listing')` — boş mesaj bloku,
+uğurlu göndərmə, uğursuz göndərmə, anonim istifadəçinin write→auth→done ssenarisi, bağlama
+düyməsi (5 test).
+
 ---
 
-## 6. TODO — gələcək tapşırıqlar (hazırda təcili DEYİL, bax §4)
+## 6. TODO — gələcək tapşırıqlar
 
-Bu modul hələ istifadəçiyə göstərilmir (`ReportListingButton` şərh halındadır, SMS/OTP
-production-a hazır olmasını gözləyir — `MASTER.md` TODO-1). §3/§5-dəki əsas boşluqlar
-(admin baxış axını, test örtüyü) artıq bağlanıb — **düymə geri açılmazdan əvvəl** qalan yeganə
-maddə:
+Web-də düymə **artıq aktivdir** (əvvəlki versiyada şərh halında idi, SMS/OTP production-a hazır
+olana qədər gizlədilmişdi — indi geri açılıb). Mobil app-a da eyni funksionallıq əlavə olundu
+(2026-09-11). §3/§5-dəki əsas boşluqlar (admin baxış axını, test örtüyü) bağlıdır:
 
 - [x] Admin-in şikayətlərə baxa biləcəyi bir növbə/UI — 2026-08-18-də quruldu, bax §3.
 - [x] Backend test örtüyü — 2026-08-18-də bağlandı, bax §5.
-- [ ] SMS/OTP production-a hazır olmalıdır ki, qonaq (login etməmiş) axını işləsin
-  (`MASTER.md` TODO-1) — bu, bu modulun deyil, auth-un məsuliyyətindədir.
+- [x] Web düyməsi geri açıldı, SMS/OTP-dən asılı olmayaraq (qonaq axını login-i inline istəyir).
+- [x] Mobil app-a şikayət funksiyası əlavə olundu — bax §2, §4.
+- [ ] Dublikat/rate-limit yoxlaması yoxdur (hər iki kanalda) — hələ prioritet deyil, həcm
+  böyüsə nəzərdən keçirilməlidir.

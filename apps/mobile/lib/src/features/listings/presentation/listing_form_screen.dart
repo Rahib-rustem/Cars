@@ -48,6 +48,7 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
 
   final _scrollController = ScrollController();
   final _revealed = <String>{};
+  String? _vehicleScope;
   Timer? _pendingReveal;
   final _modelKey = GlobalKey();
   final _detailsKey = GlobalKey();
@@ -108,7 +109,13 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     _pendingReveal = Timer(const Duration(milliseconds: 600), () {
       _pendingReveal = null;
       if (!mounted) return;
-      if (FocusManager.instance.primaryFocus?.hasFocus ?? false) return;
+      final focusContext = FocusManager.instance.primaryFocus?.context;
+      if (focusContext != null &&
+          (focusContext.widget is EditableText ||
+              focusContext.findAncestorStateOfType<EditableTextState>() !=
+                  null)) {
+        return;
+      }
       final target = key.currentContext;
       if (target == null) return;
       // Safe: target is BuildContext.currentContext fetched fresh right
@@ -120,6 +127,9 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
         duration: const Duration(milliseconds: 450),
         curve: Curves.easeOutCubic,
         alignment: alignment,
+        alignmentPolicy: alignment > 0.5
+            ? ScrollPositionAlignmentPolicy.keepVisibleAtEnd
+            : ScrollPositionAlignmentPolicy.explicit,
       );
     });
   }
@@ -177,6 +187,12 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     final commercialReady = mediaReady && controller.canContinueCommercialStep;
     final contactReady = commercialReady && controller.canContinueContactStep;
 
+    final vehicleScope = '${draft.makeId}|${draft.modelId}|${draft.year}';
+    if (_vehicleScope != vehicleScope) {
+      _vehicleScope = vehicleScope;
+      _pendingReveal?.cancel();
+      _revealed.clear();
+    }
     if (draft.makeId != null) _reveal('model', _modelKey);
     if (draft.year != null) _reveal('details', _detailsKey);
     // The vehicle-details block (body type, generation, fuel, gear,

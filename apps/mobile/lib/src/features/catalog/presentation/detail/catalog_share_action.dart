@@ -36,10 +36,10 @@ class CatalogShareAction extends StatelessWidget {
     return IconButton(
       tooltip: context.l10n.detailShare,
       onPressed: () => _share(context),
-      iconSize: compact ? 16 : null,
+      iconSize: compact ? 14 : null,
       style: compact
           ? IconButton.styleFrom(
-              minimumSize: const Size.square(30),
+              minimumSize: const Size.square(26),
               padding: EdgeInsets.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             )

@@ -8,6 +8,8 @@ import 'package:avtoline_mobile/src/features/catalog/data/catalog_remote_data_so
 import 'package:avtoline_mobile/src/features/catalog/data/catalog_repository_impl.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart'
+    show mobileListingsApiProvider;
 
 final catalogApiProvider = Provider<MobileCatalogControllerApi>((ref) {
   return MobileCatalogControllerApi(ref.watch(dioProvider));
@@ -16,7 +18,12 @@ final catalogApiProvider = Provider<MobileCatalogControllerApi>((ref) {
 final catalogRemoteDataSourceProvider = Provider<CatalogRemoteDataSource>((
   ref,
 ) {
-  return ApiCatalogRemoteDataSource(ref.watch(catalogApiProvider));
+  return ApiCatalogRemoteDataSource(
+    ref.watch(catalogApiProvider),
+    // Reports post to MobileListingController, not the catalog browsing API —
+    // reuse the client the listings feature already provides.
+    ref.watch(mobileListingsApiProvider),
+  );
 });
 
 final catalogRepositoryProvider = Provider<CatalogRepository>((ref) {

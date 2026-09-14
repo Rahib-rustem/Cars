@@ -72,6 +72,8 @@ void main() {
             as Success;
     expect(none.value.vehicle.engineSize, '');
     expect(none.value.vehicle.horsepower, '');
+    expect(none.value.vehicle.doors, '');
+    expect(none.value.vehicle.seats, '');
   });
 
   test('hydrates an editable draft with ordered existing media', () async {
@@ -97,6 +99,8 @@ void main() {
           contactPhone: '+994501112233',
           engineSize: 2500,
           horsepower: 249,
+          doors: 4,
+          seats: 5,
           media: [
             MediaItem(
               id: 2,
@@ -125,6 +129,8 @@ void main() {
     expect(draft.vehicle.fuelTypeName, 'GASOLINE');
     expect(draft.vehicle.engineSize, '2.5');
     expect(draft.vehicle.horsepower, '249');
+    expect(draft.vehicle.doors, '4');
+    expect(draft.vehicle.seats, '5');
     expect(draft.media.first.publicUrl, 'https://media/1.jpg');
     expect(draft.media.first.asset.origin, ListingMediaOrigin.existingListing);
   });

@@ -66,6 +66,7 @@ doc/PageableObject.md
 doc/PresignRequest.md
 doc/PresignResponse.md
 doc/RegisterDeviceRequest.md
+doc/ReportListingRequest.md
 doc/SalonProfileData.md
 doc/SalonProfileRequest.md
 doc/SendInquiryRequest.md
@@ -153,6 +154,7 @@ lib/src/model/pageable_object.dart
 lib/src/model/presign_request.dart
 lib/src/model/presign_response.dart
 lib/src/model/register_device_request.dart
+lib/src/model/report_listing_request.dart
 lib/src/model/salon_profile_data.dart
 lib/src/model/salon_profile_request.dart
 lib/src/model/send_inquiry_request.dart
@@ -233,6 +235,7 @@ test/pageable_test.dart
 test/presign_request_test.dart
 test/presign_response_test.dart
 test/register_device_request_test.dart
+test/report_listing_request_test.dart
 test/salon_profile_data_test.dart
 test/salon_profile_request_test.dart
 test/send_inquiry_request_test.dart

@@ -206,17 +206,31 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
               photoUrl: null,
             ),
           ),
-          modifications: _validOptions(
-            source.modifications,
-            (item) => (
-              id: item.id,
-              name: item.label ?? item.optionName,
-              logoUrl: null,
-              hex: null,
-              iconUrl: null,
-              photoUrl: null,
-            ),
-          ),
+          // Not routed through `_validOptions`/`_OptionFields` like the
+          // others: a modification carries its own engine size/horsepower/
+          // doors/seats (matches web's `mod.engineCapacityLiters`/
+          // `mod.powerHp`/`mod.doors`/`mod.seats`) that no other option
+          // kind has, used to auto-fill those free-entry fields the moment
+          // a modification with real data is picked.
+          modifications: [
+            for (final item in source.modifications ?? const [])
+              if ((item.id?.trim().isNotEmpty ?? false) &&
+                  ((item.label ?? item.optionName)?.trim().isNotEmpty ??
+                      false))
+                ListingCatalogOption(
+                  id: item.id!.trim(),
+                  name: (item.label ?? item.optionName)!.trim(),
+                  engineCapacityLiters: item.engineCapacityLiters,
+                  powerHp: item.powerHp,
+                  doors: item.doors,
+                  seats: item.seats,
+                ),
+          ],
+          // Valid seat counts for this vehicle — kept as raw ints (same
+          // shape as [years]) and turned into picker options at the
+          // widget layer, feeding the manual seats picker web also offers
+          // alongside the modification's own auto-fill.
+          seats: [...?source.seats],
         ),
       );
     } on Object catch (error) {

@@ -68,6 +68,14 @@ class ListingVehicleSection extends StatelessWidget {
             otherLabel: context.l10n.catalogAllModels,
             showOther: controller.allModelsRevealed,
             onShowOther: controller.revealAllModels,
+            // Models carry no logo of their own — same standard grid shape
+            // as make/body type anyway (columns, card, radius), instead of
+            // falling back to a plain chip list that read as a different,
+            // "however it comes" layout next to them. No icon slot either
+            // (fallbackIcon: null) — repeating one generic glyph on every
+            // cell was noise, not information.
+            forceIconGrid: true,
+            fallbackIcon: null,
           ),
         ),
       if (draft.modelId != null)
@@ -78,6 +86,8 @@ class ListingVehicleSection extends StatelessWidget {
           selectedId: draft.year?.toString(),
           onChanged: (option) => controller.selectYear(int.parse(option.id)),
           onClear: () => controller.selectYear(null),
+          forceIconGrid: true,
+          fallbackIcon: null,
         ),
     ];
     return Column(
@@ -193,12 +203,14 @@ class _VehicleDetailFields extends StatelessWidget {
         context.l10n.listingVehicleGroupBody,
         [
           (
+            'category',
             context.l10n.listingBodyType,
             profile.categories,
             selected.categoryId,
             controller.selectCategory,
           ),
           (
+            'generation',
             context.l10n.listingGeneration,
             profile.generations,
             selected.generationId,
@@ -210,24 +222,28 @@ class _VehicleDetailFields extends StatelessWidget {
         context.l10n.listingVehicleGroupSpecs,
         [
           (
+            'fuelType',
             context.l10n.listingFuelType,
             profile.fuelTypes,
             selected.fuelTypeId,
             controller.selectFuelType,
           ),
           (
+            'gear',
             context.l10n.listingGear,
             profile.gears,
             selected.gearId,
             controller.selectGear,
           ),
           (
+            'transmission',
             context.l10n.listingTransmission,
             profile.transmissions,
             selected.transmissionId,
             controller.selectTransmission,
           ),
           (
+            'modification',
             context.l10n.listingModification,
             profile.modifications,
             selected.modificationId,
@@ -244,11 +260,23 @@ class _VehicleDetailFields extends StatelessWidget {
       // chip — no manual spacer item needed between them the way one was
       // when every field forced itself onto its own row regardless.
       final chips = <Widget>[];
-      for (final (label, values, selectedId, select) in fields) {
+      for (final (fieldId, label, values, selectedId, select) in fields) {
         if (values.isEmpty) continue;
         if (!unlocked) break;
         chips.add(
           ListingOptionGrid(
+            // Whether a field even appears here depends on this specific
+            // vehicle having catalog options for it (see the values.isEmpty
+            // check above) — for one model "gear" has options and sits at
+            // this Wrap's index 1, for another it's skipped entirely and
+            // "transmission" ends up at index 1 instead. Without a stable
+            // per-field key, Flutter matched same-type siblings by list
+            // position across rebuilds and handed transmission's widget
+            // gear's leftover expanded/selected state (and vice versa) the
+            // moment the user switched between two such vehicles — this key
+            // ties each field's State to what it actually is, not to
+            // whatever happens to sit at its index this render.
+            key: ValueKey('vehicle-field-$fieldId'),
             label: label,
             values: values,
             selectedId: selectedId,
@@ -258,13 +286,28 @@ class _VehicleDetailFields extends StatelessWidget {
         );
         unlocked = selectedId != null;
       }
-      // Free-entry, not catalog-driven — always available once fuel type is
-      // answered, independent of whether gear/transmission/modification have
-      // catalog options for this model. Matches web's fallback engine-size/
+      // Free-entry, not catalog-driven — available once fuel type is
+      // answered, independent of whether gear/transmission have catalog
+      // options for this model. Matches web's fallback engine-size/
       // horsepower inputs, minus the "smart" variant-driven auto-narrowing
       // web only offers when full generation/variant data exists.
+      //
+      // Hidden once a modification has actually supplied both values
+      // (see ListingVehicleSelection.selectModification): the modification
+      // pill's own label already reads e.g. "1.6 l / 230 a.g.", so a
+      // separate, still-editable engine/hp box duplicated it and invited
+      // an accidental edit on top of the real trim data web itself never
+      // shows as a manual field once a modification answers it. A
+      // modification with no structured spec data at all (name only)
+      // leaves engineSize/horsepower exactly as they were, so this stays
+      // the fallback: the boxes keep showing for manual entry.
+      final modificationAnswered =
+          selected.modificationId != null &&
+          selected.engineSize.isNotEmpty &&
+          selected.horsepower.isNotEmpty;
       if (groupTitle == context.l10n.listingVehicleGroupSpecs &&
-          selected.fuelTypeId != null) {
+          selected.fuelTypeId != null &&
+          !modificationAnswered) {
         chips.addAll([
           _SpecTextField(
             label: context.l10n.listingEngineSize,
@@ -279,6 +322,40 @@ class _VehicleDetailFields extends StatelessWidget {
             onChanged: controller.updateHorsepower,
           ),
         ]);
+      }
+      // Seat count — unlike engine size/horsepower, this stays available
+      // even once a modification has already set one (matches web's own
+      // seats picker, shown alongside — not instead of — the
+      // modification's auto-fill): the user can still confirm or override
+      // it. Sourced from the profile's own valid seat counts, same as the
+      // id-cascade fields, so it collapses to a pill once answered too.
+      //
+      // Gated on `unlocked` (every id-cascade field above it already
+      // answered), not just fuelTypeId — matches web's own gate
+      // (`vehicleCoreReady`, which requires generation/fuel/gear/
+      // transmission/modification all done first). The profile's seat
+      // counts are often resolvable from just make/model/year/generation,
+      // before fuel type is even picked — without this gate, seats could
+      // auto-select on its own the moment it had exactly one option,
+      // showing as answered while fuel type/gear/transmission right above
+      // it were still blank, reading as if the cascade had been answered
+      // out of order.
+      if (groupTitle == context.l10n.listingVehicleGroupSpecs &&
+          unlocked &&
+          controller.profile.seats.isNotEmpty) {
+        chips.add(
+          ListingOptionGrid(
+            key: const ValueKey('vehicle-field-seats'),
+            label: context.l10n.listingSeats,
+            values: [
+              for (final count in controller.profile.seats)
+                ListingCatalogOption(id: '$count', name: '$count'),
+            ],
+            selectedId: selected.seats.isEmpty ? null : selected.seats,
+            onChanged: controller.selectSeats,
+            onClear: () => controller.selectSeats(null),
+          ),
+        );
       }
       if (chips.isEmpty) continue;
       if (sections.isNotEmpty) {
@@ -311,7 +388,7 @@ class _VehicleDetailFields extends StatelessWidget {
   }
 }
 
-class _SpecTextField extends StatelessWidget {
+class _SpecTextField extends StatefulWidget {
   const _SpecTextField({
     required this.label,
     required this.hint,
@@ -325,14 +402,51 @@ class _SpecTextField extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
   @override
+  State<_SpecTextField> createState() => _SpecTextFieldState();
+}
+
+class _SpecTextFieldState extends State<_SpecTextField> {
+  // A controller, not TextFormField's initialValue — initialValue is only
+  // ever applied on the very first build of this Element, so a later
+  // external change to widget.value (e.g. the cascade reconciliation that
+  // runs on every subsequent field pick — see ListingFormController._
+  // reconcile) silently stopped showing on screen: the box kept whatever
+  // it displayed at first mount even after the real stored value changed
+  // out from under it, so typing something and then answering the next
+  // field made it impossible to tell whether this field was still set.
+  late final _controller = TextEditingController(text: widget.value);
+
+  @override
+  void didUpdateWidget(covariant _SpecTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Only sync in from the outside when it actually diverges from what's
+    // on screen — an unconditional `_controller.text = widget.value` on
+    // every rebuild would fight the user's own typing (every keystroke
+    // round-trips through onChanged -> widget.value -> here) and reset
+    // their cursor to the end of the field.
+    if (widget.value != oldWidget.value && widget.value != _controller.text) {
+      _controller.text = widget.value;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => SizedBox(
     width: 160,
     child: TextFormField(
-      key: ValueKey('spec-field-$label'),
-      initialValue: value,
-      onChanged: onChanged,
+      key: ValueKey('spec-field-${widget.label}'),
+      controller: _controller,
+      onChanged: widget.onChanged,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      decoration: InputDecoration(labelText: label, hintText: hint),
+      decoration: InputDecoration(
+        labelText: widget.label,
+        hintText: widget.hint,
+      ),
     ),
   );
 }

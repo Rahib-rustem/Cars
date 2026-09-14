@@ -450,6 +450,39 @@
         } ]
       }
     },
+    "/api/mobile/v1/listings/{id}/reports" : {
+      "post" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "report",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReportListingRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/inquiries/{id}/messages" : {
       "post" : {
         "tags" : [ "mobile-inquiry-controller" ],
@@ -2975,6 +3008,17 @@
           },
           "publicUrl" : {
             "maxLength" : 2000,
+            "minLength" : 0,
+            "type" : "string"
+          }
+        }
+      },
+      "ReportListingRequest" : {
+        "required" : [ "message" ],
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "maxLength" : 1000,
             "minLength" : 0,
             "type" : "string"
           }

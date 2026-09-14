@@ -610,6 +610,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailShareError => 'Unable to open the share sheet.';
 
   @override
+  String get detailReportAction => 'Report listing';
+
+  @override
+  String get detailReportPlaceholder => 'Briefly describe the issue...';
+
+  @override
+  String get detailReportMessageRequired => 'Please write a short description';
+
+  @override
+  String get detailReportSubmit => 'Submit';
+
+  @override
+  String get detailReportSuccessTitle => 'Report submitted';
+
+  @override
+  String get detailReportSuccessHint =>
+      'Thank you — we will review it shortly.';
+
+  @override
+  String get detailReportError =>
+      'Couldn\'t send the report. Please try again.';
+
+  @override
   String get authSignIn => 'Sign in';
 
   @override
@@ -1373,6 +1396,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingModification => 'Modification';
+
+  @override
+  String get listingSeats => 'Seats';
 
   @override
   String get listingVehicleGroupCore => 'Vehicle';

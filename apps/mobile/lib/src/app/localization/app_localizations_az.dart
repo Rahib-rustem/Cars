@@ -609,6 +609,28 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailShareError => 'Paylaşma panelini açmaq mümkün olmadı.';
 
   @override
+  String get detailReportAction => 'Elanı şikayət et';
+
+  @override
+  String get detailReportPlaceholder => 'Problemi qısaca izah edin...';
+
+  @override
+  String get detailReportMessageRequired => 'Zəhmət olmasa qısa izahat yazın';
+
+  @override
+  String get detailReportSubmit => 'Göndər';
+
+  @override
+  String get detailReportSuccessTitle => 'Şikayətiniz göndərildi';
+
+  @override
+  String get detailReportSuccessHint =>
+      'Təşəkkür edirik, ən qısa zamanda araşdıracağıq.';
+
+  @override
+  String get detailReportError => 'Şikayət göndərilmədi. Yenidən cəhd edin.';
+
+  @override
   String get authSignIn => 'Daxil ol';
 
   @override
@@ -1367,6 +1389,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingModification => 'Modifikasiya';
+
+  @override
+  String get listingSeats => 'Yerlərin sayı';
 
   @override
   String get listingVehicleGroupCore => 'Avtomobil';

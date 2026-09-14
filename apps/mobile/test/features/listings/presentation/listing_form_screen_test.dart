@@ -31,6 +31,69 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_provi
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
 
 void main() {
+  for (final width in [320.0, 390.0]) {
+    testWidgets(
+      'model reveal scrolls into view and repeats after make change at $width',
+      (tester) async {
+        tester.view.physicalSize = Size(width, 740);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final container = ProviderContainer(
+          overrides: [
+            listingCatalogRepositoryProvider.overrideWithValue(
+              const _Catalog(scrollTest: true),
+            ),
+            listingDraftStoreProvider.overrideWithValue(_Drafts()),
+            listingRepositoryProvider.overrideWithValue(_Repo()),
+            authRepositoryProvider.overrideWithValue(_FakeAuth()),
+            appEnvironmentProvider.overrideWithValue(
+              AppEnvironment.development,
+            ),
+            listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
+          ],
+        );
+        addTearDown(container.dispose);
+        await tester.pumpWidget(_app(container, const ListingFormScreen()));
+        await tester.pumpAndSettle();
+        final activeController = container.read(
+          listingFormControllerProvider((
+            ownerId: anonymousListingOwnerId,
+            listingId: null,
+          )),
+        );
+        activeController.revealAllModels();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 650));
+        await tester.pumpAndSettle();
+        final scroll = tester
+            .widget<ListView>(find.byType(ListView).first)
+            .controller!;
+        expect(scroll.offset, greaterThan(0));
+        final modelRect = tester.getRect(find.text('Model 0'));
+        expect(modelRect.top, greaterThan(50));
+        expect(modelRect.bottom, lessThan(740));
+        expect(tester.takeException(), isNull);
+        final c = container.read(
+          listingFormControllerProvider((
+            ownerId: anonymousListingOwnerId,
+            listingId: null,
+          )),
+        );
+        await c.selectMake(null);
+        await tester.pumpAndSettle();
+        await c.selectMake(const ListingCatalogOption(id: 'bmw', name: 'BMW'));
+        c.revealAllModels();
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 650));
+        await tester.pumpAndSettle();
+        expect(tester.getRect(find.text('Model 0')).bottom, lessThan(740));
+        expect(scroll.offset, greaterThan(0));
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets(
     'an anonymous user can open the create-listing form without signing in first',
     (tester) async {
@@ -315,7 +378,8 @@ const _assets = [
 ];
 
 final class _Catalog implements ListingCatalogRepository {
-  const _Catalog();
+  const _Catalog({this.scrollTest = false});
+  final bool scrollTest;
 
   @override
   Future<Result<List<ListingCatalogOption>>> getColors() async =>
@@ -350,7 +414,14 @@ final class _Catalog implements ListingCatalogRepository {
 
   @override
   Future<Result<List<ListingCatalogOption>>> getModels(String makeId) async =>
-      const Success([ListingCatalogOption(id: 'x5', name: 'X5')]);
+      Success(
+        scrollTest
+            ? [
+                for (var i = 0; i < 60; i++)
+                  ListingCatalogOption(id: 'm$i', name: 'Model $i'),
+              ]
+            : const [ListingCatalogOption(id: 'x5', name: 'X5')],
+      );
 
   @override
   Future<Result<ListingVehicleProfile>> getProfile(
