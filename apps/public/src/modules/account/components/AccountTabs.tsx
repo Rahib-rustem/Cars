@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { HeartIcon, ListIcon, UserIcon } from '@cars/ui/icons';
+import { BookmarkIcon, ListIcon, UserIcon } from '@cars/ui/icons';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 interface NavItem {
@@ -17,7 +17,7 @@ interface NavItem {
 /** One nav item = one job. Never mix listings with personal info on the same screen. */
 const TABS: NavItem[] = [
   { href: '/account', labelKey: 'account.myListings', Icon: ListIcon, exact: true },
-  { href: '/account/favorites', labelKey: 'favorites.title', Icon: HeartIcon },
+  { href: '/account/favorites', labelKey: 'favorites.title', Icon: BookmarkIcon },
   { href: '/account/profile', labelKey: 'account.personalInfo', Icon: UserIcon },
 ];
 

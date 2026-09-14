@@ -12,8 +12,8 @@ import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { CarCard } from './CarCard';
 
 vi.mock('next/link', () => ({
-  default: ({ children, href }: { children: ReactNode; href: string }) => (
-    <a href={href}>{children}</a>
+  default: ({ children, href, className }: { children?: ReactNode; href: string; className?: string }) => (
+    <a href={href} className={className}>{children}</a>
   ),
 }));
 
@@ -182,4 +182,23 @@ describe('CarCard identity chips and place line', () => {
 
     expect(text).toContain('≈ 80.800 ₼');
   });
+});
+
+describe('CarCard click target', () => {
+  it(
+    'gives the stretched link a z-index above the (also position:relative) photo/content ' +
+      'sections it sits behind — regression guard: jsdom has no real layout engine, so it ' +
+      'cannot reproduce the actual bug (z-0/z-auto tied with those sections, DOM-order then ' +
+      'made the last one of them win and silently swallow every click on the card, title and ' +
+      'price included, down to nothing but the favorite button); this only catches an ' +
+      'accidental revert of the fix, it does not verify real click-through behavior',
+    () => {
+      const { container } = renderCard(makeCar());
+      const stretchedLink = container.querySelector('a[href], a[aria-label]');
+
+      expect(stretchedLink).toBeTruthy();
+      expect(stretchedLink?.className.split(' ')).toContain('z-[1]');
+      expect(stretchedLink?.className.split(' ')).not.toContain('z-0');
+    },
+  );
 });

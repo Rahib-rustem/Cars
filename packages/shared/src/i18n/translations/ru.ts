@@ -934,10 +934,10 @@ const ru: TranslationDictionary = {
   'favorites.subtitleLocal': 'Объявления, сохранённые на этом устройстве',
   'favorites.guestHint': 'Войдите, чтобы синхронизировать избранное на всех устройствах.',
   'favorites.synced': '{{count}} объявл. перенесено в аккаунт',
-  'favorites.add':      'Добавить в избранное',
-  'favorites.remove':   'Удалить из избранного',
-  'favorites.added':    'Добавлено в избранное',
-  'favorites.removed':  'Удалено из избранного',
+  'favorites.add':      'Сохранить',
+  'favorites.remove':   'Удалить из сохранённого',
+  'favorites.added':    'Сохранено',
+  'favorites.removed':  'Удалено из сохранённого',
   'favorites.empty.title': 'Нет избранных объявлений',
   'favorites.empty.desc':  'Сохраняйте понравившиеся объявления кнопкой с сердцем.',
 
@@ -946,7 +946,7 @@ const ru: TranslationDictionary = {
   'share.failed':  'Не удалось поделиться',
 
   'error.favorite.not_found':     'Избранное не найдено',
-  'error.favorite.limit_reached': 'Достигнут лимит избранного (макс. 50)',
+  'error.favorite.limit_reached': 'Достигнут лимит сохранённого (макс. 50)',
   'error.listing_report.not_found': 'Жалоба не найдена',
 
   'nav.menu': 'Меню',

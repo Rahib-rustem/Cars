@@ -9,7 +9,7 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
-import { HeartIcon, LoginIcon, PlusIcon, UserIcon } from '@cars/ui/icons';
+import { BookmarkIcon, LoginIcon, PlusIcon, UserIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
 import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
@@ -128,7 +128,7 @@ export function Navbar() {
           aria-label={t('favorites.title')}
         >
           <Link href="/account/favorites">
-            <HeartIcon size={16} />
+            <BookmarkIcon size={16} />
           </Link>
         </Button>
 

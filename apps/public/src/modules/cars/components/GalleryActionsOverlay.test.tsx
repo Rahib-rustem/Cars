@@ -45,4 +45,11 @@ describe('GalleryActionsOverlay', () => {
     expect(share).toHaveClass('rounded-full', 'bg-white/90');
     expect(share).toHaveTextContent('');
   });
+
+  it('renders save (bookmark) as a matching white circular chip', () => {
+    const { getByRole } = renderOverlay();
+    const save = getByRole('button', { name: az['favorites.add'] });
+    expect(save).toHaveClass('rounded-full', 'bg-white/90');
+    expect(save).toHaveTextContent('');
+  });
 });

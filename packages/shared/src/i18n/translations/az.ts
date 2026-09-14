@@ -963,10 +963,10 @@ const az = {
   'favorites.subtitleLocal': 'Bu cihazda saxlanılan elanlar',
   'favorites.guestHint': 'Daxil olun ki, sevimlilər bütün cihazlarınızda sinxron olsun.',
   'favorites.synced': '{{count}} sevimli hesabınıza köçürüldü',
-  'favorites.add':      'Sevimlilərə əlavə et',
-  'favorites.remove':   'Sevimlilərdən sil',
-  'favorites.added':    'Sevimlilərə əlavə edildi',
-  'favorites.removed':  'Sevimlilərdən silindi',
+  'favorites.add':      'Yadda saxla',
+  'favorites.remove':   'Saxlanılanlardan sil',
+  'favorites.added':    'Yadda saxlanıldı',
+  'favorites.removed':  'Saxlanılanlardan silindi',
   'favorites.empty.title': 'Sevimli elan yoxdur',
   'favorites.empty.desc':  'Bəyəndiyiniz elanları ürək işarəsi ilə saxlayın.',
 
@@ -975,7 +975,7 @@ const az = {
   'share.failed':  'Paylaşım alınmadı',
 
   'error.favorite.not_found':     'Sevimli tapılmadı',
-  'error.favorite.limit_reached': 'Sevimlilər limitinə çatdınız (maks. 50)',
+  'error.favorite.limit_reached': 'Saxlanılanlar limitinə çatdınız (maks. 50)',
   'error.listing_report.not_found': 'Şikayət tapılmadı',
 
   'dash.verify':    'Doğrulama tələb et',

@@ -71,7 +71,7 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
           yesterdayAt: (time) => t('time.yesterdayAt', { time }),
           fallback: (iso) => formatShortDate(iso, localeTag),
         },
-        localeTag,
+        localeTag
       )
     : null;
   const place = car.availableByOrder ? t('badge.order') : location;
@@ -94,83 +94,107 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
       }}
       onMouseLeave={() => setHoverPreview(false)}
     >
-      {/* Favorite sits outside the link — avoids nested interactive controls */}
-      <div className="absolute right-2 top-2 z-10">
-        <FavoriteButton carId={car.id} size="sm" variant="overlay" onChanged={onFavoriteChange} />
+      {/* Stretched link: an invisible full-card overlay is the actual click target, instead
+          of wrapping the photo+content in one <a> — that would put FavoriteButton's <button>
+          inside an anchor (invalid nested interactive elements). The photo and content divs
+          below are themselves position:relative (for their own absolutely-positioned badges
+          / the favorite button), so they're positioned elements too — a z-index:auto (or
+          explicit 0) here ties with them and loses to whichever is later in the DOM, which
+          silently blocked every click on the card. z-[1], an explicit level above the
+          z-index:auto default, is what actually makes this the click target across the
+          whole card (title, specs, photo — an anchor's native cursor:pointer comes with
+          it) while staying below FavoriteButton's z-10, which is what lets it escape. */}
+      <Link
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={title}
+        className="absolute inset-0 z-[1]"
+      />
+
+      <div className="relative aspect-[4/3] shrink-0 bg-gray-100">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-t-lg">
+          {imageUrl ? (
+            <ListingImage
+              src={imageUrl}
+              alt={`${title} ${car.year}`}
+              fill
+              priority={priority}
+              // next/image sets loading/fetchPriority when priority is true — don't override.
+              loading={priority ? undefined : 'lazy'}
+              className="object-cover"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-gray-300">
+              <CarIcon size={40} strokeWidth={1} />
+            </div>
+          )}
+          {videoUrl ? <CarCardHoverVideo src={videoUrl} active={hoverPreview} /> : null}
+        </div>
+
+        <div className="pointer-events-none absolute left-2 top-2 z-[1]">
+          <ListingImageBadges car={car} display="icons" />
+        </div>
+
+        <div className="pointer-events-none absolute bottom-2 right-2 z-[1]">
+          <ListingImageBadges car={car} display="text" className="flex-col items-end gap-1" />
+        </div>
+
+        {videoUrl ? (
+          <div className="pointer-events-none absolute bottom-2 left-2 z-[1]">
+            <span className="inline-flex items-center gap-1 rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-[2px]">
+              <VideoIcon size={11} />
+              {t('listing.card.video')}
+            </span>
+          </div>
+        ) : null}
       </div>
 
-      <Link href={href} target="_blank" rel="noopener noreferrer" className="flex h-full min-h-0 flex-col">
-        <div className="relative aspect-[4/3] shrink-0 bg-gray-100">
-          <div className="absolute inset-0 overflow-hidden rounded-t-lg">
-            {imageUrl ? (
-              <ListingImage
-                src={imageUrl}
-                alt={`${title} ${car.year}`}
-                fill
-                priority={priority}
-                // next/image sets loading/fetchPriority when priority is true — don't override.
-                loading={priority ? undefined : 'lazy'}
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              />
-            ) : (
-              <div className="flex h-full items-center justify-center text-gray-300">
-                <CarIcon size={40} strokeWidth={1} />
-              </div>
-            )}
-            {videoUrl ? <CarCardHoverVideo src={videoUrl} active={hoverPreview} /> : null}
-          </div>
+      <div className="relative flex flex-1 flex-col px-2.5 py-2">
+        {/* Below the photo, in the card's white area — not overlaid on the image (see the
+            stretched-link comment above for why this can sit here without being nested
+            inside the anchor). FavoriteButton's default-variant box now hugs its icon
+            tightly (2px padding), so right-2/top-1.5 (box position) lands the icon itself
+            flush with the price row's own px-2.5/py-2 edges. z-10 keeps it above the
+            stretched link (z-0) and independently clickable. */}
+        <FavoriteButton
+          carId={car.id}
+          size="sm"
+          onChanged={onFavoriteChange}
+          className="absolute right-2 top-1.5 z-10"
+        />
 
-          <div className="absolute left-2 top-2 z-[1]">
-            <ListingImageBadges car={car} display="icons" />
-          </div>
+        <div className="w-fit max-w-full self-start pr-8">
+          <ListingCardPriceRow
+            foreignAmount={priceRow?.foreignAmount}
+            foreignCurrency={priceRow?.foreignCurrency}
+            foreignIsApprox={priceRow?.foreignIsApprox}
+            primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
+          />
+        </div>
 
-          <div className="absolute bottom-2 right-2 z-[1]">
-            <ListingImageBadges car={car} display="text" className="flex-col items-end gap-1" />
-          </div>
+        <h2
+          className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"
+          title={title}
+        >
+          {title}
+        </h2>
 
-          {videoUrl ? (
-            <div className="absolute bottom-2 left-2 z-[1]">
-              <span className="inline-flex items-center gap-1 rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-[2px]">
-                <VideoIcon size={11} />
-                {t('listing.card.video')}
-              </span>
-            </div>
+        <p className="mt-1 truncate text-xs leading-snug text-gray-900" title={specs}>
+          {specs}
+        </p>
+
+        <p className="mt-1.5 truncate text-xs leading-snug text-gray-500">
+          {place ? <span>{place}</span> : null}
+          {place && when ? <span aria-hidden>, </span> : null}
+          {car.createdAt && when ? (
+            <time dateTime={car.createdAt}>{when}</time>
+          ) : !place ? (
+            '\u00a0'
           ) : null}
-        </div>
-
-        <div className="flex flex-1 flex-col px-2.5 py-2">
-          <div className="w-fit max-w-full self-start">
-            <ListingCardPriceRow
-              foreignAmount={priceRow?.foreignAmount}
-              foreignCurrency={priceRow?.foreignCurrency}
-              foreignIsApprox={priceRow?.foreignIsApprox}
-              primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
-            />
-          </div>
-
-          <h2
-            className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"
-            title={title}
-          >
-            {title}
-          </h2>
-
-          <p className="mt-1 truncate text-xs leading-snug text-gray-900" title={specs}>
-            {specs}
-          </p>
-
-          <p className="mt-1.5 truncate text-xs leading-snug text-gray-500">
-            {place ? <span>{place}</span> : null}
-            {place && when ? <span aria-hidden>, </span> : null}
-            {car.createdAt && when ? (
-              <time dateTime={car.createdAt}>{when}</time>
-            ) : !place ? (
-              '\u00a0'
-            ) : null}
-          </p>
-        </div>
-      </Link>
+        </p>
+      </div>
     </article>
   );
 }

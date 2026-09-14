@@ -949,10 +949,10 @@ const en: TranslationDictionary = {
   'favorites.subtitleLocal': 'Listings saved on this device',
   'favorites.guestHint': 'Sign in to sync favorites across all your devices.',
   'favorites.synced': '{{count}} favorite(s) moved to your account',
-  'favorites.add':      'Add to favorites',
-  'favorites.remove':   'Remove from favorites',
-  'favorites.added':    'Added to favorites',
-  'favorites.removed':  'Removed from favorites',
+  'favorites.add':      'Save',
+  'favorites.remove':   'Remove from saved',
+  'favorites.added':    'Saved',
+  'favorites.removed':  'Removed from saved',
   'favorites.empty.title': 'No favorites yet',
   'favorites.empty.desc':  'Save listings you like with the heart button.',
 
@@ -961,7 +961,7 @@ const en: TranslationDictionary = {
   'share.failed':  'Could not share',
 
   'error.favorite.not_found':     'Favorite not found',
-  'error.favorite.limit_reached': 'Favorites limit reached (max 50)',
+  'error.favorite.limit_reached': 'Saved items limit reached (max 50)',
   'error.listing_report.not_found': 'Report not found',
 
   'dash.verify':    'Request verification',
