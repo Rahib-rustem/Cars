@@ -12,6 +12,7 @@ import com.cars.telegram.TelegramService;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
+import com.cars.whatsapp.WhatsAppService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -44,6 +45,7 @@ public class AuthService {
     private final RefreshTokenService refreshTokenService;
     private final Environment environment;
     private final TelegramService telegramService;
+    private final WhatsAppService whatsAppService;
 
     @Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
@@ -228,12 +230,17 @@ public class AuthService {
     }
 
     /**
-     * Telegram preferred (if linked + enabled), falls back to email — mirrors OTP delivery.
-     * Admin accounts are identified by email/password, not phone, so admin resets always go
-     * to email even if that admin's phone happens to be Telegram-linked from a buyer account.
+     * WhatsApp first (no linking step needed), then Telegram (if linked + enabled), falls back
+     * to email — mirrors OTP delivery. Admin accounts are identified by email/password, not
+     * phone, so admin resets always go to email even if that admin's phone happens to be
+     * Telegram-linked (or has WhatsApp) from a buyer account.
      */
     private void sendResetLink(User user, String resetUrl, String clientApp) {
         boolean isAdminClient = "admin".equalsIgnoreCase(clientApp != null ? clientApp.trim() : "");
+        if (!isAdminClient && user.getPhone() != null && whatsAppService.isResetTemplateConfigured()
+                && whatsAppService.sendResetLink(user.getPhone(), resetUrl)) {
+            return;
+        }
         String chatId = isAdminClient ? null : user.getTelegramChatId();
         if (chatId != null && telegramService.isEnabled()) {
             String text = "Avtoline — Şifrə sıfırlama sorğusu.\n\n"

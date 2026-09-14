@@ -8,6 +8,7 @@ import com.cars.telegram.TelegramService;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
+import com.cars.whatsapp.WhatsAppService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -32,6 +33,7 @@ public class OtpService {
     private final OtpIpRateLimiter otpIpRateLimiter;
     private final RefreshTokenService refreshTokenService;
     private final TelegramService telegramService;
+    private final WhatsAppService whatsAppService;
     private final org.springframework.transaction.support.TransactionTemplate requiresNewTx;
 
     public OtpService(
@@ -42,6 +44,7 @@ public class OtpService {
             OtpIpRateLimiter otpIpRateLimiter,
             RefreshTokenService refreshTokenService,
             TelegramService telegramService,
+            WhatsAppService whatsAppService,
             org.springframework.transaction.PlatformTransactionManager transactionManager,
             @Autowired(required = false) SnsClient snsClient
     ) {
@@ -52,6 +55,7 @@ public class OtpService {
         this.otpIpRateLimiter = otpIpRateLimiter;
         this.refreshTokenService = refreshTokenService;
         this.telegramService = telegramService;
+        this.whatsAppService = whatsAppService;
         this.requiresNewTx = new org.springframework.transaction.support.TransactionTemplate(transactionManager);
         this.requiresNewTx.setPropagationBehavior(
                 org.springframework.transaction.TransactionDefinition.PROPAGATION_REQUIRES_NEW);
@@ -229,10 +233,14 @@ public class OtpService {
         return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 2);
     }
 
-    /** Telegram first if this phone has linked a chat, SMS otherwise — see docs/TELEGRAM.md.
-     * A Telegram send failure (bot blocked, network hiccup, …) falls through to SMS rather
-     * than failing the whole request; only a fully unavailable SMS channel throws. */
+    /** WhatsApp first (no linking step needed — see WhatsAppService), then Telegram if this
+     * phone has linked a chat, SMS otherwise — see docs/TELEGRAM.md. Each channel's failure
+     * falls through to the next rather than failing the whole request; only a fully
+     * unavailable SMS channel throws. */
     private void sendCode(String phone, String code) {
+        if (whatsAppService.isOtpTemplateConfigured() && whatsAppService.sendOtpCode(phone, code)) {
+            return;
+        }
         String chatId = userRepository.findByPhone(phone)
                 .map(User::getTelegramChatId)
                 .orElse(null);
