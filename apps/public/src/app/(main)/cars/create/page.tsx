@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { CreateListingView } from '@/modules/dashboard/views/CreateListingView';
 import { getServerT } from '@/shared/i18n/getServerT';
 
@@ -6,14 +7,17 @@ import { getServerT } from '@/shared/i18n/getServerT';
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getServerT();
   return {
-  title: t('nav.post'),
+  title: t('listing.create.title'),
   robots: { index: false, follow: false },
 };
 }
 
-export default function PublicCreateListingPage() {
+export default async function PublicCreateListingPage() {
+  const t = await getServerT();
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
+    <div className="mx-auto max-w-2xl px-4 pb-6 pt-3">
+      <Breadcrumbs className="mb-3" ariaLabel={t('nav.breadcrumb')} jsonLd={false}
+        items={[{ label: t('nav.home'), href: '/' }, { label: t('listing.create.title') }]} />
       <CreateListingView />
     </div>
   );

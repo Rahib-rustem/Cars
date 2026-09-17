@@ -28,3 +28,14 @@ export function isDuplicateImageHash(
 ): boolean {
   return hash === tracked.logoHash || Array.from(tracked.coverHashes).includes(hash);
 }
+
+/**
+ * General form of {@link isDuplicateImageHash} for a flat list of
+ * equivalent images with no separate "logo" slot to special-case — e.g.
+ * listing photos, where every image plays the same role. Used the same
+ * way: check before uploading a picked file, reserve its hash once
+ * accepted, and drop the reservation when that image is later removed.
+ */
+export function hasHashCollision(hash: string, hashes: Iterable<string>): boolean {
+  return Array.from(hashes).includes(hash);
+}

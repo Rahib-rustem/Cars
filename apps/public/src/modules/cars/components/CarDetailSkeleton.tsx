@@ -14,6 +14,12 @@ export function CarDetailSkeleton() {
 
       <div className="mb-6">
         <Skeleton className="h-7 w-[min(34rem,90%)] sm:h-8" />
+        {/* view count/date/report line, right under the title on mobile —
+            matches CarDetailView's own header (not the price card below). */}
+        <div className="mt-1.5 flex items-center justify-between gap-2 lg:hidden">
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-8 w-8 rounded-full" />
+        </div>
       </div>
 
       <div className="grid gap-3 lg:grid-cols-7 lg:gap-8">

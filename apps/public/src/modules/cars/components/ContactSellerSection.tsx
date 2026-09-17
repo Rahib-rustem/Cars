@@ -110,7 +110,7 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
       </div>
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm lg:hidden">
         <div className={cn('mx-auto grid max-w-5xl gap-2', displayPhone ? 'grid-cols-2' : 'grid-cols-1')}>
-          {displayPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap')} isLoading={revealingPhone} onClick={() => void handleCall()}><PhoneIcon size={16} className="mr-2" />{t('car.contact.call')}</Button> : null}
+          {displayPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap')} isLoading={revealingPhone} onClick={() => void handleCall()}><PhoneIcon size={16} />{t('car.contact.call')}</Button> : null}
           {whatsappButton}
         </div>
       </div>

@@ -62,9 +62,15 @@ export function ShareListingButton({ title, slug, className, variant = 'default'
         aria-label={t('share.listing')}
         title={t('share.listing')}
         // White circular chip with a dark glyph — same treatment as FavoriteButton's
-        // default variant and the app's _GalleryActionSurface. Tap area ~44px.
+        // overlay variant and the app's _GalleryActionSurface. Tap area ~44px.
+        // sm:h-8 sm:w-8 alongside the plain h-8 w-8 is required, not decorative — the
+        // underlying Button's size="icon" sets h-11 w-11 sm:h-10 sm:w-10, and
+        // tailwind-merge only cancels a class sharing the exact same responsive prefix
+        // (see Button.tsx's own comment on this and FavoriteButton's matching fix), so an
+        // unprefixed h-8 w-8 alone leaves sm:h-10/w-10 in effect from 640px up — this was
+        // rendering at 40px, visibly bigger than FavoriteButton's matching 32px chip.
         className={cn(
-          'relative h-8 w-8 rounded-full border border-gray-200 bg-white/90 shadow-sm backdrop-blur-sm hover:bg-white disabled:opacity-60',
+          'relative h-8 w-8 sm:h-8 sm:w-8 rounded-full border border-gray-200 bg-white/90 shadow-sm backdrop-blur-sm hover:bg-white disabled:opacity-60',
           "before:absolute before:-inset-1.5 before:content-['']",
           className,
         )}

@@ -99,6 +99,27 @@ final class ListingFormController extends ChangeNotifier {
   bool loadingMakes = false;
   bool loadingModels = false;
   bool loadingProfile = false;
+
+  /// True from the moment the user explicitly clears a pick (taps a
+  /// field's "X") until they make a fresh selection anywhere — freezes
+  /// the auto-select cascade (see [_scheduleAutoSelect]) and the
+  /// reveal-scroll it drives on screen (see `ListingFormScreen`'s
+  /// `details-$signature` reveal). Without this, clearing e.g. fuel type
+  /// reset every field after it, and — since several of those often have
+  /// only one real option for this vehicle — the auto-select cascade
+  /// immediately refilled them again behind the user's back, and the
+  /// screen scrolled further down as if answering a new step, when the
+  /// user had just asked to change something they'd already picked.
+  bool cascadePaused = false;
+
+  /// Called by every select*(value) method that can represent either a
+  /// real pick or an explicit clear (value == null): pauses on a clear,
+  /// resumes on any real pick — including a pick for a *different* field
+  /// than the one that was cleared, which is exactly "the user made a new
+  /// choice, normal flow can continue."
+  void _notePick(Object? value) {
+    cascadePaused = value == null;
+  }
   int _modelRequest = 0;
   int _profileRequest = 0;
   Timer? _makeSearchDebounce;
@@ -191,6 +212,7 @@ final class ListingFormController extends ChangeNotifier {
   }
 
   Future<void> selectColor(ListingCatalogOption? color) async {
+    _notePick(color);
     draft = draft.copyWith(
       contact: draft.contact.copyWith(
         colorId: color?.id,
@@ -218,6 +240,7 @@ final class ListingFormController extends ChangeNotifier {
   }
 
   Future<void> selectMarket(ListingCatalogOption? market) async {
+    _notePick(market);
     draft = draft.copyWith(
       disclosure: draft.disclosure.copyWith(
         marketId: market?.id,
@@ -425,6 +448,7 @@ final class ListingFormController extends ChangeNotifier {
   ) => values;
 
   Future<void> selectMake(ListingCatalogOption? make) async {
+    _notePick(make);
     _modelRequest++;
     _profileRequest++;
     models = const [];
@@ -471,6 +495,7 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> selectModel(ListingCatalogOption? model) async {
     if (model != null && !_contains(models, model.id)) return;
+    _notePick(model);
     _profileRequest++;
     profile = const ListingVehicleProfile();
     draft = draft.selectModel(model);
@@ -481,6 +506,7 @@ final class ListingFormController extends ChangeNotifier {
 
   Future<void> selectYear(int? year) async {
     if (year != null && (year < minimumYear || year > maximumYear)) return;
+    _notePick(year);
     draft = draft.copyWith(
       year: year,
       clearYear: year == null,
@@ -493,22 +519,33 @@ final class ListingFormController extends ChangeNotifier {
     if (draft.modelId != null) await _loadProfile();
   }
 
-  Future<void> selectGeneration(ListingCatalogOption? value) =>
-      _selectVehicle(draft.vehicle.selectGeneration(value));
+  Future<void> selectGeneration(ListingCatalogOption? value) {
+    _notePick(value);
+    return _selectVehicle(draft.vehicle.selectGeneration(value));
+  }
 
-  Future<void> selectCategory(ListingCatalogOption? value) =>
-      _selectVehicle(draft.vehicle.selectCategory(value));
+  Future<void> selectCategory(ListingCatalogOption? value) {
+    _notePick(value);
+    return _selectVehicle(draft.vehicle.selectCategory(value));
+  }
 
-  Future<void> selectFuelType(ListingCatalogOption? value) =>
-      _selectVehicle(draft.vehicle.selectFuelType(value));
+  Future<void> selectFuelType(ListingCatalogOption? value) {
+    _notePick(value);
+    return _selectVehicle(draft.vehicle.selectFuelType(value));
+  }
 
-  Future<void> selectGear(ListingCatalogOption? value) =>
-      _selectVehicle(draft.vehicle.selectGear(value));
+  Future<void> selectGear(ListingCatalogOption? value) {
+    _notePick(value);
+    return _selectVehicle(draft.vehicle.selectGear(value));
+  }
 
-  Future<void> selectTransmission(ListingCatalogOption? value) =>
-      _selectVehicle(draft.vehicle.selectTransmission(value));
+  Future<void> selectTransmission(ListingCatalogOption? value) {
+    _notePick(value);
+    return _selectVehicle(draft.vehicle.selectTransmission(value));
+  }
 
   Future<void> selectModification(ListingCatalogOption? value) async {
+    _notePick(value);
     draft = draft.copyWith(vehicle: draft.vehicle.selectModification(value));
     await _persistDraft();
     notifyListeners();
@@ -519,6 +556,7 @@ final class ListingFormController extends ChangeNotifier {
   /// id-cascade fields above), since seat count doesn't narrow any other
   /// field the way fuel type/gear/transmission do.
   Future<void> selectSeats(ListingCatalogOption? value) async {
+    _notePick(value);
     draft = draft.copyWith(vehicle: draft.vehicle.selectSeats(value));
     await _persistDraft();
     notifyListeners();
@@ -644,7 +682,36 @@ final class ListingFormController extends ChangeNotifier {
     _scheduleNextVehicleOption();
   }
 
+  // A stage whose own pick doesn't need a fresh profile fetch (modification,
+  // seats) used to hand off to the next auto-select immediately — with
+  // nothing else in between, that reveal landed right on the heels of the
+  // one before it, well under the network round-trip that quietly paced
+  // every id-cascade stage (each of those re-fetches a filtered profile
+  // before scheduling its own next stage). The gap was real but incidental:
+  // once a step's own fetch happened to come back fast (a warm connection,
+  // a cheap narrowed query), that stage raced ahead of the ones around it
+  // too — reported live as transmission/modification/seats specifically
+  // flying by "too fast, not smooth like the earlier ones". Adding this
+  // fixed settle here, in the one place every stage funnels through
+  // regardless of whether it just fetched anything, makes the pacing a
+  // deliberate constant instead of an accident of network timing — for
+  // every stage alike, not just the ones that happened to skip a fetch.
+  // Scales with [autoSelectDelay] so tests that pass Duration.zero (or a
+  // few milliseconds) for it stay just as fast as before.
+  Duration get _stageRevealSettle => Duration(
+    milliseconds: (autoSelectDelay.inMilliseconds * 0.35).round(),
+  );
+
   void _scheduleNextVehicleOption() {
+    unawaited(
+      Future<void>.delayed(_stageRevealSettle, () {
+        if (_disposed) return;
+        _dispatchNextVehicleOption();
+      }),
+    );
+  }
+
+  void _dispatchNextVehicleOption() {
     if (loadingProfile || failure != null || draft.year == null) return;
     final stages = [
       (profile.categories, () => draft.vehicle.categoryId, selectCategory),
@@ -843,7 +910,8 @@ final class ListingFormController extends ChangeNotifier {
     final expected = requestGuard?.call();
     unawaited(
       Future.delayed(autoSelectDelay, () {
-        if (_disposed || (canSelect != null && !canSelect())) return;
+        if (_disposed || cascadePaused) return;
+        if (canSelect != null && !canSelect()) return;
         if (requestGuard != null && requestGuard() != expected) return;
         if (currentId() != null) return;
         select(option);

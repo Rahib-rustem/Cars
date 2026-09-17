@@ -132,6 +132,19 @@ final class ListingVehicleSelection {
   // value, or nothing). A modification with no structured spec data at
   // all (id/name only) leaves all four fields untouched, same as web
   // falling back to `form.<field>`.
+  //
+  // An explicit clear (value == null) is different from that "switched to
+  // a spec-less modification" case: there, keeping the old value is a
+  // reasonable fallback so the field isn't emptied out from under the
+  // user; here, the user just removed the very modification that engine
+  // size/horsepower/doors came from, so keeping them left mobile's
+  // free-entry engine/hp boxes (see ListingVehicleSection's
+  // modificationAnswered gate) rendering as an *editable input that
+  // already has a value in it* — reading as still-confirmed API data,
+  // when it's really an orphaned leftover with nothing backing it
+  // anymore. Seats is left alone: unlike these three, it has its own
+  // always-available picker the user can independently override (see
+  // selectSeats), so it isn't "orphaned" the same way.
   ListingVehicleSelection selectModification(ListingCatalogOption? value) =>
       ListingVehicleSelection(
         generationId: generationId,
@@ -146,13 +159,17 @@ final class ListingVehicleSelection {
         transmissionName: transmissionName,
         modificationId: value?.id,
         modificationName: value?.name,
-        engineSize: value?.engineCapacityLiters != null
-            ? formatLiters(value!.engineCapacityLiters!)
-            : engineSize,
-        horsepower: value?.powerHp != null
-            ? value!.powerHp.toString()
-            : horsepower,
-        doors: value?.doors != null ? value!.doors.toString() : doors,
+        engineSize: value == null
+            ? ''
+            : (value.engineCapacityLiters != null
+                  ? formatLiters(value.engineCapacityLiters!)
+                  : engineSize),
+        horsepower: value == null
+            ? ''
+            : (value.powerHp != null ? value.powerHp.toString() : horsepower),
+        doors: value == null
+            ? ''
+            : (value.doors != null ? value.doors.toString() : doors),
         seats: value?.seats != null ? value!.seats.toString() : seats,
       );
 

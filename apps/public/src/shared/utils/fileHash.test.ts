@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fileContentHash, isDuplicateImageHash } from './fileHash';
+import { fileContentHash, hasHashCollision, isDuplicateImageHash } from './fileHash';
 
 describe('fileContentHash', () => {
   it('returns the same hash for two files with identical content', async () => {
@@ -43,5 +43,30 @@ describe('isDuplicateImageHash', () => {
 
   it('does not flag anything when nothing has been picked yet', () => {
     expect(isDuplicateImageHash('abc', { logoHash: null, coverHashes: [] })).toBe(false);
+  });
+});
+
+describe('hasHashCollision', () => {
+  it('flags a hash already present in the tracked set — e.g. a listing '
+    + 'photo picked twice, with no separate logo slot to special-case', () => {
+    expect(hasHashCollision('abc', ['xyz', 'abc'])).toBe(true);
+  });
+
+  it('does not flag a genuinely new hash', () => {
+    expect(hasHashCollision('new-hash', ['xyz', 'abc'])).toBe(false);
+  });
+
+  it('does not flag anything against an empty set', () => {
+    expect(hasHashCollision('abc', [])).toBe(false);
+  });
+
+  it('works against a Map\'s .values() iterator directly — the exact shape '
+    + "Step3Media tracks a listing's currently-added photos in, keyed by url", () => {
+    const tracked = new Map([
+      ['blob:a', 'hash-a'],
+      ['blob:b', 'hash-b'],
+    ]);
+    expect(hasHashCollision('hash-b', tracked.values())).toBe(true);
+    expect(hasHashCollision('hash-c', tracked.values())).toBe(false);
   });
 });

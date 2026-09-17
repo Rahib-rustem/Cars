@@ -191,6 +191,31 @@ void main() {
       expect(controller.draft.vehicle.seats, '5');
       expect(find.text('Yerlərin sayı'), findsOneWidget);
       expect(find.text('5'), findsOneWidget);
+
+      // The user taps the modification's pill to clear it — live-reported
+      // bug: the manual engine/hp boxes reappeared (correct — there's no
+      // modification to carry the spec in its pill anymore) but pre-filled
+      // with the old modification's values, reading as an already-answered
+      // API value even though the box is now a plain editable input.
+      await tester.tap(find.text('xDrive40i'));
+      await tester.pumpAndSettle();
+
+      expect(controller.draft.vehicle.modificationId, isNull);
+      expect(controller.draft.vehicle.engineSize, isEmpty);
+      expect(controller.draft.vehicle.horsepower, isEmpty);
+      expect(controller.draft.vehicle.doors, isEmpty);
+      // Seats keeps its own value — it has an independent picker, unlike
+      // engine/hp/doors, which only ever came from the modification.
+      expect(controller.draft.vehicle.seats, '5');
+
+      final engineField = tester.widget<TextFormField>(
+        find.widgetWithText(TextFormField, 'Mühərrik (L)'),
+      );
+      final horsepowerField = tester.widget<TextFormField>(
+        find.widgetWithText(TextFormField, 'At gücü'),
+      );
+      expect(engineField.controller?.text ?? '', isEmpty);
+      expect(horsepowerField.controller?.text ?? '', isEmpty);
     },
   );
 

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { EMPTY_FORM, formToRequest, validateStep2, type ListingFormState } from './listingFormSchema';
+import {
+  classifyCascadePatch,
+  EMPTY_FORM,
+  formToRequest,
+  resetVehicleCascadeFields,
+  validateStep2,
+  type ListingFormState,
+} from './listingFormSchema';
 
 function readyPriceForm(overrides: Partial<ListingFormState> = {}): ListingFormState {
   return {
@@ -65,5 +72,64 @@ describe('formToRequest customs', () => {
     );
     expect(request.availableByOrder).toBe(false);
     expect(request.customsIncluded).toBeNull();
+  });
+});
+
+describe('classifyCascadePatch', () => {
+  it('is a pick when a tracked field is set to a real value', () => {
+    expect(classifyCascadePatch({ color: 'Ağ' })).toBe('pick');
+    expect(classifyCascadePatch({ fuelTypeId: 'petrol' })).toBe('pick');
+  });
+
+  it('is a clear when a tracked field is reset to empty and nothing else picks up', () => {
+    expect(classifyCascadePatch({ color: '' })).toBe('clear');
+    expect(classifyCascadePatch({ fuelTypeId: '', fuelType: '' })).toBe('clear');
+  });
+
+  it(
+    'is a pick when a real pick and its own downstream reset ride in the same ' +
+      'patch — every SelectedChip onClear and cascade picker clears fields ' +
+      'this way, so a pick must win even though other tracked keys in the ' +
+      'same call are being set to empty',
+    () => {
+      expect(
+        classifyCascadePatch({
+          fuelTypeId: 'diesel',
+          fuelType: 'DIESEL',
+          drivetrainId: '',
+          drivetrain: '',
+          transmissionId: '',
+          modificationId: '',
+          transmission: '',
+          engineSize: '',
+          horsepower: '',
+          color: '',
+        }),
+      ).toBe('pick');
+    },
+  );
+
+  it(
+    'is a clear when every tracked field in the patch (a whole-field clear ' +
+      'plus its resetVehicleCascadeFields() downstream reset) is empty',
+    () => {
+      expect(
+        classifyCascadePatch({
+          bodyType: '',
+          bodyTypeId: '',
+          generationId: '',
+          generationName: '',
+          color: '',
+          marketId: '',
+          marketName: '',
+          extras: [],
+          ...resetVehicleCascadeFields(),
+        }),
+      ).toBe('clear');
+    },
+  );
+
+  it('is null when the patch touches no cascade-relevant field', () => {
+    expect(classifyCascadePatch({ price: '25000', mileage: '12000' })).toBeNull();
   });
 });

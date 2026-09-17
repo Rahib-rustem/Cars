@@ -16,6 +16,11 @@ interface Params {
   yearOptions: number[];
   bodyCategories: VehicleOption[];
   hasCascade: boolean;
+  /** Freezes auto-select while true (see CreateListingView's cascadePaused) —
+   * read at fire time, not schedule time, so pausing after a timer was
+   * already scheduled still cancels its effect, and resuming lets the very
+   * next tick apply normally without needing its own field change. */
+  paused?: boolean;
   onChange: (patch: Partial<ListingFormState>) => void;
 }
 
@@ -30,17 +35,21 @@ export function useAutoSelectSingleOption({
   yearOptions,
   bodyCategories,
   hasCascade,
+  paused = false,
   onChange,
 }: Params) {
   const onChangeRef = useRef(onChange);
   const formRef = useRef(form);
+  const pausedRef = useRef(paused);
   onChangeRef.current = onChange;
   formRef.current = form;
+  pausedRef.current = paused;
 
   useEffect(() => {
     if (!formRef.current.modelId) return;
 
     const timer = window.setTimeout(() => {
+      if (pausedRef.current) return;
       const patch = nextSingleAutoSelect({
         form: formRef.current,
         profile,

@@ -211,7 +211,14 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     // screen looking mostly blank below it; pinning it near the bottom
     // instead keeps all of that visible above it, which is what "scroll
     // all the way down to what's been filled in" actually looks like.
-    if (draft.year != null) {
+    // Skipped while the controller is paused (see
+    // ListingFormController.cascadePaused): a clear can change this
+    // signature (any of these fields going back to null is a fresh,
+    // never-seen id, same as answering a new one) — without this guard,
+    // clearing e.g. fuel type immediately scrolled the view further down
+    // again, as if the user had just answered a step, when they'd in fact
+    // just asked to undo one.
+    if (draft.year != null && !controller.cascadePaused) {
       _reveal(
         'details-${_vehicleSignature(draft.vehicle)}',
         _detailsBottomKey,
@@ -219,15 +226,74 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
       );
     }
     if (vehicleReady) _reveal('appearance', _appearanceKey);
-    if (appearanceReady) _reveal('extras', _extrasKey);
-    if (appearanceReady) _reveal('media', _mediaKey);
+    if (appearanceReady) {
+      // Color reveals several sections together. Schedule only the first
+      // section so a later media reveal cannot replace the market target.
+      if (controller.markets.isNotEmpty || controller.extras.isNotEmpty) {
+        _reveal('extras', _extrasKey);
+      } else {
+        _reveal('media', _mediaKey);
+      }
+    }
     if (mediaReady) _reveal('commercial', _commercialKey);
     if (commercialReady) _reveal('description', _descriptionKey);
     if (commercialReady) _reveal('contact', _contactKey);
     if (contactReady) _reveal('review', _reviewKey);
 
     return Scaffold(
-      appBar: AppBar(title: Text(_title(context))),
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(_title(context)),
+            if (!_isEdit)
+              Text(
+                context.l10n.listingFreeNote,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+          ],
+        ),
+        actions: [
+          if (!_isEdit)
+            PopupMenuButton<void>(
+              tooltip: context.l10n.listingInfoTitle,
+              icon: const Icon(Icons.info_outline),
+              position: PopupMenuPosition.under,
+              offset: const Offset(0, 4),
+              constraints: const BoxConstraints(maxWidth: 300),
+              color: Theme.of(context).colorScheme.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadii.md),
+                side: BorderSide(
+                  color: Theme.of(context).colorScheme.outlineVariant,
+                ),
+              ),
+              itemBuilder: (context) => [
+                PopupMenuItem<void>(
+                  enabled: false,
+                  child: DefaultTextStyle(
+                    style: Theme.of(context).textTheme.bodySmall!,
+                    child: Column(
+                      key: const ValueKey('listing-info-popover'),
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          context.l10n.listingInfoTitle,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(context.l10n.listingInfoDescription),
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(context.l10n.listingLimitsNote),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -236,9 +302,15 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
             ),
             child: ListView(
               controller: _scrollController,
-              padding: const EdgeInsets.all(AppSpacing.lg),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.sm,
+                AppSpacing.lg,
+                AppSpacing.lg,
+              ),
               children: [
                 ListingVehicleSection(
+                  showIntroduction: false,
                   controller: controller,
                   modelKey: _modelKey,
                   detailsKey: _detailsKey,

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button, cn } from '@/design-system';
-import { HeartIcon } from '@cars/ui/icons';
+import { BookmarkIcon } from '@cars/ui/icons';
 import { useToast } from '@cars/ui/overlays';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -14,9 +14,12 @@ interface FavoriteButtonProps {
   className?: string;
   onChanged?: (favorited: boolean) => void;
   /**
-   * `overlay`: for sitting directly on a photo (listing card thumbnail) — no
-   * background/border, plain white icon (red when favorited) with a single
-   * soft shadow for legibility against any photo, instead of a boxed button.
+   * `overlay`: white circular chip (border/bg-white/90/shadow) for sitting directly on a
+   * photo — same treatment as ShareListingButton's own `overlay` variant, since the two
+   * sit side by side there (listing-detail gallery).
+   * `default`: plain icon, no chip/circle around it — for sitting in a text
+   * area on a plain white background (listing-detail header, card footer),
+   * where a bordered white-on-white circle would just read as visual noise.
    */
   variant?: 'default' | 'overlay';
 }
@@ -36,10 +39,25 @@ export function FavoriteButton({
   const favorited = loaded && isFavorited(carId);
   const overlay = variant === 'overlay';
   const iconSize = size === 'sm' ? 12 : 16;
-  const btnSize = size === 'sm' ? 'h-6 w-6' : 'h-8 w-8';
-  /** Visual size stays compact for dense card grids, but the tappable area is expanded
-   * to Google/Lighthouse's ~44px minimum via an invisible pseudo-element rather than
-   * growing the box itself — see docs/SEO_TODO.md's mobile tap-target audit. */
+  /** `default` hugs the box tightly to the icon (a couple px of padding) so the icon itself
+   * can sit right at a corner without a visibly oversized, mostly-empty circle around it —
+   * `overlay` keeps a bigger box (legibility/consistency sitting on a photo). The tappable
+   * area is still expanded to Google/Lighthouse's ~44px minimum via an invisible
+   * pseudo-element regardless of this visual box size — see docs/SEO_TODO.md.
+   *
+   * Every size below repeats itself with an sm: prefix — the underlying Button's
+   * size="icon" sets h-11 w-11 sm:h-10 sm:w-10, and tailwind-merge only cancels a class
+   * sharing the exact same responsive prefix (see Button.tsx's own comment on this), so an
+   * unprefixed override alone leaves sm:h-10/w-10 in effect from 640px up, ballooning the
+   * box back to 40px there while it stays correctly sized below that — which is exactly
+   * why this looked fine on mobile but had a big gap on desktop. */
+  const btnSize = overlay
+    ? size === 'sm'
+      ? 'h-6 w-6 sm:h-6 sm:w-6'
+      : 'h-8 w-8 sm:h-8 sm:w-8'
+    : size === 'sm'
+      ? 'h-4 w-4 sm:h-4 sm:w-4'
+      : 'h-5 w-5 sm:h-5 sm:w-5';
   const tapAreaExpand = size === 'sm' ? 'before:-inset-2.5' : 'before:-inset-1.5';
 
   async function handleClick(e: React.MouseEvent) {
@@ -84,27 +102,23 @@ export function FavoriteButton({
         "before:absolute before:content-['']",
         tapAreaExpand,
         overlay
-          ? 'border-transparent bg-transparent shadow-none backdrop-blur-none hover:bg-black/10'
-          : cn(
-              'border bg-white/90 shadow-sm backdrop-blur-sm hover:bg-white',
-              favorited ? 'border-red-200' : 'border-gray-200',
-            ),
+          ? 'border border-gray-200 bg-white/90 shadow-sm backdrop-blur-sm hover:bg-white'
+          // No hover/active background — just cursor:pointer (default on <button>). Must
+          // explicitly override hover:bg-gray-100/active:bg-gray-200 from the underlying
+          // Button's own variant="ghost" styles (packages/ui/Button.tsx) — omitting a
+          // hover class here doesn't remove ghost's, it just leaves it in effect.
+          : 'border-transparent bg-transparent shadow-none hover:bg-transparent active:bg-transparent',
         btnSize,
         className,
       )}
     >
-      <HeartIcon
+      {/* Save (bookmark), not like (heart) — a primary-tinted fill once saved (both variants),
+       * same as ShareIcon's own gray-600 glyph on its matching white chip. */}
+      <BookmarkIcon
         size={iconSize}
         className={cn(
           favorited && 'fill-current',
-          overlay
-            ? cn(
-                favorited ? 'text-red-500' : 'text-white',
-                '[filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.5))]',
-              )
-            : favorited
-              ? 'text-red-500'
-              : 'text-gray-500 hover:text-red-500',
+          favorited ? 'text-primary-600' : overlay ? 'text-gray-600' : 'text-gray-500',
         )}
       />
     </Button>

@@ -249,7 +249,7 @@ void main() {
       expect(find.text('Ön panel'), findsOneWidget);
       expect(
         find.text(
-          'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və maşına aid '
+          'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və avtomobilə aid '
           'olmayan şəkillər.',
         ),
         findsOneWidget,
