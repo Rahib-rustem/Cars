@@ -233,16 +233,14 @@ public class OtpService {
         return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 2);
     }
 
-    /** WhatsApp first (no linking step needed — see WhatsAppService; before a real OTP template
-     * is approved, this only lands inside a 24h session the recipient opened by messaging the
-     * business number first — WhatsAppService#sendOtpCode falls back to that automatically),
-     * then Telegram if this phone has linked a chat, SMS otherwise — see docs/TELEGRAM.md. Each
-     * channel's failure falls through to the next rather than failing the whole request; only a
-     * fully unavailable SMS channel throws. */
+    /** Telegram first if this phone has linked a chat (see docs/TELEGRAM.md), then WhatsApp (no
+     * linking step needed — see WhatsAppService; before a real OTP template is approved, this
+     * only lands inside a 24h session the recipient opened by messaging the business number
+     * first — WhatsAppService#sendOtpCode falls back to that automatically, so in practice it
+     * almost never succeeds for a real user yet), SMS otherwise. Each channel's failure falls
+     * through to the next rather than failing the whole request; only a fully unavailable SMS
+     * channel throws. */
     private void sendCode(String phone, String code) {
-        if (whatsAppService.isEnabled() && whatsAppService.sendOtpCode(phone, code)) {
-            return;
-        }
         String chatId = userRepository.findByPhone(phone)
                 .map(User::getTelegramChatId)
                 .orElse(null);
@@ -251,7 +249,10 @@ public class OtpService {
             if (telegramService.sendMessage(chatId, text)) {
                 return;
             }
-            log.warn("Telegram OTP send failed for {}, falling back to SMS", maskPhone(phone));
+            log.warn("Telegram OTP send failed for {}, trying WhatsApp/SMS", maskPhone(phone));
+        }
+        if (whatsAppService.isEnabled() && whatsAppService.sendOtpCode(phone, code)) {
+            return;
         }
         sendSms(phone, code);
     }
