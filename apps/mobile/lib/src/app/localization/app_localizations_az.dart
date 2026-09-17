@@ -416,7 +416,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Salon axtar';
 
   @override
-  String get autoServicesTitle => 'Avto xidmətlər';
+  String get autoServicesTitle => 'Salonlar';
 
   @override
   String get autoServicesBannerTitle => 'Avtosalonunuzu Avtoline-da açın';
@@ -427,21 +427,6 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get autoServicesCreatePage => 'Avtosalon yarat';
-
-  @override
-  String get autoServicesBannerSoon => 'Mağaza, servis və icarə — tezliklə';
-
-  @override
-  String get autoServicesComingSoon => 'tezliklə';
-
-  @override
-  String get autoServicesTabStore => 'Mağaza';
-
-  @override
-  String get autoServicesTabService => 'Servis';
-
-  @override
-  String get autoServicesTabRental => 'İcarə';
 
   @override
   String get dealerDirectoryEmptyTitle => 'Salon tapılmadı';
@@ -1341,6 +1326,20 @@ class AppLocalizationsAz extends AppLocalizations {
       'Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.';
 
   @override
+  String get listingFreeNote => 'Elan yerləşdirmək pulsuzdur';
+
+  @override
+  String get listingInfoTitle => 'Elan yerləşdirmə haqqında';
+
+  @override
+  String get listingLimitsNote =>
+      'Limitlər: saatda 5, gündə 10 yeni elan; eyni anda ən çox 5 gözləmədə.';
+
+  @override
+  String get listingInfoDescription =>
+      'Məlumatları doldurun, şəkilləri yükləyin və elanı yoxlayın. Komissiya yoxdur.';
+
+  @override
   String get listingCreateTitle => 'Elan yerləşdir';
 
   @override
@@ -1556,7 +1555,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingMediaPhotoWarning =>
-      'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və maşına aid olmayan şəkillər.';
+      'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və avtomobilə aid olmayan şəkillər.';
 
   @override
   String get listingMediaPhotoLimits => 'Minimum 3 şəkil, maksimum 25 şəkil.';

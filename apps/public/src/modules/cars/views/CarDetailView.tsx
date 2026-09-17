@@ -22,7 +22,7 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { AlertIcon, CarIcon } from '@cars/ui/icons';
+import { AlertIcon, CarIcon, EyeIcon } from '@cars/ui/icons';
 import { OrderListingGalleryBadge } from '@cars/ui/listing-badges';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
@@ -34,7 +34,7 @@ import { OwnListingBumpCard } from '../components/OwnListingBumpCard';
 import { CarDescriptionSection } from '../components/CarDescriptionSection';
 import { SimilarListings } from '../components/SimilarListings';
 import { CarPhotoGallery, type CarPhotoGalleryItem } from '../components/CarPhotoGallery';
-import { GalleryMetaOverlay, ListingMetaRow } from '../components/GalleryMetaOverlay';
+import { ListingMetaRow } from '../components/GalleryMetaOverlay';
 import { ListingDetailActions } from '../components/ListingDetailActions';
 import { ListingIdChip } from '../components/ListingIdChip';
 import { ListingPriceDisplay } from '../components/ListingPriceDisplay';
@@ -153,6 +153,17 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
         ? t('badge.credit')
         : null,
   ].filter(Boolean) as string[];
+
+  // Whether the price card has anything to show on mobile besides the
+  // (desktop-only) price+actions row and the (now-hidden-on-mobile)
+  // ContactSellerSection identity block — if none of these apply, the card
+  // would otherwise render as an empty bordered box between the header's
+  // meta line and the specs section below. ListingDetailBadges renders
+  // nothing on the detail page except a VIN-verified badge (every other
+  // flag it's given is forced off — see that component) — vinVerified is
+  // the one real signal from it worth checking here.
+  const hasMobileCardContent =
+    isSold || Boolean(car.vinVerified) || car.forParts || sideHighlights.length > 0;
 
   const engineSummary = [
     car.engineSize ? `${car.engineSize / 1000} L` : null,
@@ -283,7 +294,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                       ) : null
                     }
                   />
-                  <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
                   <GalleryActionsOverlay
                     carId={car.id}
                     shareSlug={canonicalSlug}
@@ -305,7 +315,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                       <OrderListingGalleryBadge label={t('badge.order')} />
                     </div>
                   )}
-                  <GalleryMetaOverlay viewCount={car.viewCount} postedAt={postedWhen} />
                   <GalleryActionsOverlay
                     carId={car.id}
                     shareSlug={canonicalSlug}
@@ -346,6 +355,27 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   className="shrink-0"
                 />
               </div>
+              {/* View count + posted date + report, all on one line, right under
+                  the title — as high on the page as it can go, not buried in the
+                  price card below (which pushed it down under badges/highlights
+                  and gave it its own bordered box, reading as its own leftover
+                  section). No divider/section padding here on purpose: it's a
+                  continuation of the header, not a separate block. */}
+              {(car.viewCount != null || postedWhen) && (
+                <div className="mt-1 flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-1 text-xs text-gray-500">
+                    {car.viewCount != null && (
+                      <span className="flex shrink-0 items-center gap-1">
+                        <EyeIcon size={15} className="shrink-0" />
+                        {car.viewCount}
+                      </span>
+                    )}
+                    {car.viewCount != null && postedWhen && <span aria-hidden>·</span>}
+                    {postedWhen && <span className="truncate">{postedWhen}</span>}
+                  </div>
+                  <ListingDetailActions carId={car.id} />
+                </div>
+              )}
             </header>
           </div>
 
@@ -354,7 +384,17 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               info right below the photos instead of at the very bottom of the page. On
               desktop it takes the 3rd column and spans both content rows. */}
           <aside className="space-y-2.5 overflow-visible lg:col-span-3 lg:row-span-2 lg:sticky lg:top-3 lg:space-y-4 lg:self-start">
-            <div className="rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-card sm:p-6">
+            {/* The boxed-card look (border/background/padding) only appears on
+                mobile when there's actually something to show inside it —
+                otherwise, for the common case (private seller, no VIN badge,
+                no accident, no barter/credit highlight), this rendered as an
+                empty bordered pill between the header and the specs section.
+                Desktop always gets the box: the price+actions row above is
+                desktop-only and always has content. */}
+            <div className={hasMobileCardContent
+              ? 'rounded-xl border border-gray-100 bg-white px-3.5 py-2.5 shadow-card sm:p-6'
+              : 'lg:rounded-xl lg:border lg:border-gray-100 lg:bg-white lg:p-6 lg:shadow-card'
+            }>
               {/* Desktop: price + secondary actions ride the top of the card. On mobile the
                   price is on the title row above and "report" drops to the card footer. */}
               <div className="hidden items-center justify-between gap-3 lg:flex">
@@ -379,7 +419,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </div>
 
               {/* forParts alert — orthogonal to where view-count/posted-date live
-                  (gallery overlay), so it shows the same way everywhere. */}
+                  (the mobile title's own meta line, or ListingMetaRow's photo
+                  overlay on desktop), so it shows the same way everywhere. */}
               {car.forParts && (
                 <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:mt-3">
                   <p className="flex items-center gap-1 text-xs font-medium text-red-600">
@@ -420,12 +461,6 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   embedded
                 />
               )}
-
-              {/* Mobile: the secondary "report" action lives at the foot of the card
-                  (on desktop it sits next to the price up top). */}
-              <div className="mt-3 flex justify-end lg:hidden">
-                <ListingDetailActions carId={car.id} />
-              </div>
             </div>
 
             {salonDealer && (

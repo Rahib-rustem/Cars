@@ -18,6 +18,7 @@ import {
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { resolveMediaUploadErrorMessage, uploadFileViaPresign, useMediaUpload } from '@/shared/hooks/useMediaUpload';
+import { fileContentHash, hasHashCollision } from '@/shared/utils/fileHash';
 import type { ListingFormState } from './listingFormSchema';
 
 interface Props {
@@ -59,6 +60,15 @@ export function Step3Media({
   const [uploadingUrls, setUploadingUrls] = useState<string[]>([]);
   const imageUrlsRef = useRef(form.imageUrls);
   imageUrlsRef.current = form.imageUrls;
+  // Content hashes of whatever's currently in imageUrlsRef, keyed by that
+  // same url (blob while it's still uploading, swapped to the remote URL
+  // once it lands) — mirrors BusinessApplicationView/SalonVerificationView's
+  // logo/cover dedup, generalised to a flat list of equivalent photos
+  // instead of a fixed logo+covers shape. A remote URL differs per upload
+  // even for identical bytes, so the same photo picked twice (or re-picked
+  // after being removed and re-added under a new blob) has to be caught by
+  // hashing the file itself, before it ever uploads.
+  const imageHashesRef = useRef<Map<string, string>>(new Map());
 
   const { uploading, progress, error, uploadVideo, clearError, setError } = useMediaUpload(
     (err) => resolveMediaUploadErrorMessage(err, t('listing.media.uploadFailed'), t),
@@ -138,6 +148,7 @@ export function Step3Media({
     onChange({ imageUrls: next });
     URL.revokeObjectURL(blob);
     setUploadingUrls((prev) => prev.filter((u) => u !== blob));
+    imageHashesRef.current.delete(blob);
   }
 
   function clearTileLoader(url: string) {
@@ -177,6 +188,20 @@ export function Step3Media({
         continue;
       }
 
+      // Caught on the file's own bytes, before it ever uploads — the
+      // remote URL two uploads of the same photo get back differ, so
+      // comparing URLs afterward wouldn't catch this. Reserved under this
+      // file's own blob immediately (not just after a successful upload)
+      // so two identical files picked in the very same batch also collide
+      // against each other, not just against photos already on the form.
+      const hash = await fileContentHash(file);
+      if (hasHashCollision(hash, imageHashesRef.current.values())) {
+        removeBlobFromForm(blob);
+        setError(t('listing.media.imageDuplicate'));
+        continue;
+      }
+      imageHashesRef.current.set(blob, hash);
+
       if (!isAuthenticated) {
         acceptedGuestFiles.push(file);
         await waitAtLeast(startedAt, MIN_TILE_LOADER_MS);
@@ -188,6 +213,8 @@ export function Step3Media({
         const remote = await uploadFileViaPresign(file, 'IMAGE');
         const replaced = imageUrlsRef.current.map((u) => (u === blob ? remote : u));
         imageUrlsRef.current = replaced;
+        imageHashesRef.current.delete(blob);
+        imageHashesRef.current.set(remote, hash);
         // Keep spinner on the same tile after blob → remote swap.
         flushSync(() => {
           onChange({ imageUrls: replaced });
@@ -234,6 +261,10 @@ export function Step3Media({
       const removed = form.imageUrls.filter((url) => !patch.imageUrls!.includes(url));
       removed.forEach((url) => {
         if (isBlobUrl(url)) URL.revokeObjectURL(url);
+        // Un-reserve its hash too — removing a photo (via the gallery's own
+        // delete action, not an upload failure) must let the same photo be
+        // re-added afterward instead of permanently reading as a duplicate.
+        imageHashesRef.current.delete(url);
       });
 
       if (!isAuthenticated && pendingImages.length > 0) {

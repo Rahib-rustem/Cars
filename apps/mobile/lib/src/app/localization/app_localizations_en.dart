@@ -416,7 +416,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Search dealers';
 
   @override
-  String get autoServicesTitle => 'Auto services';
+  String get autoServicesTitle => 'Showrooms';
 
   @override
   String get autoServicesBannerTitle => 'Open your showroom on Avtoline';
@@ -427,22 +427,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoServicesCreatePage => 'Create showroom';
-
-  @override
-  String get autoServicesBannerSoon =>
-      'Store, service and rental — coming soon';
-
-  @override
-  String get autoServicesComingSoon => 'coming soon';
-
-  @override
-  String get autoServicesTabStore => 'Parts store';
-
-  @override
-  String get autoServicesTabService => 'Service';
-
-  @override
-  String get autoServicesTabRental => 'Rental';
 
   @override
   String get dealerDirectoryEmptyTitle => 'No dealers found';
@@ -1347,6 +1331,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authLegalConsent =>
       'By continuing, you accept the Terms of use and acknowledge the Privacy policy.';
+
+  @override
+  String get listingFreeNote => 'Listing is free';
+
+  @override
+  String get listingInfoTitle => 'About posting an ad';
+
+  @override
+  String get listingLimitsNote =>
+      'Limits: 5 per hour, 10 per day; at most 5 pending review at once.';
+
+  @override
+  String get listingInfoDescription =>
+      'Fill in the details, upload photos and review your ad. There are no fees.';
 
   @override
   String get listingCreateTitle => 'Create listing';

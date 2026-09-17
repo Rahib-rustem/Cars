@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import { serverApiGet } from '@/shared/libs/api/server';
 import { DealerCard, DealerCardSkeleton } from '../components/DealerCard';
 import { AutoServicesBanner } from '../components/AutoServicesBanner';
-import { AutoServicesTabs } from '../components/AutoServicesTabs';
 import { Button, EmptyState, Input } from '@/design-system';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { PaginationNav } from '@/shared/components/PaginationNav';
@@ -131,10 +130,6 @@ export async function DealersListView({ searchParams }: Props) {
 
       <div className="mb-6">
         <AutoServicesBanner />
-      </div>
-
-      <div className="mb-6">
-        <AutoServicesTabs />
       </div>
 
       <Suspense fallback={<DealersGridSkeleton />}>

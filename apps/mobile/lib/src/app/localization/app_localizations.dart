@@ -895,7 +895,7 @@ abstract class AppLocalizations {
   /// No description provided for @autoServicesTitle.
   ///
   /// In az, this message translates to:
-  /// **'Avto xidmətlər'**
+  /// **'Salonlar'**
   String get autoServicesTitle;
 
   /// No description provided for @autoServicesBannerTitle.
@@ -915,36 +915,6 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Avtosalon yarat'**
   String get autoServicesCreatePage;
-
-  /// No description provided for @autoServicesBannerSoon.
-  ///
-  /// In az, this message translates to:
-  /// **'Mağaza, servis və icarə — tezliklə'**
-  String get autoServicesBannerSoon;
-
-  /// No description provided for @autoServicesComingSoon.
-  ///
-  /// In az, this message translates to:
-  /// **'tezliklə'**
-  String get autoServicesComingSoon;
-
-  /// No description provided for @autoServicesTabStore.
-  ///
-  /// In az, this message translates to:
-  /// **'Mağaza'**
-  String get autoServicesTabStore;
-
-  /// No description provided for @autoServicesTabService.
-  ///
-  /// In az, this message translates to:
-  /// **'Servis'**
-  String get autoServicesTabService;
-
-  /// No description provided for @autoServicesTabRental.
-  ///
-  /// In az, this message translates to:
-  /// **'İcarə'**
-  String get autoServicesTabRental;
 
   /// No description provided for @dealerDirectoryEmptyTitle.
   ///
@@ -2596,6 +2566,30 @@ abstract class AppLocalizations {
   /// **'Davam etməklə İstifadə şərtlərini qəbul etdiyinizi və Məxfilik siyasəti ilə tanış olduğunuzu təsdiqləyirsiniz.'**
   String get authLegalConsent;
 
+  /// No description provided for @listingFreeNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yerləşdirmək pulsuzdur'**
+  String get listingFreeNote;
+
+  /// No description provided for @listingInfoTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yerləşdirmə haqqında'**
+  String get listingInfoTitle;
+
+  /// No description provided for @listingLimitsNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Limitlər: saatda 5, gündə 10 yeni elan; eyni anda ən çox 5 gözləmədə.'**
+  String get listingLimitsNote;
+
+  /// No description provided for @listingInfoDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Məlumatları doldurun, şəkilləri yükləyin və elanı yoxlayın. Komissiya yoxdur.'**
+  String get listingInfoDescription;
+
   /// No description provided for @listingCreateTitle.
   ///
   /// In az, this message translates to:
@@ -3007,7 +3001,7 @@ abstract class AppLocalizations {
   /// No description provided for @listingMediaPhotoWarning.
   ///
   /// In az, this message translates to:
-  /// **'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və maşına aid olmayan şəkillər.'**
+  /// **'Qadağandır! Skrinşotlar, çərçivəli, bulanıq və avtomobilə aid olmayan şəkillər.'**
   String get listingMediaPhotoWarning;
 
   /// No description provided for @listingMediaPhotoLimits.

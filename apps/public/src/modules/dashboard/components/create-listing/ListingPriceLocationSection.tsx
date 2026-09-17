@@ -32,8 +32,8 @@ const ERROR_KEYS: Record<'price' | 'mileage' | 'location', TranslationKey> = {
 /**
  * Price, mileage, city, and listing badges (barter/credit/etc.) — deliberately rendered
  * *after* the photos step in CreateListingView, matching the step indicator's order
- * (Maşın → Şəkillər → Qiymət → Əlaqə → Yayımla). Split out of ListingDetailsForm, which
- * only covers the "Maşın" step now, so this can sit between Photos and Description in the
+ * (Avtomobil → Şəkillər → Qiymət → Əlaqə → Yayımla). Split out of ListingDetailsForm, which
+ * only covers the "Avtomobil" step now, so this can sit between Photos and Description in the
  * parent instead of always trailing the vehicle-details block.
  */
 export function ListingPriceLocationSection({ form, errors, onChange }: Props) {

@@ -417,7 +417,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dealerDirectorySearchHint => 'Поиск салонов';
 
   @override
-  String get autoServicesTitle => 'Автоуслуги';
+  String get autoServicesTitle => 'Автосалоны';
 
   @override
   String get autoServicesBannerTitle => 'Откройте автосалон на Avtoline';
@@ -428,21 +428,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get autoServicesCreatePage => 'Создать автосалон';
-
-  @override
-  String get autoServicesBannerSoon => 'Магазин, сервис и аренда — скоро';
-
-  @override
-  String get autoServicesComingSoon => 'скоро';
-
-  @override
-  String get autoServicesTabStore => 'Магазин';
-
-  @override
-  String get autoServicesTabService => 'Сервис';
-
-  @override
-  String get autoServicesTabRental => 'Аренда';
 
   @override
   String get dealerDirectoryEmptyTitle => 'Салоны не найдены';
@@ -1350,6 +1335,20 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get authLegalConsent =>
       'Продолжая, вы принимаете Условия использования и подтверждаете ознакомление с Политикой конфиденциальности.';
+
+  @override
+  String get listingFreeNote => 'Размещение объявления бесплатно';
+
+  @override
+  String get listingInfoTitle => 'О размещении объявления';
+
+  @override
+  String get listingLimitsNote =>
+      'Лимиты: 5 в час, 10 в сутки; одновременно на модерации — не более 5.';
+
+  @override
+  String get listingInfoDescription =>
+      'Заполните данные, загрузите фотографии и проверьте объявление. Комиссии нет.';
 
   @override
   String get listingCreateTitle => 'Разместить объявление';

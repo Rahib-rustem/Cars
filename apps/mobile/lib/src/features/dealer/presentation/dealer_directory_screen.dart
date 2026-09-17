@@ -230,110 +230,54 @@ class _DealerDirectoryScreenState extends ConsumerState<DealerDirectoryScreen> {
   );
 }
 
-/// tunel.az üslubunda banner + kateqoriya tab-ları. Yalnız "Avtosalon" aktivdir;
-/// qalanları "tezliklə". CTA → müraciət forması.
+/// "Open your showroom" banner. Used to also show a category tab strip
+/// (Avtosalon / Mağaza / Servis / İcarə, the latter three permanently
+/// "tezliklə") — dropped since this screen is specifically the Avtosalon
+/// directory now (see [DealerDirectoryScreen]'s own doc comment and the
+/// matching web rename), and a single-category page showing placeholder
+/// tabs for categories that don't exist yet was describing a roadmap, not
+/// what's actually here. A real multi-category hub, if built, gets its own
+/// screen instead of tabs bolted onto this one.
 class _AutoServicesHeader extends StatelessWidget {
   const _AutoServicesHeader();
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final tabs = [
-      (context.l10n.dealerDirectoryTitle, true),
-      (context.l10n.autoServicesTabStore, false),
-      (context.l10n.autoServicesTabService, false),
-      (context.l10n.autoServicesTabRental, false),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          decoration: BoxDecoration(
-            color: scheme.inverseSurface,
-            borderRadius: BorderRadius.circular(16),
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: scheme.inverseSurface,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.l10n.autoServicesBannerTitle,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: scheme.onInverseSurface,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l10n.autoServicesBannerTitle,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: scheme.onInverseSurface,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                context.l10n.autoServicesBannerDesc,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: scheme.onInverseSurface.withValues(alpha: 0.8),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                context.l10n.autoServicesBannerSoon,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: scheme.onInverseSurface.withValues(alpha: 0.55),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: FilledButton(
-                  onPressed: () =>
-                      const BusinessApplicationRoute().push<void>(context),
-                  child: Text(context.l10n.autoServicesCreatePage),
-                ),
-              ),
-            ],
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            context.l10n.autoServicesBannerDesc,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: scheme.onInverseSurface.withValues(alpha: 0.8),
+            ),
           ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              for (final (label, active) in tabs)
-                Padding(
-                  padding: const EdgeInsets.only(right: AppSpacing.md),
-                  child: Column(
-                    children: [
-                      Text(
-                        label,
-                        style: TextStyle(
-                          fontWeight: active
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                          color: active
-                              ? scheme.primary
-                              : scheme.onSurfaceVariant,
-                        ),
-                      ),
-                      if (!active)
-                        Text(
-                          context.l10n.autoServicesComingSoon,
-                          style: Theme.of(context).textTheme.labelSmall
-                              ?.copyWith(
-                                color: scheme.onSurfaceVariant.withValues(
-                                  alpha: 0.6,
-                                ),
-                              ),
-                        ),
-                      if (active)
-                        Container(
-                          margin: const EdgeInsets.only(top: 4),
-                          height: 2,
-                          width: 24,
-                          color: scheme.primary,
-                        ),
-                    ],
-                  ),
-                ),
-            ],
+          const SizedBox(height: AppSpacing.sm),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton(
+              onPressed: () =>
+                  const BusinessApplicationRoute().push<void>(context),
+              child: Text(context.l10n.autoServicesCreatePage),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

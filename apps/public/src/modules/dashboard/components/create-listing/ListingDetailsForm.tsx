@@ -1,5 +1,7 @@
 'use client';
 
+import { scrollToSection } from './scrollToListingSection';
+
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type {
   FuelType,
@@ -35,6 +37,10 @@ interface Props {
   errors: string[];
   /** Bumps on each failed submit so we re-scroll even if the same fields fail. */
   validationAttempt?: number;
+  /** See CreateListingView's cascadePaused: true from the moment the user
+   * clears a cascade field until they pick again — freezes auto-select and
+   * the reveal-scroll below so a clear never reads as "answering a step". */
+  cascadePaused?: boolean;
   onChange: (patch: Partial<ListingFormState>) => void;
 }
 
@@ -61,50 +67,7 @@ export function sectionDomId(id: SectionId): string {
   return `listing-section-${id}`;
 }
 
-let scrollTimer: number | undefined;
 
-/**
- * Scroll helpers.
- * Soft scroll skips when already in view (cascade chip flow).
- * Forced scroll centers the section under the sticky progress bar (validation).
- */
-function scrollToSection(
-  id: SectionId,
-  delayMs = 140,
-  options: { force?: boolean; align?: 'start' | 'center' } = {},
-) {
-  const { force = false, align = 'start' } = options;
-  if (scrollTimer !== undefined) window.clearTimeout(scrollTimer);
-  window.requestAnimationFrame(() => {
-    scrollTimer = window.setTimeout(() => {
-      const el = document.getElementById(sectionDomId(id));
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const header = 160; // sticky progress + page chrome
-      const viewH = window.innerHeight;
-
-      if (!force) {
-        const bottomPad = 32;
-        const comfortable =
-          rect.top >= header
-          && rect.bottom <= viewH - bottomPad
-          && rect.top < viewH * 0.55;
-        if (comfortable) return;
-        if (rect.top >= header && rect.top <= viewH * 0.65) return;
-      }
-
-      if (align === 'center' || force) {
-        const centerOffset = Math.max(header, (viewH - rect.height) / 2);
-        const top = rect.top + window.scrollY - centerOffset;
-        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-        return;
-      }
-
-      const top = rect.top + window.scrollY - header;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    }, delayMs);
-  });
-}
 
 const ERROR_TO_SECTION: Record<string, SectionId> = {
   make: 'make',
@@ -224,20 +187,21 @@ export function FormGroup({
   children,
   error,
 }: {
-  title: string;
+  title?: string;
   children: ReactNode;
   error?: string;
 }) {
   return (
     <div
+      data-listing-group
       className={cn(
         'overflow-hidden rounded-xl border bg-white shadow-sm',
         'border-gray-200',
       )}
     >
-      <div className="border-b border-gray-100 bg-gray-50 px-4 py-2.5 sm:px-5">
+      {title && <div className="border-b border-gray-100 bg-gray-50 px-4 py-2.5 sm:px-5">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-gray-500">{title}</h2>
-      </div>
+      </div>}
       <SmoothHeight>
         <div className="space-y-4 px-4 py-4 sm:px-5 sm:py-5">
           {children}
@@ -341,7 +305,7 @@ function SelectedChip({
 }
 
 /** Single-page vehicle + specs form — Summary + Active cascade through color. */
-export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChange }: Props) {
+export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascadePaused = false, onChange }: Props) {
   const { t } = useI18n();
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [baseProfile, setBaseProfile] = useState<VehicleModelProfile | null>(null);
@@ -432,6 +396,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
     yearOptions,
     bodyCategories,
     hasCascade,
+    paused: cascadePaused,
     onChange,
   });
 
@@ -506,6 +471,17 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
   }, [errors, hasCascade, validationAttempt]);
 
   useEffect(() => {
+    // A clear can move firstIncomplete backward (e.g. clearing fuel type
+    // makes it 'fuelType' again) exactly like answering a new step moves it
+    // forward — both are just "never seen this transition", so without this
+    // guard clearing a field scrolled the page right back down to it, as if
+    // the user had just answered a step they'd in fact just asked to undo.
+    // Still track the transition while paused, so resuming doesn't fire a
+    // stale scroll for a change that already happened during the pause.
+    if (cascadePaused) {
+      prevIncompleteRef.current = firstIncomplete;
+      return;
+    }
     if (!firstIncomplete) {
       const prev = prevIncompleteRef.current;
       prevIncompleteRef.current = null;
@@ -536,7 +512,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
       || firstIncomplete === 'transmission'
       || firstIncomplete === 'modification';
     scrollToSection(firstIncomplete, isCascadeStep ? 220 : 120);
-  }, [firstIncomplete, hasExtras]);
+  }, [firstIncomplete, hasExtras, cascadePaused]);
 
   useEffect(() => {
     const marketJustSelected = !prevMarketIdRef.current && Boolean(form.marketId);
@@ -580,7 +556,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, onChan
 
   return (
     <div className="space-y-5">
-      <FormGroup title={t('listing.create.step.vehicle')}>
+      <FormGroup>
         {(form.makeId || form.modelId || form.year) && (
           <SelectedChipRow>
             {form.makeId && form.make ? (
