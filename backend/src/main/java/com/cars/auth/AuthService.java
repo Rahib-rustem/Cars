@@ -230,17 +230,15 @@ public class AuthService {
     }
 
     /**
-     * WhatsApp first (no linking step needed), then Telegram (if linked + enabled), falls back
-     * to email — mirrors OTP delivery. Admin accounts are identified by email/password, not
-     * phone, so admin resets always go to email even if that admin's phone happens to be
-     * Telegram-linked (or has WhatsApp) from a buyer account.
+     * Telegram first (if linked + enabled), then WhatsApp (no linking step needed — before a
+     * real reset-link template is approved this only lands inside an active 24h session, so in
+     * practice it almost never succeeds for a real user yet), falls back to email — mirrors OTP
+     * delivery. Admin accounts are identified by email/password, not phone, so admin resets
+     * always go to email even if that admin's phone happens to be Telegram-linked (or has
+     * WhatsApp) from a buyer account.
      */
     private void sendResetLink(User user, String resetUrl, String clientApp) {
         boolean isAdminClient = "admin".equalsIgnoreCase(clientApp != null ? clientApp.trim() : "");
-        if (!isAdminClient && user.getPhone() != null && whatsAppService.isEnabled()
-                && whatsAppService.sendResetLink(user.getPhone(), resetUrl)) {
-            return;
-        }
         String chatId = isAdminClient ? null : user.getTelegramChatId();
         if (chatId != null && telegramService.isEnabled()) {
             String text = "Avtoline — Şifrə sıfırlama sorğusu.\n\n"
@@ -250,7 +248,11 @@ public class AuthService {
             if (telegramService.sendMessage(chatId, text)) {
                 return;
             }
-            log.warn("Telegram password-reset send failed for userId={}, falling back to email", user.getId());
+            log.warn("Telegram password-reset send failed for userId={}, trying WhatsApp/email", user.getId());
+        }
+        if (!isAdminClient && user.getPhone() != null && whatsAppService.isEnabled()
+                && whatsAppService.sendResetLink(user.getPhone(), resetUrl)) {
+            return;
         }
         emailService.sendPasswordResetEmail(user.getEmail(), resetUrl);
     }
