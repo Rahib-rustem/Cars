@@ -62,10 +62,12 @@ export const FloatingLabelSelect = React.forwardRef<HTMLSelectElement, FloatingL
           className={cn(
             // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
             'h-10 w-full appearance-none rounded-lg border bg-white py-0 pl-3 pr-9 text-base text-gray-900 sm:text-sm',
-            'transition-colors focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600/40',
+            'transition-colors focus:outline-none focus:ring-1',
             floated ? 'pt-2.5' : 'pt-0',
             !hasValue && 'text-transparent',
-            'border-gray-200',
+            error
+              ? 'border-red-300 focus:border-red-500 focus:ring-red-500/40'
+              : 'border-gray-200 focus:border-primary-600 focus:ring-primary-600/40',
             className,
           )}
           {...props}
