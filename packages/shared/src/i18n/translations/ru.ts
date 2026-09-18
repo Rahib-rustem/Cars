@@ -929,23 +929,23 @@ const ru: TranslationDictionary = {
   'account.noListings.title': 'Объявлений пока нет',
   'account.noListings.desc':  'Разместите первое объявление — это полностью бесплатно.',
 
-  'favorites.title':    'Избранное',
+  'favorites.title':    'Сохранённое',
   'favorites.subtitle': 'Сохранённые объявления',
   'favorites.subtitleLocal': 'Объявления, сохранённые на этом устройстве',
-  'favorites.guestHint': 'Войдите, чтобы синхронизировать избранное на всех устройствах.',
+  'favorites.guestHint': 'Войдите, чтобы синхронизировать сохранённое на всех устройствах.',
   'favorites.synced': '{{count}} объявл. перенесено в аккаунт',
   'favorites.add':      'Сохранить',
   'favorites.remove':   'Удалить из сохранённого',
   'favorites.added':    'Сохранено',
   'favorites.removed':  'Удалено из сохранённого',
-  'favorites.empty.title': 'Нет избранных объявлений',
-  'favorites.empty.desc':  'Сохраняйте понравившиеся объявления кнопкой с сердцем.',
+  'favorites.empty.title': 'Нет сохранённых объявлений',
+  'favorites.empty.desc':  'Сохраняйте понравившиеся объявления кнопкой закладки.',
 
   'share.listing': 'Поделиться',
   'share.copied':  'Ссылка скопирована',
   'share.failed':  'Не удалось поделиться',
 
-  'error.favorite.not_found':     'Избранное не найдено',
+  'error.favorite.not_found':     'Сохранённое не найдено',
   'error.favorite.limit_reached': 'Достигнут лимит сохранённого (макс. 50)',
   'error.listing_report.not_found': 'Жалоба не найдена',
 
