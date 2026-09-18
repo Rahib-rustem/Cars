@@ -77,24 +77,33 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   }, [isAuthenticated]);
 
   useEffect(() => {
-    if (isLoading) return;
-
     let cancelled = false;
 
-    async function load() {
-      setLoaded(false);
+    // Local favorites are always synchronously knowable — a guest's own device storage,
+    // not gated on anything server-side — so show them immediately on every pass,
+    // including while auth is still resolving (isLoading=true). Only the *server* path
+    // below actually needs to wait: AuthContext no longer has a server-cookie hint (see
+    // its own comment), so isLoading now briefly starts true for every visitor, guest or
+    // not — waiting on it here to render even local favorites used to show every card as
+    // unfavorited for a beat, then "pop" to correct once isLoading resolved (istifadəçi,
+    // 2026-09-18: "sanki iki dəfə load olur").
+    if (isLoading || !isAuthenticated) {
+      const localIds = localFavoritesStorage.getIds();
+      if (!cancelled) {
+        setIds(new Set(localIds));
+        setMode('local');
+        setLoaded(true);
+      }
+    }
+    if (isLoading) return;
 
+    async function load() {
       if (!isAuthenticated) {
         wasAuthenticatedRef.current = false;
-        const localIds = localFavoritesStorage.getIds();
-        if (!cancelled) {
-          setIds(new Set(localIds));
-          setMode('local');
-          setLoaded(true);
-        }
-        return;
+        return; // Local favorites already set above — nothing further to do for a guest.
       }
 
+      setLoaded(false);
       const justLoggedIn = !wasAuthenticatedRef.current;
       wasAuthenticatedRef.current = true;
 

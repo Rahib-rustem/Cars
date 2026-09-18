@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/notification_bell.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_controller.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
@@ -76,25 +79,30 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   Future<void> _clearFilters() =>
       _controller.applyFilter(const CatalogFilter());
 
-  // Reachable without being logged in — the form itself only asks for a
-  // phone number at final submit.
-  Future<void> _createListing() =>
-      const CreateListingRoute().push<void>(context);
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(automaticallyImplyLeading: false),
+      // No AppBar here — this is a root tab screen (no back button, no
+      // title to show), and an empty AppBar still reserves its full
+      // ~56px band of dead space above the content for nothing.
+      //
+      // No floating "+" button either — the bottom nav bar already has its
+      // own "Elan yerləşdir" tab for this, and stacking a second fixed
+      // plus icon on top of that one was pure duplication.
       body: SafeArea(child: _body()),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _createListing,
-        tooltip: context.l10n.listingCreateTitle,
-        child: const Icon(Icons.add),
-      ),
     );
   }
 
+  // Hugs its own content (not the sliver's full tight width) — a filter
+  // trigger doesn't need to span the whole screen width; stretched
+  // full-width it read as an oversized, wasteful control for what it does.
+  // No AppBar exists on this root tab screen (see build() above), so the
+  // notification bell rides along in this same row instead of paying for
+  // its own ~56px band.
   Widget _filterTriggerBar() {
+    final authed =
+        ref.watch(sessionControllerProvider).status ==
+        SessionStatus.authenticated;
     final count = catalogFilterChipDisplays(
       _controller.filter,
       context.l10n,
@@ -102,18 +110,31 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     final label = count > 0
         ? '${context.l10n.catalogFilter} ($count)'
         : context.l10n.catalogFilter;
+    // SafeArea (see build() below) already clears the status bar/notch —
+    // no extra top padding on top of that, and a thin bottom gap, so this
+    // row sits as high and as compact as it can (istifadəçi: "çox
+    // aşağıdırlar, maximum yuxarı qaldır", 2026-09-18).
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.md,
-        AppSpacing.xs,
+        0,
         AppSpacing.md,
-        AppSpacing.xs,
+        AppSpacing.xxs,
       ),
-      child: OutlinedButton.icon(
-        onPressed: _openFilters,
-        icon: const Icon(Icons.tune, size: 18),
-        label: Text(label),
-        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+      child: Row(
+        children: [
+          OutlinedButton.icon(
+            onPressed: _openFilters,
+            icon: const Icon(Icons.tune, size: 18),
+            label: Text(label),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size(0, 40),
+              visualDensity: VisualDensity.compact,
+            ),
+          ),
+          const Spacer(),
+          if (authed) const NotificationBell(),
+        ],
       ),
     );
   }

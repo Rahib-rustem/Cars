@@ -77,11 +77,6 @@ class CatalogListingCard extends ConsumerWidget {
                     ),
                     Positioned(
                       top: AppSpacing.xs,
-                      right: AppSpacing.xs,
-                      child: FavoriteButton(listingId: listing.id),
-                    ),
-                    Positioned(
-                      top: AppSpacing.xs,
                       left: AppSpacing.xs,
                       child: ListingCardBadges(
                         listing: listing,
@@ -101,45 +96,60 @@ class CatalogListingCard extends ConsumerWidget {
                   ],
                 ),
                 Expanded(
-                  child: Padding(
-                    padding: _contentPadding,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _priceBlock(context, config),
-                        const SizedBox(height: 2),
-                        Text(
-                          _titleLine(context),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            height: 1.35,
-                            color: AppColors.ink,
-                          ),
+                  child: Stack(
+                    children: [
+                      Padding(
+                        padding: _contentPadding,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _priceBlock(context, config),
+                            const SizedBox(height: 2),
+                            Text(
+                              _titleLine(context),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                height: 1.35,
+                                color: AppColors.ink,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _specLine(context),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                height: 1.35,
+                                color: AppColors.ink,
+                              ),
+                            ),
+                            const Spacer(),
+                            Text(
+                              _footerLine(context, config),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                height: 1.35,
+                                color: muted,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          _specLine(context),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            height: 1.35,
-                            color: AppColors.ink,
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          _footerLine(context, config),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            height: 1.35,
-                            color: muted,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                      // Below the photo, in the card's own white content area — not
+                      // overlaid on the image — matching web's CarCard.tsx. Box is
+                      // 26px around a 14px icon (6px hug each side); offsetting by
+                      // contentPadding minus that hug (10-6, 8-6) lands the icon
+                      // itself flush with the price row's own left/top edge, same
+                      // as the web version's right-2/top-1.5 math.
+                      Positioned(
+                        top: 2,
+                        right: 4,
+                        child: FavoriteButton(listingId: listing.id),
+                      ),
+                    ],
                   ),
                 ),
               ],

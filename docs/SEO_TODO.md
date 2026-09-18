@@ -63,22 +63,52 @@
 
 ---
 
+## ✅ 2026-09-18 mərhələsində edildi
+
+- **Root layout-un `AUTH_HINT_COOKIE` üçün `cookies()` çağırışı silindi** (`AuthContext.tsx`,
+  `app/layout.tsx`) — auth vəziyyəti indi client-side (`localStorage` + client-oxunan cookie)
+  həll olunur, server-tərəfli hint-ə ehtiyac qalmadı. Bax §🔴 yuxarıda, ətraflı.
+- **2 real bug tapılıb düzəldildi** bu dəyişikliyin yan-təsiri kimi: FavoritesContext-in
+  auth-bootstrap-ı gözləyərək qonaq üçün lazımsız gecikməsi, və `CarFiltersLazy`-nin
+  (`next/dynamic`) hər root-səviyyəli state yeniləməsində skeleton-a "sıçrayıb-düşməsi" —
+  ikincisi üçün kod-bölmə tam çıxarıldı.
+- **`getLocale()`/`headers()` üçün tam statik render araşdırıldı, bilərəkdən edilmədi** — miqyası
+  (~20 fayl, bütün `app/` strukturu) risk/fayda baxımından haqlı çıxarılmadı.
+- **TTFB-nin əsl kök səbəbi tapıldı: keşləmə deyil, Lambda/Amplify cold-start.** Mövcud fetch
+  keşi (`revalidate:60`+tag) real production build-də test edildi, düzgün işlədiyi təsdiqləndi
+  (2.3s→30-40ms). Mitiqasiya: EventBridge Scheduler + Lambda keep-warm ping (10 dəq-də bir),
+  tam pulsuz, AWS konsolunda quruldu — kod tərəfi yoxdur, bu sənəddə də əks olunmayıb (infra).
+
+---
+
 ## 🔴 Ən vacib
 
-- [ ] **TTFB (server response time) qeyri-sabitdir** (960ms–3.5san arası ölçüldü, real Lighthouse
-  testləri ilə). Kök səbəb: root layout-da `cookies()` çağırışı (`AUTH_HINT_COOKIE` oxunması +
-  `getLocale()`) bütün saytı dinamik render rejiminə salır (statik səhifələr belə keşlənmir).
-  **Qeyd (2026-08-19), 2026-08-07-dəki "PPR canary-only" iddiası yenidən yoxlanıldı və köhnəlmiş
-  çıxdı:** quraşdırılmış Next.js 15.5.20-nin öz bundle-ında (`node_modules/next/dist/server/lib/
-  experimental/ppr.js`) `experimental.ppr: 'incremental'` + route-səviyyəli
-  `export const experimental_ppr = true` mexanizmi canary-gate olmadan mövcuddur — bu, "hər
-  route-u özü seçir" modeli, qlobal `ppr: true` (hələ də experimental) ilə qarışdırılmamalıdır.
-  Rəsmi Next.js platform sənədinə görə "Origin-Only" PPR (statik shell + Suspense-də dinamik
-  hissə axını) **əlavə infrastruktur tələb etmir** — yalnız ən aqressiv variant (CDN-də shell
-  keşləmə) yeni infra/DNS tələb edir. Yəni "yeni infrastruktur lazımdır" maneəsi əvvəlki qədər
-  mütləq deyil. **Hələ tətbiq edilməyib** — bu, root layout-un render rejiminə toxunan, bütün
-  saytı əhatə edən arxitektur dəyişikliyidir, ona görə tətbiqdən əvvəl istifadəçi ilə konkret plan
-  (Suspense sərhədi haradan keçəcək, auth-hint flash riski) razılaşdırılmalıdır.
+- [x] **`AUTH_HINT_COOKIE` (auth-hint) hissəsi düzəldildi (2026-09-18).** Root layout-un
+  `cookies()` çağırışı (`AuthProvider`-ə server-tərəfli auth hint ötürmək üçün) tamamilə silindi
+  — bax `AuthContext.tsx` commit `b6c3cbc0`. Hər ziyarətçinin ilk render-i indi deterministikdir
+  (server və client eyni: "yoxlanılır" vəziyyəti), real vəziyyət `useLayoutEffect`-lə (brauzer
+  boyamazdan əvvəl) həll olunur. Yolüstü 2 real regressiya tapılıb düzəldildi: FavoritesContext-in
+  "iki dəfə yüklənməsi" və `CarFiltersLazy`-nin (`next/dynamic` code-splitting) skeleton-a
+  "sıçrayıb-düşməsi" (kod-bölmə tam çıxarıldı). Permanent regressiya testləri əlavə olundu
+  (`AuthContext.test.tsx`, `FavoritesContext.test.tsx`).
+
+- [ ] **`getLocale()`/`headers()` hissəsi HƏLƏ açıqdır.** Bu, ~20 fayldan çağırılan, bütün
+  səhifələrə yayılmış bir asılılıqdır (təkcə root layout deyil) — real statik render yalnız
+  `app/[locale]/...` route-seqment restrukturizasiyası ilə mümkündür, PPR-in "kiçik Suspense
+  adası" texnikası BURADA işləmir (dil bütün səhifənin özüdür, kiçik təcrid oluna bilən hissə
+  deyil). **Bilərəkdən edilmədi (2026-09-18)** — miqyası (bütün `app/` strukturunun köçürülməsi,
+  middleware-in tam yenidən yazılması) risk/fayda baxımından haqlı çıxarılmadı, xüsusilə aşağıdakı
+  tapıntıdan sonra.
+
+- [x] **Əsl kök səbəb tapıldı: Lambda/Amplify cold-start, KEŞLƏMƏ YOX (2026-09-18).** İzolə
+  edilmiş `git worktree`-də real production build + real OTP login ilə ölçüldü: mövcud fetch
+  keşi (`revalidate:60` + tag) **düzgün işləyir** (ilk sorğu 2.3s, sonrakılar 30-40ms — 60-80x
+  fərq). Backend özü sürətlidir (`/api/cars` 64-184ms). "Yavaşlıq" hər route-un serverdə İLK dəfə
+  yüklənməsinin (Lambda cold-start) birdəfəlik xərcidir — statik/dinamik render statusu ilə
+  əlaqəsi yoxdur (statik səhifə də eyni cold-start xərcini ödəyərdi). **Mitiqasiya**: EventBridge
+  Scheduler → hər 10 dəqiqədə Lambda (`avtoline-keepwarm`) `https://avtoline.az/`-ə ping göndərir,
+  serveri "isti" saxlayır. Tam pulsuz (AWS-in "always free" kvotasının ~0.4%-i). AWS konsolunda
+  quruldu, kod tərəfi yoxdur.
 
 ---
 

@@ -24,6 +24,7 @@ class FavoritesListScreen extends ConsumerStatefulWidget {
 class _FavoritesListScreenState extends ConsumerState<FavoritesListScreen> {
   late final FavoritesListController _controller;
   final _scrollController = ScrollController();
+  SessionStatus? _lastKnownStatus;
 
   static const _loadMoreThreshold = 600.0;
 
@@ -33,7 +34,11 @@ class _FavoritesListScreenState extends ConsumerState<FavoritesListScreen> {
     _controller = FavoritesListController(ref.read(favoritesRepositoryProvider))
       ..addListener(_refresh);
     _scrollController.addListener(_maybeLoadMore);
-    Future<void>.microtask(_controller.load);
+    // No load call here — build() below handles both "already signed in
+    // when this screen first mounts" and "signs in later via the
+    // SignInRequiredView gate" the same way, via the _lastKnownStatus
+    // transition check (starts null, so the very first build already
+    // counts as a transition if already authenticated).
   }
 
   @override
@@ -61,9 +66,31 @@ class _FavoritesListScreenState extends ConsumerState<FavoritesListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final authenticated =
-        ref.watch(sessionControllerProvider).status ==
-        SessionStatus.authenticated;
+    // Signing in via the SignInRequiredView gate below doesn't recreate this
+    // screen/controller — without this, the pre-login load's failure (or the
+    // fact nothing ever loaded) just sat there after the session flipped to
+    // authenticated, so the grid stayed on its error/retry state until the
+    // user noticed and tapped Retry themselves.
+    //
+    // NOT ref.listen(sessionControllerProvider, (previous, next) => ...):
+    // sessionControllerProvider is a ChangeNotifierProvider, so Riverpod
+    // hands that callback the *same* SessionController instance as both
+    // `previous` and `next` (it mutates in place — notifyListeners() doesn't
+    // create a new object) — previous.status and next.status always read
+    // identically, so a `previous != authenticated && next == authenticated`
+    // check can never fire (confirmed with a debug print: identical=true).
+    // .select() below does real value-equality diffing (SessionStatus is an
+    // enum), so comparing against a manually-tracked last-seen status is
+    // what actually detects the transition.
+    final status = ref.watch(
+      sessionControllerProvider.select((session) => session.status),
+    );
+    if (_lastKnownStatus != SessionStatus.authenticated &&
+        status == SessionStatus.authenticated) {
+      Future<void>.microtask(_controller.load);
+    }
+    _lastKnownStatus = status;
+    final authenticated = status == SessionStatus.authenticated;
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.favoritesTitle)),
       body: authenticated
@@ -100,7 +127,7 @@ class _FavoritesListScreenState extends ConsumerState<FavoritesListScreen> {
         const [];
     if (items.isEmpty) {
       return CatalogMessage(
-        icon: Icons.favorite_border,
+        icon: Icons.bookmark_border,
         title: context.l10n.favoritesEmptyTitle,
         description: context.l10n.favoritesEmptyDescription,
         actionLabel: context.l10n.favoritesBrowseCatalog,

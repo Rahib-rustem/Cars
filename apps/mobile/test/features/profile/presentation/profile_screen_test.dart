@@ -13,9 +13,12 @@ import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.da
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/notifications/application/push_lifecycle_coordinator.dart';
 import 'package:avtoline_mobile/src/features/notifications/data/push_messaging_gateway.dart';
+import 'package:avtoline_mobile/src/features/notifications/domain/notifications_page.dart';
+import 'package:avtoline_mobile/src/features/notifications/domain/notifications_repository.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/push_device_repository.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/push_permission.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_providers.dart';
 import 'package:avtoline_mobile/src/features/profile/domain/account_profile.dart';
 import 'package:avtoline_mobile/src/features/profile/domain/profile_repository.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
@@ -56,6 +59,9 @@ void main() {
         overrides: [
           sessionControllerProvider.overrideWith((ref) => session),
           pushLifecycleCoordinatorProvider.overrideWith((ref) => coordinator),
+          notificationsRepositoryProvider.overrideWithValue(
+            const _FakeNotificationsRepository(),
+          ),
           profileControllerProvider.overrideWith(
             (ref) =>
                 ProfileController(_FakeProfileRepository(profile: profile))
@@ -179,6 +185,9 @@ void main() {
               devices: _Devices(),
               locale: () => 'az',
             ),
+          ),
+          notificationsRepositoryProvider.overrideWithValue(
+            const _FakeNotificationsRepository(),
           ),
           profileControllerProvider.overrideWith(
             (ref) =>
@@ -343,4 +352,31 @@ final class _Devices implements PushDeviceRepository {
     revoked = true;
     return const Success(null);
   }
+}
+
+final class _FakeNotificationsRepository implements NotificationsRepository {
+  const _FakeNotificationsRepository();
+
+  @override
+  Future<Result<NotificationsPage>> getNotifications({
+    int page = 0,
+    int size = 20,
+  }) async => const Success(
+    NotificationsPage(
+      items: [],
+      page: 0,
+      totalPages: 0,
+      totalItems: 0,
+      hasNextPage: false,
+    ),
+  );
+
+  @override
+  Future<Result<int>> getUnreadCount() async => const Success(0);
+
+  @override
+  Future<Result<void>> markRead(String id) async => const Success(null);
+
+  @override
+  Future<Result<void>> markAllRead() async => const Success(null);
 }

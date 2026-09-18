@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/notification_bell.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -30,7 +31,10 @@ class ProfileScreen extends ConsumerWidget {
     }
     final controller = ref.watch(profileControllerProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.profileTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.profileTitle),
+        actions: const [NotificationBell()],
+      ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.load,
@@ -65,7 +69,7 @@ class ProfileScreen extends ConsumerWidget {
                 _ListingSummary(profile: profile),
                 const SizedBox(height: AppSpacing.lg),
                 _DealerToolCard(
-                  icon: Icons.favorite_border,
+                  icon: Icons.bookmark_border,
                   title: context.l10n.favoritesTitle,
                   onTap: () => const FavoritesRoute().push<void>(context),
                 ),

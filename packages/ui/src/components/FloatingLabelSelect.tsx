@@ -86,7 +86,7 @@ export const FloatingLabelSelect = React.forwardRef<HTMLSelectElement, FloatingL
           className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
           aria-hidden
         />
-        {error ? <p className="mt-1 text-xs text-red-600">{error}</p> : null}
+        {error ? <p className="mt-1 text-xs font-semibold text-red-600">{error}</p> : null}
       </div>
     );
   },

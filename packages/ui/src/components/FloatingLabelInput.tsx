@@ -94,7 +94,7 @@ export const FloatingLabelInput = React.forwardRef<HTMLInputElement, FloatingLab
           <div className="absolute right-1.5 top-1/2 z-[1] flex -translate-y-1/2 items-center">{rightIcon}</div>
         ) : null}
         {error ? (
-          <p className="mt-1 text-xs text-red-600" id={`${inputId}-error`}>
+          <p className="mt-1 text-xs font-semibold text-red-600" id={`${inputId}-error`}>
             {error}
           </p>
         ) : null}

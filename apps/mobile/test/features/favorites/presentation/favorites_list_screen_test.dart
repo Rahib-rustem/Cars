@@ -139,7 +139,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Seçilmiş elan yoxdur'), findsOneWidget);
+    expect(find.text('Saxlanılan elan yoxdur'), findsOneWidget);
   });
 
   testWidgets('shows an error state with retry on failure', (tester) async {
@@ -205,11 +205,85 @@ void main() {
 
       expect(find.text('Toyota Camry'), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.favorite));
+      await tester.tap(find.byIcon(Icons.bookmark));
       await tester.pumpAndSettle();
 
       expect(find.text('Toyota Camry'), findsNothing);
-      expect(find.text('Seçilmiş elan yoxdur'), findsOneWidget);
+      expect(find.text('Saxlanılan elan yoxdur'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'signing in from the sign-in gate loads the grid on its own — the user '
+    'must not have to notice an error state and tap Retry themselves',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      const listing = CatalogListing(id: 5, make: 'Toyota', model: 'Camry');
+      final repository = _FakeFavoritesRepository(
+        const Success(
+          CatalogPage(
+            items: [listing],
+            page: 0,
+            totalPages: 1,
+            totalItems: 1,
+            hasNextPage: false,
+          ),
+        ),
+        favoriteIds: {5},
+      );
+      final session = SessionController(_Auth());
+      final router = GoRouter(
+        initialLocation: '/',
+        routes: [
+          GoRoute(path: '/', builder: (_, _) => const FavoritesListScreen()),
+          GoRoute(
+            path: '/auth/otp',
+            builder: (_, _) => const Scaffold(body: Text('otp-stub')),
+          ),
+          GoRoute(
+            path: '/catalog/:listingId',
+            builder: (_, _) => const Scaffold(body: Text('detail-stub')),
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            sessionControllerProvider.overrideWith((ref) => session),
+            favoritesRepositoryProvider.overrideWithValue(repository),
+            // favoritesControllerProvider deliberately NOT overridden — the
+            // real provider (favorites_providers.dart) watches
+            // sessionControllerProvider and only rebuilds/syncs the id-
+            // membership set once authenticated, so this test exercises the
+            // exact same wiring a real login goes through.
+          ],
+          child: MaterialApp.router(
+            routerConfig: router,
+            theme: AppTheme.light(),
+            locale: const Locale('az'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Confirms the fix, not just its absence: before it, initState
+      // unconditionally called _controller.load() while still anonymous,
+      // so by the time the sign-in gate below even renders, the controller
+      // already held a stale 401 failure with nothing to ever retry it.
+      expect(find.text('Daxil ol'), findsOneWidget);
+
+      session.authenticated(const AuthUser(id: 1, phone: '+994501234567'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Daxil ol'), findsNothing);
+      expect(find.text('Toyota Camry'), findsOneWidget);
     },
   );
 }

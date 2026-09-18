@@ -131,7 +131,7 @@ void main() {
     );
     expect(find.text('125.000 ₼'), findsOneWidget);
     expect(find.text('Xüsusiyyətlər'), findsOneWidget);
-    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+    expect(find.byIcon(Icons.bookmark_border), findsOneWidget);
     expect(find.text('№ 42'), findsNothing);
     expect(
       find.text('Avtomobilə baxış keçirmədən beh verməyin.'),
@@ -229,7 +229,7 @@ void main() {
       // Credit/barter/VIN highlight chips near the price.
       expect(find.text('Kredit mümkündür'), findsOneWidget);
       expect(find.text('Barter mümkündür'), findsOneWidget);
-      expect(find.text('VIN təsdiqlənib'), findsOneWidget);
+      expect(find.text('VIN yoxlanılıb'), findsOneWidget);
 
       // View count + published date/time in the metadata row below the
       // gallery, plus the dedicated for-parts warning.

@@ -101,7 +101,7 @@ class _CatalogDetailScreenState extends ConsumerState<CatalogDetailScreen> {
         actions: [
           if (_controller.detail case final detail?) ...[
             _GalleryActionSurface(
-              child: FavoriteButton(listingId: detail.id, galleryOverlay: true),
+              child: FavoriteButton(listingId: detail.id),
             ),
             const SizedBox(width: AppSpacing.xs),
             _GalleryActionSurface(
@@ -304,8 +304,8 @@ class _DetailContent extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.xs),
-        _DetailMetaRow(detail: detail),
+        const SizedBox(height: AppSpacing.xxs),
+        _DetailMetaRow(detail: detail, listingId: detail.id),
         if (detail.isSold) ...[
           const SizedBox(height: AppSpacing.sm),
           _SoldBanner(),
@@ -328,10 +328,16 @@ class _DetailContent extends StatelessWidget {
             official: detail.isOfficial,
             repository: dealerRepository,
           ),
-        Align(
-          alignment: Alignment.centerRight,
-          child: CatalogReportAction(listingId: detail.id),
-        ),
+        // Credit/barter/VIN badges describe the listing, not the seller —
+        // they used to sit inside the seller identity card, which read as
+        // if they were facts about the person rather than the car
+        // (istifadəçi, 2026-09-18). Kept as their own row below it instead.
+        if (detail.creditAvailable ||
+            detail.barterPossible ||
+            detail.vinVerified) ...[
+          const SizedBox(height: AppSpacing.sm),
+          CatalogDetailHighlights(detail: detail),
+        ],
         if (detail.isSold) ...[
           const SizedBox(height: AppSpacing.sm),
           _MetaRow(
@@ -479,9 +485,9 @@ class _PriceSellerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final isDealer = detail.dealerSlug?.trim().isNotEmpty ?? false;
-    final hasHighlights =
-        detail.creditAvailable || detail.barterPossible || detail.vinVerified;
-    if (isDealer && !hasHighlights) return const SizedBox.shrink();
+    // A dealer's identity is shown by _SellerDealerCard instead — this card
+    // exists only to introduce the private seller.
+    if (isDealer) return const SizedBox.shrink();
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(
@@ -497,95 +503,76 @@ class _PriceSellerCard extends StatelessWidget {
           color: colors.outlineVariant.withValues(alpha: 0.72),
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          if (!isDealer)
-            Row(
+          Expanded(
+            child: Row(
               children: [
+                CircleAvatar(
+                  radius: 16,
+                  backgroundColor: colors.surfaceContainerHigh,
+                  child: Icon(
+                    Icons.person_outline,
+                    size: 18,
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.xs),
                 Expanded(
-                  child: Row(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      CircleAvatar(
-                        radius: 16,
-                        backgroundColor: colors.surfaceContainerHigh,
-                        child: Icon(
-                          Icons.person_outline,
-                          size: 18,
-                          color: colors.onSurfaceVariant,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.xs),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Row(
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    detail.sellerDisplayName ??
-                                        context
-                                            .l10n
-                                            .detailSellerPrivateFallback,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleSmall
-                                        ?.copyWith(fontWeight: FontWeight.w700),
-                                  ),
-                                ),
-                                if (detail.isOfficial) ...[
-                                  const SizedBox(width: AppSpacing.xxs),
-                                  Icon(
-                                    Icons.verified,
-                                    size: 15,
-                                    color: colors.primary,
-                                  ),
-                                ],
-                              ],
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              detail.sellerDisplayName ??
+                                  context.l10n.detailSellerPrivateFallback,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.titleSmall
+                                  ?.copyWith(fontWeight: FontWeight.w700),
                             ),
-                            if (detail.location?.trim().isNotEmpty ??
-                                false) ...[
-                              const SizedBox(height: 1),
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.location_on_outlined,
-                                    size: 14,
-                                    color: colors.onSurfaceVariant,
-                                  ),
-                                  const SizedBox(width: AppSpacing.xxs),
-                                  Expanded(
-                                    child: Text(
-                                      detail.location!.trim(),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(
-                                            color: colors.onSurfaceVariant,
-                                          ),
-                                    ),
-                                  ),
-                                ],
+                          ),
+                          if (detail.isOfficial) ...[
+                            const SizedBox(width: AppSpacing.xxs),
+                            Icon(
+                              Icons.verified,
+                              size: 15,
+                              color: colors.primary,
+                            ),
+                          ],
+                        ],
+                      ),
+                      if (detail.location?.trim().isNotEmpty ?? false) ...[
+                        const SizedBox(height: 1),
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.location_on_outlined,
+                              size: 14,
+                              color: colors.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: AppSpacing.xxs),
+                            Expanded(
+                              child: Text(
+                                detail.location!.trim(),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.bodySmall
+                                    ?.copyWith(color: colors.onSurfaceVariant),
                               ),
-                            ],
+                            ),
                           ],
                         ),
-                      ),
+                      ],
                     ],
                   ),
                 ),
               ],
             ),
-          if (hasHighlights) ...[
-            const SizedBox(height: AppSpacing.xs),
-            CatalogDetailHighlights(detail: detail),
-          ],
+          ),
         ],
       ),
     );
@@ -740,9 +727,10 @@ class _GalleryActionSurface extends StatelessWidget {
 
 /// Quiet metadata below the gallery keeps the photo controls uncluttered.
 class _DetailMetaRow extends StatelessWidget {
-  const _DetailMetaRow({required this.detail});
+  const _DetailMetaRow({required this.detail, required this.listingId});
 
   final CatalogDetail detail;
+  final int listingId;
 
   @override
   Widget build(BuildContext context) {
@@ -785,6 +773,10 @@ class _DetailMetaRow extends StatelessWidget {
             ],
           ),
         ),
+        // Sits on the same line as the publish date, right-aligned —
+        // previously its own row far below the seller card (istifadəçi,
+        // 2026-09-18).
+        CatalogReportAction(listingId: listingId),
       ],
     );
   }

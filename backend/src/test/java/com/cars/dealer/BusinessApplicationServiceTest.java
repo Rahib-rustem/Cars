@@ -342,7 +342,8 @@ class BusinessApplicationServiceTest {
         Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
         assertEquals(SalonStatus.ACTIVE, dealer.getSalonStatus(),
                 "admin ticked \"approve & publish now\" and the seeded profile already has a name and a phone");
-        assertTrue(dealer.isVerified(), "activation flips the same verified flag the owner's own publish click would");
+        assertFalse(dealer.isVerified(),
+                "publishing (even admin-triggered) is not the same as the admin trust-verify flow");
     }
 
     @Test
