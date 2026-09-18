@@ -148,9 +148,13 @@ public class DealerSalonService {
         return true;
     }
 
+    // Publishing a salon (self-service) and being trust-verified are separate concepts —
+    // `verified` is the admin-only trust flag (see approve()/adminMarkReady()) used to gate
+    // automatic moderation; it must never be granted just by a dealer completing their own
+    // profile and clicking publish (istifadəçi, 2026-09-18: "Etibarlı satıcı yalnız admin
+    // tərəfindən verilə bilər").
     private void markActive(Dealer dealer) {
         dealer.setSalonStatus(SalonStatus.ACTIVE);
-        dealer.setVerified(true);
         ensureSlug(dealer);
     }
 

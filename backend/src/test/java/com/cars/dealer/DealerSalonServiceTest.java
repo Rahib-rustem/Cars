@@ -19,6 +19,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -234,6 +235,7 @@ class DealerSalonServiceTest {
 
         assertEquals(SalonStatus.ACTIVE, response.getSalonStatus());
         Dealer dealer = dealerRepository.findByUserId(user.getId()).orElseThrow();
-        assertTrue(dealer.isVerified(), "activating a salon marks it verified — same as the owner's own publish click");
+        assertFalse(dealer.isVerified(),
+                "self-service publishing must never grant the admin-only trust/verified flag");
     }
 }
