@@ -696,27 +696,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get favoritesAdd => 'Add to favorites';
+  String get favoritesAdd => 'Save';
 
   @override
-  String get favoritesRemove => 'Remove from favorites';
+  String get favoritesRemove => 'Remove from saved';
 
   @override
   String get favoritesUpdateError =>
-      'Favorites could not be updated. Try again.';
+      'Saved items could not be updated. Try again.';
 
   @override
-  String get favoritesTitle => 'Favorites';
+  String get favoritesTitle => 'Saved';
 
   @override
-  String get favoritesErrorTitle => 'Unable to load favorites';
+  String get favoritesErrorTitle => 'Unable to load saved items';
 
   @override
-  String get favoritesEmptyTitle => 'No favorites yet';
+  String get favoritesEmptyTitle => 'Nothing saved yet';
 
   @override
   String get favoritesEmptyDescription =>
-      'Tap the heart on a listing to save it here.';
+      'Tap the bookmark on a listing to save it here.';
 
   @override
   String get favoritesBrowseCatalog => 'Browse listings';

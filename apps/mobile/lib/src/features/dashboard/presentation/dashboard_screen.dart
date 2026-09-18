@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/managed_listing_status_chip.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/app/widgets/sign_in_required_view.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
@@ -13,7 +14,6 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 import 'package:avtoline_mobile/src/features/dashboard/domain/dashboard_listing.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_controller.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_providers.dart';
-import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -297,7 +297,7 @@ class _ListingRow extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
     ),
     subtitle: Text(_subtitle(context)),
-    trailing: _StatusChip(status: listing.status),
+    trailing: ManagedListingStatusChip(status: listing.status),
     onTap: () => EditListingRoute(listingId: listing.id).push<void>(context),
   );
 
@@ -313,27 +313,6 @@ class _ListingRow extends StatelessWidget {
     ];
     return parts.join(' · ');
   }
-}
-
-class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.status});
-
-  final ManagedListingStatus status;
-
-  @override
-  Widget build(BuildContext context) => Chip(
-    visualDensity: VisualDensity.compact,
-    label: Text(switch (status) {
-      ManagedListingStatus.pendingReview =>
-        context.l10n.managedListingStatusPending,
-      ManagedListingStatus.active => context.l10n.managedListingStatusActive,
-      ManagedListingStatus.sold => context.l10n.managedListingStatusSold,
-      ManagedListingStatus.rejected =>
-        context.l10n.managedListingStatusRejected,
-      ManagedListingStatus.archived =>
-        context.l10n.managedListingStatusArchived,
-    }),
-  );
 }
 
 class _Section extends StatelessWidget {

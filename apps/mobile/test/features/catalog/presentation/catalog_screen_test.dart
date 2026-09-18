@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
-import 'package:avtoline_mobile/src/core/config/app_environment.dart';
-import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
+import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
@@ -26,71 +28,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test_support/catalog_repository_vehicle_search_stubs.dart';
-import 'package:go_router/go_router.dart';
 
 void main() {
-  testWidgets(
-    'create-listing FAB opens the form directly, even for an anonymous user',
-    (tester) async {
-      final repository = _FakeCatalogRepository([
-        const Success(
-          CatalogPage(
-            items: [],
-            page: 0,
-            totalPages: 0,
-            totalItems: 0,
-            hasNextPage: false,
-          ),
-        ),
-      ]);
-      final router = GoRouter(
-        initialLocation: '/',
-        routes: [
-          GoRoute(path: '/', builder: (_, _) => const CatalogScreen()),
-          GoRoute(
-            path: '/auth/otp',
-            builder: (_, _) => const Scaffold(body: Text('otp-stub')),
-          ),
-          GoRoute(
-            path: '/listings/create',
-            builder: (_, _) => const Scaffold(body: Text('create-stub')),
-          ),
-        ],
-      );
-
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            catalogRepositoryProvider.overrideWithValue(repository),
-            favoritesControllerProvider.overrideWith(
-              (ref) => FavoritesController(
-                const _FakeFavoritesRepository(),
-                authenticated: false,
-              ),
-            ),
-            appEnvironmentProvider.overrideWithValue(
-              AppEnvironment.development,
-            ),
-          ],
-          child: MaterialApp.router(
-            routerConfig: router,
-            locale: const Locale('az'),
-            theme: AppTheme.light(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byType(FloatingActionButton));
-      await tester.pumpAndSettle();
-
-      expect(find.text('create-stub'), findsOneWidget);
-      expect(find.text('otp-stub'), findsNothing);
-    },
-  );
-
   testWidgets('renders catalog cards without overflow at 320px', (
     tester,
   ) async {
@@ -148,6 +87,9 @@ void main() {
                 authenticated: false,
               ),
             ),
+            sessionControllerProvider.overrideWith(
+              (ref) => SessionController(_Auth()),
+            ),
           ],
           child: MaterialApp(
             locale: const Locale('az'),
@@ -188,7 +130,7 @@ void main() {
     },
   );
 
-  testWidgets('filter icon lives in a full-width bar below the title', (
+  testWidgets('filter trigger is a compact button at the top of the list', (
     tester,
   ) async {
     final repository = _FakeCatalogRepository([
@@ -386,6 +328,9 @@ Future<void> _pumpCatalog(
             authenticated: false,
           ),
         ),
+        sessionControllerProvider.overrideWith(
+          (ref) => SessionController(_Auth()),
+        ),
       ],
       child: MaterialApp(
         locale: const Locale('az'),
@@ -397,6 +342,27 @@ Future<void> _pumpCatalog(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+final class _Auth implements AuthRepository {
+  @override
+  Future<Result<AuthUser?>> restoreSession() async => const Success(null);
+  @override
+  Future<void> clearLocalSession() async {}
+  @override
+  Future<Result<void>> logout() async => const Success(null);
+  @override
+  Future<Result<void>> logoutAll() async => const Success(null);
+  @override
+  Future<Result<String?>> sendOtp(String phone) async => const Success(null);
+  @override
+  Future<Result<AuthUser>> validateSession() async =>
+      const Success(AuthUser(id: 1, phone: '+994501234567'));
+  @override
+  Future<Result<AuthUser>> verifyOtp({
+    required String phone,
+    required String code,
+  }) async => const Success(AuthUser(id: 1, phone: '+994501234567'));
 }
 
 final class _FakeFavoritesRepository implements FavoritesRepository {

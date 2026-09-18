@@ -7,14 +7,9 @@ import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_co
 import 'package:avtoline_mobile/src/features/favorites/presentation/favorites_providers.dart';
 
 class FavoriteButton extends ConsumerWidget {
-  const FavoriteButton({
-    required this.listingId,
-    this.galleryOverlay = false,
-    super.key,
-  });
+  const FavoriteButton({required this.listingId, super.key});
 
   final int listingId;
-  final bool galleryOverlay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,12 +22,14 @@ class FavoriteButton extends ConsumerWidget {
     return Semantics(
       button: true,
       label: label,
+      // Flat, no chip/shadow — matches web's FavoriteButton (default variant):
+      // on the detail screen the outer _GalleryActionSurface already supplies
+      // the white circle chip (on the photo), and on a listing card this now
+      // sits in the card's own white content area, not overlaid on the
+      // image, where a white-on-white circle read as pure visual noise.
       child: Material(
-        color: galleryOverlay
-            ? Colors.transparent
-            : Theme.of(context).colorScheme.surface.withValues(alpha: 0.92),
+        color: Colors.transparent,
         shape: const CircleBorder(),
-        elevation: galleryOverlay ? 0 : 1,
         child: IconButton(
           tooltip: label,
           iconSize: 14,
@@ -43,14 +40,14 @@ class FavoriteButton extends ConsumerWidget {
             padding: EdgeInsets.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          onPressed: pending ? null : () => _toggle(context, controller),
+          onPressed: pending ? null : () => _toggle(context, ref),
           icon: pending
               ? const SizedBox.square(
                   dimension: 12,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : Icon(
-                  favorite ? Icons.favorite : Icons.favorite_border,
+                  favorite ? Icons.bookmark : Icons.bookmark_border,
                   color: favorite
                       ? Theme.of(context).colorScheme.primary
                       : Theme.of(context).colorScheme.onSurface,
@@ -60,15 +57,29 @@ class FavoriteButton extends ConsumerWidget {
     );
   }
 
-  Future<void> _toggle(
-    BuildContext context,
-    FavoritesController controller,
-  ) async {
-    final result = await controller.toggle(listingId);
+  Future<void> _toggle(BuildContext context, WidgetRef ref) async {
+    final result = await ref.read(favoritesControllerProvider).toggle(listingId);
     if (!context.mounted) return;
     switch (result) {
       case FavoriteToggleResult.authenticationRequired:
         await const OtpRoute().push<void>(context);
+        if (!context.mounted) return;
+        // Same "finish the action the user actually asked for" pattern as
+        // InquiryStartButton: a fresh, authenticated FavoritesController is
+        // rebuilt by Riverpod once the session changes (see
+        // favoritesControllerProvider watching sessionControllerProvider),
+        // so re-reading the provider here and retrying once actually saves
+        // the listing instead of leaving the tap silently unfinished after
+        // a successful login. If the user backed out without logging in,
+        // this just returns authenticationRequired again — a harmless no-op.
+        final retry = await ref
+            .read(favoritesControllerProvider)
+            .toggle(listingId);
+        if (context.mounted && retry == FavoriteToggleResult.rolledBack) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.favoritesUpdateError)),
+          );
+        }
       case FavoriteToggleResult.rolledBack:
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(context.l10n.favoritesUpdateError)),

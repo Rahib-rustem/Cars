@@ -203,40 +203,55 @@ class CatalogDetailSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AspectRatio(aspectRatio: 16 / 10, child: ShimmerBox()),
-          const SizedBox(height: AppSpacing.lg),
-          const ShimmerBox(height: 24, width: 220),
-          const SizedBox(height: AppSpacing.xs),
-          const ShimmerBox(height: 20, width: 140),
-          const SizedBox(height: AppSpacing.lg),
-          Row(
-            children: const [
-              Expanded(child: ShimmerBox(height: 44)),
-              SizedBox(width: AppSpacing.sm),
-              Expanded(child: ShimmerBox(height: 44)),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          const ShimmerBox(height: 44),
-          const SizedBox(height: AppSpacing.lg),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: List.generate(
-              6,
-              (_) => const SizedBox(width: 150, child: ShimmerBox(height: 56)),
+          // Edge-to-edge and at the real gallery's 4:3 ratio — the real
+          // photo (CatalogMediaGallery) breaks out of the content padding
+          // to span the full screen width, so a padded/16:10 placeholder
+          // here read narrower than the photo it stands in for and jumped
+          // wider once it loaded (istifadəçi, 2026-09-18).
+          const AspectRatio(aspectRatio: 4 / 3, child: ShimmerBox()),
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: AppSpacing.lg),
+                const ShimmerBox(height: 24, width: 220),
+                const SizedBox(height: AppSpacing.xs),
+                const ShimmerBox(height: 20, width: 140),
+                const SizedBox(height: AppSpacing.lg),
+                Row(
+                  children: const [
+                    Expanded(child: ShimmerBox(height: 44)),
+                    SizedBox(width: AppSpacing.sm),
+                    Expanded(child: ShimmerBox(height: 44)),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                const ShimmerBox(height: 44),
+                const SizedBox(height: AppSpacing.lg),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: List.generate(
+                    6,
+                    (_) => const SizedBox(
+                      width: 150,
+                      child: ShimmerBox(height: 56),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                const ShimmerBox(height: 16),
+                const SizedBox(height: AppSpacing.xs),
+                const ShimmerBox(height: 16),
+                const SizedBox(height: AppSpacing.xs),
+                const ShimmerBox(height: 16, width: 200),
+              ],
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
-          const ShimmerBox(height: 16),
-          const SizedBox(height: AppSpacing.xs),
-          const ShimmerBox(height: 16),
-          const SizedBox(height: AppSpacing.xs),
-          const ShimmerBox(height: 16, width: 200),
         ],
       ),
     ),

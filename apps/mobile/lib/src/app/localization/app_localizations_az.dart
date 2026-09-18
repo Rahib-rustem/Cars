@@ -272,7 +272,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilterNoForParts => 'Ehtiyat hissəsi üçün deyil';
 
   @override
-  String get catalogFilterVinVerified => 'VIN təsdiqlənib';
+  String get catalogFilterVinVerified => 'VIN yoxlanılıb';
 
   @override
   String get catalogFilterSellerType => 'Satıcı';
@@ -398,7 +398,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailSellerPrivateFallback => 'Fərdi';
 
   @override
-  String get detailVerifiedDealer => 'Təsdiqlənmiş diler';
+  String get detailVerifiedDealer => 'Doğrulanmış diler';
 
   @override
   String get detailOfficialDistributor => 'Rəsmi nümayəndə';
@@ -523,7 +523,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailBarterPossible => 'Barter mümkündür';
 
   @override
-  String get detailVinVerified => 'VIN təsdiqlənib';
+  String get detailVinVerified => 'VIN yoxlanılıb';
 
   @override
   String get detailForPartsWarning => 'Ehtiyat hissəsi üçün satılır';
@@ -696,27 +696,27 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
-  String get favoritesAdd => 'Seçilmişlərə əlavə et';
+  String get favoritesAdd => 'Yadda saxla';
 
   @override
-  String get favoritesRemove => 'Seçilmişlərdən sil';
+  String get favoritesRemove => 'Saxlanılanlardan sil';
 
   @override
   String get favoritesUpdateError =>
-      'Seçilmişlər yenilənmədi. Yenidən cəhd edin.';
+      'Saxlanılanlar yenilənmədi. Yenidən cəhd edin.';
 
   @override
-  String get favoritesTitle => 'Seçilmişlər';
+  String get favoritesTitle => 'Saxlanılanlar';
 
   @override
-  String get favoritesErrorTitle => 'Seçilmişləri yükləmək mümkün olmadı';
+  String get favoritesErrorTitle => 'Saxlanılanları yükləmək mümkün olmadı';
 
   @override
-  String get favoritesEmptyTitle => 'Seçilmiş elan yoxdur';
+  String get favoritesEmptyTitle => 'Saxlanılan elan yoxdur';
 
   @override
   String get favoritesEmptyDescription =>
-      'Bəyəndiyiniz elanları ürək işarəsinə toxunaraq seçilmişlərə əlavə edə bilərsiniz.';
+      'Bəyəndiyiniz elanları saxlama düyməsinə toxunaraq buraya əlavə edə bilərsiniz.';
 
   @override
   String get favoritesBrowseCatalog => 'Kataloqa bax';

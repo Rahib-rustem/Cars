@@ -1,4 +1,3 @@
-import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import Script from 'next/script';
@@ -10,7 +9,6 @@ import { NotificationsProvider } from '@/shared/contexts/NotificationsContext';
 import { ChunkLoadRecovery } from '@/shared/components/ChunkLoadRecovery';
 import { WebVitalsReporter } from '@/shared/components/WebVitalsReporter';
 import { OverlaysProvider } from '@/shared/components/OverlaysProvider';
-import { AUTH_HINT_COOKIE } from '@/shared/auth/constants';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { loadLocaleDictionary } from '@cars/shared/i18n/runtime';
@@ -126,8 +124,9 @@ function mediaPreconnectOrigin(): string | null {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const cookieStore = await cookies();
-  const initialAuthHint = cookieStore.has(AUTH_HINT_COOKIE);
+  // No cookies() read here — AuthProvider resolves the real session client-side (see its
+  // own comment). This keeps the shell free of a per-visitor server API that would force
+  // the whole site into dynamic (uncacheable) rendering.
   const locale = await getLocale();
   const dictionary = await loadLocaleDictionary(locale);
   const mediaOrigin = mediaPreconnectOrigin();
@@ -163,7 +162,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ChunkLoadRecovery />
         <I18nProvider initialLocale={locale} initialDictionary={dictionary}>
           <OverlaysProvider>
-            <AuthProvider initialAuthHint={initialAuthHint}>
+            <AuthProvider>
               <NotificationsProvider>
                 <FavoritesProvider>
                   {children}
