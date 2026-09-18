@@ -304,7 +304,7 @@ class _DetailContent extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.xs),
+        const SizedBox(height: AppSpacing.xxs),
         _DetailMetaRow(detail: detail, listingId: detail.id),
         if (detail.isSold) ...[
           const SizedBox(height: AppSpacing.sm),

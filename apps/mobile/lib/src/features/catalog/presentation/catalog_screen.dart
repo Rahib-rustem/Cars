@@ -110,12 +110,16 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     final label = count > 0
         ? '${context.l10n.catalogFilter} ($count)'
         : context.l10n.catalogFilter;
+    // SafeArea (see build() below) already clears the status bar/notch —
+    // no extra top padding on top of that, and a thin bottom gap, so this
+    // row sits as high and as compact as it can (istifadəçi: "çox
+    // aşağıdırlar, maximum yuxarı qaldır", 2026-09-18).
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.md,
-        AppSpacing.xs,
+        0,
         AppSpacing.md,
-        AppSpacing.xs,
+        AppSpacing.xxs,
       ),
       child: Row(
         children: [
@@ -124,7 +128,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             icon: const Icon(Icons.tune, size: 18),
             label: Text(label),
             style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, 44),
+              minimumSize: const Size(0, 40),
               visualDensity: VisualDensity.compact,
             ),
           ),
