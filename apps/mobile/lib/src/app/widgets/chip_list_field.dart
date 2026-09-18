@@ -76,7 +76,11 @@ class _ChipListFieldState extends State<ChipListField> {
                 onSubmitted: (_) => _add(),
               ),
             ),
-            IconButton(icon: const Icon(Icons.add), onPressed: _add),
+            IconButton(
+              icon: const Icon(Icons.add),
+              tooltip: widget.addHint,
+              onPressed: _add,
+            ),
           ],
         ),
       ],

@@ -30,7 +30,7 @@ class LegalScreen extends ConsumerWidget {
               text: context.l10n.legalDataAccount,
             ),
             _DataItem(
-              icon: Icons.favorite_border,
+              icon: Icons.bookmark_border,
               text: context.l10n.legalDataActivity,
             ),
             _DataItem(

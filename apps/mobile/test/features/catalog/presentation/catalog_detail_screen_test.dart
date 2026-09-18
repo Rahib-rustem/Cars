@@ -131,7 +131,7 @@ void main() {
     );
     expect(find.text('125.000 ₼'), findsOneWidget);
     expect(find.text('Xüsusiyyətlər'), findsOneWidget);
-    expect(find.byIcon(Icons.favorite_border), findsOneWidget);
+    expect(find.byIcon(Icons.bookmark_border), findsOneWidget);
     expect(find.text('№ 42'), findsNothing);
     expect(
       find.text('Avtomobilə baxış keçirmədən beh verməyin.'),

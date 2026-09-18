@@ -25,6 +25,7 @@ class InquiriesScreen extends ConsumerStatefulWidget {
 class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
   late final InquiriesController _controller;
   late final InquiryRealtimeClient _realtime;
+  SessionStatus? _lastKnownStatus;
 
   @override
   void initState() {
@@ -36,11 +37,12 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
       ref.read(appEnvironmentProvider).apiBaseUri,
       onInquiryChanged: _controller.load,
     );
-    if (_isAuthenticated) _loadAndConnect();
+    // No load/connect call here — build() below handles both "already
+    // signed in when this screen first mounts" and "signs in later via the
+    // SignInRequiredView gate" uniformly, via the _lastKnownStatus
+    // transition check (starts null, so the very first build already
+    // counts as a transition if already authenticated).
   }
-
-  bool get _isAuthenticated =>
-      ref.read(sessionControllerProvider).status == SessionStatus.authenticated;
 
   void _loadAndConnect() {
     Future<void>.microtask(_controller.load);
@@ -62,15 +64,25 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(sessionControllerProvider, (previous, next) {
-      if (previous?.status != SessionStatus.authenticated &&
-          next.status == SessionStatus.authenticated) {
-        _loadAndConnect();
-      }
-    });
-    final authenticated =
-        ref.watch(sessionControllerProvider).status ==
-        SessionStatus.authenticated;
+    // NOT ref.listen(sessionControllerProvider, (previous, next) => ...):
+    // sessionControllerProvider is a ChangeNotifierProvider, so Riverpod
+    // hands that callback the *same* SessionController instance as both
+    // `previous` and `next` (it mutates in place — notifyListeners() doesn't
+    // create a new object), so previous.status and next.status always read
+    // identically and a "just became authenticated" check built on them can
+    // never fire (confirmed empirically while fixing the identical bug in
+    // FavoritesListScreen). .select() does real value-equality diffing
+    // (SessionStatus is an enum), so comparing against a manually-tracked
+    // last-seen status is what actually detects the transition.
+    final status = ref.watch(
+      sessionControllerProvider.select((session) => session.status),
+    );
+    if (_lastKnownStatus != SessionStatus.authenticated &&
+        status == SessionStatus.authenticated) {
+      _loadAndConnect();
+    }
+    _lastKnownStatus = status;
+    final authenticated = status == SessionStatus.authenticated;
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.inquiriesTitle)),
       body: authenticated

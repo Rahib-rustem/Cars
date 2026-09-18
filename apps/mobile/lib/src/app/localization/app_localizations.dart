@@ -1405,43 +1405,43 @@ abstract class AppLocalizations {
   /// No description provided for @favoritesAdd.
   ///
   /// In az, this message translates to:
-  /// **'Seçilmişlərə əlavə et'**
+  /// **'Yadda saxla'**
   String get favoritesAdd;
 
   /// No description provided for @favoritesRemove.
   ///
   /// In az, this message translates to:
-  /// **'Seçilmişlərdən sil'**
+  /// **'Saxlanılanlardan sil'**
   String get favoritesRemove;
 
   /// No description provided for @favoritesUpdateError.
   ///
   /// In az, this message translates to:
-  /// **'Seçilmişlər yenilənmədi. Yenidən cəhd edin.'**
+  /// **'Saxlanılanlar yenilənmədi. Yenidən cəhd edin.'**
   String get favoritesUpdateError;
 
   /// No description provided for @favoritesTitle.
   ///
   /// In az, this message translates to:
-  /// **'Seçilmişlər'**
+  /// **'Saxlanılanlar'**
   String get favoritesTitle;
 
   /// No description provided for @favoritesErrorTitle.
   ///
   /// In az, this message translates to:
-  /// **'Seçilmişləri yükləmək mümkün olmadı'**
+  /// **'Saxlanılanları yükləmək mümkün olmadı'**
   String get favoritesErrorTitle;
 
   /// No description provided for @favoritesEmptyTitle.
   ///
   /// In az, this message translates to:
-  /// **'Seçilmiş elan yoxdur'**
+  /// **'Saxlanılan elan yoxdur'**
   String get favoritesEmptyTitle;
 
   /// No description provided for @favoritesEmptyDescription.
   ///
   /// In az, this message translates to:
-  /// **'Bəyəndiyiniz elanları ürək işarəsinə toxunaraq seçilmişlərə əlavə edə bilərsiniz.'**
+  /// **'Bəyəndiyiniz elanları saxlama düyməsinə toxunaraq buraya əlavə edə bilərsiniz.'**
   String get favoritesEmptyDescription;
 
   /// No description provided for @favoritesBrowseCatalog.

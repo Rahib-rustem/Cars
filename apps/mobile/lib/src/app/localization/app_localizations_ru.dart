@@ -696,27 +696,27 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get favoritesAdd => 'Добавить в избранное';
+  String get favoritesAdd => 'Сохранить';
 
   @override
-  String get favoritesRemove => 'Удалить из избранного';
+  String get favoritesRemove => 'Удалить из сохранённого';
 
   @override
   String get favoritesUpdateError =>
-      'Не удалось обновить избранное. Повторите попытку.';
+      'Не удалось обновить сохранённое. Повторите попытку.';
 
   @override
-  String get favoritesTitle => 'Избранное';
+  String get favoritesTitle => 'Сохранённое';
 
   @override
-  String get favoritesErrorTitle => 'Не удалось загрузить избранное';
+  String get favoritesErrorTitle => 'Не удалось загрузить сохранённое';
 
   @override
-  String get favoritesEmptyTitle => 'Пока нет избранного';
+  String get favoritesEmptyTitle => 'Пока ничего не сохранено';
 
   @override
   String get favoritesEmptyDescription =>
-      'Нажмите на сердечко у объявления, чтобы сохранить его здесь.';
+      'Нажмите на закладку у объявления, чтобы сохранить его здесь.';
 
   @override
   String get favoritesBrowseCatalog => 'Смотреть объявления';

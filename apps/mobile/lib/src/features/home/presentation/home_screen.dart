@@ -4,9 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/notification_bell.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
-import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_providers.dart';
-import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_unread_badge_controller.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -28,7 +27,7 @@ class HomeScreen extends ConsumerWidget {
         actions: [
           // The phone number already has a home for itself in Profile —
           // repeating it here next to the bell was redundant.
-          if (authed) const _NotificationBell(),
+          if (authed) const NotificationBell(),
         ],
       ),
       // A tall phone leaves this screen's own content (headline + one hero
@@ -157,28 +156,6 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _NotificationBell extends ConsumerWidget {
-  const _NotificationBell();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final badge = ref.watch(notificationsUnreadBadgeControllerProvider);
-    final icon = const Icon(Icons.notifications_outlined);
-    // A numeric count badge next to the bell looked cluttered, so any
-    // unread state — counted or not — renders as a plain dot for now.
-    final bell = switch (badge.mode) {
-      NotificationsBadgeMode.none => icon,
-      NotificationsBadgeMode.dot ||
-      NotificationsBadgeMode.count => Badge(child: icon),
-    };
-    return IconButton(
-      tooltip: context.l10n.notificationsListTitle,
-      icon: bell,
-      onPressed: () => const NotificationsRoute().push<void>(context),
     );
   }
 }
