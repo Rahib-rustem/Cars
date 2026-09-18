@@ -339,7 +339,7 @@ const en: TranslationDictionary = {
   'admin.business.officialRequested': 'Official dealer',
   'admin.business.officialMakes': 'Official makes',
   'admin.business.activity': 'Type of activity',
-  'admin.business.role.diler': 'Diler',
+  'admin.business.role.diler': 'Dealer',
   'admin.business.role.distributor': 'Distributor (official rep)',
   'admin.business.activity.salon': 'Physical showroom',
   'admin.business.activity.noSalon': 'No physical showroom',
