@@ -52,11 +52,8 @@ export const FloatingLabelInput = React.forwardRef<HTMLInputElement, FloatingLab
             'peer h-10 w-full bg-transparent px-2.5 pt-2.5 text-base text-gray-900 sm:text-sm',
             rightIcon && 'pr-10',
             leftIcon && 'pl-8',
-            'rounded-lg border placeholder-transparent',
-            'transition-colors focus:outline-none focus:ring-1',
-            error
-              ? 'border-red-300 focus:border-red-500 focus:ring-red-500/40'
-              : 'border-gray-200 focus:border-primary-600 focus:ring-primary-600/40',
+            'rounded-lg border border-gray-200 placeholder-transparent',
+            'transition-colors focus:border-primary-600 focus:outline-none focus:ring-1 focus:ring-primary-600/40',
             className,
           )}
           aria-invalid={!!error}
@@ -97,7 +94,7 @@ export const FloatingLabelInput = React.forwardRef<HTMLInputElement, FloatingLab
           <div className="absolute right-1.5 top-1/2 z-[1] flex -translate-y-1/2 items-center">{rightIcon}</div>
         ) : null}
         {error ? (
-          <p className="mt-1 text-xs text-red-600" id={`${inputId}-error`}>
+          <p className="mt-1 text-xs font-semibold text-red-600" id={`${inputId}-error`}>
             {error}
           </p>
         ) : null}

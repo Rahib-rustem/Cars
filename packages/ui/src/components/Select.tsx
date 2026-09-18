@@ -36,10 +36,8 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           className={cn(
             // text-base on mobile: iOS Safari auto-zooms on focus into any input under 16px.
             'h-10 w-full rounded-lg border bg-white px-3 text-base text-gray-900 sm:text-sm',
-            'transition-colors focus:outline-none focus:ring-1',
-            error
-              ? 'border-red-300 focus:border-red-500 focus:ring-red-500/40'
-              : 'border-gray-200 focus:border-primary-600 focus:ring-primary-600/40',
+            'transition-colors focus:outline-none focus:ring-1 focus:ring-primary-600/40 focus:border-primary-600',
+            'border-gray-200',
             className
           )}
           aria-invalid={!!error}
@@ -53,7 +51,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             </option>
           ))}
         </select>
-        {error && <p className="text-xs text-red-600">{error}</p>}
+        {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
       </div>
     );
   }
