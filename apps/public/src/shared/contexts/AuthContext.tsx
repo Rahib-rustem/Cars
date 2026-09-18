@@ -12,7 +12,7 @@ import React, {
 } from 'react';
 import axios from 'axios';
 import type { AuthResponse, Role } from '@cars/types';
-import { storage } from '@cars/shared';
+import { getCookie, storage } from '@cars/shared';
 import { AUTH_HINT_COOKIE, AUTH_USER_KEY } from '@/shared/auth/constants';
 import { apiClient, ensureCsrf } from '@/shared/libs/api';
 
@@ -92,19 +92,20 @@ function readStoredUser(): AuthUser | null {
   }
 }
 
-export function AuthProvider({
-  children,
-  initialAuthHint = false,
-}: {
-  children: React.ReactNode;
-  /** From server cookie — keeps avatar visible on first paint */
-  initialAuthHint?: boolean;
-}) {
-  // SSR + first client paint must match: only the server-known hint may set loading.
-  // localStorage is read after mount (useLayoutEffect), never in useState init.
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  // No server-cookie hint is read here on purpose (see docs/SEO_TODO.md — a cookies() read
+  // in the root layout forced the whole site into dynamic rendering, killing TTFB/caching).
+  // SSR and the client's first paint must produce identical output to avoid a hydration
+  // mismatch, so every visitor's very first render starts "unknown, checking" — isLoading
+  // true, authHint false — and only useLayoutEffect (client-only, fires before the browser
+  // paints the mounted tree) resolves the real state from localStorage/the client-readable
+  // hint cookie. Net effect: guests (the majority of traffic) resolve to the correct "guest"
+  // state essentially immediately; a returning logged-in visitor may see the logged-out
+  // Navbar state for one very brief frame before it flips — an accepted, deliberate
+  // trade-off for a statically cacheable shell.
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [isLoading, setIsLoading] = useState(initialAuthHint);
-  const [authHint, setAuthHint] = useState(initialAuthHint);
+  const [isLoading, setIsLoading] = useState(true);
+  const [authHint, setAuthHint] = useState(false);
   const bootGen = useRef(0);
 
   // Restore cached profile after mount; validate HttpOnly session via /auth/me
@@ -114,20 +115,23 @@ export function AuthProvider({
       setUser(restored);
       setAuthHint(true);
       setAuthHintCookie(true);
-      setIsLoading(true);
-    } else if (!initialAuthHint) {
+    } else if (getCookie(AUTH_HINT_COOKIE)) {
+      // No cached profile, but a prior session hint cookie survived (e.g. cleared
+      // localStorage, new device with a shared cookie) — let bootstrap's /auth/me decide.
+      setAuthHint(true);
+    } else {
       setUser(null);
       setAuthHint(false);
       setIsLoading(false);
     }
-  }, [initialAuthHint]);
+  }, []);
 
   useEffect(() => {
     const gen = ++bootGen.current;
     let cancelled = false;
 
     async function bootstrap() {
-      const hasHint = initialAuthHint || !!readStoredUser();
+      const hasHint = !!readStoredUser() || !!getCookie(AUTH_HINT_COOKIE);
       if (!hasHint) {
         if (!cancelled && bootGen.current === gen) {
           setIsLoading(false);
@@ -182,7 +186,7 @@ export function AuthProvider({
     return () => {
       cancelled = true;
     };
-  }, [initialAuthHint]);
+  }, []);
 
   const login = useCallback((response: AuthResponse) => {
     const authUser = toAuthUser(response);
