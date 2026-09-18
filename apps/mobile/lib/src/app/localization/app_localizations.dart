@@ -625,7 +625,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogFilterVinVerified.
   ///
   /// In az, this message translates to:
-  /// **'VIN təsdiqlənib'**
+  /// **'VIN yoxlanılıb'**
   String get catalogFilterVinVerified;
 
   /// No description provided for @catalogFilterSellerType.
@@ -859,7 +859,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailVerifiedDealer.
   ///
   /// In az, this message translates to:
-  /// **'Təsdiqlənmiş diler'**
+  /// **'Doğrulanmış diler'**
   String get detailVerifiedDealer;
 
   /// No description provided for @detailOfficialDistributor.
@@ -1099,7 +1099,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailVinVerified.
   ///
   /// In az, this message translates to:
-  /// **'VIN təsdiqlənib'**
+  /// **'VIN yoxlanılıb'**
   String get detailVinVerified;
 
   /// No description provided for @detailForPartsWarning.

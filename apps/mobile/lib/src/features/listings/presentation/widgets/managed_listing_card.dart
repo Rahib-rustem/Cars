@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/managed_listing_status_chip.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 
@@ -70,7 +71,7 @@ class ManagedListingCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: _StatusChip(status: listing.status),
+            child: ManagedListingStatusChip(status: listing.status),
           ),
           if (listing.status == ManagedListingStatus.rejected &&
               listing.rejectionReason?.isNotEmpty == true) ...[
@@ -95,13 +96,13 @@ class ManagedListingCard extends StatelessWidget {
                 if (onEdit != null)
                   TextButton.icon(
                     onPressed: busy ? null : onEdit,
-                    icon: const Icon(Icons.edit_outlined),
+                    icon: _actionIcon(busy, Icons.edit_outlined),
                     label: Text(context.l10n.managedListingEdit),
                   ),
                 if (onBump != null)
                   TextButton.icon(
                     onPressed: busy || !listing.bumpEligible ? null : onBump,
-                    icon: const Icon(Icons.arrow_upward),
+                    icon: _actionIcon(busy, Icons.arrow_upward),
                     label: Text(
                       listing.bumpEligible
                           ? context.l10n.managedListingBumpAction
@@ -113,18 +114,13 @@ class ManagedListingCard extends StatelessWidget {
                 if (onMarkSold != null)
                   TextButton.icon(
                     onPressed: busy ? null : onMarkSold,
-                    icon: const Icon(Icons.sell_outlined),
+                    icon: _actionIcon(busy, Icons.sell_outlined),
                     label: Text(context.l10n.managedListingMarkSold),
                   ),
                 if (onDelete != null)
                   TextButton.icon(
                     onPressed: busy ? null : onDelete,
-                    icon: busy
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.delete_outline),
+                    icon: _actionIcon(busy, Icons.delete_outline),
                     label: Text(context.l10n.managedListingDelete),
                   ),
               ],
@@ -151,23 +147,14 @@ String _formatDateTime(DateTime value) {
 
 String _pad2(int value) => value.toString().padLeft(2, '0');
 
-class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.status});
-
-  final ManagedListingStatus status;
-
-  @override
-  Widget build(BuildContext context) => Chip(
-    visualDensity: VisualDensity.compact,
-    label: Text(switch (status) {
-      ManagedListingStatus.pendingReview =>
-        context.l10n.managedListingStatusPending,
-      ManagedListingStatus.active => context.l10n.managedListingStatusActive,
-      ManagedListingStatus.sold => context.l10n.managedListingStatusSold,
-      ManagedListingStatus.rejected =>
-        context.l10n.managedListingStatusRejected,
-      ManagedListingStatus.archived =>
-        context.l10n.managedListingStatusArchived,
-    }),
-  );
-}
+// `busy` is shared across every action on a card (see managed_listings_screen.dart's
+// `controller.actionListingId == listing.id`) — there's no per-button in-flight state, so
+// every button shows the spinner together while any one of them is running. Only Delete used
+// to do this; Edit/Bump/Mark-sold just went inert (onPressed: null) with no visible feedback,
+// which read as a dead tap on a slow connection.
+Widget _actionIcon(bool busy, IconData icon) => busy
+    ? const SizedBox.square(
+        dimension: 18,
+        child: CircularProgressIndicator(strokeWidth: 2),
+      )
+    : Icon(icon);

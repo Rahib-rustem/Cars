@@ -149,7 +149,7 @@ void main() {
         repository: _FakeCatalogRepository(richMeta),
         openAdvanced: true,
         interact: (tester) async =>
-            _tapVisible(tester, find.text('VIN təsdiqlənib')),
+            _tapVisible(tester, find.text('VIN yoxlanılıb')),
       );
 
       expect(filter!.vinVerified, isTrue);
@@ -323,14 +323,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('VIN təsdiqlənib'), findsNothing);
+      expect(find.text('VIN yoxlanılıb'), findsNothing);
       expect(find.byKey(const Key('catalogFilterListingId')), findsNothing);
       expect(find.text('Ətraflı axtarış'), findsOneWidget);
 
       await _tapVisible(tester, find.text('Ətraflı axtarış'));
       await tester.pumpAndSettle();
 
-      expect(find.text('VIN təsdiqlənib'), findsOneWidget);
+      expect(find.text('VIN yoxlanılıb'), findsOneWidget);
       expect(find.byKey(const Key('catalogFilterListingId')), findsOneWidget);
       expect(find.text('Ətraflı axtarış'), findsNothing);
 

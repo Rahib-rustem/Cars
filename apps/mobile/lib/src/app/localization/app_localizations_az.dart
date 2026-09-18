@@ -272,7 +272,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilterNoForParts => 'Ehtiyat hissəsi üçün deyil';
 
   @override
-  String get catalogFilterVinVerified => 'VIN təsdiqlənib';
+  String get catalogFilterVinVerified => 'VIN yoxlanılıb';
 
   @override
   String get catalogFilterSellerType => 'Satıcı';
@@ -398,7 +398,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailSellerPrivateFallback => 'Fərdi';
 
   @override
-  String get detailVerifiedDealer => 'Təsdiqlənmiş diler';
+  String get detailVerifiedDealer => 'Doğrulanmış diler';
 
   @override
   String get detailOfficialDistributor => 'Rəsmi nümayəndə';
@@ -523,7 +523,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailBarterPossible => 'Barter mümkündür';
 
   @override
-  String get detailVinVerified => 'VIN təsdiqlənib';
+  String get detailVinVerified => 'VIN yoxlanılıb';
 
   @override
   String get detailForPartsWarning => 'Ehtiyat hissəsi üçün satılır';

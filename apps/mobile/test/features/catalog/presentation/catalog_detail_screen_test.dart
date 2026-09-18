@@ -229,7 +229,7 @@ void main() {
       // Credit/barter/VIN highlight chips near the price.
       expect(find.text('Kredit mümkündür'), findsOneWidget);
       expect(find.text('Barter mümkündür'), findsOneWidget);
-      expect(find.text('VIN təsdiqlənib'), findsOneWidget);
+      expect(find.text('VIN yoxlanılıb'), findsOneWidget);
 
       // View count + published date/time in the metadata row below the
       // gallery, plus the dedicated for-parts warning.

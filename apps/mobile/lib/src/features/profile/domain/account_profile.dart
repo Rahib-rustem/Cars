@@ -33,7 +33,10 @@ final class AccountProfile {
   final int? dealerId;
   final String? companyName;
 
-  /// Raw enum name (`SHOWROOM`/`IMPORTER`), same convention as [role].
+  /// Raw enum name — currently always `SHOWROOM` (every business on the
+  /// platform is an Avtosalon; the only admin-granted distinction is
+  /// [dealerVerified]/official-representative status, not business type),
+  /// same convention as [role].
   final String? businessType;
   final bool dealerVerified;
 
