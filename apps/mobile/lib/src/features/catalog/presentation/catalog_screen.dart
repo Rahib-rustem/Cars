@@ -67,11 +67,10 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   }
 
   Future<void> _openFilters() async {
-    final next = await showModalBottomSheet<CatalogFilter>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => CatalogFilterSheet(initial: _controller.filter),
+    final next = await Navigator.of(context).push<CatalogFilter>(
+      MaterialPageRoute(
+        builder: (context) => CatalogFilterSheet(initial: _controller.filter),
+      ),
     );
     if (next != null) await _controller.applyFilter(next);
   }
@@ -121,8 +120,18 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         AppSpacing.md,
         AppSpacing.xxs,
       ),
+      // Same row order as CatalogResultsHeader (leading space, bell, then
+      // filter button pinned to the right) — this bar is only what shows
+      // before that header mounts (loading/failure/empty states), so a
+      // different order here made the filter button visibly jump from
+      // left to right the moment the first page finished loading.
       child: Row(
         children: [
+          const Expanded(child: SizedBox.shrink()),
+          if (authed) ...[
+            const NotificationBell(),
+            const SizedBox(width: AppSpacing.xs),
+          ],
           OutlinedButton.icon(
             onPressed: _openFilters,
             icon: const Icon(Icons.filter_alt_outlined, size: 16),
@@ -132,8 +141,6 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               visualDensity: VisualDensity.compact,
             ),
           ),
-          const Spacer(),
-          if (authed) const NotificationBell(),
         ],
       ),
     );

@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 
@@ -28,14 +30,15 @@ List<CatalogFilterChipDisplay> catalogFilterChipDisplays(
     add('location', '${l10n.catalogFilterLocation}: $location');
   }
   if (filter.priceMin != null || filter.priceMax != null) {
-    final from = filter.priceMin?.toString() ?? '…';
-    final to = filter.priceMax?.toString() ?? '…';
-    add('price', '${l10n.catalogMinPrice}–${l10n.catalogMaxPrice}: $from–$to');
+    final format = NumberFormat.decimalPattern(l10n.localeName);
+    final from = filter.priceMin != null ? format.format(filter.priceMin) : '…';
+    final to = filter.priceMax != null ? format.format(filter.priceMax) : '…';
+    add('price', '${l10n.catalogFilterPriceLabel}: $from–$to ₼');
   }
   if (filter.yearMin != null || filter.yearMax != null) {
     final from = filter.yearMin?.toString() ?? '…';
     final to = filter.yearMax?.toString() ?? '…';
-    add('year', '${l10n.catalogMinYear}–${l10n.catalogMaxYear}: $from–$to');
+    add('year', '${l10n.catalogFilterYearLabel}: $from–$to');
   }
   if (filter.condition == 'NEW') add('condition', l10n.catalogConditionNew);
   if (filter.condition == 'USED') add('condition', l10n.catalogConditionUsed);

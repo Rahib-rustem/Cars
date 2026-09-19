@@ -74,16 +74,16 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogAllModels => 'Bütün modellər';
 
   @override
-  String get catalogMinYear => 'Minimum il';
+  String get catalogFilterPriceRange => 'Qiymət (₼)';
 
   @override
-  String get catalogMaxYear => 'Maksimum il';
+  String get catalogFilterYearRange => 'İl';
 
   @override
-  String get catalogMinPrice => 'Minimum qiymət';
+  String get catalogFilterPriceLabel => 'Qiymət';
 
   @override
-  String get catalogMaxPrice => 'Maksimum qiymət';
+  String get catalogFilterYearLabel => 'Buraxılış ili';
 
   @override
   String get catalogApplyFilter => 'Axtar';

@@ -186,8 +186,11 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   VehicleOption _makeOption(VehicleMakeResponse item) =>
       VehicleOption(id: item.id!, name: item.name!, logoUrl: item.logoUrl);
 
-  VehicleOption _modelOption(VehicleModelResponse item) =>
-      VehicleOption(id: item.id!, name: item.name!);
+  VehicleOption _modelOption(VehiclePickerModelResponse item) => VehicleOption(
+    id: item.id!,
+    name: item.name!,
+    featured: item.suggested ?? false,
+  );
 
   Future<Result<List<VehicleOption>>> _options<T>(
     Future<List<T>> Function() load,

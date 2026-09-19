@@ -606,6 +606,8 @@ const az = {
   'listing.filters.yearFrom':         'İl, min',
   'listing.filters.yearTo':           'maks',
   'listing.filters.year':             'Buraxılış ili',
+  'listing.filters.rangeFrom':        'min',
+  'listing.filters.rangeTo':          'maks',
   'listing.filters.maxMileage':       'Maks. yürüş (km)',
   'listing.filters.mileageFrom':      'min',
   'listing.filters.mileageTo':        'maks',

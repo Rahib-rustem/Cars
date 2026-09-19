@@ -7,21 +7,21 @@ import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
-import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter_defaults.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_grouped_makes.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/filter/vehicle_filter_controller.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/filter/vehicle_option_dropdown.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_suggest_field.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_city_picker.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_city_picker.dart'
+    show catalogPopularCityNames;
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_connected_range.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_toggle_chip.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_color_select.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_field.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_quick_filter_chips.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_year_combo_field.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_option_grid.dart';
 
 class CatalogFilterSheet extends ConsumerStatefulWidget {
   const CatalogFilterSheet({required this.initial, super.key});
@@ -50,7 +50,25 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
 
   CatalogMeta _meta = const CatalogMeta();
   bool _loadingMeta = true;
-  List<String> _popularMakes = catalogPopularMakeNamesFallback;
+
+  CatalogGroupedMakes _groupedMakes = const CatalogGroupedMakes();
+  bool _makesLoading = true;
+  String _makeSearchQuery = '';
+  List<VehicleOption> _makeSearchResults = const [];
+  bool _makeOtherRevealed = false;
+  String _modelSearchQuery = '';
+  List<VehicleOption> _modelSearchResults = const [];
+
+  List<VehicleOption> _popularCities = const [];
+  bool _citiesLoading = true;
+  String _citySearchQuery = '';
+  List<VehicleOption> _citySearchResults = const [];
+
+  // Lifted here (not each grid's own internal state) so that while either
+  // is actively being picked, it can claim the full row instead of staying
+  // squeezed into its 50% half — see _mainSection.
+  bool _makeExpanded = false;
+  bool _modelExpanded = false;
 
   String? _condition;
   String? _fuelType;
@@ -85,7 +103,8 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       () => _vehicles.initialize(make: initial.make, model: initial.model),
     );
     Future<void>.microtask(_loadMeta);
-    Future<void>.microtask(_loadPopularMakes);
+    Future<void>.microtask(_loadGroupedMakes);
+    Future<void>.microtask(_loadPopularCities);
 
     _yearMin = TextEditingController(text: initial.yearMin?.toString());
     _yearMax = TextEditingController(text: initial.yearMax?.toString());
@@ -133,37 +152,95 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     });
   }
 
-  Future<void> _loadPopularMakes() async {
+  Future<void> _loadGroupedMakes() async {
     final result = await ref.read(catalogRepositoryProvider).getGroupedMakes();
     if (!mounted) return;
-    if (result case Success(value: final grouped)) {
-      final names = grouped.popular.map((item) => item.name).toList();
-      if (names.isNotEmpty) {
-        setState(() => _popularMakes = names);
-      }
+    setState(() {
+      _makesLoading = false;
+      if (result case Success(value: final grouped)) _groupedMakes = grouped;
+    });
+  }
+
+  Future<void> _onMakeSearchChanged(String query) async {
+    setState(() => _makeSearchQuery = query);
+    if (query.trim().isEmpty) {
+      setState(() => _makeSearchResults = const []);
+      return;
+    }
+    final result = await ref.read(catalogRepositoryProvider).searchMakes(query);
+    if (!mounted || _makeSearchQuery != query) return;
+    if (result case Success(value: final items)) {
+      setState(() => _makeSearchResults = items);
     }
   }
 
-  Future<void> _applyPopularMake(String makeName) async {
+  Future<void> _onModelSearchChanged(String query) async {
+    setState(() => _modelSearchQuery = query);
+    final make = _vehicles.selectedMake;
+    if (make == null || query.trim().isEmpty) {
+      setState(() => _modelSearchResults = const []);
+      return;
+    }
     final result = await ref
         .read(catalogRepositoryProvider)
-        .searchMakes(makeName);
-    if (!mounted) return;
-    switch (result) {
-      case Success(value: final options):
-        final match = options
-            .where((item) => item.name.toLowerCase() == makeName.toLowerCase())
-            .firstOrNull;
-        if (match != null) {
-          await _vehicles.pickMake(match);
-        } else {
-          _vehicles.setMakeText(makeName);
-        }
-      case Failure():
-        _vehicles.setMakeText(makeName);
+        .searchModels(make.id, query: query);
+    if (!mounted || _modelSearchQuery != query) return;
+    if (result case Success(value: final items)) {
+      setState(() => _modelSearchResults = items);
     }
-    setState(() {});
   }
+
+  Future<void> _loadPopularCities() async {
+    final result = await ref.read(catalogRepositoryProvider).searchCities('');
+    if (!mounted) return;
+    setState(() {
+      _citiesLoading = false;
+      if (result case Success(value: final items)) {
+        // Same shortlist/order as the old city sheet's `popular` — the
+        // curated names, in that order, filtered against what actually
+        // came back from the backend.
+        _popularCities = [
+          for (final name in catalogPopularCityNames)
+            ...items.where((city) => city.name == name),
+        ];
+      }
+    });
+  }
+
+  Future<void> _onCitySearchChanged(String query) async {
+    setState(() => _citySearchQuery = query);
+    if (query.trim().isEmpty) {
+      setState(() => _citySearchResults = const []);
+      return;
+    }
+    final result = await ref.read(catalogRepositoryProvider).searchCities(query);
+    if (!mounted || _citySearchQuery != query) return;
+    if (result case Success(value: final items)) {
+      setState(() => _citySearchResults = items);
+    }
+  }
+
+  /// Guarantees the currently-picked make is findable in the values handed
+  /// to ListingOptionGrid — otherwise its collapsed-pill lookup silently
+  /// fails for a make that came from search but isn't in the popular set.
+  List<VehicleOption> get _makeGridValues {
+    final base = _makeSearchQuery.trim().isEmpty
+        ? _groupedMakes.popular
+        : _makeSearchResults;
+    final selected = _vehicles.selectedMake;
+    if (selected == null) return base;
+    final alreadyListed =
+        base.any((m) => m.id == selected.id) ||
+        (_makeSearchQuery.trim().isEmpty &&
+            _groupedMakes.other.any((m) => m.id == selected.id));
+    return alreadyListed ? base : [selected, ...base];
+  }
+
+  ListingCatalogOption _vehicleToOption(VehicleOption v) =>
+      ListingCatalogOption(id: v.id, name: v.name, logoUrl: v.logoUrl);
+
+  VehicleOption _optionToVehicle(ListingCatalogOption o) =>
+      VehicleOption(id: o.id, name: o.name, logoUrl: o.logoUrl);
 
   @override
   void dispose() {
@@ -190,83 +267,58 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.92,
-      ),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.md,
-          AppSpacing.xxs,
-          AppSpacing.md,
-          MediaQuery.viewInsetsOf(context).bottom + AppSpacing.sm,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Fixed outside the scrollable body — mirrors web's modal, whose
-            // close (X) is reachable at any scroll position instead of
-            // scrolling away with the advanced sections.
-            _buildSheetHeader(context),
-            const SizedBox(height: AppSpacing.xs),
-            // Mirrors web's border-b/border-t around the scrollable body —
-            // a clear seam between the fixed chrome and the content.
-            const Divider(height: 1),
-            const SizedBox(height: AppSpacing.sm),
-            if (_advancedOpen)
-              Expanded(child: _buildScrollBody(context))
-            else
-              Flexible(
-                child: SingleChildScrollView(child: _buildCompactBody(context)),
+    // Full-screen route, not a bottom sheet — "filter full ekranı tutsun".
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.xs,
+            AppSpacing.md,
+            MediaQuery.viewInsetsOf(context).bottom + AppSpacing.sm,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Fixed outside the scrollable body — mirrors web's modal, whose
+              // close (X) is reachable at any scroll position instead of
+              // scrolling away with the advanced sections.
+              _buildSheetHeader(context),
+              const SizedBox(height: AppSpacing.xs),
+              // Mirrors web's border-b/border-t around the scrollable body —
+              // a clear seam between the fixed chrome and the content.
+              const Divider(height: 1),
+              const SizedBox(height: AppSpacing.sm),
+              if (_advancedOpen)
+                Expanded(child: _buildScrollBody(context))
+              else
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: _buildCompactBody(context),
+                  ),
+                ),
+              const SizedBox(height: AppSpacing.sm),
+              const Divider(height: 1),
+              const SizedBox(height: AppSpacing.sm),
+              // Mirrors web's footer: Apply alone, full width — Reset lives
+              // in the fixed header now, de-emphasized next to Search.
+              FilledButton.icon(
+                onPressed: () => Navigator.pop(context, _filter),
+                icon: const Icon(Icons.search),
+                label: Text(context.l10n.catalogApplyFilter),
               ),
-            const SizedBox(height: AppSpacing.sm),
-            const Divider(height: 1),
-            const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  // Mirrors web's "Sıfırla" — clears and applies immediately
-                  // (pops with an empty filter) rather than just resetting
-                  // the in-sheet draft, so one tap actually clears results.
-                  child: OutlinedButton(
-                    onPressed: () =>
-                        Navigator.pop(context, const CatalogFilter()),
-                    child: Text(context.l10n.catalogFilterReset),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  // Mirrors web's flex-1/flex-1 footer — Reset and Apply are
-                  // equal width, not Apply dominating at 2x.
-                  child: FilledButton.icon(
-                    onPressed: () => Navigator.pop(context, _filter),
-                    icon: const Icon(Icons.search),
-                    label: Text(context.l10n.catalogApplyFilter),
-                  ),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
+  // No drag handle — full-screen route, not a sheet.
   Widget _buildSheetHeader(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Center(
-        child: Container(
-          width: 40,
-          height: 4,
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.outlineVariant,
-            borderRadius: BorderRadius.circular(AppRadii.pill),
-          ),
-        ),
-      ),
-      const SizedBox(height: AppSpacing.xs),
       Row(
         children: [
           Expanded(
@@ -276,6 +328,16 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
                 context,
               ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
             ),
+          ),
+          // De-emphasized text button, not equal weight with Apply — mirrors
+          // web's header-based "Sıfırla" (moved out of the footer).
+          TextButton(
+            onPressed: () => Navigator.pop(context, const CatalogFilter()),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
+              visualDensity: VisualDensity.compact,
+            ),
+            child: Text(context.l10n.catalogFilterReset),
           ),
           IconButton(
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
@@ -308,34 +370,22 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     ],
   );
 
+  // Year and fuel type moved to _mainSection (see there) — car searchers
+  // reach for make/model/year/fuel type first, so those stay in the
+  // always-visible primary group instead of behind "Ətraflı axtarış".
+  // Body type is what's left of this section's original trio.
   List<Widget> _advancedSpecsSection(BuildContext context) => [
     _SectionLabel(context.l10n.catalogFilterSectionSpecs),
     const SizedBox(height: AppSpacing.xs),
-    _filterRow([
-      CatalogYearComboField(
-        label: context.l10n.catalogMinYear,
-        controller: _yearMin,
-      ),
-      CatalogYearComboField(
-        label: context.l10n.catalogMaxYear,
-        controller: _yearMax,
-      ),
-    ]),
-    _filterGap(),
-    _filterRow([
-      _optionDropdown(
+    SizedBox(
+      width: double.infinity,
+      child: _optionDropdown(
         label: context.l10n.catalogFilterBodyType,
         selectedId: _bodyType,
         options: _bodyTypeOptions(context),
         onSelected: (value) => setState(() => _bodyType = value),
       ),
-      _optionDropdown(
-        label: context.l10n.catalogFilterFuelType,
-        selectedId: _fuelType,
-        options: _fuelTypeOptions(context),
-        onSelected: (value) => setState(() => _fuelType = value),
-      ),
-    ]),
+    ),
   ];
 
   List<Widget> _advancedHistorySection(BuildContext context) => [
@@ -375,42 +425,128 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
           const SizedBox(height: AppSpacing.xs),
           _extrasGrid(context, compact: true),
         ],
-        const SizedBox(height: AppSpacing.md),
-        _SectionLabel(context.l10n.catalogFilterPopularMakes),
-        const SizedBox(height: AppSpacing.xs),
-        _popularMakesGrid(context, compact: true),
-        const SizedBox(height: AppSpacing.xs),
       ],
     ),
   );
 
-  List<Widget> _mainSection(BuildContext context, {bool compact = false}) => [
-    _filterRow([
-      CatalogFilterSuggestField(
+  ListingOptionGrid _makeGrid(BuildContext context, {required bool fullWidth}) =>
+      ListingOptionGrid(
         label: context.l10n.catalogMake,
-        value: _vehicles.makeDisplay,
-        disabled: _vehicles.loading,
-        logoUrl: _vehicles.selectedMakeLogoUrl,
-        onChanged: (text) => setState(() => _vehicles.setMakeText(text)),
-        onSelected: (make) async {
-          await _vehicles.pickMake(make);
-          if (mounted) setState(() {});
+        values: _makeGridValues.map(_vehicleToOption).toList(),
+        selectedId: _vehicles.selectedMake?.id,
+        loading: _makesLoading,
+        // Filter context: stays a closed field until tapped, unlike
+        // create-listing's guided auto-expand — "markaya klikldikdə grid
+        // panel açılmalıdı", not on its own.
+        startCollapsed: true,
+        fullWidthCollapsed: fullWidth,
+        expanded: _makeExpanded,
+        onExpandedChanged: (value) => setState(() {
+          _makeExpanded = value;
+          if (value) _modelExpanded = false;
+        }),
+        onChanged: (opt) => _vehicles.pickMake(_optionToVehicle(opt)),
+        onClear: () {
+          _vehicles.selectMake(null);
+          setState(() {
+            _makeSearchQuery = '';
+            _makeSearchResults = const [];
+            _makeOtherRevealed = false;
+          });
         },
-        loadSections: _loadMakeSections,
+        onSearchChanged: _onMakeSearchChanged,
+        otherValues: _makeSearchQuery.trim().isEmpty
+            ? _groupedMakes.other.map(_vehicleToOption).toList()
+            : null,
+        otherLabel: context.l10n.catalogAllOtherMakes,
+        showOther: _makeOtherRevealed,
+        onShowOther: () => setState(() => _makeOtherRevealed = true),
+      );
+
+  ListingOptionGrid _modelGrid(BuildContext context) => ListingOptionGrid(
+    label: context.l10n.catalogModel,
+    // Suggested (most common in the Azerbaijan market) models first, same
+    // as the create-listing form's own picker — full list only once
+    // searching or "Bütün modellər" was tapped.
+    values:
+        (_modelSearchQuery.trim().isEmpty
+                ? _vehicles.visibleModels
+                : _modelSearchResults)
+            .map(_vehicleToOption)
+            .toList(),
+    selectedId: _vehicles.selectedModel?.id,
+    loading: _vehicles.loadingModels,
+    // Same as make above — only opens on tap, never automatically just
+    // because a make was picked.
+    startCollapsed: true,
+    fullWidthCollapsed: true,
+    expanded: _modelExpanded,
+    onExpandedChanged: (value) => setState(() {
+      _modelExpanded = value;
+      if (value) _makeExpanded = false;
+    }),
+    onChanged: (opt) => _vehicles.pickModel(_optionToVehicle(opt)),
+    onClear: () {
+      _vehicles.selectModel(null);
+      setState(() {
+        _modelSearchQuery = '';
+        _modelSearchResults = const [];
+      });
+    },
+    onSearchChanged: _onModelSearchChanged,
+    otherValues: _modelSearchQuery.trim().isEmpty
+        ? _vehicles.otherModels.map(_vehicleToOption).toList()
+        : null,
+    otherLabel: context.l10n.catalogAllModels,
+    showOther: _vehicles.allModelsRevealed,
+    onShowOther: _vehicles.revealAllModels,
+    forceIconGrid: true,
+    fallbackIcon: null,
+  );
+
+  List<Widget> _mainSection(BuildContext context, {bool compact = false}) => [
+    // Make alone claims the full row until it's answered — "Marka ilk
+    // dəfə tam filter sectionu tutsun". Once picked, Make and Model sit
+    // side by side at an even 50/50 split — unless one of them is
+    // actively being (re)picked, in which case IT claims the full row
+    // instead of cramming a 4-column icon grid into half the screen.
+    if (_vehicles.selectedMake == null || _makeExpanded)
+      _makeGrid(context, fullWidth: true)
+    else if (_modelExpanded)
+      _modelGrid(context)
+    else
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: _makeGrid(context, fullWidth: true)),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(child: _modelGrid(context)),
+        ],
       ),
-      CatalogFilterSuggestField(
-        label: context.l10n.catalogModel,
-        value: _vehicles.modelDisplay,
-        disabled: _vehicles.selectedMake == null || _vehicles.loadingModels,
-        onChanged: (text) => setState(() => _vehicles.setModelText(text)),
-        onSelected: (model) => setState(() => _vehicles.pickModel(model)),
-        loadSections: _loadModelSections,
+    _filterGap(),
+    // Right after make/model — car searchers reach for year and fuel
+    // type next, before city/price, so these stay in the always-visible
+    // primary group instead of hiding behind "Ətraflı axtarış". Plain
+    // joined min/max box — same component and behavior as price/mileage/
+    // engine/power (and web's own year field), not a separate stateful
+    // type-or-pick dropdown that could pop open on its own.
+    CatalogConnectedRange(
+      leadingLabel: context.l10n.catalogFilterYearRange,
+      fromController: _yearMin,
+      toController: _yearMax,
+      fromLabel: context.l10n.catalogFilterFrom,
+      toLabel: context.l10n.catalogFilterTo,
+    ),
+    _filterGap(),
+    SizedBox(
+      width: double.infinity,
+      child: _optionDropdown(
+        label: context.l10n.catalogFilterFuelType,
+        selectedId: _fuelType,
+        options: _fuelTypeOptions(context),
+        onSelected: (value) => setState(() => _fuelType = value),
       ),
-    ]),
-    if (_vehicles.loading || _vehicles.loadingModels) ...[
-      _filterGap(),
-      const LinearProgressIndicator(),
-    ],
+    ),
     if (_vehicles.failure != null) ...[
       _filterGap(),
       Row(
@@ -429,18 +565,39 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       ),
     ],
     _filterGap(),
-    CatalogCityPicker(
-      value: _location,
-      searchCities: (query) =>
-          ref.read(catalogRepositoryProvider).searchCities(query),
-      onChanged: (next) => setState(() => _location = next),
+    // Same closed-field/tap-to-open card grid as make/model — was a
+    // separate popup bottom sheet before, which broke the consistent
+    // design language the rest of the panel now has.
+    ListingOptionGrid(
+      label: context.l10n.catalogFilterLocation,
+      values: (_citySearchQuery.trim().isEmpty
+              ? _popularCities
+              : _citySearchResults)
+          .map(_vehicleToOption)
+          .toList(),
+      selectedId: _location,
+      loading: _citiesLoading,
+      startCollapsed: true,
+      fullWidthCollapsed: true,
+      onChanged: (opt) => setState(() => _location = opt.name),
+      onClear: () {
+        setState(() {
+          _location = null;
+          _citySearchQuery = '';
+          _citySearchResults = const [];
+        });
+      },
+      onSearchChanged: _onCitySearchChanged,
+      forceIconGrid: true,
+      fallbackIcon: null,
     ),
     _filterGap(),
     CatalogConnectedRange(
+      leadingLabel: context.l10n.catalogFilterPriceRange,
       fromController: _priceMin,
       toController: _priceMax,
-      fromLabel: context.l10n.catalogMinPrice,
-      toLabel: context.l10n.catalogMaxPrice,
+      fromLabel: context.l10n.catalogFilterFrom,
+      toLabel: context.l10n.catalogFilterTo,
     ),
     _filterGap(AppSpacing.xxs),
     CatalogQuickFilterChips(
@@ -621,25 +778,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
         ],
       );
 
-  Widget _popularMakesGrid(BuildContext context, {bool compact = false}) =>
-      GridView.count(
-        crossAxisCount: 2,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        crossAxisSpacing: AppSpacing.xxs,
-        mainAxisSpacing: AppSpacing.xxs,
-        childAspectRatio: compact ? 3.8 : 2.8,
-        children: [
-          for (final make in _popularMakes)
-            CatalogFilterToggleChip(
-              label: make,
-              active: _vehicles.makeDisplay.toLowerCase() == make.toLowerCase(),
-              compact: compact,
-              onPressed: () => _applyPopularMake(make),
-            ),
-        ],
-      );
-
   Widget _listingIdField(BuildContext context) => TextField(
     key: const Key('catalogFilterListingId'),
     controller: _listingId,
@@ -747,61 +885,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       name: context.l10n.catalogTransmissionSemiAutomatic,
     ),
   ];
-
-  Future<List<CatalogSuggestSection>> _loadMakeSections(String query) async {
-    final repository = ref.read(catalogRepositoryProvider);
-    if (query.trim().isEmpty) {
-      final result = await repository.getGroupedMakes();
-      if (result case Success(value: final grouped)) {
-        return _groupedMakeSections(grouped);
-      }
-      return const [];
-    }
-    final result = await repository.searchMakes(query);
-    if (result case Success(value: final items)) {
-      if (items.isEmpty) return const [];
-      return [CatalogSuggestSection(key: 'search', title: '', items: items)];
-    }
-    return const [];
-  }
-
-  Future<List<CatalogSuggestSection>> _loadModelSections(String query) async {
-    final make = _vehicles.selectedMake;
-    if (make == null) return const [];
-    final result = await ref
-        .read(catalogRepositoryProvider)
-        .searchModels(make.id, query: query);
-    if (result case Success(value: final items)) {
-      if (items.isEmpty) return const [];
-      return [CatalogSuggestSection(key: 'models', title: '', items: items)];
-    }
-    return const [];
-  }
-
-  List<CatalogSuggestSection> _groupedMakeSections(
-    CatalogGroupedMakes grouped,
-  ) {
-    final sections = <CatalogSuggestSection>[];
-    if (grouped.popular.isNotEmpty) {
-      sections.add(
-        CatalogSuggestSection(
-          key: 'popular',
-          title: context.l10n.catalogFilterPopularMakes,
-          items: grouped.popular,
-        ),
-      );
-    }
-    if (grouped.other.isNotEmpty) {
-      sections.add(
-        CatalogSuggestSection(
-          key: 'other',
-          title: context.l10n.catalogAllOtherMakes,
-          items: grouped.other,
-        ),
-      );
-    }
-    return sections;
-  }
 
   String _advancedMoreLabel(BuildContext context) {
     final count = _filter.advancedCount;

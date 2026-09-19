@@ -8,6 +8,7 @@ import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { ChevronDownIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
+import { FilterOptionGrid } from './FilterOptionGrid';
 import { FilterSuggestInput } from './FilterSuggestInput';
 import { QuickFilterChips } from './QuickFilterChips';
 import { BODY_TYPE_OPTIONS, type CarFilterValues } from './carFilterUtils';
@@ -152,6 +153,7 @@ export function ConnectedRange({
   onToChange,
   variant = 'number',
   className,
+  showGroupLabel = false,
 }: {
   groupLabel: string;
   fromPlaceholder: string;
@@ -162,16 +164,31 @@ export function ConnectedRange({
   onToChange: (v: string) => void;
   variant?: 'number' | 'year';
   className?: string;
+  /** Renders `groupLabel` as a visible leading chip (same as `CompactRange`'s),
+   * instead of just an a11y-only `aria-label` — makes it unmistakable this is
+   * one isolated range group, not two unrelated fields next to whatever sits
+   * beside it. Off by default so the desktop search bar (dense) keeps its
+   * current, tighter look; the mobile sheet opts in. */
+  showGroupLabel?: boolean;
 }) {
   return (
     <div
       className={cn(
+        // No overflow-hidden here (unlike CompactRange) — YearComboField's
+        // dropdown is an absolutely-positioned descendant of this div, and
+        // clipping would hide it. The individual fields' own border-radius
+        // classes below don't visibly matter without a distinct fill.
         'flex rounded-lg border border-gray-200 bg-white focus-within:border-primary-600 focus-within:ring-1 focus-within:ring-primary-600/40',
         className,
       )}
       role="group"
       aria-label={groupLabel}
     >
+      {showGroupLabel && (
+        <span className="flex shrink-0 items-center whitespace-nowrap rounded-l-[7px] border-r border-gray-100 bg-gray-50 px-1.5 text-[11px] font-medium text-gray-600">
+          {groupLabel}
+        </span>
+      )}
       {variant === 'year' ? (
         <YearComboField label={fromPlaceholder} value={fromValue} onChange={onFromChange} roundedClass="rounded-none rounded-l-[7px]" />
       ) : (
@@ -393,6 +410,10 @@ export function PrimaryFilterFields({
 }: PrimaryFilterFieldsProps) {
   const { t } = useI18n();
   const loadCities = useLoadCities();
+  // Only one of make/model/city's icon-grid panel is open at a time — the
+  // one being picked claims the full row instead of squeezing a 4-column
+  // grid into a 50% column (mirrors the Flutter app's own coordination).
+  const [expandedField, setExpandedField] = useState<'make' | 'model' | 'city' | null>(null);
 
   const bodyOptions = BODY_TYPE_OPTIONS.map((o) => ({
     value: o.value,
@@ -532,53 +553,99 @@ export function PrimaryFilterFields({
     );
   }
 
+  // Make claims the full row until it's answered, or while it's actively
+  // being (re)picked; once both make and model are set (or just idle
+  // pills), they sit side by side at an even 50/50 split — same layout
+  // contract as the Flutter app's filter sheet.
+  const makeGrid = (
+    <FilterOptionGrid
+      mode="make"
+      label={t('car.make')}
+      value={values.make ?? ''}
+      onChange={(name) => {
+        setValues((prev) => {
+          const next: CarFilterValues = { ...prev, make: name };
+          if (prev.make !== name) delete next.model;
+          return next;
+        });
+      }}
+      expanded={expandedField === 'make'}
+      onExpandedChanged={(v) => setExpandedField(v ? 'make' : null)}
+    />
+  );
+  const modelGrid = (
+    <FilterOptionGrid
+      mode="model"
+      makeId={makeId}
+      label={t('car.model')}
+      value={values.model ?? ''}
+      onChange={(name) => set('model', name)}
+      expanded={expandedField === 'model'}
+      onExpandedChanged={(v) => setExpandedField(v ? 'model' : null)}
+    />
+  );
+  const cityGrid = (
+    <FilterOptionGrid
+      mode="city"
+      label={t('car.location')}
+      value={values.location ?? ''}
+      onChange={(name) => set('location', name)}
+      expanded={expandedField === 'city'}
+      onExpandedChanged={(v) => setExpandedField(v ? 'city' : null)}
+    />
+  );
+
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-1.5">
-        <FilterSuggestInput
-          mode="make"
-          placeholder={t('car.make')}
-          value={values.make ?? ''}
-          onChange={(name) => {
-            setValues((prev) => {
-              const next: CarFilterValues = { ...prev, make: name };
-              if (prev.make !== name) delete next.model;
-              return next;
-            });
-          }}
-        />
-        <FilterSuggestInput
-          mode="model"
-          makeId={makeId}
-          disabled={!values.make?.trim()}
-          placeholder={
-            values.make?.trim() ? t('car.model') : t('listing.filters.selectMakeFirst')
-          }
-          value={values.model ?? ''}
-          onChange={(name) => set('model', name)}
+        {!values.make?.trim() || expandedField === 'make' ? (
+          <div className="col-span-2">{makeGrid}</div>
+        ) : expandedField === 'model' ? (
+          <div className="col-span-2">{modelGrid}</div>
+        ) : (
+          <>
+            {makeGrid}
+            {modelGrid}
+          </>
+        )}
+        {/* Right after make/model — car searchers reach for year and fuel
+            type next, before city/price. */}
+        <ConnectedRange
+          className="col-span-2"
+          groupLabel={t('listing.filters.year')}
+          // Generic "min"/"maks" here, not the "İl, min"/"Qiymət, min"
+          // keys desktop's un-labelled field relies on — the visible
+          // group chip already says what this is, so repeating it inside
+          // each field would just be noise.
+          fromPlaceholder={t('listing.filters.rangeFrom')}
+          toPlaceholder={t('listing.filters.rangeTo')}
+          fromValue={values.yearMin ?? ''}
+          toValue={values.yearMax ?? ''}
+          onFromChange={(v) => set('yearMin', v)}
+          onToChange={(v) => set('yearMax', v)}
+          variant="year"
+          showGroupLabel
         />
         <div className="col-span-2">
-          <CitySelect
-            floatingLabel
-            value={values.location ?? ''}
-            onChange={(location) => set('location', location)}
-            loadCities={loadCities}
-            placeholder={t('car.location')}
-            searchPlaceholder={t('action.search')}
-            emptyMessage={t('listing.filters.suggestEmpty')}
-            loadFailedMessage={t('admin.cars.citiesLoadError')}
-            clearable
+          <FloatingLabelSelect
+            aria-label={t('car.fuel')}
+            label={t('car.fuel')}
+            options={fuelOptions}
+            value={values.fuelType ?? ''}
+            onChange={(e) => set('fuelType', e.target.value)}
           />
         </div>
+        <div className="col-span-2">{cityGrid}</div>
         <ConnectedRange
           className="col-span-2"
           groupLabel={t('car.price')}
-          fromPlaceholder={t('listing.filters.priceFrom')}
-          toPlaceholder={t('listing.filters.priceTo')}
+          fromPlaceholder={t('listing.filters.rangeFrom')}
+          toPlaceholder={t('listing.filters.rangeTo')}
           fromValue={values.priceMin ?? ''}
           toValue={values.priceMax ?? ''}
           onFromChange={(v) => set('priceMin', v)}
           onToChange={(v) => set('priceMax', v)}
+          showGroupLabel
         />
       </div>
       <QuickFilterChips

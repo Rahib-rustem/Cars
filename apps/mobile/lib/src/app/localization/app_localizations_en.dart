@@ -74,16 +74,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogAllModels => 'All models';
 
   @override
-  String get catalogMinYear => 'Minimum year';
+  String get catalogFilterPriceRange => 'Price (₼)';
 
   @override
-  String get catalogMaxYear => 'Maximum year';
+  String get catalogFilterYearRange => 'Year';
 
   @override
-  String get catalogMinPrice => 'Minimum price';
+  String get catalogFilterPriceLabel => 'Price';
 
   @override
-  String get catalogMaxPrice => 'Maximum price';
+  String get catalogFilterYearLabel => 'Year';
 
   @override
   String get catalogApplyFilter => 'Search';

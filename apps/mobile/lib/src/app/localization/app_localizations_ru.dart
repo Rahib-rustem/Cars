@@ -75,16 +75,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogAllModels => 'Все модели';
 
   @override
-  String get catalogMinYear => 'Минимальный год';
+  String get catalogFilterPriceRange => 'Цена (₼)';
 
   @override
-  String get catalogMaxYear => 'Максимальный год';
+  String get catalogFilterYearRange => 'Год';
 
   @override
-  String get catalogMinPrice => 'Минимальная цена';
+  String get catalogFilterPriceLabel => 'Цена';
 
   @override
-  String get catalogMaxPrice => 'Максимальная цена';
+  String get catalogFilterYearLabel => 'Год выпуска';
 
   @override
   String get catalogApplyFilter => 'Поиск';

@@ -3,14 +3,13 @@
 import type { Car, Page } from '@cars/types';
 import { Button, EmptyState } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { useCatalogFilterSheet } from '@/shared/contexts/CatalogFilterSheetContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll';
-import { FilterIcon } from '@cars/ui/icons';
 import { useCarsInfiniteListing } from '../hooks/useCarsInfiniteListing';
 import { CarCard } from './CarCard';
 import { CarCardSkeleton } from './CarCardSkeleton';
 import { LISTING_CARD_GRID_CLASS } from './listingCardGrid';
+import { MobileFilterTrigger } from './MobileFilterTrigger';
 import { SortSelect } from './SortSelect';
 
 interface CarsListingInfiniteProps {
@@ -47,8 +46,6 @@ export function CarsListingInfinite({ initialPage, filterParams, basePath }: Car
     onLoadMore: loadMore,
   });
 
-  const { setOpen: setMobileFiltersOpen, activeCount } = useCatalogFilterSheet();
-
   if (initialPage.empty) {
     return <EmptyState title={t('common.noResults')} />;
   }
@@ -69,16 +66,12 @@ export function CarsListingInfinite({ initialPage, filterParams, basePath }: Car
               {loadedCount}/{totalElements}
             </p>
           )}
-          <SortSelect value={filterParams.sort ?? ''} basePath={basePath} filterParams={filterParams} />
-          <button
-            type="button"
-            onClick={() => setMobileFiltersOpen(true)}
-            className="flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-2 text-xs font-medium text-gray-700 lg:hidden"
-          >
-            <FilterIcon size={12} />
-            {t('action.filter')}
-            {activeCount > 0 ? ` (${activeCount})` : ''}
-          </button>
+          {/* Desktop only — mobile removed this per explicit feedback ("bu formada
+              sırallamaq olmaz"), same call that already dropped it from the app. */}
+          <div className="hidden lg:block">
+            <SortSelect value={filterParams.sort ?? ''} basePath={basePath} filterParams={filterParams} />
+          </div>
+          <MobileFilterTrigger />
         </div>
       </div>
 

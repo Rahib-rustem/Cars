@@ -580,6 +580,8 @@ const ru: TranslationDictionary = {
   'listing.filters.yearFrom':         'Год, мин',
   'listing.filters.yearTo':           'макс',
   'listing.filters.year':             'Год выпуска',
+  'listing.filters.rangeFrom':        'мин',
+  'listing.filters.rangeTo':          'макс',
   'listing.filters.maxMileage':       'Макс. пробег (км)',
   'listing.filters.mileageFrom':      'мин',
   'listing.filters.mileageTo':        'макс',

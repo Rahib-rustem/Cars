@@ -44,6 +44,10 @@ import {
 interface CarFiltersProps {
   initialParams: Record<string, string | string[] | undefined>;
   basePath?: '/' | '/elanlar';
+  /** Hides the "Marka: Mercedes ×  Filtrləri təmizlə" row — redundant on an
+   * SEO hub page, which already says the same thing via its own h1 and
+   * breadcrumb (e.g. "Avtomobillər > Mercedes"). */
+  hideActiveChips?: boolean;
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -293,17 +297,18 @@ function AdvancedFiltersPanel({
   const chipClass = sheet ? 'w-full justify-center' : undefined;
 
   const yearField = (
-    <ConnectedRange
-      className="col-span-2"
-      groupLabel={t('listing.filters.year')}
-      fromPlaceholder={t('listing.filters.yearFrom')}
-      toPlaceholder={t('listing.filters.yearTo')}
-      fromValue={values.yearMin ?? ''}
-      toValue={values.yearMax ?? ''}
-      onFromChange={(v) => set('yearMin', v)}
-      onToChange={(v) => set('yearMax', v)}
-      variant="year"
-    />
+    <div className="col-span-2">
+      <ConnectedRange
+        groupLabel={t('listing.filters.year')}
+        fromPlaceholder={t('listing.filters.yearFrom')}
+        toPlaceholder={t('listing.filters.yearTo')}
+        fromValue={values.yearMin ?? ''}
+        toValue={values.yearMax ?? ''}
+        onFromChange={(v) => set('yearMin', v)}
+        onToChange={(v) => set('yearMax', v)}
+        variant="year"
+      />
+    </div>
   );
   const bodyField = (
     <FloatingLabelSelect
@@ -485,7 +490,7 @@ function AdvancedFiltersPanel({
   );
 }
 
-export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
+export function CarFilters({ initialParams, basePath = '/', hideActiveChips = false }: CarFiltersProps) {
   const router = useRouter();
   const { t, locale } = useI18n();
   const normalizedInitial = useMemo(() => normalizeFilterParams(initialParams), [initialParams]);
@@ -748,20 +753,28 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
         className="max-h-[92dvh] max-w-lg"
         bodyClassName="px-4 py-4"
         footerClassName="px-4 py-3"
+        headerAction={
+          // De-emphasized on purpose — a plain text link, not a button sharing
+          // the footer's visual weight with "Axtar" (the one real action here).
+          <Button
+            type="button"
+            variant="link"
+            size="sm"
+            onClick={reset}
+            className="h-auto px-0 text-sm font-semibold text-gray-500 no-underline shadow-none hover:text-gray-800"
+          >
+            {t('listing.filters.reset')}
+          </Button>
+        }
         footer={
-          <div className="flex gap-2">
-            <Button type="button" variant="secondary" className="flex-1" onClick={reset}>
-              {t('listing.filters.reset')}
-            </Button>
-            <Button
-              type="button"
-              className="flex-1"
-              leftIcon={<SearchIcon size={16} />}
-              onClick={() => apply()}
-            >
-              {t('action.search')}
-            </Button>
-          </div>
+          <Button
+            type="button"
+            className="w-full"
+            leftIcon={<SearchIcon size={16} />}
+            onClick={() => apply()}
+          >
+            {t('action.search')}
+          </Button>
         }
       >
         <div className="space-y-3">
@@ -803,13 +816,15 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
         </div>
       </Modal>
 
-      <div className="mx-auto max-w-7xl">
-        <ActiveFilterChips
-          values={values}
-          onRemove={(next) => navigate(next)}
-          onClearAll={reset}
-        />
-      </div>
+      {!hideActiveChips && (
+        <div className="mx-auto max-w-7xl">
+          <ActiveFilterChips
+            values={values}
+            onRemove={(next) => navigate(next)}
+            onClearAll={reset}
+          />
+        </div>
+      )}
     </section>
   );
 }

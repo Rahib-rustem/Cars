@@ -595,6 +595,8 @@ const en: TranslationDictionary = {
   'listing.filters.yearFrom':         'Year, min',
   'listing.filters.yearTo':           'max',
   'listing.filters.year':             'Year',
+  'listing.filters.rangeFrom':        'min',
+  'listing.filters.rangeTo':          'max',
   'listing.filters.maxMileage':       'Max mileage (km)',
   'listing.filters.mileageFrom':      'min',
   'listing.filters.mileageTo':        'max',

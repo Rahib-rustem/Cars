@@ -215,10 +215,11 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
       VehicleMakesGroupedResponse();
 
   @override
-  Future<List<VehicleModelResponse>> getModels(String makeId) async => const [];
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
+      const [];
 
   @override
-  Future<List<VehicleModelResponse>> searchModels(
+  Future<List<VehiclePickerModelResponse>> searchModels(
     String makeId, {
     String query = '',
   }) async => getModels(makeId);

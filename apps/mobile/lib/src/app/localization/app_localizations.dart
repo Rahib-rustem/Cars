@@ -226,29 +226,29 @@ abstract class AppLocalizations {
   /// **'Bütün modellər'**
   String get catalogAllModels;
 
-  /// No description provided for @catalogMinYear.
+  /// No description provided for @catalogFilterPriceRange.
   ///
   /// In az, this message translates to:
-  /// **'Minimum il'**
-  String get catalogMinYear;
+  /// **'Qiymət (₼)'**
+  String get catalogFilterPriceRange;
 
-  /// No description provided for @catalogMaxYear.
+  /// No description provided for @catalogFilterYearRange.
   ///
   /// In az, this message translates to:
-  /// **'Maksimum il'**
-  String get catalogMaxYear;
+  /// **'İl'**
+  String get catalogFilterYearRange;
 
-  /// No description provided for @catalogMinPrice.
+  /// No description provided for @catalogFilterPriceLabel.
   ///
   /// In az, this message translates to:
-  /// **'Minimum qiymət'**
-  String get catalogMinPrice;
+  /// **'Qiymət'**
+  String get catalogFilterPriceLabel;
 
-  /// No description provided for @catalogMaxPrice.
+  /// No description provided for @catalogFilterYearLabel.
   ///
   /// In az, this message translates to:
-  /// **'Maksimum qiymət'**
-  String get catalogMaxPrice;
+  /// **'Buraxılış ili'**
+  String get catalogFilterYearLabel;
 
   /// No description provided for @catalogApplyFilter.
   ///

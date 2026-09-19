@@ -21,9 +21,12 @@ abstract interface class CatalogRemoteDataSource {
 
   Future<VehicleMakesGroupedResponse> getGroupedMakes();
 
-  Future<List<VehicleModelResponse>> getModels(String makeId);
+  /// The "picker" variant (not the plain `/models` list) — carries the
+  /// `suggested` flag the create-listing form already uses to show the
+  /// most common models in the Azerbaijan market first.
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId);
 
-  Future<List<VehicleModelResponse>> searchModels(
+  Future<List<VehiclePickerModelResponse>> searchModels(
     String makeId, {
     String query = '',
   });
@@ -132,15 +135,15 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
   }
 
   @override
-  Future<List<VehicleModelResponse>> getModels(String makeId) async =>
-      (await _api.models(makeId: makeId, limit: 100)).data ?? const [];
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
+      (await _api.pickerModels(makeId: makeId)).data ?? const [];
 
   @override
-  Future<List<VehicleModelResponse>> searchModels(
+  Future<List<VehiclePickerModelResponse>> searchModels(
     String makeId, {
     String query = '',
   }) async =>
-      (await _api.models(makeId: makeId, q: query.trim(), limit: 100)).data ??
+      (await _api.pickerModels(makeId: makeId, q: query.trim())).data ??
       const [];
 
   @override
