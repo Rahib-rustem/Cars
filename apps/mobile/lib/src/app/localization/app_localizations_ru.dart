@@ -93,6 +93,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogClearFilter => 'Очистить';
 
   @override
+  String get catalogFilterClearAll => 'Сбросить фильтры';
+
+  @override
   String get catalogFilterSectionMain => 'Основное';
 
   @override
@@ -117,10 +120,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogAvailabilityByOrder => 'На заказ';
 
   @override
-  String get catalogFilterSectionTech => 'Технические';
+  String get catalogFilterSectionTech => 'Технические параметры';
 
   @override
-  String get catalogFilterSectionHistory => 'История';
+  String get catalogFilterSectionHistory => 'Состояние';
 
   @override
   String get catalogFilterSectionOther => 'Другое';
@@ -198,21 +201,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogBodyVan => 'Фургон';
 
   @override
-  String get catalogSortNewest => 'Сначала новые';
-
-  @override
-  String get catalogSortPriceAsc => 'Цена: сначала дешёвые';
-
-  @override
-  String get catalogSortPriceDesc => 'Цена: сначала дорогие';
-
-  @override
-  String get catalogSortYearDesc => 'Год: сначала новые';
-
-  @override
-  String get catalogSortMileageAsc => 'Пробег: по возрастанию';
-
-  @override
   String get catalogFilterMileageRange => 'Пробег (км)';
 
   @override
@@ -285,13 +273,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogFilterSellerDealer => 'Салон';
 
   @override
-  String get catalogFilterSellerPrivate => 'Частное лицо';
+  String get catalogFilterSellerPrivate => 'Частные';
 
   @override
   String get catalogFilterSort => 'Сортировка';
 
   @override
-  String get catalogFilterExtras => 'Опции';
+  String get catalogFilterExtras => 'Оснащение';
 
   @override
   String get catalogFilterId => 'ID объявления';

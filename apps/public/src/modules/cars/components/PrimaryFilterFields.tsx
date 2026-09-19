@@ -300,7 +300,12 @@ export function SegmentedControl({
               plain
                 ? 'rounded-md px-2.5 text-sm whitespace-nowrap'
                 : cn(
-                    'flex-1 whitespace-nowrap rounded-none',
+                    // min-w-0 is required alongside flex-1 — without it, a flex
+                    // item's default min-width:auto keeps it at its content's
+                    // intrinsic width, so a long label (e.g. "Avtosalonlar")
+                    // stays wide while short ones shrink, breaking the equal
+                    // thirds; truncate lets a squeezed label ellipsize instead.
+                    'min-w-0 flex-1 truncate rounded-none',
                     size === 'md' ? 'px-2 text-xs' : 'px-1.5 text-[11px]',
                     i > 0 && 'border-l border-gray-200',
                   ),

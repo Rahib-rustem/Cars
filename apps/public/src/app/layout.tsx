@@ -4,6 +4,7 @@ import Script from 'next/script';
 import './globals.css';
 import { AuthProvider } from '@/shared/contexts/AuthContext';
 import { FavoritesProvider } from '@/shared/contexts/FavoritesContext';
+import { CatalogFilterSheetProvider } from '@/shared/contexts/CatalogFilterSheetContext';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { NotificationsProvider } from '@/shared/contexts/NotificationsContext';
 import { ChunkLoadRecovery } from '@/shared/components/ChunkLoadRecovery';
@@ -165,7 +166,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <AuthProvider>
               <NotificationsProvider>
                 <FavoritesProvider>
-                  {children}
+                  <CatalogFilterSheetProvider>
+                    {children}
+                  </CatalogFilterSheetProvider>
                 </FavoritesProvider>
               </NotificationsProvider>
             </AuthProvider>

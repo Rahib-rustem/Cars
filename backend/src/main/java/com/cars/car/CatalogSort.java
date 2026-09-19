@@ -2,6 +2,10 @@ package com.cars.car;
 
 import org.springframework.data.domain.Sort;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /**
  * "Newest" must mean "most recently active" — a listing pushed to the top via
  * {@link CarService#bumpListing} has to actually outrank newer never-bumped listings
@@ -35,5 +39,30 @@ public final class CatalogSort {
      * mileage) passes through untouched. */
     public static Sort withBumpPriority(Sort sort) {
         return sort.isUnsorted() || sort.equals(PLAIN_CREATED_AT_DESC) ? NEWEST : sort;
+    }
+
+    /** Canonical sort menu for buyer-facing catalog search — same options, same order,
+     * on both web ({@link com.cars.car.CarController}) and mobile
+     * ({@link com.cars.mobile.MobileCatalogController}) so their sort dropdowns can't
+     * drift apart, and neither endpoint accepts an arbitrary/unindexed sort field. */
+    public static final Map<String, Sort> OPTIONS;
+    static {
+        Map<String, Sort> options = new LinkedHashMap<>();
+        options.put("createdAt,desc", NEWEST);
+        options.put("price,asc", Sort.by(Sort.Order.asc("price")));
+        options.put("price,desc", Sort.by(Sort.Order.desc("price")));
+        options.put("year,desc", Sort.by(Sort.Order.desc("year")));
+        options.put("mileage,asc", Sort.by(Sort.Order.asc("mileage")));
+        // LinkedHashMap wrapped (not Map.copyOf) — insertion order must survive, since
+        // clients build their sort dropdown's option order off this map's key order.
+        OPTIONS = Collections.unmodifiableMap(options);
+    }
+
+    public static final String DEFAULT_SORT_KEY = "createdAt,desc";
+
+    /** Resolves a client-supplied sort key against the whitelist; anything unrecognized
+     * (including null) falls back to the default (bump-aware newest-first). */
+    public static Sort resolve(String key) {
+        return OPTIONS.getOrDefault(key, OPTIONS.get(DEFAULT_SORT_KEY));
     }
 }

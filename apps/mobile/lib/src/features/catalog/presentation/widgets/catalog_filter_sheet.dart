@@ -205,6 +205,15 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Fixed outside the scrollable body — mirrors web's modal, whose
+            // close (X) is reachable at any scroll position instead of
+            // scrolling away with the advanced sections.
+            _buildSheetHeader(context),
+            const SizedBox(height: AppSpacing.xs),
+            // Mirrors web's border-b/border-t around the scrollable body —
+            // a clear seam between the fixed chrome and the content.
+            const Divider(height: 1),
+            const SizedBox(height: AppSpacing.sm),
             if (_advancedOpen)
               Expanded(child: _buildScrollBody(context))
             else
@@ -212,17 +221,24 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
                 child: SingleChildScrollView(child: _buildCompactBody(context)),
               ),
             const SizedBox(height: AppSpacing.sm),
+            const Divider(height: 1),
+            const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
                 Expanded(
+                  // Mirrors web's "Sıfırla" — clears and applies immediately
+                  // (pops with an empty filter) rather than just resetting
+                  // the in-sheet draft, so one tap actually clears results.
                   child: OutlinedButton(
-                    onPressed: _resetForm,
+                    onPressed: () =>
+                        Navigator.pop(context, const CatalogFilter()),
                     child: Text(context.l10n.catalogFilterReset),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  flex: 2,
+                  // Mirrors web's flex-1/flex-1 footer — Reset and Apply are
+                  // equal width, not Apply dominating at 2x.
                   child: FilledButton.icon(
                     onPressed: () => Navigator.pop(context, _filter),
                     icon: const Icon(Icons.search),
@@ -275,8 +291,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
   Widget _buildCompactBody(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      _buildSheetHeader(context),
-      const SizedBox(height: AppSpacing.xs),
       ..._mainSection(context, compact: true),
       const SizedBox(height: AppSpacing.xxs),
       Align(
@@ -335,8 +349,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _buildSheetHeader(context),
-        const SizedBox(height: AppSpacing.sm),
         ..._mainSection(context, compact: true),
         const SizedBox(height: AppSpacing.sm),
         Align(
@@ -789,43 +801,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       );
     }
     return sections;
-  }
-
-  void _resetForm() {
-    _vehicles.reset();
-    _yearMin.clear();
-    _yearMax.clear();
-    _priceMin.clear();
-    _priceMax.clear();
-    _mileageMin.clear();
-    _mileageMax.clear();
-    _engineMin.clear();
-    _engineMax.clear();
-    _horsepowerMin.clear();
-    _horsepowerMax.clear();
-    _listingId.clear();
-    setState(() {
-      _location = null;
-      _condition = null;
-      _fuelType = null;
-      _transmission = null;
-      _drivetrain = null;
-      _color = null;
-      _doors = null;
-      _seats = null;
-      _marketId = null;
-      _bodyType = null;
-      _sellerType = null;
-      _extras = {};
-      _hasHit = null;
-      _painted = null;
-      _forParts = null;
-      _vinVerified = null;
-      _availableByOrder = null;
-      _creditAvailable = false;
-      _barterPossible = false;
-      _advancedOpen = false;
-    });
   }
 
   String _advancedMoreLabel(BuildContext context) {

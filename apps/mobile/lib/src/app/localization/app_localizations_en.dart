@@ -92,6 +92,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogClearFilter => 'Clear';
 
   @override
+  String get catalogFilterClearAll => 'Clear all filters';
+
+  @override
   String get catalogFilterSectionMain => 'Main';
 
   @override
@@ -116,10 +119,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogAvailabilityByOrder => 'By order';
 
   @override
-  String get catalogFilterSectionTech => 'Technical';
+  String get catalogFilterSectionTech => 'Technical specs';
 
   @override
-  String get catalogFilterSectionHistory => 'History';
+  String get catalogFilterSectionHistory => 'Condition';
 
   @override
   String get catalogFilterSectionOther => 'Other';
@@ -195,21 +198,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogBodyVan => 'Van';
-
-  @override
-  String get catalogSortNewest => 'Newest';
-
-  @override
-  String get catalogSortPriceAsc => 'Price: low to high';
-
-  @override
-  String get catalogSortPriceDesc => 'Price: high to low';
-
-  @override
-  String get catalogSortYearDesc => 'Year: newest first';
-
-  @override
-  String get catalogSortMileageAsc => 'Mileage: low to high';
 
   @override
   String get catalogFilterMileageRange => 'Mileage (km)';
@@ -290,7 +278,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogFilterSort => 'Sort';
 
   @override
-  String get catalogFilterExtras => 'Features';
+  String get catalogFilterExtras => 'Equipment';
 
   @override
   String get catalogFilterId => 'Listing ID';

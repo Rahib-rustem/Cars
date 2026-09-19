@@ -7,10 +7,11 @@ import { Button, FloatingLabelInput, FloatingLabelSelect, Input, cn } from '@/de
 import { TRANSMISSION_LABELS, transmissionTypeKey, FUEL_TYPE_LABELS, fuelTypeKey } from '@cars/shared';
 import type { FuelType, Transmission } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useCatalogFilterSheet } from '@/shared/contexts/CatalogFilterSheetContext';
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { Modal } from '@cars/ui/overlays';
 import { ColorSelect } from '@cars/ui/color-picker';
-import { ChevronDownIcon, FilterIcon, SearchIcon } from '@cars/ui/icons';
+import { ChevronDownIcon, SearchIcon } from '@cars/ui/icons';
 import { vehicleCatalogApi } from '@/modules/dashboard/services/vehicleCatalogApi';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import {
@@ -112,7 +113,6 @@ function AdvancedFiltersPanel({
   values,
   set,
   setValues,
-  apply,
   meta,
   popularMakes,
   searchAction,
@@ -121,7 +121,6 @@ function AdvancedFiltersPanel({
   values: CarFilterValues;
   set: (key: string, val: string) => void;
   setValues: React.Dispatch<React.SetStateAction<CarFilterValues>>;
-  apply: (next?: CarFilterValues) => void;
   meta: VehicleMeta | null;
   popularMakes: string[];
   searchAction?: React.ReactNode;
@@ -461,10 +460,11 @@ function AdvancedFiltersPanel({
                 variant="secondary"
                 size="sm"
                 onClick={() => {
+                  // Only stages the make (like every other field) — must not
+                  // auto-navigate/close the mobile sheet; that's Search/X's job.
                   const next: CarFilterValues = { ...values, make };
                   if (values.make !== make) delete next.model;
                   setValues(next);
-                  apply(next);
                 }}
                 className={cn(
                   'h-10 rounded-lg px-3 text-xs font-semibold shadow-none',
@@ -492,7 +492,9 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
   const [values, setValues] = useState<CarFilterValues>(normalizedInitial);
   const [makeId, setMakeId] = useState('');
   const [advancedOpen, setAdvancedOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  // Lives in context, not local state — CarsListingInfinite's results row (a sibling
+  // component, not a descendant) renders the actual open/close trigger.
+  const { open: mobileOpen, setOpen: setMobileOpen, setActiveCount } = useCatalogFilterSheet();
   const [mobileAdvancedOpen, setMobileAdvancedOpen] = useState(false);
   const [popularMakes, setPopularMakes] = useState<string[]>([...POPULAR_MAKES_FALLBACK]);
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
@@ -581,7 +583,7 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
       navigate(next ?? values);
       setMobileOpen(false);
     },
-    [navigate, values],
+    [navigate, values, setMobileOpen],
   );
 
   const reset = useCallback(() => {
@@ -592,6 +594,16 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
 
   const activeCount = countActiveFilters(values);
   const advancedActiveCount = countAdvancedFilters(values);
+
+  useEffect(() => {
+    setActiveCount(activeCount);
+  }, [activeCount, setActiveCount]);
+
+  // Advanced section always reopens collapsed — mirrors the old trigger's onClick, now
+  // that opening the sheet happens from CarsListingInfinite's results row instead.
+  useEffect(() => {
+    if (mobileOpen) setMobileAdvancedOpen(false);
+  }, [mobileOpen]);
 
   const conditionOptions = [
     { value: '', label: t('listing.filters.conditionAll') },
@@ -619,7 +631,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
     values,
     set,
     setValues,
-    apply,
     meta,
     popularMakes,
   } as const;
@@ -728,22 +739,6 @@ export function CarFilters({ initialParams, basePath = '/' }: CarFiltersProps) {
           )}
         </form>
 
-        {/* Mobile — open sheet. Search lives inside the sheet, not next to this trigger. */}
-        <div className="lg:hidden">
-          <Button
-            type="button"
-            variant="secondary"
-            className="w-full"
-            leftIcon={<FilterIcon size={16} />}
-            onClick={() => {
-              setMobileAdvancedOpen(false);
-              setMobileOpen(true);
-            }}
-          >
-            {t('action.filter')}
-            {activeCount > 0 ? ` (${activeCount})` : ''}
-          </Button>
-        </div>
       </div>
 
       <Modal

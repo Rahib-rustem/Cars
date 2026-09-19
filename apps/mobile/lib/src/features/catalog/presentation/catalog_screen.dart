@@ -125,7 +125,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         children: [
           OutlinedButton.icon(
             onPressed: _openFilters,
-            icon: const Icon(Icons.tune, size: 18),
+            icon: const Icon(Icons.filter_alt_outlined, size: 16),
             label: Text(label),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(0, 40),
@@ -193,13 +193,16 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
-          SliverToBoxAdapter(child: _filterTriggerBar()),
           SliverToBoxAdapter(
             child: CatalogResultsHeader(
               totalItems: catalog.totalItems,
               filter: _controller.filter,
               onClear: _clearFilters,
               onRemoveChip: _controller.applyFilter,
+              onFilterTap: _openFilters,
+              showNotificationBell:
+                  ref.watch(sessionControllerProvider).status ==
+                  SessionStatus.authenticated,
             ),
           ),
           if (_controller.partialFailure)

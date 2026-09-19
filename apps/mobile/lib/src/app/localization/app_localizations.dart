@@ -262,6 +262,12 @@ abstract class AppLocalizations {
   /// **'Təmizlə'**
   String get catalogClearFilter;
 
+  /// No description provided for @catalogFilterClearAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Filtrləri təmizlə'**
+  String get catalogFilterClearAll;
+
   /// No description provided for @catalogFilterSectionMain.
   ///
   /// In az, this message translates to:
@@ -313,13 +319,13 @@ abstract class AppLocalizations {
   /// No description provided for @catalogFilterSectionTech.
   ///
   /// In az, this message translates to:
-  /// **'Texniki'**
+  /// **'Texniki parametrlər'**
   String get catalogFilterSectionTech;
 
   /// No description provided for @catalogFilterSectionHistory.
   ///
   /// In az, this message translates to:
-  /// **'Tarixçə'**
+  /// **'Vəziyyət'**
   String get catalogFilterSectionHistory;
 
   /// No description provided for @catalogFilterSectionOther.
@@ -472,36 +478,6 @@ abstract class AppLocalizations {
   /// **'Furqon'**
   String get catalogBodyVan;
 
-  /// No description provided for @catalogSortNewest.
-  ///
-  /// In az, this message translates to:
-  /// **'Ən yeni'**
-  String get catalogSortNewest;
-
-  /// No description provided for @catalogSortPriceAsc.
-  ///
-  /// In az, this message translates to:
-  /// **'Qiymət: ucuzdan bahaya'**
-  String get catalogSortPriceAsc;
-
-  /// No description provided for @catalogSortPriceDesc.
-  ///
-  /// In az, this message translates to:
-  /// **'Qiymət: bahadan ucuza'**
-  String get catalogSortPriceDesc;
-
-  /// No description provided for @catalogSortYearDesc.
-  ///
-  /// In az, this message translates to:
-  /// **'İl: yenidən köhnəyə'**
-  String get catalogSortYearDesc;
-
-  /// No description provided for @catalogSortMileageAsc.
-  ///
-  /// In az, this message translates to:
-  /// **'Yürüş: azdan çoxa'**
-  String get catalogSortMileageAsc;
-
   /// No description provided for @catalogFilterMileageRange.
   ///
   /// In az, this message translates to:
@@ -547,7 +523,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogFilterDrivetrain.
   ///
   /// In az, this message translates to:
-  /// **'Ban tipi'**
+  /// **'Ötürücü'**
   String get catalogFilterDrivetrain;
 
   /// No description provided for @catalogFilterColor.
@@ -661,7 +637,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogFilterExtras.
   ///
   /// In az, this message translates to:
-  /// **'Əlavələr'**
+  /// **'Avadanlıq'**
   String get catalogFilterExtras;
 
   /// No description provided for @catalogFilterId.

@@ -3,19 +3,23 @@
 import type { Car, Page } from '@cars/types';
 import { Button, EmptyState } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { useCatalogFilterSheet } from '@/shared/contexts/CatalogFilterSheetContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useInfiniteScroll } from '@/shared/hooks/useInfiniteScroll';
+import { FilterIcon } from '@cars/ui/icons';
 import { useCarsInfiniteListing } from '../hooks/useCarsInfiniteListing';
 import { CarCard } from './CarCard';
 import { CarCardSkeleton } from './CarCardSkeleton';
 import { LISTING_CARD_GRID_CLASS } from './listingCardGrid';
+import { SortSelect } from './SortSelect';
 
 interface CarsListingInfiniteProps {
   initialPage: Page<Car>;
   filterParams: Record<string, string>;
+  basePath: string;
 }
 
-export function CarsListingInfinite({ initialPage, filterParams }: CarsListingInfiniteProps) {
+export function CarsListingInfinite({ initialPage, filterParams, basePath }: CarsListingInfiniteProps) {
   const { t } = useI18n();
   const {
     cars,
@@ -43,25 +47,39 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
     onLoadMore: loadMore,
   });
 
+  const { setOpen: setMobileFiltersOpen, activeCount } = useCatalogFilterSheet();
+
   if (initialPage.empty) {
     return <EmptyState title={t('common.noResults')} />;
   }
 
   return (
     <div className="space-y-3">
-      <div className="flex min-h-5 items-center justify-between gap-4">
-        <p className="text-sm text-gray-500 tabular-nums">
+      <div className="flex min-h-7 items-center justify-between gap-2">
+        <p className="shrink-0 whitespace-nowrap text-sm text-gray-500 tabular-nums">
           {t('car.found.count', { count: String(totalElements) })}
         </p>
-        {hasLoadedMore && hasMore && loadedCount < totalElements && (
-          <p
-            className="text-xs text-gray-400 tabular-nums"
-            aria-live="polite"
-            aria-atomic="true"
+        <div className="flex min-w-0 items-center gap-1.5">
+          {hasLoadedMore && hasMore && loadedCount < totalElements && (
+            <p
+              className="shrink-0 whitespace-nowrap text-xs text-gray-400 tabular-nums"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              {loadedCount}/{totalElements}
+            </p>
+          )}
+          <SortSelect value={filterParams.sort ?? ''} basePath={basePath} filterParams={filterParams} />
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen(true)}
+            className="flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-2 text-xs font-medium text-gray-700 lg:hidden"
           >
-            {loadedCount}/{totalElements}
-          </p>
-        )}
+            <FilterIcon size={12} />
+            {t('action.filter')}
+            {activeCount > 0 ? ` (${activeCount})` : ''}
+          </button>
+        </div>
       </div>
 
       <ul className={LISTING_CARD_GRID_CLASS}>

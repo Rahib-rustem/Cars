@@ -92,6 +92,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogClearFilter => 'Təmizlə';
 
   @override
+  String get catalogFilterClearAll => 'Filtrləri təmizlə';
+
+  @override
   String get catalogFilterSectionMain => 'Əsas';
 
   @override
@@ -116,10 +119,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogAvailabilityByOrder => 'Sifarişlə';
 
   @override
-  String get catalogFilterSectionTech => 'Texniki';
+  String get catalogFilterSectionTech => 'Texniki parametrlər';
 
   @override
-  String get catalogFilterSectionHistory => 'Tarixçə';
+  String get catalogFilterSectionHistory => 'Vəziyyət';
 
   @override
   String get catalogFilterSectionOther => 'Digər';
@@ -197,21 +200,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogBodyVan => 'Furqon';
 
   @override
-  String get catalogSortNewest => 'Ən yeni';
-
-  @override
-  String get catalogSortPriceAsc => 'Qiymət: ucuzdan bahaya';
-
-  @override
-  String get catalogSortPriceDesc => 'Qiymət: bahadan ucuza';
-
-  @override
-  String get catalogSortYearDesc => 'İl: yenidən köhnəyə';
-
-  @override
-  String get catalogSortMileageAsc => 'Yürüş: azdan çoxa';
-
-  @override
   String get catalogFilterMileageRange => 'Yürüş (km)';
 
   @override
@@ -233,7 +221,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilterTransmission => 'Ötürücü qutusu';
 
   @override
-  String get catalogFilterDrivetrain => 'Ban tipi';
+  String get catalogFilterDrivetrain => 'Ötürücü';
 
   @override
   String get catalogFilterColor => 'Rəng';
@@ -290,7 +278,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilterSort => 'Sıralama';
 
   @override
-  String get catalogFilterExtras => 'Əlavələr';
+  String get catalogFilterExtras => 'Avadanlıq';
 
   @override
   String get catalogFilterId => 'Elan ID';
