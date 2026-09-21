@@ -383,21 +383,90 @@ void main() {
       expect(filter, const CatalogFilter());
     },
   );
+
+  testWidgets(
+    'picking a make immediately opens Model next, instead of leaving the '
+    'user to tap it themselves',
+    (tester) async {
+      final filter = await openAndApply(
+        tester,
+        repository: _FakeCatalogRepository(
+          richMeta,
+          makes: const [VehicleOption(id: 'bmw', name: 'BMW')],
+          models: const [VehicleOption(id: '3-series', name: '3 seriya')],
+        ),
+        interact: (tester) async {
+          await _tapVisible(tester, find.text('Marka'));
+          await _tapVisible(tester, find.text('BMW'));
+          await tester.pumpAndSettle();
+          // Model's own expanded panel is already open — its option is
+          // directly tappable, no extra tap on a "Model" placeholder pill.
+          await _tapVisible(tester, find.text('3 seriya'));
+        },
+      );
+
+      expect(filter!.make, 'BMW');
+      expect(filter.model, '3 seriya');
+    },
+  );
+
+  testWidgets(
+    'clearing the picked make also resets the already-picked model, '
+    'instead of leaving a stale pick behind',
+    (tester) async {
+      final filter = await openAndApply(
+        tester,
+        repository: _FakeCatalogRepository(
+          richMeta,
+          makes: const [VehicleOption(id: 'bmw', name: 'BMW')],
+          models: const [VehicleOption(id: '3-series', name: '3 seriya')],
+        ),
+        interact: (tester) async {
+          await _tapVisible(tester, find.text('Marka'));
+          await _tapVisible(tester, find.text('BMW'));
+          await tester.pumpAndSettle();
+          await _tapVisible(tester, find.text('3 seriya'));
+          await tester.pumpAndSettle();
+          // Make and Model now sit side by side, both answered — scope to
+          // Make's own subtree so this can't accidentally hit Model's clear
+          // button (or a still-animating-out duplicate) instead.
+          await _tapVisible(
+            tester,
+            find.descendant(
+              of: find.byKey(const ValueKey('catalog-filter-make-grid')),
+              matching: find.byTooltip('Seçimi sıfırla'),
+            ),
+          );
+          await tester.pumpAndSettle();
+        },
+      );
+
+      expect(filter!.make, isNull);
+      expect(filter.model, isNull);
+    },
+  );
 }
 
 final class _FakeCatalogRepository
     with CatalogRepositoryVehicleSearchStubs
     implements CatalogRepository {
-  const _FakeCatalogRepository(this._meta);
+  const _FakeCatalogRepository(
+    this._meta, {
+    List<VehicleOption> makes = const [],
+    List<VehicleOption> models = const [],
+  }) : _makes = makes,
+       _models = models;
 
   final CatalogMeta _meta;
+  final List<VehicleOption> _makes;
+  final List<VehicleOption> _models;
 
   @override
-  Future<Result<List<VehicleOption>>> getMakes() async => const Success([]);
+  Future<Result<List<VehicleOption>>> getMakes() async => Success(_makes);
 
   @override
   Future<Result<List<VehicleOption>>> getModels(String makeId) async =>
-      const Success([]);
+      Success(_models);
 
   @override
   Future<Result<CatalogMeta>> getMeta() async => Success(_meta);

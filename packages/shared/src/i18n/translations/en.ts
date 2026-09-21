@@ -30,6 +30,14 @@ const en: TranslationDictionary = {
   'nav.lang.en': 'English',
   'nav.lang.ru': 'Русский',
 
+  // ── Mobile bottom nav (favorites reuses favorites.title below) ──
+  'nav.bottomHome': 'Home',
+  'nav.bottomSearch': 'Search',
+  'nav.searchComingSoon': 'Search is coming soon',
+  'nav.bottomPost': 'Post ad',
+  'nav.bottomMessages': 'Messages',
+  'nav.bottomAccount': 'Cabinet',
+
   'home.meta.title':       'Avtoline — Car marketplace',
   // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
   // 'home.meta.description': 'Azerbaijan\'s largest car listings platform. Find the best deal with AI-powered price analysis.',

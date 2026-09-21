@@ -973,6 +973,14 @@ const ru: TranslationDictionary = {
   'nav.pagination': 'Пагинация',
   'nav.brand':     'Avtoline',
 
+  // ── Mobile bottom nav (favorites reuses favorites.title below) ──
+  'nav.bottomHome': 'Главная',
+  'nav.bottomSearch': 'Поиск',
+  'nav.searchComingSoon': 'Поиск скоро появится',
+  'nav.bottomPost': 'Разместить',
+  'nav.bottomMessages': 'Сообщения',
+  'nav.bottomAccount': 'Кабинет',
+
   'dash.verify':    'Запросить верификацию',
   'dash.verify.nav': 'Стать салоном',
   'dash.verify.title': 'Верификация салона',

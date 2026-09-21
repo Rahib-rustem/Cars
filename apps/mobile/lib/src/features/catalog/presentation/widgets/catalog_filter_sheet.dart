@@ -455,13 +455,19 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       _makeExpanded = value;
       if (value) _modelExpanded = false;
     }),
-    onChanged: (opt) => _vehicles.pickMake(_optionToVehicle(opt)),
+    onChanged: (opt) {
+      _vehicles.pickMake(_optionToVehicle(opt));
+      // "Marka seçdikdə model də açılsın" — picking a make immediately opens
+      // Model next, instead of leaving the user to tap it themselves.
+      setState(() => _modelExpanded = true);
+    },
     onClear: () {
       _vehicles.selectMake(null);
       setState(() {
         _makeSearchQuery = '';
         _makeSearchResults = const [];
         _makeOtherRevealed = false;
+        _modelExpanded = false;
       });
     },
     onSearchChanged: _onMakeSearchChanged,
@@ -828,7 +834,10 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     ],
   );
 
-  SizedBox _filterGap([double height = AppSpacing.xxs]) =>
+  // Was AppSpacing.xxs (4px) — read as cramped between whole filter fields,
+  // not just within a tight cluster like price→quick chips (which still
+  // passes xxs explicitly at its own call site).
+  SizedBox _filterGap([double height = AppSpacing.sm]) =>
       SizedBox(height: height);
 
   Widget _optionDropdown({

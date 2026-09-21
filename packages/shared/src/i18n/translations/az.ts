@@ -30,6 +30,15 @@ const az = {
   'nav.lang.en': 'English',
   'nav.lang.ru': 'Русский',
 
+  // ── Mobile bottom nav (favorites reuses favorites.title below — same
+  // "Saxlanılanlar" wording used everywhere else on the site) ─────
+  'nav.bottomHome': 'Əsas',
+  'nav.bottomSearch': 'Axtarış',
+  'nav.searchComingSoon': 'Axtarış tezliklə əlavə olunacaq',
+  'nav.bottomPost': 'Yeni elan',
+  'nav.bottomMessages': 'Mesajlar',
+  'nav.bottomAccount': 'Kabinet',
+
   'home.meta.title':       'Avtoline — Avtomobil alqı-satqısı',
   // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
   // 'home.meta.description': 'Azərbaycanda ən böyük avtomobil elanları platforması. AI dəstəkli qiymət analizi ilə ən yaxşı sövdəni tapın.',

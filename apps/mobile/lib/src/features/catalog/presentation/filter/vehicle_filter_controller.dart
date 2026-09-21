@@ -120,6 +120,10 @@ final class VehicleFilterController extends ChangeNotifier {
     allModelsRevealed = false;
     failure = null;
     if (make == null) {
+      // Otherwise appliedMake (makeDisplay.trim()) keeps returning the
+      // cleared make — the pill resets visually but the applied filter
+      // silently keeps searching by the old make.
+      makeDisplay = '';
       selectedMakeLogoUrl = null;
       notifyListeners();
       return;
