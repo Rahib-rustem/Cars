@@ -37,7 +37,8 @@ class CatalogQuickFilterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final chips = <CatalogFilterToggleChip>[
+
+    final conditionChips = <CatalogFilterToggleChip>[
       CatalogFilterToggleChip(
         label: l10n.catalogConditionNew,
         active: condition == 'NEW',
@@ -53,24 +54,29 @@ class CatalogQuickFilterChips extends StatelessWidget {
             onConditionChanged(condition == 'USED' ? null : 'USED'),
         expand: spread,
       ),
-      if (config.effectiveOrderListingsEnabled) ...[
-        CatalogFilterToggleChip(
-          label: l10n.catalogAvailabilityInStock,
-          active: availableByOrder == false,
-          compact: compact,
-          onPressed: () =>
-              onAvailabilityChanged(availableByOrder == false ? null : false),
-          expand: spread,
-        ),
-        CatalogFilterToggleChip(
-          label: l10n.catalogAvailabilityByOrder,
-          active: availableByOrder == true,
-          compact: compact,
-          onPressed: () =>
-              onAvailabilityChanged(availableByOrder == true ? null : true),
-          expand: spread,
-        ),
-      ],
+    ];
+    final availabilityChips = config.effectiveOrderListingsEnabled
+        ? <CatalogFilterToggleChip>[
+            CatalogFilterToggleChip(
+              label: l10n.catalogAvailabilityInStock,
+              active: availableByOrder == false,
+              compact: compact,
+              onPressed: () => onAvailabilityChanged(
+                availableByOrder == false ? null : false,
+              ),
+              expand: spread,
+            ),
+            CatalogFilterToggleChip(
+              label: l10n.catalogAvailabilityByOrder,
+              active: availableByOrder == true,
+              compact: compact,
+              onPressed: () =>
+                  onAvailabilityChanged(availableByOrder == true ? null : true),
+              expand: spread,
+            ),
+          ]
+        : const <CatalogFilterToggleChip>[];
+    final financingChips = <CatalogFilterToggleChip>[
       CatalogFilterToggleChip(
         label: l10n.catalogFilterCredit,
         active: creditAvailable,
@@ -87,22 +93,40 @@ class CatalogQuickFilterChips extends StatelessWidget {
       ),
     ];
 
-    if (!spread) {
-      return Wrap(
-        spacing: AppSpacing.xxs + 2,
-        runSpacing: AppSpacing.xxs + 2,
+    Widget group(List<CatalogFilterToggleChip> chips) {
+      if (!spread) {
+        return Wrap(
+          spacing: AppSpacing.xxs + 2,
+          runSpacing: AppSpacing.xxs + 2,
+          children: chips,
+        );
+      }
+      return GridView.count(
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisSpacing: AppSpacing.xxs,
+        mainAxisSpacing: AppSpacing.xxs,
+        childAspectRatio: compact ? 3.9 : 2.8,
         children: chips,
       );
     }
 
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisSpacing: AppSpacing.xxs,
-      mainAxisSpacing: AppSpacing.xxs,
-      childAspectRatio: compact ? 3.9 : 2.8,
-      children: chips,
+    // Three separate groups, not one flat row of six — condition,
+    // availability and financing are different filter dimensions, same
+    // split as web's QuickFilterChips.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        group(conditionChips),
+        if (availabilityChips.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.xs),
+          group(availabilityChips),
+        ],
+        const SizedBox(height: AppSpacing.xs),
+        group(financingChips),
+      ],
     );
   }
 }

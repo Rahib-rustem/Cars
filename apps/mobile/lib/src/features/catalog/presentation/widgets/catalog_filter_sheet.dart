@@ -19,6 +19,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalo
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_toggle_chip.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_color_select.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_field.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_option_pill_group.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_quick_filter_chips.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_option_grid.dart';
@@ -629,70 +630,67 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
   ];
 
   List<Widget> _techSection(BuildContext context) => [
-    _filterRow([
-      _listingIdField(context),
-      _optionDropdown(
-        label: context.l10n.catalogFilterTransmission,
-        selectedId: _transmission,
-        options: _transmissionOptions(context),
-        onSelected: (value) => setState(() => _transmission = value),
-      ),
-    ]),
+    _listingIdField(context),
     _filterGap(),
-    _filterRow([
-      _optionDropdown(
-        label: context.l10n.catalogFilterDrivetrain,
-        selectedId: _drivetrain,
-        options: _meta.drivetrains
-            .map((option) => VehicleOption(id: option.name, name: option.name))
-            .toList(),
-        enabled: !_loadingMeta,
-        onSelected: (value) => setState(() => _drivetrain = value),
-      ),
-      CatalogFilterColorSelect(
-        label: context.l10n.catalogFilterColor,
-        colors: _meta.colors,
-        value: _color,
-        enabled: !_loadingMeta,
-        onChanged: (value) => setState(() => _color = value),
-      ),
-    ]),
+    // Short, fixed option lists — pills read and tap faster than opening a
+    // select for a handful of choices, same as web's FilterPillGroup. Each
+    // its own full-width row (the outer Column already stretches every
+    // child) so a longer list never wraps onto two lines sharing a row
+    // with something unrelated.
+    CatalogOptionPillGroup(
+      label: context.l10n.catalogFilterTransmission,
+      options: _transmissionOptions(context),
+      selectedId: _transmission,
+      onChanged: (value) => setState(() => _transmission = value),
+    ),
     _filterGap(),
-    _filterRow([
-      _optionDropdown(
-        label: context.l10n.catalogFilterMarket,
-        selectedId: _marketId,
-        options: _meta.markets,
-        enabled: !_loadingMeta,
-        onSelected: (value) => setState(() => _marketId = value),
-      ),
-      _optionDropdown(
-        label: context.l10n.catalogFilterDoors,
-        selectedId: _doors?.toString(),
-        options: const [
-          '2',
-          '3',
-          '4',
-          '5',
-        ].map((value) => VehicleOption(id: value, name: value)).toList(),
-        onSelected: (value) =>
-            setState(() => _doors = value == null ? null : int.tryParse(value)),
-      ),
-    ]),
+    CatalogOptionPillGroup(
+      label: context.l10n.catalogFilterDrivetrain,
+      options: _meta.drivetrains
+          .map((option) => VehicleOption(id: option.name, name: option.name))
+          .toList(),
+      selectedId: _drivetrain,
+      onChanged: (value) => setState(() => _drivetrain = value),
+    ),
     _filterGap(),
-    SizedBox(
-      width: double.infinity,
-      child: _optionDropdown(
-        label: context.l10n.catalogFilterSeats,
-        selectedId: _seats?.toString(),
-        options: _meta.seats
-            .where((option) => int.tryParse(option.name) != null)
-            .map((option) => VehicleOption(id: option.name, name: option.name))
-            .toList(),
-        enabled: !_loadingMeta,
-        onSelected: (value) =>
-            setState(() => _seats = value == null ? null : int.tryParse(value)),
-      ),
+    CatalogFilterColorSelect(
+      label: context.l10n.catalogFilterColor,
+      colors: _meta.colors,
+      value: _color,
+      enabled: !_loadingMeta,
+      onChanged: (value) => setState(() => _color = value),
+    ),
+    _filterGap(),
+    _optionDropdown(
+      label: context.l10n.catalogFilterMarket,
+      selectedId: _marketId,
+      options: _meta.markets,
+      enabled: !_loadingMeta,
+      onSelected: (value) => setState(() => _marketId = value),
+    ),
+    _filterGap(),
+    CatalogOptionPillGroup(
+      label: context.l10n.catalogFilterDoors,
+      options: const [
+        '2',
+        '3',
+        '4',
+        '5',
+      ].map((value) => VehicleOption(id: value, name: value)).toList(),
+      selectedId: _doors?.toString(),
+      onChanged: (value) =>
+          setState(() => _doors = value == null ? null : int.tryParse(value)),
+    ),
+    _filterGap(),
+    CatalogOptionPillGroup(
+      label: context.l10n.catalogFilterSeats,
+      options: _meta.seats
+          .where((option) => int.tryParse(option.name) != null)
+          .map((option) => VehicleOption(id: option.name, name: option.name))
+          .toList(),
+      selectedId: _seats?.toString(),
+      onChanged: (value) =>
+          setState(() => _seats = value == null ? null : int.tryParse(value)),
     ),
     _filterGap(),
     CatalogConnectedRange(
@@ -825,16 +823,6 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
           ),
         ),
       ),
-    ],
-  );
-
-  Widget _filterRow(List<Widget> children) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      for (var i = 0; i < children.length; i++) ...[
-        if (i > 0) const SizedBox(width: AppSpacing.xxs + 2),
-        Expanded(child: children[i]),
-      ],
     ],
   );
 

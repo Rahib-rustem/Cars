@@ -15,6 +15,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalo
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_sheet.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_chip_display.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_trigger_button.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_results_header.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
@@ -75,9 +76,6 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     if (next != null) await _controller.applyFilter(next);
   }
 
-  Future<void> _clearFilters() =>
-      _controller.applyFilter(const CatalogFilter());
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -106,9 +104,6 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       _controller.filter,
       context.l10n,
     ).length;
-    final label = count > 0
-        ? '${context.l10n.catalogFilter} ($count)'
-        : context.l10n.catalogFilter;
     // SafeArea (see build() below) already clears the status bar/notch —
     // no extra top padding on top of that, and a thin bottom gap, so this
     // row sits as high and as compact as it can (istifadəçi: "çox
@@ -132,15 +127,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             const NotificationBell(),
             const SizedBox(width: AppSpacing.xs),
           ],
-          OutlinedButton.icon(
-            onPressed: _openFilters,
-            icon: const Icon(Icons.filter_alt_outlined, size: 16),
-            label: Text(label),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, 40),
-              visualDensity: VisualDensity.compact,
-            ),
-          ),
+          CatalogFilterTriggerButton(count: count, onPressed: _openFilters),
         ],
       ),
     );
@@ -204,8 +191,6 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             child: CatalogResultsHeader(
               totalItems: catalog.totalItems,
               filter: _controller.filter,
-              onClear: _clearFilters,
-              onRemoveChip: _controller.applyFilter,
               onFilterTap: _openFilters,
               showNotificationBell:
                   ref.watch(sessionControllerProvider).status ==
