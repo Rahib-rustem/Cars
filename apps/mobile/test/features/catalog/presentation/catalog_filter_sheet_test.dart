@@ -232,19 +232,24 @@ void main() {
   testWidgets('range fields parse mileage/engine/horsepower min-max pairs', (
     tester,
   ) async {
+    // Price and year now carry the same generic "min"/"maks" labels as
+    // mileage/engine/power (all read a leading label chip instead), so
+    // `.first` alone is ambiguous — scope the lookup to the row carrying
+    // "Yürüş (km)" specifically.
+    Finder fieldInRow(String rowLabel, String hint) => find.descendant(
+      of: find
+          .ancestor(of: find.text(rowLabel), matching: find.byType(Row))
+          .first,
+      matching: find.widgetWithText(TextField, hint),
+    );
+
     final filter = await openAndApply(
       tester,
       repository: _FakeCatalogRepository(richMeta),
       openAdvanced: true,
       interact: (tester) async {
-        await tester.enterText(
-          find.widgetWithText(TextField, 'min').first,
-          '10000',
-        );
-        await tester.enterText(
-          find.widgetWithText(TextField, 'maks').first,
-          '80000',
-        );
+        await tester.enterText(fieldInRow('Yürüş (km)', 'min'), '10000');
+        await tester.enterText(fieldInRow('Yürüş (km)', 'maks'), '80000');
       },
     );
 
@@ -360,20 +365,24 @@ void main() {
     expect(filter?.id, 12345);
   });
 
-  testWidgets('reset clears the form but keeps the sheet open', (tester) async {
-    final filter = await openAndApply(
-      tester,
-      repository: _FakeCatalogRepository(richMeta),
-      initial: const CatalogFilter(hasHit: false, creditAvailable: true),
-      tapApply: false,
-      interact: (tester) async {
-        await _tapVisible(tester, find.text('Sıfırla'));
-      },
-    );
+  testWidgets(
+    'reset clears every field and closes the sheet immediately — same as '
+    'web, one tap actually clears results instead of just resetting the '
+    'in-sheet draft',
+    (tester) async {
+      final filter = await openAndApply(
+        tester,
+        repository: _FakeCatalogRepository(richMeta),
+        initial: const CatalogFilter(hasHit: false, creditAvailable: true),
+        tapApply: false,
+        interact: (tester) async {
+          await _tapVisible(tester, find.text('Sıfırla'));
+        },
+      );
 
-    expect(filter, isNull);
-    expect(find.text('Filtrlər'), findsOneWidget);
-  });
+      expect(filter, const CatalogFilter());
+    },
+  );
 }
 
 final class _FakeCatalogRepository

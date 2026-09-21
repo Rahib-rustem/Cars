@@ -227,6 +227,7 @@ export function FilterPillGroup({
   value,
   onChange,
   className,
+  pillClassName,
   size = 'sm',
   spread = false,
   ariaLabel,
@@ -236,6 +237,9 @@ export function FilterPillGroup({
   value: string | undefined;
   onChange: (value: string) => void;
   className?: string;
+  /** Extra classes merged onto every pill — e.g. a wider `min-w` for a
+   * short-label row (single digits) that otherwise reads as cramped. */
+  pillClassName?: string;
   size?: 'sm' | 'md';
   /** Grow buttons evenly across available row width */
   spread?: boolean;
@@ -262,6 +266,7 @@ export function FilterPillGroup({
               'rounded-lg font-semibold shadow-none',
               size === 'md' ? 'h-10 px-2 text-xs' : 'h-10 px-1.5 text-xs',
               spread ? 'min-w-0 flex-1 basis-0 justify-center' : 'shrink-0',
+              pillClassName,
               active
                 ? 'border-primary-500 bg-primary-50 text-primary-800 hover:bg-primary-50'
                 : 'border-gray-200 bg-white text-gray-700 hover:border-primary-200 hover:bg-primary-50/40',

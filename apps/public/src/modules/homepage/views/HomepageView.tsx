@@ -15,7 +15,10 @@ export async function HomepageView({ searchParams }: HomepageViewProps) {
 
   return (
     <>
-      <CarFiltersLazy initialParams={params} basePath="/" />
+      {/* Mobile: the "Filtr (N)" trigger in the results row already shows
+          the active count, so this row underneath was just repeating it.
+          Desktop keeps it — see CarFilters' hideActiveChips doc. */}
+      <CarFiltersLazy initialParams={params} basePath="/" hideActiveChips="mobile" />
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
         {/* Visible chrome is clean; crawlers/AT still get catalog heading + summary. */}
         <header className="sr-only">

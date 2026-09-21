@@ -13,18 +13,27 @@ export function MobileFilterTrigger({ className }: { className?: string }) {
   const { t } = useI18n();
   const { setOpen, activeCount } = useCatalogFilterSheet();
 
+  const active = activeCount > 0;
+
   return (
     <button
       type="button"
       onClick={() => setOpen(true)}
       className={cn(
-        'flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-2 text-xs font-medium text-gray-700 lg:hidden',
+        'flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-sm font-medium transition-colors lg:hidden',
+        active
+          ? 'border-primary-300 bg-primary-50 text-primary-800'
+          : 'border-gray-200 bg-white text-gray-700',
         className,
       )}
     >
-      <FilterIcon size={12} />
+      <FilterIcon size={16} className={active ? 'text-primary-600' : 'text-gray-500'} />
       {t('action.filter')}
-      {activeCount > 0 ? ` (${activeCount})` : ''}
+      {active && (
+        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary-600 px-1 text-[11px] font-bold leading-none text-white">
+          {activeCount}
+        </span>
+      )}
     </button>
   );
 }

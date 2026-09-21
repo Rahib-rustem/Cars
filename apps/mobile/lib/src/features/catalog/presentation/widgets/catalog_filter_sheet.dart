@@ -213,7 +213,9 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
       setState(() => _citySearchResults = const []);
       return;
     }
-    final result = await ref.read(catalogRepositoryProvider).searchCities(query);
+    final result = await ref
+        .read(catalogRepositoryProvider)
+        .searchCities(query);
     if (!mounted || _citySearchQuery != query) return;
     if (result case Success(value: final items)) {
       setState(() => _citySearchResults = items);
@@ -429,41 +431,49 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     ),
   );
 
-  ListingOptionGrid _makeGrid(BuildContext context, {required bool fullWidth}) =>
-      ListingOptionGrid(
-        label: context.l10n.catalogMake,
-        values: _makeGridValues.map(_vehicleToOption).toList(),
-        selectedId: _vehicles.selectedMake?.id,
-        loading: _makesLoading,
-        // Filter context: stays a closed field until tapped, unlike
-        // create-listing's guided auto-expand — "markaya klikldikdə grid
-        // panel açılmalıdı", not on its own.
-        startCollapsed: true,
-        fullWidthCollapsed: fullWidth,
-        expanded: _makeExpanded,
-        onExpandedChanged: (value) => setState(() {
-          _makeExpanded = value;
-          if (value) _modelExpanded = false;
-        }),
-        onChanged: (opt) => _vehicles.pickMake(_optionToVehicle(opt)),
-        onClear: () {
-          _vehicles.selectMake(null);
-          setState(() {
-            _makeSearchQuery = '';
-            _makeSearchResults = const [];
-            _makeOtherRevealed = false;
-          });
-        },
-        onSearchChanged: _onMakeSearchChanged,
-        otherValues: _makeSearchQuery.trim().isEmpty
-            ? _groupedMakes.other.map(_vehicleToOption).toList()
-            : null,
-        otherLabel: context.l10n.catalogAllOtherMakes,
-        showOther: _makeOtherRevealed,
-        onShowOther: () => setState(() => _makeOtherRevealed = true),
-      );
+  ListingOptionGrid _makeGrid(
+    BuildContext context, {
+    required bool fullWidth,
+  }) => ListingOptionGrid(
+    // Pinned so Flutter never conflates this field's state with
+    // Model's (or vice versa) across the Row/single-child layout
+    // swap in _mainSection — same class (ListingOptionGrid) can
+    // otherwise land at the same tree position either field would.
+    key: const ValueKey('catalog-filter-make-grid'),
+    label: context.l10n.catalogMake,
+    values: _makeGridValues.map(_vehicleToOption).toList(),
+    selectedId: _vehicles.selectedMake?.id,
+    loading: _makesLoading,
+    // Filter context: stays a closed field until tapped, unlike
+    // create-listing's guided auto-expand — "markaya klikldikdə grid
+    // panel açılmalıdı", not on its own.
+    startCollapsed: true,
+    fullWidthCollapsed: fullWidth,
+    expanded: _makeExpanded,
+    onExpandedChanged: (value) => setState(() {
+      _makeExpanded = value;
+      if (value) _modelExpanded = false;
+    }),
+    onChanged: (opt) => _vehicles.pickMake(_optionToVehicle(opt)),
+    onClear: () {
+      _vehicles.selectMake(null);
+      setState(() {
+        _makeSearchQuery = '';
+        _makeSearchResults = const [];
+        _makeOtherRevealed = false;
+      });
+    },
+    onSearchChanged: _onMakeSearchChanged,
+    otherValues: _makeSearchQuery.trim().isEmpty
+        ? _groupedMakes.other.map(_vehicleToOption).toList()
+        : null,
+    otherLabel: context.l10n.catalogAllOtherMakes,
+    showOther: _makeOtherRevealed,
+    onShowOther: () => setState(() => _makeOtherRevealed = true),
+  );
 
   ListingOptionGrid _modelGrid(BuildContext context) => ListingOptionGrid(
+    key: const ValueKey('catalog-filter-model-grid'),
     label: context.l10n.catalogModel,
     // Suggested (most common in the Azerbaijan market) models first, same
     // as the create-listing form's own picker — full list only once
@@ -528,8 +538,10 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     // type next, before city/price, so these stay in the always-visible
     // primary group instead of hiding behind "Ətraflı axtarış". Plain
     // joined min/max box — same component and behavior as price/mileage/
-    // engine/power (and web's own year field), not a separate stateful
-    // type-or-pick dropdown that could pop open on its own.
+    // engine/power. A type-or-pick dropdown here (matching web) crashed
+    // the whole sheet in testing (a stray Overlay/LayerLink left
+    // attached across a rebuild) — reverted rather than shipping that
+    // broken, revisit properly later instead of guessing again live.
     CatalogConnectedRange(
       leadingLabel: context.l10n.catalogFilterYearRange,
       fromController: _yearMin,
@@ -570,11 +582,12 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     // design language the rest of the panel now has.
     ListingOptionGrid(
       label: context.l10n.catalogFilterLocation,
-      values: (_citySearchQuery.trim().isEmpty
-              ? _popularCities
-              : _citySearchResults)
-          .map(_vehicleToOption)
-          .toList(),
+      values:
+          (_citySearchQuery.trim().isEmpty
+                  ? _popularCities
+                  : _citySearchResults)
+              .map(_vehicleToOption)
+              .toList(),
       selectedId: _location,
       loading: _citiesLoading,
       startCollapsed: true,
