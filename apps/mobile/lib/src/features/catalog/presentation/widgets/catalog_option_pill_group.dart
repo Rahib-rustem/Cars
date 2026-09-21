@@ -16,6 +16,7 @@ class CatalogOptionPillGroup extends StatelessWidget {
     required this.selectedId,
     required this.onChanged,
     this.label,
+    this.minPillWidth,
     super.key,
   });
 
@@ -23,6 +24,11 @@ class CatalogOptionPillGroup extends StatelessWidget {
   final String? selectedId;
   final String? label;
   final ValueChanged<String?> onChanged;
+
+  /// Floors each pill's width — a single-digit option (doors, seats) reads
+  /// as cramped sized to bare content next to its neighbors; a longer
+  /// label (transmission, drivetrain) doesn't need it.
+  final double? minPillWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -46,12 +52,17 @@ class CatalogOptionPillGroup extends StatelessWidget {
           runSpacing: AppSpacing.xs,
           children: [
             for (final option in options)
-              CatalogFilterToggleChip(
-                label: option.name,
-                active: option.id == selectedId,
-                expand: false,
-                onPressed: () =>
-                    onChanged(option.id == selectedId ? null : option.id),
+              ConstrainedBox(
+                constraints: minPillWidth == null
+                    ? const BoxConstraints()
+                    : BoxConstraints(minWidth: minPillWidth!),
+                child: CatalogFilterToggleChip(
+                  label: option.name,
+                  active: option.id == selectedId,
+                  expand: false,
+                  onPressed: () =>
+                      onChanged(option.id == selectedId ? null : option.id),
+                ),
               ),
           ],
         ),

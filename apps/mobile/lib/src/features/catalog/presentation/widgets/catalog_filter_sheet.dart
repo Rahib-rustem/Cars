@@ -678,6 +678,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
         '5',
       ].map((value) => VehicleOption(id: value, name: value)).toList(),
       selectedId: _doors?.toString(),
+      minPillWidth: 52,
       onChanged: (value) =>
           setState(() => _doors = value == null ? null : int.tryParse(value)),
     ),
@@ -689,6 +690,7 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
           .map((option) => VehicleOption(id: option.name, name: option.name))
           .toList(),
       selectedId: _seats?.toString(),
+      minPillWidth: 52,
       onChanged: (value) =>
           setState(() => _seats = value == null ? null : int.tryParse(value)),
     ),
