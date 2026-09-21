@@ -24,6 +24,20 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalo
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_option_grid.dart';
 
+// Same bounds as web's YearComboField (PrimaryFilterFields.tsx) — a static
+// list, not backend-driven, so both platforms show identical choices.
+const _yearListFloor = 1970;
+
+List<VehicleOption> _buildYearOptions() {
+  final ceiling = DateTime.now().year + 1;
+  return [
+    for (var year = ceiling; year >= _yearListFloor; year--)
+      VehicleOption(id: '$year', name: '$year'),
+  ];
+}
+
+final _yearOptions = _buildYearOptions();
+
 class CatalogFilterSheet extends ConsumerStatefulWidget {
   const CatalogFilterSheet({required this.initial, super.key});
 
@@ -543,18 +557,51 @@ class _CatalogFilterSheetState extends ConsumerState<CatalogFilterSheet> {
     _filterGap(),
     // Right after make/model — car searchers reach for year and fuel
     // type next, before city/price, so these stay in the always-visible
-    // primary group instead of hiding behind "Ətraflı axtarış". Plain
-    // joined min/max box — same component and behavior as price/mileage/
-    // engine/power. A type-or-pick dropdown here (matching web) crashed
-    // the whole sheet in testing (a stray Overlay/LayerLink left
-    // attached across a rebuild) — reverted rather than shipping that
-    // broken, revisit properly later instead of guessing again live.
-    CatalogConnectedRange(
-      leadingLabel: context.l10n.catalogFilterYearRange,
-      fromController: _yearMin,
-      toController: _yearMax,
-      fromLabel: context.l10n.catalogFilterFrom,
-      toLabel: context.l10n.catalogFilterTo,
+    // primary group instead of hiding behind "Ətraflı axtarış". A real
+    // select (Flutter's own DropdownMenu, via VehicleOptionDropdown —
+    // already used below for fuel type/market/body type without issue),
+    // not the custom Overlay/LayerLink combo that crashed the sheet twice
+    // earlier — that approach is not reattempted here.
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          context.l10n.catalogFilterYearRange,
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xxs),
+        Row(
+          children: [
+            Expanded(
+              child: VehicleOptionDropdown(
+                label: context.l10n.catalogFilterFrom,
+                options: _yearOptions,
+                selected: _yearOptions
+                    .where((option) => option.name == _yearMin.text)
+                    .firstOrNull,
+                onSelected: (option) =>
+                    setState(() => _yearMin.text = option?.name ?? ''),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.xxs + 2),
+            Expanded(
+              child: VehicleOptionDropdown(
+                label: context.l10n.catalogFilterTo,
+                options: _yearOptions,
+                selected: _yearOptions
+                    .where((option) => option.name == _yearMax.text)
+                    .firstOrNull,
+                onSelected: (option) =>
+                    setState(() => _yearMax.text = option?.name ?? ''),
+              ),
+            ),
+          ],
+        ),
+      ],
     ),
     _filterGap(),
     SizedBox(

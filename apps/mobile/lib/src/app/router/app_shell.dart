@@ -31,7 +31,7 @@ class AppShell extends ConsumerStatefulWidget {
 
   /// Branch indices matching `app_router.dart`'s branch declaration order:
   /// 0 Home, 1 Catalog, 2 CreateListing, 3 Inquiries, 4 Profile.
-  static const _loginGatedBranches = {4};
+  static const _loginGatedBranches = {3, 4};
 
   @override
   ConsumerState<AppShell> createState() => _AppShellState();
@@ -55,8 +55,7 @@ class _AppShellState extends ConsumerState<AppShell> {
         SessionStatus.authenticated;
     final visibleBranches = [
       for (var branch = 0; branch < widget.children.length; branch++)
-        if (branch != 3 &&
-            (authenticated || !AppShell._loginGatedBranches.contains(branch)))
+        if (authenticated || !AppShell._loginGatedBranches.contains(branch))
           branch,
     ];
     final selectedIndex = visibleBranches.indexOf(
@@ -105,6 +104,11 @@ class _AppShellState extends ConsumerState<AppShell> {
           icon: const Icon(Icons.add_circle_outline),
           selectedIcon: const Icon(Icons.add_circle_rounded),
           label: context.l10n.listingCreateTitle,
+        ),
+        3 => NavigationDestination(
+          icon: const Icon(Icons.chat_bubble_outline),
+          selectedIcon: const Icon(Icons.chat_bubble_rounded),
+          label: context.l10n.inquiriesTitle,
         ),
         _ => NavigationDestination(
           icon: const Icon(Icons.person_outline),
