@@ -23,8 +23,13 @@ public class ListingReport {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 1000)
+    /** Nullable — a canned reason alone (anything but OTHER) doesn't require extra text. */
+    @Column(length = 1000)
     private String message;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 40)
+    private ListingReportReason reason;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id", nullable = false)

@@ -1,6 +1,7 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/listing_report_reason.dart';
 
 abstract interface class CatalogRemoteDataSource {
   Future<MobileCatalogPageResponse> getListings({
@@ -13,7 +14,9 @@ abstract interface class CatalogRemoteDataSource {
 
   Future<MobileContactPhoneResponse> revealContactPhone(int id);
 
-  Future<void> reportListing(int id, String message);
+  Future<void> reportListing(int id, ListingReportReason reason, String? message);
+
+  Future<bool> hasReportedListing(int id);
 
   Future<List<VehicleMakeResponse>> getMakes();
 
@@ -112,12 +115,43 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
   }
 
   @override
-  Future<void> reportListing(int id, String message) async {
+  Future<void> reportListing(
+    int id,
+    ListingReportReason reason,
+    String? message,
+  ) async {
     await _listingsApi.report(
       id: id,
-      reportListingRequest: ReportListingRequest(message: message),
+      reportListingRequest: ReportListingRequest(
+        reason: _toApiReason(reason),
+        message: message,
+      ),
     );
   }
+
+  @override
+  Future<bool> hasReportedListing(int id) async {
+    final response = await _listingsApi.hasReported(id: id);
+    return response.data?.reported ?? false;
+  }
+
+  static ReportListingRequestReasonEnum _toApiReason(
+    ListingReportReason reason,
+  ) => switch (reason) {
+    ListingReportReason.spam => ReportListingRequestReasonEnum.SPAM,
+    ListingReportReason.misleadingPrice =>
+      ReportListingRequestReasonEnum.MISLEADING_PRICE,
+    ListingReportReason.alreadySold =>
+      ReportListingRequestReasonEnum.ALREADY_SOLD,
+    ListingReportReason.fraud => ReportListingRequestReasonEnum.FRAUD,
+    ListingReportReason.inappropriateContent =>
+      ReportListingRequestReasonEnum.INAPPROPRIATE_CONTENT,
+    ListingReportReason.duplicateListing =>
+      ReportListingRequestReasonEnum.DUPLICATE_LISTING,
+    ListingReportReason.wrongCategory =>
+      ReportListingRequestReasonEnum.WRONG_CATEGORY,
+    ListingReportReason.other => ReportListingRequestReasonEnum.OTHER,
+  };
 
   @override
   Future<List<VehicleMakeResponse>> getMakes() async =>

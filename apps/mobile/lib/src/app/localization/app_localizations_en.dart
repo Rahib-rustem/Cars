@@ -585,7 +585,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailReportAction => 'Report listing';
 
   @override
+  String get detailReportAlreadyReported =>
+      'You have already reported this listing';
+
+  @override
+  String get detailReportReasonLabel => 'Report reason';
+
+  @override
+  String get detailReportReasonRequired => 'Please choose a reason';
+
+  @override
+  String get detailReportReasonSpam => 'Spam / advertising';
+
+  @override
+  String get detailReportReasonMisleadingPrice => 'Misleading price';
+
+  @override
+  String get detailReportReasonAlreadySold => 'Already sold';
+
+  @override
+  String get detailReportReasonFraud => 'Suspected fraud';
+
+  @override
+  String get detailReportReasonInappropriateContent => 'Inappropriate content';
+
+  @override
+  String get detailReportReasonDuplicateListing => 'Duplicate listing';
+
+  @override
+  String get detailReportReasonWrongCategory => 'Wrong category';
+
+  @override
+  String get detailReportReasonOther => 'Other';
+
+  @override
   String get detailReportPlaceholder => 'Briefly describe the issue...';
+
+  @override
+  String get detailReportPlaceholderOptional => 'Extra detail (optional)...';
 
   @override
   String get detailReportMessageRequired => 'Please write a short description';
@@ -603,6 +640,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get detailReportError =>
       'Couldn\'t send the report. Please try again.';
+
+  @override
+  String get detailReportAlreadyReportedError =>
+      'You have already reported this listing';
 
   @override
   String get authSignIn => 'Sign in';

@@ -21,6 +21,11 @@ void main() {
       // TODO
     });
 
+    //Future<HasReportedResponse> hasReported(int id) async
+    test('test hasReported', () async {
+      // TODO
+    });
+
     //Future<CarResponse> listingForEditing(int id) async
     test('test listingForEditing', () async {
       // TODO

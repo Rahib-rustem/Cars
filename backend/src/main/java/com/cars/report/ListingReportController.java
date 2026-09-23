@@ -22,7 +22,19 @@ public class ListingReportController {
             @Valid @RequestBody ReportListingRequest request,
             @AuthenticationPrincipal User user
     ) {
-        listingReportService.report(carId, request.getMessage(), user);
+        listingReportService.report(carId, request.getReason(), request.getMessage(), user);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{carId}/reports/me")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<HasReportedResponse> hasReported(
+            @PathVariable Long carId,
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(new HasReportedResponse(listingReportService.hasReported(carId, user.getId())));
+    }
+
+    public record HasReportedResponse(boolean reported) {
     }
 }

@@ -1198,11 +1198,83 @@ abstract class AppLocalizations {
   /// **'Elanı şikayət et'**
   String get detailReportAction;
 
+  /// No description provided for @detailReportAlreadyReported.
+  ///
+  /// In az, this message translates to:
+  /// **'Siz bu elanı artıq şikayət etmisiniz'**
+  String get detailReportAlreadyReported;
+
+  /// No description provided for @detailReportReasonLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Şikayət səbəbi'**
+  String get detailReportReasonLabel;
+
+  /// No description provided for @detailReportReasonRequired.
+  ///
+  /// In az, this message translates to:
+  /// **'Zəhmət olmasa səbəb seçin'**
+  String get detailReportReasonRequired;
+
+  /// No description provided for @detailReportReasonSpam.
+  ///
+  /// In az, this message translates to:
+  /// **'Spam / reklam'**
+  String get detailReportReasonSpam;
+
+  /// No description provided for @detailReportReasonMisleadingPrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət aldadıcıdır'**
+  String get detailReportReasonMisleadingPrice;
+
+  /// No description provided for @detailReportReasonAlreadySold.
+  ///
+  /// In az, this message translates to:
+  /// **'Artıq satılıb'**
+  String get detailReportReasonAlreadySold;
+
+  /// No description provided for @detailReportReasonFraud.
+  ///
+  /// In az, this message translates to:
+  /// **'Fırıldaqçılıq şübhəsi'**
+  String get detailReportReasonFraud;
+
+  /// No description provided for @detailReportReasonInappropriateContent.
+  ///
+  /// In az, this message translates to:
+  /// **'Uyğunsuz məzmun'**
+  String get detailReportReasonInappropriateContent;
+
+  /// No description provided for @detailReportReasonDuplicateListing.
+  ///
+  /// In az, this message translates to:
+  /// **'Dublikat elan'**
+  String get detailReportReasonDuplicateListing;
+
+  /// No description provided for @detailReportReasonWrongCategory.
+  ///
+  /// In az, this message translates to:
+  /// **'Yanlış kateqoriya'**
+  String get detailReportReasonWrongCategory;
+
+  /// No description provided for @detailReportReasonOther.
+  ///
+  /// In az, this message translates to:
+  /// **'Digər'**
+  String get detailReportReasonOther;
+
   /// No description provided for @detailReportPlaceholder.
   ///
   /// In az, this message translates to:
   /// **'Problemi qısaca izah edin...'**
   String get detailReportPlaceholder;
+
+  /// No description provided for @detailReportPlaceholderOptional.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavə izahat (istəyə bağlı)...'**
+  String get detailReportPlaceholderOptional;
 
   /// No description provided for @detailReportMessageRequired.
   ///
@@ -1233,6 +1305,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Şikayət göndərilmədi. Yenidən cəhd edin.'**
   String get detailReportError;
+
+  /// No description provided for @detailReportAlreadyReportedError.
+  ///
+  /// In az, this message translates to:
+  /// **'Siz bu elanı artıq şikayət etmisiniz'**
+  String get detailReportAlreadyReportedError;
 
   /// No description provided for @authSignIn.
   ///

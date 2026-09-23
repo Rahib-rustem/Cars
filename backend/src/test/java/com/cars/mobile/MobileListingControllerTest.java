@@ -5,6 +5,7 @@ import com.cars.car.CarService;
 import com.cars.car.CreateCarRequest;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
+import com.cars.report.ListingReportReason;
 import com.cars.report.ListingReportService;
 import com.cars.report.ReportListingRequest;
 import com.cars.user.Role;
@@ -14,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -121,18 +123,35 @@ class MobileListingControllerTest {
     @Test
     void reportDelegatesToTheSharedReportServiceForAnyListingNotJustTheCallersOwn() {
         var request = new ReportListingRequest();
+        request.setReason(ListingReportReason.OTHER);
         request.setMessage("Saxta qiymət göstərilib");
 
         // 314L is a stranger's listing, not something `buyer` owns — reporting must still work.
         assertEquals(204, controller.report(314L, request, buyer).getStatusCode().value());
-        verify(listingReportService).report(314L, "Saxta qiymət göstərilib", buyer);
+        verify(listingReportService).report(314L, ListingReportReason.OTHER, "Saxta qiymət göstərilib", buyer);
     }
 
     @Test
     void reportRequiresAuthentication() {
         var request = new ReportListingRequest();
+        request.setReason(ListingReportReason.OTHER);
         request.setMessage("Saxta qiymət göstərilib");
 
         assertThrows(ApiException.class, () -> controller.report(314L, request, null));
+    }
+
+    @Test
+    void hasReportedDelegatesToTheSharedReportService() {
+        when(listingReportService.hasReported(314L, buyer.getId())).thenReturn(true);
+
+        var response = controller.hasReported(314L, buyer);
+
+        assertEquals(200, response.getStatusCode().value());
+        assertTrue(response.getBody().reported());
+    }
+
+    @Test
+    void hasReportedRequiresAuthentication() {
+        assertThrows(ApiException.class, () -> controller.hasReported(314L, null));
     }
 }

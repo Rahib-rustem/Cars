@@ -586,7 +586,45 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailReportAction => 'Пожаловаться на объявление';
 
   @override
+  String get detailReportAlreadyReported =>
+      'Вы уже пожаловались на это объявление';
+
+  @override
+  String get detailReportReasonLabel => 'Причина жалобы';
+
+  @override
+  String get detailReportReasonRequired => 'Пожалуйста, выберите причину';
+
+  @override
+  String get detailReportReasonSpam => 'Спам / реклама';
+
+  @override
+  String get detailReportReasonMisleadingPrice => 'Вводящая в заблуждение цена';
+
+  @override
+  String get detailReportReasonAlreadySold => 'Уже продано';
+
+  @override
+  String get detailReportReasonFraud => 'Подозрение на мошенничество';
+
+  @override
+  String get detailReportReasonInappropriateContent => 'Неприемлемый контент';
+
+  @override
+  String get detailReportReasonDuplicateListing => 'Дублирующее объявление';
+
+  @override
+  String get detailReportReasonWrongCategory => 'Неверная категория';
+
+  @override
+  String get detailReportReasonOther => 'Другое';
+
+  @override
   String get detailReportPlaceholder => 'Кратко опишите проблему...';
+
+  @override
+  String get detailReportPlaceholderOptional =>
+      'Дополнительные детали (необязательно)...';
 
   @override
   String get detailReportMessageRequired =>
@@ -605,6 +643,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get detailReportError =>
       'Не удалось отправить жалобу. Попробуйте ещё раз.';
+
+  @override
+  String get detailReportAlreadyReportedError =>
+      'Вы уже пожаловались на это объявление';
 
   @override
   String get authSignIn => 'Войти';

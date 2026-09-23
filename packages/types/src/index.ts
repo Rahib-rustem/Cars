@@ -704,9 +704,20 @@ export interface BusinessApplication {
   applicantEmail: string | null;
 }
 
+export type ListingReportReason =
+  | 'SPAM'
+  | 'MISLEADING_PRICE'
+  | 'ALREADY_SOLD'
+  | 'FRAUD'
+  | 'INAPPROPRIATE_CONTENT'
+  | 'DUPLICATE_LISTING'
+  | 'WRONG_CATEGORY'
+  | 'OTHER';
+
 export interface ListingReport {
   id: number;
-  message: string;
+  reason: ListingReportReason;
+  message: string | null;
   createdAt: string;
   carId: number | null;
   carMake: string | null;

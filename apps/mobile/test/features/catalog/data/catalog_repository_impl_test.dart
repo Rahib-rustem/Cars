@@ -6,6 +6,7 @@ import 'package:avtoline_mobile/src/features/catalog/data/catalog_repository_imp
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_media.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/listing_report_reason.dart';
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -160,15 +161,35 @@ void main() {
       expect((result as Success<String>).value, '+994501234567');
     });
 
-    test('reports a listing and surfaces the message it sent', () async {
+    test('reports a listing with a reason and surfaces the message it sent', () async {
       final remote = _FakeCatalogRemote();
       final repository = CatalogRepositoryImpl(remote, const FailureMapper());
 
-      final result = await repository.reportListing(42, 'Saxta qiymət');
+      final result = await repository.reportListing(
+        42,
+        ListingReportReason.other,
+        'Saxta qiymət',
+      );
 
       expect(result, isA<Success<void>>());
       expect(remote.lastReportedId, 42);
+      expect(remote.lastReportedReason, ListingReportReason.other);
       expect(remote.lastReportedMessage, 'Saxta qiymət');
+    });
+
+    test('reports a canned reason with no message', () async {
+      final remote = _FakeCatalogRemote();
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.reportListing(
+        42,
+        ListingReportReason.alreadySold,
+        null,
+      );
+
+      expect(result, isA<Success<void>>());
+      expect(remote.lastReportedReason, ListingReportReason.alreadySold);
+      expect(remote.lastReportedMessage, isNull);
     });
 
     test('maps a failed report to a typed failure', () async {
@@ -180,7 +201,36 @@ void main() {
       );
       final repository = CatalogRepositoryImpl(remote, const FailureMapper());
 
-      final result = await repository.reportListing(42, 'Saxta qiymət');
+      final result = await repository.reportListing(
+        42,
+        ListingReportReason.other,
+        'Saxta qiymət',
+      );
+
+      expect(result, isA<Failure>());
+      expect((result as Failure).failure, isA<NetworkFailure>());
+    });
+
+    test('reports whether this listing was already reported', () async {
+      final remote = _FakeCatalogRemote(hasReported: true);
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.hasReportedListing(42);
+
+      expect(result, isA<Success<bool>>());
+      expect((result as Success<bool>).value, isTrue);
+    });
+
+    test('maps a failed hasReportedListing check to a typed failure', () async {
+      final remote = _FakeCatalogRemote(
+        error: DioException(
+          requestOptions: RequestOptions(path: '/listings/42/reports/me'),
+          type: DioExceptionType.connectionError,
+        ),
+      );
+      final repository = CatalogRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.hasReportedListing(42);
 
       expect(result, isA<Failure>());
       expect((result as Failure).failure, isA<NetworkFailure>());
@@ -189,14 +239,22 @@ void main() {
 }
 
 final class _FakeCatalogRemote implements CatalogRemoteDataSource {
-  _FakeCatalogRemote({this.page, this.detail, this.phone, this.error});
+  _FakeCatalogRemote({
+    this.page,
+    this.detail,
+    this.phone,
+    this.error,
+    this.hasReported = false,
+  });
 
   final MobileCatalogPageResponse? page;
   final MobileCatalogDetailResponse? detail;
   final MobileContactPhoneResponse? phone;
   final Object? error;
+  final bool hasReported;
   CatalogFilter lastFilter = const CatalogFilter();
   int? lastReportedId;
+  ListingReportReason? lastReportedReason;
   String? lastReportedMessage;
 
   @override
@@ -255,9 +313,20 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
   }
 
   @override
-  Future<void> reportListing(int id, String message) async {
+  Future<void> reportListing(
+    int id,
+    ListingReportReason reason,
+    String? message,
+  ) async {
     if (error case final error?) throw error;
     lastReportedId = id;
+    lastReportedReason = reason;
     lastReportedMessage = message;
+  }
+
+  @override
+  Future<bool> hasReportedListing(int id) async {
+    if (error case final error?) throw error;
+    return hasReported;
   }
 }

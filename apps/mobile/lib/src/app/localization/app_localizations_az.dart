@@ -585,7 +585,45 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailReportAction => 'Elanı şikayət et';
 
   @override
+  String get detailReportAlreadyReported =>
+      'Siz bu elanı artıq şikayət etmisiniz';
+
+  @override
+  String get detailReportReasonLabel => 'Şikayət səbəbi';
+
+  @override
+  String get detailReportReasonRequired => 'Zəhmət olmasa səbəb seçin';
+
+  @override
+  String get detailReportReasonSpam => 'Spam / reklam';
+
+  @override
+  String get detailReportReasonMisleadingPrice => 'Qiymət aldadıcıdır';
+
+  @override
+  String get detailReportReasonAlreadySold => 'Artıq satılıb';
+
+  @override
+  String get detailReportReasonFraud => 'Fırıldaqçılıq şübhəsi';
+
+  @override
+  String get detailReportReasonInappropriateContent => 'Uyğunsuz məzmun';
+
+  @override
+  String get detailReportReasonDuplicateListing => 'Dublikat elan';
+
+  @override
+  String get detailReportReasonWrongCategory => 'Yanlış kateqoriya';
+
+  @override
+  String get detailReportReasonOther => 'Digər';
+
+  @override
   String get detailReportPlaceholder => 'Problemi qısaca izah edin...';
+
+  @override
+  String get detailReportPlaceholderOptional =>
+      'Əlavə izahat (istəyə bağlı)...';
 
   @override
   String get detailReportMessageRequired => 'Zəhmət olmasa qısa izahat yazın';
@@ -602,6 +640,10 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get detailReportError => 'Şikayət göndərilmədi. Yenidən cəhd edin.';
+
+  @override
+  String get detailReportAlreadyReportedError =>
+      'Siz bu elanı artıq şikayət etmisiniz';
 
   @override
   String get authSignIn => 'Daxil ol';

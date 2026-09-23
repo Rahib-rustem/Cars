@@ -37,6 +37,7 @@ export 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
 export 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 export 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
 export 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
+export 'package:avtoline_mobile_api/src/model/has_reported_response.dart';
 export 'package:avtoline_mobile_api/src/model/image_dimension.dart';
 export 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 export 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
