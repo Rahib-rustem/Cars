@@ -399,6 +399,8 @@ export interface SeoLandingEntry {
   modelName?: string | null;
   modelSlug?: string | null;
   year?: number | null;
+  cityName?: string | null;
+  citySlug?: string | null;
 }
 
 export interface SeoLandingsData {
@@ -406,6 +408,7 @@ export interface SeoLandingsData {
   models: SeoLandingEntry[];
   cities: SeoLandingEntry[];
   years: SeoLandingEntry[];
+  cityModels: SeoLandingEntry[];
 }
 
 export interface SeoHubsData {

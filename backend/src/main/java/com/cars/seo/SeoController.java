@@ -84,4 +84,16 @@ public class SeoController {
         return ResponseEntity.ok(seoService.resolveCityHub(citySlug)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.RESOURCE_NOT_FOUND, "city", citySlug)));
     }
+
+    /** City × make × model intersection hub (e.g. "Chevrolet Equinox Bakıda"). */
+    @GetMapping("/hubs/city/{citySlug}/make/{makeSlug}/{modelSlug}")
+    public ResponseEntity<SeoLandingEntry> cityModelHub(
+            @PathVariable String citySlug,
+            @PathVariable String makeSlug,
+            @PathVariable String modelSlug
+    ) {
+        return ResponseEntity.ok(seoService.resolveCityModelHub(citySlug, makeSlug, modelSlug)
+                .orElseThrow(() -> ApiErrors.notFound(
+                        ErrorCode.RESOURCE_NOT_FOUND, "cityModel", citySlug + "/" + makeSlug + "/" + modelSlug)));
+    }
 }

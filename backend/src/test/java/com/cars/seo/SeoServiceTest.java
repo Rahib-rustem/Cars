@@ -209,4 +209,43 @@ class SeoServiceTest {
         assertEquals(Optional.empty(), service.resolveYearHub("bmw", "320", "1999"));
         assertEquals(Optional.empty(), service.resolveYearHub("bmw", "320", null));
     }
+
+    @Test
+    void resolveCityModelHub_matchesRealCombo() {
+        CarRepository carRepository = mock(CarRepository.class);
+        SeoService service = new SeoService(carRepository, new SlugService(null, null), vehicleCatalogService);
+        when(carRepository.findCityLandingStats(CarStatus.ACTIVE)).thenReturn(List.<Object[]>of(
+                new Object[]{"Bakı", 40L, LocalDateTime.now()}
+        ));
+        when(carRepository.findDistinctMakes(CarStatus.ACTIVE)).thenReturn(List.of("Chevrolet"));
+        when(carRepository.findModelLandingStatsByLocationAndMake("Bakı", "Chevrolet", CarStatus.ACTIVE))
+                .thenReturn(List.<Object[]>of(new Object[]{"Equinox", 6L, LocalDateTime.now()}));
+
+        SeoLandingEntry hub = service.resolveCityModelHub("baki", "chevrolet", "equinox").orElseThrow();
+
+        assertEquals("Bakı", hub.cityName());
+        assertEquals("Chevrolet", hub.makeName());
+        assertEquals("Equinox", hub.modelName());
+        assertEquals(6L, hub.count());
+        assertEquals("/elanlar/sheher/baki/marka/chevrolet/equinox", hub.path());
+    }
+
+    @Test
+    void resolveCityModelHub_unknownCityMakeOrModelIsEmpty() {
+        CarRepository carRepository = mock(CarRepository.class);
+        SeoService service = new SeoService(carRepository, new SlugService(null, null), vehicleCatalogService);
+        when(carRepository.findCityLandingStats(CarStatus.ACTIVE)).thenReturn(List.<Object[]>of(
+                new Object[]{"Bakı", 40L, LocalDateTime.now()}
+        ));
+        when(carRepository.findDistinctMakes(CarStatus.ACTIVE)).thenReturn(List.of("Chevrolet"));
+        when(carRepository.findModelLandingStatsByLocationAndMake("Bakı", "Chevrolet", CarStatus.ACTIVE))
+                .thenReturn(List.<Object[]>of(new Object[]{"Equinox", 6L, LocalDateTime.now()}));
+
+        // Unknown city — never even looks up the make/model.
+        assertEquals(Optional.empty(), service.resolveCityModelHub("gence-typo", "chevrolet", "equinox"));
+        // Known city, unknown make.
+        assertEquals(Optional.empty(), service.resolveCityModelHub("baki", "bmw", "equinox"));
+        // Known city + make, but that model has no listings there.
+        assertEquals(Optional.empty(), service.resolveCityModelHub("baki", "chevrolet", "tahoe"));
+    }
 }
