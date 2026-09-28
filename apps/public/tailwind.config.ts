@@ -30,10 +30,15 @@ const config: Config = {
           '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(100%)' },
         },
+        slideInLeft: {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
       },
       animation: {
         fadeIn: 'fadeIn 0.35s ease-out both',
         shimmer: 'shimmer 1.4s ease-in-out infinite',
+        slideInLeft: 'slideInLeft 0.2s ease-out both',
       },
     },
   },
