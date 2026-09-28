@@ -693,6 +693,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navBottomCreate => 'Разместить';
 
   @override
+  String get navMenu => 'Меню';
+
+  @override
   String get authTitle => 'Вход в аккаунт';
 
   @override

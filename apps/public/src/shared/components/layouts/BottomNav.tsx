@@ -96,8 +96,15 @@ export function BottomNav() {
         <NavItem href={searchHref} label={t('nav.bottomSearch')} icon={SearchIcon} active={isSearch} />
 
         <Link href={postHref} className="flex flex-col items-center justify-center gap-0.5">
-          <span className="-mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-primary-600 text-white shadow-lg shadow-primary-600/30">
-            <PlusIcon size={22} />
+          {/* A thin white halo around the circle itself, same as the Flutter
+              app's FAB (istifadəçi: "dairənin kənarı ilə bir neçə milli ağ
+              məsafə olsun") — only the poke above the bar (over the page
+              background) reads as a ring; the lower half blends into the
+              bar's own white. */}
+          <span className="-mt-5 flex h-14 w-14 items-center justify-center rounded-full bg-white">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary-600 to-primary-400 text-white shadow-lg shadow-primary-600/30">
+              <PlusIcon size={26} />
+            </span>
           </span>
           <span className="text-[11px] font-semibold leading-none text-primary-600">
             {t('nav.bottomPost')}

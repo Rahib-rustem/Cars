@@ -690,6 +690,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get navBottomCreate => 'Yeni elan';
 
   @override
+  String get navMenu => 'Menyu';
+
+  @override
   String get authTitle => 'Hesaba giriş';
 
   @override

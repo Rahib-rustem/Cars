@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/main_drawer.dart';
 import 'package:avtoline_mobile/src/app/widgets/notification_bell.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
@@ -19,12 +20,23 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalo
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_results_header.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
-  const CatalogScreen({this.initialFilter, super.key});
+  const CatalogScreen({this.initialFilter, this.showMenu = false, super.key});
 
   /// Pre-applied filter (e.g. a make/model tapped from Search) — falls back
   /// to the default empty [CatalogFilter] when null, same as before Search
   /// existed.
   final CatalogFilter? initialFilter;
+
+  /// True only for the Home-tab instance of this screen — Home now shows
+  /// the catalog feed directly instead of a separate landing page
+  /// (istifadəçi: "home-da elanlar görünsün"), so the hamburger menu that
+  /// used to open that landing page's secondary actions (Elan yerləşdir,
+  /// Salonlar, Profil, Daxil ol...) lives here instead. A filtered instance
+  /// pushed from a tapped search result doesn't get one. Tried living as
+  /// its own destination in AppShell's bottom bar instead — reverted
+  /// (istifadəçi: "menu iconu alt panelə yerləşdirmək düz gəlmədi, hələlik
+  /// onu yuxarıda bayaqkı yerində saxlayaq").
+  final bool showMenu;
 
   @override
   ConsumerState<CatalogScreen> createState() => _CatalogScreenState();
@@ -33,17 +45,22 @@ class CatalogScreen extends ConsumerStatefulWidget {
 class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   late final CatalogController _controller;
   final _scrollController = ScrollController();
+  bool _menuOpen = false;
+  // MainDrawer's restoring-session skeleton runs an indeterminate spinner —
+  // building it unconditionally from the first frame (even off-screen at
+  // left: -_menuWidth) keeps that animation ticking forever and hangs
+  // pumpAndSettle before the menu is ever opened. Mount it lazily on first
+  // open, then leave it mounted so later opens/closes still animate.
+  bool _menuEverOpened = false;
 
   @override
   void initState() {
     super.initState();
     ref.read(catalogConfigProvider.future);
-    _controller =
-        CatalogController(
-            ref.read(catalogRepositoryProvider),
-            initialFilter: widget.initialFilter,
-          )
-          ..addListener(_refresh);
+    _controller = CatalogController(
+      ref.read(catalogRepositoryProvider),
+      initialFilter: widget.initialFilter,
+    )..addListener(_refresh);
     _scrollController.addListener(_maybeLoadMore);
     Future<void>.microtask(_controller.loadFirstPage);
   }
@@ -90,14 +107,81 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     return Scaffold(
       // No AppBar here — this is a root tab screen (no back button, no
       // title to show), and an empty AppBar still reserves its full
-      // ~56px band of dead space above the content for nothing.
+      // ~56px band of dead space above the content for nothing. The
+      // hamburger menu (Home instance only) rides in the same compact row
+      // instead of paying for one.
       //
       // No floating "+" button either — the bottom nav bar already has its
       // own "Elan yerləşdir" tab for this, and stacking a second fixed
       // plus icon on top of that one was pure duplication.
-      body: SafeArea(child: _body()),
+      // bottom: false — see home_screen.dart's build() for why: AppShell's
+      // bar owns the bottom safe area now, not each tab-root screen.
+      //
+      // Menu is a hand-rolled overlay (not Scaffold.drawer) so the header
+      // row (filter/elan sayı) stays a real Column sibling *above* it,
+      // never covered when the menu opens — Scaffold's own Drawer paints
+      // over the entire body, header included (istifadəçi: "alt menu
+      // görünən zaman elanları səhifəsində yuxarıda olan filter və elan
+      // sayıları da görünməlidir").
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            _header(),
+            Expanded(
+              child: Stack(
+                children: [
+                  _content(),
+                  if (widget.showMenu && _menuEverOpened) ..._menuOverlay(),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
+
+  Widget? _menuButton() {
+    if (!widget.showMenu) return null;
+    return IconButton(
+      icon: const Icon(Icons.menu),
+      tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
+      onPressed: () => setState(() {
+        _menuEverOpened = true;
+        _menuOpen = !_menuOpen;
+      }),
+    );
+  }
+
+  List<Widget> _menuOverlay() => [
+    // Scrim — always mounted (so it can animate in/out), just invisible and
+    // non-interactive while closed.
+    Positioned.fill(
+      child: IgnorePointer(
+        ignoring: !_menuOpen,
+        child: GestureDetector(
+          onTap: () => setState(() => _menuOpen = false),
+          child: AnimatedOpacity(
+            duration: const Duration(milliseconds: 200),
+            opacity: _menuOpen ? 1 : 0,
+            child: Container(color: Colors.black54),
+          ),
+        ),
+      ),
+    ),
+    AnimatedPositioned(
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOut,
+      top: 0,
+      bottom: 0,
+      left: _menuOpen ? 0 : -_menuWidth,
+      width: _menuWidth,
+      child: MainDrawer(onClose: () => setState(() => _menuOpen = false)),
+    ),
+  ];
+
+  static const _menuWidth = 320.0;
 
   // Hugs its own content (not the sliver's full tight width) — a filter
   // trigger doesn't need to span the whole screen width; stretched
@@ -105,7 +189,24 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   // No AppBar exists on this root tab screen (see build() above), so the
   // notification bell rides along in this same row instead of paying for
   // its own ~56px band.
-  Widget _filterTriggerBar() {
+  Widget _header() {
+    final catalog = _controller.catalog;
+    final showResultsHeader =
+        !_controller.loading &&
+        _controller.failure == null &&
+        catalog != null &&
+        catalog.items.isNotEmpty;
+    if (showResultsHeader) {
+      return CatalogResultsHeader(
+        totalItems: catalog.totalItems,
+        filter: _controller.filter,
+        onFilterTap: _openFilters,
+        showNotificationBell:
+            ref.watch(sessionControllerProvider).status ==
+            SessionStatus.authenticated,
+        leading: _menuButton(),
+      );
+    }
     final authed =
         ref.watch(sessionControllerProvider).status ==
         SessionStatus.authenticated;
@@ -113,7 +214,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       _controller.filter,
       context.l10n,
     ).length;
-    // SafeArea (see build() below) already clears the status bar/notch —
+    // SafeArea (see build() above) already clears the status bar/notch —
     // no extra top padding on top of that, and a thin bottom gap, so this
     // row sits as high and as compact as it can (istifadəçi: "çox
     // aşağıdırlar, maximum yuxarı qaldır", 2026-09-18).
@@ -124,13 +225,14 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         AppSpacing.md,
         AppSpacing.xxs,
       ),
-      // Same row order as CatalogResultsHeader (leading space, bell, then
+      // Same row order as CatalogResultsHeader (leading menu, bell, then
       // filter button pinned to the right) — this bar is only what shows
       // before that header mounts (loading/failure/empty states), so a
       // different order here made the filter button visibly jump from
       // left to right the moment the first page finished loading.
       child: Row(
         children: [
+          ?_menuButton(),
           const Expanded(child: SizedBox.shrink()),
           if (authed) ...[
             const NotificationBell(),
@@ -142,52 +244,30 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     );
   }
 
-  Widget _body() {
+  Widget _content() {
     if (_controller.loading) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _filterTriggerBar(),
-          const Expanded(child: CatalogSkeleton()),
-        ],
-      );
+      return const CatalogSkeleton();
     }
     if (_controller.failure case final failure?) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _filterTriggerBar(),
-          Expanded(
-            child: CatalogMessage(
-              icon: failure is NetworkFailure
-                  ? Icons.wifi_off
-                  : Icons.error_outline,
-              title: failure is NetworkFailure
-                  ? context.l10n.catalogOfflineTitle
-                  : context.l10n.catalogErrorTitle,
-              actionLabel: context.l10n.catalogRetry,
-              onAction: _controller.loadFirstPage,
-            ),
-          ),
-        ],
+      return CatalogMessage(
+        icon: failure is NetworkFailure
+            ? Icons.wifi_off
+            : Icons.error_outline,
+        title: failure is NetworkFailure
+            ? context.l10n.catalogOfflineTitle
+            : context.l10n.catalogErrorTitle,
+        actionLabel: context.l10n.catalogRetry,
+        onAction: _controller.loadFirstPage,
       );
     }
     final catalog = _controller.catalog;
     if (catalog == null || catalog.items.isEmpty) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _filterTriggerBar(),
-          Expanded(
-            child: CatalogMessage(
-              icon: Icons.directions_car_outlined,
-              title: context.l10n.catalogEmptyTitle,
-              description: context.l10n.catalogEmptyDescription,
-              actionLabel: context.l10n.catalogFilter,
-              onAction: _openFilters,
-            ),
-          ),
-        ],
+      return CatalogMessage(
+        icon: Icons.directions_car_outlined,
+        title: context.l10n.catalogEmptyTitle,
+        description: context.l10n.catalogEmptyDescription,
+        actionLabel: context.l10n.catalogFilter,
+        onAction: _openFilters,
       );
     }
     return RefreshIndicator(
@@ -196,22 +276,21 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
-          SliverToBoxAdapter(
-            child: CatalogResultsHeader(
-              totalItems: catalog.totalItems,
-              filter: _controller.filter,
-              onFilterTap: _openFilters,
-              showNotificationBell:
-                  ref.watch(sessionControllerProvider).status ==
-                  SessionStatus.authenticated,
-            ),
-          ),
           if (_controller.partialFailure)
             SliverToBoxAdapter(
               child: CatalogPartialFailureBanner(onRetry: _controller.loadMore),
             ),
           SliverPadding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            // Top trimmed to xs (was md, stacked on the header's own xs
+            // bottom padding for a 24px gap before the first card) —
+            // istifadəçi: "elan sayı və filter olan hissədən kartlara qədər
+            // ağ boşluq var, azaldaq, kartlar daha çox görünsün".
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.xs,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
             sliver: SliverLayoutBuilder(
               builder: (context, constraints) {
                 final width = constraints.crossAxisExtent;

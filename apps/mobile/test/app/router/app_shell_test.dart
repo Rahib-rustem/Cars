@@ -16,7 +16,7 @@ import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_pr
 
 void main() {
   // Mirrors app_router.dart's 5-branch order: Home, Search, CreateListing,
-  // Inquiries, Profile — all five always shown, signed in or not (matches
+  // Inquiries, Profile. All five always shown, signed in or not (matches
   // web's BottomNav.tsx; Inquiries/Profile handle an anonymous visitor with
   // their own SignInRequiredView, same as web's middleware redirect).
   GoRouter buildRouter({required String initialLocation}) => GoRouter(
@@ -141,6 +141,53 @@ void main() {
 
     expect(find.byType(_Inquiries), findsOneWidget);
   });
+
+  testWidgets(
+    'the bar hides on scroll-down and reappears on scroll-up, matching web',
+    (tester) async {
+      await pumpShell(tester, authenticated: false);
+
+      AnimatedSlide slide() => tester.widget(find.byType(AnimatedSlide));
+      expect(slide().offset, Offset.zero);
+
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+
+      expect(slide().offset, const Offset(0, 1));
+
+      await tester.drag(find.byType(ListView), const Offset(0, 300));
+      await tester.pumpAndSettle();
+
+      expect(slide().offset, Offset.zero);
+    },
+  );
+
+  testWidgets(
+    'content always fills the full screen — the bar overlays it (extendBody)'
+    ' instead of shrinking it, so hiding the bar reveals content that was '
+    'already there rather than triggering a resize',
+    (tester) async {
+      await pumpShell(tester, authenticated: false);
+
+      final fullHeight = tester.getSize(find.byType(IndexedStack)).height;
+      expect(
+        fullHeight,
+        tester.view.physicalSize.height / tester.view.devicePixelRatio,
+      );
+
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+
+      // Same height either way — nothing about the content's own layout
+      // changes as the bar slides away; only the bar's own position does.
+      expect(tester.getSize(find.byType(IndexedStack)).height, fullHeight);
+
+      await tester.drag(find.byType(ListView), const Offset(0, 300));
+      await tester.pumpAndSettle();
+
+      expect(tester.getSize(find.byType(IndexedStack)).height, fullHeight);
+    },
+  );
 }
 
 class _FakeInquiriesRepository implements InquiriesRepository {
@@ -180,8 +227,15 @@ class _FakeInquiriesRepository implements InquiriesRepository {
 class _Home extends StatelessWidget {
   const _Home();
   @override
-  Widget build(BuildContext context) =>
-      const Scaffold(body: Center(child: Text('home')));
+  Widget build(BuildContext context) => Scaffold(
+    body: ListView.builder(
+      itemCount: 50,
+      itemBuilder: (context, index) => SizedBox(
+        height: 80,
+        child: Text(index == 0 ? 'home' : 'item $index'),
+      ),
+    ),
+  );
 }
 
 class _Search extends StatelessWidget {

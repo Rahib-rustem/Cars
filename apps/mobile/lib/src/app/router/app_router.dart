@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import 'package:avtoline_mobile/src/app/router/app_shell.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
-import 'package:avtoline_mobile/src/features/home/presentation/home_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
@@ -57,7 +56,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 @TypedStatefulShellRoute<AppShellRouteData>(
   branches: <TypedStatefulShellBranch<StatefulShellBranchData>>[
     TypedStatefulShellBranch<HomeBranchData>(
-      routes: <TypedRoute<RouteData>>[TypedGoRoute<HomeRoute>(path: '/')],
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<HomeRoute>(
+          path: '/',
+          routes: <TypedRoute<RouteData>>[
+            // Nested under Home (not a sibling top-level route) so it
+            // pushes onto the Home branch's own Navigator and stays inside
+            // AppShell — the bottom bar (with Əsas still shown active)
+            // stays visible while browsing the catalog, matching web's
+            // /elanlar exactly. Only genuine detail pages
+            // (CatalogDetailRoute, DealerDetailRoute) exit the shell.
+            TypedGoRoute<CatalogRoute>(path: 'catalog'),
+          ],
+        ),
+      ],
     ),
     TypedStatefulShellBranch<SearchBranchData>(
       routes: <TypedRoute<RouteData>>[
@@ -121,9 +133,16 @@ class ProfileBranchData extends StatefulShellBranchData {
 class HomeRoute extends GoRouteData with $HomeRoute {
   const HomeRoute();
 
+  // Home *is* the catalog feed now (istifadəçi: "home-da elanlar görünsün,
+  // çünki elanları görmək üçün gərək home-dan elanlar klikləsin user"). The
+  // hamburger menu that opens Home's secondary actions (Elan yerləşdir,
+  // Salonlar, Profil...) rides on this screen's own header — tried as its
+  // own bottom-bar destination instead, reverted (istifadəçi: "menu iconu
+  // alt panelə yerləşdirmək düz gəlmədi, hələlik onu yuxarıda bayaqkı
+  // yerində saxlayaq").
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const HomeScreen();
+    return const CatalogScreen(showMenu: true);
   }
 }
 
@@ -136,12 +155,14 @@ class SearchRoute extends GoRouteData with $SearchRoute {
   }
 }
 
-/// Full catalog browsing — no longer a bottom-tab branch (Axtarış took its
-/// slot, matching the web bottom nav 1:1). Reached via Home's hero CTA
-/// (empty filter) or a tapped search result (`make`/`model` pre-applied) —
-/// both push this as a plain route, so it opens full-screen without the
-/// bottom bar, the same way CatalogDetailRoute/DealerDetailRoute already do.
-@TypedGoRoute<CatalogRoute>(path: '/catalog')
+/// A *filtered* catalog view, pushed on top of Home's own (unfiltered)
+/// catalog feed when a search result is tapped (`make`/`model`
+/// pre-applied) — Home itself renders this same [CatalogScreen] directly
+/// (see [HomeRoute]) for the unfiltered case, so this route only exists for
+/// the filtered push. Declared as a nested route under [HomeRoute] above
+/// (see the branch list) rather than its own `@TypedGoRoute`, so it pushes
+/// onto Home's own Navigator and stays inside AppShell — the bottom bar
+/// (Əsas shown active) stays visible here, matching web's /elanlar exactly.
 class CatalogRoute extends GoRouteData with $CatalogRoute {
   const CatalogRoute({this.make, this.model});
 

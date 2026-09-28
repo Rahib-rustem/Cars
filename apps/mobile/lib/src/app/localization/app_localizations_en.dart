@@ -690,6 +690,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navBottomCreate => 'Post ad';
 
   @override
+  String get navMenu => 'Menu';
+
+  @override
   String get authTitle => 'Sign in';
 
   @override

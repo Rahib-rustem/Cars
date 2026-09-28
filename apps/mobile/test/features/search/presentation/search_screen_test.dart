@@ -132,10 +132,18 @@ Future<void> _pumpSearch(
         path: '/search',
         builder: (context, state) => const SearchRoute().build(context, state),
       ),
-      // The real generated route (not a hand-rolled GoRoute) — CatalogRoute
-      // carries make/model as query params, and only $catalogRoute's
-      // factory actually decodes them back off state.uri.queryParameters.
-      $catalogRoute,
+      // CatalogRoute is nested under HomeRoute in the real app_router.dart
+      // (so it stays inside AppShell's Navigator, keeping the bottom bar
+      // visible) — its generated $catalogRoute getter isn't a standalone
+      // top-level RouteBase for that reason. This plain GoRoute decodes the
+      // same make/model query params $CatalogRoute._fromState does.
+      GoRoute(
+        path: '/catalog',
+        builder: (context, state) => CatalogRoute(
+          make: state.uri.queryParameters['make'],
+          model: state.uri.queryParameters['model'],
+        ).build(context, state),
+      ),
     ],
   );
   addTearDown(router.dispose);
