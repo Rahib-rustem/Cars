@@ -1016,6 +1016,7 @@ const _$CarResponseStatusEnumEnumMap = {
   CarResponseStatusEnum.SOLD: 'SOLD',
   CarResponseStatusEnum.REJECTED: 'REJECTED',
   CarResponseStatusEnum.ARCHIVED: 'ARCHIVED',
+  CarResponseStatusEnum.EXPIRED: 'EXPIRED',
 };
 
 const _$CarResponseTransmissionEnumEnumMap = {

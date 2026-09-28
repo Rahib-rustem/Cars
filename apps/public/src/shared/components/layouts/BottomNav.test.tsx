@@ -1,15 +1,9 @@
 import type { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import az from '@cars/shared/i18n/translations/az';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { BottomNav, BottomNavSpacer, hasOwnBottomBar } from './BottomNav';
-
-const toastInfo = vi.fn();
-vi.mock('@cars/ui/overlays', () => ({
-  useToast: () => ({ info: toastInfo, success: vi.fn(), error: vi.fn(), toast: vi.fn() }),
-}));
 
 let mockPathname = '/';
 vi.mock('next/navigation', () => ({
@@ -82,7 +76,6 @@ describe('BottomNav', () => {
   beforeEach(() => {
     mockPathname = '/';
     mockUser = null;
-    toastInfo.mockClear();
   });
 
   it('renders all five tabs, always, regardless of auth state — no Saxlanılanlar tab, that stays header-only', () => {
@@ -95,17 +88,16 @@ describe('BottomNav', () => {
     expect(screen.getByText('Kabinet')).toBeInTheDocument();
   });
 
-  it('Axtarış has no destination yet — a plain button, not a link, since free-text search does not exist end-to-end', () => {
+  it('links Axtarış to the search page', () => {
     renderNav();
-    expect(screen.getByText('Axtarış').closest('a')).toBeNull();
-    expect(screen.getByText('Axtarış').closest('button')).not.toBeNull();
+    expect(screen.getByText('Axtarış').closest('a')).toHaveAttribute('href', '/axtaris');
   });
 
-  it('tapping Axtarış shows a "tezliklə" toast instead of navigating anywhere', async () => {
-    const user = userEvent.setup();
+  it('marks Axtarış active on the search page', () => {
+    mockPathname = '/axtaris';
     renderNav();
-    await user.click(screen.getByText('Axtarış'));
-    expect(toastInfo).toHaveBeenCalledWith('Axtarış tezliklə əlavə olunacaq');
+    expect(screen.getByText('Axtarış').closest('a')).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByText('Əsas').closest('a')).not.toHaveAttribute('aria-current');
   });
 
   it('links Mesajlar straight to the gated route — middleware handles the login redirect', () => {

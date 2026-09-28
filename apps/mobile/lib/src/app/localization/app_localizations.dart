@@ -130,6 +130,66 @@ abstract class AppLocalizations {
   /// **'Minlərlə avtomobil elanı'**
   String get homeBrowseHint;
 
+  /// No description provided for @searchTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarış'**
+  String get searchTitle;
+
+  /// No description provided for @searchPlaceholderPrefix.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsələn:'**
+  String get searchPlaceholderPrefix;
+
+  /// No description provided for @searchExample1.
+  ///
+  /// In az, this message translates to:
+  /// **'Mercedes E200'**
+  String get searchExample1;
+
+  /// No description provided for @searchExample2.
+  ///
+  /// In az, this message translates to:
+  /// **'Prius 2015'**
+  String get searchExample2;
+
+  /// No description provided for @searchExample3.
+  ///
+  /// In az, this message translates to:
+  /// **'ucuz Kia Sportage'**
+  String get searchExample3;
+
+  /// No description provided for @searchExample4.
+  ///
+  /// In az, this message translates to:
+  /// **'BMW X5 2020'**
+  String get searchExample4;
+
+  /// No description provided for @searchLoading.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarılır...'**
+  String get searchLoading;
+
+  /// No description provided for @searchEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəticə tapılmadı'**
+  String get searchEmpty;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In az, this message translates to:
+  /// **'Sıfırla'**
+  String get searchClear;
+
+  /// No description provided for @searchResultCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} elan'**
+  String searchResultCount(int count);
+
   /// No description provided for @catalogTitle.
   ///
   /// In az, this message translates to:
@@ -1329,6 +1389,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Ana səhifə'**
   String get navHome;
+
+  /// No description provided for @navBottomCreate.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni elan'**
+  String get navBottomCreate;
 
   /// No description provided for @authTitle.
   ///
@@ -3321,6 +3387,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Arxivdə'**
   String get managedListingStatusArchived;
+
+  /// No description provided for @managedListingStatusExpired.
+  ///
+  /// In az, this message translates to:
+  /// **'Müddəti bitib'**
+  String get managedListingStatusExpired;
 
   /// No description provided for @managedListingRejectedReason.
   ///

@@ -416,4 +416,39 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
               AND COALESCE(c.bumpedAt, c.createdAt) < :cutoff
             """)
     int expireStaleActiveListings(@Param("cutoff") java.time.LocalDateTime cutoff);
+
+    /**
+     * Typo-tolerant make search — pg_trgm {@code similarity()} scores a misspelled query
+     * ("byuik") against the real value ("Buick") by shared 3-letter fragments, no external
+     * AI/API call. {@code %} operator (uses the session's similarity_threshold, default 0.3)
+     * pre-filters candidates so the GIN trigram index can be used; plain ILIKE is added so
+     * short/exact prefixes (weak trigram signal below ~4 chars) still match reliably.
+     */
+    @Query(value = """
+            SELECT make, COUNT(*) AS cnt, MAX(similarity(make, :q)) AS sim
+            FROM cars
+            WHERE status = 'ACTIVE'
+              AND make IS NOT NULL AND TRIM(make) <> ''
+              AND (make % :q OR make ILIKE '%' || :q || '%')
+            GROUP BY make
+            ORDER BY sim DESC, cnt DESC
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<Object[]> searchMakesFuzzy(@Param("q") String query, @Param("limit") int limit);
+
+    /** Same idea as {@link #searchMakesFuzzy}, scoped to make+model pairs — matches on either
+     * field so "byuik encore" and "buick enkor" both still find "Buick Encore". */
+    @Query(value = """
+            SELECT make, model, COUNT(*) AS cnt,
+                   MAX(GREATEST(similarity(make, :q), similarity(model, :q))) AS sim
+            FROM cars
+            WHERE status = 'ACTIVE'
+              AND make IS NOT NULL AND TRIM(make) <> ''
+              AND model IS NOT NULL AND TRIM(model) <> ''
+              AND (make % :q OR model % :q OR make ILIKE '%' || :q || '%' OR model ILIKE '%' || :q || '%')
+            GROUP BY make, model
+            ORDER BY sim DESC, cnt DESC
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<Object[]> searchModelsFuzzy(@Param("q") String query, @Param("limit") int limit);
 }

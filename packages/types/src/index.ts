@@ -964,3 +964,11 @@ export interface VehicleModificationAdmin {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface SearchSuggestion {
+  makeName: string;
+  modelName: string | null;
+  label: string;
+  path: string;
+  count: number;
+}

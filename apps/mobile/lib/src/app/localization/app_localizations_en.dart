@@ -24,6 +24,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeBrowseHint => 'Thousands of car listings';
 
   @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchPlaceholderPrefix => 'e.g.';
+
+  @override
+  String get searchExample1 => 'Mercedes E200';
+
+  @override
+  String get searchExample2 => 'Toyota Prius 2015';
+
+  @override
+  String get searchExample3 => 'cheap Kia Sportage';
+
+  @override
+  String get searchExample4 => 'BMW X5 2020';
+
+  @override
+  String get searchLoading => 'Searching...';
+
+  @override
+  String get searchEmpty => 'No results found';
+
+  @override
+  String get searchClear => 'Reset';
+
+  @override
+  String searchResultCount(int count) {
+    return '$count listings';
+  }
+
+  @override
   String get catalogTitle => 'Vehicles';
 
   @override
@@ -653,6 +685,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navHome => 'Home';
+
+  @override
+  String get navBottomCreate => 'Post ad';
 
   @override
   String get authTitle => 'Sign in';
@@ -1735,6 +1770,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get managedListingStatusArchived => 'Archived';
+
+  @override
+  String get managedListingStatusExpired => 'Expired';
 
   @override
   String managedListingRejectedReason(String reason) {

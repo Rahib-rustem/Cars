@@ -127,6 +127,7 @@ public class SecurityConfig {
                                 "/api/mobile/v1/app-config")
                         .permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/catalog/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/search/**").permitAll();
                 auth.requestMatchers("/api/mobile/v1/auth/me", "/api/mobile/v1/auth/logout-all")
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/devices", "/api/mobile/v1/devices/**")
@@ -172,6 +173,7 @@ public class SecurityConfig {
                 auth.requestMatchers("/api/dealers/me/**").hasRole("DEALER");
                 auth.requestMatchers(HttpMethod.GET, "/api/dealers/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/seo/**").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/search/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/content/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/media/files/**").permitAll();
                 auth.requestMatchers(HttpMethod.HEAD, "/media/files/**").permitAll();

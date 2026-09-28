@@ -55,6 +55,7 @@ doc/MobileNotificationResponse.md
 doc/MobileNotificationsApi.md
 doc/MobileOtpVerifyRequest.md
 doc/MobileRefreshRequest.md
+doc/MobileSearchControllerApi.md
 doc/MobileTokenResponse.md
 doc/MobileUnreadCountResponse.md
 doc/MobileWebSocketTicketResponse.md
@@ -70,6 +71,7 @@ doc/RegisterDeviceRequest.md
 doc/ReportListingRequest.md
 doc/SalonProfileData.md
 doc/SalonProfileRequest.md
+doc/SearchSuggestion.md
 doc/SendInquiryRequest.md
 doc/SortObject.md
 doc/VehicleColorResponse.md
@@ -99,6 +101,7 @@ lib/src/api/mobile_inquiry_controller_api.dart
 lib/src/api/mobile_listings_api.dart
 lib/src/api/mobile_media_api.dart
 lib/src/api/mobile_notifications_api.dart
+lib/src/api/mobile_search_controller_api.dart
 lib/src/auth/api_key_auth.dart
 lib/src/auth/auth.dart
 lib/src/auth/basic_auth.dart
@@ -159,6 +162,7 @@ lib/src/model/register_device_request.dart
 lib/src/model/report_listing_request.dart
 lib/src/model/salon_profile_data.dart
 lib/src/model/salon_profile_request.dart
+lib/src/model/search_suggestion.dart
 lib/src/model/send_inquiry_request.dart
 lib/src/model/sort_object.dart
 lib/src/model/vehicle_color_response.dart
@@ -226,6 +230,7 @@ test/mobile_notification_response_test.dart
 test/mobile_notifications_api_test.dart
 test/mobile_otp_verify_request_test.dart
 test/mobile_refresh_request_test.dart
+test/mobile_search_controller_api_test.dart
 test/mobile_token_response_test.dart
 test/mobile_unread_count_response_test.dart
 test/mobile_web_socket_ticket_response_test.dart
@@ -241,6 +246,7 @@ test/register_device_request_test.dart
 test/report_listing_request_test.dart
 test/salon_profile_data_test.dart
 test/salon_profile_request_test.dart
+test/search_suggestion_test.dart
 test/send_inquiry_request_test.dart
 test/sort_object_test.dart
 test/vehicle_color_response_test.dart

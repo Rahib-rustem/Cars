@@ -1020,6 +1020,36 @@
         }
       }
     },
+    "/api/mobile/v1/search/suggest" : {
+      "get" : {
+        "tags" : [ "mobile-search-controller" ],
+        "operationId" : "suggest",
+        "parameters" : [ {
+          "name" : "q",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SearchSuggestion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/mobile/v1/notifications" : {
       "get" : {
         "tags" : [ "Mobile notifications" ],
@@ -3592,6 +3622,27 @@
             "type" : "string"
           },
           "message" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SearchSuggestion" : {
+        "type" : "object",
+        "properties" : {
+          "count" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "makeName" : {
+            "type" : "string"
+          },
+          "modelName" : {
+            "type" : "string"
+          },
+          "path" : {
             "type" : "string"
           }
         }

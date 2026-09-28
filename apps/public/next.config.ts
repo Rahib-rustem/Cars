@@ -53,6 +53,7 @@ const azPathRedirects = [
   { source: '/pages/resources', destination: '/sehifeler/resurslar', permanent: true },
   { source: '/blog', destination: '/bloq', permanent: true },
   { source: '/blog/:slug', destination: '/bloq/:slug', permanent: true },
+  { source: '/search', destination: '/axtaris', permanent: true },
 ] as const;
 
 const azPathRewrites = [
@@ -78,6 +79,7 @@ const azPathRewrites = [
   { source: '/sehifeler/resurslar', destination: '/pages/resources' },
   { source: '/bloq', destination: '/blog' },
   { source: '/bloq/:slug', destination: '/blog/:slug' },
+  { source: '/axtaris', destination: '/search' },
 ] as const;
 
 const isDev = process.env.NODE_ENV === 'development';

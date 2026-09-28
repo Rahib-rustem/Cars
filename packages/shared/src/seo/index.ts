@@ -29,6 +29,7 @@ export {
   PATH_COOKIES,
   PATH_RESOURCES,
   PATH_BLOG,
+  PATH_SEARCH,
   blogPostPath,
   PATH_SHOWROOMS,
   listingPath,

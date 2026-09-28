@@ -34,10 +34,24 @@ const az = {
   // "Saxlanılanlar" wording used everywhere else on the site) ─────
   'nav.bottomHome': 'Əsas',
   'nav.bottomSearch': 'Axtarış',
-  'nav.searchComingSoon': 'Axtarış tezliklə əlavə olunacaq',
   'nav.bottomPost': 'Yeni elan',
   'nav.bottomMessages': 'Mesajlar',
   'nav.bottomAccount': 'Kabinet',
+
+  // ── Search page (make/model, typo-tolerant — pg_trgm, no external AI) ──
+  'search.title': 'Axtarış',
+  'search.placeholderPrefix': 'Məsələn:',
+  'search.example.1': 'Mercedes E200',
+  'search.example.2': 'Prius 2015',
+  'search.example.3': 'ucuz Kia Sportage',
+  'search.example.4': 'BMW X5 2020',
+  'search.loading': 'Axtarılır...',
+  'search.empty': 'Nəticə tapılmadı',
+  // `.one` / `.few` are CLDR plural variants — Azerbaijani keeps one form, but the
+  // keys must exist here because this file defines TranslationKey for all locales.
+  'search.resultCount': '{{count}} elan',
+  'search.resultCount.one': '{{count}} elan',
+  'search.resultCount.few': '{{count}} elan',
 
   'home.meta.title':       'Avtoline — Avtomobil alqı-satqısı',
   // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED

@@ -52,6 +52,7 @@ import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
 import 'package:avtoline_mobile_api/src/model/report_listing_request.dart';
 import 'package:avtoline_mobile_api/src/model/salon_profile_data.dart';
 import 'package:avtoline_mobile_api/src/model/salon_profile_request.dart';
+import 'package:avtoline_mobile_api/src/model/search_suggestion.dart';
 import 'package:avtoline_mobile_api/src/model/send_inquiry_request.dart';
 import 'package:avtoline_mobile_api/src/model/sort_object.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';
@@ -258,6 +259,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'SalonProfileRequest':
       return SalonProfileRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SearchSuggestion':
+      return SearchSuggestion.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'SendInquiryRequest':
       return SendInquiryRequest.fromJson(value as Map<String, dynamic>)
