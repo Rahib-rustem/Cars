@@ -1,4 +1,4 @@
-import type { Page, Car, SeoHubsData, SeoLandingEntry } from '@cars/types';
+import type { Page, Car, SeoHubsData, SeoLandingEntry, SeoLandingsData } from '@cars/types';
 import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 import { buildCarsApiQuery } from '../components/carsListingUtils';
 
@@ -73,6 +73,30 @@ export const seoApi = {
     return serverApiGet<SeoHubsData>('/seo/hubs', {
       tags: [CACHE_TAGS.cars, CACHE_TAGS.seoHubs],
     });
+  },
+
+  /** Full landings aggregation (incl. city×model combos) — used by generateStaticParams and
+   * the sitemap, never rendered directly on a page. */
+  getLandings(): Promise<SeoLandingsData> {
+    return serverApiGet<SeoLandingsData>('/seo/landings', {
+      tags: [CACHE_TAGS.cars, CACHE_TAGS.seoHubs],
+    });
+  },
+
+  /** City × make × model intersection hub (e.g. "Chevrolet Equinox Bakıda"). */
+  getCityModelHub(citySlug: string, makeSlug: string, modelSlug: string): Promise<SeoLandingEntry> {
+    return serverApiGet<SeoLandingEntry>(
+      `/seo/hubs/city/${encodeURIComponent(citySlug)}/make/${encodeURIComponent(makeSlug)}/${encodeURIComponent(modelSlug)}`,
+      {
+        tags: [
+          CACHE_TAGS.cars,
+          CACHE_TAGS.hubCity(citySlug),
+          CACHE_TAGS.hubMake(makeSlug),
+          CACHE_TAGS.hubModel(makeSlug, modelSlug),
+          CACHE_TAGS.seoHubs,
+        ],
+      },
+    );
   },
 
   getCarsPage(filter: Record<string, string>, page: number): Promise<Page<Car>> {

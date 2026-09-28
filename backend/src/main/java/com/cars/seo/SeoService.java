@@ -240,6 +240,49 @@ public class SeoService {
                 .findFirst();
     }
 
+    /**
+     * City × make × model intersection hub — the long-tail combo (e.g. "Chevrolet Equinox
+     * Bakıda") that plain make/model or city-only hubs can't cover. Only returns a hub when
+     * the combo actually has listings (count >= 1); callers 404 on empty, same as every other
+     * hub resolver here — never index/list an empty page.
+     */
+    @Transactional(readOnly = true)
+    public Optional<SeoLandingEntry> resolveCityModelHub(String citySlug, String makeSlug, String modelSlug) {
+        String cityName = resolveCityName(citySlug);
+        if (cityName == null) {
+            return Optional.empty();
+        }
+        String makeName = resolveMakeName(makeSlug);
+        if (makeName == null) {
+            return Optional.empty();
+        }
+        for (Object[] row : carRepository.findModelLandingStatsByLocationAndMake(cityName, makeName, CarStatus.ACTIVE)) {
+            String modelName = (String) row[0];
+            if (!modelSlug.equals(slugService.toSlug(modelName))) continue;
+            long count = (Long) row[1];
+            LocalDateTime updated = (LocalDateTime) row[2];
+            if (count < 1) return Optional.empty();
+            return Optional.of(SeoLandingEntry.cityModel(
+                    cityName, citySlug, makeName, makeSlug, modelName, modelSlug,
+                    "/elanlar/sheher/" + citySlug + "/marka/" + makeSlug + "/" + modelSlug,
+                    count, updated
+            ));
+        }
+        return Optional.empty();
+    }
+
+    /** Resolves a city slug back to its stored location name — slugs are derived, not stored. */
+    private String resolveCityName(String citySlug) {
+        if (citySlug == null || citySlug.isBlank()) {
+            return null;
+        }
+        return carRepository.findCityLandingStats(CarStatus.ACTIVE).stream()
+                .map(row -> (String) row[0])
+                .filter(name -> citySlug.equals(slugService.toSlug(name)))
+                .findFirst()
+                .orElse(null);
+    }
+
     private SeoLandingsResponse buildLandings() {
         List<SeoLandingEntry> makes = new ArrayList<>();
         for (Object[] row : carRepository.findMakeLandingStats(CarStatus.ACTIVE)) {
@@ -294,7 +337,27 @@ public class SeoService {
             ));
         }
 
-        return new SeoLandingsResponse(makes, models, cities, years);
+        List<SeoLandingEntry> cityModels = new ArrayList<>();
+        for (Object[] row : carRepository.findCityModelLandingStats(CarStatus.ACTIVE)) {
+            String cityName = (String) row[0];
+            String makeName = (String) row[1];
+            String modelName = (String) row[2];
+            long count = (Long) row[3];
+            LocalDateTime updated = (LocalDateTime) row[4];
+            String citySlug = slugService.toSlug(cityName);
+            String makeSlug = slugService.toSlug(makeName);
+            String modelSlug = slugService.toSlug(modelName);
+            if (isReservedHubSlug(citySlug) || isReservedHubSlug(makeSlug) || isReservedHubSlug(modelSlug) || count < 1) {
+                continue;
+            }
+            cityModels.add(SeoLandingEntry.cityModel(
+                    cityName, citySlug, makeName, makeSlug, modelName, modelSlug,
+                    "/elanlar/sheher/" + citySlug + "/marka/" + makeSlug + "/" + modelSlug,
+                    count, updated
+            ));
+        }
+
+        return new SeoLandingsResponse(makes, models, cities, years, cityModels);
     }
 
     /** Structural segments under /elanlar — never treat as make/model/city hub slugs. */

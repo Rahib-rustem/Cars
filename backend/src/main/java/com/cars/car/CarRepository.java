@@ -377,4 +377,32 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """)
     List<Object[]> findYearLandingStatsByMakeAndModel(
             @Param("make") String make, @Param("model") String model, @Param("status") CarStatus status);
+
+    /** model, count, lastModified — scoped to one location + make, for resolving a single
+     * city × make × model hub (the "Chevrolet Equinox Bakıda" long-tail page). */
+    @Query("""
+            SELECT c.model, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status
+              AND c.location = :location
+              AND c.make = :make
+              AND c.model IS NOT NULL AND TRIM(c.model) <> ''
+            GROUP BY c.model
+            ORDER BY COUNT(c) DESC, c.model ASC
+            """)
+    List<Object[]> findModelLandingStatsByLocationAndMake(
+            @Param("location") String location, @Param("make") String make, @Param("status") CarStatus status);
+
+    /** location, make, model, count, lastModified — every city/make/model combo, for the sitemap. */
+    @Query("""
+            SELECT c.location, c.make, c.model, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status
+              AND c.location IS NOT NULL AND TRIM(c.location) <> ''
+              AND c.make IS NOT NULL AND TRIM(c.make) <> ''
+              AND c.model IS NOT NULL AND TRIM(c.model) <> ''
+            GROUP BY c.location, c.make, c.model
+            ORDER BY COUNT(c) DESC
+            """)
+    List<Object[]> findCityModelLandingStats(@Param("status") CarStatus status);
 }
