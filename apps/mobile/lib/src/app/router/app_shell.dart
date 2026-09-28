@@ -52,8 +52,8 @@ class ScrollHideTracker {
 /// -visible label per tab, an elevated brand-colored circle for "Yeni elan"
 /// poking above the bar line), which the stock widget's pill-indicator,
 /// labels-optional M3 look could not reproduce. Kataloq is no longer its own
-/// tab; full catalog browsing is reached via Home's hero CTA instead, same as
-/// web's "Əsas" tab doubling as the catalog entry point.
+/// tab — Home itself now renders the catalog feed directly, same as web's
+/// "Əsas" tab doubling as the catalog entry point.
 ///
 /// The bar hides on scroll-down and reappears on scroll-up (see
 /// [ScrollHideTracker]) — matches web's BottomNav.tsx/useHideOnScroll

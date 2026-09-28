@@ -36,10 +36,15 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Avtoline'), findsOneWidget);
-      expect(find.text('Avtomobil dünyası bir ünvanda'), findsOneWidget);
+      // Home shows the catalog feed directly now (istifadəçi: "home-da
+      // elanlar görünsün") — no app-bar brand text on that first screen by
+      // design (no wasted space), but the hamburger menu still surfaces it.
       expect(find.textContaining('localhost'), findsNothing);
       expect(find.textContaining('/api/'), findsNothing);
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      expect(find.text('Avtoline'), findsOneWidget);
     },
   );
 
@@ -59,19 +64,25 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // "Daxil ol" moved from Home's own grid into the hamburger menu once
+    // Home became the catalog feed (istifadəçi: "ən solda menu iconu əlavə
+    // et və home-da olanları ora keçir").
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Daxil ol'));
     await tester.pumpAndSettle();
     expect(find.byType(BackButton), findsOneWidget);
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.text('Avtomobil dünyası bir ünvanda'), findsOneWidget);
+    // Back at Home — only Home's CatalogScreen instance shows the menu icon.
+    expect(find.byIcon(Icons.menu), findsOneWidget);
   });
 
   for (final entry in const {
-    'az': 'Elanlara bax',
-    'ru': 'Смотреть объявления',
-    'en': 'Browse listings',
+    'az': 'Elan yerləşdir',
+    'ru': 'Разместить объявление',
+    'en': 'Create listing',
   }.entries) {
     testWidgets('renders ${entry.key} localization with feature parity', (
       tester,
@@ -92,6 +103,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
       expect(find.text(entry.value), findsOneWidget);
     });
   }

@@ -13,6 +13,7 @@ class CatalogResultsHeader extends StatelessWidget {
     required this.filter,
     required this.onFilterTap,
     required this.showNotificationBell,
+    this.leading,
     super.key,
   });
 
@@ -20,6 +21,10 @@ class CatalogResultsHeader extends StatelessWidget {
   final CatalogFilter filter;
   final VoidCallback onFilterTap;
   final bool showNotificationBell;
+
+  /// The hamburger menu button on the Home-tab instance of this header —
+  /// null everywhere else. See CatalogScreen._menuButton.
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +40,7 @@ class CatalogResultsHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
+          ?leading,
           Expanded(
             child: Text(
               context.l10n.catalogResultsCount(totalItems),
