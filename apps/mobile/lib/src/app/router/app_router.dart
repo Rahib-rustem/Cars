@@ -57,7 +57,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 @TypedStatefulShellRoute<AppShellRouteData>(
   branches: <TypedStatefulShellBranch<StatefulShellBranchData>>[
     TypedStatefulShellBranch<HomeBranchData>(
-      routes: <TypedRoute<RouteData>>[TypedGoRoute<HomeRoute>(path: '/')],
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<HomeRoute>(
+          path: '/',
+          routes: <TypedRoute<RouteData>>[
+            // Nested under Home (not a sibling top-level route) so it
+            // pushes onto the Home branch's own Navigator and stays inside
+            // AppShell — the bottom bar (with Əsas still shown active)
+            // stays visible while browsing the catalog, matching web's
+            // /elanlar exactly. Only genuine detail pages
+            // (CatalogDetailRoute, DealerDetailRoute) exit the shell.
+            TypedGoRoute<CatalogRoute>(path: 'catalog'),
+          ],
+        ),
+      ],
     ),
     TypedStatefulShellBranch<SearchBranchData>(
       routes: <TypedRoute<RouteData>>[
@@ -138,10 +151,11 @@ class SearchRoute extends GoRouteData with $SearchRoute {
 
 /// Full catalog browsing — no longer a bottom-tab branch (Axtarış took its
 /// slot, matching the web bottom nav 1:1). Reached via Home's hero CTA
-/// (empty filter) or a tapped search result (`make`/`model` pre-applied) —
-/// both push this as a plain route, so it opens full-screen without the
-/// bottom bar, the same way CatalogDetailRoute/DealerDetailRoute already do.
-@TypedGoRoute<CatalogRoute>(path: '/catalog')
+/// (empty filter) or a tapped search result (`make`/`model` pre-applied).
+/// Declared as a nested route under [HomeRoute] above (see the branch list)
+/// rather than its own `@TypedGoRoute`, so it pushes onto Home's own
+/// Navigator and stays inside AppShell — the bottom bar (Əsas shown active)
+/// stays visible here, matching web's /elanlar exactly.
 class CatalogRoute extends GoRouteData with $CatalogRoute {
   const CatalogRoute({this.make, this.model});
 

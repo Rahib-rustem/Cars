@@ -75,7 +75,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.searchTitle)),
+      // bottom: false — see home_screen.dart's build() for why: AppShell's
+      // bar owns the bottom safe area now, not each tab-root screen.
       body: SafeArea(
+        bottom: false,
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(

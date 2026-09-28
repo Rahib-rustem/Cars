@@ -45,7 +45,13 @@ class HomeScreen extends ConsumerWidget {
       // with a flex child undercounts (Flutter's own docs call this
       // combination unreliable), which only a genuinely short/small
       // screen or test window ever exposed.
+      // bottom: false — AppShell's bottom bar (or, once it hides on
+      // scroll, nothing) is the sole authority on the bottom safe area for
+      // every tab-root screen; a second reservation here left a persistent
+      // white gap even with the bar hidden (istifadəçi: "sanki alt panel
+      // yoxdur amma ağ boşluq qalır yenə də").
       body: SafeArea(
+        bottom: false,
         child: Column(
           children: [
             Expanded(
@@ -82,7 +88,8 @@ class HomeScreen extends ConsumerWidget {
                             icon: Icons.directions_car_rounded,
                             title: context.l10n.browseListings,
                             subtitle: context.l10n.homeBrowseHint,
-                            onTap: () => const CatalogRoute().go(context),
+                            onTap: () =>
+                                const CatalogRoute().push<void>(context),
                           ),
                           const SizedBox(height: AppSpacing.md),
                           _ActionTileGrid(

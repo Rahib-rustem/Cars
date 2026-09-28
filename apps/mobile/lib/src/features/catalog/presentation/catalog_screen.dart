@@ -38,12 +38,10 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   void initState() {
     super.initState();
     ref.read(catalogConfigProvider.future);
-    _controller =
-        CatalogController(
-            ref.read(catalogRepositoryProvider),
-            initialFilter: widget.initialFilter,
-          )
-          ..addListener(_refresh);
+    _controller = CatalogController(
+      ref.read(catalogRepositoryProvider),
+      initialFilter: widget.initialFilter,
+    )..addListener(_refresh);
     _scrollController.addListener(_maybeLoadMore);
     Future<void>.microtask(_controller.loadFirstPage);
   }
@@ -95,7 +93,9 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       // No floating "+" button either — the bottom nav bar already has its
       // own "Elan yerləşdir" tab for this, and stacking a second fixed
       // plus icon on top of that one was pure duplication.
-      body: SafeArea(child: _body()),
+      // bottom: false — see home_screen.dart's build() for why: AppShell's
+      // bar owns the bottom safe area now, not each tab-root screen.
+      body: SafeArea(bottom: false, child: _body()),
     );
   }
 
@@ -211,7 +211,16 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               child: CatalogPartialFailureBanner(onRetry: _controller.loadMore),
             ),
           SliverPadding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            // Top trimmed to xs (was md, stacked on the header's own xs
+            // bottom padding for a 24px gap before the first card) —
+            // istifadəçi: "elan sayı və filter olan hissədən kartlara qədər
+            // ağ boşluq var, azaldaq, kartlar daha çox görünsün".
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.xs,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
             sliver: SliverLayoutBuilder(
               builder: (context, constraints) {
                 final width = constraints.crossAxisExtent;
