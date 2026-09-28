@@ -50,6 +50,7 @@ const STATUS_COLORS: Record<CarStatus, 'orange' | 'green' | 'red' | 'blue' | 'gr
   REJECTED: 'red',
   SOLD: 'blue',
   ARCHIVED: 'gray',
+  EXPIRED: 'gray',
 };
 
 const STATUS_LABELS: Record<CarStatus, string> = {
@@ -58,6 +59,7 @@ const STATUS_LABELS: Record<CarStatus, string> = {
   REJECTED: t('status.rejected'),
   SOLD: t('status.sold'),
   ARCHIVED: t('status.archived'),
+  EXPIRED: t('status.expired'),
 };
 
 const AI_DECISION_COLORS: Record<string, 'orange' | 'green' | 'red' | 'blue' | 'gray'> = {

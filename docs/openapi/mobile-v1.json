@@ -375,7 +375,7 @@
           "required" : false,
           "schema" : {
             "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
+            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
           }
         }, {
           "name" : "page",
@@ -2590,7 +2590,7 @@
           },
           "status" : {
             "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
+            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
           },
           "transmission" : {
             "type" : "string",
@@ -4092,7 +4092,7 @@
           },
           "status" : {
             "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
+            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
           },
           "year" : {
             "type" : "integer",

@@ -46,7 +46,7 @@ export enum DealerVerificationFilter {
 
 export type Role = 'BUYER' | 'DEALER' | 'ADMIN';
 
-export type CarStatus = 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED';
+export type CarStatus = 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED' | 'EXPIRED';
 
 export type FuelType = 'GASOLINE' | 'DIESEL' | 'ELECTRIC' | 'HYBRID' | 'PLUG_IN_HYBRID' | 'LPG' | 'CNG';
 

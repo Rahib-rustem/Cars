@@ -330,6 +330,75 @@ class CarServiceIntegrationTest {
         assertTrue(bumped.getBumpedAt().isAfter(car.getBumpedAt()));
     }
 
+    @Test
+    void bumpListing_expiredListing_reactivatesToActive() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.EXPIRED);
+        backdateCreatedAt(created.getId(), 24 * 40); // 40 days — well past the 24h cooldown too
+
+        CarResponse bumped = carService.bumpListing(created.getId(), seller.getId());
+
+        assertEquals(CarStatus.ACTIVE, bumped.getStatus());
+        assertNotNull(bumped.getBumpedAt());
+    }
+
+    // ─── Auto-expiry ────────────────────────────────────────────────────────
+
+    @Test
+    void expireStaleListings_activeOlderThan30Days_becomesExpired() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(created.getId(), 24 * 31); // 31 days
+
+        carService.expireStaleListings();
+
+        assertEquals(CarStatus.EXPIRED, carRepository.findById(created.getId()).orElseThrow().getStatus());
+    }
+
+    @Test
+    void expireStaleListings_activeWithin30Days_staysActive() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(created.getId(), 24 * 10); // 10 days — well inside the window
+
+        carService.expireStaleListings();
+
+        assertEquals(CarStatus.ACTIVE, carRepository.findById(created.getId()).orElseThrow().getStatus());
+    }
+
+    @Test
+    void expireStaleListings_recentBumpOnOldListing_staysActive() {
+        // Created 60 days ago, but bumped 5 days ago — the bump resets the clock, exactly
+        // like CatalogSort's effectiveRecency = COALESCE(bumped_at, created_at) already assumes.
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(created.getId(), 24 * 60);
+        Car car = carRepository.findById(created.getId()).orElseThrow();
+        car.setBumpedAt(java.time.LocalDateTime.now().minusDays(5));
+        carRepository.save(car);
+
+        carService.expireStaleListings();
+
+        assertEquals(CarStatus.ACTIVE, carRepository.findById(created.getId()).orElseThrow().getStatus());
+    }
+
+    @Test
+    void expireStaleListings_nonActiveStatus_untouched() {
+        // Only ACTIVE listings are eligible for auto-expiry — a stale PENDING_REVIEW (e.g.
+        // stuck in moderation) must never be silently flipped to EXPIRED.
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        backdateCreatedAt(created.getId(), 24 * 45);
+
+        carService.expireStaleListings();
+
+        assertEquals(CarStatus.PENDING_REVIEW, carRepository.findById(created.getId()).orElseThrow().getStatus());
+    }
+
     // ─── Dealer storefront ─────────────────────────────────────────────────
 
     @Test

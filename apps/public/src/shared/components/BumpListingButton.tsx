@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Button, cn } from '@/design-system';
-import { ArrowUpIcon } from '@cars/ui/icons';
+import { ArrowUpIcon, RefreshIcon } from '@cars/ui/icons';
 import { useToast } from '@cars/ui/overlays';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { getListingBumpEligibility, formatDateTime } from '@cars/shared';
@@ -17,18 +17,25 @@ interface BumpListingButtonProps {
   /** `card`: full explainer card (listing detail page's own sidebar).
    * `inline`: compact button + one-line status (dashboard listing row). */
   variant?: 'card' | 'inline';
+  /** `bump`: push an ACTIVE listing to the top (default). `reactivate`: bring an EXPIRED
+   * listing back — same API call server-side (CarService#bumpListing handles both), only the
+   * copy/icon differ so an owner never sees "İrəli çək" on a listing that isn't live. */
+  mode?: 'bump' | 'reactivate';
   className?: string;
 }
 
-/** Free, owner-only "push to top" — once per rolling 24h since creation or the last bump
- * (enforced server-side; see CarService#bumpListing). Pale + explains when it'll unlock;
- * solid + clickable once eligible. */
+/** Free, owner-only "push to top" (or, in `reactivate` mode, "bring an expired listing back") —
+ * once per rolling 24h since creation or the last bump (enforced server-side; see
+ * CarService#bumpListing). Pale + explains when it'll unlock; solid + clickable once eligible.
+ * An expired listing's anchor date is always well past 24h, so reactivation is effectively
+ * always immediately eligible. */
 export function BumpListingButton({
   carId,
   createdAt,
   bumpedAt,
   onBumped,
   variant = 'card',
+  mode = 'bump',
   className,
 }: BumpListingButtonProps) {
   const { t, locale } = useI18n();
@@ -48,13 +55,18 @@ export function BumpListingButton({
   const availableAtLabel = t('car.bump.availableAt', {
     time: formatDateTime(nextEligibleAt.toISOString(), localeTag),
   });
+  const Icon = mode === 'reactivate' ? RefreshIcon : ArrowUpIcon;
+  const titleKey = mode === 'reactivate' ? 'car.reactivate.action' : 'car.bump.title';
+  const hintKey = mode === 'reactivate' ? 'car.reactivate.hint' : 'car.bump.hint';
+  const actionKey = mode === 'reactivate' ? 'car.reactivate.action' : 'car.bump.action';
+  const successKey = mode === 'reactivate' ? 'car.reactivate.success' : 'car.bump.success';
 
   async function handleClick() {
     if (busy || !eligible) return;
     setBusy(true);
     try {
       const res = await apiClient.post<{ bumpedAt: string }>(`/cars/${carId}/bump`);
-      toast.success(t('car.bump.success'));
+      toast.success(t(successKey));
       onBumped?.(res.data.bumpedAt);
     } catch (err: unknown) {
       toast.error(getApiErrorMessage(err, t('common.error'), t));
@@ -72,9 +84,9 @@ export function BumpListingButton({
           variant={eligible ? 'primary' : 'secondary'}
           disabled={!eligible || busy}
           onClick={handleClick}
-          leftIcon={<ArrowUpIcon size={14} />}
+          leftIcon={<Icon size={14} />}
         >
-          {t('car.bump.action')}
+          {t(actionKey)}
         </Button>
         {!eligible && <span className="text-xs text-gray-400">{availableAtLabel}</span>}
       </div>
@@ -84,10 +96,10 @@ export function BumpListingButton({
   return (
     <div className={cn('rounded-xl border border-gray-100 bg-white p-4 shadow-card', className)}>
       <div className="flex items-center gap-2">
-        <ArrowUpIcon size={16} className={eligible ? 'text-primary-600' : 'text-gray-300'} />
-        <p className="text-sm font-semibold text-gray-900">{t('car.bump.title')}</p>
+        <Icon size={16} className={eligible ? 'text-primary-600' : 'text-gray-300'} />
+        <p className="text-sm font-semibold text-gray-900">{t(titleKey)}</p>
       </div>
-      <p className="mt-1 text-xs text-gray-500">{t('car.bump.hint')}</p>
+      <p className="mt-1 text-xs text-gray-500">{t(hintKey)}</p>
       <Button
         type="button"
         size="sm"
@@ -96,7 +108,7 @@ export function BumpListingButton({
         onClick={handleClick}
         className="mt-3 w-full"
       >
-        {eligible ? t('car.bump.action') : availableAtLabel}
+        {eligible ? t(actionKey) : availableAtLabel}
       </Button>
     </div>
   );

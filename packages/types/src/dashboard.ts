@@ -8,6 +8,7 @@ export enum MyListingsFilter {
   REJECTED       = 'REJECTED',
   SOLD           = 'SOLD',
   ARCHIVED       = 'ARCHIVED',
+  EXPIRED        = 'EXPIRED',
 }
 
 /** Create-listing multi-step form steps */
