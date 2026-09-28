@@ -377,4 +377,15 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """)
     List<Object[]> findYearLandingStatsByMakeAndModel(
             @Param("make") String make, @Param("model") String model, @Param("status") CarStatus status);
+
+    /** Bulk-expires ACTIVE listings whose effective recency (last bump, or creation if never
+     * bumped — same COALESCE as {@link Car#effectiveRecency}) is older than the cutoff. Returns
+     * the number of rows flipped, for the scheduler's log line. */
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+            UPDATE Car c SET c.status = com.cars.car.CarStatus.EXPIRED
+            WHERE c.status = com.cars.car.CarStatus.ACTIVE
+              AND COALESCE(c.bumpedAt, c.createdAt) < :cutoff
+            """)
+    int expireStaleActiveListings(@Param("cutoff") java.time.LocalDateTime cutoff);
 }

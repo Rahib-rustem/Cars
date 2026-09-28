@@ -508,6 +508,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 carId={car.id}
                 createdAt={car.createdAt}
                 bumpedAt={car.bumpedAt}
+                status={car.status}
                 dealerId={car.dealerId}
                 ownerId={car.ownerId}
               />

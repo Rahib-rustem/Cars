@@ -17,7 +17,7 @@ import type { DealerStats } from '@cars/types';
 
 const STATUS_COLOR = {
   PENDING_REVIEW: 'orange', ACTIVE: 'green', REJECTED: 'red',
-  SOLD: 'blue', ARCHIVED: 'gray',
+  SOLD: 'blue', ARCHIVED: 'gray', EXPIRED: 'gray',
 } as const;
 
 export function DashboardView() {

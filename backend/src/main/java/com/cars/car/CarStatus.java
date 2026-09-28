@@ -5,5 +5,9 @@ public enum CarStatus {
     ACTIVE,
     SOLD,
     REJECTED,
-    ARCHIVED
+    ARCHIVED,
+    /** Auto-set by {@code CarService#expireStaleListings} 30 days after the listing's
+     * effective recency (last bump, or creation if never bumped). Owner reactivates by
+     * bumping it — same action, same 24h-cooldown rule, see CarService#bumpListing. */
+    EXPIRED
 }
