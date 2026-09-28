@@ -1396,6 +1396,12 @@ abstract class AppLocalizations {
   /// **'Yeni elan'**
   String get navBottomCreate;
 
+  /// No description provided for @navMenu.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyu'**
+  String get navMenu;
+
   /// No description provided for @authTitle.
   ///
   /// In az, this message translates to:

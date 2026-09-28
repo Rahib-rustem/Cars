@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
-import 'package:avtoline_mobile/src/app/widgets/main_drawer.dart';
 import 'package:avtoline_mobile/src/app/widgets/notification_bell.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
@@ -20,20 +19,12 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalo
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_results_header.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
-  const CatalogScreen({this.initialFilter, this.showMenu = false, super.key});
+  const CatalogScreen({this.initialFilter, super.key});
 
   /// Pre-applied filter (e.g. a make/model tapped from Search) — falls back
   /// to the default empty [CatalogFilter] when null, same as before Search
   /// existed.
   final CatalogFilter? initialFilter;
-
-  /// True only for the Home-tab instance of this screen — Home now shows
-  /// the catalog feed directly instead of a separate landing page
-  /// (istifadəçi: "home-da elanlar görünsün"), so the hamburger menu that
-  /// used to open that landing page's secondary actions (Elan yerləşdir,
-  /// Salonlar, Profil, Daxil ol...) lives here instead. A filtered instance
-  /// pushed from a tapped search result doesn't get one.
-  final bool showMenu;
 
   @override
   ConsumerState<CatalogScreen> createState() => _CatalogScreenState();
@@ -98,27 +89,15 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       // No AppBar here — this is a root tab screen (no back button, no
       // title to show), and an empty AppBar still reserves its full
       // ~56px band of dead space above the content for nothing. The
-      // hamburger menu (Home instance only) rides in the same compact row
-      // as the results count/filter button instead of paying for one.
+      // hamburger menu lives in AppShell's bottom bar instead (its own
+      // destination, not tied to this screen — see AppShell._menuButton).
       //
       // No floating "+" button either — the bottom nav bar already has its
       // own "Elan yerləşdir" tab for this, and stacking a second fixed
       // plus icon on top of that one was pure duplication.
       // bottom: false — see home_screen.dart's build() for why: AppShell's
       // bar owns the bottom safe area now, not each tab-root screen.
-      drawer: widget.showMenu ? const MainDrawer() : null,
       body: SafeArea(bottom: false, child: _body()),
-    );
-  }
-
-  Widget? _menuButton() {
-    if (!widget.showMenu) return null;
-    return Builder(
-      builder: (context) => IconButton(
-        icon: const Icon(Icons.menu),
-        tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-        onPressed: () => Scaffold.of(context).openDrawer(),
-      ),
     );
   }
 
@@ -147,14 +126,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         AppSpacing.md,
         AppSpacing.xxs,
       ),
-      // Same row order as CatalogResultsHeader (leading menu, bell, then
+      // Same row order as CatalogResultsHeader (leading space, bell, then
       // filter button pinned to the right) — this bar is only what shows
       // before that header mounts (loading/failure/empty states), so a
       // different order here made the filter button visibly jump from
       // left to right the moment the first page finished loading.
       child: Row(
         children: [
-          ?_menuButton(),
           const Expanded(child: SizedBox.shrink()),
           if (authed) ...[
             const NotificationBell(),
@@ -228,7 +206,6 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               showNotificationBell:
                   ref.watch(sessionControllerProvider).status ==
                   SessionStatus.authenticated,
-              leading: _menuButton(),
             ),
           ),
           if (_controller.partialFailure)

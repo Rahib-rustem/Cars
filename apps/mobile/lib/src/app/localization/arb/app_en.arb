@@ -227,6 +227,7 @@
   "authSignInRequired": "Sign in to your account to continue.",
   "navHome": "Home",
   "navBottomCreate": "Post ad",
+  "navMenu": "Menu",
   "authTitle": "Sign in",
   "authPhoneHeadline": "Enter your mobile number",
   "authCodeHeadline": "Verify the SMS code",

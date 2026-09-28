@@ -227,6 +227,7 @@
   "authSignInRequired": "Войдите в аккаунт, чтобы продолжить.",
   "navHome": "Главная",
   "navBottomCreate": "Разместить",
+  "navMenu": "Меню",
   "authTitle": "Вход в аккаунт",
   "authPhoneHeadline": "Введите номер телефона",
   "authCodeHeadline": "Подтвердите SMS-код",
