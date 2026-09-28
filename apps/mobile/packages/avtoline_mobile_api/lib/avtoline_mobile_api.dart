@@ -21,6 +21,7 @@ export 'package:avtoline_mobile_api/src/api/mobile_inquiry_controller_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_listings_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_media_api.dart';
 export 'package:avtoline_mobile_api/src/api/mobile_notifications_api.dart';
+export 'package:avtoline_mobile_api/src/api/mobile_search_controller_api.dart';
 
 export 'package:avtoline_mobile_api/src/model/account_profile_update_request.dart';
 export 'package:avtoline_mobile_api/src/model/account_summary_response.dart';
@@ -76,6 +77,7 @@ export 'package:avtoline_mobile_api/src/model/register_device_request.dart';
 export 'package:avtoline_mobile_api/src/model/report_listing_request.dart';
 export 'package:avtoline_mobile_api/src/model/salon_profile_data.dart';
 export 'package:avtoline_mobile_api/src/model/salon_profile_request.dart';
+export 'package:avtoline_mobile_api/src/model/search_suggestion.dart';
 export 'package:avtoline_mobile_api/src/model/send_inquiry_request.dart';
 export 'package:avtoline_mobile_api/src/model/sort_object.dart';
 export 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';

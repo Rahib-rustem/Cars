@@ -7,7 +7,9 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 
 final class CatalogController extends ChangeNotifier {
-  CatalogController(this._repository);
+  CatalogController(this._repository, {CatalogFilter? initialFilter}) {
+    if (initialFilter != null) filter = initialFilter;
+  }
 
   final CatalogRepository _repository;
   int _requestRevision = 0;

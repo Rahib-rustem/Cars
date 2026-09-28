@@ -36,6 +36,7 @@ export const PATH_ORDER_TIPS = '/sehifeler/sifarish-meslehetleri';
 export const PATH_COOKIES = '/huquqi/kukiler';
 export const PATH_RESOURCES = '/sehifeler/resurslar';
 export const PATH_BLOG = '/bloq';
+export const PATH_SEARCH = '/axtaris';
 
 export function blogPostPath(slug: string): string {
   return `${PATH_BLOG}/${slug}`;

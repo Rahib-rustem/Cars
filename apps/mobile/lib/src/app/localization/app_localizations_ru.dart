@@ -25,6 +25,38 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeBrowseHint => 'Тысячи объявлений об авто';
 
   @override
+  String get searchTitle => 'Поиск';
+
+  @override
+  String get searchPlaceholderPrefix => 'например:';
+
+  @override
+  String get searchExample1 => 'Mercedes E200';
+
+  @override
+  String get searchExample2 => 'Toyota Prius 2015';
+
+  @override
+  String get searchExample3 => 'дешёвый Kia Sportage';
+
+  @override
+  String get searchExample4 => 'BMW X5 2020';
+
+  @override
+  String get searchLoading => 'Идёт поиск...';
+
+  @override
+  String get searchEmpty => 'Результаты не найдены';
+
+  @override
+  String get searchClear => 'Сбросить';
+
+  @override
+  String searchResultCount(int count) {
+    return '$count объявлений';
+  }
+
+  @override
   String get catalogTitle => 'Автомобили';
 
   @override
@@ -656,6 +688,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get navHome => 'Главная';
+
+  @override
+  String get navBottomCreate => 'Разместить';
 
   @override
   String get authTitle => 'Вход в аккаунт';
@@ -1739,6 +1774,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get managedListingStatusArchived => 'В архиве';
+
+  @override
+  String get managedListingStatusExpired => 'Истёк срок';
 
   @override
   String managedListingRejectedReason(String reason) {

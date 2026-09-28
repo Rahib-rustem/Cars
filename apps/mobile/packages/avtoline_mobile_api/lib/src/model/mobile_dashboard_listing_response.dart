@@ -148,7 +148,9 @@ enum MobileDashboardListingResponseStatusEnum {
   @JsonValue(r'REJECTED')
   REJECTED(r'REJECTED'),
   @JsonValue(r'ARCHIVED')
-  ARCHIVED(r'ARCHIVED');
+  ARCHIVED(r'ARCHIVED'),
+  @JsonValue(r'EXPIRED')
+  EXPIRED(r'EXPIRED');
 
   const MobileDashboardListingResponseStatusEnum(this.value);
 

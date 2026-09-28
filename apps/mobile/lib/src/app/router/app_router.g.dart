@@ -8,6 +8,7 @@ part of 'app_router.dart';
 
 List<RouteBase> get $appRoutes => [
   $appShellRouteData,
+  $catalogRoute,
   $catalogDetailRoute,
   $dealerDetailRoute,
   $dealerDirectoryRoute,
@@ -42,9 +43,9 @@ RouteBase get $appShellRouteData => StatefulShellRouteData.$route(
     StatefulShellBranchData.$branch(
       routes: [
         GoRouteData.$route(
-          path: '/catalog',
+          path: '/search',
           hasOverriddenOnExit: false,
-          factory: $CatalogRoute._fromState,
+          factory: $SearchRoute._fromState,
         ),
       ],
     ),
@@ -103,11 +104,11 @@ mixin $HomeRoute on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-mixin $CatalogRoute on GoRouteData {
-  static CatalogRoute _fromState(GoRouterState state) => const CatalogRoute();
+mixin $SearchRoute on GoRouteData {
+  static SearchRoute _fromState(GoRouterState state) => const SearchRoute();
 
   @override
-  String get location => GoRouteData.$location('/catalog');
+  String get location => GoRouteData.$location('/search');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -170,6 +171,43 @@ mixin $ProfileRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/profile');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $catalogRoute => GoRouteData.$route(
+  path: '/catalog',
+  hasOverriddenOnExit: false,
+  factory: $CatalogRoute._fromState,
+);
+
+mixin $CatalogRoute on GoRouteData {
+  static CatalogRoute _fromState(GoRouterState state) => CatalogRoute(
+    make: state.uri.queryParameters['make'],
+    model: state.uri.queryParameters['model'],
+  );
+
+  CatalogRoute get _self => this as CatalogRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/catalog',
+    queryParams: {
+      if (_self.make != null) 'make': _self.make,
+      if (_self.model != null) 'model': _self.model,
+    },
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

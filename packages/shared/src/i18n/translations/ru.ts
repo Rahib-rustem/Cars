@@ -999,10 +999,22 @@ const ru: TranslationDictionary = {
   // ── Mobile bottom nav (favorites reuses favorites.title below) ──
   'nav.bottomHome': 'Главная',
   'nav.bottomSearch': 'Поиск',
-  'nav.searchComingSoon': 'Поиск скоро появится',
   'nav.bottomPost': 'Разместить',
   'nav.bottomMessages': 'Сообщения',
   'nav.bottomAccount': 'Кабинет',
+
+  // ── Search page (make/model, typo-tolerant — pg_trgm, no external AI) ──
+  'search.title': 'Поиск',
+  'search.placeholderPrefix': 'например:',
+  'search.example.1': 'Mercedes E200',
+  'search.example.2': 'Toyota Prius 2015',
+  'search.example.3': 'дешёвый Kia Sportage',
+  'search.example.4': 'BMW X5 2020',
+  'search.loading': 'Идёт поиск...',
+  'search.empty': 'Результаты не найдены',
+  'search.resultCount': '{{count}} объявлений',
+  'search.resultCount.one': '{{count}} объявление',
+  'search.resultCount.few': '{{count}} объявления',
 
   'dash.verify':    'Запросить верификацию',
   'dash.verify.nav': 'Стать салоном',

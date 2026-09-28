@@ -7,7 +7,9 @@ import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/features/home/presentation/home_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link.dart';
+import 'package:avtoline_mobile/src/features/search/presentation/search_screen.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/otp/otp_screen.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_screen.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiry_detail_screen.dart';
@@ -57,9 +59,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     TypedStatefulShellBranch<HomeBranchData>(
       routes: <TypedRoute<RouteData>>[TypedGoRoute<HomeRoute>(path: '/')],
     ),
-    TypedStatefulShellBranch<CatalogBranchData>(
+    TypedStatefulShellBranch<SearchBranchData>(
       routes: <TypedRoute<RouteData>>[
-        TypedGoRoute<CatalogRoute>(path: '/catalog'),
+        TypedGoRoute<SearchRoute>(path: '/search'),
       ],
     ),
     TypedStatefulShellBranch<CreateListingBranchData>(
@@ -100,8 +102,8 @@ class HomeBranchData extends StatefulShellBranchData {
   const HomeBranchData();
 }
 
-class CatalogBranchData extends StatefulShellBranchData {
-  const CatalogBranchData();
+class SearchBranchData extends StatefulShellBranchData {
+  const SearchBranchData();
 }
 
 class CreateListingBranchData extends StatefulShellBranchData {
@@ -125,12 +127,34 @@ class HomeRoute extends GoRouteData with $HomeRoute {
   }
 }
 
-class CatalogRoute extends GoRouteData with $CatalogRoute {
-  const CatalogRoute();
+class SearchRoute extends GoRouteData with $SearchRoute {
+  const SearchRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const CatalogScreen();
+    return const SearchScreen();
+  }
+}
+
+/// Full catalog browsing — no longer a bottom-tab branch (Axtarış took its
+/// slot, matching the web bottom nav 1:1). Reached via Home's hero CTA
+/// (empty filter) or a tapped search result (`make`/`model` pre-applied) —
+/// both push this as a plain route, so it opens full-screen without the
+/// bottom bar, the same way CatalogDetailRoute/DealerDetailRoute already do.
+@TypedGoRoute<CatalogRoute>(path: '/catalog')
+class CatalogRoute extends GoRouteData with $CatalogRoute {
+  const CatalogRoute({this.make, this.model});
+
+  final String? make;
+  final String? model;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return CatalogScreen(
+      initialFilter: make == null && model == null
+          ? null
+          : CatalogFilter(make: make, model: model),
+    );
   }
 }
 

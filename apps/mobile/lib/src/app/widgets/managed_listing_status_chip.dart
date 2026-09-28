@@ -21,6 +21,8 @@ class ManagedListingStatusChip extends StatelessWidget {
       ManagedListingStatus.sold => AppColors.info,
       ManagedListingStatus.rejected => AppColors.danger,
       ManagedListingStatus.archived => AppColors.mutedInk,
+      // Matches web's STATUS_COLOR (MyListingsView.tsx): 'gray', same as archived.
+      ManagedListingStatus.expired => AppColors.mutedInk,
     };
     final label = switch (status) {
       ManagedListingStatus.pendingReview =>
@@ -31,6 +33,8 @@ class ManagedListingStatusChip extends StatelessWidget {
         context.l10n.managedListingStatusRejected,
       ManagedListingStatus.archived =>
         context.l10n.managedListingStatusArchived,
+      ManagedListingStatus.expired =>
+        context.l10n.managedListingStatusExpired,
     };
     return Chip(
       visualDensity: VisualDensity.compact,

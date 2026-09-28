@@ -24,6 +24,38 @@ class AppLocalizationsAz extends AppLocalizations {
   String get homeBrowseHint => 'Minlərlə avtomobil elanı';
 
   @override
+  String get searchTitle => 'Axtarış';
+
+  @override
+  String get searchPlaceholderPrefix => 'Məsələn:';
+
+  @override
+  String get searchExample1 => 'Mercedes E200';
+
+  @override
+  String get searchExample2 => 'Prius 2015';
+
+  @override
+  String get searchExample3 => 'ucuz Kia Sportage';
+
+  @override
+  String get searchExample4 => 'BMW X5 2020';
+
+  @override
+  String get searchLoading => 'Axtarılır...';
+
+  @override
+  String get searchEmpty => 'Nəticə tapılmadı';
+
+  @override
+  String get searchClear => 'Sıfırla';
+
+  @override
+  String searchResultCount(int count) {
+    return '$count elan';
+  }
+
+  @override
   String get catalogTitle => 'Avtomobillər';
 
   @override
@@ -653,6 +685,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get navHome => 'Ana səhifə';
+
+  @override
+  String get navBottomCreate => 'Yeni elan';
 
   @override
   String get authTitle => 'Hesaba giriş';
@@ -1729,6 +1764,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get managedListingStatusArchived => 'Arxivdə';
+
+  @override
+  String get managedListingStatusExpired => 'Müddəti bitib';
 
   @override
   String managedListingRejectedReason(String reason) {

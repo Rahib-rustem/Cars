@@ -33,10 +33,22 @@ const en: TranslationDictionary = {
   // ── Mobile bottom nav (favorites reuses favorites.title below) ──
   'nav.bottomHome': 'Home',
   'nav.bottomSearch': 'Search',
-  'nav.searchComingSoon': 'Search is coming soon',
   'nav.bottomPost': 'Post ad',
   'nav.bottomMessages': 'Messages',
   'nav.bottomAccount': 'Cabinet',
+
+  // ── Search page (make/model, typo-tolerant — pg_trgm, no external AI) ──
+  'search.title': 'Search',
+  'search.placeholderPrefix': 'e.g.',
+  'search.example.1': 'Mercedes E200',
+  'search.example.2': 'Toyota Prius 2015',
+  'search.example.3': 'cheap Kia Sportage',
+  'search.example.4': 'BMW X5 2020',
+  'search.loading': 'Searching...',
+  'search.empty': 'No results found',
+  'search.resultCount': '{{count}} listings',
+  'search.resultCount.one': '{{count}} listing',
+  'search.resultCount.few': '{{count}} listings',
 
   'home.meta.title':       'Avtoline — Car marketplace',
   // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED

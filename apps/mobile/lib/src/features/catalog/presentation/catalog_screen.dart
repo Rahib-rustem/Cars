@@ -19,7 +19,12 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalo
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_results_header.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
-  const CatalogScreen({super.key});
+  const CatalogScreen({this.initialFilter, super.key});
+
+  /// Pre-applied filter (e.g. a make/model tapped from Search) — falls back
+  /// to the default empty [CatalogFilter] when null, same as before Search
+  /// existed.
+  final CatalogFilter? initialFilter;
 
   @override
   ConsumerState<CatalogScreen> createState() => _CatalogScreenState();
@@ -33,8 +38,12 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   void initState() {
     super.initState();
     ref.read(catalogConfigProvider.future);
-    _controller = CatalogController(ref.read(catalogRepositoryProvider))
-      ..addListener(_refresh);
+    _controller =
+        CatalogController(
+            ref.read(catalogRepositoryProvider),
+            initialFilter: widget.initialFilter,
+          )
+          ..addListener(_refresh);
     _scrollController.addListener(_maybeLoadMore);
     Future<void>.microtask(_controller.loadFirstPage);
   }

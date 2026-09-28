@@ -1,4 +1,11 @@
-enum ManagedListingStatus { pendingReview, active, sold, rejected, archived }
+enum ManagedListingStatus {
+  pendingReview,
+  active,
+  sold,
+  rejected,
+  archived,
+  expired,
+}
 
 final class ManagedListing {
   const ManagedListing({
