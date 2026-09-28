@@ -393,6 +393,14 @@ qara siyahı söz filteri) əlavə oluna bilər.
 
 ## 7. Açıq suallar (sahibin qərarı lazımdır)
 
+> **Sual 1 və 2 həll edildi** — bax
+> [`multi-business-account-architecture-2026-09-28.md`](../research/multi-business-account-architecture-2026-09-28.md)
+> (branch `research/account-architecture`): `User.role` exclusive qalır, dəyişmir;
+> Store `Dealer`-dən tam ayrı, öz `StoreOperator` cədvəli ilə idarə olunur (bu sənədin
+> §2.2-də artıq təklif edildiyi kimi); eyni istifadəçi həm Dealer, həm Store operator ola
+> bilər, sessiyalar URL-scoped "aktiv workspace" + hər sorğuda server-side sahiblik
+> yoxlaması ilə qarışmır (ayrıca `SELLER_PART` rolu YARADILMIR).
+
 1. **Rol modeli:** yeni mağaza sahibi üçün ayrıca `User.role = SELLER_PART`
    yaradılsınmı, yoxsa mövcud `DEALER` roluna əlavə flag/permission
    əlavə edilsin? (Bu sənəd §3.2-də ayrıca rol təklif edir, amma bu, `User`
