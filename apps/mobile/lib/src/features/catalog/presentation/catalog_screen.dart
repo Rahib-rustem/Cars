@@ -46,6 +46,12 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   late final CatalogController _controller;
   final _scrollController = ScrollController();
   bool _menuOpen = false;
+  // MainDrawer's restoring-session skeleton runs an indeterminate spinner —
+  // building it unconditionally from the first frame (even off-screen at
+  // left: -_menuWidth) keeps that animation ticking forever and hangs
+  // pumpAndSettle before the menu is ever opened. Mount it lazily on first
+  // open, then leave it mounted so later opens/closes still animate.
+  bool _menuEverOpened = false;
 
   @override
   void initState() {
@@ -126,7 +132,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               child: Stack(
                 children: [
                   _content(),
-                  if (widget.showMenu) ..._menuOverlay(),
+                  if (widget.showMenu && _menuEverOpened) ..._menuOverlay(),
                 ],
               ),
             ),
@@ -141,7 +147,10 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     return IconButton(
       icon: const Icon(Icons.menu),
       tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-      onPressed: () => setState(() => _menuOpen = !_menuOpen),
+      onPressed: () => setState(() {
+        _menuEverOpened = true;
+        _menuOpen = !_menuOpen;
+      }),
     );
   }
 
@@ -168,7 +177,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       bottom: 0,
       left: _menuOpen ? 0 : -_menuWidth,
       width: _menuWidth,
-      child: const MainDrawer(),
+      child: MainDrawer(onClose: () => setState(() => _menuOpen = false)),
     ),
   ];
 

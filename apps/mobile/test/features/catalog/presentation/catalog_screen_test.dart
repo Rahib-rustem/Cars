@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/app/widgets/main_drawer.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
@@ -377,11 +378,21 @@ void main() {
       expect(find.text('1 elan tapıldı'), findsOneWidget);
       expect(find.byIcon(Icons.filter_alt_outlined), findsOneWidget);
 
-      // Tapping the scrim closes it again.
+      // Tapping the scrim closes it again — checked via the sliding panel's
+      // own position, not text absence: once opened, MainDrawer stays
+      // mounted (just off-screen) so a later re-open can animate too,
+      // rather than rebuilding its restoring-session skeleton from scratch
+      // every time.
       await tester.tapAt(const Offset(700, 400));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
-      expect(find.text('Salonlar'), findsNothing);
+      final panel = tester.widget<AnimatedPositioned>(
+        find.ancestor(
+          of: find.byType(MainDrawer),
+          matching: find.byType(AnimatedPositioned),
+        ),
+      );
+      expect(panel.left, lessThan(0));
     },
   );
 }

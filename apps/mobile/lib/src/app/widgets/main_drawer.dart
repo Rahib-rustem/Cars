@@ -16,9 +16,18 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 /// (istifadəçi: "ən solda menu iconu əlavə et və home-da olanları ora
 /// keçir").
 class MainDrawer extends ConsumerWidget {
-  const MainDrawer({super.key});
+  const MainDrawer({this.onClose, super.key});
 
   static const drawerKey = Key('main-drawer');
+
+  /// Closes the overlay that's hosting this drawer (CatalogScreen's own
+  /// Stack, not Scaffold.drawer — see catalog_screen.dart) before
+  /// navigating to a tile's destination. Was `Navigator.of(context).pop()`
+  /// back when this rode inside Scaffold.drawer, which registers its open
+  /// state as a local history entry that pop() closes for free; a
+  /// hand-rolled overlay has no such entry, so popping here would instead
+  /// pop the real screen underneath.
+  final VoidCallback? onClose;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,12 +35,18 @@ class MainDrawer extends ConsumerWidget {
     final authed = session.status == SessionStatus.authenticated;
 
     void go(void Function() push) {
-      Navigator.of(context).pop();
+      onClose?.call();
       push();
     }
 
-    return Drawer(
+    // Material, not Drawer — Drawer clamps to its own fixed 304px width
+    // regardless of the box its parent gives it, which would leave a gap
+    // inside catalog_screen.dart's 320px sliding panel. Material fills
+    // whatever it's given and still provides the same elevation/shadow.
+    return Material(
       key: drawerKey,
+      color: Theme.of(context).colorScheme.surface,
+      elevation: 16,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

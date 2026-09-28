@@ -8,6 +8,7 @@ import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 const _barHeight = 56.0;
 const _pokeHeight = 20.0;
 const _fabSize = 48.0;
+const _fabHaloWidth = 4.0;
 
 /// Pure scroll-direction tracker — mirrors web's useHideOnScroll.ts exactly
 /// (same 8px threshold): hidden once scrolled down past [threshold] since
@@ -298,19 +299,35 @@ class _CenterAction extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // A thin white halo around the circle itself (istifadəçi: "plus
+          // iconun alt paneldən yuxarıya çıxan hissəsinə ağ boşluq əlavə
+          // et, dairə ətrafına") — the glyph inside stays its original size.
+          // Only the poke above the bar (over the grey scaffold background)
+          // reads as a visible ring; the lower half blends into the bar's
+          // own white since both are the same color.
           Container(
-            width: _fabSize,
-            height: _fabSize,
-            decoration: BoxDecoration(
+            width: _fabSize + _fabHaloWidth * 2,
+            height: _fabSize + _fabHaloWidth * 2,
+            alignment: Alignment.center,
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [AppColors.brand, AppColors.brandDark],
-              ),
-              boxShadow: AppShadows.card,
+              color: Colors.white,
             ),
-            child: const Icon(Icons.add_rounded, color: Colors.white, size: 26),
+            child: Container(
+              width: _fabSize,
+              height: _fabSize,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppColors.brand, AppColors.brandDark],
+                ),
+                boxShadow: AppShadows.card,
+              ),
+              child: const Icon(Icons.add_rounded, color: Colors.white, size: 26),
+            ),
           ),
           const SizedBox(height: 2),
           Text(
