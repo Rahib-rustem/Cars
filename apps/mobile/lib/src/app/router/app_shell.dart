@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
-import 'package:avtoline_mobile/src/app/widgets/main_drawer.dart';
 
 const _barHeight = 56.0;
 const _pokeHeight = 20.0;
@@ -46,12 +45,14 @@ class ScrollHideTracker {
 }
 
 /// The persistent bottom-tab chrome wrapping Ana səhifə/Axtarış/Elan
-/// yarat/Sorğular/Profil, plus a sixth, non-branch Menu destination
-/// (istifadəçi: "menu icon alt panneldə olmalıdır") that opens [MainDrawer]
-/// — every real branch keeps its own Navigator (and thus its own back stack
-/// and scroll position) alive in an [IndexedStack] while switching tabs,
-/// but Menu has no screen/branch of its own, just a drawer. A hand-built
-/// bar, not Material's [NavigationBar] — this mirrors the public web app's
+/// yarat/Sorğular/Profil — every branch keeps its own Navigator (and thus
+/// its own back stack and scroll position) alive in an [IndexedStack] while
+/// switching tabs. The hamburger menu that opens MainDrawer's secondary
+/// actions lives on the Home tab's own screen (CatalogScreen), not here —
+/// tried as a sixth, non-branch destination in this bar, reverted
+/// (istifadəçi: "menu iconu alt panelə yerləşdirmək düz gəlmədi, hələlik
+/// onu yuxarıda bayaqkı yerində saxlayaq"). A hand-built bar, not Material's
+/// [NavigationBar] — this mirrors the public web app's
 /// BottomNav.tsx pixel-for-pixel (icon + always-visible label per tab, an
 /// elevated brand-colored circle for "Yeni elan" poking above the bar
 /// line), which the stock widget's pill-indicator, labels-optional M3 look
@@ -64,7 +65,7 @@ class ScrollHideTracker {
 /// exactly, same 8px threshold, driven here by a [NotificationListener]
 /// bubbling up from whichever branch's scrollable is active.
 ///
-/// All six destinations are always shown, signed in or not — matching web's
+/// All five destinations are always shown, signed in or not — matching web's
 /// BottomNav.tsx exactly (it never hides Mesajlar/Kabinet for an anonymous
 /// visitor either). An anonymous tap into Sorğular/Profil isn't gated here;
 /// each of those screens already renders its own [SignInRequiredView] when
@@ -124,12 +125,6 @@ class _AppShellState extends ConsumerState<AppShell> {
     // panel görünürsə kartlar onun altına keçir, gizlənəndə tam ekran).
     return Scaffold(
       extendBody: true,
-      // The hamburger menu (Elan yerləşdir, Salonlar, Profil, Daxil ol...)
-      // is its own destination in the bottom bar (istifadəçi: "menu icon
-      // alt panneldə olmalıdır") rather than tied to any one tab — the
-      // drawer it opens lives here, at the shell level, so it's reachable
-      // the same way from every branch.
-      drawer: const MainDrawer(),
       body: NotificationListener<ScrollNotification>(
         onNotification: _onScrollNotification,
         child: IndexedStack(
@@ -178,7 +173,6 @@ class _AppShellState extends ConsumerState<AppShell> {
                           onTap: () => _goBranch(branch),
                         ),
                       ),
-                    Expanded(child: _menuButton(context)),
                   ],
                 ),
               ),
@@ -225,16 +219,6 @@ class _AppShellState extends ConsumerState<AppShell> {
     ),
   };
 
-  // Not a branch — never "active" in the tab sense, just opens MainDrawer.
-  // Builder gets a context below this Scaffold so Scaffold.of finds it.
-  Widget _menuButton(BuildContext context) => Builder(
-    builder: (context) => _NavItem(
-      icon: Icons.menu,
-      label: context.l10n.navMenu,
-      active: false,
-      onTap: () => Scaffold.of(context).openDrawer(),
-    ),
-  );
 }
 
 /// Icon + always-visible label, brand-colored when active — mirrors web's

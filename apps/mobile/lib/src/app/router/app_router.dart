@@ -135,13 +135,14 @@ class HomeRoute extends GoRouteData with $HomeRoute {
 
   // Home *is* the catalog feed now (istifadəçi: "home-da elanlar görünsün,
   // çünki elanları görmək üçün gərək home-dan elanlar klikləsin user"). The
-  // hamburger menu that used to open Home's own landing page of secondary
-  // actions (Elan yerləşdir, Salonlar, Profil...) is its own destination in
-  // AppShell's bottom bar now (istifadəçi: "menu icon alt panneldə
-  // olmalıdır"), not tied to this screen.
+  // hamburger menu that opens Home's secondary actions (Elan yerləşdir,
+  // Salonlar, Profil...) rides on this screen's own header — tried as its
+  // own bottom-bar destination instead, reverted (istifadəçi: "menu iconu
+  // alt panelə yerləşdirmək düz gəlmədi, hələlik onu yuxarıda bayaqkı
+  // yerində saxlayaq").
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const CatalogScreen();
+    return const CatalogScreen(showMenu: true);
   }
 }
 

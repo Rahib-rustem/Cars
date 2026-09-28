@@ -16,10 +16,9 @@ import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_pr
 
 void main() {
   // Mirrors app_router.dart's 5-branch order: Home, Search, CreateListing,
-  // Inquiries, Profile — plus a sixth, non-branch Menu destination that
-  // opens MainDrawer. All six always shown, signed in or not (matches web's
-  // BottomNav.tsx; Inquiries/Profile handle an anonymous visitor with their
-  // own SignInRequiredView, same as web's middleware redirect).
+  // Inquiries, Profile. All five always shown, signed in or not (matches
+  // web's BottomNav.tsx; Inquiries/Profile handle an anonymous visitor with
+  // their own SignInRequiredView, same as web's middleware redirect).
   GoRouter buildRouter({required String initialLocation}) => GoRouter(
     initialLocation: initialLocation,
     routes: [
@@ -106,35 +105,12 @@ void main() {
       expect(find.text('Yeni elan'), findsOneWidget);
       expect(find.text('Mesajlar'), findsOneWidget);
       expect(find.text('Profil'), findsOneWidget);
-      expect(find.text('Menyu'), findsOneWidget);
       expect(find.byIcon(Icons.search_outlined), findsOneWidget);
       // "Yeni elan" always renders the filled plus — an elevated brand-
       // colored circle, not a plain destination icon with an outline state.
       expect(find.byIcon(Icons.add_rounded), findsOneWidget);
       expect(find.byIcon(Icons.chat_bubble_outline), findsOneWidget);
       expect(find.byIcon(Icons.person_outline), findsOneWidget);
-      expect(find.byIcon(Icons.menu), findsOneWidget);
-    },
-  );
-
-  testWidgets(
-    'tapping Menyu opens the drawer instead of switching branches — the '
-    'current tab stays put',
-    (tester) async {
-      // Not pumpAndSettle: an anonymous session's default SessionStatus
-      // (restoring, never advanced here — no session.restore() call) makes
-      // MainDrawer show its skeleton tile, whose CircularProgressIndicator
-      // is an indeterminate animation that never settles by design.
-      await pumpShell(tester, authenticated: false);
-
-      await tester.tap(find.byIcon(Icons.menu));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-
-      // MainDrawer's own real content — proves the real drawer opened, not
-      // some stand-in — while the Home tab underneath is untouched.
-      expect(find.text('Salonlar'), findsOneWidget);
-      expect(find.byType(_Home), findsOneWidget);
     },
   );
 
