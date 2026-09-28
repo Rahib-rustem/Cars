@@ -13,6 +13,7 @@ import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 import 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
+import 'package:avtoline_mobile_api/src/model/has_reported_response.dart';
 import 'package:avtoline_mobile_api/src/model/image_dimension.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
@@ -129,6 +130,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'FavoriteStatusResponse':
       return FavoriteStatusResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'HasReportedResponse':
+      return HasReportedResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'ImageDimension':
       return ImageDimension.fromJson(value as Map<String, dynamic>)

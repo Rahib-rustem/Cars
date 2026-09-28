@@ -1,12 +1,14 @@
 package com.cars.report.dto;
 
 import com.cars.report.ListingReport;
+import com.cars.report.ListingReportReason;
 import com.cars.user.User;
 
 import java.time.LocalDateTime;
 
 public record ListingReportResponse(
         Long id,
+        ListingReportReason reason,
         String message,
         LocalDateTime createdAt,
         Long carId,
@@ -26,6 +28,7 @@ public record ListingReportResponse(
         ).trim());
         return new ListingReportResponse(
                 report.getId(),
+                report.getReason(),
                 report.getMessage(),
                 report.getCreatedAt(),
                 report.getCar() != null ? report.getCar().getId() : null,

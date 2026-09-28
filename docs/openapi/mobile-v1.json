@@ -1074,6 +1074,36 @@
         } ]
       }
     },
+    "/api/mobile/v1/listings/{id}/reports/me" : {
+      "get" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "hasReported",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HasReportedResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/listings/policy" : {
       "get" : {
         "tags" : [ "Mobile listings" ],
@@ -3014,13 +3044,17 @@
         }
       },
       "ReportListingRequest" : {
-        "required" : [ "message" ],
+        "required" : [ "reason" ],
         "type" : "object",
         "properties" : {
           "message" : {
             "maxLength" : 1000,
             "minLength" : 0,
             "type" : "string"
+          },
+          "reason" : {
+            "type" : "string",
+            "enum" : [ "SPAM", "MISLEADING_PRICE", "ALREADY_SOLD", "FRAUD", "INAPPROPRIATE_CONTENT", "DUPLICATE_LISTING", "WRONG_CATEGORY", "OTHER" ]
           }
         }
       },
@@ -3676,6 +3710,14 @@
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "HasReportedResponse" : {
+        "type" : "object",
+        "properties" : {
+          "reported" : {
+            "type" : "boolean"
           }
         }
       },

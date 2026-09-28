@@ -7,6 +7,7 @@ import com.cars.car.CreateCarRequest;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.config.MobileOpenApiConfig;
+import com.cars.report.ListingReportController;
 import com.cars.report.ListingReportService;
 import com.cars.report.ReportListingRequest;
 import com.cars.user.Role;
@@ -139,8 +140,18 @@ public class MobileListingController {
             @Valid @RequestBody ReportListingRequest request,
             @AuthenticationPrincipal User user
     ) {
-        listingReportService.report(id, request.getMessage(), requireUser(user));
+        listingReportService.report(id, request.getReason(), request.getMessage(), requireUser(user));
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{id}/reports/me")
+    public ResponseEntity<ListingReportController.HasReportedResponse> hasReported(
+            @PathVariable Long id,
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(
+                new ListingReportController.HasReportedResponse(
+                        listingReportService.hasReported(id, requireUser(user).getId())));
     }
 
     private static User requireUser(User user) {

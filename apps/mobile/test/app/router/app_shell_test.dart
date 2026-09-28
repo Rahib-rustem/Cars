@@ -102,18 +102,18 @@ void main() {
       expect(find.byType(NavigationDestination), findsNWidgets(3));
       expect(find.byIcon(Icons.directions_car_outlined), findsOneWidget);
       expect(find.byIcon(Icons.add_circle_outline), findsOneWidget);
-      expect(find.byIcon(Icons.message_outlined), findsNothing);
+      expect(find.byIcon(Icons.chat_bubble_outline), findsNothing);
       expect(find.byIcon(Icons.person_outline), findsNothing);
     },
   );
 
-  testWidgets('a signed-in session sees four destinations without Messages', (
+  testWidgets('a signed-in session sees all five destinations, Sorğular included', (
     tester,
   ) async {
     await pumpShell(tester, authenticated: true);
 
-    expect(find.byType(NavigationDestination), findsNWidgets(4));
-    expect(find.byIcon(Icons.message_outlined), findsNothing);
+    expect(find.byType(NavigationDestination), findsNWidgets(5));
+    expect(find.byIcon(Icons.chat_bubble_outline), findsOneWidget);
     expect(find.byIcon(Icons.person_outline), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.directions_car_outlined));

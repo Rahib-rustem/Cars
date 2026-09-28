@@ -74,22 +74,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogAllModels => 'All models';
 
   @override
-  String get catalogMinYear => 'Minimum year';
+  String get catalogFilterPriceRange => 'Price (₼)';
 
   @override
-  String get catalogMaxYear => 'Maximum year';
+  String get catalogFilterYearRange => 'Year';
 
   @override
-  String get catalogMinPrice => 'Minimum price';
+  String get catalogFilterPriceLabel => 'Price';
 
   @override
-  String get catalogMaxPrice => 'Maximum price';
+  String get catalogFilterYearLabel => 'Year';
 
   @override
   String get catalogApplyFilter => 'Search';
 
   @override
   String get catalogClearFilter => 'Clear';
+
+  @override
+  String get catalogFilterClearAll => 'Clear all filters';
 
   @override
   String get catalogFilterSectionMain => 'Main';
@@ -116,10 +119,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogAvailabilityByOrder => 'By order';
 
   @override
-  String get catalogFilterSectionTech => 'Technical';
+  String get catalogFilterSectionTech => 'Technical specs';
 
   @override
-  String get catalogFilterSectionHistory => 'History';
+  String get catalogFilterSectionHistory => 'Condition';
 
   @override
   String get catalogFilterSectionOther => 'Other';
@@ -195,21 +198,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogBodyVan => 'Van';
-
-  @override
-  String get catalogSortNewest => 'Newest';
-
-  @override
-  String get catalogSortPriceAsc => 'Price: low to high';
-
-  @override
-  String get catalogSortPriceDesc => 'Price: high to low';
-
-  @override
-  String get catalogSortYearDesc => 'Year: newest first';
-
-  @override
-  String get catalogSortMileageAsc => 'Mileage: low to high';
 
   @override
   String get catalogFilterMileageRange => 'Mileage (km)';
@@ -290,7 +278,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogFilterSort => 'Sort';
 
   @override
-  String get catalogFilterExtras => 'Features';
+  String get catalogFilterExtras => 'Equipment';
 
   @override
   String get catalogFilterId => 'Listing ID';
@@ -597,7 +585,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailReportAction => 'Report listing';
 
   @override
+  String get detailReportAlreadyReported =>
+      'You have already reported this listing';
+
+  @override
+  String get detailReportReasonLabel => 'Report reason';
+
+  @override
+  String get detailReportReasonRequired => 'Please choose a reason';
+
+  @override
+  String get detailReportReasonSpam => 'Spam / advertising';
+
+  @override
+  String get detailReportReasonMisleadingPrice => 'Misleading price';
+
+  @override
+  String get detailReportReasonAlreadySold => 'Already sold';
+
+  @override
+  String get detailReportReasonFraud => 'Suspected fraud';
+
+  @override
+  String get detailReportReasonInappropriateContent => 'Inappropriate content';
+
+  @override
+  String get detailReportReasonDuplicateListing => 'Duplicate listing';
+
+  @override
+  String get detailReportReasonWrongCategory => 'Wrong category';
+
+  @override
+  String get detailReportReasonOther => 'Other';
+
+  @override
   String get detailReportPlaceholder => 'Briefly describe the issue...';
+
+  @override
+  String get detailReportPlaceholderOptional => 'Extra detail (optional)...';
 
   @override
   String get detailReportMessageRequired => 'Please write a short description';
@@ -615,6 +640,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get detailReportError =>
       'Couldn\'t send the report. Please try again.';
+
+  @override
+  String get detailReportAlreadyReportedError =>
+      'You have already reported this listing';
 
   @override
   String get authSignIn => 'Sign in';

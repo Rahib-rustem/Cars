@@ -15,6 +15,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalo
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_sheet.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_chip_display.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_trigger_button.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_results_header.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
@@ -67,17 +68,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   }
 
   Future<void> _openFilters() async {
-    final next = await showModalBottomSheet<CatalogFilter>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => CatalogFilterSheet(initial: _controller.filter),
+    final next = await Navigator.of(context).push<CatalogFilter>(
+      MaterialPageRoute(
+        builder: (context) => CatalogFilterSheet(initial: _controller.filter),
+      ),
     );
     if (next != null) await _controller.applyFilter(next);
   }
-
-  Future<void> _clearFilters() =>
-      _controller.applyFilter(const CatalogFilter());
 
   @override
   Widget build(BuildContext context) {
@@ -107,9 +104,6 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       _controller.filter,
       context.l10n,
     ).length;
-    final label = count > 0
-        ? '${context.l10n.catalogFilter} ($count)'
-        : context.l10n.catalogFilter;
     // SafeArea (see build() below) already clears the status bar/notch —
     // no extra top padding on top of that, and a thin bottom gap, so this
     // row sits as high and as compact as it can (istifadəçi: "çox
@@ -121,19 +115,19 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         AppSpacing.md,
         AppSpacing.xxs,
       ),
+      // Same row order as CatalogResultsHeader (leading space, bell, then
+      // filter button pinned to the right) — this bar is only what shows
+      // before that header mounts (loading/failure/empty states), so a
+      // different order here made the filter button visibly jump from
+      // left to right the moment the first page finished loading.
       child: Row(
         children: [
-          OutlinedButton.icon(
-            onPressed: _openFilters,
-            icon: const Icon(Icons.tune, size: 18),
-            label: Text(label),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, 40),
-              visualDensity: VisualDensity.compact,
-            ),
-          ),
-          const Spacer(),
-          if (authed) const NotificationBell(),
+          const Expanded(child: SizedBox.shrink()),
+          if (authed) ...[
+            const NotificationBell(),
+            const SizedBox(width: AppSpacing.xs),
+          ],
+          CatalogFilterTriggerButton(count: count, onPressed: _openFilters),
         ],
       ),
     );
@@ -193,13 +187,14 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
-          SliverToBoxAdapter(child: _filterTriggerBar()),
           SliverToBoxAdapter(
             child: CatalogResultsHeader(
               totalItems: catalog.totalItems,
               filter: _controller.filter,
-              onClear: _clearFilters,
-              onRemoveChip: _controller.applyFilter,
+              onFilterTap: _openFilters,
+              showNotificationBell:
+                  ref.watch(sessionControllerProvider).status ==
+                  SessionStatus.authenticated,
             ),
           ),
           if (_controller.partialFailure)

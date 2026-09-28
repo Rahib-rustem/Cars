@@ -77,12 +77,14 @@ final class CatalogFilter {
 
   int get activeCount => activeValues.length;
 
-  /// Advanced-only fields — mirrors web `countAdvancedFilters` / `ADVANCED_FILTER_KEYS`.
+  /// Advanced-only fields — mirrors web `countAdvancedFilters` /
+  /// `ADVANCED_FILTER_KEYS`, minus `yearMin`/`yearMax`/`fuelType`: those
+  /// moved into the always-visible primary group on mobile (car searchers
+  /// reach for year/fuel type right after make/model), so they no longer
+  /// count as "hidden behind Ətraflı axtarış" here.
   int get advancedCount {
     var count = 0;
-    if (yearMin != null || yearMax != null) count += 1;
     if (bodyType?.trim().isNotEmpty ?? false) count += 1;
-    if (fuelType?.trim().isNotEmpty ?? false) count += 1;
     if (id != null) count += 1;
     if (mileageMin != null || mileageMax != null) count += 1;
     if (transmission?.trim().isNotEmpty ?? false) count += 1;

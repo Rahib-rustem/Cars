@@ -13,7 +13,9 @@ import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { PaginationNav } from '@/shared/components/PaginationNav';
 import { CarCard } from '../components/CarCard';
+import { CarFiltersLazy } from '../components/CarFiltersLazy';
 import { LISTING_CARD_GRID_CLASS } from '../components/listingCardGrid';
+import { MobileFilterTrigger } from '../components/MobileFilterTrigger';
 
 interface CatalogHubViewProps {
   hub: SeoLandingEntry;
@@ -74,6 +76,25 @@ export async function CatalogHubView({
   const hrefForPage = (p: number) =>
     p <= 0 ? localizedBase : `${localizedBase}?page=${p + 1}`;
 
+  // Seeds the same filter sheet the main catalog uses, pre-filled with this
+  // hub's own dimension — landing here (via search or a direct link) used to
+  // be a dead end with no way back into filtering except the breadcrumb,
+  // which also threw away the make/model/city/year you'd already landed on.
+  // basePath stays "/elanlar" (not this hub's own path) because
+  // resolveFilterHref only canonicalizes to a hub path from there — this is
+  // exactly how the main catalog page also lets a make-only pick route back
+  // to a hub like this one.
+  const filterSeed: Record<string, string> = {};
+  if (hub.makeName) filterSeed.make = hub.makeName;
+  if (hub.modelName) filterSeed.model = hub.modelName;
+  if (hub.year) {
+    filterSeed.yearMin = String(hub.year);
+    filterSeed.yearMax = String(hub.year);
+  }
+  if (!hub.makeName && !hub.modelName && !hub.year) {
+    filterSeed.location = hub.name;
+  }
+
   return (
     <>
       <JsonLd
@@ -85,7 +106,14 @@ export async function CatalogHubView({
         ]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      {/* No active-chips row here — the h1/breadcrumb below already say
+          "Mercedes" (or whichever dimension this hub is), so repeating it
+          as a chip was redundant. Breadcrumb sits right under the filter
+          bar instead of leaving that now-empty line behind (pt-4, not the
+          full py-8 the chips row used to need room for). */}
+      <CarFiltersLazy initialParams={filterSeed} basePath="/elanlar" hideActiveChips />
+
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-4 sm:px-6">
         <Breadcrumbs
           items={localizedCrumbs}
           ariaLabel={t('nav.breadcrumb')}
@@ -96,9 +124,12 @@ export async function CatalogHubView({
 
         <header className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900">{h1}</h1>
-          <p className="mt-1 text-sm text-gray-500 tabular-nums">
-            {t('car.found.count', { count: String(hub.count) })}
-          </p>
+          <div className="mt-1 flex items-center justify-between gap-2">
+            <p className="text-sm text-gray-500 tabular-nums">
+              {t('car.found.count', { count: String(hub.count) })}
+            </p>
+            <MobileFilterTrigger />
+          </div>
           {intro && <p className="mt-2 max-w-3xl text-sm text-gray-600">{intro}</p>}
         </header>
 

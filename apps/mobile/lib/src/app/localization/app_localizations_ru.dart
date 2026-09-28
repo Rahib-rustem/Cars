@@ -75,22 +75,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogAllModels => 'Все модели';
 
   @override
-  String get catalogMinYear => 'Минимальный год';
+  String get catalogFilterPriceRange => 'Цена (₼)';
 
   @override
-  String get catalogMaxYear => 'Максимальный год';
+  String get catalogFilterYearRange => 'Год';
 
   @override
-  String get catalogMinPrice => 'Минимальная цена';
+  String get catalogFilterPriceLabel => 'Цена';
 
   @override
-  String get catalogMaxPrice => 'Максимальная цена';
+  String get catalogFilterYearLabel => 'Год выпуска';
 
   @override
   String get catalogApplyFilter => 'Поиск';
 
   @override
   String get catalogClearFilter => 'Очистить';
+
+  @override
+  String get catalogFilterClearAll => 'Сбросить фильтры';
 
   @override
   String get catalogFilterSectionMain => 'Основное';
@@ -117,10 +120,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogAvailabilityByOrder => 'На заказ';
 
   @override
-  String get catalogFilterSectionTech => 'Технические';
+  String get catalogFilterSectionTech => 'Технические параметры';
 
   @override
-  String get catalogFilterSectionHistory => 'История';
+  String get catalogFilterSectionHistory => 'Состояние';
 
   @override
   String get catalogFilterSectionOther => 'Другое';
@@ -198,21 +201,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogBodyVan => 'Фургон';
 
   @override
-  String get catalogSortNewest => 'Сначала новые';
-
-  @override
-  String get catalogSortPriceAsc => 'Цена: сначала дешёвые';
-
-  @override
-  String get catalogSortPriceDesc => 'Цена: сначала дорогие';
-
-  @override
-  String get catalogSortYearDesc => 'Год: сначала новые';
-
-  @override
-  String get catalogSortMileageAsc => 'Пробег: по возрастанию';
-
-  @override
   String get catalogFilterMileageRange => 'Пробег (км)';
 
   @override
@@ -285,13 +273,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogFilterSellerDealer => 'Салон';
 
   @override
-  String get catalogFilterSellerPrivate => 'Частное лицо';
+  String get catalogFilterSellerPrivate => 'Частные';
 
   @override
   String get catalogFilterSort => 'Сортировка';
 
   @override
-  String get catalogFilterExtras => 'Опции';
+  String get catalogFilterExtras => 'Оснащение';
 
   @override
   String get catalogFilterId => 'ID объявления';
@@ -598,7 +586,45 @@ class AppLocalizationsRu extends AppLocalizations {
   String get detailReportAction => 'Пожаловаться на объявление';
 
   @override
+  String get detailReportAlreadyReported =>
+      'Вы уже пожаловались на это объявление';
+
+  @override
+  String get detailReportReasonLabel => 'Причина жалобы';
+
+  @override
+  String get detailReportReasonRequired => 'Пожалуйста, выберите причину';
+
+  @override
+  String get detailReportReasonSpam => 'Спам / реклама';
+
+  @override
+  String get detailReportReasonMisleadingPrice => 'Вводящая в заблуждение цена';
+
+  @override
+  String get detailReportReasonAlreadySold => 'Уже продано';
+
+  @override
+  String get detailReportReasonFraud => 'Подозрение на мошенничество';
+
+  @override
+  String get detailReportReasonInappropriateContent => 'Неприемлемый контент';
+
+  @override
+  String get detailReportReasonDuplicateListing => 'Дублирующее объявление';
+
+  @override
+  String get detailReportReasonWrongCategory => 'Неверная категория';
+
+  @override
+  String get detailReportReasonOther => 'Другое';
+
+  @override
   String get detailReportPlaceholder => 'Кратко опишите проблему...';
+
+  @override
+  String get detailReportPlaceholderOptional =>
+      'Дополнительные детали (необязательно)...';
 
   @override
   String get detailReportMessageRequired =>
@@ -617,6 +643,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get detailReportError =>
       'Не удалось отправить жалобу. Попробуйте ещё раз.';
+
+  @override
+  String get detailReportAlreadyReportedError =>
+      'Вы уже пожаловались на это объявление';
 
   @override
   String get authSignIn => 'Войти';

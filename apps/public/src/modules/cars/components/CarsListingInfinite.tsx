@@ -9,13 +9,16 @@ import { useCarsInfiniteListing } from '../hooks/useCarsInfiniteListing';
 import { CarCard } from './CarCard';
 import { CarCardSkeleton } from './CarCardSkeleton';
 import { LISTING_CARD_GRID_CLASS } from './listingCardGrid';
+import { MobileFilterTrigger } from './MobileFilterTrigger';
+import { SortSelect } from './SortSelect';
 
 interface CarsListingInfiniteProps {
   initialPage: Page<Car>;
   filterParams: Record<string, string>;
+  basePath: string;
 }
 
-export function CarsListingInfinite({ initialPage, filterParams }: CarsListingInfiniteProps) {
+export function CarsListingInfinite({ initialPage, filterParams, basePath }: CarsListingInfiniteProps) {
   const { t } = useI18n();
   const {
     cars,
@@ -49,19 +52,27 @@ export function CarsListingInfinite({ initialPage, filterParams }: CarsListingIn
 
   return (
     <div className="space-y-3">
-      <div className="flex min-h-5 items-center justify-between gap-4">
-        <p className="text-sm text-gray-500 tabular-nums">
+      <div className="flex min-h-7 items-center justify-between gap-2">
+        <p className="shrink-0 whitespace-nowrap text-sm text-gray-500 tabular-nums">
           {t('car.found.count', { count: String(totalElements) })}
         </p>
-        {hasLoadedMore && hasMore && loadedCount < totalElements && (
-          <p
-            className="text-xs text-gray-400 tabular-nums"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            {loadedCount}/{totalElements}
-          </p>
-        )}
+        <div className="flex min-w-0 items-center gap-1.5">
+          {hasLoadedMore && hasMore && loadedCount < totalElements && (
+            <p
+              className="shrink-0 whitespace-nowrap text-xs text-gray-400 tabular-nums"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              {loadedCount}/{totalElements}
+            </p>
+          )}
+          {/* Desktop only — mobile removed this per explicit feedback ("bu formada
+              sırallamaq olmaz"), same call that already dropped it from the app. */}
+          <div className="hidden lg:block">
+            <SortSelect value={filterParams.sort ?? ''} basePath={basePath} filterParams={filterParams} />
+          </div>
+          <MobileFilterTrigger />
+        </div>
       </div>
 
       <ul className={LISTING_CARD_GRID_CLASS}>

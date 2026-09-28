@@ -147,10 +147,17 @@ void main() {
 
     await _pumpCatalog(tester, repository);
 
-    expect(find.widgetWithIcon(OutlinedButton, Icons.tune), findsOneWidget);
-    expect(find.byIcon(Icons.tune), findsOneWidget);
+    // filter_alt_outlined (funnel glyph) — mirrors web's FilterIcon;
+    // Icons.tune is a visibly different slider/equalizer glyph.
+    expect(
+      find.widgetWithIcon(OutlinedButton, Icons.filter_alt_outlined),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.filter_alt_outlined), findsOneWidget);
 
-    await tester.tap(find.widgetWithIcon(OutlinedButton, Icons.tune));
+    await tester.tap(
+      find.widgetWithIcon(OutlinedButton, Icons.filter_alt_outlined),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Marka'), findsWidgets);
   });

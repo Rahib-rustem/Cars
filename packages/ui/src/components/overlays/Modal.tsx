@@ -18,6 +18,10 @@ export interface ModalProps {
   footerClassName?: string;
   /** Accessible label when title is omitted */
   ariaLabel?: string;
+  /** Rendered in the fixed header, between the title and the close button —
+   * e.g. a de-emphasized "Reset" text link that shouldn't compete with the
+   * footer's primary action. */
+  headerAction?: ReactNode;
 }
 
 export function Modal({
@@ -31,6 +35,7 @@ export function Modal({
   footer,
   footerClassName,
   ariaLabel,
+  headerAction,
 }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -76,14 +81,17 @@ export function Modal({
             {title != null && (
               <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
             )}
-            <button
-              type="button"
-              onClick={onClose}
-              className="ml-auto rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
-              aria-label="Close"
-            >
-              <XIcon size={18} />
-            </button>
+            <div className="ml-auto flex shrink-0 items-center gap-3">
+              {headerAction}
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+                aria-label="Close"
+              >
+                <XIcon size={18} />
+              </button>
+            </div>
           </div>
         )}
         <div className={cn('min-h-0 flex-1 overflow-y-auto px-5 py-4', bodyClassName)}>{children}</div>

@@ -55,10 +55,19 @@ function ReportDetailModal({
 
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
-            {t('admin.reports.message')}
+            {t('admin.reports.reason')}
           </p>
-          <p className="mt-1 whitespace-pre-wrap text-sm text-gray-900">{report.message}</p>
+          <p className="mt-1 text-sm text-gray-900">{t(`listing.report.reason.${report.reason}`)}</p>
         </div>
+
+        {report.message && (
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+              {t('admin.reports.message')}
+            </p>
+            <p className="mt-1 whitespace-pre-wrap text-sm text-gray-900">{report.message}</p>
+          </div>
+        )}
 
         <p className="text-xs text-gray-400">{formatShortDate(report.createdAt)}</p>
 
@@ -113,9 +122,18 @@ export function ReportsView() {
         ),
       },
       {
+        key: 'reason',
+        label: t('admin.reports.reason'),
+        render: (item) => (
+          <span className="whitespace-nowrap text-sm">{t(`listing.report.reason.${item.reason}`)}</span>
+        ),
+      },
+      {
         key: 'message',
         label: t('admin.reports.message'),
-        render: (item) => <span className="line-clamp-2 max-w-sm text-sm">{item.message}</span>,
+        render: (item) => (
+          <span className="line-clamp-2 max-w-sm text-sm">{item.message || '—'}</span>
+        ),
       },
       {
         key: 'createdAt',

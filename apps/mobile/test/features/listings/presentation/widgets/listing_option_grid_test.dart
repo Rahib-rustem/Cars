@@ -24,7 +24,7 @@ void main() {
     home: Scaffold(body: child),
   );
 
-  testWidgets('text-only year grid uses compact 40px rows at phone width', (
+  testWidgets('text-only year grid uses compact 50px rows at phone width', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -49,7 +49,9 @@ void main() {
     expect(
       (grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
           .mainAxisExtent,
-      40,
+      // 50, not 40 — the name now wraps to 2 lines instead of clipping to
+      // one, so each cell needs the extra room.
+      50,
     );
     expect(tester.takeException(), isNull);
   });
@@ -106,19 +108,27 @@ void main() {
   );
 
   testWidgets(
-    'a short list stays expanded after a pick — nothing to declutter',
+    'a short list collapses to a summary pill after a pick, same as a '
+    'long one — even a 2-option field doesn\'t need to keep claiming a '
+    'whole row once it\'s answered',
     (tester) async {
       ListingCatalogOption? selected;
+      String? selectedId;
       await tester.pumpWidget(
         app(
-          ListingOptionGrid(
-            label: 'Marka',
-            values: const [
-              ListingCatalogOption(id: 'bmw', name: 'BMW'),
-              ListingCatalogOption(id: 'audi', name: 'Audi'),
-            ],
-            selectedId: null,
-            onChanged: (value) => selected = value,
+          StatefulBuilder(
+            builder: (context, setState) => ListingOptionGrid(
+              label: 'Marka',
+              values: const [
+                ListingCatalogOption(id: 'bmw', name: 'BMW'),
+                ListingCatalogOption(id: 'audi', name: 'Audi'),
+              ],
+              selectedId: selectedId,
+              onChanged: (value) => setState(() {
+                selected = value;
+                selectedId = value.id;
+              }),
+            ),
           ),
         ),
       );
@@ -132,9 +142,10 @@ void main() {
       expect(selected?.id, 'audi');
       expect(
         _optionChips(),
-        findsNWidgets(2),
-        reason: 'a 2-option list never collapses',
+        findsNothing,
+        reason: 'picked — collapsed into the summary pill, chips are gone',
       );
+      expect(find.text('Audi'), findsOneWidget);
     },
   );
 

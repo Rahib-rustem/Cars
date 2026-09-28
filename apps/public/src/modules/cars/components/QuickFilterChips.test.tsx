@@ -34,9 +34,13 @@ function renderChips(
 }
 
 describe('QuickFilterChips', () => {
-  it('renders condition, availability, credit, and barter toggles', () => {
+  it('renders condition, availability, credit, and barter toggles as three separate groups', () => {
     renderChips();
-    expect(screen.getByRole('group', { name: az['listing.filters.quickToggles'] })).toBeInTheDocument();
+    // Three distinct groups now, not one flat row of six — condition,
+    // availability and financing are different filter dimensions.
+    expect(screen.getByRole('group', { name: az['listing.filters.condition'] })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: az['listing.filters.availability'] })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: az['listing.filters.financing'] })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: az['listing.filters.conditionNew'] })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: az['listing.filters.conditionUsed'] })).toBeInTheDocument();
     expect(

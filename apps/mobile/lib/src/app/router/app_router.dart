@@ -179,9 +179,6 @@ class OtpRoute extends GoRouteData with $OtpRoute {
 class InquiriesRoute extends GoRouteData with $InquiriesRoute {
   const InquiriesRoute();
   @override
-  String? redirect(BuildContext context, GoRouterState state) =>
-      const ProfileRoute().location;
-  @override
   Widget build(BuildContext context, GoRouterState state) =>
       const InquiriesScreen();
 }
@@ -190,9 +187,6 @@ class InquiriesRoute extends GoRouteData with $InquiriesRoute {
 class InquiryDetailRoute extends GoRouteData with $InquiryDetailRoute {
   const InquiryDetailRoute({required this.inquiryId});
   final int inquiryId;
-  @override
-  String? redirect(BuildContext context, GoRouterState state) =>
-      const ProfileRoute().location;
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       InquiryDetailScreen(inquiryId: inquiryId);

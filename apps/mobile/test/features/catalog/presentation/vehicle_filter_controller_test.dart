@@ -37,6 +37,61 @@ void main() {
     expect(controller.makeDisplay, 'Toyota');
     expect(controller.modelDisplay, 'Corolla');
   });
+
+  group('visibleModels', () {
+    test(
+      'shows only the backend-marked "suggested" models by default',
+      () async {
+        final repository = _VehicleRepository();
+        final controller = VehicleFilterController(repository);
+
+        await controller.selectMake(repository.subaru);
+
+        expect(controller.visibleModels, [repository.forester]);
+        expect(controller.otherModels, [
+          repository.impreza,
+          repository.outback,
+        ]);
+      },
+    );
+
+    test('falls back to the first 20 when nothing is suggested', () async {
+      final repository = _VehicleRepository();
+      final controller = VehicleFilterController(repository);
+
+      await controller.selectMake(repository.bmw);
+
+      expect(controller.visibleModels, [repository.x5]);
+      expect(controller.otherModels, isEmpty);
+    });
+
+    test('revealAllModels shows every model and empties otherModels', () async {
+      final repository = _VehicleRepository();
+      final controller = VehicleFilterController(repository);
+      await controller.selectMake(repository.subaru);
+
+      controller.revealAllModels();
+
+      expect(controller.allModelsRevealed, isTrue);
+      expect(controller.visibleModels, [
+        repository.forester,
+        repository.impreza,
+        repository.outback,
+      ]);
+      expect(controller.otherModels, isEmpty);
+    });
+
+    test('picking a different make resets the reveal-all state', () async {
+      final repository = _VehicleRepository();
+      final controller = VehicleFilterController(repository);
+      await controller.selectMake(repository.subaru);
+      controller.revealAllModels();
+
+      await controller.selectMake(repository.toyota);
+
+      expect(controller.allModelsRevealed, isFalse);
+    });
+  });
 }
 
 final class _VehicleRepository
@@ -44,13 +99,24 @@ final class _VehicleRepository
     implements CatalogRepository {
   final toyota = const VehicleOption(id: 'toyota', name: 'Toyota');
   final bmw = const VehicleOption(id: 'bmw', name: 'BMW');
+  final subaru = const VehicleOption(id: 'subaru', name: 'Subaru');
   final corolla = const VehicleOption(id: 'corolla', name: 'Corolla');
   final x5 = const VehicleOption(id: 'x5', name: 'X5');
+  // Only Forester is backend-marked "suggested" — the most common Subaru
+  // in the Azerbaijan market, per the same flag create-listing's picker
+  // already uses.
+  final forester = const VehicleOption(
+    id: 'forester',
+    name: 'Forester',
+    featured: true,
+  );
+  final impreza = const VehicleOption(id: 'impreza', name: 'Impreza');
+  final outback = const VehicleOption(id: 'outback', name: 'Outback');
   final requestedMakeIds = <String>[];
 
   @override
   Future<Result<List<VehicleOption>>> getMakes() async =>
-      Success([toyota, bmw]);
+      Success([toyota, bmw, subaru]);
 
   @override
   Future<Result<List<VehicleOption>>> searchMakes(String query) async {
@@ -72,7 +138,9 @@ final class _VehicleRepository
   @override
   Future<Result<List<VehicleOption>>> getModels(String makeId) async {
     requestedMakeIds.add(makeId);
-    return Success(makeId == toyota.id ? [corolla] : [x5]);
+    if (makeId == toyota.id) return Success([corolla]);
+    if (makeId == subaru.id) return Success([forester, impreza, outback]);
+    return Success([x5]);
   }
 
   @override

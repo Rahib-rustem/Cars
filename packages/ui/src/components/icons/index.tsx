@@ -5,7 +5,7 @@
 
 import React, { type SVGProps } from 'react';
 
-type IconProps = SVGProps<SVGSVGElement> & { size?: number };
+export type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 
 function icon(path: React.ReactNode, viewBox = '0 0 24 24') {
   return function Icon({ size = 20, width, height, ...props }: IconProps) {

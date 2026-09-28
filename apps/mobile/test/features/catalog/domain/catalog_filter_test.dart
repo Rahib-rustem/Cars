@@ -7,11 +7,27 @@ void main() {
       make: 'BMW',
       priceMin: 10000,
       vinVerified: true,
-      yearMin: 2018,
+      bodyType: 'Sedan',
       extras: ['Kondisioner'],
     );
 
     expect(filter.advancedCount, 3);
     expect(filter.activeCount, greaterThan(filter.advancedCount));
   });
+
+  test(
+    'advancedCount excludes yearMin/yearMax/fuelType — they moved into the '
+    'always-visible primary group, so they no longer count as "hidden '
+    'behind Ətraflı axtarış"',
+    () {
+      const filter = CatalogFilter(
+        make: 'BMW',
+        yearMin: 2018,
+        yearMax: 2022,
+        fuelType: 'GASOLINE',
+      );
+
+      expect(filter.advancedCount, 0);
+    },
+  );
 }
