@@ -11,6 +11,9 @@
 > "Mağaza" tab-ı artıq `Tezliklə` etiketi ilə UI-da mövcuddur), [`ADMIN.md`](../ADMIN.md)
 > (icazə/moderasiya modeli), [`VEHICLE_CATALOG.md`](../VEHICLE_CATALOG.md) (marka/
 > model/nəsil məlumat bazası).
+> **İcra planı:** bu sənədin konkret, sual-yaranmayan Faza→Task→Subtask bölgüsü
+> [`spare-parts-marketplace-tasks.md`](./spare-parts-marketplace-tasks.md)-dadır — §7-dəki
+> hər açıq sual üçün seçilmiş defolt və səbəbi ilə birlikdə.
 
 ---
 
