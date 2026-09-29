@@ -154,6 +154,16 @@ yoxdur, birbaşa məhsul modeli köçürülmür.
 
 ## 2. Data modeli
 
+> **Yenilənib (2026-09-29).** Bu bölmənin əvvəlki versiyası müstəqil `Store`/`StoreOperator`
+> cədvəl cütünü təklif edirdi. Sahibin eyni tarixli məhsul qərarı (*"Eyni avtosalon profilini
+> core saxlayıb Ehtiyat hissələrini, icarə və sair istifadə edə bilərik... oxşar xüsusiyyətlər
+> eyni məntiqdə eyni dizaynda qalır"*) və bunun formallaşdığı
+> [`multi-business-account-architecture-2026-09-28.md`](../research/multi-business-account-architecture-2026-09-28.md)
+> sənədinin **§7** yenilənməsi bunu əvəz edir. Konkret icra tapşırıqları üçün
+> [`spare-parts-marketplace-tasks.md`](./spare-parts-marketplace-tasks.md)-a baxın (indi əsas
+> mənbə); aşağıdakı mətn arxitektura qərarını və onun səbəbini əks etdirəcək şəkildə
+> yenilənib, §0/§1/§3–§7 toxunulmayıb.
+
 ### 2.1 Mövcud koddan nə var, nə yenidən istifadə olunur
 
 Kod oxundu (`backend/src/main/java/com/cars/car/Car.java`,
@@ -169,48 +179,64 @@ Kod oxundu (`backend/src/main/java/com/cars/car/Car.java`,
 | `VehicleCatalogService` + `vehicle-generations/{makeId}.json` (marka/model/il/nəsil/modifikasiya iyerarxiyası, 364 marka, 5,761 model, 9,748 nəsil) | **Birbaşa** fitment mənbəyi kimi istifadə olunur — yeni marka/model referans data seti yaratmağa ehtiyac yoxdur |
 | `Car.make`/`model`/`year`/`generationId`/`modificationId` sahələri | Fitment sahələrinin adlandırma konvensiyası bunlardan götürülür (uyğunluq üçün) |
 | Media validasiya sistemi (`ListingMediaLimits`, `MediaImageQualityProbe`) | **Toxunulmur** (`never-touch-listing-media-validation` qaydası) — hissə şəkli üçün **ayrıca, daha yüngül** limit dəsti əlavə edilir (LOGO media tipi kimi additiv, bax `DEALERS.md` §5.3 presedenti) |
+| `business_profiles` / `business_profile_operators` (yeni, paylaşılan — `multi-business-account-architecture-2026-09-28.md` §7) | Mağaza (Store) profili və operator/RBAC əlaqəsi indi **bu paylaşılan cədvəllərdə** yaşayır, aşağıda §2.2-də qərar |
 
-### 2.2 Əsas qərar — Store mövcud `Dealer`-in genişlənməsimi, yoxsa yeni entiteti?
+### 2.2 Əsas qərar — Store mövcud `Dealer`-in genişlənməsimi, ayrı entitimi, yoxsa paylaşılan `business_profiles`-dəmi?
 
-**Tövsiyə: yeni, ayrı `Store` entiteti — `Dealer`-dən MİRAS ALMIR, amma eyni
-`User` hesabına bağlana bilər.**
+> **KÖHNƏ (əvəz olundu):** bu bölmə əvvəllər müstəqil, öz-özünə kifayət edən
+> `Store` + `StoreOperator` cədvəl cütünü tövsiyə edirdi (aşağıda §2.2-nin sonunda
+> tarixi arayış üçün saxlanılıb). Bu, artıq **qüvvədə deyil**.
 
-Səbəb:
+**Yeni qərar: `Store` nə `Dealer`-in genişlənməsidir, nə də tam müstəqil öz
+cədvəlidir — paylaşılan `business_profiles` (`type='STORE'`) cədvəlinin üzərində
+qurulur, eyni `business_profile_operators` RBAC cədvəli ilə.**
 
-1. **Konseptual fərq.** `Dealer` = avtomobil satan biznes (elan yaradır, salon
-   profili, marka qrantları). `Store` = hissə satan biznes (SKU-lar, qiymət
-   siyahısı, sifariş/sorğu). Bu iki domenin state machine-ləri fərqli sürətlə
-   inkişaf edəcək (məs. Store-a "sifariş" statusu, stok sayı, çatdırılma
-   lazımdır — `Dealer`-də bunların heç biri yoxdur). Onları eyni cədvəldə
-   saxlamaq `businessType` sahəsini genişləndirib SHOWROOM/IMPORTER-in artıq
-   ləğv olunmuş qarışıqlığını (`BUSINESS_FLOW.md` §15) təkrar yaradar.
-2. **İzolyasiya təhlükəsizliyi.** Tapşırığın özü bu işi "mövcud koda
-   toxunmadan" tələb edir — `Dealer` cədvəlinə yeni sütun/enum dəyəri əlavə
-   etmək mövcud diler axınına risk yaradar (miqrasiya, admin UI, mobil
-   kontrakt — hamısı təsirlənər).
-3. **Eyni istifadəçi həm Dealer, həm Store ola bilməlidir.** Məsələn, bir
-   avtosalon eyni zamanda öz ehtiyat hissəsi mağazasını da aça bilər (real
-   həyatda tez-tez olur). `businessType` tək-seçimli enum olduğu üçün
-   (`DEALER_ALREADY_HAS_BUSINESS_TYPE` — bir hesab bir tip) bu, `Dealer`
-   modelində mümkün deyil. Ayrı `Store` entiteti `User`-ə bağlanaraq bu
-   məhdudiyyəti aradan qaldırır.
+Səbəb (account-architecture §7.1-dən miras alınıb, bu sənədə tətbiq edilib):
 
-Struktur təklifi (yeni cədvəllər, `Dealer`-ə TOXUNULMUR):
+1. **Dealer toxunulmaz qalır.** `Dealer` cədvəlinə, onun state machine-inə
+   (`V89__salon_single_stage_activate.sql`) heç bir sütun/miqrasiya əlavə
+   edilmir — §2.2-nin köhnə versiyasındakı "izolyasiya" arqumenti hələ də
+   doğrudur, sadəcə həlli fərqlidir: yeni cədvəl `Dealer`-ə yox, digər iki
+   gələcək vertikala (Usta, İcarə) **paylaşılır**.
+2. **Profil konsepsiyası demək olar eynidir.** Mağaza/Usta/İcarə-nin "profil"
+   sahə dəsti (ad, loqo, örtük şəkli, təsvir, tagline, ünvan, iş saatları,
+   fəaliyyət tarixi) — sahibin öz sözü ilə "eyni məntiqdə eyni dizaynda qalır".
+   Üç ayrı cədvəl (Store/MechanicProfile/RentalFleet) bu təkrarı bir-birindən
+   asılı olmayan miqrasiyalarla saxlayardı; paylaşılan cədvəl bunu bir dəfə
+   həll edir.
+3. **Eyni istifadəçi həm Dealer, həm Store ola bilməlidir** — bu, əvvəlki
+   versiyada olduğu kimi hələ də doğrudur və dəyişməyib: `business_profile_operators`
+   `Dealer.user_id`-dən tamamilə asılı olmayan öz `user_id`-sinə malikdir.
+4. **Admin təsdiq axını Dealer-in eynisidir.** `business_profiles` sətri
+   yalnız admin müraciəti təsdiqləyəndən SONRA yaranır, birbaşa `ACTIVE`
+   statusda (Dealer-in `V89`-dan sonrakı bir-mərhələli modeli) — aşağıda §2.2
+   strukturunda əks olunub.
+
+Struktur (yeni, paylaşılan cədvəllər, `Dealer`-ə TOXUNULMUR):
 
 ```
-Store
-  id, owner_user_id (FK -> users, ilk sahib)
-  name, slug (unique), description, logo_url, cover_photo_urls (jsonb)
-  city, address, phone, whatsapp, email, working_hours
-  store_type: RETAIL | SERVICE_CENTER | USED_PARTS | OFFICIAL_REPRESENTATIVE | WHOLESALE
-  status: NONE -> DRAFT -> PENDING_REVIEW -> ACTIVE   (Dealer/SalonStatus pattern-i təkrarlanır)
-  verified: boolean (ayrıca, gələcək etimad nişanı — DealerVerification presedentinə uyğun)
+business_profiles            (paylaşılan — STORE, gələcəkdə MECHANIC, RENTAL_FLEET)
+  id, type ('STORE' bu vertikal üçün)
+  name (məcburi), logo_url, cover_photo_urls (jsonb), tagline, description,
+  established_at ("fəaliyyət tarixi"), address, city, country,
+  phone, email, whatsapp, working_hours
+  status: (Dealer-in bir-mərhələli modeli — sətir yalnız təsdiqdən SONRA
+           yaranır, birbaşa ACTIVE; sonra ACTIVE | SUSPENDED | ARCHIVED)
+  verified: boolean (admin-only, default false — gələcək "Etibarlı" nişanı, Faza 3)
   created_at, updated_at
+  — YALNIZ `name` + `type` məcburi, qalan HAMISI optional (sahibin "asan
+    qeydiyyat, adamı yormamalıyıq" tələbi)
 
-StoreOperator   (satıcı təyinatı — çox-operatorlu mağaza üçün, bax §4)
-  id, store_id (FK), user_id (FK -> users), role: OWNER | MANAGER | STAFF
-  status: ACTIVE | REVOKED
-  invited_by, invited_at, accepted_at
+store_profiles                (Store-a məxsus əlavə təsnifat — business_profiles-in
+                                 paylaşılan "core" sahə dəstinə daxil edilmir, çünki
+                                 Usta/İcarə-yə aid deyil)
+  business_profile_id (PK, FK -> business_profiles.id)
+  store_type: RETAIL | SERVICE_CENTER | USED_PARTS | OFFICIAL_REPRESENTATIVE | WHOLESALE
+
+business_profile_operators    (paylaşılan RBAC — Store/Usta/İcarə arasında ortaq)
+  id, business_profile_id (FK), user_id (FK -> users), role: OWNER | MANAGER | STAFF
+  status: ACTIVE | INVITED | REVOKED
+  invited_by, invite_token, invited_at, invite_expires_at, accepted_at
 
 PartCategory
   id, parent_id (nullable, self-FK — iyerarxik: Əyləc sistemi > Əyləc diskləri)
@@ -222,12 +248,14 @@ Part                      (məhsul/model səviyyəsi — mücərrəd hissə tipi
   description
 
 PartListing               (konkret satıcının konkret elanı — Car-a paralel)
-  id, store_id (FK), part_id (FK, nullable — sərbəst hissə də ola bilər)
-  title, description, condition: NEW | USED | REFURBISHED
+  id, business_profile_id (FK -> business_profiles, tətbiq-səviyyəli `type='STORE'`
+      yoxlaması), part_id (FK, nullable — sərbəst hissə də ola bilər)
+  title, description, condition: NEW | USED | REFURBISHED (optional, bax §7-nin
+      "asan elan" qərarı — tasks sənədində)
   price, price_currency, quantity_available
   photos (jsonb, listing media limitindən AYRI, daha yüngül limit)
   status: PENDING_REVIEW -> ACTIVE | REJECTED | ARCHIVED | SOLD_OUT
-  oem_number (override, part_id boşdursa məcburi)
+  oem_number (override, part_id boşdursa optional)
   created_at, bumped_at, view_count
 
 PartFitment                (many-to-many — eBay Fitment modelindən ilhamlanıb, §1.7)
@@ -242,14 +270,19 @@ PartRequest                 (RFQ — Exist.ru "menecerdən seçim" analoqu, §1.
   created_at
 
 PartRequestOffer             (satıcının RFQ-ya cavabı)
-  id, part_request_id (FK), store_id (FK), part_listing_id (FK, nullable)
+  id, part_request_id (FK), business_profile_id (FK), part_listing_id (FK, nullable)
   price, message, created_at
 ```
 
-`Store` və `Dealer` arasında rəsmi FK əlaqəsi **yoxdur** — eyni `User` hər
-ikisinə sahib ola bilər, amma sistemlər müstəqildir. Gələcəkdə lazım olsa,
-UI-da "siz həm də diler hesabına sahibsiniz" tipli çarpaz-tanıtım göstərmək
-mümkündür, amma bu, backend əlaqəsi tələb etmir.
+`business_profiles` və `Dealer` arasında rəsmi FK əlaqəsi **yoxdur** — eyni
+`User` hər ikisinə sahib ola bilər, amma sistemlər müstəqildir (bu, köhnə §2.2
+versiyasındakı prinsiplə eynidir). Fərq: Store artıq öz tək-başına cədvəlində
+deyil, `business_profiles`/`business_profile_operators`-ın `type='STORE'`
+görünüşündədir — bu cədvəllər **Store, gələcək Usta və gələcək İcarə arasında
+paylaşılır.** Mülkiyyət qeydi: hansı vertikal branch-i `dev`-ə əvvəl birləşərsə,
+paylaşılan miqrasiya/entity qatını O yaradır, digərləri üzərinə əlavə edir
+(konkret task-səviyyəli qeyd üçün bax `spare-parts-marketplace-tasks.md`-dəki
+"Paylaşılan infrastruktur mülkiyyəti" sətri).
 
 ### 2.3 Fitment (uyğunluq) — niyə many-to-many, niyə kaskad axtarışdan fərqlidir
 
