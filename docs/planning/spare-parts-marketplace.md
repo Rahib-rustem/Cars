@@ -173,7 +173,7 @@ Kod oxundu (`backend/src/main/java/com/cars/car/Car.java`,
 | Mövcud aktiv | Nə üçün yenidən istifadə oluna bilər |
 |---|---|
 | `Dealer` cədvəli + `SalonStatus`/`ProfileChangeStatus` state machine (`salon_status`, `pending_profile`, `profile_change_status`, `verified`, `slug`, `logoUrl`, `coverPhotoUrls`, `whatsapp`, `workingHours`) | Mağaza (Store) entiteti — aşağıda §2.2-də qərar |
-| `ImporterApplicationService` + `importer_applications` cədvəli (bir-mərhələli müraciət → admin təsdiq → rol yüksəlişi) | Mağaza müraciəti axını üçün **eyni pattern** təkrarlanır (yeni cədvəl, eyni state machine forması) |
+| `BusinessApplicationService` + `business_applications` cədvəli (bir-mərhələli müraciət → admin təsdiq → rol yüksəlişi) — **DÜZƏLİŞ, 2026-09-29 audit: `ImporterApplicationService`/`importer_applications` köhnəlmiş adlandırma idi, `V87__rename_importer_applications_and_add_tagline.sql` ilə bu adlara köçürülüb, kod bunu təsdiqləyir** | Mağaza müraciəti axını üçün **eyni pattern** təkrarlanır (yeni cədvəl, eyni state machine forması) |
 | `AdminPermission` / `AdminRole` (module.action açar modeli: `cars.create/read/update/delete`, `dealers.*`, `moderation.read/update`) | Yeni `parts.*`, `part_listings.*`, `stores.*` açarları eyni konvensiya ilə əlavə olunur |
 | Moderasiya növbəsi pattern-i (`ai_moderation_events`, `PENDING_REVIEW → ACTIVE/REJECTED`, admin approve/reject + səbəb) | Hissə elanı moderasiyasına **eyni struktur** tətbiq olunur (AI moderasiyası ilkin mərhələdə YOX — bax §5) |
 | `VehicleCatalogService` + `vehicle-generations/{makeId}.json` (marka/model/il/nəsil/modifikasiya iyerarxiyası, 364 marka, 5,761 model, 9,748 nəsil) | **Birbaşa** fitment mənbəyi kimi istifadə olunur — yeni marka/model referans data seti yaratmağa ehtiyac yoxdur |
@@ -336,7 +336,11 @@ Müraciət → PENDING
 
 Bildirişlər mövcud `NotificationService` pattern-i ilə (hardcoded AZ mətn,
 `memory: notification-i18n-deferred` qaydasına uyğun): `storeApplicationApproved`,
-`storeApplicationRejected`, `partListingApproved`, `partRequestReceived`.
+`storeApplicationRejected`, `partListingApproved`, `partListingRejected` (Faza 1, konkret
+imzalar `spare-parts-marketplace-tasks.md` Task 1.24-də) və `partRequestReceived` (**Faza 2**,
+RFQ `PartRequest` ilə birlikdə gəlir — bax tasks sənədinin Task 2.2-si, DÜZƏLİŞ 2026-09-29 audit:
+əvvəlki versiya bunu Faza 1 siyahısının içində göstərirdi, RFQ isə §6-da açıq şəkildə Faza 2-yə
+saxlanılıb, bu, sadə bir səhliyə görə uyğunsuzluq idi).
 
 ---
 

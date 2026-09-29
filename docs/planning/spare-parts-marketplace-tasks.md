@@ -89,13 +89,20 @@ bloklanmayıb.
 | **Admin təsdiq/idarəetmə ekranlarının mülkiyyəti** (YENİ, owner-un "ayrıca Store növbəsi lazım deyil" qərarının nəticəsi) | Mağaza müraciətləri VƏ mağazalar cədvəli üçün **ayrıca Store-spesifik admin ekranı YARADILMIR** — mövcud Dealer-in `BusinessApplicationsView.tsx`/`DealersView.tsx` pattern-inin **paylaşılan** analoqu qurulur (`BusinessProfileApplicationsView.tsx`, `BusinessProfilesView.tsx`), `type` sütunu/tab-ı ilə filtrlənir. Store bunun ilk real istehlakçısıdır (Task 1.14/1.15-də qurulur), Usta/İcarə gələndə sadəcə öz `type` tab-ını əlavə edir | Owner-un aydın tələbi ("sadə olsun, təkrar iş görməyək") + `business_profiles`/`business_profile_applications`-ın özü paylaşılan olduğu üçün admin UI-nin də paylaşılması təbii davamdır — bu, həm inkişaf vaxtına, həm gələcəkdə 3 ayrı moderasiya vərdişi öyrənmək məcburiyyətindən admini xilas edir |
 | **Qeydiyyat üçün məcburi sahələr** (YENİDƏN BAXILDI — əvvəlki versiyada kateqoriya seçimi də məcburi idi) | Mağaza müraciəti forması: YALNIZ `storeName` + `storeType` məcburidir. `applicantName`/`phone` hesabdan avtomatik doldurulur (istifadəçi əlavə yazı aparmır, effektiv sürtünmə sıfırdır). `categoryIds`, `voen`, `city`, `address`, `whatsapp`, `logo`, `cover`, `description` HAMISI optional, sonra profil redaktəsindən doldurula bilər | Owner-un birbaşa tələbi: *"qeydiyyat asan olsun, istifadəçini yormayaq... ad + tip kifayətdir, qalanı sonra"* — bu, account-architecture §7.3-ün "yalnız `name`+`type` məcburi" qaydasının mağaza müraciəti formasına tətbiqidir (əvvəlki versiya bunu tam güzəştə getməmişdi, indi düzəldilib) |
 | **Asan elan əlavəetmə — minimal sahə dəsti** (YENİDƏN BAXILDI — əvvəlki versiyada `condition` və fitment məcburi idi) | `PartListing` yaratmaq üçün məcburi: **foto (min 1) + başlıq + qiymət + kateqoriya**. Optional (defolt dəyərlə): `description` (boş), `oemNumber` (boş), `condition` (defolt `NEW`), `quantityAvailable` (defolt `1`), fitment (boşdursa elan "bütün maşınlara aid ola bilər" kimi qeyri-filtrlənmiş qalır, axtarışda görünməyə davam edir, sadəcə marka/model filterinə düşmür) | Owner-un birbaşa tələbi: *"elan əlavə etmək çox asan olmalıdır — foto, təsvir, əsas məlumatlar, artıq sürtünmə olmasın"*. Fitment-i məcburi saxlamaq (əvvəlki versiya) bu tələblə birbaşa ziddiyyət təşkil edirdi — satıcı hissəni bir dəfə tez yükləyib sonra fitment əlavə edə bilməlidir |
-| **Store status state machine** (mənbə sənəd §2.2/§3.2-dəki köhnə `DRAFT→PENDING_REVIEW→ACTIVE` təklifini DƏYİŞİR, indi `business_profiles.status`-a aiddir) | `business_profiles` sətri yalnız admin təsdiqindən SONRA yaranır (birbaşa `ACTIVE`), profil hər zaman redaktə oluna bilər. Müraciətin öz statusu (`BusinessProfileApplication.status`: `PENDING/APPROVED/REJECTED`) ayrı, paylaşılan cədvəldə saxlanılır | V89 miqrasiyası (`V89__salon_single_stage_activate.sql`) artıq Dealer axınını İKİ-mərhələdən BİR-mərhələyə keçirib. account-architecture §7.2 bunu bütün yeni vertikallara ümumiləşdirir — köhnə pattern-i kopyalamamaq üçün saxlanılır |
-| **1 istifadəçi = 1 aktiv mağaza (Faza 1)** | `BusinessProfileApplication(type=STORE)` yaradılanda: istifadəçinin artıq `business_profile_operators(role=OWNER, status=ACTIVE, business_profile.type=STORE)` qeydi varsa, yeni müraciət rədd edilir (tətbiq-səviyyəli, sxem-səviyyəli deyil) | account-architecture sənədinin §6.1 açıq sualına (limitsiz/məhdud) konkret cavab — Dealer-in "1 hesab = 1 diler" qaydası ilə paritet saxlayır, gələcəkdə asanlıqla aradan qaldırılan yumşaq limitdir. **Dəyişməyib**, sadəcə `StoreOperator`→`business_profile_operators` adlandırması yenilənib |
+| **Store status state machine** (mənbə sənəd §2.2/§3.2-dəki köhnə `DRAFT→PENDING_REVIEW→ACTIVE` təklifini DƏYİŞİR, indi `business_profiles.status`-a aiddir) | `business_profiles` sətri yalnız admin təsdiqindən SONRA yaranır (birbaşa `ACTIVE`), profil hər zaman redaktə oluna bilər. Müraciətin öz statusu (`BusinessProfileApplication.status`: `PENDING/APPROVED/REJECTED`) ayrı, paylaşılan cədvəldə saxlanılır. **Tam vəziyyət qrafı (DÜZƏLİŞ, 2026-09-29 audit — əvvəlki versiyada yalnız keçidlər yazılmışdı, "kim tetikləyir"/"rədd sonrası nə olur" boşluğu var idi):** `business_profile_applications.status`: `PENDING --[admin approve]--> APPROVED` (yalnız `business_profiles.*` icazəsi olan admin), `PENDING --[admin reject + səbəb min 10 simvol]--> REJECTED` (eyni admin), `APPROVED`/`REJECTED` **son (terminal) statuslardır** — geri `PENDING`-ə qayıtma yoxdur. **Rədd sonrası təkrar müraciət: COOLDOWN YOXDUR** — istifadəçi `REJECTED` müraciətindən dərhal sonra yeni `POST /api/store-applications` göndərə bilər (partial unique index yalnız `PENDING` statusa aiddir, `REJECTED` sətri bloklamır) — bu, mövcud `BusinessApplicationService.submit()`-in də cooldown mexanizmi olmayan davranışı ilə **paritetdir** (kod oxundu, təsdiqləndi: `Dealer` axınında da cooldown yoxdur). `business_profiles.status`: `ACTIVE --[admin suspend + səbəb]--> SUSPENDED --[admin reactivate]--> ACTIVE`, `ACTIVE/SUSPENDED --[admin archive]--> ARCHIVED` (**terminal**, bax Task 1.7-yə əlavə olunan `suspend`/`reactivate`/`archive` endpoint-ləri) — bu keçidlər YALNIZ admin tərəfindən (`business_profiles.update`/`.delete`), operator/OWNER tərəfindən DEYİL (OWNER öz mağazasını "deaktiv edə" bilmir, bu, admin-only nəzarətdir — mövcud `Dealer.verified`/`DEALER_DISABLED` presedenti ilə eyni). | V89 miqrasiyası (`V89__salon_single_stage_activate.sql`) artıq Dealer axınını İKİ-mərhələdən BİR-mərhələyə keçirib. account-architecture §7.2 bunu bütün yeni vertikallara ümumiləşdirir — köhnə pattern-i kopyalamamaq üçün saxlanılır |
+| **1 istifadəçi = 1 aktiv mağaza (Faza 1)** — **DÜZƏLDİLDİ (2026-09-29 audit, TƏSDİQLƏNDİ paralel audit ilə commit `61d0d26a`-da): DB-səviyyəli, tətbiq-səviyyəli DEYİL** | `multi-business-account-architecture-2026-09-28.md` §7.7-nin **canonical** qərarına uyğunlaşdırıldı (əvvəlki versiya bunu səhvən "tətbiq-səviyyəli" adlandırmışdı — canonical sənədin özü bu ziddiyyəti `61d0d26a`-da açıq şəkildə qeyd edib: "spare-parts branch-i... bu qaydanı yalnız tətbiq-səviyyəli yoxlama kimi planlaşdırıb... Həll: bu sənəd qalib gəlir" — indi düzəldilir, canonical mətnlə HƏRFİ eynidir). Bunun üçün `business_profile_operators`-a **denormallaşdırılmış** `business_profile_type VARCHAR(20) NOT NULL` sütunu əlavə olunur (Task 1.1/`V95` miqrasiyasında, bax aşağıda düzəliş), sətir yaradılanda `business_profiles.type`-dan surətlənir (dəyişməz — profil tipi heç vaxt dəyişmir, sinxron itkisi riski yoxdur, `UPDATE` edilmir). DB-səviyyəli qismən unique indeks (**canonical DDL-lə HƏRFİ eyni**, `AND status = 'ACTIVE'` daxil — REVOKED olmuş keçmiş OWNER limitə daxil edilmir, offboard olub yeni profil aça bilməlidir):
+```sql
+CREATE UNIQUE INDEX idx_bp_operators_one_owner_per_type
+    ON business_profile_operators (user_id, business_profile_type)
+    WHERE role = 'OWNER' AND status = 'ACTIVE';
+```
+Tətbiq qatında (`BusinessProfileApplicationService.submit`) **əlavə olaraq** dost-istifadəçi mesajı üçün eyni yoxlama əvvəlcədən aparılır (409 `USER_ALREADY_OWNS_PROFILE`, DB constraint-ə çatmadan) — bu, UX üçündür, DB indeksi əsl məcburi sərhəddir (backstop). | account-architecture §7.7-nin hərfi tələbidir — sxem-səviyyəli məhdudiyyət olmadan iki paralel admin-approve sorğusu race condition ilə eyni istifadəçiyə 2 mağaza OWNER-liyi verə bilər (tətbiq-səviyyəli yoxlama tək-instance deyil, produksiyada bir neçə backend instansı paralel işləyə bilər) |
 | **`PartListing.category_id`** (mənbə sənədin sxemində YOX idi) | `PartListing`-ə birbaşa, MƏCBURİ `category_id` FK əlavə olunur — `part_id` (sərbəst hissə üçün) `NULL` olsa belə kateqoriya həmişə var | Mənbə sənəddə kateqoriya yalnız `Part` üzərindən gəlirdi, amma `PartListing.part_id` nullable-dır ("sərbəst hissə") — bu halda kateqoriya filteri işləməzdi. MVP-nin əsas tələbi olan "kateqoriya + marka/model/il" axtarışı bunsuz mümkün deyil. **Dəyişməyib** |
 | **Public/mobil API adlandırması "Store"da qalır** (YENİ qeyd — bu revizyada aydınlaşdırıldı) | Backend persistensiya qatı (`business_profiles`) paylaşılsa da, ictimai/seller-facing endpoint-lər (`POST /api/store-applications`, `GET /api/stores`, `GET /api/stores/{slug}`, `/dashboard/store/{storeId}/...`) öz "store" adlandırmasını SAXLAYIR — daxildə `type='STORE'` filterli `business_profiles` sorğulayan nazik fasad (facade) servisdir. Admin tərəfdə isə (əvvəlki sətrə bax) paylaşılan adlandırma (`business-profile-applications?type=STORE`) istifadə olunur | İctimai kontrakt (SEO URL-ləri, mobil API, `/magazalar`) təmiz "mağaza" konsepti kimi qalmalıdır — istifadəçiyə "biznes profili" termini göstərmək lazım deyil, bu, daxili memarlıq detalıdır; admin isə birdən çox vertikalı idarə etdiyi üçün paylaşılan terminologiya onun üçün faydalıdır |
 | **Mobil Faza 1/2 bölgüsü** | Faza 1 mobil: yalnız **oxu-yönümlü** `/magazalar` analoqu (mağaza kataloqu + detal, `dealer_directory`/`dealer_detail` pattern-inin klonu). Mağaza müraciəti forması + satıcı dashboard-u (elan yarat/idarə et) mobildə **Faza 2**-yə saxlanılır | Mobil app-da `dealer/`, `business/`, `dashboard/`, `salon/`, `listings/` feature-ləri artıq TAM mövcuddur — texniki maneə yoxdur, amma iş yükünü Faza 1-də minimuma endirmək üçün alıcı-tərəfi əvvəlcə, satıcı-tərəfi bir faza sonra veriləcək. **Dəyişməyib** |
 | **Admin icazə açarları** | Paylaşılan qat üçün `business_profiles.read/create/update/delete` (Store/Usta/İcarə hamısı üçün ortaq, `type` parametri ilə scope olunur), Store-a məxsus domen üçün `part_listings.read/moderate`, `part_categories.manage`, `part_requests.read` — mövcud `module.action` konvensiyası (`V7__admin_permissions.sql`) təkrarlanır | Paylaşılan cədvəl paylaşılan icazə açarı deməkdir — əks halda hər vertikal öz `stores.*`/`mechanics.*`/`rentals.*` açarını yaradıb eyni CRUD-u 3 dəfə modelləşdirərdi |
-| **Miqrasiya nömrələnməsi** | Bu revizyanın yazıldığı an son miqrasiya `V91__business_application_full_profile_fields.sql`-dır — aşağıdakı tapşırıqlar `V92`-dən başlayaraq nömrələnib (əvvəlki versiyada `V94`-dən başlayırdı, `dev` bu vaxt ərzində geri getməyib, sadəcə ilkin fərziyyə səhv idi). İcraya başlamazdan əvvəl `ls backend/src/main/resources/db/migration \| sort -V \| tail` ilə **yenidən yoxlanmalı** və irəliləmişsə ardıcıllıqla sürüşdürülməlidir | `dev` bu branch açılandan bəri irəliləmiş ola bilər — nömrə konflikti Flyway-i sındırar |
+| **Miqrasiya nömrələnməsi (2026-09-29 YENİDƏN YOXLANDI, bu audit zamanı; sıra `research/account-architecture`-ın canonical DDL-i ilə (commit `61d0d26a`) UYĞUNLAŞDIRILDI)** | `dev`-in son miqrasiyası artıq `V93__search_pg_trgm.sql`-dir (`V91` DEYİL — `dev` bu sənədin əvvəlki versiyası yazılandan bəri 2 miqrasiya irəliləyib: `V92__listing_report_reason_and_dedup.sql`, `V93__search_pg_trgm.sql`). Aşağıdakı bütün tapşırıqlar buna görə **`V94`-dən başlayaraq yenidən nömrələnib**: `V94` `business_profiles`, `V95` `business_profile_operators`, `V96` `business_profile_applications` — **bu 3 nömrə canonical sənədin öz DDL nümunələri ilə HƏRFİ eynidir** (canonical da paralel olaraq eyni `dev`-tip drift-ini tapıb V94-dən başlamışdır) —, `V97` `store_profiles` (Store-a məxsus genişləndirmə, canonical-ın 3 paylaşılan cədvəlindən SONRA, canonical-ın "core 3 cədvəl ardıcıl, vertikal-spesifik genişləndirmə sonra" sırasına uyğun — əvvəlki audit keçidində səhvən `V96`-da, `business_profile_applications`-dan ƏVVƏL yerləşdirilmişdi, indi düzəldilib), `V98`(+`V98b`) `part_categories`, `V99` `parts`, `V100` `part_listings`, `V101` `part_fitments`, `V102` `admin_permissions` (Faza 1); `V103` `part_requests`, `V104` `part_request_offers` (Faza 2). İcraya başlamazdan əvvəl `ls backend/src/main/resources/db/migration \| sort -V \| tail` ilə **yenə yenidən yoxlanmalı** (bu, hər audit dövründə təkrarlanan addımdır, birdəfəlik deyil) və irəliləmişsə ardıcıllıqla sürüşdürülməlidir. | `dev` fasiləsiz irəliləyir — nömrə konflikti Flyway-i sındırar. |
+| **⚠️ Cross-branch miqrasiya nömrəsi toqquşması (2026-09-29 audit tapıntısı)** | Bu sənədlə **paralel yazılan 2 digər tədqiqat sənədi eyni V-nömrə aralığını iddia edir**: `research/car-rental-marketplace` branch-i `docs/planning/car-rental-marketplace-tasks.md`-də `V92__rental_listings.sql`, `V93__business_profiles.sql`, `V94__rental_applications.sql`, `V95__rental_inquiries.sql` iddia edir; `research/mechanics-marketplace` branch-i `docs/research/mechanics-marketplace-tasks-2026-09-28.md`-də `V92`–`V99` aralığını (bu sənədin əvvəlki `V92`-dən başlayan nömrələməsi ilə demək olar bir-birinin **eyni**) iddia edir. **Hər üç sənəd də öz daxilində "icra zamanı `dev`-i yenidən yoxla" xəbərdarlığı yazıb, amma heç biri digər İKİ sənədin də eyni aralığı iddia etdiyini bilmir** — bu, tək bir audit keçidində görünən məlumatdır. **Nəticə:** bu üç vertikaldan hansı birinci `dev`-ə birləşərsə (bax aşağıdakı "Paylaşılan infrastruktur mülkiyyəti" sətri və `multi-business-account-architecture-2026-09-28.md` §7.8 — sahibin qərarı ilə Mağaza (bu sənəd) BİRİNCİ icra olunacaq), **öz V-nömrələrini `dev`-in O ANKI son nömrəsinə görə tapşırıq mətnini YENİDƏN YAZMADAN, sadəcə fayl adında düzəldərək** commit etməlidir; sonra icra olunan hər növbəti vertikal sənədi öz V-nömrələrini YENİDƏN sürüşdürməlidir (rental və mechanics sənədləri bu audit-in əhatəsində deyil, buradan YALNIZ xəbərdarlıq kimi qeyd olunur — həmin sənədlərin özləri bu auditdə düzəldilmir). Bu, 3 paralel `research/*` branch planlaşdırma sənədinin strukturel riskidir, bu tapşırığa məxsus bir səhv deyil. | Growth: sənədlər müstəqil yazılıb, `dev`-in canlı vəziyyətini paylaşmır — yalnız kod-səviyyəli inteqrasiya zamanı (Flyway `checksum`/`version` toqquşması) üzə çıxardı, indi sənəd-səviyyəsində qabaqcadan flaglanır. |
 
 **Account-architecture sənədinin öz §6 açıq suallarından bu bölgüyə birbaşa təsir edən
 2-si üçün də (yalnız bu vertikalın tapşırıqlarını dəqiqləşdirmək üçün, həmin sənədi
@@ -121,7 +128,7 @@ Qəbul meyarları:
   mülkiyyəti" sətri). İcra zamanı `dev` üzərində artıq mövcuddursa (başqa vertikal branch-i
   əvvəl birləşibsə), bu tapşırıq "yoxdursa yarat, varsa `store_profiles`-i əlavə et" formasına
   düşür — hər iki halı əhatə edən qəbul meyarı aşağıdadır.
-- `V92__business_profiles.sql`: cədvəl `business_profiles` — `id BIGSERIAL PK`,
+- `V94__business_profiles.sql`: cədvəl `business_profiles` — `id BIGSERIAL PK`,
   `type VARCHAR(20) NOT NULL` (`STORE` bu tapşırıqda yeganə yazılan dəyər, sxem gələcək
   `MECHANIC`/`RENTAL_FLEET` üçün açıqdır), `name VARCHAR(200) NOT NULL`,
   `logo_url VARCHAR(500)`, `cover_photo_urls JSONB NOT NULL DEFAULT '[]'`,
@@ -133,18 +140,33 @@ Qəbul meyarları:
   `verified BOOLEAN NOT NULL DEFAULT false` (admin-only, Faza 3-ün "Etibarlı" nişanı üçün
   indi sxemə qoyulur, istifadəsi Task 3.4-də), `created_at`, `updated_at`. İndekslər:
   `idx_business_profiles_type`, `idx_business_profiles_status`, `idx_business_profiles_city`.
-- `V93__business_profile_operators.sql`: cədvəl `business_profile_operators` —
+- `V95__business_profile_operators.sql`: cədvəl `business_profile_operators` —
   `id BIGSERIAL PK`, `business_profile_id BIGINT NOT NULL REFERENCES business_profiles(id) ON DELETE CASCADE`,
+  `business_profile_type VARCHAR(20) NOT NULL` (**DÜZƏLİŞ, 2026-09-29 audit** —
+  `business_profiles.type`-dan tətbiq qatında yazma zamanı denormallaşdırılır, heç vaxt ayrıca
+  UPDATE edilmir: profil tipi yaradıldıqdan sonra dəyişməz olduğu üçün sinxron itkisi riski
+  yoxdur; bu sütun OLMADAN "1 istifadəçi = 1 mağaza (type-a görə)" qaydası DB-səviyyəli unique
+  indekslə ifadə edilə bilməzdi, çünki `business_profile_operators`-ın özündə `type` yoxdur,
+  yalnız `business_profiles` join-u ilə əlçatandır — Postgres unique index join üzərində işləmir),
   `user_id BIGINT NOT NULL REFERENCES users(id)`, `role VARCHAR(20) NOT NULL`
   (`OWNER|MANAGER|STAFF`), `status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE'`
   (`ACTIVE|INVITED|REVOKED`), `invited_by BIGINT REFERENCES users(id)`,
   `invite_token VARCHAR(100) UNIQUE`, `invited_at TIMESTAMP`, `invite_expires_at TIMESTAMP`,
   `accepted_at TIMESTAMP`, `created_at`, `updated_at`. Unique `(business_profile_id, user_id)`.
-  İndeks `idx_bp_operators_user_id` (workspace siyahısı sorğusu üçün),
+  **Yeni, DÜZƏLİŞ (canonical `multi-business-account-architecture-2026-09-28.md` §7.7-yə
+  uyğunlaşdırma):** qismən unique indeks
+  `CREATE UNIQUE INDEX idx_bp_operators_one_owner_per_type ON business_profile_operators(user_id, business_profile_type) WHERE role = 'OWNER' AND status = 'ACTIVE'`
+  (`status = 'ACTIVE'` şərti canonical DDL-in hərfi hissəsidir — REVOKED olmuş keçmiş OWNER
+  limitə daxil edilmir, offboard olub yeni profil aça bilməlidir)
+  — bir istifadəçi eyni `type`-dan ən çox 1 mağazada (Usta/İcarə gələndə: ən çox 1 profil hər
+  `type`-dan) OWNER ola bilər, DB bunu məcbur edir (yalnız tətbiq-səviyyəli yoxlama deyil — bax
+  "Əlavə fərziyyələr" cədvəlindəki düzəliş). MANAGER/STAFF rollarına bu indeks tətbiq olunmur
+  (eyni istifadəçi çoxlu mağazada MANAGER/STAFF ola bilər, məhdudiyyətsiz). İndeks
+  `idx_bp_operators_user_id` (workspace siyahısı sorğusu üçün),
   `idx_bp_operators_business_profile_id`. Faza 1-də yalnız `role='OWNER'` sətirləri yazılır
   (`invite_*` sahələri Faza 2-yə qədər NULL qalır, amma sxem indi qurulur ki, Faza 2-də yeni
   miqrasiya lazım olmasın).
-- `V94__store_profiles.sql`: cədvəl `store_profiles` — `business_profile_id BIGINT PRIMARY KEY
+- `V97__store_profiles.sql`: cədvəl `store_profiles` — `business_profile_id BIGINT PRIMARY KEY
   REFERENCES business_profiles(id) ON DELETE CASCADE`, `store_type VARCHAR(30) NOT NULL`
   (`RETAIL|SERVICE_CENTER|USED_PARTS|OFFICIAL_REPRESENTATIVE|WHOLESALE`). Bu, `business_profiles`-in
   paylaşılan "core" sahə dəstinə daxil edilməyən, YALNIZ Store-a məxsus 1:1 genişləndirmə
@@ -160,7 +182,7 @@ Məqsəd: mağaza (və gələcək digər vertikalların) müraciət axınının 
 bazası təməlini qurmaq.
 Stack: Backend (Flyway).
 Qəbul meyarları:
-- `V95__business_profile_applications.sql`: cədvəl `business_profile_applications` —
+- `V96__business_profile_applications.sql`: cədvəl `business_profile_applications` —
   `id BIGSERIAL PK`, `type VARCHAR(20) NOT NULL` (`STORE`), `applicant_user_id BIGINT NOT NULL
   REFERENCES users(id)`, `name VARCHAR(200) NOT NULL`, `applicant_name VARCHAR(150) NOT NULL`
   (hesabdan avtomatik), `phone VARCHAR(30) NOT NULL` (hesabdan, read-only),
@@ -190,13 +212,13 @@ testi; `store_application_categories`/`store_application_type` cascade-silinməs
 Məqsəd: iyerarxik hissə kateqoriyası taksonomiyasını yaratmaq və ilkin siyahı ilə doldurmaq.
 Stack: Backend (Flyway).
 Qəbul meyarları:
-- `V96__spare_parts_categories.sql`: cədvəl `part_categories` —
+- `V98__spare_parts_categories.sql`: cədvəl `part_categories` —
   `id BIGSERIAL PK`, `parent_id BIGINT REFERENCES part_categories(id)`,
   `name_az VARCHAR(150) NOT NULL`, `name_en VARCHAR(150)`, `name_ru VARCHAR(150)`,
   `slug VARCHAR(170) NOT NULL UNIQUE`, `icon VARCHAR(60)`,
   `sort_order INTEGER NOT NULL DEFAULT 0`, `active BOOLEAN NOT NULL DEFAULT true`,
   `created_at`, `updated_at`. İndeks `idx_part_categories_parent_id`.
-- Eyni miqrasiyada (və ya `V96b`) turbo.az-ın alt-kateqoriya siyahısından (mənbə sənəd
+- Eyni miqrasiyada (və ya `V98b`) turbo.az-ın alt-kateqoriya siyahısından (mənbə sənəd
   §1.1) uyğunlaşdırılmış ilkin sətirlər: Aksesuarlar, Audio/video texnika, Avtokosmetika
   və avtokimya, Ehtiyat hissələr (bu, əsas parent — altında Mühərrik, Transmissiya,
   Əyləc sistemi, Asma, Elektrik, Kuzov kimi alt-kateqoriyalar — RockAuto/PartsGeek
@@ -208,12 +230,12 @@ Test: seed sətirlərinin sayı və `slug` uniqueness-i üzərində sadə inteqr
 Məqsəd: konkret satılan hissə elanları və avtomobil uyğunluğu üçün sxem.
 Stack: Backend (Flyway).
 Qəbul meyarları:
-- `V97__spare_parts_parts.sql`: cədvəl `parts` — `id BIGSERIAL PK`,
+- `V99__spare_parts_parts.sql`: cədvəl `parts` — `id BIGSERIAL PK`,
   `category_id BIGINT NOT NULL REFERENCES part_categories(id)`,
   `name VARCHAR(200) NOT NULL`, `oem_number VARCHAR(80)`, `brand VARCHAR(120)`,
   `description VARCHAR(2000)`, `created_at`, `updated_at`.
   İndekslər: `idx_parts_oem_number`, `idx_parts_category_id`.
-- `V98__spare_parts_part_listings.sql`: cədvəl `part_listings` — `id BIGSERIAL PK`,
+- `V100__spare_parts_part_listings.sql`: cədvəl `part_listings` — `id BIGSERIAL PK`,
   `business_profile_id BIGINT NOT NULL REFERENCES business_profiles(id) ON DELETE CASCADE`
   (**`store_id`-dən dəyişdirilib** — tətbiq-səviyyəli yoxlama `business_profiles.type='STORE'`
   olmalıdır, DB-də CHECK constraint yoxdur, `StoreOwnershipService`/`BusinessProfileOwnershipService`
@@ -236,7 +258,7 @@ Qəbul meyarları:
   `created_at`, `updated_at`. İndekslər: `idx_part_listings_business_profile_id`,
   `idx_part_listings_status`, `idx_part_listings_category_id`,
   `idx_part_listings_oem_number`.
-- `V99__spare_parts_part_fitments.sql`: cədvəl `part_fitments` — `id BIGSERIAL PK`,
+- `V101__spare_parts_part_fitments.sql`: cədvəl `part_fitments` — `id BIGSERIAL PK`,
   `part_listing_id BIGINT NOT NULL REFERENCES part_listings(id) ON DELETE CASCADE`,
   `make VARCHAR(80) NOT NULL`, `model VARCHAR(80) NOT NULL`,
   `generation_id VARCHAR(50)`, `year_from INTEGER`, `year_to INTEGER`, `created_at`.
@@ -251,7 +273,7 @@ pozmadığını (yalnız marka/model filterinə düşmədiyini) yoxlayan test.
 **Task 1.5 — Admin icazə açarlarının toxumu**
 Məqsəd: yeni modullar üçün `module.action` icazələrini mövcud konvensiyaya uyğun əlavə etmək.
 Stack: Backend (Flyway).
-Qəbul meyarları: `V100__business_profiles_admin_permissions.sql` — `admin_permissions`
+Qəbul meyarları: `V102__business_profiles_admin_permissions.sql` — `admin_permissions`
 cədvəlinə `business_profiles.read`, `business_profiles.create`, `business_profiles.update`,
 `business_profiles.delete` (**paylaşılan**, Store/Usta/İcarə hamısı üçün ortaq),
 `part_listings.read`, `part_listings.moderate`, `part_categories.manage`,
@@ -273,11 +295,15 @@ Stack: Backend.
 Qəbul meyarları:
 - `com.cars.businessprofile.BusinessProfile` (JPA entity, Task 1.1 sxeminə uyğun, `Dealer.java`
   ilə eyni annotasiya konvensiyası: `@JdbcTypeCode(SqlTypes.JSON)` cover photos üçün).
-- `com.cars.businessprofile.BusinessProfileOperator`, `BusinessProfileType`,
-  `BusinessProfileStatus`, `BusinessProfileOperatorRole`, `BusinessProfileOperatorStatus`
-  enum-ları.
+- `com.cars.businessprofile.BusinessProfileOperator` (**`businessProfileType` sahəsi daxildir**
+  — bax Task 1.1-ə DÜZƏLİŞ, `@PrePersist`-də `businessProfile.getType()`-dan avtomatik
+  doldurulur, entity səviyyəsində `@Column(updatable = false)` — heç vaxt dəyişmir),
+  `BusinessProfileType`, `BusinessProfileStatus`, `BusinessProfileOperatorRole`,
+  `BusinessProfileOperatorStatus` enum-ları.
 - `BusinessProfileRepository` (`findByIdAndType`, `findByType`),
   `BusinessProfileOperatorRepository` (`existsByUserIdAndBusinessProfileIdAndStatus`,
+  `existsByUserIdAndBusinessProfileTypeAndRoleAndStatus` — `idx_bp_operators_one_owner_per_type`
+  DB indeksinin tətbiq-qatı ilkin yoxlaması üçün istifadə olunur,
   `findByUserIdAndStatus` — "mənim workspace-lərim" sorğusu üçün).
 - `BusinessProfileOwnershipService.assertOperator(Long userId, Long businessProfileId,
   BusinessProfileType expectedType, Set<BusinessProfileOperatorRole> allowedRoles)` —
@@ -308,27 +334,65 @@ Qəbul meyarları:
 - `approve(applicationId, adminId)`: `status=APPROVED` → **birbaşa** `business_profiles`
   sətri (`status=ACTIVE`) yaradır (bax "Store status" fərziyyəsi — aralıq statusu YOXDUR),
   Store-a məxsus isə `store_profiles(store_type=...)` sətri də eyni tranzaksiyada yaradılır →
-  `business_profile_operators(role=OWNER, status=ACTIVE, user_id=applicant)` yaradır →
-  `storeApplicationApproved` bildirişi göndərir.
+  `business_profile_operators(role=OWNER, status=ACTIVE, user_id=applicant,
+  business_profile_type=type)` yaradır (**`business_profile_type` sahəsi məcburi doldurulur** —
+  bax Task 1.1-dəki denormalizasiya düzəlişi, DB unique indeksi bunsuz işləməz) →
+  `storeApplicationApproved` bildirişi göndərir. Əgər DB unique indeksi (`idx_bp_operators_one_owner_per_type`)
+  bu insert-i rədd edərsə (nadir race-condition halı — tətbiq-səviyyəli ilkin yoxlama keçib, amma
+  paralel sorğu araya girib), `approve()` 409 `USER_ALREADY_OWNS_PROFILE` ilə transaction-u geri
+  qaytarır, müraciət `PENDING` qalır, admin təkrar cəhd edə bilər (əl ilə həll — bu, saniyələr
+  səviyyəsində, çox nadir bir race-window-dur, avtomatik retry tələb etmir).
 - `reject(applicationId, adminId, reason)`: min 10 simvol səbəb məcburidir (mənbə sənəd
   §3.2 presedenti), `storeApplicationRejected` bildirişi.
 - Seller-facing endpoint-lər (**"store" adlandırması saxlanılır** — bax "Public/mobil API
-  adlandırması" fərziyyəsi): `POST /api/store-applications` (auth tələb edir,
-  `type=STORE` daxildən bağlanır), `GET /api/store-applications/me` (öz müraciətinin
-  statusu).
-- Admin endpoint-ləri (**paylaşılan adlandırma**): `GET /api/admin/business-profile-applications?type=STORE`
-  (`business_profiles.read`), `POST /api/admin/business-profile-applications/{id}/approve`
-  (`business_profiles.create`), `POST /api/admin/business-profile-applications/{id}/reject`
-  (`business_profiles.create`).
+  adlandırması" fərziyyəsi), **dəqiq status kodları (DÜZƏLİŞ, 2026-09-29 audit — əvvəlki
+  versiyada yalnız endpoint adı var idi, nəticə kodları yox idi):**
+  - `POST /api/store-applications` — body `{storeName: string, storeType: enum, voen?: string,
+    categoryIds?: number[], city?: string, address?: string, whatsapp?: string, logoUrl?: string,
+    coverPhotoUrl?: string, description?: string}`. **201** (body: `BusinessProfileApplicationResponse`
+    — `{id, status: "PENDING", storeName, storeType, createdAt}`) uğurda; **400** `VALIDATION_ERROR`
+    (sahə formatı səhvdirsə, bax aşağıdakı validasiya); **401** auth yoxdursa; **409**
+    `APPLICATION_ALREADY_PENDING` (eyni istifadəçinin artıq `PENDING` müraciəti varsa) və ya
+    **409** `USER_ALREADY_OWNS_PROFILE` (istifadəçi artıq bu `type`-da OWNER-dirsə).
+  - `GET /api/store-applications/me` — **200** (body: `BusinessProfileApplicationResponse` və ya
+    `null` — heç vaxt müraciət etməyibsə boş body, `200` qalır, admin panel-dəki "boş state"
+    pattern-i ilə eyni, 404 ATILMIR); **401** auth yoxdursa.
+- Admin endpoint-ləri (**paylaşılan adlandırma**), **dəqiq status kodları:**
+  - `GET /api/admin/business-profile-applications?type=STORE&status=&page=&size=` — **200**
+    (səhifələnmiş `BusinessProfileApplicationSummaryResponse[]`); **403** `business_profiles.read`
+    icazəsi yoxdursa.
+  - `POST /api/admin/business-profile-applications/{id}/approve` (`business_profiles.create`)
+    — **200** (`BusinessProfileResponse` — yeni yaradılan `business_profiles` sətri); **404**
+    `id` tapılmasa; **403** icazə yoxdursa; **409** `APPLICATION_NOT_PENDING` (artıq
+    APPROVED/REJECTED statusdadırsa — idempotent deyil, təkrar approve xəta atır).
+  - `POST /api/admin/business-profile-applications/{id}/reject` (`business_profiles.create`)
+    — body `{reason: string}` (min 10 simvol, `VALIDATION_ERROR` 400 əks halda) — **200**;
+    **404**; **403**; **409** `APPLICATION_NOT_PENDING`.
+  - **YENİ (2026-09-29 audit — əvvəlki versiyada bu endpoint-lər YOX idi, halbuki Task 1.5
+    `business_profiles.update`/`.delete` icazələrini seed edir, bu icazələrin istifadə
+    ediləcəyi heç bir endpoint yox idi — real "boş icazə" boşluğu):** admin status idarəetməsi
+    — `POST /api/admin/business-profiles/{id}/suspend` (`business_profiles.update`, body
+    `{reason: string}` min 10 simvol) → `status=SUSPENDED`, elanları axtarışdan gizlədir (bax
+    Task 1.11-ə əlavə edilmiş join-filter düzəlişi) amma DB-də saxlanılır, **200**/**404**/**403**/
+    **409** (`status` artıq `SUSPENDED`/`ARCHIVED`-dırsa); `POST /api/admin/business-profiles/{id}/reactivate`
+    (`business_profiles.update`) → `status=ACTIVE`, eyni kod dəsti; `POST /api/admin/business-profiles/{id}/archive`
+    (`business_profiles.delete` — bu, "delete" adlandırılsa da HƏMİŞƏ **soft-delete**dir, sətir
+    DB-dən silinmir, `status=ARCHIVED` olur — Faza 1-də HEÇ bir hard-delete endpoint-i YOXDUR,
+    çünki `part_listings`/`part_fitments` FK cascade-i geri dönməzdir və bu, "asan səhv" riski
+    yaradar) → eyni kod dəsti, əlavə olaraq bütün bu mağazanın `ACTIVE` `part_listings`-lərini
+    `ARCHIVED`-a keçirir (bulk UPDATE, eyni tranzaksiyada — arxivlənmiş mağazanın "asılı" aktiv
+    elanı qalmır).
 - Validasiya: `storeName` 2–200 simvol, `storeType` enum-dan (məcburi — tək seçimli düymə,
   sürtünmə yaratmır), `applicantName`/`phone` hesabdan avtomatik (istifadəçi əl ilə
   doldurmur), `voen` optional 10 rəqəm, `description` maks 500, `categoryIds` **optional**
   (bax "Qeydiyyat üçün məcburi sahələr" fərziyyəsi — əvvəlki versiyada minimum 1 tələb
   olunurdu, indi tamamilə optional).
 Test: `BusinessProfileApplicationServiceTest` (submit/approve/reject/dublikat rədd/limit
-rədd, `type=STORE` filtri), `StoreApplicationControllerTest` (MockMvc, hər endpoint üçün
-200/400/403/409 halları), `AdminBusinessProfileApplicationControllerTest` (icazəsiz admin
-→ 403, `type` filtrinin düzgün işləməsi).
+rədd, `type=STORE` filtri, təkrar approve 409), `StoreApplicationControllerTest` (MockMvc, hər
+endpoint üçün 200/400/401/403/409 halları), `AdminBusinessProfileApplicationControllerTest`
+(icazəsiz admin → 403, `type` filtrinin düzgün işləməsi), `AdminBusinessProfileStatusControllerTest`
+(suspend/reactivate/archive → 200/404/403/409, archive-in `part_listings`-i kaskad
+arxivləşdirdiyinin təsdiqi, suspend-in axtarışdan gizlətdiyinin inteqrasiya testi).
 
 **Task 1.8 — `PartCategory` idarəetmə + ictimai oxu**
 Məqsəd: kateqoriya CRUD-u (admin) və ictimai ağac oxuma (public/mobile üçün).
@@ -380,40 +444,71 @@ Qəbul meyarları:
 - Yeni fayl `com.cars.media.PartListingMediaLimits` (mövcud `ListingMediaLimits.java`-nın
   **kopyası deyil, tamamilə ayrı sinif**): `MIN_IMAGES=1`, `MAX_IMAGES=8`, `MAX_VIDEOS=0`,
   `MAX_IMAGE_BYTES=8*1024*1024`, `MIN_IMAGE_EDGE_PX=480`, `MAX_IMAGE_EDGE_PX=10_000`.
-- Mövcud media upload/validasiya axınının (`MediaImageQualityProbe` və s.) bu limitlərlə
-  parametrləşdirilə bilən şəkildə çağırılması — **mövcud avtomobil elanı kod yolu
-  dəyişdirilmədən**, yeni bir overload/strategy əlavə olunur.
+- **Qəbul edilən format (DÜZƏLİŞ, 2026-09-29 audit — əvvəlki versiyada göstərilməmişdi):**
+  `ListingMediaLimits` ilə **eyni** 3 format, dəyişməz — `image/jpeg`, `image/png`, `image/webp`
+  (mövcud `com.cars.media.MediaMagicBytes` ilə magic-byte sniffing, uzantıya etibar edilmir,
+  eyni mexanizm hissə fotosuna da tətbiq olunur — ayrıca format siyahısı icad edilmir, çünki
+  bu, fayl-təhlükəsizliyi qatıdır, domen-spesifik deyil).
+- Mövcud media upload/validasiya axınının (`MediaImageQualityProbe`, `MediaImageProbe`,
+  `MediaMagicBytes` və s.) bu limitlərlə parametrləşdirilə bilən şəkildə çağırılması —
+  **mövcud avtomobil elanı kod yolu dəyişdirilmədən**, yeni bir overload/strategy əlavə
+  olunur (konkret imza: `MediaImageQualityProbe.validate(MultipartFile file, MediaLimitsProfile limits)`
+  kimi bir `MediaLimitsProfile` interfeys/record-u — `ListingMediaLimits`-in statik sahələrini
+  və `PartListingMediaLimits`-in statik sahələrini eyni şəkildə təmsil edir, mövcud çağırış
+  yerləri `MediaLimitsProfile.LISTING` defolt dəyərini alır, dəyişməz qalır).
+- Validasiya xəta kodları (mövcud `ErrorCode` konvensiyasına uyğun, elan validasiyası ilə eyni
+  HTTP 400 şablonu): `PART_LISTING_PHOTO_REQUIRED` (0 şəkil), `PART_LISTING_TOO_MANY_PHOTOS`
+  (9+ şəkil), `PART_LISTING_PHOTO_TOO_SMALL` (kənar < 480px), `PART_LISTING_PHOTO_TOO_LARGE_FILE`
+  (> 8MB), `PART_LISTING_PHOTO_UNSUPPORTED_FORMAT` (JPEG/PNG/WebP xaricində).
 Test: `PartListingMediaLimitsTest` (sərhəd dəyərləri: 0 şəkil rədd, 9-cu şəkil rədd, 479px
-kənar rədd), mövcud `ListingMediaLimits`-in TEST NƏTİCƏLƏRİNİN dəyişmədiyini təsdiqləyən
-reqressiya testi (bu sinfin toxunulmadığını sübut etmək üçün).
+kənar rədd, 480px kənar qəbul, dəstəklənməyən format (məs. GIF/SVG) rədd), mövcud
+`ListingMediaLimits`-in TEST NƏTİCƏLƏRİNİN dəyişmədiyini təsdiqləyən reqressiya testi (bu
+sinfin toxunulmadığını sübut etmək üçün).
 
 **Task 1.11 — İctimai axtarış/filter endpoint-i**
 Məqsəd: kateqoriya + marka/model/il + OEM nömrəsi ilə kaskad axtarış.
 Stack: Backend.
 Qəbul meyarları:
 - `GET /api/part-listings/search?categoryId=&make=&model=&generationId=&year=&oemNumber=&storeId=&page=&size=`
-  — yalnız `status=ACTIVE` elanlar, `PartFitment` join-u ilə marka/model/il filteri
+  — yalnız `part_listings.status='ACTIVE'` **VƏ `business_profiles.status='ACTIVE'`** (join
+  filteri — **DÜZƏLİŞ, 2026-09-29 audit**: əvvəlki versiyada yalnız `part_listings.status`
+  yoxlanılırdı, bu, `business_profiles.status` `SUSPENDED`/`ARCHIVED`-a keçəndə (bax aşağıdakı
+  Task 1.15-ə əlavə) həmin mağazanın elanlarının axtarışda görünməyə davam etməsi kimi
+  correctness bug-ı yaradardı) elanlar, `PartFitment` join-u ilə marka/model/il filteri
   (`year BETWEEN year_from AND year_to` VƏ YA `fitment_universal=true`) — fitment sətri
   olmayan, `fitmentUniversal=false` elanlar marka/model filteri veriləndə nəticədən çıxır,
   amma marka/model filteri VERİLMƏYƏNDƏ (yalnız kateqoriya/OEM axtarışı) görünməyə davam
-  edir.
+  edir. `page` defolt `0`, `size` defolt `24`, maks `size=100` (100-dən böyük sorğu 400
+  `INVALID_PAGE_SIZE` qaytarır — mövcud `Car` axtarışı ilə eyni səhifələmə konvensiyası).
+  Sıralama defolt `bumped_at DESC NULLS LAST, created_at DESC` (mövcud `Car` axtarışının
+  "bump" sıralama konvensiyası ilə eyni).
 - Cavab: səhifələnmiş `PartListingSummaryResponse[]` (id, title, price, currency, photos[0],
-  storeId, storeName, storeSlug, condition, city).
+  storeId, storeName, storeSlug, condition, city) `Page<T>` zərfində (`content`, `totalElements`,
+  `totalPages`, `number`, `size` — Spring `Page` defolt JSON serializasiyası, mövcud `Car`
+  siyahı endpoint-ləri ilə eyni format).
 - `GET /api/part-listings/{id}` — tam detal (`PartListingDetailResponse`: bütün sahələr +
-  `fitments[]` + mağaza kartı sahələri).
+  `fitments[]` + mağaza kartı sahələri). `status != ACTIVE` olan elana anonim/başqa istifadəçi
+  müraciət etsə **404** `PART_LISTING_NOT_FOUND` (403 yox — mövcud "gizli elan → 404" konvensiyası,
+  elanın mövcudluğunu sızdırmır); elanın öz OWNER/MANAGER/STAFF-ı isə statusundan asılı olmayaraq
+  görə bilir (`Authorization` başlığı ilə, `BusinessProfileOwnershipService` yoxlaması) — bu, öz
+  `PENDING_REVIEW`/`REJECTED` elanını dashboard-da önizləmək üçün lazımdır.
 Test: `PartListingSearchServiceTest` (hər filter kombinasiyası, boş nəticə, səhifələmə,
-fitment-siz elanın marka/model filterinə düşməməsi amma kateqoriya axtarışında görünməsi),
-`PartListingControllerTest` (public görünürlük — `PENDING_REVIEW` elan axtarışda
-görünməməli).
+fitment-siz elanın marka/model filterinə düşməməsi amma kateqoriya axtarışında görünməsi,
+`SUSPENDED`/`ARCHIVED` mağazanın elanlarının axtarışdan tamamilə çıxması), `PartListingControllerTest`
+(public görünürlük — `PENDING_REVIEW` elan axtarışda görünməməli, öz sahibinə 200 amma kənar
+istifadəçiyə 404 qaytarması).
 
 **Task 1.12 — Admin moderasiya endpoint-ləri**
 Məqsəd: hissə elanı moderasiya növbəsi backend-i.
 Stack: Backend.
 Qəbul meyarları:
 - `GET /api/admin/part-listings?status=PENDING_REVIEW` (`part_listings.read`).
-- `POST /api/admin/part-listings/{id}/approve` (`part_listings.moderate`) → `status=ACTIVE`.
+- `POST /api/admin/part-listings/{id}/approve` (`part_listings.moderate`) → `status=ACTIVE`,
+  `partListingApproved(userId, partListingId, title, storeId)` bildirişi elanı yaradan
+  istifadəçiyə (bax Task 1.24).
 - `POST /api/admin/part-listings/{id}/reject` (`part_listings.moderate`, səbəb məcburi
-  min 10 simvol) → `status=REJECTED`, `partListingRejected` bildirişi satıcıya.
+  min 10 simvol) → `status=REJECTED`, `partListingRejected(userId, partListingId, title, storeId, reason)`
+  bildirişi elanı yaradan istifadəçiyə (`created_by_user_id`, bax Task 1.24-ün dəqiq imzası).
 - `POST /api/admin/part-listings/bulk-archive` (id massivi) — toplu arxivləşdirmə (mənbə
   sənəd §5 cədvəlindəki "toplu arxivləşdir/sil" tələbi).
 Test: `AdminPartListingControllerTest` (icazə matrisi, toplu əməliyyat sərhədləri).
@@ -464,12 +559,29 @@ məxsus ayrı cədvəl YARADILMIR.**
 Stack: Admin.
 Qəbul meyarları: `apps/admin/src/modules/businessProfiles/views/BusinessProfilesView.tsx` —
 üst tab-lar (yenə Mağaza aktiv, digərləri Tezliklə), cədvəl (ad, tip-spesifik sütun (Store
-üçün `storeType`), şəhər, status, əməliyyat sayı), axtarış (ad üzrə), status/tip filteri,
-sətir kliki → redaktə modalı (ad, təsvir, əlaqə sahələri, `verified` bayrağı admin tərəfindən
-manual təyin edilə bilən sadə checkbox — Faza 3-də bunun üzərinə "Etibarlı" ictimai nişanının
-render-i əlavə olunur, bax Faza 3 Task 3.4, backend-dəki `boolean` sahə DƏYİŞMİR). Route
-`/business-profiles`.
-Test: `BusinessProfilesView.test.tsx`.
+üçün `storeType`), şəhər, status badge (`ACTIVE`=yaşıl, `SUSPENDED`=narıncı, `ARCHIVED`=boz),
+əməliyyat sayı), axtarış (ad üzrə, debounce 300ms), filtrlər: status (Hamısı/Aktiv/Dayandırılmış/
+Arxivlənmiş) + şəhər (mövcud şəhər siyahısından select) + `storeType` (5 seçim), sıralama
+(ad A-Z/Z-A, yaradılma tarixi yeni-köhnə/köhnə-yeni — mövcud `DealersView.tsx` sıralama
+kontrolları ilə eyni), sətir kliki → redaktə modalı (ad, təsvir, əlaqə sahələri, `verified`
+bayrağı admin tərəfindən manual təyin edilə bilən sadə checkbox — Faza 3-də bunun üzərinə
+"Etibarlı" ictimai nişanının render-i əlavə olunur, bax Faza 3 Task 3.4, backend-dəki `boolean`
+sahə DƏYİŞMİR). **YENİ (2026-09-29 audit):** cədvəl sətirində əməliyyat menyusu (üç nöqtə) —
+"Dayandır" (`SUSPENDED`, səbəb modalı, Task 1.7-nin `POST .../suspend` endpoint-i), "Aktivləşdir"
+(`ACTIVE`, yalnız `SUSPENDED` statusda görünür), "Arxivləşdir" (`ARCHIVED`, təsdiq dialoqu:
+"Bu mağazanın bütün aktiv elanları arxivlənəcək, əminsiniz?", `POST .../archive`) — toplu
+(bulk) əməliyyat bu cədvəldə YOXDUR (mağaza sayı çox olmayacağı üçün sətir-səviyyəli əməliyyat
+kifayətdir, `PartListingModerationView`-dan (Task 1.16) fərqli olaraq). Route `/business-profiles`.
+**UI state-lər (bütün admin ekranlarına ümumi tətbiq olunan qayda, DÜZƏLİŞ 2026-09-29 audit —
+əvvəlki versiyada heç bir Admin task-da açıq yazılmamışdı):** loading = skeleton cədvəl sətirləri
+(mövcud `DealersView.tsx` skeleton pattern-i); empty = "Hələ heç bir mağaza yoxdur" mətni +
+mövcud `EmptyState` komponenti (filtr aktivdirsə "Bu filtrə uyğun mağaza tapılmadı" + "Filtri
+sıfırla" düyməsi); error = mövcud admin `ErrorBanner`/toast pattern-i, "Yenidən yüklə" düyməsi
+ilə. **Bu UI-state qaydası aşağıdakı bütün admin tapşırıqlarına (1.14, 1.16, 1.17, 2.4) da eyni
+şəkildə tətbiq olunur — hər birinin öz test faylında ayrıca test case kimi yoxlanılmalıdır,
+bir daha təkrarlanmır.**
+Test: `BusinessProfilesView.test.tsx` (cədvəl render, axtarış/filtr/sıralama, redaktə modalı,
+suspend/reactivate/archive axını + təsdiq dialoqu, loading/empty/error state-lər).
 
 **Task 1.16 — Hissə elanı moderasiya növbəsi**
 Məqsəd: `PENDING_REVIEW` elanların admin baxışı. (Bu ekran paylaşılmır — `PartListing`
@@ -548,9 +660,19 @@ içində, `businessProfileId`-lə URL-scoped, account-architecture §3.2 mexaniz
   (redaktə/arxivləşdir/bitib elan et).
 - Yaratma/redaktə formu: kateqoriya seçimi (Task 1.8 endpoint-i), başlıq, qiymət — **məcburi
   3 sahə + min 1 foto**; təsvir, vəziyyət (Yeni/İşlənmiş/Bərpa edilmiş, defolt Yeni), say
-  (defolt 1), OEM nömrəsi, fitment əlavəetmə (marka→model→nəsil→il kaskadı,
-  `VehicleCatalogService`-in mövcud frontend inteqrasiyası, `VehiclePickerSuggestions`
-  komponentindən təkrar istifadə) VƏ YA "universal hissə" checkbox-u — **hamısı optional**,
+  (defolt 1), OEM nömrəsi, fitment əlavəetmə **(DÜZƏLDİLDİ, 2026-09-29 audit — əvvəlki versiyada
+  istinad edilən `VehiclePickerSuggestions` komponenti kodda MÖVCUD DEYİL; real presedent
+  `apps/public/src/modules/dashboard/components/create-listing/Step2Specs.tsx` +
+  `useVehicleCascadeProfile.ts` hook-udur, `vehicleCatalogApi.makes()/models(makeId)` və
+  `modelProfile(makeId, modelId, {...})` çağırışları ilə nəsil siyahısını doldurur)**: yeni
+  `FitmentEntryForm.tsx` komponenti bu hook-un marka→model→nəsil kaskad məntiqini təkrarlayır,
+  fərqlə ki, `Step2Specs` TƏK il seçir (nöqtə), fitment isə il ARALIĞI seçir (`year_from`/`year_to`
+  iki rəqəm inputu, `year_to >= year_from` frontend validasiyası). "+ Uyğun maşın əlavə et"
+  düyməsi hər klikdə bir fitment sətri (marka+model+nəsil(optional)+il aralığı) siyahıya əlavə
+  edir (silinə bilər), sıfır sətir buraxıla bilər (optional) VƏ YA "universal hissə" checkbox-u
+  seçilə bilər — checkbox seçiləndə fitment sətirləri bölməsi vizual deaktiv olur (qarşılıqlı-inhisar,
+  ikisi eyni anda mənasızdır; backend `fitmentUniversal=true` gələndə göndərilən `fitments[]`-i
+  sadəcə iqnor edir, xəta atmır) — **hamısı optional**,
   forma vizual olaraq "Əsas məlumatlar" (məcburi 3+foto) və "Əlavə məlumatlar" (optional,
   collapse/accordion arxasında, defolt bağlı) bölmələrinə ayrılır ki, sürtünmə hiss
   olunmasın.
@@ -577,8 +699,9 @@ Qəbul meyarları:
 - `apps/public/src/modules/stores/views/StoresListView.tsx` (route `/magazalar`) —
   `DealersListView.tsx` klonu: mağaza kartları (`StoreCard.tsx`, `DealerCard.tsx` pattern-i
   — loqo/fallback baş hərf, ad, şəhər, tip badge, `verified` nişanı varsa), şəhər/tip/kateqoriya
-  filteri, səhifələmə. SEO: `generateMetadata`, sitemap-ə daxil edilmə
-  (`apps/public/src/app/sitemaps/`-ə `stores.xml` əlavəsi — `user-seo-priority` qaydası).
+  filteri, səhifələmə. Boş nəticə: mövcud `EmptyState` komponenti ("Bu filtrə uyğun mağaza
+  tapılmadı" + "Filtri sıfırla"); loading: mövcud kart-skeleton grid pattern-i (`CarCard`
+  siyahısının loading state-i ilə eyni); server xətası: mövcud `ErrorState`/retry pattern-i.
 - `apps/public/src/modules/stores/views/StoreDetailView.tsx` (route `/magazalar/[slug]`) —
   `DealerDetailView.tsx`-in **eyni struktur/layout/komponent iyerarxiyası** ilə klonu:
   mağaza header (loqo, cover slider — `DealerCoverSlider.tsx` təkrar istifadə oluna bilər),
@@ -587,9 +710,59 @@ Qəbul meyarları:
   versiyası — `StorePartListingGrid.tsx`, amma layout/kart ölçüsü/boşluqlar eynidir),
   kateqoriya daxili filter. Bir alıcı Avtosalon səhifəsindən mağaza səhifəsinə keçəndə
   naviqasiya/tanışlıq hissi eyni olmalıdır — fərq yalnız göstərilən elanın tipidir (Car
-  vs PartListing).
-Test: `StoresListView.test.tsx`, `StoreDetailView.test.tsx`, mövcud sitemap testlərinə
-`stores.xml` case-i.
+  vs PartListing). Elanı olmayan mağaza: boş grid + "Bu mağazada hələ aktiv elan yoxdur"
+  (`EmptyState`, xəta deyil); mövcud olmayan/`ARCHIVED` slug: **404** səhifəsi
+  (`robots: {index: false}`, `DealerDetailView`-in eyni "not found" davranışı, bax §2/Task 1.11-in
+  `generateMetadata`-dakı `noResults` presedenti).
+- **SEO — konkret kontrakt (DÜZƏLİŞ, 2026-09-29 audit: əvvəlki versiyada yalnız "`generateMetadata`,
+  sitemap-ə daxil edilmə" prosa cümləsi var idi, `docs/SEO_TODO.md`-nin "artıq peşəkar
+  səviyyədədir" siyahısındakı konkret standart (canonical, hreflang, JSON-LD: `Car`+`Offer`,
+  `BreadcrumbList`, `Organization`, `WebSite`, `ItemList`, `CollectionPage`) YENİ səhifələrə
+  tətbiq edilməmişdi — indi mövcud `packages/shared/src/seo/metadata.ts`/`structured-data.ts`
+  presedentinə uyğun dəqiqləşdirilir):**
+  - `packages/shared/src/seo/metadata.ts`-ə **2 yeni funksiya** (`buildCarPageMeta`/
+    `buildDealerPageMeta`-nın **eyni** `PageMeta` interfeysini qaytarır, `toNextMetadata`-ya
+    ötürülür):
+    - `buildStorePageMeta(store: StorePublic, locale)`: `title = "${store.name} — ${store.city ?? 'Azərbaycan'}"`
+      (`buildDealerPageMeta`-nın hərfi eyni şablonu), `description = store.description?.slice(0,155)
+      ?? "${store.name} · ${store.activePartListingCount} elan · ${store.city ?? 'Azərbaycan'}"`,
+      `canonical = /magazalar/${store.slug}`, `ogImage = store.logoUrl` (400×400, `buildDealerPageMeta`
+      ilə eyni).
+    - `buildPartListingPageMeta(listing: PartListingDetail, locale)`: `title = "${listing.title} — ${formatPrice(listing.price, listing.priceCurrency)}"`
+      (`buildCarPageMeta` şablonu), `description = listing.description?.slice(0,155) ??
+      "${listing.title} · ${conditionLabel(listing.condition)} · ${listing.storeName} · ${listing.city ?? 'Azərbaycan'}"`,
+      `canonical = /magazalar/${listing.storeSlug}/hisseler/${listing.id}`, `ogImage = listing.photos[0]`
+      (1200×630, `buildCarPageMeta` ilə eyni).
+    - `/magazalar` (siyahı) və `/hisseler` (axtarış) səhifələri üçün ayrıca funksiya YOXDUR —
+      mövcud `buildHubPageMeta` birbaşa yenidən istifadə olunur (hub səhifəsi pattern-i, mövcud
+      `/avtosalonlar` siyahı səhifəsi ilə eyni).
+  - `packages/shared/src/seo/structured-data.ts`-ə **2 yeni funksiya**:
+    - `storeSchema(store)`: schema.org **`AutoPartsStore`** tipi (`dealerSchema`-nın `AutoDealer`
+      tipinin hissə-mağazası analoqu — schema.org-un öz taksonomiyasında mövcud tip), `name`,
+      `address` (`PostalAddress`), `telephone`, `image` (loqo) sahələri `dealerSchema` ilə eyni
+      struktur.
+    - `partListingSchema(listing)`: schema.org **`Product`** + **`Offer`** tipi (`carListingSchema`-nın
+      `Car`+`Offer` cütünün analoqu, `Car` YOX — hissə avtomobil deyil, fiziki məhsuldur):
+      `name`, `image`, `brand` (`Part.brand` varsa), `offers: {'@type': 'Offer', price, priceCurrency,
+      availability: listing.quantityAvailable > 0 ? 'InStock' : 'OutOfStock', seller: {'@type':
+      'AutoPartsStore', name: listing.storeName}}`.
+    - Hər iki detal səhifəsində mövcud `breadcrumbSchema` (Ana səhifə → Mağazalar → [Mağaza adı]
+      → [Elan başlığı]) və `organizationSchema`/`websiteSchema` (layout-da bir dəfə, mövcud
+      pattern) tətbiq olunur.
+    - `/magazalar` (siyahı) səhifəsi mövcud `collectionPageSchema(name, path, description)` +
+      mağaza siyahısı üçün `ItemList` (mövcud `carItemListSchema`-nın analoji funksiyası,
+      `storeItemListSchema`) istifadə edir.
+  - Sitemap: `apps/public/src/app/sitemaps/`-ə **2 yeni şərd** — `stores.xml` (bütün `ACTIVE`
+    mağazalar, mövcud `pages.xml`/`hubs.xml` formatı) və `part-listings/` altında elan-şərdləri
+    (mövcud `listings/0` şərd pattern-inin analoqu, `ACTIVE` `PartListing`-lər, hər birinin əsas
+    fotosu ilə, 3 dildə) — `sitemap.xml` index-ə əlavə olunur.
+  - `robots.txt`: dəyişiklik tələb olunmur (mövcud `Allow: /` qaydası yeni path-ları da əhatə
+    edir), amma `PENDING_REVIEW`/`REJECTED`/`ARCHIVED` statuslu part-listing detal səhifələri
+    `generateMetadata`-da `robots: {index: false, follow: false}` qaytarmalıdır (mövcud
+    `CarDetailPage`-in eyni davranışı).
+Test: `StoresListView.test.tsx`, `StoreDetailView.test.tsx` (boş state, 404 state), mövcud
+sitemap testlərinə `stores.xml` + part-listing şərd case-i, `buildStorePageMeta`/
+`storeSchema` unit testləri (`buildDealerPageMeta.test.ts` strukturuna paralel).
 
 **Task 1.22 — Hissə elanı detal səhifəsi + axtarış/filter UI (avtomobil elanı kart/detal
 ailəsinin təkrar istifadəsi)**
@@ -612,11 +785,17 @@ Qəbul meyarları:
   üzərində qurulur, parts-a xas sahələr (OEM nömrəsi, vəziyyət, uyğun maşınlar siyahısı:
   "Toyota Camry 2015–2018") əlavə edilir, mağaza mini-kart (linklə `/magazalar/[slug]`-a).
   Call/WhatsApp düymələri mövcud `Car` elanı ilə eyni əlaqə pattern-i (`chat revival`
-  deferred qaydasına görə on-platform mesajlaşma YOX).
+  deferred qaydasına görə on-platform mesajlaşma YOX). **SEO:** `generateMetadata` →
+  `buildPartListingPageMeta` (Task 1.21-də təsvir olunub) + `partListingSchema`/
+  `breadcrumbSchema` JSON-LD. Mövcud olmayan/`status != ACTIVE` (kənar istifadəçiyə) elan
+  → **404** (`robots: {index:false}`, Task 1.11-in eyni 404 davranışı).
 - Axtarış/filter: `apps/public/src/modules/parts/views/PartsSearchView.tsx`
   (route `/hisseler` və ya mövcud `/search`-ə inteqrasiya) — kateqoriya ağacı (sol panel/
-  accordion), marka→model→nəsil→il kaskad seçici (`VehiclePickerSuggestions` təkrar
-  istifadəsi), OEM nömrəsi mətn axtarışı, nəticə grid-i `PartListingCard.tsx`-dən istifadə
+  accordion), marka→model→nəsil→il kaskad seçici (**DÜZƏLDİLDİ, 2026-09-29 audit** — Task 1.20-də
+  təsvir olunan `Step2Specs.tsx`/`useVehicleCascadeProfile` əsaslı seçicinin AXTARIŞ-rejimli
+  versiyası: fərq ondadır ki, burada seçim TƏK maşın deyil, filter kriteriyasıdır — `year`
+  seçiləndə backend `PartFitment.year_from <= year <= year_to` filterini tətbiq edir, bax Task
+  1.11), OEM nömrəsi mətn axtarışı, nəticə grid-i `PartListingCard.tsx`-dən istifadə
   edir (mövcud avtomobil axtarışı nəticə grid-i ilə eyni responsive breakpoint-lər).
 Test: `PartListingDetailView.test.tsx`, `PartsSearchView.test.tsx` (filter kombinasiyaları,
 boş nəticə empty-state, `EmptyState` komponenti təkrar istifadəsi), `PartListingCard.test.tsx`.
@@ -655,27 +834,60 @@ Test: `test/features/store/` altında widget testləri (`dealer_directory_screen
 **Task 1.24 — Bildiriş şablonları**
 Məqsəd: yeni axının bildirişlərini mövcud `NotificationService` pattern-inə uyğun əlavə etmək.
 Stack: Backend.
-Qəbul meyarları: `storeApplicationApproved`, `storeApplicationRejected`,
-`partListingApproved`, `partListingRejected` bildiriş metodları — hardcoded AZ mətn
-(`notification-i18n-deferred` qaydasına uyğun, i18n refaktoru edilmir), mövcud
-`importerApplicationApproved` və s. metodların yanına əlavə olunur, eyni imza forması
-(`notify(userId, type, payload)`). Metod adları "store" prefiksini saxlayır (yuxarıdakı
-"Public/mobil API adlandırması" prinsipi bildirişlərə də tətbiq olunur — istifadəçi-üzü
-mətndə "biznes profili" görünməməlidir).
-Test: `NotificationServiceTest`-ə yeni metodlar üçün case-lər (mətn məzmunu, hədəf
-istifadəçi düzgünlüyü).
+Qəbul meyarları — **DÜZƏLDİLDİ (2026-09-29 audit): əvvəlki versiyada iddia edilən
+`notify(userId, type, payload)` ümumi imzası kodda MÖVCUD DEYİL, real konvensiya faydalanıcı-spesifik
+"convenience method" + ortaq `send(...)` çağırışıdır (bax `com.cars.notification.NotificationService`,
+məs. `businessApplicationApproved`/`dealerVerified`), aşağıda dəqiq imzalarla düzəldilib:**
+- `com.cars.notification.NotificationCategory` enum-una 4 yeni sabit əlavə olunur (sadə Java enum
+  dəyəri, `@Enumerated(EnumType.STRING)` ilə saxlanıldığı üçün **heç bir Flyway miqrasiyası tələb
+  etmir**): `STORE_APPLICATION_APPROVED`, `STORE_APPLICATION_REJECTED`, `PART_LISTING_APPROVED`,
+  `PART_LISTING_REJECTED`.
+- `NotificationService`-ə 4 yeni convenience metod (mövcud `businessApplicationApproved`/
+  `businessApplicationRejected` metodlarının forması ilə **eyni**, ortaq `send(Long userId,
+  NotificationType type, NotificationCategory category, String title, String message, String link,
+  Map<String,Object> metadata)`-i çağırır):
+  - `public void storeApplicationApproved(Long userId, String storeName)` — `NotificationType.SUCCESS`,
+    `NotificationCategory.STORE_APPLICATION_APPROVED`, title `"Mağaza müraciətiniz təsdiqləndi"`,
+    message `"\"" + storeName + "\" mağazası təsdiqləndi. İdarəetmə panelindən elan əlavə edə
+    bilərsiniz."`, link `"/dashboard/store"` (dashboard-un öz redirect məntiqi `businessProfileId`-ni
+    həll edir — bax Task 1.18), metadata `Map.of("storeName", storeName)`.
+  - `public void storeApplicationRejected(Long userId, String storeName, String reason)` —
+    `NotificationType.ERROR`, `NotificationCategory.STORE_APPLICATION_REJECTED`, title
+    `"Mağaza müraciətiniz imtina edildi"`, message `"\"" + storeName + "\" müraciəti təsdiqlənmədi.
+    Səbəb: " + reason`, link `"/magazalar/muraciet"`, metadata `Map.of("storeName", storeName,
+    "reason", reason)`.
+  - `public void partListingApproved(Long userId, Long partListingId, String listingTitle, Long storeId)`
+    — `NotificationType.SUCCESS`, `NotificationCategory.PART_LISTING_APPROVED`, title
+    `"Elanınız təsdiqləndi"`, message `"\"" + listingTitle + "\" elanı aktiv oldu."`, link
+    `"/dashboard/store/" + storeId + "/part-listings"`, metadata `Map.of("partListingId", partListingId)`.
+  - `public void partListingRejected(Long userId, Long partListingId, String listingTitle, Long storeId, String reason)`
+    — `NotificationType.ERROR`, `NotificationCategory.PART_LISTING_REJECTED`, title
+    `"Elanınız imtina edildi"`, message `"\"" + listingTitle + "\" yoxlamadan keçmədi. Səbəb: " + reason`,
+    link `"/dashboard/store/" + storeId + "/part-listings"`, metadata
+    `Map.of("partListingId", partListingId, "reason", reason)`.
+- Bütün mətn hardcoded AZ (`notification-i18n-deferred` qaydasına uyğun, i18n refaktoru edilmir).
+  Metod adları "store"/"partListing" prefiksini saxlayır (yuxarıdakı "Public/mobil API
+  adlandırması" prinsipi bildirişlərə də tətbiq olunur — istifadəçi-üzü mətndə "biznes profili"
+  görünməməlidir).
+- RFQ bildirişi (`partRequestReceived` — mənbə sənəd §3.2-də qeyd olunub) bu tapşırığın
+  əhatəsində DEYİL, Faza 2 Task 2.2-də (`NotificationTargetResolver` ilə birlikdə) əlavə olunur
+  — mənbə sənədin §3.2-dəki siyahı bunu Faza 1-ə aid göstərir, bu, həmin sənədin özündə
+  düzəldilməli olan kiçik uyğunsuzluqdur (bax bu sənədin sonundakı "mənbə sənədə düzəliş" qeydi).
+Test: `NotificationServiceTest`-ə yeni 4 metod üçün case-lər (title/message mətn məzmununun dəqiq
+uyğunluğu, `link` sahəsinin düzgünlüyü, hədəf istifadəçi ID-sinin düzgünlüyü, `metadata` map
+məzmunu) — mövcud `businessApplicationApproved`/`dealerVerified` testlərinin strukturuna paralel.
 
 ---
 
 ## Faza 2 — RFQ, rol-əsaslı dəvət və owner-un proses izləmə görünüşü
 
 **Task 2.1 — `PartRequest`, `PartRequestOffer` miqrasiyaları**
-Stack: Backend (Flyway). `V101__spare_parts_part_requests.sql`: `part_requests` —
+Stack: Backend (Flyway). `V103__spare_parts_part_requests.sql`: `part_requests` —
 `id`, `buyer_user_id FK`, `category_id FK NULL`, `make/model/generation_id/year NULL`,
 `oem_number VARCHAR(80) NULL`, `description VARCHAR(1000) NOT NULL`,
 `city VARCHAR(120) NULL` (§7.6 defoltu üçün — hədəfləmə sahəsi),
 `status VARCHAR(20) DEFAULT 'OPEN'` (`OPEN|MATCHED|CLOSED`), `created_at`, `updated_at`.
-`V102__spare_parts_part_request_offers.sql`: `part_request_offers` — `id`,
+`V104__spare_parts_part_request_offers.sql`: `part_request_offers` — `id`,
 `part_request_id FK`, `business_profile_id FK` (**`store_id`-dən dəyişdirilib**),
 `part_listing_id FK NULL`, `price NUMERIC(12,2) NULL`,
 `message VARCHAR(1000)`, `created_at`. Unique `(part_request_id, business_profile_id)`.
@@ -710,18 +922,50 @@ ilk istehlakçısıdır). İcazə matrisi konkret:
 | Mağazanı silə/arxivləşdirə bilər | ✅ | ❌ | ❌ |
 | Owner-un proses izləmə görünüşünə (Task 2.9) giriş | ✅ | ❌ | ❌ |
 
+**Kənar hallar (DÜZƏLİŞ, 2026-09-29 audit — əvvəlki versiyada bu 5 sual cavabsız idi, audit
+bunları "implementer stops and guesses" siyahısında tapdı):**
+1. **OWNER özünü silə bilərmi?** **Xeyr.** `revoke` endpoint-i `operatorId == requesterId AND
+   role == OWNER` olduqda **409** `CANNOT_REMOVE_SELF_AS_OWNER` qaytarır (kod-səviyyəli, cədvəl
+   sətrinə əlavə edilmir — sadəcə bu 1 kombinasiya bloklanır). Səbəb: OWNER-siz mağaza (orphan)
+   yaranmasının qarşısını alır. **Mülkiyyət transferi (bir MANAGER-i yeni OWNER etmək)
+   Faza 1/2-də YOXDUR** — bu, Faza 3-ə saxlanılan ayrı, kiçik bir tapşırıqdır (bloklamır, çünki
+   Faza 1/2-nin heç bir tələbi buna asılı deyil); əgər sahib mağazasını tərk etmək istəsə, hazırkı
+   yol admin-ə müraciətdir (mövcud dəstək kanalı, yeni funksiya tələb etmir).
+2. **Sıfır operatorlu mağaza mümkündürmü?** Yuxarıdakı qayda sayəsində **Faza 1/2-də yox** —
+   yeganə yol OWNER-in hesabının silinməsi/deaktiv edilməsidir, bu da mövcud `User` silmə axınının
+   məhdudiyyətindədir (`Dealer`-in də eyni açıq məhdudiyyəti var — paritet, yeni risk deyil, bu
+   sənədin əhatəsində düzəldilmir).
+3. **MANAGER başqa MANAGER dəvət edə bilərmi?** **Xeyr** — matrisin "Yeni operator dəvət et"
+   sətri yalnız OWNER-ə ✅ verir, rol fərqi olmadan (MANAGER dəvət etmək istəsə də 403).
+4. **Eyni telefon nömrəsi artıq operatordursa (ACTIVE və ya INVITED) yenidən dəvət edilsə?**
+   `invite()` **409** `OPERATOR_ALREADY_EXISTS` qaytarır (unique `(business_profile_id, user_id)`
+   DB constraint-i bunu təsdiqləyir) — istisna: əvvəlki dəvət `REVOKED` statusdaydısa, yeni dəvət
+   **icazəlidir** (yeni sətir yaradılmır, mövcud sətir `status=INVITED`, yeni `invite_token`/
+   `invited_at`/`invite_expires_at` ilə **yenilənir** — "revoke edilmiş adamı yenidən dəvət et"
+   ssenarisi).
+5. **Vaxtı keçmiş dəvət qəbul edilsə nə baş verir?** `accept()` **410** `INVITE_EXPIRED`
+   qaytarır (üzv statusu `INVITED` olaraq qalır, sətir silinmir) — OWNER dashboard-dan "yenidən
+   dəvət et" düyməsi ilə eyni telefon nömrəsinə yeni token göndərə bilər (yuxarıdakı 4-cü
+   qaydanın eyni "revoke edilmiş kimi yenilə" yolu istifadə olunur).
+
 Telefon nömrəsi ilə istifadəçi axtarışı (mövcud OTP/auth axtarışı ilə eyni, dəvət **OTP-only
 auth-a uyğun**, ayrıca parol axını yoxdur), tapılmasa "istifadəçi qeydiyyatdan keçməyib"
-xətası (mobil/web-də uyğun mesaj). Token-əsaslı dəvət, 7 gün etibarlılıq (mənbə sənəd §4-də
-qeyd olunan müddət), `invite_token` unique. Qəbul: `POST /api/store-invites/{token}/accept`
-→ `BusinessProfileOperator.status=ACTIVE`, `accepted_at=now()`. Rədd/ləğv:
-`POST /api/stores/{storeId}/operators/{id}/revoke` (yalnız OWNER). Backend-də icazə matrisi
+xətası (mobil/web-də uyğun mesaj, **404** `USER_NOT_REGISTERED`). Token-əsaslı dəvət, 7 gün
+etibarlılıq (mənbə sənəd §4-də qeyd olunan müddət), `invite_token` unique (UUID, criptографически
+təsadüfi — `java.security.SecureRandom`, mövcud `password_reset_tokens.token` generasiya
+mexanizmi ilə eyni). Qəbul: `POST /api/store-invites/{token}/accept` → **200** (
+`BusinessProfileOperator.status=ACTIVE`, `accepted_at=now()`), **404** token tapılmasa, **410**
+`INVITE_EXPIRED` vaxtı keçibsə. Rədd/ləğv: `POST /api/stores/{storeId}/operators/{id}/revoke`
+(yalnız OWNER, **allowedRoles={OWNER}**) — **200**, **403** OWNER deyilsə, **409**
+`CANNOT_REMOVE_SELF_AS_OWNER` yuxarıdakı 1-ci qaydaya görə. Backend-də icazə matrisi
 `BusinessProfileOwnershipService`-ə `allowedRoles` parametri kimi ötürülür — hər endpoint
 yuxarıdakı cədvələ uyğun `Set<Role>` təyin edir (bu, "permission enforcement per role"
 tələbinin konkret həyata keçirilməsidir).
 Test: `BusinessProfileOperatorServiceTest` (dəvət yaratma/qəbul/vaxtı keçmiş token/OWNER-yalnız
 qadağası/MANAGER dəvət edə bilməməsi/STAFF-ın başqasının elanını redaktə edə bilməməsi/
-STAFF-ın RFQ-ya cavab verə bilməməsi — icazə matrisinin hər sətri ayrı test case-idir).
+STAFF-ın RFQ-ya cavab verə bilməməsi/OWNER özünü silə bilməməsi/REVOKED-dan sonra yenidən
+dəvətin icazəli olması/artıq-ACTIVE operatora təkrar dəvətin 409 qaytarması — icazə matrisinin
+hər sətri VƏ yuxarıdakı 5 kənar hal ayrı test case-idir).
 
 **Task 2.4 — Admin: RFQ monitorinqi**
 Stack: Admin. `apps/admin/src/modules/partRequests/views/PartRequestsView.tsx` — açıq
@@ -743,10 +987,19 @@ Stack: Public web. `/dashboard/store/{storeId}/team` — operator siyahısı (ro
 "Dəvət et" formu (telefon+rol seçimi, yalnız OWNER görür — Task 2.3 icazə matrisinin
 frontend əks-effekti), pending dəvətlərin ləğvi.
 Workspace switcher-in `DashboardShell.tsx` header-inə inteqrasiyası da bu tapşırığa
-daxildir (account-architecture §3.4, ilk real istehlakçı) — dropdown: `GET /me/workspaces`
-nəticəsini göstərir, seçim yeni URL-ə naviqasiya edir.
+daxildir (account-architecture §3.4/§7.7, ilk real istehlakçı) — dropdown: `GET /api/me/workspaces`
+nəticəsini göstərir, seçim yeni URL-ə naviqasiya edir. **DÜZƏLİŞ (2026-09-29 audit —
+account-architecture §7.7-nin dəqiq davranışı əvvəlki versiyada YOX idi):** `workspaces.length < 2`
+olanda **dropdown ÜMUMİYYƏTLƏ RENDER OLUNMUR** — istifadəçi `/dashboard`-a girəndə (ümumi giriş
+nöqtəsi) avtomatik yeganə workspace-in öz URL-inə (`/dashboard/store/{id}/...` və ya
+`/dashboard/dealer/{id}/...`) redirect olunur, seçim ekranı göstərilmir (§7.7-nin "asan olsun,
+adamı yormayaq" qaydası — Task 1.18-dəki "Mağaza" giriş nöqtəsi bu redirect məntiqini artıq
+nəzərdə tuturdu, bu tapşırıq onu ümumiləşdirir). `workspaces.length >= 2` olanda dropdown
+görünür, defolt seçim sonuncu istifadə olunan workspace (localStorage, per-browser convenience
+— server-side saxlanmır).
 Test: `StoreTeamView.test.tsx` (rol seçimi, yalnız OWNER-in "Dəvət et" düyməsini görməsi),
-`WorkspaceSwitcher.test.tsx`.
+`WorkspaceSwitcher.test.tsx` (1 workspace → dropdown gizli + avtomatik redirect, 2+ workspace
+→ dropdown görünür + seçim naviqasiyası).
 
 **Task 2.7 — Mağaza analitikası**
 Stack: Backend + Admin + Public web. Backend: `view_count` artımı (`PartListingDetailView`
@@ -860,3 +1113,59 @@ sonradan əlavə edilən ayrı iş deyil).
 `multi-business-account-architecture-2026-09-28.md`-nin **§7**-də təsvir olunan paylaşılan
 `business_profiles` (`type='STORE'`) + `business_profile_operators` modelinə uyğundur —
 müstəqil `Store`/`StoreOperator` cədvəl cütü tapşırıq bölgüsündə artıq mövcud DEYİL.
+
+---
+
+## Audit qeydi (2026-09-29, üçüncü keçid) — "sual qalmamalıdır" tələbinin yoxlanışı
+
+Bu sənəd "skeptik full-stack developer, bu spesifikasiyanı sual vermədən implementasiya etməli"
+perspektivi ilə yenidən oxundu (backend+admin+web+mobile). **Task sayı dəyişmədi (39 Task,
+Faza 1: 24 / Faza 2: 9 / Faza 3: 6)** — bütün düzəlişlər mövcud Task-ların qəbul meyarlarına
+əlavə edildi (yeni Task açılmadı), aşağıdakı konkret boşluqlar bağlandı:
+
+1. **Miqrasiya nömrələnməsi yenidən yoxlanıldı və `dev`-in real vəziyyətinə uyğunlaşdırıldı**
+   (`V91` deyil, `V93` idi — bütün nömrələr `V94`-dən başlayaraq sürüşdürüldü) VƏ paralel 3
+   `research/*` branch-inin (bu sənəd, `car-rental-marketplace`, `mechanics-marketplace`) eyni
+   V-nömrə aralığını iddia etdiyi aşkarlandı, açıq şəkildə flagland (bax yuxarıdakı "⚠️
+   Cross-branch miqrasiya nömrəsi toqquşması" sətri).
+2. **`business_profile_operators`-ın "1 OWNER/type/user" qaydası tətbiq-səviyyəlidən
+   DB-səviyyəli partial unique index-ə düzəldildi** — `multi-business-account-architecture-2026-09-28.md`
+   (commit `61d0d26a`) ilə HƏRFİ uyğunlaşdırıldı (`business_profile_type` denormalizasiya
+   sütunu + `idx_bp_operators_one_owner_per_type ... WHERE role='OWNER' AND status='ACTIVE'`);
+   canonical sənədin özü də bu ziddiyyəti müstəqil tapıb eyni həll istiqamətində qeyd edib.
+3. **`NotificationService` inteqrasiyası real kod-bazası ilə uyğunlaşdırıldı** — iddia edilən
+   `notify(userId, type, payload)` ümumi imzası mövcud deyildi, real konvensiya (convenience
+   method + ortaq `send(...)`) əsasında 4 dəqiq metod imzası yazıldı.
+4. **Fitment (uyğunluq) kaskad seçicisi real koda bağlandı** — iddia edilən
+   `VehiclePickerSuggestions` komponenti mövcud deyildi, real presedent (`Step2Specs.tsx` +
+   `useVehicleCascadeProfile`) əsasında UX yenidən yazıldı (il ARALIĞI fərqi ilə).
+5. **Media format ağ siyahısı** (JPEG/PNG/WebP, `MediaMagicBytes` ilə) və xəta kodları əlavə
+   olundu.
+6. **`business_profiles.status` (`SUSPENDED`/`ARCHIVED`) üçün admin endpoint-ləri (`suspend`/
+   `reactivate`/`archive`) tamamilə YOX idi**, halbuki Task 1.5 bu icazələri seed edirdi —
+   endpoint-lər + kaskad elan-arxivləşdirmə + axtarış join-filter düzəlişi əlavə olundu.
+7. **Rol-əsaslı icazə matrisinin 5 kənar halı** (OWNER özünü silə bilməzmi, sıfır-operatorlu
+   mağaza, MANAGER-in MANAGER dəvət etməsi, təkrar dəvət, vaxtı keçmiş dəvət) açıq şəkildə
+   cavablandırıldı.
+8. **State machine tam vəziyyət qrafı ilə yazıldı** (cooldown yoxluğu kod-səviyyəsində
+   təsdiqləndi, admin-only status keçidləri aydınlaşdırıldı).
+9. **SEO kontraktı konkretləşdirildi** (`buildStorePageMeta`/`buildPartListingPageMeta`,
+   `AutoPartsStore`/`Product`+`Offer` JSON-LD, sitemap şərdləri) — `docs/SEO_TODO.md`-nin
+   "peşəkar səviyyə" siyahısındakı standarta uyğunlaşdırıldı.
+10. **Admin UI state-ləri** (loading/empty/error) bütün admin tapşırıqlarına ümumi qayda kimi
+    əlavə olundu, bulk-action əhatəsi dəqiqləşdirildi (moderasiya növbəsində var, mağaza
+    cədvəlində yoxdur — səbəbi ilə).
+11. **Workspace switcher-in tək-profil davranışı** (`< 2` profil → dropdown gizlənir, avtomatik
+    redirect) canonical §7.7-yə uyğun əlavə olundu.
+12. Əsas tədqiqat sənədində (`spare-parts-marketplace.md`) 2 kiçik stale istinad düzəldildi:
+    köhnəlmiş `ImporterApplicationService`/`importer_applications` adı → real
+    `BusinessApplicationService`/`business_applications`; `partRequestReceived`
+    bildirişinin Faza 2-yə aid olduğu aydınlaşdırıldı (əvvəlki mətn onu Faza 1 siyahısında
+    göstərirdi).
+
+**Qalan həqiqi açıq suallar (yalnız sahibin qərar verə biləcəyi, DB/kod detalı ilə bağlanmayan):**
+mənbə sənədin §7-də artıq sadalanan 5 defolt (ödəniş modeli, kateqoriya mənbəyi, media
+limitləri, RFQ görünürlüyü, giriş nöqtəsi) — bunların hamısı üçün bu sənəd artıq konkret defolt
+seçib və əsaslandırıb, sahib istəsə override edə bilər, amma implementasiyanı BLOKLAMIR. Bu audit
+keçidində YENİ, bloklayıcı açıq sual TAPILMADI — mülkiyyət transferi (Faza 3-ə saxlanılan, kiçik,
+bloklamayan bir tapşırıq) istisna olmaqla.
