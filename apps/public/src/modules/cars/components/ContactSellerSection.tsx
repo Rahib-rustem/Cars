@@ -1,14 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { WhatsAppIcon } from '@/shared/components/WhatsAppIcon';
 import { useState } from 'react';
 import { Button, cn } from '@/design-system';
-import { LocationIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
+import { ChatBubbleIcon, LocationIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { apiClient } from '@/shared/libs/api';
+import { SellerInfoSheet } from './SellerInfoSheet';
+import { SellerMessageModal } from './SellerMessageModal';
 
 interface Props {
   listingId: number;
@@ -20,21 +21,37 @@ interface Props {
   ownerId?: number | null;
   location?: string | null;
   locationHref?: string | null;
+  memberSince?: string | null;
+  activeListingCount?: number | null;
   embedded?: boolean;
 }
 
 
-/** Desktop-only now — call/WhatsApp buttons embedded inline (in the private-seller card, or
+/** Desktop-only now — call/Mesaj buttons embedded inline (in the private-seller card, or
  * inside SalonInfoCard's actions slot for a dealer). The mobile fixed bottom bar moved out
  * to SellerContactBar/DealerContactBar (CarDetailView renders exactly one of those below
  * lg, alongside this component), which replaced the old 2-button bar with the richer
- * identity-row + direct-action design (istifadəçi: "bu, əvvəlkini tam əvəz edəcək"). */
-export function ContactSellerSection({ listingId, listingTitle, sellerName, showSellerRole = true, sellerPhone, dealerId, ownerId, location, locationHref, embedded = false }: Props) {
+ * identity-row + direct-action design (istifadəçi: "bu, əvvəlkini tam əvəz edəcək").
+ *
+ * WhatsApp is no longer a direct button here either (istifadəçi: "desktopda da whatsap
+ * buttonu bir başa göstərməyək, user-ə klikədikdə eyni mobil kimi görünsün, whatsap bunun
+ * yerində mesaj buttonu olsun") — same split as mobile: Mesaj is the direct action (opens
+ * SellerMessageModal), WhatsApp only surfaces for a private seller by clicking the identity
+ * row, which opens the same SellerInfoSheet mobile uses (it already centers itself at sm+,
+ * so no extra desktop styling was needed). Dealers never had WhatsApp on mobile either
+ * (DealerContactBar: just Call + Mesaj), so that stays true here too. This also fixes the
+ * old bug where the WhatsApp button's spinner lit up just from clicking "Nömrəni göstər" —
+ * it was reading the same `revealingPhone` state as the phone button; now that WhatsApp
+ * only runs from inside the sheet (which closes itself immediately on click), there's no
+ * shared spinner to bleed between the two anymore. */
+export function ContactSellerSection({ listingId, listingTitle, sellerName, showSellerRole = true, sellerPhone, dealerId, ownerId, location, locationHref, memberSince, activeListingCount, embedded = false }: Props) {
   const { t } = useI18n();
   const { user } = useAuth();
   const [revealedPhone, setRevealedPhone] = useState<string | null>(null);
   const [revealingPhone, setRevealingPhone] = useState(false);
   const [phoneError, setPhoneError] = useState('');
+  const [infoOpen, setInfoOpen] = useState(false);
+  const [messageOpen, setMessageOpen] = useState(false);
   const displayPhone = revealedPhone ?? sellerPhone;
   const isOwnListing = Boolean(user) && ((dealerId != null && user?.dealerId === dealerId) || (ownerId != null && user?.id === ownerId));
 
@@ -59,20 +76,18 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
     }
   }
 
-  async function handleWhatsApp() {
-    const desktop = window.matchMedia('(min-width: 1024px)').matches;
-    const pendingTab = desktop ? window.open('about:blank', '_blank') : null;
+  async function handleCall() {
     const phone = await revealPhone();
-    if (!phone) {
-      pendingTab?.close();
-      return;
-    }
+    if (phone) window.location.href = `tel:${phone}`;
+  }
+
+  async function handleWhatsApp() {
+    const phone = await revealPhone();
+    if (!phone) return;
     const digits = phone.replace(/\D/g, '');
     const title = listingTitle?.trim() || document.title;
     const text = `Salam! Avtoline-da yerləşdirilmiş “${title}” avtomobili haqqında ətraflı məlumat almaq istəyirəm.\n\nElan: ${window.location.href}`;
-    const url = `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
-    if (pendingTab) pendingTab.location.href = url;
-    else window.location.href = url;
+    window.location.href = `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
   }
 
   if (isOwnListing) return null;
@@ -80,11 +95,6 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
   const roleLabel = showSellerRole ? t('car.seller') : '';
   const showIdentityRow = dealerId == null;
   const tapTarget = "relative before:absolute before:-inset-0.5 before:content-['']";
-  const whatsappButton = (
-    <Button type="button" size="md" className={cn(tapTarget, 'whitespace-nowrap bg-[#25D366] px-3 text-white hover:bg-[#1FBA59] focus-visible:ring-[#25D366]')} isLoading={revealingPhone} onClick={() => void handleWhatsApp()}>
-      <WhatsAppIcon />WhatsApp
-    </Button>
-  );
 
   return (
     <div
@@ -100,13 +110,24 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
     >
       <div className={cn('flex items-center gap-2 lg:gap-3', showIdentityRow ? 'justify-between' : 'justify-end', embedded && !showIdentityRow && 'lg:min-h-9 lg:justify-start lg:pl-[78px]')}>
         {showIdentityRow ? (
-          <div className="flex min-w-0 items-center gap-2 lg:gap-3">
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => setInfoOpen(true)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setInfoOpen(true);
+              }
+            }}
+            className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg transition-colors lg:-m-1.5 lg:gap-3 lg:p-1.5 lg:hover:bg-gray-50"
+          >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 lg:h-9 lg:w-9"><UserIcon size={16} /></span>
             <div className="min-w-0">
               {roleLabel ? <p className="text-xs text-gray-500">{roleLabel}</p> : null}
               <div className="flex min-w-0 items-center gap-1.5">
                 <p className="truncate text-sm font-semibold text-gray-900 lg:text-base">{name}</p>
-                {location ? <div className="flex min-w-0 items-center gap-1 text-xs text-gray-500"><span className="shrink-0 text-gray-300" aria-hidden>·</span><LocationIcon size={12} className="shrink-0" />{locationHref ? <Link href={locationHref} className="truncate hover:text-primary-600 hover:underline">{location}</Link> : <span className="truncate">{location}</span>}</div> : null}
+                {location ? <div className="flex min-w-0 items-center gap-1 text-xs text-gray-500"><span className="shrink-0 text-gray-300" aria-hidden>·</span><LocationIcon size={12} className="shrink-0" />{locationHref ? <Link href={locationHref} onClick={(e) => e.stopPropagation()} className="truncate hover:text-primary-600 hover:underline">{location}</Link> : <span className="truncate">{location}</span>}</div> : null}
               </div>
             </div>
           </div>
@@ -116,8 +137,32 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
       {phoneError ? <p className="mt-2 text-xs text-red-600">{phoneError}</p> : null}
       <div className={cn('mt-4 hidden lg:grid', displayPhone ? 'grid-cols-2 gap-2' : '', embedded && !showIdentityRow && 'border-t border-gray-100 pt-4 lg:ml-[78px]')}>
         {displayPhone ? (revealedPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap')} asChild><a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a></Button> : <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap px-3')} isLoading={revealingPhone} onClick={() => void revealPhone()}>{t('car.contact.showPhone')}</Button>) : null}
-        {whatsappButton}
+        <Button type="button" size="md" className={cn(tapTarget, 'whitespace-nowrap bg-[#2563EB] px-3 text-white hover:bg-[#1D4ED8] focus-visible:ring-[#2563EB]')} onClick={() => setMessageOpen(true)}>
+          <ChatBubbleIcon size={16} />{t('car.contact.message')}
+        </Button>
       </div>
+
+      {showIdentityRow ? (
+        <SellerInfoSheet
+          open={infoOpen}
+          onClose={() => setInfoOpen(false)}
+          sellerName={name}
+          location={location}
+          memberSince={memberSince}
+          activeListingCount={activeListingCount}
+          callLoading={revealingPhone}
+          onCall={() => void handleCall()}
+          onWhatsApp={() => void handleWhatsApp()}
+        />
+      ) : null}
+
+      <SellerMessageModal
+        open={messageOpen}
+        onClose={() => setMessageOpen(false)}
+        carId={listingId}
+        listingTitle={listingTitle ?? ''}
+        sellerName={name}
+      />
     </div>
   );
 }
