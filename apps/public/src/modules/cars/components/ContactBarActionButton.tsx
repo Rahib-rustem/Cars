@@ -7,11 +7,12 @@ interface Props {
   label: string;
   onClick: () => void;
   disabled?: boolean;
-  /** Solid circle background + hover/active shades, e.g. "bg-primary-600
-   * hover:bg-primary-700 active:bg-primary-800". Defaults to the brand
-   * orange (Zəng et); Mesaj passes its own emerald green (matching the
-   * Barter mümkündür badge's bg-emerald-500 — istifadəçi: "misal üçün
-   * mesaj buttonun bg rəngi [Barter nişanının rəngi kimi]"). */
+  /** Full bg/text/border override (not just background) — e.g. "bg-primary-600
+   * hover:bg-primary-700 active:bg-primary-800". Defaults to the brand orange
+   * (Zəng et); Mesaj passes the exact recipe of the "Barter mümkündür" text
+   * badge's `blue` variant (packages/ui/src/components/Badge.tsx: bg-blue-50
+   * text-blue-700 border-blue-100) — istifadəçi: "barter mümkündür text bg
+   * color mesaj buttonun bg colorouna əlavə edə bilərsən". */
   colorClassName?: string;
 }
 
@@ -23,9 +24,9 @@ const DEFAULT_COLOR = 'bg-primary-600 hover:bg-primary-700 active:bg-primary-800
  * not inside the button's own fill — pairing a light label with a solid-color circle was
  * what made an earlier version hard to read (istifadəçi: "button fon rəngi və color rəngi
  * uyğunlaşmır və oxunaqsız alınır"). Both buttons are solid circles now, distinguished by
- * color alone (originally Zəng et narıncı, Mesaj göy per an istifadəçi reference; Mesaj
- * later moved to emerald — see colorClassName below). Mirrors mobile's
- * ContactBarActionButton. */
+ * color alone (originally Zəng et narıncı, Mesaj göy per an istifadəçi reference; Mesaj's
+ * blue later tied to the Barter badge's own blue instead of an arbitrary hex — see
+ * colorClassName below). Mirrors mobile's ContactBarActionButton. */
 export function ContactBarActionButton({ icon, label, onClick, disabled, colorClassName }: Props) {
   const tapTarget = "relative before:absolute before:-inset-0.5 before:content-['']";
   return (
