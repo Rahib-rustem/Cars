@@ -44,16 +44,24 @@ describe('ContactSellerSection', () => {
     });
   });
 
-  it('replaces internal messaging with branded WhatsApp actions', () => {
+  it('replaces internal messaging with a branded WhatsApp action', () => {
+    // Desktop-only now (see component doc) — the mobile fixed bar moved to
+    // SellerContactBar/DealerContactBar, covered by their own test files.
     renderSection();
-    expect(screen.getAllByRole('button', { name: 'WhatsApp' })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: 'WhatsApp' })).toHaveLength(1);
     expect(screen.queryByText(az['inquiry.message'])).not.toBeInTheDocument();
   });
 
-  it('keeps desktop show-number and mobile call actions', () => {
+  it('reveals the number into a call link on desktop', async () => {
     renderSection();
     expect(screen.getByRole('button', { name: az['car.contact.showPhone'] })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: az['car.contact.call'] })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: az['car.contact.showPhone'] }));
+    await waitFor(() =>
+      expect(screen.getByRole('link', { name: az['car.contact.call'] })).toHaveAttribute(
+        'href',
+        `tel:${realPhone}`,
+      ),
+    );
   });
 
   it('reveals the protected phone and opens a prefilled WhatsApp URL', async () => {

@@ -87,6 +87,11 @@ public class CarResponse {
     private Long ownerId;
     private String ownerName;
     private String ownerPhone;
+    private LocalDateTime ownerCreatedAt;
+    /** Only populated on the single-listing detail endpoints (see CarService#toDetailResponse)
+     * — mirrors DealerPublicResponse#activeListingCount, but computing it per-row on the list
+     * endpoint would mean one extra COUNT query per card, so list responses leave it null. */
+    private Long ownerActiveListingCount;
 
     private String primaryImageUrl;
     private List<MediaItem> media;
@@ -190,6 +195,7 @@ public class CarResponse {
                         ? car.getOwner().getFirstName() + " " + car.getOwner().getLastName()
                         : null)
                 .ownerPhone(car.getOwner() != null ? car.getOwner().getPhone() : null)
+                .ownerCreatedAt(car.getOwner() != null ? car.getOwner().getCreatedAt() : null)
                 .primaryImageUrl(primaryImage)
                 .media(mediaItems)
                 .createdAt(car.getCreatedAt())
@@ -217,6 +223,15 @@ public class CarResponse {
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
                 .toList();
+    }
+
+    /** Attach the private seller's other active-listing count — detail-view only, see field
+     * doc above. No-op when there's no owner (dealer listing) or the owner has no other
+     * active listings worth mentioning (0 reads as "nothing to show", same as the dealer
+     * card's own {@code listingCount > 0} gate). */
+    public CarResponse withOwnerStats(long ownerActiveListingCount) {
+        this.ownerActiveListingCount = ownerActiveListingCount;
+        return this;
     }
 
     /** Attach resolved catalog labels (generation / modification / market / extras names). */

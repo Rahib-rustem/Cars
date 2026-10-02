@@ -608,6 +608,45 @@ class AppLocalizationsAz extends AppLocalizations {
       'Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın.';
 
   @override
+  String get detailSellerInfo => 'Satıcı haqqında';
+
+  @override
+  String get detailSellerDetails => 'Satıcı məlumatları';
+
+  @override
+  String get detailSellerMemberSinceLabel => 'SAYTDA';
+
+  @override
+  String detailSellerMemberSinceValue(String year) {
+    return '$year-ci ildən';
+  }
+
+  @override
+  String get detailActiveListingsLabel => 'AKTİV ELANLAR';
+
+  @override
+  String detailActiveListingsValue(int count) {
+    return '$count Avtomobil';
+  }
+
+  @override
+  String get detailChooseContactMethod => 'Əlaqə üsulunu seçin';
+
+  @override
+  String get detailWhatsappWrite => 'WhatsApp-da yazın';
+
+  @override
+  String get detailSendMessage => 'Mesajı göndər';
+
+  @override
+  String get detailMessageAbout => 'Sorğu elan haqqında:';
+
+  @override
+  String detailMessageTemplate(String title) {
+    return 'Salam, $title elanı hələ də aktivdir? Qiymətdə razılaşmaq olar?';
+  }
+
+  @override
   String get detailShare => 'Elanı paylaş';
 
   @override

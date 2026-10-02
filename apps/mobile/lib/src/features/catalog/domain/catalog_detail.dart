@@ -45,6 +45,8 @@ final class CatalogDetail {
     this.hasShowroom = false,
     this.contactName,
     this.ownerName,
+    this.ownerCreatedAt,
+    this.ownerActiveListingCount,
     this.slug,
     this.status,
   });
@@ -92,6 +94,8 @@ final class CatalogDetail {
   final bool hasShowroom;
   final String? contactName;
   final String? ownerName;
+  final DateTime? ownerCreatedAt;
+  final int? ownerActiveListingCount;
   final String? slug;
   final String? status;
 

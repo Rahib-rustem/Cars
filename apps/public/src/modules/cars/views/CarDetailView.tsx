@@ -30,6 +30,8 @@ import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { TruncatedText } from '@cars/ui/overlays';
 import { ContactSellerSection } from '../components/ContactSellerSection';
+import { SellerContactBar } from '../components/SellerContactBar';
+import { DealerContactBar } from '../components/DealerContactBar';
 import { OwnListingBumpCard } from '../components/OwnListingBumpCard';
 import { CarDescriptionSection } from '../components/CarDescriptionSection';
 import { SimilarListings } from '../components/SimilarListings';
@@ -493,6 +495,31 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                     embedded
                   />
                 ) : null}
+              />
+            )}
+
+            {/* Mobile-only fixed bottom bar (lg:hidden internally) — replaces the old
+                ContactSellerSection-embedded bar. Exactly one of these two mounts per page,
+                mirroring the salonDealer branch above, so there's never a double fixed bar. */}
+            {!isSold && !salonDealer && (
+              <SellerContactBar
+                listingId={car.id}
+                listingTitle={`${car.year} ${car.make} ${car.model}`}
+                sellerName={sellerName}
+                ownerId={car.ownerId}
+                location={car.location}
+                memberSince={car.ownerCreatedAt}
+                activeListingCount={car.ownerActiveListingCount}
+              />
+            )}
+            {!isSold && salonDealer && (
+              <DealerContactBar
+                listingId={car.id}
+                listingTitle={`${car.year} ${car.make} ${car.model}`}
+                dealerId={car.dealerId}
+                dealerSlug={salonDealer.slug || String(salonDealer.id)}
+                dealerName={salonDealer.companyName}
+                dealerLogoUrl={salonDealer.logoUrl}
               />
             )}
 

@@ -115,6 +115,10 @@ class CarResponse {
 
     this.modificationName,
 
+    this.ownerActiveListingCount,
+
+    this.ownerCreatedAt,
+
     this.ownerId,
 
     this.ownerName,
@@ -298,6 +302,16 @@ class CarResponse {
   @JsonKey(name: r'modificationName', required: false, includeIfNull: false)
   final String? modificationName;
 
+  @JsonKey(
+    name: r'ownerActiveListingCount',
+    required: false,
+    includeIfNull: false,
+  )
+  final int? ownerActiveListingCount;
+
+  @JsonKey(name: r'ownerCreatedAt', required: false, includeIfNull: false)
+  final DateTime? ownerCreatedAt;
+
   @JsonKey(name: r'ownerId', required: false, includeIfNull: false)
   final int? ownerId;
 
@@ -401,6 +415,8 @@ class CarResponse {
           other.modelId == modelId &&
           other.modificationId == modificationId &&
           other.modificationName == modificationName &&
+          other.ownerActiveListingCount == ownerActiveListingCount &&
+          other.ownerCreatedAt == ownerCreatedAt &&
           other.ownerId == ownerId &&
           other.ownerName == ownerName &&
           other.ownerPhone == ownerPhone &&
@@ -469,6 +485,8 @@ class CarResponse {
       modelId.hashCode +
       modificationId.hashCode +
       modificationName.hashCode +
+      ownerActiveListingCount.hashCode +
+      ownerCreatedAt.hashCode +
       ownerId.hashCode +
       ownerName.hashCode +
       ownerPhone.hashCode +

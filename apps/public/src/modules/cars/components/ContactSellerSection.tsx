@@ -24,6 +24,11 @@ interface Props {
 }
 
 
+/** Desktop-only now — call/WhatsApp buttons embedded inline (in the private-seller card, or
+ * inside SalonInfoCard's actions slot for a dealer). The mobile fixed bottom bar moved out
+ * to SellerContactBar/DealerContactBar (CarDetailView renders exactly one of those below
+ * lg, alongside this component), which replaced the old 2-button bar with the richer
+ * identity-row + direct-action design (istifadəçi: "bu, əvvəlkini tam əvəz edəcək"). */
 export function ContactSellerSection({ listingId, listingTitle, sellerName, showSellerRole = true, sellerPhone, dealerId, ownerId, location, locationHref, embedded = false }: Props) {
   const { t } = useI18n();
   const { user } = useAuth();
@@ -54,11 +59,6 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
     }
   }
 
-  async function handleCall() {
-    const phone = await revealPhone();
-    if (phone) window.location.href = `tel:${phone}`;
-  }
-
   async function handleWhatsApp() {
     const desktop = window.matchMedia('(min-width: 1024px)').matches;
     const pendingTab = desktop ? window.open('about:blank', '_blank') : null;
@@ -87,7 +87,17 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
   );
 
   return (
-    <div className={cn(embedded ? (showIdentityRow ? 'mt-2 border-t border-gray-100 pt-2 lg:mt-4 lg:pt-4' : 'min-w-0') : 'rounded-2xl border border-gray-100 bg-white p-5 shadow-card')}>
+    <div
+      className={cn(
+        // The identity row+buttons here are desktop-only now — on mobile,
+        // SellerContactBar/DealerContactBar's own fixed bar already shows the
+        // same name and actions, so showing both would duplicate the seller
+        // identity on screen (istifadəçi: "useri həm fixed alt panelda həm də
+        // yuxarıda iki yerdə göstərməyə gərək yoxdur").
+        'hidden lg:block',
+        embedded ? (showIdentityRow ? 'lg:mt-4 lg:border-t lg:border-gray-100 lg:pt-4' : 'min-w-0') : 'rounded-2xl border border-gray-100 bg-white p-5 shadow-card',
+      )}
+    >
       <div className={cn('flex items-center gap-2 lg:gap-3', showIdentityRow ? 'justify-between' : 'justify-end', embedded && !showIdentityRow && 'lg:min-h-9 lg:justify-start lg:pl-[78px]')}>
         {showIdentityRow ? (
           <div className="flex min-w-0 items-center gap-2 lg:gap-3">
@@ -107,12 +117,6 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
       <div className={cn('mt-4 hidden lg:grid', displayPhone ? 'grid-cols-2 gap-2' : '', embedded && !showIdentityRow && 'border-t border-gray-100 pt-4 lg:ml-[78px]')}>
         {displayPhone ? (revealedPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap')} asChild><a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a></Button> : <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap px-3')} isLoading={revealingPhone} onClick={() => void revealPhone()}>{t('car.contact.showPhone')}</Button>) : null}
         {whatsappButton}
-      </div>
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm lg:hidden">
-        <div className={cn('mx-auto grid max-w-5xl gap-2', displayPhone ? 'grid-cols-2' : 'grid-cols-1')}>
-          {displayPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap')} isLoading={revealingPhone} onClick={() => void handleCall()}><PhoneIcon size={16} />{t('car.contact.call')}</Button> : null}
-          {whatsappButton}
-        </div>
       </div>
     </div>
   );

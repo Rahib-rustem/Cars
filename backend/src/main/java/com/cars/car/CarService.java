@@ -199,6 +199,11 @@ public class CarService {
         if (!privileged) {
             response.maskContactPhones();
         }
+        if (car.getOwner() != null) {
+            response.withOwnerStats(
+                    carRepository.countByOwnerIdAndStatus(car.getOwner().getId(), CarStatus.ACTIVE)
+            );
+        }
         ListingCatalogDisplay labels = vehicleCatalogService.resolveListingCatalogDisplay(
                 car.getMake(),
                 car.getModel(),

@@ -103,6 +103,10 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse modificationName(String? modificationName);
 
+  CarResponse ownerActiveListingCount(int? ownerActiveListingCount);
+
+  CarResponse ownerCreatedAt(DateTime? ownerCreatedAt);
+
   CarResponse ownerId(int? ownerId);
 
   CarResponse ownerName(String? ownerName);
@@ -192,6 +196,8 @@ abstract class _$CarResponseCWProxy {
     String? modelId,
     String? modificationId,
     String? modificationName,
+    int? ownerActiveListingCount,
+    DateTime? ownerCreatedAt,
     int? ownerId,
     String? ownerName,
     String? ownerPhone,
@@ -384,6 +390,14 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
       this(modificationName: modificationName);
 
   @override
+  CarResponse ownerActiveListingCount(int? ownerActiveListingCount) =>
+      this(ownerActiveListingCount: ownerActiveListingCount);
+
+  @override
+  CarResponse ownerCreatedAt(DateTime? ownerCreatedAt) =>
+      this(ownerCreatedAt: ownerCreatedAt);
+
+  @override
   CarResponse ownerId(int? ownerId) => this(ownerId: ownerId);
 
   @override
@@ -495,6 +509,8 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? modelId = const $CopyWithPlaceholder(),
     Object? modificationId = const $CopyWithPlaceholder(),
     Object? modificationName = const $CopyWithPlaceholder(),
+    Object? ownerActiveListingCount = const $CopyWithPlaceholder(),
+    Object? ownerCreatedAt = const $CopyWithPlaceholder(),
     Object? ownerId = const $CopyWithPlaceholder(),
     Object? ownerName = const $CopyWithPlaceholder(),
     Object? ownerPhone = const $CopyWithPlaceholder(),
@@ -707,6 +723,15 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.modificationName
           // ignore: cast_nullable_to_non_nullable
           : modificationName as String?,
+      ownerActiveListingCount:
+          ownerActiveListingCount == const $CopyWithPlaceholder()
+          ? _value.ownerActiveListingCount
+          // ignore: cast_nullable_to_non_nullable
+          : ownerActiveListingCount as int?,
+      ownerCreatedAt: ownerCreatedAt == const $CopyWithPlaceholder()
+          ? _value.ownerCreatedAt
+          // ignore: cast_nullable_to_non_nullable
+          : ownerCreatedAt as DateTime?,
       ownerId: ownerId == const $CopyWithPlaceholder()
           ? _value.ownerId
           // ignore: cast_nullable_to_non_nullable
@@ -870,6 +895,14 @@ CarResponse _$CarResponseFromJson(
     modelId: $checkedConvert('modelId', (v) => v as String?),
     modificationId: $checkedConvert('modificationId', (v) => v as String?),
     modificationName: $checkedConvert('modificationName', (v) => v as String?),
+    ownerActiveListingCount: $checkedConvert(
+      'ownerActiveListingCount',
+      (v) => (v as num?)?.toInt(),
+    ),
+    ownerCreatedAt: $checkedConvert(
+      'ownerCreatedAt',
+      (v) => v == null ? null : DateTime.parse(v as String),
+    ),
     ownerId: $checkedConvert('ownerId', (v) => (v as num?)?.toInt()),
     ownerName: $checkedConvert('ownerName', (v) => v as String?),
     ownerPhone: $checkedConvert('ownerPhone', (v) => v as String?),
@@ -954,6 +987,8 @@ Map<String, dynamic> _$CarResponseToJson(
   'modelId': ?instance.modelId,
   'modificationId': ?instance.modificationId,
   'modificationName': ?instance.modificationName,
+  'ownerActiveListingCount': ?instance.ownerActiveListingCount,
+  'ownerCreatedAt': ?instance.ownerCreatedAt?.toIso8601String(),
   'ownerId': ?instance.ownerId,
   'ownerName': ?instance.ownerName,
   'ownerPhone': ?instance.ownerPhone,

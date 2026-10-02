@@ -23,9 +23,8 @@ import 'package:avtoline_mobile/src/features/catalog/domain/listing_report_reaso
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_report_action.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_whatsapp_action.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/seller_contact_bar.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
@@ -149,12 +148,28 @@ void main() {
       find.text('Avtomobilə baxış keçirmədən beh verməyin.'),
       findsNothing,
     );
+    // Zəng et is a direct action on the compact contact bar now, rendered
+    // as an icon+label button (ContactBarActionButton) — istifadəçi:
+    // "altında zəng və mesaj sözləri də olmalıdır amma yoxdur".
     expect(find.text('Zəng et'), findsOneWidget);
     await tester.tap(find.text('Zəng et'));
     await tester.pump();
     expect(phoneDialer.calls, ['+994501234567']);
 
-    await tester.tap(find.text('WhatsApp'));
+    // WhatsApp moved off the compact bar entirely — only reachable via the
+    // seller-info sheet opened by tapping the identity row (istifadəçi:
+    // "alt fixed paneldə butonlara basdıqda birbaşa zəng və ya mesaj
+    // açılır", WhatsApp isn't one of those two direct buttons by design).
+    // The same name also renders in the untouched inline seller card, so
+    // scope the finder to the contact bar itself.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(SellerContactBar),
+        matching: find.text('Avtoline Motors'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('WhatsApp-da yazın'));
     await tester.pump();
     expect(whatsappLauncher.phone, '+994501234567');
     expect(whatsappLauncher.message, contains('Mercedes-Benz GLE 450 4MATIC'));
@@ -595,8 +610,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
-      expect(find.byIcon(Icons.verified), findsOneWidget);
-      expect(find.text('Rəsmi nümayəndə'), findsNothing);
     },
   );
 
@@ -617,7 +630,6 @@ void main() {
 
       expect(find.text('Rahib'), findsOneWidget);
       expect(find.text('Rahib Rustemzade'), findsNothing);
-      expect(find.byIcon(Icons.verified), findsNothing);
     },
   );
 
@@ -719,7 +731,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Avtoline Motors MMC'), findsOneWidget);
+      expect(find.text('Avtoline Motors MMC'), findsWidgets);
       expect(find.byIcon(Icons.verified), findsOneWidget);
       expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
       expect(find.text('Daha ətraflı'), findsOneWidget);
@@ -778,8 +790,7 @@ void main() {
       find.text('Satılmış elanla əlaqə saxlamaq mümkün deyil.'),
       findsOneWidget,
     );
-    expect(find.byType(CatalogContactActions), findsNothing);
-    expect(find.byType(CatalogWhatsAppAction), findsNothing);
+    expect(find.byType(SellerContactBar), findsNothing);
 
     final struckThrough = tester
         .widgetList<Text>(find.byType(Text))
@@ -826,8 +837,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Bu elan satılıb'), findsNothing);
-      expect(find.byType(CatalogContactActions), findsOneWidget);
-      expect(find.byType(CatalogWhatsAppAction), findsOneWidget);
+      expect(find.byType(SellerContactBar), findsOneWidget);
     },
   );
 

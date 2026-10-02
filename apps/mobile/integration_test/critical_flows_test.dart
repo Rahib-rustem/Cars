@@ -13,7 +13,6 @@ import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/network/network_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
 import 'package:avtoline_mobile/src/features/favorites/presentation/widgets/favorite_button.dart';
-import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_start_button.dart';
 
 /// Drives the full buyer lifecycle against a real, running dev backend:
 /// login (SMS OTP) -> favorite a listing -> send an inquiry -> save profile
@@ -100,11 +99,16 @@ void main() {
     await tester.tap(find.byType(CatalogListingCard).first);
     await tester.pumpAndSettle(const Duration(seconds: 1));
 
-    await tester.tap(find.byType(InquiryStartButton));
+    // "Mesaj" lives in the bottom contact bar now (SellerContactBar/
+    // DealerContactBar), not a dedicated InquiryStartButton — opens the
+    // same write-first-then-auth-at-submit compose flow via
+    // openSellerMessageSheet (rendered as an icon+label button, not an
+    // icon-only tooltip button).
+    await tester.tap(find.text('Mesaj'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Salam, hələ satılırmı?');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Göndər'));
+    await tester.tap(find.text('Mesajı göndər'));
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
     // ── Save the profile ─────────────────────────────────────────────

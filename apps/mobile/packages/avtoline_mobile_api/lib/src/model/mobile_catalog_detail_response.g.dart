@@ -75,6 +75,14 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
 
   MobileCatalogDetailResponse model(String? model);
 
+  MobileCatalogDetailResponse ownerActiveListingCount(
+    int? ownerActiveListingCount,
+  );
+
+  MobileCatalogDetailResponse ownerCreatedAt(DateTime? ownerCreatedAt);
+
+  MobileCatalogDetailResponse ownerId(int? ownerId);
+
   MobileCatalogDetailResponse ownerName(String? ownerName);
 
   MobileCatalogDetailResponse painted(bool? painted);
@@ -141,6 +149,9 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     int? mileage,
     String? mileageUnit,
     String? model,
+    int? ownerActiveListingCount,
+    DateTime? ownerCreatedAt,
+    int? ownerId,
     String? ownerName,
     bool? painted,
     num? price,
@@ -290,6 +301,18 @@ class _$MobileCatalogDetailResponseCWProxyImpl
   MobileCatalogDetailResponse model(String? model) => this(model: model);
 
   @override
+  MobileCatalogDetailResponse ownerActiveListingCount(
+    int? ownerActiveListingCount,
+  ) => this(ownerActiveListingCount: ownerActiveListingCount);
+
+  @override
+  MobileCatalogDetailResponse ownerCreatedAt(DateTime? ownerCreatedAt) =>
+      this(ownerCreatedAt: ownerCreatedAt);
+
+  @override
+  MobileCatalogDetailResponse ownerId(int? ownerId) => this(ownerId: ownerId);
+
+  @override
   MobileCatalogDetailResponse ownerName(String? ownerName) =>
       this(ownerName: ownerName);
 
@@ -373,6 +396,9 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? mileage = const $CopyWithPlaceholder(),
     Object? mileageUnit = const $CopyWithPlaceholder(),
     Object? model = const $CopyWithPlaceholder(),
+    Object? ownerActiveListingCount = const $CopyWithPlaceholder(),
+    Object? ownerCreatedAt = const $CopyWithPlaceholder(),
+    Object? ownerId = const $CopyWithPlaceholder(),
     Object? ownerName = const $CopyWithPlaceholder(),
     Object? painted = const $CopyWithPlaceholder(),
     Object? price = const $CopyWithPlaceholder(),
@@ -520,6 +546,19 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.model
           // ignore: cast_nullable_to_non_nullable
           : model as String?,
+      ownerActiveListingCount:
+          ownerActiveListingCount == const $CopyWithPlaceholder()
+          ? _value.ownerActiveListingCount
+          // ignore: cast_nullable_to_non_nullable
+          : ownerActiveListingCount as int?,
+      ownerCreatedAt: ownerCreatedAt == const $CopyWithPlaceholder()
+          ? _value.ownerCreatedAt
+          // ignore: cast_nullable_to_non_nullable
+          : ownerCreatedAt as DateTime?,
+      ownerId: ownerId == const $CopyWithPlaceholder()
+          ? _value.ownerId
+          // ignore: cast_nullable_to_non_nullable
+          : ownerId as int?,
       ownerName: ownerName == const $CopyWithPlaceholder()
           ? _value.ownerName
           // ignore: cast_nullable_to_non_nullable
@@ -637,6 +676,15 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
     mileage: $checkedConvert('mileage', (v) => (v as num?)?.toInt()),
     mileageUnit: $checkedConvert('mileageUnit', (v) => v as String?),
     model: $checkedConvert('model', (v) => v as String?),
+    ownerActiveListingCount: $checkedConvert(
+      'ownerActiveListingCount',
+      (v) => (v as num?)?.toInt(),
+    ),
+    ownerCreatedAt: $checkedConvert(
+      'ownerCreatedAt',
+      (v) => v == null ? null : DateTime.parse(v as String),
+    ),
+    ownerId: $checkedConvert('ownerId', (v) => (v as num?)?.toInt()),
     ownerName: $checkedConvert('ownerName', (v) => v as String?),
     painted: $checkedConvert('painted', (v) => v as bool?),
     price: $checkedConvert('price', (v) => v as num?),
@@ -695,6 +743,9 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'mileage': ?instance.mileage,
   'mileageUnit': ?instance.mileageUnit,
   'model': ?instance.model,
+  'ownerActiveListingCount': ?instance.ownerActiveListingCount,
+  'ownerCreatedAt': ?instance.ownerCreatedAt?.toIso8601String(),
+  'ownerId': ?instance.ownerId,
   'ownerName': ?instance.ownerName,
   'painted': ?instance.painted,
   'price': ?instance.price,

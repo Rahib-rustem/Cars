@@ -608,6 +608,45 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many requests. Please try again later.';
 
   @override
+  String get detailSellerInfo => 'About the seller';
+
+  @override
+  String get detailSellerDetails => 'Seller details';
+
+  @override
+  String get detailSellerMemberSinceLabel => 'MEMBER SINCE';
+
+  @override
+  String detailSellerMemberSinceValue(String year) {
+    return '$year';
+  }
+
+  @override
+  String get detailActiveListingsLabel => 'ACTIVE LISTINGS';
+
+  @override
+  String detailActiveListingsValue(int count) {
+    return '$count cars';
+  }
+
+  @override
+  String get detailChooseContactMethod => 'Choose a contact method';
+
+  @override
+  String get detailWhatsappWrite => 'Write on WhatsApp';
+
+  @override
+  String get detailSendMessage => 'Send message';
+
+  @override
+  String get detailMessageAbout => 'Inquiry about:';
+
+  @override
+  String detailMessageTemplate(String title) {
+    return 'Hi, is the $title listing still available? Can we agree on the price?';
+  }
+
+  @override
   String get detailShare => 'Share listing';
 
   @override

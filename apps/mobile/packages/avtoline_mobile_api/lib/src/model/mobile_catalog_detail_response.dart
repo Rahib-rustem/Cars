@@ -85,6 +85,12 @@ class MobileCatalogDetailResponse {
 
     this.model,
 
+    this.ownerActiveListingCount,
+
+    this.ownerCreatedAt,
+
+    this.ownerId,
+
     this.ownerName,
 
     this.painted,
@@ -213,6 +219,19 @@ class MobileCatalogDetailResponse {
   @JsonKey(name: r'model', required: false, includeIfNull: false)
   final String? model;
 
+  @JsonKey(
+    name: r'ownerActiveListingCount',
+    required: false,
+    includeIfNull: false,
+  )
+  final int? ownerActiveListingCount;
+
+  @JsonKey(name: r'ownerCreatedAt', required: false, includeIfNull: false)
+  final DateTime? ownerCreatedAt;
+
+  @JsonKey(name: r'ownerId', required: false, includeIfNull: false)
+  final int? ownerId;
+
   @JsonKey(name: r'ownerName', required: false, includeIfNull: false)
   final String? ownerName;
 
@@ -286,6 +305,9 @@ class MobileCatalogDetailResponse {
           other.mileage == mileage &&
           other.mileageUnit == mileageUnit &&
           other.model == model &&
+          other.ownerActiveListingCount == ownerActiveListingCount &&
+          other.ownerCreatedAt == ownerCreatedAt &&
+          other.ownerId == ownerId &&
           other.ownerName == ownerName &&
           other.painted == painted &&
           other.price == price &&
@@ -334,6 +356,9 @@ class MobileCatalogDetailResponse {
       mileage.hashCode +
       mileageUnit.hashCode +
       model.hashCode +
+      ownerActiveListingCount.hashCode +
+      ownerCreatedAt.hashCode +
+      ownerId.hashCode +
       ownerName.hashCode +
       painted.hashCode +
       price.hashCode +

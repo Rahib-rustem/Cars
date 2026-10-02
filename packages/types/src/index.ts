@@ -256,6 +256,9 @@ export interface Car {
   ownerId: number | null;
   ownerName: string | null;
   ownerPhone: string | null;
+  /** Detail-view only — see CarResponse#ownerActiveListingCount on the backend. */
+  ownerCreatedAt?: string | null;
+  ownerActiveListingCount?: number | null;
 
   primaryImageUrl: string | null;
   media: CarMediaItem[];
