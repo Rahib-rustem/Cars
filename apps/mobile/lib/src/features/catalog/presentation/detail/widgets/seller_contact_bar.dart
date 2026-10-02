@@ -205,7 +205,7 @@ class _SellerContactBarState extends ConsumerState<SellerContactBar> {
       ContactBarActionButton(
         icon: Icons.chat_bubble_outline,
         label: context.l10n.inquiriesMessageAction,
-        color: AppColors.info,
+        color: AppColors.neutral,
         onPressed: () => unawaited(_message()),
       ),
     ],
