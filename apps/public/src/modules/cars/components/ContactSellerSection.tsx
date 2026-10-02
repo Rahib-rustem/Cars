@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Button, cn } from '@/design-system';
-import { ChatBubbleIcon, LocationIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
+import { ChatBubbleIcon, ChevronRightIcon, LocationIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -120,9 +120,13 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
                 setInfoOpen(true);
               }
             }}
-            className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg transition-colors lg:-m-1.5 lg:gap-3 lg:p-1.5 lg:hover:bg-gray-50"
+            // Permanent bg-gray-50 fill (not just on hover) — mirrors mobile's identity
+            // row exactly, so it reads as a tappable chip at rest, not only once you
+            // happen to hover over it (istifadəçi: "mobil kimi desktopda da user klikable
+            // olduğu hiss olunmalıdır, təsadüfən kliklədikdə bilinir ki panel açılır").
+            className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg bg-gray-50 transition-colors lg:-m-1.5 lg:gap-3 lg:p-1.5 lg:hover:bg-gray-100 lg:active:bg-gray-200"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 lg:h-9 lg:w-9"><UserIcon size={16} /></span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-gray-500 lg:h-9 lg:w-9"><UserIcon size={16} /></span>
             <div className="min-w-0">
               {roleLabel ? <p className="text-xs text-gray-500">{roleLabel}</p> : null}
               <div className="flex min-w-0 items-center gap-1.5">
@@ -130,6 +134,7 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
                 {location ? <div className="flex min-w-0 items-center gap-1 text-xs text-gray-500"><span className="shrink-0 text-gray-300" aria-hidden>·</span><LocationIcon size={12} className="shrink-0" />{locationHref ? <Link href={locationHref} onClick={(e) => e.stopPropagation()} className="truncate hover:text-primary-600 hover:underline">{location}</Link> : <span className="truncate">{location}</span>}</div> : null}
               </div>
             </div>
+            <ChevronRightIcon size={14} className="ml-auto shrink-0 text-gray-300 lg:mr-0.5" />
           </div>
         ) : null}
         {displayPhone ? <div className="hidden shrink-0 items-center gap-1.5 text-sm text-gray-800 lg:flex"><PhoneIcon size={14} className="shrink-0 text-primary-600" /><span className="font-medium tabular-nums">{displayPhone}</span></div> : null}
@@ -137,7 +142,7 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
       {phoneError ? <p className="mt-2 text-xs text-red-600">{phoneError}</p> : null}
       <div className={cn('mt-4 hidden lg:grid', displayPhone ? 'grid-cols-2 gap-2' : '', embedded && !showIdentityRow && 'border-t border-gray-100 pt-4 lg:ml-[78px]')}>
         {displayPhone ? (revealedPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap')} asChild><a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a></Button> : <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap px-3')} isLoading={revealingPhone} onClick={() => void revealPhone()}>{t('car.contact.showPhone')}</Button>) : null}
-        <Button type="button" size="md" className={cn(tapTarget, 'whitespace-nowrap bg-[#2563EB] px-3 text-white hover:bg-[#1D4ED8] focus-visible:ring-[#2563EB]')} onClick={() => setMessageOpen(true)}>
+        <Button type="button" size="md" className={cn(tapTarget, 'whitespace-nowrap bg-emerald-500 px-3 text-white hover:bg-emerald-600 focus-visible:ring-emerald-500')} onClick={() => setMessageOpen(true)}>
           <ChatBubbleIcon size={16} />{t('car.contact.message')}
         </Button>
       </div>
