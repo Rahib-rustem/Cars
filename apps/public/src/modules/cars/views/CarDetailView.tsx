@@ -471,6 +471,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   ownerId={car.ownerId}
                   location={car.location}
                   locationHref={cityPath}
+                  memberSince={car.ownerCreatedAt}
+                  activeListingCount={car.ownerActiveListingCount}
                   embedded
                 />
               )}
