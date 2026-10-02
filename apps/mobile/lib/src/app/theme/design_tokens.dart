@@ -9,6 +9,9 @@ abstract final class AppColors {
   static const danger = Color(0xFFDC2626);
   static const info = Color(0xFF2563EB);
   static const accent = Color(0xFF7C3AED);
+  // Tailwind gray-600 — matches web's Mesaj button exactly (istifadəçi, after many
+  // hue attempts: solid, same weight as Zəng et's fill, clearly gray not black).
+  static const neutral = Color(0xFF4B5563);
   static const canvas = Color(0xFFF9FAFB);
   static const ink = Color(0xFF111827);
   static const mutedInk = Color(0xFF6B7280);
