@@ -24,6 +24,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeBrowseHint => 'Thousands of car listings';
 
   @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchPlaceholderPrefix => 'e.g.';
+
+  @override
+  String get searchExample1 => 'Mercedes E200';
+
+  @override
+  String get searchExample2 => 'Toyota Prius 2015';
+
+  @override
+  String get searchExample3 => 'cheap Kia Sportage';
+
+  @override
+  String get searchExample4 => 'BMW X5 2020';
+
+  @override
+  String get searchLoading => 'Searching...';
+
+  @override
+  String get searchEmpty => 'No results found';
+
+  @override
+  String get searchClear => 'Reset';
+
+  @override
+  String searchResultCount(int count) {
+    return '$count listings';
+  }
+
+  @override
   String get catalogTitle => 'Vehicles';
 
   @override
@@ -74,22 +106,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogAllModels => 'All models';
 
   @override
-  String get catalogMinYear => 'Minimum year';
+  String get catalogFilterPriceRange => 'Price (₼)';
 
   @override
-  String get catalogMaxYear => 'Maximum year';
+  String get catalogFilterYearRange => 'Year';
 
   @override
-  String get catalogMinPrice => 'Minimum price';
+  String get catalogFilterPriceLabel => 'Price';
 
   @override
-  String get catalogMaxPrice => 'Maximum price';
+  String get catalogFilterYearLabel => 'Year';
 
   @override
   String get catalogApplyFilter => 'Search';
 
   @override
   String get catalogClearFilter => 'Clear';
+
+  @override
+  String get catalogFilterClearAll => 'Clear all filters';
 
   @override
   String get catalogFilterSectionMain => 'Main';
@@ -116,10 +151,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogAvailabilityByOrder => 'By order';
 
   @override
-  String get catalogFilterSectionTech => 'Technical';
+  String get catalogFilterSectionTech => 'Technical specs';
 
   @override
-  String get catalogFilterSectionHistory => 'History';
+  String get catalogFilterSectionHistory => 'Condition';
 
   @override
   String get catalogFilterSectionOther => 'Other';
@@ -195,21 +230,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogBodyVan => 'Van';
-
-  @override
-  String get catalogSortNewest => 'Newest';
-
-  @override
-  String get catalogSortPriceAsc => 'Price: low to high';
-
-  @override
-  String get catalogSortPriceDesc => 'Price: high to low';
-
-  @override
-  String get catalogSortYearDesc => 'Year: newest first';
-
-  @override
-  String get catalogSortMileageAsc => 'Mileage: low to high';
 
   @override
   String get catalogFilterMileageRange => 'Mileage (km)';
@@ -290,7 +310,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogFilterSort => 'Sort';
 
   @override
-  String get catalogFilterExtras => 'Features';
+  String get catalogFilterExtras => 'Equipment';
 
   @override
   String get catalogFilterId => 'Listing ID';
@@ -588,6 +608,45 @@ class AppLocalizationsEn extends AppLocalizations {
       'Too many requests. Please try again later.';
 
   @override
+  String get detailSellerInfo => 'About the seller';
+
+  @override
+  String get detailSellerDetails => 'Seller details';
+
+  @override
+  String get detailSellerMemberSinceLabel => 'MEMBER SINCE';
+
+  @override
+  String detailSellerMemberSinceValue(String year) {
+    return '$year';
+  }
+
+  @override
+  String get detailActiveListingsLabel => 'ACTIVE LISTINGS';
+
+  @override
+  String detailActiveListingsValue(int count) {
+    return '$count cars';
+  }
+
+  @override
+  String get detailChooseContactMethod => 'Choose a contact method';
+
+  @override
+  String get detailWhatsappWrite => 'Write on WhatsApp';
+
+  @override
+  String get detailSendMessage => 'Send message';
+
+  @override
+  String get detailMessageAbout => 'Inquiry about:';
+
+  @override
+  String detailMessageTemplate(String title) {
+    return 'Hi, is the $title listing still available? Can we agree on the price?';
+  }
+
+  @override
   String get detailShare => 'Share listing';
 
   @override
@@ -597,7 +656,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailReportAction => 'Report listing';
 
   @override
+  String get detailReportAlreadyReported =>
+      'You have already reported this listing';
+
+  @override
+  String get detailReportReasonLabel => 'Report reason';
+
+  @override
+  String get detailReportReasonRequired => 'Please choose a reason';
+
+  @override
+  String get detailReportReasonSpam => 'Spam / advertising';
+
+  @override
+  String get detailReportReasonMisleadingPrice => 'Misleading price';
+
+  @override
+  String get detailReportReasonAlreadySold => 'Already sold';
+
+  @override
+  String get detailReportReasonFraud => 'Suspected fraud';
+
+  @override
+  String get detailReportReasonInappropriateContent => 'Inappropriate content';
+
+  @override
+  String get detailReportReasonDuplicateListing => 'Duplicate listing';
+
+  @override
+  String get detailReportReasonWrongCategory => 'Wrong category';
+
+  @override
+  String get detailReportReasonOther => 'Other';
+
+  @override
   String get detailReportPlaceholder => 'Briefly describe the issue...';
+
+  @override
+  String get detailReportPlaceholderOptional => 'Extra detail (optional)...';
 
   @override
   String get detailReportMessageRequired => 'Please write a short description';
@@ -617,6 +713,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t send the report. Please try again.';
 
   @override
+  String get detailReportAlreadyReportedError =>
+      'You have already reported this listing';
+
+  @override
   String get authSignIn => 'Sign in';
 
   @override
@@ -624,6 +724,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navHome => 'Home';
+
+  @override
+  String get navBottomCreate => 'Post ad';
+
+  @override
+  String get navMenu => 'Menu';
 
   @override
   String get authTitle => 'Sign in';
@@ -1706,6 +1812,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get managedListingStatusArchived => 'Archived';
+
+  @override
+  String get managedListingStatusExpired => 'Expired';
 
   @override
   String managedListingRejectedReason(String reason) {

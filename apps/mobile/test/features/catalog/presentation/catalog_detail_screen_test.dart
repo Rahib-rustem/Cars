@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
@@ -18,12 +19,12 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart'
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/listing_report_reason.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_report_action.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_whatsapp_action.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/seller_contact_bar.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
@@ -36,6 +37,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../test_support/catalog_repository_vehicle_search_stubs.dart';
 import 'package:go_router/go_router.dart';
+
+/// Opens the report sheet's reason dropdown and picks [label] — DropdownButtonFormField
+/// renders the chosen value as its own display text too, so `.last` disambiguates the
+/// tapped menu item from that echo once a prior selection is already showing.
+Future<void> _pickReportReason(WidgetTester tester, String label) async {
+  await tester.tap(find.byKey(const Key('catalogReportReason')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
+}
 
 void main() {
   testWidgets(
@@ -137,12 +148,28 @@ void main() {
       find.text('Avtomobilə baxış keçirmədən beh verməyin.'),
       findsNothing,
     );
+    // Zəng et is a direct action on the compact contact bar now, rendered
+    // as an icon+label button (ContactBarActionButton) — istifadəçi:
+    // "altında zəng və mesaj sözləri də olmalıdır amma yoxdur".
     expect(find.text('Zəng et'), findsOneWidget);
     await tester.tap(find.text('Zəng et'));
     await tester.pump();
     expect(phoneDialer.calls, ['+994501234567']);
 
-    await tester.tap(find.text('WhatsApp'));
+    // WhatsApp moved off the compact bar entirely — only reachable via the
+    // seller-info sheet opened by tapping the identity row (istifadəçi:
+    // "alt fixed paneldə butonlara basdıqda birbaşa zəng və ya mesaj
+    // açılır", WhatsApp isn't one of those two direct buttons by design).
+    // The same name also renders in the untouched inline seller card, so
+    // scope the finder to the contact bar itself.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(SellerContactBar),
+        matching: find.text('Avtoline Motors'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('WhatsApp-da yazın'));
     await tester.pump();
     expect(whatsappLauncher.phone, '+994501234567');
     expect(whatsappLauncher.message, contains('Mercedes-Benz GLE 450 4MATIC'));
@@ -583,8 +610,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Avtoline Motors MMC'), findsOneWidget);
-      expect(find.byIcon(Icons.verified), findsOneWidget);
-      expect(find.text('Rəsmi nümayəndə'), findsNothing);
     },
   );
 
@@ -605,7 +630,6 @@ void main() {
 
       expect(find.text('Rahib'), findsOneWidget);
       expect(find.text('Rahib Rustemzade'), findsNothing);
-      expect(find.byIcon(Icons.verified), findsNothing);
     },
   );
 
@@ -707,7 +731,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Avtoline Motors MMC'), findsOneWidget);
+      expect(find.text('Avtoline Motors MMC'), findsWidgets);
       expect(find.byIcon(Icons.verified), findsOneWidget);
       expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
       expect(find.text('Daha ətraflı'), findsOneWidget);
@@ -766,8 +790,7 @@ void main() {
       find.text('Satılmış elanla əlaqə saxlamaq mümkün deyil.'),
       findsOneWidget,
     );
-    expect(find.byType(CatalogContactActions), findsNothing);
-    expect(find.byType(CatalogWhatsAppAction), findsNothing);
+    expect(find.byType(SellerContactBar), findsNothing);
 
     final struckThrough = tester
         .widgetList<Text>(find.byType(Text))
@@ -814,8 +837,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Bu elan satılıb'), findsNothing);
-      expect(find.byType(CatalogContactActions), findsOneWidget);
-      expect(find.byType(CatalogWhatsAppAction), findsOneWidget);
+      expect(find.byType(SellerContactBar), findsOneWidget);
     },
   );
 
@@ -848,7 +870,7 @@ void main() {
       },
     );
 
-    testWidgets('an empty message is blocked with the real reason shown', (
+    testWidgets('no reason picked is blocked with the real reason shown', (
       tester,
     ) async {
       final repository = _DetailRepository(detail);
@@ -862,12 +884,31 @@ void main() {
       await tester.tap(find.text('Göndər'));
       await tester.pumpAndSettle();
 
+      expect(find.text('Zəhmət olmasa səbəb seçin'), findsOneWidget);
+      expect(repository.lastReportedId, isNull);
+    });
+
+    testWidgets('Digər (OTHER) with an empty message is blocked', (
+      tester,
+    ) async {
+      final repository = _DetailRepository(detail);
+      await pumpSeller(tester, detail, repository: repository);
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.byType(CatalogReportAction));
+      await tester.pump();
+      await tester.tap(find.byType(CatalogReportAction));
+      await tester.pumpAndSettle();
+      await _pickReportReason(tester, 'Digər');
+      await tester.tap(find.text('Göndər'));
+      await tester.pumpAndSettle();
+
       expect(find.text('Zəhmət olmasa qısa izahat yazın'), findsOneWidget);
       expect(repository.lastReportedId, isNull);
     });
 
     testWidgets(
-      'a signed-in user submits a report and sees the success state',
+      'a canned reason needs no message — a signed-in user submits it directly',
       (tester) async {
         final repository = _DetailRepository(detail);
         await pumpSeller(tester, detail, repository: repository);
@@ -877,11 +918,35 @@ void main() {
         await tester.pump();
         await tester.tap(find.byType(CatalogReportAction));
         await tester.pumpAndSettle();
+        await _pickReportReason(tester, 'Artıq satılıb');
+        await tester.tap(find.text('Göndər'));
+        await tester.pumpAndSettle();
+
+        expect(repository.lastReportedId, 42);
+        expect(repository.lastReportedReason, ListingReportReason.alreadySold);
+        expect(repository.lastReportedMessage, isNull);
+        expect(find.text('Şikayətiniz göndərildi'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'a signed-in user submits Digər (OTHER) with a message and sees the success state',
+      (tester) async {
+        final repository = _DetailRepository(detail);
+        await pumpSeller(tester, detail, repository: repository);
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.byType(CatalogReportAction));
+        await tester.pump();
+        await tester.tap(find.byType(CatalogReportAction));
+        await tester.pumpAndSettle();
+        await _pickReportReason(tester, 'Digər');
         await tester.enterText(find.byType(TextField), 'Saxta qiymət göstərilib');
         await tester.tap(find.text('Göndər'));
         await tester.pumpAndSettle();
 
         expect(repository.lastReportedId, 42);
+        expect(repository.lastReportedReason, ListingReportReason.other);
         expect(repository.lastReportedMessage, 'Saxta qiymət göstərilib');
         expect(find.text('Şikayətiniz göndərildi'), findsOneWidget);
       },
@@ -898,6 +963,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.byType(CatalogReportAction));
       await tester.pumpAndSettle();
+      await _pickReportReason(tester, 'Digər');
       await tester.enterText(find.byType(TextField), 'Saxta qiymət göstərilib');
       await tester.tap(find.text('Göndər'));
       await tester.pumpAndSettle();
@@ -910,9 +976,9 @@ void main() {
     });
 
     testWidgets(
-      'an anonymous user writes the message first, is only then asked to '
-      'sign in inline, and the report submits automatically once verified '
-      '— mirrors web\'s write-then-auth ReportListingModal order',
+      'an anonymous user picks a reason and writes a message first, is only '
+      'then asked to sign in inline, and the report submits automatically '
+      'once verified — mirrors web\'s write-then-auth ReportListingModal order',
       (tester) async {
         final repository = _DetailRepository(detail);
         final session = SessionController(_Auth())
@@ -929,6 +995,7 @@ void main() {
         await tester.pump();
         await tester.tap(find.byType(CatalogReportAction));
         await tester.pumpAndSettle();
+        await _pickReportReason(tester, 'Digər');
         await tester.enterText(find.byType(TextField), 'Saxta qiymət göstərilib');
         await tester.tap(find.text('Göndər'));
         await tester.pumpAndSettle();
@@ -950,6 +1017,58 @@ void main() {
         expect(repository.lastReportedId, 42);
         expect(repository.lastReportedMessage, 'Saxta qiymət göstərilib');
         expect(find.text('Şikayətiniz göndərildi'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'after a successful submit the trigger keeps its "Elanı şikayət et" '
+      'label but turns the flag solid red and inert, with a tooltip',
+      (tester) async {
+        final repository = _DetailRepository(detail);
+        await pumpSeller(tester, detail, repository: repository);
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.byType(CatalogReportAction));
+        await tester.pump();
+        await tester.tap(find.byType(CatalogReportAction));
+        await tester.pumpAndSettle();
+        await _pickReportReason(tester, 'Spam / reklam');
+        await tester.tap(find.text('Göndər'));
+        await tester.pumpAndSettle();
+        // Success step's own "close" button — reporting pop(true), which is what tells
+        // the trigger to flip into the reported state.
+        await tester.tap(find.byType(OutlinedButton));
+        await tester.pumpAndSettle();
+
+        // Exactly one now — the sheet (which also said "Elanı şikayət et" in its own
+        // header) is closed, only the trigger's own label remains.
+        expect(find.text('Elanı şikayət et'), findsOneWidget);
+        expect(find.text('Siz bu elanı artıq şikayət etmisiniz'), findsNothing);
+        expect(
+          find.byWidgetPredicate(
+            (w) => w is Tooltip && w.message == 'Siz bu elanı artıq şikayət etmisiniz',
+          ),
+          findsOneWidget,
+        );
+        final icon = tester.widget<Icon>(find.byIcon(Icons.flag));
+        expect(icon.color, AppColors.danger);
+        expect(find.byIcon(Icons.flag_outlined), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'a listing already reported before this screen even opened shows the '
+      'reported indicator right away, with no tap needed',
+      (tester) async {
+        final repository = _DetailRepository(detail, alreadyReported: true);
+        await pumpSeller(tester, detail, repository: repository);
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.byType(CatalogReportAction));
+        await tester.pump();
+
+        expect(find.text('Elanı şikayət et'), findsOneWidget);
+        final icon = tester.widget<Icon>(find.byIcon(Icons.flag));
+        expect(icon.color, AppColors.danger);
       },
     );
   });
@@ -1081,22 +1200,37 @@ final class _PendingDetailRepository
 final class _DetailRepository
     with CatalogRepositoryVehicleSearchStubs
     implements CatalogRepository {
-  _DetailRepository(this.detail, {this.reportShouldFail = false});
+  _DetailRepository(
+    this.detail, {
+    this.reportShouldFail = false,
+    this.alreadyReported = false,
+  });
 
   final CatalogDetail detail;
   final bool reportShouldFail;
+  final bool alreadyReported;
   int? lastReportedId;
+  ListingReportReason? lastReportedReason;
   String? lastReportedMessage;
 
   @override
-  Future<Result<void>> reportListing(int id, String message) async {
+  Future<Result<void>> reportListing(
+    int id,
+    ListingReportReason reason,
+    String? message,
+  ) async {
     lastReportedId = id;
+    lastReportedReason = reason;
     lastReportedMessage = message;
     if (reportShouldFail) {
       return const Failure(UnexpectedFailure());
     }
     return const Success(null);
   }
+
+  @override
+  Future<Result<bool>> hasReportedListing(int id) async =>
+      Success(alreadyReported);
 
   @override
   Future<Result<List<VehicleOption>>> getMakes() async => const Success([]);

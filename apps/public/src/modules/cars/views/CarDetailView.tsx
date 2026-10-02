@@ -30,6 +30,8 @@ import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { TruncatedText } from '@cars/ui/overlays';
 import { ContactSellerSection } from '../components/ContactSellerSection';
+import { SellerContactBar } from '../components/SellerContactBar';
+import { DealerContactBar } from '../components/DealerContactBar';
 import { OwnListingBumpCard } from '../components/OwnListingBumpCard';
 import { CarDescriptionSection } from '../components/CarDescriptionSection';
 import { SimilarListings } from '../components/SimilarListings';
@@ -273,6 +275,16 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </div>
             </header>
 
+            {/* Breaks the gallery out of the article's own px-4 edge padding on mobile only
+                (istifadəçi: "mobil veb image carusel ... full screen size edək") — the classic
+                "full-bleed" margin trick, keyed to the viewport rather than this element's own
+                width so it doesn't depend on measuring the parent's padding. display:contents
+                at sm: and up removes this wrapper from layout entirely, so tablet/desktop keep
+                today's contained, width-capped gallery unchanged. */}
+            <div
+              className="sm:contents"
+              style={{ marginLeft: 'calc(50% - 50vw)', marginRight: 'calc(50% - 50vw)' }}
+            >
             <div
               className={cn(isSold && '[&_img]:grayscale [&_video]:grayscale')}
               // Same cap as ListingPhotoGallery's hero.
@@ -324,6 +336,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   {isSold && <SoldListingStamp stamp={t('car.sold.stamp')} />}
                 </div>
               )}
+            </div>
             </div>
 
             {/* Mobile header — hidden at lg: and up, where the desktop copy above covers it.
@@ -496,6 +509,31 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               />
             )}
 
+            {/* Mobile-only fixed bottom bar (lg:hidden internally) — replaces the old
+                ContactSellerSection-embedded bar. Exactly one of these two mounts per page,
+                mirroring the salonDealer branch above, so there's never a double fixed bar. */}
+            {!isSold && !salonDealer && (
+              <SellerContactBar
+                listingId={car.id}
+                listingTitle={`${car.year} ${car.make} ${car.model}`}
+                sellerName={sellerName}
+                ownerId={car.ownerId}
+                location={car.location}
+                memberSince={car.ownerCreatedAt}
+                activeListingCount={car.ownerActiveListingCount}
+              />
+            )}
+            {!isSold && salonDealer && (
+              <DealerContactBar
+                listingId={car.id}
+                listingTitle={`${car.year} ${car.make} ${car.model}`}
+                dealerId={car.dealerId}
+                dealerSlug={salonDealer.slug || String(salonDealer.id)}
+                dealerName={salonDealer.companyName}
+                dealerLogoUrl={salonDealer.logoUrl}
+              />
+            )}
+
             {isSold ? (
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
                 <p className="font-semibold text-slate-900">{t('status.sold')}</p>
@@ -508,6 +546,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 carId={car.id}
                 createdAt={car.createdAt}
                 bumpedAt={car.bumpedAt}
+                status={car.status}
                 dealerId={car.dealerId}
                 ownerId={car.ownerId}
               />

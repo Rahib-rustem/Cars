@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
+import 'package:avtoline_mobile/src/app/widgets/main_drawer.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
@@ -147,10 +148,17 @@ void main() {
 
     await _pumpCatalog(tester, repository);
 
-    expect(find.widgetWithIcon(OutlinedButton, Icons.tune), findsOneWidget);
-    expect(find.byIcon(Icons.tune), findsOneWidget);
+    // filter_alt_outlined (funnel glyph) — mirrors web's FilterIcon;
+    // Icons.tune is a visibly different slider/equalizer glyph.
+    expect(
+      find.widgetWithIcon(OutlinedButton, Icons.filter_alt_outlined),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.filter_alt_outlined), findsOneWidget);
 
-    await tester.tap(find.widgetWithIcon(OutlinedButton, Icons.tune));
+    await tester.tap(
+      find.widgetWithIcon(OutlinedButton, Icons.filter_alt_outlined),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Marka'), findsWidgets);
   });
@@ -309,12 +317,91 @@ void main() {
     expect(find.text('Uyğun elan tapılmadı'), findsOneWidget);
     expect(repository.callCount, 2);
   });
+
+  testWidgets(
+    'a filtered push (showMenu: false, the default) has no menu icon — only '
+    "Home's own instance gets one",
+    (tester) async {
+      final repository = _FakeCatalogRepository([
+        const Success(
+          CatalogPage(
+            items: [],
+            page: 0,
+            totalPages: 0,
+            totalItems: 0,
+            hasNextPage: false,
+          ),
+        ),
+      ]);
+
+      await _pumpCatalog(tester, repository);
+
+      expect(find.byIcon(Icons.menu), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'showMenu: true opens a hand-rolled drawer overlay whose scrim/panel '
+    "sit in the body area below the header — the header row (elan sayı/"
+    'filter) stays mounted and visible, unlike Scaffold.drawer which paints '
+    'over the whole body',
+    (tester) async {
+      final repository = _FakeCatalogRepository([
+        const Success(
+          CatalogPage(
+            items: [CatalogListing(id: 1, make: 'BMW', model: 'X5')],
+            page: 0,
+            totalPages: 1,
+            totalItems: 1,
+            hasNextPage: false,
+          ),
+        ),
+      ]);
+
+      await _pumpCatalog(tester, repository, showMenu: true);
+
+      expect(find.byIcon(Icons.menu), findsOneWidget);
+      expect(find.text('1 elan tapıldı'), findsOneWidget);
+
+      // Not pumpAndSettle: the drawer's default SessionStatus (restoring,
+      // never advanced here) renders an indeterminate CircularProgressIndicator
+      // skeleton that never settles by design.
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      // MainDrawer's own real content — proves the real drawer opened.
+      expect(find.text('Salonlar'), findsOneWidget);
+      // The header stays mounted and on top instead of being covered —
+      // istifadəçi: "alt menu görünən zaman elanları səhifəsində yuxarıda
+      // olan filter və elan sayıları da görünməlidir".
+      expect(find.text('1 elan tapıldı'), findsOneWidget);
+      expect(find.byIcon(Icons.filter_alt_outlined), findsOneWidget);
+
+      // Tapping the scrim closes it again — checked via the sliding panel's
+      // own position, not text absence: once opened, MainDrawer stays
+      // mounted (just off-screen) so a later re-open can animate too,
+      // rather than rebuilding its restoring-session skeleton from scratch
+      // every time.
+      await tester.tapAt(const Offset(700, 400));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      final panel = tester.widget<AnimatedPositioned>(
+        find.ancestor(
+          of: find.byType(MainDrawer),
+          matching: find.byType(AnimatedPositioned),
+        ),
+      );
+      expect(panel.left, lessThan(0));
+    },
+  );
 }
 
 Future<void> _pumpCatalog(
   WidgetTester tester,
-  CatalogRepository repository,
-) async {
+  CatalogRepository repository, {
+  bool showMenu = false,
+}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -337,7 +424,7 @@ Future<void> _pumpCatalog(
         theme: AppTheme.light(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: const CatalogScreen(),
+        home: CatalogScreen(showMenu: showMenu),
       ),
     ),
   );

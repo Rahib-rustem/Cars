@@ -1,6 +1,7 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/listing_report_reason.dart';
 
 abstract interface class CatalogRemoteDataSource {
   Future<MobileCatalogPageResponse> getListings({
@@ -13,7 +14,9 @@ abstract interface class CatalogRemoteDataSource {
 
   Future<MobileContactPhoneResponse> revealContactPhone(int id);
 
-  Future<void> reportListing(int id, String message);
+  Future<void> reportListing(int id, ListingReportReason reason, String? message);
+
+  Future<bool> hasReportedListing(int id);
 
   Future<List<VehicleMakeResponse>> getMakes();
 
@@ -21,9 +24,12 @@ abstract interface class CatalogRemoteDataSource {
 
   Future<VehicleMakesGroupedResponse> getGroupedMakes();
 
-  Future<List<VehicleModelResponse>> getModels(String makeId);
+  /// The "picker" variant (not the plain `/models` list) — carries the
+  /// `suggested` flag the create-listing form already uses to show the
+  /// most common models in the Azerbaijan market first.
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId);
 
-  Future<List<VehicleModelResponse>> searchModels(
+  Future<List<VehiclePickerModelResponse>> searchModels(
     String makeId, {
     String query = '',
   });
@@ -109,12 +115,43 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
   }
 
   @override
-  Future<void> reportListing(int id, String message) async {
+  Future<void> reportListing(
+    int id,
+    ListingReportReason reason,
+    String? message,
+  ) async {
     await _listingsApi.report(
       id: id,
-      reportListingRequest: ReportListingRequest(message: message),
+      reportListingRequest: ReportListingRequest(
+        reason: _toApiReason(reason),
+        message: message,
+      ),
     );
   }
+
+  @override
+  Future<bool> hasReportedListing(int id) async {
+    final response = await _listingsApi.hasReported(id: id);
+    return response.data?.reported ?? false;
+  }
+
+  static ReportListingRequestReasonEnum _toApiReason(
+    ListingReportReason reason,
+  ) => switch (reason) {
+    ListingReportReason.spam => ReportListingRequestReasonEnum.SPAM,
+    ListingReportReason.misleadingPrice =>
+      ReportListingRequestReasonEnum.MISLEADING_PRICE,
+    ListingReportReason.alreadySold =>
+      ReportListingRequestReasonEnum.ALREADY_SOLD,
+    ListingReportReason.fraud => ReportListingRequestReasonEnum.FRAUD,
+    ListingReportReason.inappropriateContent =>
+      ReportListingRequestReasonEnum.INAPPROPRIATE_CONTENT,
+    ListingReportReason.duplicateListing =>
+      ReportListingRequestReasonEnum.DUPLICATE_LISTING,
+    ListingReportReason.wrongCategory =>
+      ReportListingRequestReasonEnum.WRONG_CATEGORY,
+    ListingReportReason.other => ReportListingRequestReasonEnum.OTHER,
+  };
 
   @override
   Future<List<VehicleMakeResponse>> getMakes() async =>
@@ -132,15 +169,15 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
   }
 
   @override
-  Future<List<VehicleModelResponse>> getModels(String makeId) async =>
-      (await _api.models(makeId: makeId, limit: 100)).data ?? const [];
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
+      (await _api.pickerModels(makeId: makeId)).data ?? const [];
 
   @override
-  Future<List<VehicleModelResponse>> searchModels(
+  Future<List<VehiclePickerModelResponse>> searchModels(
     String makeId, {
     String query = '',
   }) async =>
-      (await _api.models(makeId: makeId, q: query.trim(), limit: 100)).data ??
+      (await _api.pickerModels(makeId: makeId, q: query.trim())).data ??
       const [];
 
   @override

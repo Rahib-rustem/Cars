@@ -2,26 +2,34 @@ import 'package:flutter/material.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
+import 'package:avtoline_mobile/src/app/widgets/notification_bell.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_chip_display.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_filter_trigger_button.dart';
 
 class CatalogResultsHeader extends StatelessWidget {
   const CatalogResultsHeader({
     required this.totalItems,
     required this.filter,
-    required this.onClear,
-    required this.onRemoveChip,
+    required this.onFilterTap,
+    required this.showNotificationBell,
+    this.leading,
     super.key,
   });
 
   final int totalItems;
   final CatalogFilter filter;
-  final VoidCallback onClear;
-  final ValueChanged<CatalogFilter> onRemoveChip;
+  final VoidCallback onFilterTap;
+  final bool showNotificationBell;
+
+  /// Home instance's hamburger menu button — null everywhere else.
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
-    final chips = catalogFilterChipDisplays(filter, context.l10n);
+    final filterCount = catalogFilterChipDisplays(filter, context.l10n).length;
+    final theme = Theme.of(context);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.md,
@@ -29,44 +37,27 @@ class CatalogResultsHeader extends StatelessWidget {
         AppSpacing.md,
         AppSpacing.xs,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(
-            context.l10n.catalogResultsCount(totalItems),
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              fontWeight: FontWeight.w500,
+          ?leading,
+          Expanded(
+            child: Text(
+              context.l10n.catalogResultsCount(totalItems),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+                fontWeight: FontWeight.w500,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-          if (chips.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.xs),
-            SizedBox(
-              height: 40,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: [
-                  for (final chip in chips)
-                    Padding(
-                      padding: const EdgeInsets.only(right: AppSpacing.xs),
-                      child: InputChip(
-                        label: Text(chip.label),
-                        visualDensity: VisualDensity.compact,
-                        onDeleted: () => onRemoveChip(
-                          removeCatalogFilterChip(filter, chip.key),
-                        ),
-                      ),
-                    ),
-                  ActionChip(
-                    avatar: const Icon(Icons.close, size: 16),
-                    label: Text(context.l10n.catalogClearFilter),
-                    onPressed: onClear,
-                    visualDensity: VisualDensity.compact,
-                  ),
-                ],
-              ),
-            ),
+          if (showNotificationBell) ...[
+            const NotificationBell(),
+            const SizedBox(width: AppSpacing.xs),
           ],
+          CatalogFilterTriggerButton(
+            count: filterCount,
+            onPressed: onFilterTap,
+          ),
         ],
       ),
     );

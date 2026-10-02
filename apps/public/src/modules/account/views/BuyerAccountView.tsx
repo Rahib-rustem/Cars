@@ -32,6 +32,7 @@ const STATUS_COLOR = {
   REJECTED: 'red',
   SOLD: 'blue',
   ARCHIVED: 'gray',
+  EXPIRED: 'gray',
 } as const;
 
 const STATUS_I18N: Record<string, string> = {
@@ -40,6 +41,7 @@ const STATUS_I18N: Record<string, string> = {
   REJECTED: 'rejected',
   SOLD: 'sold',
   ARCHIVED: 'archived',
+  EXPIRED: 'expired',
 };
 
 /** /account — listings only. Personal info lives on /account/profile. */

@@ -108,6 +108,27 @@ class CarControllerTest {
     }
 
     @Test
+    void getCars_nonWhitelistedSortField_isClampedToUnsorted_thenBecomesBumpAwareNewest() {
+        // A sort field outside CatalogSort.OPTIONS (e.g. probing an entity internal like
+        // "vin") must not reach the query — it should behave exactly like no sort at all.
+        Pageable requested = PageRequest.of(0, 12, Sort.by(Sort.Direction.ASC, "vin"));
+        Pageable bumpAware = PageRequest.of(0, 12, CatalogSort.NEWEST);
+        stubGetCars(bumpAware, new PageImpl<>(java.util.List.of()));
+
+        callGetCars(requested);
+
+        ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
+        verify(carService).getCars(
+                any(), any(), any(), any(), any(), any(), any(), any(),
+                any(), any(), any(), any(), any(), any(), any(), any(),
+                any(), any(), any(), any(), any(), any(), any(), any(),
+                any(), any(), any(), any(), any(), any(), any(), any(),
+                captor.capture()
+        );
+        assertEquals(bumpAware, captor.getValue());
+    }
+
+    @Test
     void getDealerCars_substitutesBumpAwareSort_whenNoExplicitSortIsRequested() {
         Pageable requested = PageRequest.of(0, 12);
         Pageable bumpAware = PageRequest.of(0, 12, CatalogSort.NEWEST);

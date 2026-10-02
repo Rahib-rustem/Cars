@@ -30,6 +30,7 @@ const STATUS_OPTIONS: FilterOption<CarStatus | ''>[] = [
   { value: 'REJECTED', label: t('status.rejected') },
   { value: 'SOLD', label: t('status.sold') },
   { value: 'ARCHIVED', label: t('status.archived') },
+  { value: 'EXPIRED', label: t('status.expired') },
 ];
 
 const STATUS_COLORS: Record<CarStatus, 'orange' | 'green' | 'red' | 'blue' | 'gray'> = {
@@ -38,6 +39,7 @@ const STATUS_COLORS: Record<CarStatus, 'orange' | 'green' | 'red' | 'blue' | 'gr
   REJECTED: 'red',
   SOLD: 'blue',
   ARCHIVED: 'gray',
+  EXPIRED: 'gray',
 };
 
 const STATUS_LABELS: Record<CarStatus, string> = {
@@ -46,6 +48,7 @@ const STATUS_LABELS: Record<CarStatus, string> = {
   REJECTED: t('status.rejected'),
   SOLD: t('status.sold'),
   ARCHIVED: t('status.archived'),
+  EXPIRED: t('status.expired'),
 };
 
 function sellerLabel(car: AdminCar): string {

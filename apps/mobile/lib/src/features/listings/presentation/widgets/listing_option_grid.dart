@@ -53,6 +53,11 @@ class ListingOptionGrid extends StatefulWidget {
     this.enabled = true,
     this.forceIconGrid = false,
     this.fallbackIcon = Icons.directions_car_outlined,
+    this.startCollapsed = false,
+    this.placeholder,
+    this.fullWidthCollapsed = false,
+    this.expanded,
+    this.onExpandedChanged,
     super.key,
   });
 
@@ -62,6 +67,27 @@ class ListingOptionGrid extends StatefulWidget {
   final bool loading;
   final bool enabled;
   final ValueChanged<ListingCatalogOption> onChanged;
+
+  /// When true, an unanswered field renders as a closed, tappable
+  /// placeholder pill instead of auto-expanding its grid — the filter
+  /// context wants the picker to stay out of the way until the user
+  /// explicitly asks for it, unlike the create-listing flow (the default,
+  /// `false`), which auto-expands the next unanswered field to guide the
+  /// user step by step. Clearing a field also returns it to this closed
+  /// state rather than reopening the grid automatically.
+  final bool startCollapsed;
+
+  /// Text shown on the closed placeholder pill when [startCollapsed] is
+  /// true and nothing is selected yet. Defaults to [label] itself.
+  final String? placeholder;
+
+  /// When true, the closed placeholder/summary pill stretches to fill
+  /// whatever width its parent gives it (a `Row`'s `Expanded`, or a plain
+  /// full-width slot) instead of sizing to its own content — for a field
+  /// the caller is explicitly laying out at a fixed width (e.g. make/model
+  /// sitting 50/50 on one row), rather than several short fields packed
+  /// side by side in a `Wrap`.
+  final bool fullWidthCollapsed;
 
   /// Renders as the standard card grid (see [_IconGrid]) even when none of
   /// [values] carry a real logo/icon — a model or year has no artwork of
@@ -107,6 +133,19 @@ class ListingOptionGrid extends StatefulWidget {
   /// false, [otherLabel] renders as the tappable reveal link instead.
   final bool showOther;
 
+  /// Lifts the open/closed state to the caller — `null` (the default)
+  /// keeps it internal, as every other field does. A caller that lays out
+  /// several [startCollapsed] fields sharing one row (e.g. make/model
+  /// 50/50) needs this: while one of them is actively being picked, it
+  /// should claim the full row on its own instead of staying squeezed
+  /// into its half — something only the caller, watching every sibling at
+  /// once, can decide.
+  final bool? expanded;
+
+  /// Fires whenever this field's own open/closed state would change —
+  /// only meaningful together with [expanded]. Ignored otherwise.
+  final ValueChanged<bool>? onExpandedChanged;
+
   static const searchThreshold = 8;
 
   @override
@@ -116,7 +155,19 @@ class ListingOptionGrid extends StatefulWidget {
 class _ListingOptionGridState extends State<ListingOptionGrid> {
   final _search = TextEditingController();
   var _query = '';
-  late var _expanded = widget.selectedId == null;
+  late var _expanded = !widget.startCollapsed && widget.selectedId == null;
+
+  /// The effective open/closed state — [widget.expanded] when the caller
+  /// controls it, otherwise this widget's own internal state.
+  bool get _isExpanded => widget.expanded ?? _expanded;
+
+  void _setExpanded(bool value) {
+    if (widget.onExpandedChanged != null) {
+      widget.onExpandedChanged!(value);
+    } else {
+      setState(() => _expanded = value);
+    }
+  }
 
   @override
   void didUpdateWidget(covariant ListingOptionGrid oldWidget) {
@@ -126,8 +177,17 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
       // handler below, but an auto-selected value only ever shows up here,
       // as a prop change from unselected to selected.
       _expanded = false;
-    } else if (oldWidget.selectedId != null && widget.selectedId == null) {
+    } else if (!widget.startCollapsed &&
+        oldWidget.selectedId != null &&
+        widget.selectedId == null) {
+      // Only auto-reopens the grid on external clear when the field isn't
+      // in startCollapsed mode — there, clearing should return to the
+      // closed placeholder pill, not spring the grid back open unasked.
       _expanded = true;
+    } else if (widget.startCollapsed &&
+        oldWidget.selectedId != null &&
+        widget.selectedId == null) {
+      _expanded = false;
     }
   }
 
@@ -141,12 +201,20 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
   Widget build(BuildContext context) {
     final selected = _selected();
     final Widget child;
-    if (!_expanded && selected != null) {
+    if (!_isExpanded && selected != null) {
       child = _CollapsedSummary(
         key: const ValueKey('collapsed'),
         label: widget.label,
         option: selected,
         onClear: widget.enabled ? widget.onClear : null,
+        fullWidth: widget.fullWidthCollapsed,
+      );
+    } else if (!_isExpanded && selected == null) {
+      child = _CollapsedPlaceholder(
+        key: const ValueKey('placeholder'),
+        text: widget.placeholder ?? widget.label,
+        onTap: widget.enabled ? () => _setExpanded(true) : null,
+        fullWidth: widget.fullWidthCollapsed,
       );
     } else {
       final expanded = _Expanded(
@@ -163,7 +231,7 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
         searchController: _search,
         onSelected: (option) {
           widget.onChanged(option);
-          setState(() => _expanded = false);
+          _setExpanded(false);
         },
         otherValues: widget.otherValues,
         otherLabel: widget.otherLabel,
@@ -171,6 +239,10 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
         showOther: widget.showOther,
         forceIconGrid: widget.forceIconGrid,
         fallbackIcon: widget.fallbackIcon,
+        // A startCollapsed field that opened but wasn't answered needs an
+        // explicit way back to the closed pill — it didn't auto-open, so it
+        // shouldn't only be dismissible by forcing a pick.
+        onClose: widget.startCollapsed ? () => _setExpanded(false) : null,
       );
       // Any field still being picked — short or long — claims the full row,
       // explicitly sizing to the available width so it still lays out
@@ -181,10 +253,24 @@ class _ListingOptionGridState extends State<ListingOptionGrid> {
       // reading as if it were part of that "already chosen" group, when it
       // was in fact still waiting on the user. Only a genuinely *answered*
       // field (the branch above) stays a compact pill packed with others.
+      // startCollapsed fields open as a distinct panel, not inline content
+      // that runs straight into whatever field sits below it — a bordered
+      // card gives it a felt top and bottom edge, matching how web's own
+      // picker panels read as a contained surface.
+      final panelled = widget.startCollapsed
+          ? Container(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.border),
+                borderRadius: BorderRadius.circular(AppRadii.md),
+              ),
+              child: expanded,
+            )
+          : expanded;
       child = LayoutBuilder(
         key: const ValueKey('expanded-full'),
         builder: (context, constraints) =>
-            SizedBox(width: constraints.maxWidth, child: expanded),
+            SizedBox(width: constraints.maxWidth, child: panelled),
       );
     }
     // An auto-select (make → model → year → body type → ...) collapses
@@ -253,6 +339,7 @@ class _Expanded extends StatelessWidget {
     this.showOther = false,
     this.forceIconGrid = false,
     this.fallbackIcon,
+    this.onClose,
   });
 
   final String label;
@@ -268,6 +355,11 @@ class _Expanded extends StatelessWidget {
   final String? otherLabel;
   final VoidCallback? onShowOther;
   final bool showOther;
+
+  /// Collapses back to the closed placeholder without picking anything —
+  /// only set for a [ListingOptionGrid.startCollapsed] field, which didn't
+  /// auto-open and so needs an explicit way to close again.
+  final VoidCallback? onClose;
 
   /// Renders as the same icon+name grid as makes/body types even though
   /// these options carry no logo/icon of their own (model, year) — matches
@@ -352,7 +444,6 @@ class _Expanded extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
             Text(label, style: Theme.of(context).textTheme.labelLarge),
             if (loading) ...[
@@ -360,6 +451,17 @@ class _Expanded extends StatelessWidget {
               const SizedBox.square(
                 dimension: 14,
                 child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ],
+            if (onClose != null) ...[
+              const Spacer(),
+              InkWell(
+                onTap: onClose,
+                borderRadius: BorderRadius.circular(AppRadii.md),
+                child: const Padding(
+                  padding: EdgeInsets.all(2),
+                  child: Icon(Icons.close, size: 18),
+                ),
               ),
             ],
           ],
@@ -496,7 +598,9 @@ class _IconGrid extends StatelessWidget {
         crossAxisCount: _crossAxisCount,
         crossAxisSpacing: AppSpacing.xs,
         mainAxisSpacing: AppSpacing.xs,
-        mainAxisExtent: _hasAnyGlyph ? 84 : 40,
+        // Taller than before — the name now wraps to 2 lines instead of
+        // clipping to "Chev…"/"Land…" at 1, so each cell needs the room.
+        mainAxisExtent: _hasAnyGlyph ? 94 : 50,
       ),
       itemBuilder: (context, index) {
         final option = values[index];
@@ -568,10 +672,16 @@ class _IconCard extends StatelessWidget {
               ],
               Text(
                 option.name,
-                maxLines: 1,
+                // Smaller + tighter line height than the theme default, and
+                // two lines instead of one — a name like "Chevrolet" or
+                // "Land Rover" was clipping to "Chev…"/"Land…" at the old
+                // single-line size, which read as broken, not just tight.
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.labelSmall,
+                style: Theme.of(
+                  context,
+                ).textTheme.labelSmall?.copyWith(fontSize: 10, height: 1.15),
               ),
             ],
           ),
@@ -978,17 +1088,95 @@ class _NetworkGlyph extends StatelessWidget {
   }
 }
 
+/// Closed, tappable field shown for an unanswered [ListingOptionGrid] in
+/// [ListingOptionGrid.startCollapsed] mode — a neutral pill (not the
+/// brand-tinted [_CollapsedSummary], which implies "already chosen") with a
+/// chevron signaling there's a panel behind it, matching web's
+/// closed-until-clicked `FilterSuggestInput`.
+class _CollapsedPlaceholder extends StatelessWidget {
+  const _CollapsedPlaceholder({
+    required this.text,
+    required this.onTap,
+    this.fullWidth = false,
+    super.key,
+  });
+
+  final String text;
+  final VoidCallback? onTap;
+  final bool fullWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(AppRadii.md),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        onTap: onTap,
+        child: Container(
+          width: fullWidth ? double.infinity : null,
+          constraints: fullWidth
+              ? null
+              : const BoxConstraints(minWidth: 96, maxWidth: 180),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: AppSpacing.xs,
+          ),
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.border),
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          child: Row(
+            mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
+            children: [
+              // Expanded pins the chevron to the field's far right edge —
+              // Flexible alone would leave it floating right after the
+              // text once the container is stretched to fill a row.
+              fullWidth
+                  ? Expanded(
+                      child: Text(
+                        text,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    )
+                  : Flexible(
+                      child: Text(
+                        text,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ),
+              const SizedBox(width: AppSpacing.xxs),
+              Icon(
+                Icons.keyboard_arrow_down,
+                size: 18,
+                color: AppColors.mutedInk,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _CollapsedSummary extends StatelessWidget {
   const _CollapsedSummary({
     required this.label,
     required this.option,
     required this.onClear,
+    this.fullWidth = false,
     super.key,
   });
 
   final String label;
   final ListingCatalogOption option;
   final VoidCallback? onClear;
+  final bool fullWidth;
 
   /// A generation's photo is noticeably wider than an icon/logo (matches
   /// web's own `h-16 w-[6.5rem]` generation thumbnail vs `h-7 w-7` make
@@ -1006,7 +1194,10 @@ class _CollapsedSummary extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.md),
         onTap: onClear,
         child: Container(
-          constraints: BoxConstraints(maxWidth: _hasPhoto ? 220 : 180),
+          width: fullWidth ? double.infinity : null,
+          constraints: fullWidth
+              ? null
+              : BoxConstraints(maxWidth: _hasPhoto ? 220 : 180),
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.xs,
             vertical: AppSpacing.xxs,
@@ -1016,7 +1207,7 @@ class _CollapsedSummary extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadii.md),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
             children: [
               if (_hasPhoto) ...[
                 ClipRRect(
@@ -1047,7 +1238,7 @@ class _CollapsedSummary extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.xxs),
               ],
-              Flexible(
+              (fullWidth ? Expanded.new : Flexible.new)(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,

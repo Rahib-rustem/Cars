@@ -377,4 +377,78 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """)
     List<Object[]> findYearLandingStatsByMakeAndModel(
             @Param("make") String make, @Param("model") String model, @Param("status") CarStatus status);
+
+    /** model, count, lastModified — scoped to one location + make, for resolving a single
+     * city × make × model hub (the "Chevrolet Equinox Bakıda" long-tail page). */
+    @Query("""
+            SELECT c.model, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status
+              AND c.location = :location
+              AND c.make = :make
+              AND c.model IS NOT NULL AND TRIM(c.model) <> ''
+            GROUP BY c.model
+            ORDER BY COUNT(c) DESC, c.model ASC
+            """)
+    List<Object[]> findModelLandingStatsByLocationAndMake(
+            @Param("location") String location, @Param("make") String make, @Param("status") CarStatus status);
+
+    /** location, make, model, count, lastModified — every city/make/model combo, for the sitemap. */
+    @Query("""
+            SELECT c.location, c.make, c.model, COUNT(c), MAX(COALESCE(c.updatedAt, c.createdAt))
+            FROM Car c
+            WHERE c.status = :status
+              AND c.location IS NOT NULL AND TRIM(c.location) <> ''
+              AND c.make IS NOT NULL AND TRIM(c.make) <> ''
+              AND c.model IS NOT NULL AND TRIM(c.model) <> ''
+            GROUP BY c.location, c.make, c.model
+            ORDER BY COUNT(c) DESC
+            """)
+    List<Object[]> findCityModelLandingStats(@Param("status") CarStatus status);
+
+    /** Bulk-expires ACTIVE listings whose effective recency (last bump, or creation if never
+     * bumped — same COALESCE as {@link Car#effectiveRecency}) is older than the cutoff. Returns
+     * the number of rows flipped, for the scheduler's log line. */
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("""
+            UPDATE Car c SET c.status = com.cars.car.CarStatus.EXPIRED
+            WHERE c.status = com.cars.car.CarStatus.ACTIVE
+              AND COALESCE(c.bumpedAt, c.createdAt) < :cutoff
+            """)
+    int expireStaleActiveListings(@Param("cutoff") java.time.LocalDateTime cutoff);
+
+    /**
+     * Typo-tolerant make search — pg_trgm {@code similarity()} scores a misspelled query
+     * ("byuik") against the real value ("Buick") by shared 3-letter fragments, no external
+     * AI/API call. {@code %} operator (uses the session's similarity_threshold, default 0.3)
+     * pre-filters candidates so the GIN trigram index can be used; plain ILIKE is added so
+     * short/exact prefixes (weak trigram signal below ~4 chars) still match reliably.
+     */
+    @Query(value = """
+            SELECT make, COUNT(*) AS cnt, MAX(similarity(make, :q)) AS sim
+            FROM cars
+            WHERE status = 'ACTIVE'
+              AND make IS NOT NULL AND TRIM(make) <> ''
+              AND (make % :q OR make ILIKE '%' || :q || '%')
+            GROUP BY make
+            ORDER BY sim DESC, cnt DESC
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<Object[]> searchMakesFuzzy(@Param("q") String query, @Param("limit") int limit);
+
+    /** Same idea as {@link #searchMakesFuzzy}, scoped to make+model pairs — matches on either
+     * field so "byuik encore" and "buick enkor" both still find "Buick Encore". */
+    @Query(value = """
+            SELECT make, model, COUNT(*) AS cnt,
+                   MAX(GREATEST(similarity(make, :q), similarity(model, :q))) AS sim
+            FROM cars
+            WHERE status = 'ACTIVE'
+              AND make IS NOT NULL AND TRIM(make) <> ''
+              AND model IS NOT NULL AND TRIM(model) <> ''
+              AND (make % :q OR model % :q OR make ILIKE '%' || :q || '%' OR model ILIKE '%' || :q || '%')
+            GROUP BY make, model
+            ORDER BY sim DESC, cnt DESC
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<Object[]> searchModelsFuzzy(@Param("q") String query, @Param("limit") int limit);
 }

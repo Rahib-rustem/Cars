@@ -15,8 +15,10 @@ import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dar
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
 
 void main() {
-  // Mirrors app_router.dart's 5-branch order: Home, Catalog, CreateListing,
-  // Inquiries (login-gated), Profile (login-gated).
+  // Mirrors app_router.dart's 5-branch order: Home, Search, CreateListing,
+  // Inquiries, Profile. All five always shown, signed in or not (matches
+  // web's BottomNav.tsx; Inquiries/Profile handle an anonymous visitor with
+  // their own SignInRequiredView, same as web's middleware redirect).
   GoRouter buildRouter({required String initialLocation}) => GoRouter(
     initialLocation: initialLocation,
     routes: [
@@ -25,7 +27,7 @@ void main() {
           navigationShell: shell,
           children: const [
             _Home(),
-            _Catalog(),
+            _Search(),
             _Create(),
             _Inquiries(),
             _Profile(),
@@ -37,7 +39,7 @@ void main() {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/catalog', builder: (_, _) => const _Catalog()),
+              GoRoute(path: '/search', builder: (_, _) => const _Search()),
             ],
           ),
           StatefulShellBranch(
@@ -93,45 +95,97 @@ void main() {
   }
 
   testWidgets(
-    'the bar is never fully hidden — anonymous sessions still see Home/'
-    'Catalog/Create, just not the login-gated Sorğular/Profil destinations',
+    'all five destinations show, with their labels, even for an anonymous '
+    'session — matches web, which never hides Mesajlar/Kabinet either',
     (tester) async {
       await pumpShell(tester, authenticated: false);
 
-      expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.byType(NavigationDestination), findsNWidgets(3));
-      expect(find.byIcon(Icons.directions_car_outlined), findsOneWidget);
-      expect(find.byIcon(Icons.add_circle_outline), findsOneWidget);
-      expect(find.byIcon(Icons.message_outlined), findsNothing);
-      expect(find.byIcon(Icons.person_outline), findsNothing);
+      expect(find.text('Ana səhifə'), findsOneWidget);
+      expect(find.text('Axtarış'), findsOneWidget);
+      expect(find.text('Yeni elan'), findsOneWidget);
+      expect(find.text('Mesajlar'), findsOneWidget);
+      expect(find.text('Profil'), findsOneWidget);
+      expect(find.byIcon(Icons.search_outlined), findsOneWidget);
+      // "Yeni elan" always renders the filled plus — an elevated brand-
+      // colored circle, not a plain destination icon with an outline state.
+      expect(find.byIcon(Icons.add_rounded), findsOneWidget);
+      expect(find.byIcon(Icons.chat_bubble_outline), findsOneWidget);
+      expect(find.byIcon(Icons.person_outline), findsOneWidget);
     },
   );
 
-  testWidgets('a signed-in session sees four destinations without Messages', (
+  testWidgets('tapping a tab switches to that branch, signed in or not', (
+    tester,
+  ) async {
+    await pumpShell(tester, authenticated: false);
+
+    await tester.tap(find.byIcon(Icons.search_outlined));
+    await tester.pumpAndSettle();
+    expect(find.byType(_Search), findsOneWidget);
+
+    // Anonymous tap into a personal tab isn't blocked at the shell level —
+    // the real Inquiries/Profile screens each show their own
+    // SignInRequiredView, covered by their own widget tests.
+    await tester.tap(find.byIcon(Icons.person_outline));
+    await tester.pumpAndSettle();
+    expect(find.byType(_Profile), findsOneWidget);
+  });
+
+  testWidgets('a signed-in session can reach every tab, Sorğular included', (
     tester,
   ) async {
     await pumpShell(tester, authenticated: true);
 
-    expect(find.byType(NavigationDestination), findsNWidgets(4));
-    expect(find.byIcon(Icons.message_outlined), findsNothing);
-    expect(find.byIcon(Icons.person_outline), findsOneWidget);
-
-    await tester.tap(find.byIcon(Icons.directions_car_outlined));
+    await tester.tap(find.byIcon(Icons.chat_bubble_outline));
     await tester.pumpAndSettle();
 
-    expect(find.byType(_Catalog), findsOneWidget);
+    expect(find.byType(_Inquiries), findsOneWidget);
   });
 
   testWidgets(
-    'signing out while on a now-hidden branch falls back to Home in the '
-    'bar instead of crashing on an out-of-range selected index',
+    'the bar hides on scroll-down and reappears on scroll-up, matching web',
     (tester) async {
-      await pumpShell(tester, authenticated: false, initialLocation: '/create');
+      await pumpShell(tester, authenticated: false);
 
-      await tester.tap(find.byIcon(Icons.home_outlined));
+      AnimatedSlide slide() => tester.widget(find.byType(AnimatedSlide));
+      expect(slide().offset, Offset.zero);
+
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
       await tester.pumpAndSettle();
 
-      expect(find.byType(_Home), findsOneWidget);
+      expect(slide().offset, const Offset(0, 1));
+
+      await tester.drag(find.byType(ListView), const Offset(0, 300));
+      await tester.pumpAndSettle();
+
+      expect(slide().offset, Offset.zero);
+    },
+  );
+
+  testWidgets(
+    'content always fills the full screen — the bar overlays it (extendBody)'
+    ' instead of shrinking it, so hiding the bar reveals content that was '
+    'already there rather than triggering a resize',
+    (tester) async {
+      await pumpShell(tester, authenticated: false);
+
+      final fullHeight = tester.getSize(find.byType(IndexedStack)).height;
+      expect(
+        fullHeight,
+        tester.view.physicalSize.height / tester.view.devicePixelRatio,
+      );
+
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+
+      // Same height either way — nothing about the content's own layout
+      // changes as the bar slides away; only the bar's own position does.
+      expect(tester.getSize(find.byType(IndexedStack)).height, fullHeight);
+
+      await tester.drag(find.byType(ListView), const Offset(0, 300));
+      await tester.pumpAndSettle();
+
+      expect(tester.getSize(find.byType(IndexedStack)).height, fullHeight);
     },
   );
 }
@@ -173,15 +227,22 @@ class _FakeInquiriesRepository implements InquiriesRepository {
 class _Home extends StatelessWidget {
   const _Home();
   @override
-  Widget build(BuildContext context) =>
-      const Scaffold(body: Center(child: Text('home')));
+  Widget build(BuildContext context) => Scaffold(
+    body: ListView.builder(
+      itemCount: 50,
+      itemBuilder: (context, index) => SizedBox(
+        height: 80,
+        child: Text(index == 0 ? 'home' : 'item $index'),
+      ),
+    ),
+  );
 }
 
-class _Catalog extends StatelessWidget {
-  const _Catalog();
+class _Search extends StatelessWidget {
+  const _Search();
   @override
   Widget build(BuildContext context) =>
-      const Scaffold(body: Center(child: Text('catalog')));
+      const Scaffold(body: Center(child: Text('search')));
 }
 
 class _Create extends StatelessWidget {

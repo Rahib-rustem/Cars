@@ -24,6 +24,38 @@ class AppLocalizationsAz extends AppLocalizations {
   String get homeBrowseHint => 'Minlərlə avtomobil elanı';
 
   @override
+  String get searchTitle => 'Axtarış';
+
+  @override
+  String get searchPlaceholderPrefix => 'Məsələn:';
+
+  @override
+  String get searchExample1 => 'Mercedes E200';
+
+  @override
+  String get searchExample2 => 'Prius 2015';
+
+  @override
+  String get searchExample3 => 'ucuz Kia Sportage';
+
+  @override
+  String get searchExample4 => 'BMW X5 2020';
+
+  @override
+  String get searchLoading => 'Axtarılır...';
+
+  @override
+  String get searchEmpty => 'Nəticə tapılmadı';
+
+  @override
+  String get searchClear => 'Sıfırla';
+
+  @override
+  String searchResultCount(int count) {
+    return '$count elan';
+  }
+
+  @override
   String get catalogTitle => 'Avtomobillər';
 
   @override
@@ -74,22 +106,25 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogAllModels => 'Bütün modellər';
 
   @override
-  String get catalogMinYear => 'Minimum il';
+  String get catalogFilterPriceRange => 'Qiymət (₼)';
 
   @override
-  String get catalogMaxYear => 'Maksimum il';
+  String get catalogFilterYearRange => 'İl';
 
   @override
-  String get catalogMinPrice => 'Minimum qiymət';
+  String get catalogFilterPriceLabel => 'Qiymət';
 
   @override
-  String get catalogMaxPrice => 'Maksimum qiymət';
+  String get catalogFilterYearLabel => 'Buraxılış ili';
 
   @override
   String get catalogApplyFilter => 'Axtar';
 
   @override
   String get catalogClearFilter => 'Təmizlə';
+
+  @override
+  String get catalogFilterClearAll => 'Filtrləri təmizlə';
 
   @override
   String get catalogFilterSectionMain => 'Əsas';
@@ -116,10 +151,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogAvailabilityByOrder => 'Sifarişlə';
 
   @override
-  String get catalogFilterSectionTech => 'Texniki';
+  String get catalogFilterSectionTech => 'Texniki parametrlər';
 
   @override
-  String get catalogFilterSectionHistory => 'Tarixçə';
+  String get catalogFilterSectionHistory => 'Vəziyyət';
 
   @override
   String get catalogFilterSectionOther => 'Digər';
@@ -197,21 +232,6 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogBodyVan => 'Furqon';
 
   @override
-  String get catalogSortNewest => 'Ən yeni';
-
-  @override
-  String get catalogSortPriceAsc => 'Qiymət: ucuzdan bahaya';
-
-  @override
-  String get catalogSortPriceDesc => 'Qiymət: bahadan ucuza';
-
-  @override
-  String get catalogSortYearDesc => 'İl: yenidən köhnəyə';
-
-  @override
-  String get catalogSortMileageAsc => 'Yürüş: azdan çoxa';
-
-  @override
   String get catalogFilterMileageRange => 'Yürüş (km)';
 
   @override
@@ -233,7 +253,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilterTransmission => 'Ötürücü qutusu';
 
   @override
-  String get catalogFilterDrivetrain => 'Ban tipi';
+  String get catalogFilterDrivetrain => 'Ötürücü';
 
   @override
   String get catalogFilterColor => 'Rəng';
@@ -290,7 +310,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogFilterSort => 'Sıralama';
 
   @override
-  String get catalogFilterExtras => 'Əlavələr';
+  String get catalogFilterExtras => 'Avadanlıq';
 
   @override
   String get catalogFilterId => 'Elan ID';
@@ -588,6 +608,45 @@ class AppLocalizationsAz extends AppLocalizations {
       'Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın.';
 
   @override
+  String get detailSellerInfo => 'Satıcı haqqında';
+
+  @override
+  String get detailSellerDetails => 'Satıcı məlumatları';
+
+  @override
+  String get detailSellerMemberSinceLabel => 'SAYTDA';
+
+  @override
+  String detailSellerMemberSinceValue(String year) {
+    return '$year-ci ildən';
+  }
+
+  @override
+  String get detailActiveListingsLabel => 'AKTİV ELANLAR';
+
+  @override
+  String detailActiveListingsValue(int count) {
+    return '$count Avtomobil';
+  }
+
+  @override
+  String get detailChooseContactMethod => 'Əlaqə üsulunu seçin';
+
+  @override
+  String get detailWhatsappWrite => 'WhatsApp-da yazın';
+
+  @override
+  String get detailSendMessage => 'Mesajı göndər';
+
+  @override
+  String get detailMessageAbout => 'Sorğu elan haqqında:';
+
+  @override
+  String detailMessageTemplate(String title) {
+    return 'Salam, $title elanı hələ də aktivdir? Qiymətdə razılaşmaq olar?';
+  }
+
+  @override
   String get detailShare => 'Elanı paylaş';
 
   @override
@@ -597,7 +656,45 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailReportAction => 'Elanı şikayət et';
 
   @override
+  String get detailReportAlreadyReported =>
+      'Siz bu elanı artıq şikayət etmisiniz';
+
+  @override
+  String get detailReportReasonLabel => 'Şikayət səbəbi';
+
+  @override
+  String get detailReportReasonRequired => 'Zəhmət olmasa səbəb seçin';
+
+  @override
+  String get detailReportReasonSpam => 'Spam / reklam';
+
+  @override
+  String get detailReportReasonMisleadingPrice => 'Qiymət aldadıcıdır';
+
+  @override
+  String get detailReportReasonAlreadySold => 'Artıq satılıb';
+
+  @override
+  String get detailReportReasonFraud => 'Fırıldaqçılıq şübhəsi';
+
+  @override
+  String get detailReportReasonInappropriateContent => 'Uyğunsuz məzmun';
+
+  @override
+  String get detailReportReasonDuplicateListing => 'Dublikat elan';
+
+  @override
+  String get detailReportReasonWrongCategory => 'Yanlış kateqoriya';
+
+  @override
+  String get detailReportReasonOther => 'Digər';
+
+  @override
   String get detailReportPlaceholder => 'Problemi qısaca izah edin...';
+
+  @override
+  String get detailReportPlaceholderOptional =>
+      'Əlavə izahat (istəyə bağlı)...';
 
   @override
   String get detailReportMessageRequired => 'Zəhmət olmasa qısa izahat yazın';
@@ -616,6 +713,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get detailReportError => 'Şikayət göndərilmədi. Yenidən cəhd edin.';
 
   @override
+  String get detailReportAlreadyReportedError =>
+      'Siz bu elanı artıq şikayət etmisiniz';
+
+  @override
   String get authSignIn => 'Daxil ol';
 
   @override
@@ -623,6 +724,12 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get navHome => 'Ana səhifə';
+
+  @override
+  String get navBottomCreate => 'Yeni elan';
+
+  @override
+  String get navMenu => 'Menyu';
 
   @override
   String get authTitle => 'Hesaba giriş';
@@ -1699,6 +1806,9 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get managedListingStatusArchived => 'Arxivdə';
+
+  @override
+  String get managedListingStatusExpired => 'Müddəti bitib';
 
   @override
   String managedListingRejectedReason(String reason) {

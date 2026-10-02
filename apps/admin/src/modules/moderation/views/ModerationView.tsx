@@ -34,6 +34,7 @@ const STATUS_OPTIONS: FilterOption<CarStatus>[] = [
   { value: 'REJECTED', label: t('status.rejected') },
   { value: 'ARCHIVED', label: t('status.archived') },
   { value: 'SOLD', label: t('status.sold') },
+  { value: 'EXPIRED', label: t('status.expired') },
 ];
 
 function sellerLabel(car: AdminCar): string {

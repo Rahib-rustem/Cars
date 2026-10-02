@@ -2,6 +2,7 @@ import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_grouped_makes.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/listing_report_reason.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 
 /// Default vehicle-search stubs for lightweight test doubles.
@@ -32,6 +33,12 @@ mixin CatalogRepositoryVehicleSearchStubs implements CatalogRepository {
   }) async => getModels(makeId);
 
   @override
-  Future<Result<void>> reportListing(int id, String message) async =>
-      const Success(null);
+  Future<Result<void>> reportListing(
+    int id,
+    ListingReportReason reason,
+    String? message,
+  ) async => const Success(null);
+
+  @override
+  Future<Result<bool>> hasReportedListing(int id) async => const Success(false);
 }

@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import az from '@cars/shared/i18n/translations/az';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
+import { CatalogFilterSheetProvider } from '@/shared/contexts/CatalogFilterSheetContext';
 import { CarFilters } from './CarFilters';
+import { MobileFilterTrigger } from './MobileFilterTrigger';
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
@@ -20,10 +22,17 @@ vi.mock('@/modules/dashboard/services/vehicleCatalogApi', () => ({
   },
 }));
 
+// CarFilters no longer owns its own mobile trigger button — the results
+// row's MobileFilterTrigger opens it via CatalogFilterSheetContext, same
+// siblings-under-one-provider composition the real page uses (layout.tsx
+// mounts the provider, CarsListingInfinite mounts the trigger).
 function renderFilters() {
   return render(
     <I18nProvider initialDictionary={az}>
-      <CarFilters initialParams={{}} basePath="/elanlar" />
+      <CatalogFilterSheetProvider>
+        <MobileFilterTrigger />
+        <CarFilters initialParams={{}} basePath="/elanlar" />
+      </CatalogFilterSheetProvider>
     </I18nProvider>,
   );
 }
@@ -55,7 +64,10 @@ describe('CarFilters mobile sheet', () => {
     expect(reset).toBeInTheDocument();
     expect(scroll?.contains(search)).toBe(false);
     expect(scroll?.contains(reset)).toBe(false);
-    expect(inDialog.getByRole('group', { name: az['listing.filters.quickToggles'] })).toBeInTheDocument();
+    // Three separate groups now, not one flat row — see QuickFilterChips.
+    expect(inDialog.getByRole('group', { name: az['listing.filters.condition'] })).toBeInTheDocument();
+    expect(inDialog.getByRole('group', { name: az['listing.filters.availability'] })).toBeInTheDocument();
+    expect(inDialog.getByRole('group', { name: az['listing.filters.financing'] })).toBeInTheDocument();
     expect(
       inDialog.getByRole('button', { name: az['listing.filters.availabilityInStock'] }),
     ).toBeInTheDocument();
@@ -84,7 +96,7 @@ describe('CarFilters mobile sheet', () => {
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(
-      inDialog.getByRole('group', { name: az['listing.filters.quickToggles'] }),
+      inDialog.getByRole('group', { name: az['listing.filters.availability'] }),
     ).toBeInTheDocument();
   });
 });

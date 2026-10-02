@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getServerT } from '@/shared/i18n/getServerT';
+import { InquiriesUnreadProvider } from '@/modules/account/contexts/InquiriesUnreadContext';
 
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,8 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      {children}
-    </div>
+    <InquiriesUnreadProvider>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        {children}
+      </div>
+    </InquiriesUnreadProvider>
   );
 }

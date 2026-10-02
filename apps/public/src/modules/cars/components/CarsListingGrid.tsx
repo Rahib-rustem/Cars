@@ -62,6 +62,7 @@ export async function CarsListingGrid({
         key={listingFilterKey(searchParams)}
         initialPage={initialPage}
         filterParams={filterParams}
+        basePath={listPath}
       />
     </>
   );

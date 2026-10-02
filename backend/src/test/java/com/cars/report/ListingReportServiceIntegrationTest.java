@@ -33,10 +33,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Full coverage for {@link ListingReportService} against a live database — previously zero
- * automated backend tests existed for this module (docs/MASTER.md TODO-16). The public "report
- * a listing" button is still commented out pending SMS/OTP production readiness (REPORTS.md §4,
- * TODO-15), but the backend flow it will call is complete and must not regress silently while
- * unused.
+ * automated backend tests existed for this module (docs/MASTER.md TODO-16). The "report a
+ * listing" button is live on web and mobile; this must not regress silently.
  */
 @SpringBootTest
 class ListingReportServiceIntegrationTest {
@@ -98,12 +96,12 @@ class ListingReportServiceIntegrationTest {
     }
 
     @Test
-    void report_validCar_persistsWithCarAndReporterAndMessage() {
+    void report_validCar_persistsWithCarReasonAndReporterAndMessage() {
         User seller = newUser();
         User reporter = newUser();
         CarResponse car = newCar(seller);
 
-        listingReportService.report(car.getId(), "Bu elan saxtadır", reporter);
+        listingReportService.report(car.getId(), ListingReportReason.OTHER, "Bu elan saxtadır", reporter);
 
         List<ListingReport> all = listingReportRepository.findAll().stream()
                 .filter(r -> r.getReporter().getId().equals(reporter.getId()))
@@ -112,7 +110,35 @@ class ListingReportServiceIntegrationTest {
         ListingReport saved = all.get(0);
         assertEquals(car.getId(), saved.getCar().getId());
         assertEquals(reporter.getId(), saved.getReporter().getId());
+        assertEquals(ListingReportReason.OTHER, saved.getReason());
         assertEquals("Bu elan saxtadır", saved.getMessage());
+    }
+
+    @Test
+    void report_cannedReasonWithNoMessage_persistsWithNullMessage() {
+        User seller = newUser();
+        User reporter = newUser();
+        CarResponse car = newCar(seller);
+
+        listingReportService.report(car.getId(), ListingReportReason.ALREADY_SOLD, null, reporter);
+
+        ListingReport saved = listingReportRepository.findAll().stream()
+                .filter(r -> r.getReporter().getId().equals(reporter.getId()))
+                .findFirst().orElseThrow();
+        assertEquals(ListingReportReason.ALREADY_SOLD, saved.getReason());
+        assertEquals(null, saved.getMessage());
+    }
+
+    @Test
+    void report_otherReasonWithBlankMessage_throwsMessageRequired() {
+        User seller = newUser();
+        User reporter = newUser();
+        CarResponse car = newCar(seller);
+
+        ApiException ex = assertThrows(ApiException.class,
+                () -> listingReportService.report(car.getId(), ListingReportReason.OTHER, "   ", reporter));
+
+        assertEquals(ErrorCode.LISTING_REPORT_MESSAGE_REQUIRED, ex.getErrorCode());
     }
 
     @Test
@@ -121,7 +147,8 @@ class ListingReportServiceIntegrationTest {
         User reporter = newUser();
         CarResponse car = newCar(seller);
 
-        listingReportService.report(car.getId(), "  Şəkillər başqa maşına aiddir  ", reporter);
+        listingReportService.report(
+                car.getId(), ListingReportReason.OTHER, "  Şəkillər başqa maşına aiddir  ", reporter);
 
         ListingReport saved = listingReportRepository.findAll().stream()
                 .filter(r -> r.getReporter().getId().equals(reporter.getId()))
@@ -134,7 +161,7 @@ class ListingReportServiceIntegrationTest {
         User reporter = newUser();
 
         ApiException ex = assertThrows(ApiException.class,
-                () -> listingReportService.report(-1L, "test", reporter));
+                () -> listingReportService.report(-1L, ListingReportReason.SPAM, null, reporter));
 
         assertEquals(ErrorCode.CAR_NOT_FOUND, ex.getErrorCode());
     }
@@ -146,13 +173,43 @@ class ListingReportServiceIntegrationTest {
         User reporterB = newUser();
         CarResponse car = newCar(seller);
 
-        listingReportService.report(car.getId(), "Şübhəli qiymət", reporterA);
-        listingReportService.report(car.getId(), "Əlaqə nömrəsi yanlışdır", reporterB);
+        listingReportService.report(car.getId(), ListingReportReason.MISLEADING_PRICE, null, reporterA);
+        listingReportService.report(car.getId(), ListingReportReason.FRAUD, null, reporterB);
 
         long countForCar = listingReportRepository.findAll().stream()
                 .filter(r -> r.getCar().getId().equals(car.getId()))
                 .count();
         assertEquals(2, countForCar);
+    }
+
+    @Test
+    void report_sameReporterSameListingTwice_secondCallThrowsConflict() {
+        User seller = newUser();
+        User reporter = newUser();
+        CarResponse car = newCar(seller);
+
+        listingReportService.report(car.getId(), ListingReportReason.SPAM, null, reporter);
+        ApiException ex = assertThrows(ApiException.class,
+                () -> listingReportService.report(car.getId(), ListingReportReason.FRAUD, null, reporter));
+
+        assertEquals(ErrorCode.LISTING_ALREADY_REPORTED, ex.getErrorCode());
+        long countForCar = listingReportRepository.findAll().stream()
+                .filter(r -> r.getCar().getId().equals(car.getId()) && r.getReporter().getId().equals(reporter.getId()))
+                .count();
+        assertEquals(1, countForCar, "the rejected second attempt must not persist anything");
+    }
+
+    @Test
+    void hasReported_reflectsWhetherThisReporterAlreadyReportedThisCar() {
+        User seller = newUser();
+        User reporter = newUser();
+        CarResponse car = newCar(seller);
+
+        assertFalse(listingReportService.hasReported(car.getId(), reporter.getId()));
+
+        listingReportService.report(car.getId(), ListingReportReason.DUPLICATE_LISTING, null, reporter);
+
+        assertTrue(listingReportService.hasReported(car.getId(), reporter.getId()));
     }
 
     // @Modifying repository calls need an active transaction to flush against — the rest of
@@ -166,8 +223,8 @@ class ListingReportServiceIntegrationTest {
         User reporterA = newUser();
         User reporterB = newUser();
         CarResponse car = newCar(seller);
-        listingReportService.report(car.getId(), "Report A", reporterA);
-        listingReportService.report(car.getId(), "Report B", reporterB);
+        listingReportService.report(car.getId(), ListingReportReason.OTHER, "Report A", reporterA);
+        listingReportService.report(car.getId(), ListingReportReason.OTHER, "Report B", reporterB);
 
         listingReportRepository.deleteByReporterId(reporterA.getId());
 
@@ -185,7 +242,7 @@ class ListingReportServiceIntegrationTest {
         User seller = newUser();
         User reporter = newUser();
         CarResponse car = newCar(seller);
-        listingReportService.report(car.getId(), "Admin queue test", reporter);
+        listingReportService.report(car.getId(), ListingReportReason.OTHER, "Admin queue test", reporter);
 
         Page<ListingReportResponse> page = listingReportService.listAll(PageRequest.of(0, 200));
 
@@ -194,6 +251,7 @@ class ListingReportServiceIntegrationTest {
                 .findFirst().orElseThrow();
         assertEquals(car.getId(), found.carId());
         assertEquals("Toyota", found.carMake());
+        assertEquals(ListingReportReason.OTHER, found.reason());
         assertEquals("Admin queue test", found.message());
         assertEquals(reporter.getEmail(), found.reporterEmail());
     }
@@ -205,7 +263,7 @@ class ListingReportServiceIntegrationTest {
         CarResponse car = newCar(seller);
         long before = listingReportService.count();
 
-        listingReportService.report(car.getId(), "Count test", reporter);
+        listingReportService.report(car.getId(), ListingReportReason.OTHER, "Count test", reporter);
 
         assertEquals(before + 1, listingReportService.count());
     }
@@ -215,7 +273,7 @@ class ListingReportServiceIntegrationTest {
         User seller = newUser();
         User reporter = newUser();
         CarResponse car = newCar(seller);
-        listingReportService.report(car.getId(), "To be dismissed", reporter);
+        listingReportService.report(car.getId(), ListingReportReason.OTHER, "To be dismissed", reporter);
         Long reportId = listingReportRepository.findAll().stream()
                 .filter(r -> r.getReporter().getId().equals(reporter.getId()))
                 .findFirst().orElseThrow().getId();

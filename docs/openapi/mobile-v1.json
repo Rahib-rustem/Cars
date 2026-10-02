@@ -375,7 +375,7 @@
           "required" : false,
           "schema" : {
             "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
+            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
           }
         }, {
           "name" : "page",
@@ -1020,6 +1020,36 @@
         }
       }
     },
+    "/api/mobile/v1/search/suggest" : {
+      "get" : {
+        "tags" : [ "mobile-search-controller" ],
+        "operationId" : "suggest",
+        "parameters" : [ {
+          "name" : "q",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "default" : ""
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/SearchSuggestion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/mobile/v1/notifications" : {
       "get" : {
         "tags" : [ "Mobile notifications" ],
@@ -1064,6 +1094,36 @@
                     "type" : "integer",
                     "format" : "int64"
                   }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/listings/{id}/reports/me" : {
+      "get" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "hasReported",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HasReportedResponse"
                 }
               }
             }
@@ -2521,6 +2581,14 @@
           "modificationName" : {
             "type" : "string"
           },
+          "ownerActiveListingCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ownerCreatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
           "ownerId" : {
             "type" : "integer",
             "format" : "int64"
@@ -2560,7 +2628,7 @@
           },
           "status" : {
             "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
+            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
           },
           "transmission" : {
             "type" : "string",
@@ -3014,13 +3082,17 @@
         }
       },
       "ReportListingRequest" : {
-        "required" : [ "message" ],
+        "required" : [ "reason" ],
         "type" : "object",
         "properties" : {
           "message" : {
             "maxLength" : 1000,
             "minLength" : 0,
             "type" : "string"
+          },
+          "reason" : {
+            "type" : "string",
+            "enum" : [ "SPAM", "MISLEADING_PRICE", "ALREADY_SOLD", "FRAUD", "INAPPROPRIATE_CONTENT", "DUPLICATE_LISTING", "WRONG_CATEGORY", "OTHER" ]
           }
         }
       },
@@ -3562,6 +3634,27 @@
           }
         }
       },
+      "SearchSuggestion" : {
+        "type" : "object",
+        "properties" : {
+          "count" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "makeName" : {
+            "type" : "string"
+          },
+          "modelName" : {
+            "type" : "string"
+          },
+          "path" : {
+            "type" : "string"
+          }
+        }
+      },
       "Pageable" : {
         "type" : "object",
         "properties" : {
@@ -3676,6 +3769,14 @@
           "totalPages" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "HasReportedResponse" : {
+        "type" : "object",
+        "properties" : {
+          "reported" : {
+            "type" : "boolean"
           }
         }
       },
@@ -4050,7 +4151,7 @@
           },
           "status" : {
             "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED" ]
+            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
           },
           "year" : {
             "type" : "integer",
@@ -4755,6 +4856,18 @@
           },
           "model" : {
             "type" : "string"
+          },
+          "ownerActiveListingCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ownerCreatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "ownerId" : {
+            "type" : "integer",
+            "format" : "int64"
           },
           "ownerName" : {
             "type" : "string"

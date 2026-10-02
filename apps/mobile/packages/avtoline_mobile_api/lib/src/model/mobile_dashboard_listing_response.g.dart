@@ -246,4 +246,5 @@ const _$MobileDashboardListingResponseStatusEnumEnumMap = {
   MobileDashboardListingResponseStatusEnum.SOLD: 'SOLD',
   MobileDashboardListingResponseStatusEnum.REJECTED: 'REJECTED',
   MobileDashboardListingResponseStatusEnum.ARCHIVED: 'ARCHIVED',
+  MobileDashboardListingResponseStatusEnum.EXPIRED: 'EXPIRED',
 };

@@ -10,6 +10,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_media.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_meta.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/listing_report_reason.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/vehicle_option.dart';
 import 'package:avtoline_mobile/src/features/catalog/data/catalog_listing_mapper.dart';
 import 'package:avtoline_mobile/src/features/catalog/data/catalog_remote_data_source.dart';
@@ -69,10 +70,23 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   }
 
   @override
-  Future<Result<void>> reportListing(int id, String message) async {
+  Future<Result<void>> reportListing(
+    int id,
+    ListingReportReason reason,
+    String? message,
+  ) async {
     try {
-      await _remote.reportListing(id, message);
+      await _remote.reportListing(id, reason, message);
       return const Success(null);
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  @override
+  Future<Result<bool>> hasReportedListing(int id) async {
+    try {
+      return Success(await _remote.hasReportedListing(id));
     } on Object catch (error) {
       return Failure(_failureMapper.from(error));
     }
@@ -186,8 +200,11 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   VehicleOption _makeOption(VehicleMakeResponse item) =>
       VehicleOption(id: item.id!, name: item.name!, logoUrl: item.logoUrl);
 
-  VehicleOption _modelOption(VehicleModelResponse item) =>
-      VehicleOption(id: item.id!, name: item.name!);
+  VehicleOption _modelOption(VehiclePickerModelResponse item) => VehicleOption(
+    id: item.id!,
+    name: item.name!,
+    featured: item.suggested ?? false,
+  );
 
   Future<Result<List<VehicleOption>>> _options<T>(
     Future<List<T>> Function() load,
@@ -269,6 +286,8 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       hasShowroom: source.hasShowroom ?? false,
       contactName: source.contactName,
       ownerName: source.ownerName,
+      ownerCreatedAt: source.ownerCreatedAt,
+      ownerActiveListingCount: source.ownerActiveListingCount,
       slug: source.slug,
       status: source.status,
     );

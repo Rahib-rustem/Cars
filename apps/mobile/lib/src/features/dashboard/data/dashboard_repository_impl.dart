@@ -71,6 +71,8 @@ final class DashboardRepositoryImpl implements DashboardRepository {
       ManagedListingStatus.rejected,
     MobileDashboardListingResponseStatusEnum.ARCHIVED =>
       ManagedListingStatus.archived,
+    MobileDashboardListingResponseStatusEnum.EXPIRED =>
+      ManagedListingStatus.expired,
     _ => ManagedListingStatus.pendingReview,
   };
 

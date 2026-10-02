@@ -17,7 +17,10 @@ export async function CarsListView({ searchParams }: CarsListViewProps) {
 
   return (
     <>
-      <CarFiltersLazy initialParams={params} basePath="/elanlar" />
+      {/* Mobile: the "Filtr (N)" trigger in the results row already shows
+          the active count, so this row underneath was just repeating it.
+          Desktop keeps it — see CarFilters' hideActiveChips doc. */}
+      <CarFiltersLazy initialParams={params} basePath="/elanlar" hideActiveChips="mobile" />
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
         {/* No breadcrumb: this is the top of the catalog, so the only crumb left
             after dropping the homepage would link to this page itself. */}

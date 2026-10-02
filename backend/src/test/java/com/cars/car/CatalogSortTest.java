@@ -3,6 +3,9 @@ package com.cars.car;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Sort;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class CatalogSortTest {
@@ -56,5 +59,46 @@ class CatalogSortTest {
         Sort oldestFirst = Sort.by(Sort.Direction.ASC, "createdAt");
 
         assertEquals(oldestFirst, CatalogSort.withBumpPriority(oldestFirst));
+    }
+
+    @Test
+    void resolve_createdAtDescKey_returnsBumpAwareNewest() {
+        assertEquals(CatalogSort.NEWEST, CatalogSort.resolve("createdAt,desc"));
+    }
+
+    @Test
+    void resolve_priceAscKey_returnsPriceAscending() {
+        assertEquals(Sort.by(Sort.Order.asc("price")), CatalogSort.resolve("price,asc"));
+    }
+
+    @Test
+    void resolve_priceDescKey_returnsPriceDescending() {
+        assertEquals(Sort.by(Sort.Order.desc("price")), CatalogSort.resolve("price,desc"));
+    }
+
+    @Test
+    void resolve_yearDescKey_returnsYearDescending() {
+        assertEquals(Sort.by(Sort.Order.desc("year")), CatalogSort.resolve("year,desc"));
+    }
+
+    @Test
+    void resolve_mileageAscKey_returnsMileageAscending() {
+        assertEquals(Sort.by(Sort.Order.asc("mileage")), CatalogSort.resolve("mileage,asc"));
+    }
+
+    @Test
+    void resolve_unknownOrNullKey_fallsBackToDefault() {
+        assertEquals(CatalogSort.NEWEST, CatalogSort.resolve("vin,asc"));
+        assertEquals(CatalogSort.NEWEST, CatalogSort.resolve(null));
+    }
+
+    @Test
+    void options_iterationOrderMatchesTheIntendedDropdownOrder() {
+        List<String> keys = new ArrayList<>(CatalogSort.OPTIONS.keySet());
+
+        assertEquals(
+                List.of("createdAt,desc", "price,asc", "price,desc", "year,desc", "mileage,asc"),
+                keys
+        );
     }
 }

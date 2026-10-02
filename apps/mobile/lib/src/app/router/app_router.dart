@@ -4,10 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import 'package:avtoline_mobile/src/app/router/app_shell.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
-import 'package:avtoline_mobile/src/features/home/presentation/home_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_screen.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_screen.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/catalog_filter.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link.dart';
+import 'package:avtoline_mobile/src/features/search/presentation/search_screen.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/otp/otp_screen.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_screen.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiry_detail_screen.dart';
@@ -55,11 +56,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 @TypedStatefulShellRoute<AppShellRouteData>(
   branches: <TypedStatefulShellBranch<StatefulShellBranchData>>[
     TypedStatefulShellBranch<HomeBranchData>(
-      routes: <TypedRoute<RouteData>>[TypedGoRoute<HomeRoute>(path: '/')],
-    ),
-    TypedStatefulShellBranch<CatalogBranchData>(
       routes: <TypedRoute<RouteData>>[
-        TypedGoRoute<CatalogRoute>(path: '/catalog'),
+        TypedGoRoute<HomeRoute>(
+          path: '/',
+          routes: <TypedRoute<RouteData>>[
+            // Nested under Home (not a sibling top-level route) so it
+            // pushes onto the Home branch's own Navigator and stays inside
+            // AppShell — the bottom bar (with Əsas still shown active)
+            // stays visible while browsing the catalog, matching web's
+            // /elanlar exactly. Only genuine detail pages
+            // (CatalogDetailRoute, DealerDetailRoute) exit the shell.
+            TypedGoRoute<CatalogRoute>(path: 'catalog'),
+          ],
+        ),
+      ],
+    ),
+    TypedStatefulShellBranch<SearchBranchData>(
+      routes: <TypedRoute<RouteData>>[
+        TypedGoRoute<SearchRoute>(path: '/search'),
       ],
     ),
     TypedStatefulShellBranch<CreateListingBranchData>(
@@ -100,8 +114,8 @@ class HomeBranchData extends StatefulShellBranchData {
   const HomeBranchData();
 }
 
-class CatalogBranchData extends StatefulShellBranchData {
-  const CatalogBranchData();
+class SearchBranchData extends StatefulShellBranchData {
+  const SearchBranchData();
 }
 
 class CreateListingBranchData extends StatefulShellBranchData {
@@ -119,18 +133,49 @@ class ProfileBranchData extends StatefulShellBranchData {
 class HomeRoute extends GoRouteData with $HomeRoute {
   const HomeRoute();
 
+  // Home *is* the catalog feed now (istifadəçi: "home-da elanlar görünsün,
+  // çünki elanları görmək üçün gərək home-dan elanlar klikləsin user"). The
+  // hamburger menu that opens Home's secondary actions (Elan yerləşdir,
+  // Salonlar, Profil...) rides on this screen's own header — tried as its
+  // own bottom-bar destination instead, reverted (istifadəçi: "menu iconu
+  // alt panelə yerləşdirmək düz gəlmədi, hələlik onu yuxarıda bayaqkı
+  // yerində saxlayaq").
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const HomeScreen();
+    return const CatalogScreen(showMenu: true);
   }
 }
 
-class CatalogRoute extends GoRouteData with $CatalogRoute {
-  const CatalogRoute();
+class SearchRoute extends GoRouteData with $SearchRoute {
+  const SearchRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return const CatalogScreen();
+    return const SearchScreen();
+  }
+}
+
+/// A *filtered* catalog view, pushed on top of Home's own (unfiltered)
+/// catalog feed when a search result is tapped (`make`/`model`
+/// pre-applied) — Home itself renders this same [CatalogScreen] directly
+/// (see [HomeRoute]) for the unfiltered case, so this route only exists for
+/// the filtered push. Declared as a nested route under [HomeRoute] above
+/// (see the branch list) rather than its own `@TypedGoRoute`, so it pushes
+/// onto Home's own Navigator and stays inside AppShell — the bottom bar
+/// (Əsas shown active) stays visible here, matching web's /elanlar exactly.
+class CatalogRoute extends GoRouteData with $CatalogRoute {
+  const CatalogRoute({this.make, this.model});
+
+  final String? make;
+  final String? model;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return CatalogScreen(
+      initialFilter: make == null && model == null
+          ? null
+          : CatalogFilter(make: make, model: model),
+    );
   }
 }
 
@@ -179,9 +224,6 @@ class OtpRoute extends GoRouteData with $OtpRoute {
 class InquiriesRoute extends GoRouteData with $InquiriesRoute {
   const InquiriesRoute();
   @override
-  String? redirect(BuildContext context, GoRouterState state) =>
-      const ProfileRoute().location;
-  @override
   Widget build(BuildContext context, GoRouterState state) =>
       const InquiriesScreen();
 }
@@ -190,9 +232,6 @@ class InquiriesRoute extends GoRouteData with $InquiriesRoute {
 class InquiryDetailRoute extends GoRouteData with $InquiryDetailRoute {
   const InquiryDetailRoute({required this.inquiryId});
   final int inquiryId;
-  @override
-  String? redirect(BuildContext context, GoRouterState state) =>
-      const ProfileRoute().location;
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       InquiryDetailScreen(inquiryId: inquiryId);

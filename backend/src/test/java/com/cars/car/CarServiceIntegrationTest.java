@@ -330,6 +330,75 @@ class CarServiceIntegrationTest {
         assertTrue(bumped.getBumpedAt().isAfter(car.getBumpedAt()));
     }
 
+    @Test
+    void bumpListing_expiredListing_reactivatesToActive() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.EXPIRED);
+        backdateCreatedAt(created.getId(), 24 * 40); // 40 days — well past the 24h cooldown too
+
+        CarResponse bumped = carService.bumpListing(created.getId(), seller.getId());
+
+        assertEquals(CarStatus.ACTIVE, bumped.getStatus());
+        assertNotNull(bumped.getBumpedAt());
+    }
+
+    // ─── Auto-expiry ────────────────────────────────────────────────────────
+
+    @Test
+    void expireStaleListings_activeOlderThan30Days_becomesExpired() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(created.getId(), 24 * 31); // 31 days
+
+        carService.expireStaleListings();
+
+        assertEquals(CarStatus.EXPIRED, carRepository.findById(created.getId()).orElseThrow().getStatus());
+    }
+
+    @Test
+    void expireStaleListings_activeWithin30Days_staysActive() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(created.getId(), 24 * 10); // 10 days — well inside the window
+
+        carService.expireStaleListings();
+
+        assertEquals(CarStatus.ACTIVE, carRepository.findById(created.getId()).orElseThrow().getStatus());
+    }
+
+    @Test
+    void expireStaleListings_recentBumpOnOldListing_staysActive() {
+        // Created 60 days ago, but bumped 5 days ago — the bump resets the clock, exactly
+        // like CatalogSort's effectiveRecency = COALESCE(bumped_at, created_at) already assumes.
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(created.getId(), 24 * 60);
+        Car car = carRepository.findById(created.getId()).orElseThrow();
+        car.setBumpedAt(java.time.LocalDateTime.now().minusDays(5));
+        carRepository.save(car);
+
+        carService.expireStaleListings();
+
+        assertEquals(CarStatus.ACTIVE, carRepository.findById(created.getId()).orElseThrow().getStatus());
+    }
+
+    @Test
+    void expireStaleListings_nonActiveStatus_untouched() {
+        // Only ACTIVE listings are eligible for auto-expiry — a stale PENDING_REVIEW (e.g.
+        // stuck in moderation) must never be silently flipped to EXPIRED.
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        backdateCreatedAt(created.getId(), 24 * 45);
+
+        carService.expireStaleListings();
+
+        assertEquals(CarStatus.PENDING_REVIEW, carRepository.findById(created.getId()).orElseThrow().getStatus());
+    }
+
     // ─── Dealer storefront ─────────────────────────────────────────────────
 
     @Test
@@ -392,5 +461,47 @@ class CarServiceIntegrationTest {
 
         carService.deleteCar(created.getId(), seller.getId(), false);
         assertTrue(carRepository.findById(created.getId()).isEmpty());
+    }
+
+    // ─── Owner stats (detail view) ──────────────────────────────────────────
+
+    @Test
+    void getCarById_privateSeller_includesOwnerCreatedAtAndActiveListingCount() {
+        User seller = newBuyer();
+        CarResponse first = carService.updateStatus(create(seller, validRequest()).getId(), CarStatus.ACTIVE);
+        carService.updateStatus(create(seller, validRequest()).getId(), CarStatus.ACTIVE);
+
+        CarResponse detail = carService.getCarById(first.getId(), null);
+
+        assertEquals(seller.getCreatedAt(), detail.getOwnerCreatedAt());
+        assertEquals(2L, detail.getOwnerActiveListingCount());
+    }
+
+    @Test
+    void getCarById_dealerListing_leavesOwnerStatsNull() {
+        User dealerUser = newBuyer();
+        dealerUser.setRole(Role.DEALER);
+        userRepository.save(dealerUser);
+
+        Dealer dealer = new Dealer();
+        dealer.setUser(dealerUser);
+        dealer.setCompanyName("Stats Test Dealer " + System.nanoTime());
+        dealer.setBusinessType(DealerBusinessType.SHOWROOM);
+        dealer.setSalonStatus(SalonStatus.ACTIVE);
+        dealer.setOperatesSalon(true);
+        dealer = dealerRepository.save(dealer);
+
+        CarResponse created = carService.updateStatus(create(dealerUser, validRequest()).getId(), CarStatus.ACTIVE);
+        jdbcTemplate.update("UPDATE cars SET dealer_id = ?, owner_id = NULL WHERE id = ?", dealer.getId(), created.getId());
+
+        CarResponse detail = carService.getCarById(created.getId(), null);
+
+        assertNull(detail.getOwnerCreatedAt());
+        assertNull(detail.getOwnerActiveListingCount());
+
+        // owner_id is null on a dealer car, so the @AfterEach owner-scoped cleanup can't
+        // reach it directly — explicit cleanup rather than relying on an FK cascade.
+        jdbcTemplate.update("DELETE FROM car_media WHERE car_id = ?", created.getId());
+        jdbcTemplate.update("DELETE FROM cars WHERE id = ?", created.getId());
     }
 }

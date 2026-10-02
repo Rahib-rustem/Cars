@@ -21,7 +21,6 @@ import com.cars.vehicle.VehicleProfileFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -122,16 +121,6 @@ public class MobileCatalogController {
         return ResponseEntity.ok(catalogConfigService.getConfig());
     }
 
-    /** Mirrors web's CarFilters sort options — whitelisted so an arbitrary field/direction
-     * pair can't be used to probe entity internals or force an unindexed sort. */
-    private static final java.util.Map<String, Sort> SORT_OPTIONS = java.util.Map.of(
-            "createdAt,desc", CatalogSort.NEWEST,
-            "price,asc", Sort.by(Sort.Order.asc("price")),
-            "price,desc", Sort.by(Sort.Order.desc("price")),
-            "year,desc", Sort.by(Sort.Order.desc("year")),
-            "mileage,asc", Sort.by(Sort.Order.asc("mileage"))
-    );
-
     @GetMapping("/listings")
     public ResponseEntity<MobileCatalogPageResponse> listings(
             @RequestParam(required = false) Long id,
@@ -172,13 +161,10 @@ public class MobileCatalogController {
     ) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), MAX_PAGE_SIZE);
-        Sort resolvedSort = sort != null && SORT_OPTIONS.containsKey(sort)
-                ? SORT_OPTIONS.get(sort)
-                : SORT_OPTIONS.get("createdAt,desc");
         PageRequest pageable = PageRequest.of(
                 safePage,
                 safeSize,
-                CatalogSort.withBumpPriority(resolvedSort)
+                CatalogSort.resolve(sort)
         );
         return ResponseEntity.ok(MobileCatalogPageResponse.from(carService.getCars(
                 id,

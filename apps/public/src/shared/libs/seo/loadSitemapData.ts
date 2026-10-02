@@ -110,7 +110,16 @@ export function hubSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {
       priority: 0.6,
     }),
   );
-  return [...topLevel, ...years];
+  // City × make × model combos — AZ-only (the page is statically generated for the default
+  // locale only, see the route's own comment), so no expandLocales here: an en/ru-prefixed
+  // URL would just serve the same AZ-rendered content, which is worse than not listing it.
+  const cityModels = (data.landings.cityModels ?? []).map((entry) => ({
+    loc: absoluteUrl(entry.path),
+    lastModified: entry.lastModified,
+    changeFrequency: 'daily' as const,
+    priority: 0.7,
+  }));
+  return [...topLevel, ...years, ...cityModels];
 }
 
 export function listingSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {

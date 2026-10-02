@@ -20,6 +20,7 @@ import com.cars.vehicle.dto.ListingCatalogDisplay;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -33,6 +34,7 @@ import java.math.BigDecimal;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class CarService {
 
     private final CarRepository carRepository;
@@ -196,6 +198,11 @@ public class CarService {
         CarResponse response = CarResponse.from(car);
         if (!privileged) {
             response.maskContactPhones();
+        }
+        if (car.getOwner() != null) {
+            response.withOwnerStats(
+                    carRepository.countByOwnerIdAndStatus(car.getOwner().getId(), CarStatus.ACTIVE)
+            );
         }
         ListingCatalogDisplay labels = vehicleCatalogService.resolveListingCatalogDisplay(
                 car.getMake(),
@@ -638,7 +645,10 @@ public class CarService {
     private static final java.time.Duration BUMP_COOLDOWN = java.time.Duration.ofHours(24);
 
     /** Owner-only "push to top" — free, rate-limited to once per rolling 24h window since
-     * whichever is later: the listing's creation, or its last bump. */
+     * whichever is later: the listing's creation, or its last bump. Also the only way to
+     * reactivate an EXPIRED listing (see {@link #expireStaleListings}) — same action, same
+     * cooldown rule, no separate "reactivate" endpoint needed since an expired listing's
+     * anchor date is always well past the 24h cooldown by definition. */
     @Transactional
     public CarResponse bumpListing(Long id, Long userId) {
         Car car = carRepository.findById(id)
@@ -647,8 +657,8 @@ public class CarService {
         if (!car.isOwnedBy(userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
-        // Only a live, searchable listing is worth pushing to the top — not sold/pending/rejected.
-        if (car.getStatus() != CarStatus.ACTIVE) {
+        // Live or expired listings are worth pushing to the top — not sold/pending/rejected.
+        if (car.getStatus() != CarStatus.ACTIVE && car.getStatus() != CarStatus.EXPIRED) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
 
@@ -662,9 +672,25 @@ public class CarService {
         }
 
         car.setBumpedAt(java.time.LocalDateTime.now());
+        car.setStatus(CarStatus.ACTIVE);
         Car saved = carRepository.save(car);
         frontendRevalidateService.revalidateCarListing(saved);
         return CarResponse.from(saved);
+    }
+
+    private static final java.time.Duration LISTING_LIFETIME = java.time.Duration.ofDays(30);
+
+    /** Runs hourly: any ACTIVE listing whose owner hasn't bumped it (or created it, if never
+     * bumped) within the last 30 days auto-expires. The owner can bring it straight back with
+     * a bump ({@link #bumpListing}) — expiry never deletes anything. */
+    @org.springframework.scheduling.annotation.Scheduled(cron = "0 0 * * * *")
+    @Transactional
+    public void expireStaleListings() {
+        java.time.LocalDateTime cutoff = java.time.LocalDateTime.now().minus(LISTING_LIFETIME);
+        int expired = carRepository.expireStaleActiveListings(cutoff);
+        if (expired > 0) {
+            log.info("Auto-expired {} listing(s) inactive since before {}", expired, cutoff);
+        }
     }
 
     /** Public dealer profile — never expose non-public statuses regardless of the requested filter.

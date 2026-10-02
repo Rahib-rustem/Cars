@@ -130,6 +130,66 @@ abstract class AppLocalizations {
   /// **'Minlərlə avtomobil elanı'**
   String get homeBrowseHint;
 
+  /// No description provided for @searchTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarış'**
+  String get searchTitle;
+
+  /// No description provided for @searchPlaceholderPrefix.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsələn:'**
+  String get searchPlaceholderPrefix;
+
+  /// No description provided for @searchExample1.
+  ///
+  /// In az, this message translates to:
+  /// **'Mercedes E200'**
+  String get searchExample1;
+
+  /// No description provided for @searchExample2.
+  ///
+  /// In az, this message translates to:
+  /// **'Prius 2015'**
+  String get searchExample2;
+
+  /// No description provided for @searchExample3.
+  ///
+  /// In az, this message translates to:
+  /// **'ucuz Kia Sportage'**
+  String get searchExample3;
+
+  /// No description provided for @searchExample4.
+  ///
+  /// In az, this message translates to:
+  /// **'BMW X5 2020'**
+  String get searchExample4;
+
+  /// No description provided for @searchLoading.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarılır...'**
+  String get searchLoading;
+
+  /// No description provided for @searchEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Nəticə tapılmadı'**
+  String get searchEmpty;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In az, this message translates to:
+  /// **'Sıfırla'**
+  String get searchClear;
+
+  /// No description provided for @searchResultCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} elan'**
+  String searchResultCount(int count);
+
   /// No description provided for @catalogTitle.
   ///
   /// In az, this message translates to:
@@ -226,29 +286,29 @@ abstract class AppLocalizations {
   /// **'Bütün modellər'**
   String get catalogAllModels;
 
-  /// No description provided for @catalogMinYear.
+  /// No description provided for @catalogFilterPriceRange.
   ///
   /// In az, this message translates to:
-  /// **'Minimum il'**
-  String get catalogMinYear;
+  /// **'Qiymət (₼)'**
+  String get catalogFilterPriceRange;
 
-  /// No description provided for @catalogMaxYear.
+  /// No description provided for @catalogFilterYearRange.
   ///
   /// In az, this message translates to:
-  /// **'Maksimum il'**
-  String get catalogMaxYear;
+  /// **'İl'**
+  String get catalogFilterYearRange;
 
-  /// No description provided for @catalogMinPrice.
+  /// No description provided for @catalogFilterPriceLabel.
   ///
   /// In az, this message translates to:
-  /// **'Minimum qiymət'**
-  String get catalogMinPrice;
+  /// **'Qiymət'**
+  String get catalogFilterPriceLabel;
 
-  /// No description provided for @catalogMaxPrice.
+  /// No description provided for @catalogFilterYearLabel.
   ///
   /// In az, this message translates to:
-  /// **'Maksimum qiymət'**
-  String get catalogMaxPrice;
+  /// **'Buraxılış ili'**
+  String get catalogFilterYearLabel;
 
   /// No description provided for @catalogApplyFilter.
   ///
@@ -261,6 +321,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Təmizlə'**
   String get catalogClearFilter;
+
+  /// No description provided for @catalogFilterClearAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Filtrləri təmizlə'**
+  String get catalogFilterClearAll;
 
   /// No description provided for @catalogFilterSectionMain.
   ///
@@ -313,13 +379,13 @@ abstract class AppLocalizations {
   /// No description provided for @catalogFilterSectionTech.
   ///
   /// In az, this message translates to:
-  /// **'Texniki'**
+  /// **'Texniki parametrlər'**
   String get catalogFilterSectionTech;
 
   /// No description provided for @catalogFilterSectionHistory.
   ///
   /// In az, this message translates to:
-  /// **'Tarixçə'**
+  /// **'Vəziyyət'**
   String get catalogFilterSectionHistory;
 
   /// No description provided for @catalogFilterSectionOther.
@@ -472,36 +538,6 @@ abstract class AppLocalizations {
   /// **'Furqon'**
   String get catalogBodyVan;
 
-  /// No description provided for @catalogSortNewest.
-  ///
-  /// In az, this message translates to:
-  /// **'Ən yeni'**
-  String get catalogSortNewest;
-
-  /// No description provided for @catalogSortPriceAsc.
-  ///
-  /// In az, this message translates to:
-  /// **'Qiymət: ucuzdan bahaya'**
-  String get catalogSortPriceAsc;
-
-  /// No description provided for @catalogSortPriceDesc.
-  ///
-  /// In az, this message translates to:
-  /// **'Qiymət: bahadan ucuza'**
-  String get catalogSortPriceDesc;
-
-  /// No description provided for @catalogSortYearDesc.
-  ///
-  /// In az, this message translates to:
-  /// **'İl: yenidən köhnəyə'**
-  String get catalogSortYearDesc;
-
-  /// No description provided for @catalogSortMileageAsc.
-  ///
-  /// In az, this message translates to:
-  /// **'Yürüş: azdan çoxa'**
-  String get catalogSortMileageAsc;
-
   /// No description provided for @catalogFilterMileageRange.
   ///
   /// In az, this message translates to:
@@ -547,7 +583,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogFilterDrivetrain.
   ///
   /// In az, this message translates to:
-  /// **'Ban tipi'**
+  /// **'Ötürücü'**
   String get catalogFilterDrivetrain;
 
   /// No description provided for @catalogFilterColor.
@@ -661,7 +697,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogFilterExtras.
   ///
   /// In az, this message translates to:
-  /// **'Əlavələr'**
+  /// **'Avadanlıq'**
   String get catalogFilterExtras;
 
   /// No description provided for @catalogFilterId.
@@ -1204,6 +1240,72 @@ abstract class AppLocalizations {
   /// **'Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın.'**
   String get detailPhoneRateLimited;
 
+  /// No description provided for @detailSellerInfo.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıcı haqqında'**
+  String get detailSellerInfo;
+
+  /// No description provided for @detailSellerDetails.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıcı məlumatları'**
+  String get detailSellerDetails;
+
+  /// No description provided for @detailSellerMemberSinceLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'SAYTDA'**
+  String get detailSellerMemberSinceLabel;
+
+  /// No description provided for @detailSellerMemberSinceValue.
+  ///
+  /// In az, this message translates to:
+  /// **'{year}-ci ildən'**
+  String detailSellerMemberSinceValue(String year);
+
+  /// No description provided for @detailActiveListingsLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'AKTİV ELANLAR'**
+  String get detailActiveListingsLabel;
+
+  /// No description provided for @detailActiveListingsValue.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} Avtomobil'**
+  String detailActiveListingsValue(int count);
+
+  /// No description provided for @detailChooseContactMethod.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqə üsulunu seçin'**
+  String get detailChooseContactMethod;
+
+  /// No description provided for @detailWhatsappWrite.
+  ///
+  /// In az, this message translates to:
+  /// **'WhatsApp-da yazın'**
+  String get detailWhatsappWrite;
+
+  /// No description provided for @detailSendMessage.
+  ///
+  /// In az, this message translates to:
+  /// **'Mesajı göndər'**
+  String get detailSendMessage;
+
+  /// No description provided for @detailMessageAbout.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğu elan haqqında:'**
+  String get detailMessageAbout;
+
+  /// No description provided for @detailMessageTemplate.
+  ///
+  /// In az, this message translates to:
+  /// **'Salam, {title} elanı hələ də aktivdir? Qiymətdə razılaşmaq olar?'**
+  String detailMessageTemplate(String title);
+
   /// No description provided for @detailShare.
   ///
   /// In az, this message translates to:
@@ -1222,11 +1324,83 @@ abstract class AppLocalizations {
   /// **'Elanı şikayət et'**
   String get detailReportAction;
 
+  /// No description provided for @detailReportAlreadyReported.
+  ///
+  /// In az, this message translates to:
+  /// **'Siz bu elanı artıq şikayət etmisiniz'**
+  String get detailReportAlreadyReported;
+
+  /// No description provided for @detailReportReasonLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Şikayət səbəbi'**
+  String get detailReportReasonLabel;
+
+  /// No description provided for @detailReportReasonRequired.
+  ///
+  /// In az, this message translates to:
+  /// **'Zəhmət olmasa səbəb seçin'**
+  String get detailReportReasonRequired;
+
+  /// No description provided for @detailReportReasonSpam.
+  ///
+  /// In az, this message translates to:
+  /// **'Spam / reklam'**
+  String get detailReportReasonSpam;
+
+  /// No description provided for @detailReportReasonMisleadingPrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət aldadıcıdır'**
+  String get detailReportReasonMisleadingPrice;
+
+  /// No description provided for @detailReportReasonAlreadySold.
+  ///
+  /// In az, this message translates to:
+  /// **'Artıq satılıb'**
+  String get detailReportReasonAlreadySold;
+
+  /// No description provided for @detailReportReasonFraud.
+  ///
+  /// In az, this message translates to:
+  /// **'Fırıldaqçılıq şübhəsi'**
+  String get detailReportReasonFraud;
+
+  /// No description provided for @detailReportReasonInappropriateContent.
+  ///
+  /// In az, this message translates to:
+  /// **'Uyğunsuz məzmun'**
+  String get detailReportReasonInappropriateContent;
+
+  /// No description provided for @detailReportReasonDuplicateListing.
+  ///
+  /// In az, this message translates to:
+  /// **'Dublikat elan'**
+  String get detailReportReasonDuplicateListing;
+
+  /// No description provided for @detailReportReasonWrongCategory.
+  ///
+  /// In az, this message translates to:
+  /// **'Yanlış kateqoriya'**
+  String get detailReportReasonWrongCategory;
+
+  /// No description provided for @detailReportReasonOther.
+  ///
+  /// In az, this message translates to:
+  /// **'Digər'**
+  String get detailReportReasonOther;
+
   /// No description provided for @detailReportPlaceholder.
   ///
   /// In az, this message translates to:
   /// **'Problemi qısaca izah edin...'**
   String get detailReportPlaceholder;
+
+  /// No description provided for @detailReportPlaceholderOptional.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavə izahat (istəyə bağlı)...'**
+  String get detailReportPlaceholderOptional;
 
   /// No description provided for @detailReportMessageRequired.
   ///
@@ -1258,6 +1432,12 @@ abstract class AppLocalizations {
   /// **'Şikayət göndərilmədi. Yenidən cəhd edin.'**
   String get detailReportError;
 
+  /// No description provided for @detailReportAlreadyReportedError.
+  ///
+  /// In az, this message translates to:
+  /// **'Siz bu elanı artıq şikayət etmisiniz'**
+  String get detailReportAlreadyReportedError;
+
   /// No description provided for @authSignIn.
   ///
   /// In az, this message translates to:
@@ -1275,6 +1455,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Ana səhifə'**
   String get navHome;
+
+  /// No description provided for @navBottomCreate.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni elan'**
+  String get navBottomCreate;
+
+  /// No description provided for @navMenu.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyu'**
+  String get navMenu;
 
   /// No description provided for @authTitle.
   ///
@@ -3267,6 +3459,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Arxivdə'**
   String get managedListingStatusArchived;
+
+  /// No description provided for @managedListingStatusExpired.
+  ///
+  /// In az, this message translates to:
+  /// **'Müddəti bitib'**
+  String get managedListingStatusExpired;
 
   /// No description provided for @managedListingRejectedReason.
   ///

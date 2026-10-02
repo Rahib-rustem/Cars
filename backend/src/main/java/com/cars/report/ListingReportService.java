@@ -20,16 +20,30 @@ public class ListingReportService {
     private final CarRepository carRepository;
 
     @Transactional
-    public void report(Long carId, String message, User reporter) {
+    public void report(Long carId, ListingReportReason reason, String message, User reporter) {
+        if (reason == ListingReportReason.OTHER && (message == null || message.isBlank())) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_REPORT_MESSAGE_REQUIRED);
+        }
+        if (listingReportRepository.existsByCarIdAndReporterId(carId, reporter.getId())) {
+            throw ApiErrors.conflict(ErrorCode.LISTING_ALREADY_REPORTED);
+        }
         Car car = carRepository.findById(carId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
 
         ListingReport report = ListingReport.builder()
                 .car(car)
                 .reporter(reporter)
-                .message(message.trim())
+                .reason(reason)
+                .message(message == null ? null : message.trim())
                 .build();
         listingReportRepository.save(report);
+    }
+
+    /** Lets the frontend hide/disable the report action once this user has already
+     * reported this listing, instead of only finding out from a 409 on submit. */
+    @Transactional(readOnly = true)
+    public boolean hasReported(Long carId, Long reporterId) {
+        return listingReportRepository.existsByCarIdAndReporterId(carId, reporterId);
     }
 
     /** Admin review queue — newest first. A report disappears once dismissed; there is no

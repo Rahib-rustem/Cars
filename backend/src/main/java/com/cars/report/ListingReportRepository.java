@@ -15,6 +15,8 @@ public interface ListingReportRepository extends JpaRepository<ListingReport, Lo
     @EntityGraph(attributePaths = {"car", "reporter"})
     Page<ListingReport> findAllByOrderByCreatedAtDesc(Pageable pageable);
 
+    boolean existsByCarIdAndReporterId(Long carId, Long reporterId);
+
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("DELETE FROM ListingReport r WHERE r.reporter.id = :userId")
     void deleteByReporterId(@Param("userId") Long userId);

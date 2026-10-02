@@ -46,7 +46,7 @@ export enum DealerVerificationFilter {
 
 export type Role = 'BUYER' | 'DEALER' | 'ADMIN';
 
-export type CarStatus = 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED';
+export type CarStatus = 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED' | 'EXPIRED';
 
 export type FuelType = 'GASOLINE' | 'DIESEL' | 'ELECTRIC' | 'HYBRID' | 'PLUG_IN_HYBRID' | 'LPG' | 'CNG';
 
@@ -256,6 +256,9 @@ export interface Car {
   ownerId: number | null;
   ownerName: string | null;
   ownerPhone: string | null;
+  /** Detail-view only — see CarResponse#ownerActiveListingCount on the backend. */
+  ownerCreatedAt?: string | null;
+  ownerActiveListingCount?: number | null;
 
   primaryImageUrl: string | null;
   media: CarMediaItem[];
@@ -399,6 +402,8 @@ export interface SeoLandingEntry {
   modelName?: string | null;
   modelSlug?: string | null;
   year?: number | null;
+  cityName?: string | null;
+  citySlug?: string | null;
 }
 
 export interface SeoLandingsData {
@@ -406,6 +411,7 @@ export interface SeoLandingsData {
   models: SeoLandingEntry[];
   cities: SeoLandingEntry[];
   years: SeoLandingEntry[];
+  cityModels: SeoLandingEntry[];
 }
 
 export interface SeoHubsData {
@@ -704,9 +710,20 @@ export interface BusinessApplication {
   applicantEmail: string | null;
 }
 
+export type ListingReportReason =
+  | 'SPAM'
+  | 'MISLEADING_PRICE'
+  | 'ALREADY_SOLD'
+  | 'FRAUD'
+  | 'INAPPROPRIATE_CONTENT'
+  | 'DUPLICATE_LISTING'
+  | 'WRONG_CATEGORY'
+  | 'OTHER';
+
 export interface ListingReport {
   id: number;
-  message: string;
+  reason: ListingReportReason;
+  message: string | null;
   createdAt: string;
   carId: number | null;
   carMake: string | null;
@@ -949,4 +966,12 @@ export interface VehicleModificationAdmin {
   thumbnailUrl: string | null;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface SearchSuggestion {
+  makeName: string;
+  modelName: string | null;
+  label: string;
+  path: string;
+  count: number;
 }

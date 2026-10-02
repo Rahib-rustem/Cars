@@ -160,6 +160,7 @@ final class ListingRepositoryImpl implements ListingRepository {
         CarResponseStatusEnum.SOLD => ManagedListingStatus.sold,
         CarResponseStatusEnum.REJECTED => ManagedListingStatus.rejected,
         CarResponseStatusEnum.ARCHIVED => ManagedListingStatus.archived,
+        CarResponseStatusEnum.EXPIRED => ManagedListingStatus.expired,
       },
       year: source.year,
       price: source.price,

@@ -13,6 +13,7 @@ import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 import 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
+import 'package:avtoline_mobile_api/src/model/has_reported_response.dart';
 import 'package:avtoline_mobile_api/src/model/image_dimension.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
@@ -51,6 +52,7 @@ import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
 import 'package:avtoline_mobile_api/src/model/report_listing_request.dart';
 import 'package:avtoline_mobile_api/src/model/salon_profile_data.dart';
 import 'package:avtoline_mobile_api/src/model/salon_profile_request.dart';
+import 'package:avtoline_mobile_api/src/model/search_suggestion.dart';
 import 'package:avtoline_mobile_api/src/model/send_inquiry_request.dart';
 import 'package:avtoline_mobile_api/src/model/sort_object.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';
@@ -129,6 +131,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'FavoriteStatusResponse':
       return FavoriteStatusResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'HasReportedResponse':
+      return HasReportedResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'ImageDimension':
       return ImageDimension.fromJson(value as Map<String, dynamic>)
@@ -254,6 +259,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'SalonProfileRequest':
       return SalonProfileRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SearchSuggestion':
+      return SearchSuggestion.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'SendInquiryRequest':
       return SendInquiryRequest.fromJson(value as Map<String, dynamic>)

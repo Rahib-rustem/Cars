@@ -72,7 +72,7 @@ export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
       onClick: () => router.push(editPath ?? `/dashboard/listings/${id}/edit`),
       disabled: busy,
     },
-    ...(status === 'ACTIVE'
+    ...(status === 'ACTIVE' || status === 'EXPIRED'
       ? [{
           key: 'sold',
           label: t('status.sold'),

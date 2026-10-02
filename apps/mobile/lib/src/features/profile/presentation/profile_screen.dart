@@ -35,7 +35,10 @@ class ProfileScreen extends ConsumerWidget {
         title: Text(context.l10n.profileTitle),
         actions: const [NotificationBell()],
       ),
+      // bottom: false — see home_screen.dart's build() for why: AppShell's
+      // bar owns the bottom safe area now, not each tab-root screen.
       body: SafeArea(
+        bottom: false,
         child: RefreshIndicator(
           onRefresh: controller.load,
           child: ListView(

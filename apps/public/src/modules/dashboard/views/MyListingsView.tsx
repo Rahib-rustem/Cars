@@ -23,6 +23,7 @@ const STATUS_COLOR = {
   REJECTED: 'red',
   SOLD: 'blue',
   ARCHIVED: 'gray',
+  EXPIRED: 'gray',
 } as const;
 
 const STATUS_I18N: Record<string, string> = {
@@ -31,6 +32,7 @@ const STATUS_I18N: Record<string, string> = {
   REJECTED: 'rejected',
   SOLD: 'sold',
   ARCHIVED: 'archived',
+  EXPIRED: 'expired',
 };
 
 export function MyListingsView() {
@@ -48,6 +50,7 @@ export function MyListingsView() {
     { value: MyListingsFilter.REJECTED, label: t('status.rejected') },
     { value: MyListingsFilter.SOLD, label: t('status.sold') },
     { value: MyListingsFilter.ARCHIVED, label: t('status.archived') },
+    { value: MyListingsFilter.EXPIRED, label: t('status.expired') },
   ];
 
   // Guards against out-of-order responses (e.g. React StrictMode's dev-mode double-invoke,
@@ -171,13 +174,14 @@ export function MyListingsView() {
                   )}
                   <div className="relative z-20 mt-2 flex flex-wrap items-center gap-3">
                     <ListingActionsMenu id={car.id} status={car.status} onDone={load} />
-                    {car.status === 'ACTIVE' && (
+                    {(car.status === 'ACTIVE' || car.status === 'EXPIRED') && (
                       <BumpListingButton
                         carId={car.id}
                         createdAt={car.createdAt}
                         bumpedAt={car.bumpedAt}
                         onBumped={load}
                         variant="inline"
+                        mode={car.status === 'EXPIRED' ? 'reactivate' : 'bump'}
                       />
                     )}
                   </div>

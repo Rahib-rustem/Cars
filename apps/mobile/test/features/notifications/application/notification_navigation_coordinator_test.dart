@@ -87,7 +87,7 @@ void main() {
       router.pop();
       await tester.pumpAndSettle();
 
-      expect(currentPath(), '/profile');
+      expect(currentPath(), '/inquiries/5');
     },
   );
 

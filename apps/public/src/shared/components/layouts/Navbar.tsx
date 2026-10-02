@@ -9,24 +9,21 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
-import { BookmarkIcon, LoginIcon, PlusIcon, UserIcon } from '@cars/ui/icons';
+import { BookmarkIcon, PlusIcon, UserIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
+import { MobileMenuTrigger } from './MobileMenuDrawer';
 import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher';
 import { NotificationBell } from '@/shared/components/notifications/NotificationBell';
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { useSalonCompanyName } from '@/modules/dashboard/hooks/useSalonCompanyName';
 import { AvailabilityHeaderControl } from '@/modules/cars/components/AvailabilityHeaderControl';
 import { formatAzPhoneDisplay } from '@/shared/utils/azPhone';
+import { accountHref } from '@/shared/utils/accountHref';
 
 /** Home + listing index share a continuous white chrome with the filter panel. */
 function isListingChromePath(pathname: string): boolean {
   const { path } = stripLocalePrefix(pathname);
   return path === '/' || path === '/elanlar';
-}
-
-function accountHref(role: string | undefined): string {
-  if (role === 'DEALER' || role === 'ADMIN') return '/dashboard';
-  return '/account';
 }
 
 function displayAccountEmail(email: string | null | undefined): string | null {
@@ -119,7 +116,9 @@ export function Navbar() {
         {/* Grouped with the locale switcher (browsing-preference tools), not the right-side
             action cluster — separate from the account/create-listing buttons it has nothing
             to do with. Smaller and plain-ghost since it no longer needs to visually match
-            the filled-circle CTA/avatar row on the right. */}
+            the filled-circle CTA/avatar row on the right. Visible on every breakpoint,
+            including the mobile bottom nav's range — saved/"Saxlanılanlar" stays a header-only
+            entry point on purpose, not duplicated as its own bottom-nav tab. */}
         <Button
           variant="ghost"
           size="icon"
@@ -142,28 +141,19 @@ export function Navbar() {
             {/* border-primary-200 is deliberate here, not an inconsistency: every other
                 border in the header (divider, avatar, dropdowns) is neutral gray-200/100 —
                 this pill is the one CTA that's meant to visually announce itself. */}
+            {/* Desktop only below lg — the mobile bottom nav's raised Yeni elan tab is the
+                same destination, no need for both. */}
             <Button
               variant="ghost"
               size="sm"
               asChild
-              className="hidden border border-primary-200 text-gray-700 hover:bg-primary-50 sm:inline-flex"
+              className="hidden border border-primary-200 text-gray-700 hover:bg-primary-50 lg:inline-flex"
             >
               <Link href={postHref}>
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-600 text-white">
                   <PlusIcon size={11} />
                 </span>
                 {t('nav.post')}
-              </Link>
-            </Button>
-
-            <Button
-              size="icon"
-              asChild
-              className="relative h-8 w-8 rounded-full before:absolute before:-inset-1.5 before:content-[''] sm:hidden"
-              aria-label={t('nav.post')}
-            >
-              <Link href={postHref}>
-                <PlusIcon size={16} />
               </Link>
             </Button>
 
@@ -222,20 +212,13 @@ export function Navbar() {
                 <Button variant="secondary" size="sm" asChild className="hidden sm:inline-flex">
                   <Link href="/login">{t('nav.login')}</Link>
                 </Button>
-                {/* Mobile: same slot/size as the avatar states above (no layout shift on
-                    login), but a distinct login glyph — a person icon here would read as
-                    "already logged in", which is misleading before the user has signed in. */}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  asChild
-                  className="relative rounded-full p-0 before:absolute before:-inset-0.5 before:content-[''] sm:hidden"
-                  aria-label={t('nav.login')}
-                >
-                  <Link href="/login">
-                    <UserAvatarButton icon={<LoginIcon size={18} />} />
-                  </Link>
-                </Button>
+                {/* Mobile: the hamburger menu (istifadəçi: "menu iconun header də sağ
+                    tərəfdə olan daxil olan iconun yerinə qoy") — Daxil ol lives inside
+                    it now (MobileMenuDrawer's own tile), so it doesn't need a second,
+                    dedicated header icon of its own below sm. */}
+                <div className="sm:hidden">
+                  <MobileMenuTrigger />
+                </div>
               </>
             )}
           </div>

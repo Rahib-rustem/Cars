@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import type { CarStatus } from '@cars/types';
 import { Skeleton } from '@/design-system';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { BumpListingButton } from '@/shared/components/BumpListingButton';
@@ -9,13 +10,14 @@ interface OwnListingBumpCardProps {
   carId: number;
   createdAt: string;
   bumpedAt: string | null;
+  status: CarStatus;
   dealerId?: number | null;
   ownerId?: number | null;
 }
 
 /** Shows the bump control on a listing's own detail page, but only to whoever owns it —
  * same ownership check as ContactSellerSection (which hides itself for the same case). */
-export function OwnListingBumpCard({ carId, createdAt, bumpedAt, dealerId, ownerId }: OwnListingBumpCardProps) {
+export function OwnListingBumpCard({ carId, createdAt, bumpedAt, status, dealerId, ownerId }: OwnListingBumpCardProps) {
   const { user, authHint } = useAuth();
   const [currentBumpedAt, setCurrentBumpedAt] = useState(bumpedAt);
 
@@ -50,6 +52,7 @@ export function OwnListingBumpCard({ carId, createdAt, bumpedAt, dealerId, owner
       createdAt={createdAt}
       bumpedAt={currentBumpedAt}
       onBumped={setCurrentBumpedAt}
+      mode={status === 'EXPIRED' ? 'reactivate' : 'bump'}
     />
   );
 }
