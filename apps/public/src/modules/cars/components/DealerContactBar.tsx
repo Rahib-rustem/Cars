@@ -99,7 +99,7 @@ export function DealerContactBar({
             icon={<ChatBubbleIcon size={22} />}
             label={t('car.contact.message')}
             onClick={() => setMessageOpen(true)}
-            colorClassName="bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700"
+            colorClassName="border border-blue-100 bg-blue-50 text-blue-700 hover:bg-blue-100 active:bg-blue-200"
           />
         </div>
       </div>
