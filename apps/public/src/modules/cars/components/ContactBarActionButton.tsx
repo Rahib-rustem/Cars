@@ -9,7 +9,9 @@ interface Props {
   disabled?: boolean;
   /** Solid circle background + hover/active shades, e.g. "bg-primary-600
    * hover:bg-primary-700 active:bg-primary-800". Defaults to the brand
-   * orange (Zəng et); Mesaj passes its own blue. */
+   * orange (Zəng et); Mesaj passes its own emerald green (matching the
+   * Barter mümkündür badge's bg-emerald-500 — istifadəçi: "misal üçün
+   * mesaj buttonun bg rəngi [Barter nişanının rəngi kimi]"). */
   colorClassName?: string;
 }
 
@@ -21,7 +23,8 @@ const DEFAULT_COLOR = 'bg-primary-600 hover:bg-primary-700 active:bg-primary-800
  * not inside the button's own fill — pairing a light label with a solid-color circle was
  * what made an earlier version hard to read (istifadəçi: "button fon rəngi və color rəngi
  * uyğunlaşmır və oxunaqsız alınır"). Both buttons are solid circles now, distinguished by
- * color alone (istifadəçi sent a reference: Zəng et narıncı, Mesaj göy). Mirrors mobile's
+ * color alone (originally Zəng et narıncı, Mesaj göy per an istifadəçi reference; Mesaj
+ * later moved to emerald — see colorClassName below). Mirrors mobile's
  * ContactBarActionButton. */
 export function ContactBarActionButton({ icon, label, onClick, disabled, colorClassName }: Props) {
   const tapTarget = "relative before:absolute before:-inset-0.5 before:content-['']";
