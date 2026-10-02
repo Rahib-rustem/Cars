@@ -72,6 +72,12 @@ class ContactBarActionButton extends StatelessWidget {
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: colors.onSurface,
                     fontWeight: FontWeight.w600,
+                    // height: 1 (tight line box, no extra leading) — matches
+                    // web's leading-none exactly. Material 3's labelSmall
+                    // otherwise carries its own generous line-height, which
+                    // was the real remaining source of extra bar height
+                    // (istifadəçi: "fixed panel hündürlük daha çoxdur").
+                    height: 1,
                   ),
                 ),
               ],
