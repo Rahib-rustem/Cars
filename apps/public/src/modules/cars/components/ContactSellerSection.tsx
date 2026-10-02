@@ -141,7 +141,7 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
       </div>
       {phoneError ? <p className="mt-2 text-xs text-red-600">{phoneError}</p> : null}
       <div className={cn('mt-4 hidden lg:grid', displayPhone ? 'grid-cols-2 gap-2' : '', embedded && !showIdentityRow && 'border-t border-gray-100 pt-4 lg:ml-[78px]')}>
-        {displayPhone ? (revealedPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap')} asChild><a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a></Button> : <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap px-3')} isLoading={revealingPhone} onClick={() => void revealPhone()}>{t('car.contact.showPhone')}</Button>) : null}
+        {displayPhone ? (revealedPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap border border-primary-100 bg-primary-50 text-primary-700 hover:bg-primary-100')} asChild><a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a></Button> : <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap px-3')} isLoading={revealingPhone} onClick={() => void revealPhone()}>{t('car.contact.showPhone')}</Button>) : null}
         <Button type="button" size="md" className={cn(tapTarget, 'whitespace-nowrap border border-blue-100 bg-blue-50 px-3 text-blue-700 hover:bg-blue-100')} onClick={() => setMessageOpen(true)}>
           <ChatBubbleIcon size={16} />{t('car.contact.message')}
         </Button>
