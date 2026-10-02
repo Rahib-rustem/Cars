@@ -9,7 +9,7 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { Button, cn } from '@/design-system';
 import { DropdownMenu } from '@cars/ui/overlays';
-import { BookmarkIcon, PlusIcon, UserIcon } from '@cars/ui/icons';
+import { BookmarkIcon, PhoneIcon, PlusIcon, UserIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
 import { MobileMenuTrigger } from './MobileMenuDrawer';
 import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher';
@@ -78,6 +78,46 @@ export function Navbar() {
     <header
       className={cn('bg-white', listingChrome ? 'border-b-0' : 'border-b border-gray-200')}
     >
+      {/* Thin utility bar (desktop trial — istifadəçi: "bəzi platformalarda headerin
+          yuxarısında naz bir əlavə navbar olur"): low-frequency, browsing-preference
+          items move up here so the main bar has room for a persistent search input.
+          Dark on purpose (istifadəçi: "rəngini fərqli edək, adətən tünd olur") so it
+          reads as a distinct utility strip, not just a lighter copy of the white header
+          below it. lg+ only — below lg these same items still render in the main bar,
+          unchanged from before this trial. */}
+      <div className="hidden bg-gray-900 lg:block">
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-6">
+          <a
+            href="tel:+994102181382"
+            className="flex items-center gap-1.5 text-xs font-medium text-gray-300 hover:text-white"
+          >
+            <PhoneIcon size={13} />
+            <span dir="ltr">+994 10 218 13 82</span>
+          </a>
+
+          <div className="flex items-center gap-4">
+            <Link
+              href={localizeHref(locale, '/avtosalonlar')}
+              className="text-xs font-medium text-gray-300 hover:text-white"
+            >
+              {t('autoServices.title')}
+            </Link>
+
+            {/* Moved up from the main row (istifadəçi: "saxlanılan buttonun da yuxarıdakı
+                kiçik nava keçir") — grouped with the other browsing-preference links here. */}
+            <Link
+              href="/account/favorites"
+              className="flex items-center gap-1 text-xs font-medium text-gray-300 hover:text-white"
+            >
+              <BookmarkIcon size={13} />
+              {t('favorites.title')}
+            </Link>
+
+            <LocaleSwitcher variant="dark" />
+          </div>
+        </div>
+      </div>
+
       <div className="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto] items-center gap-2 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
         {/* Visual size unchanged, tappable area expanded to ~44px via an invisible
             pseudo-element (vertical-only, avoids overlapping the switcher to its right) —
@@ -90,17 +130,6 @@ export function Navbar() {
           >
             <AvtolineLogo />
           </Link>
-
-          {/* Avtosalonlar hub — the only top-level entry into /avtosalonlar; desktop
-              only (the bar has no room for it below lg, where the footer link covers it). */}
-          <Button
-            variant="ghost"
-            size="sm"
-            asChild
-            className="hidden text-gray-700 hover:bg-primary-50 lg:inline-flex"
-          >
-            <Link href={localizeHref(locale, '/avtosalonlar')}>{t('autoServices.title')}</Link>
-          </Button>
         </div>
 
         {/* Desktop only — Hamısı / Satışdadır / Sifarişlə; mobile uses the filter sheet. */}
@@ -111,25 +140,28 @@ export function Navbar() {
         </div>
 
         <div className="col-start-2 flex min-w-0 items-center justify-end justify-self-end gap-2.5 sm:gap-3 lg:col-start-3">
-        <LocaleSwitcher />
+        {/* lg+: both moved into the utility bar above, out of the main row entirely. */}
+        <div className="flex items-center gap-2.5 sm:gap-3 lg:hidden">
+          <LocaleSwitcher />
 
-        {/* Grouped with the locale switcher (browsing-preference tools), not the right-side
-            action cluster — separate from the account/create-listing buttons it has nothing
-            to do with. Smaller and plain-ghost since it no longer needs to visually match
-            the filled-circle CTA/avatar row on the right. Visible on every breakpoint,
-            including the mobile bottom nav's range — saved/"Saxlanılanlar" stays a header-only
-            entry point on purpose, not duplicated as its own bottom-nav tab. */}
-        <Button
-          variant="ghost"
-          size="icon"
-          asChild
-          className="relative -ml-2 h-8 w-8 rounded-full text-gray-600 before:absolute before:-inset-0.5 before:content-[''] hover:bg-gray-100"
-          aria-label={t('favorites.title')}
-        >
-          <Link href="/account/favorites">
-            <BookmarkIcon size={16} />
-          </Link>
-        </Button>
+          {/* Grouped with the locale switcher (browsing-preference tools), not the right-side
+              action cluster — separate from the account/create-listing buttons it has nothing
+              to do with. Smaller and plain-ghost since it no longer needs to visually match
+              the filled-circle CTA/avatar row on the right. Visible on every breakpoint below
+              lg, including the mobile bottom nav's range — saved/"Saxlanılanlar" stays a
+              header-only entry point on purpose, not duplicated as its own bottom-nav tab. */}
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            className="relative -ml-2 h-8 w-8 rounded-full text-gray-600 before:absolute before:-inset-0.5 before:content-[''] hover:bg-gray-100"
+            aria-label={t('favorites.title')}
+          >
+            <Link href="/account/favorites">
+              <BookmarkIcon size={16} />
+            </Link>
+          </Button>
+        </div>
 
         <nav className="flex items-center gap-2.5 sm:gap-3" aria-label={t('nav.primary')}>
           {/* authHint (cookie-based, available on first render) instead of `user` (resolves
