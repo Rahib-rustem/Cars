@@ -15,11 +15,11 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_share_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_detail_sections.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_similar_listings.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_whatsapp_action.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/dealer_contact_bar.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/seller_contact_bar.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/order_listing_badge.dart';
-import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_contact_actions.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_report_action.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_media_gallery.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
@@ -318,16 +318,14 @@ class _DetailContent extends StatelessWidget {
             color: Theme.of(context).colorScheme.error,
           ),
         ],
-        const SizedBox(height: AppSpacing.sm),
-        _PriceSellerCard(detail: detail),
-        if (detail.dealerSlug?.trim().isNotEmpty ?? false)
+        if (detail.dealerSlug?.trim().isNotEmpty ?? false) ...[
           const SizedBox(height: AppSpacing.sm),
-        if (detail.dealerSlug?.trim().isNotEmpty ?? false)
           _SellerDealerCard(
             slug: detail.dealerSlug!.trim(),
             official: detail.isOfficial,
             repository: dealerRepository,
           ),
+        ],
         // Credit/barter/VIN badges describe the listing, not the seller —
         // they used to sit inside the seller identity card, which read as
         // if they were facts about the person rather than the car
@@ -476,109 +474,6 @@ class _PriceTagClipper extends CustomClipper<Path> {
   bool shouldReclip(covariant _PriceTagClipper oldClipper) => false;
 }
 
-class _PriceSellerCard extends StatelessWidget {
-  const _PriceSellerCard({required this.detail});
-
-  final CatalogDetail detail;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final isDealer = detail.dealerSlug?.trim().isNotEmpty ?? false;
-    // A dealer's identity is shown by _SellerDealerCard instead — this card
-    // exists only to introduce the private seller.
-    if (isDealer) return const SizedBox.shrink();
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md,
-        AppSpacing.sm,
-        AppSpacing.md,
-        AppSpacing.sm,
-      ),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(AppRadii.lg),
-        border: Border.all(
-          color: colors.outlineVariant.withValues(alpha: 0.72),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                CircleAvatar(
-                  radius: 16,
-                  backgroundColor: colors.surfaceContainerHigh,
-                  child: Icon(
-                    Icons.person_outline,
-                    size: 18,
-                    color: colors.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.xs),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              detail.sellerDisplayName ??
-                                  context.l10n.detailSellerPrivateFallback,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: Theme.of(context).textTheme.titleSmall
-                                  ?.copyWith(fontWeight: FontWeight.w700),
-                            ),
-                          ),
-                          if (detail.isOfficial) ...[
-                            const SizedBox(width: AppSpacing.xxs),
-                            Icon(
-                              Icons.verified,
-                              size: 15,
-                              color: colors.primary,
-                            ),
-                          ],
-                        ],
-                      ),
-                      if (detail.location?.trim().isNotEmpty ?? false) ...[
-                        const SizedBox(height: 1),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.location_on_outlined,
-                              size: 14,
-                              color: colors.onSurfaceVariant,
-                            ),
-                            const SizedBox(width: AppSpacing.xxs),
-                            Expanded(
-                              child: Text(
-                                detail.location!.trim(),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(color: colors.onSurfaceVariant),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _MobileContactBar extends StatelessWidget {
   const _MobileContactBar({
     required this.detail,
@@ -615,33 +510,41 @@ class _MobileContactBar extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.sm),
-          child: Row(
-            children: [
-              Expanded(
-                child: CatalogContactActions(
-                  listingId: detail.id,
-                  repository: repository,
-                  phoneDialer: phoneDialer,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: CatalogWhatsAppAction(
-                  listingId: detail.id,
-                  listingTitle: [detail.year, detail.make, detail.model]
-                      .where(
-                        (value) => value != null && '$value'.trim().isNotEmpty,
-                      )
-                      .join(' '),
-                  listingUri: listingUri,
-                  repository: repository,
-                  launcher: whatsappLauncher,
-                ),
-              ),
-            ],
-          ),
+          child: _contactRow(context),
         ),
       ),
+    );
+  }
+
+  Widget _contactRow(BuildContext context) {
+    final title = [detail.year, detail.make, detail.model]
+        .where((value) => value != null && '$value'.trim().isNotEmpty)
+        .join(' ');
+    final isDealer = detail.dealerSlug?.trim().isNotEmpty ?? false;
+    if (isDealer) {
+      return DealerContactBar(
+        listingId: detail.id,
+        listingTitle: title,
+        dealerSlug: detail.dealerSlug!.trim(),
+        dealerName: detail.dealerName?.trim().isNotEmpty ?? false
+            ? detail.dealerName!.trim()
+            : title,
+        repository: repository,
+        phoneDialer: phoneDialer,
+      );
+    }
+    return SellerContactBar(
+      listingId: detail.id,
+      listingTitle: title,
+      sellerName:
+          detail.sellerDisplayName ?? context.l10n.detailSellerPrivateFallback,
+      location: detail.location,
+      memberSince: detail.ownerCreatedAt,
+      activeListingCount: detail.ownerActiveListingCount,
+      repository: repository,
+      phoneDialer: phoneDialer,
+      whatsappLauncher: whatsappLauncher,
+      listingUri: listingUri,
     );
   }
 }

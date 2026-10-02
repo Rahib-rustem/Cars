@@ -286,6 +286,8 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       hasShowroom: source.hasShowroom ?? false,
       contactName: source.contactName,
       ownerName: source.ownerName,
+      ownerCreatedAt: source.ownerCreatedAt,
+      ownerActiveListingCount: source.ownerActiveListingCount,
       slug: source.slug,
       status: source.status,
     );

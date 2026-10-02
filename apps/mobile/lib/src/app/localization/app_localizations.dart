@@ -1240,6 +1240,72 @@ abstract class AppLocalizations {
   /// **'Çox sayda sorğu göndərildi. Bir qədər sonra yenidən yoxlayın.'**
   String get detailPhoneRateLimited;
 
+  /// No description provided for @detailSellerInfo.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıcı haqqında'**
+  String get detailSellerInfo;
+
+  /// No description provided for @detailSellerDetails.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıcı məlumatları'**
+  String get detailSellerDetails;
+
+  /// No description provided for @detailSellerMemberSinceLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'SAYTDA'**
+  String get detailSellerMemberSinceLabel;
+
+  /// No description provided for @detailSellerMemberSinceValue.
+  ///
+  /// In az, this message translates to:
+  /// **'{year}-ci ildən'**
+  String detailSellerMemberSinceValue(String year);
+
+  /// No description provided for @detailActiveListingsLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'AKTİV ELANLAR'**
+  String get detailActiveListingsLabel;
+
+  /// No description provided for @detailActiveListingsValue.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} Avtomobil'**
+  String detailActiveListingsValue(int count);
+
+  /// No description provided for @detailChooseContactMethod.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqə üsulunu seçin'**
+  String get detailChooseContactMethod;
+
+  /// No description provided for @detailWhatsappWrite.
+  ///
+  /// In az, this message translates to:
+  /// **'WhatsApp-da yazın'**
+  String get detailWhatsappWrite;
+
+  /// No description provided for @detailSendMessage.
+  ///
+  /// In az, this message translates to:
+  /// **'Mesajı göndər'**
+  String get detailSendMessage;
+
+  /// No description provided for @detailMessageAbout.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğu elan haqqında:'**
+  String get detailMessageAbout;
+
+  /// No description provided for @detailMessageTemplate.
+  ///
+  /// In az, this message translates to:
+  /// **'Salam, {title} elanı hələ də aktivdir? Qiymətdə razılaşmaq olar?'**
+  String detailMessageTemplate(String title);
+
   /// No description provided for @detailShare.
   ///
   /// In az, this message translates to:

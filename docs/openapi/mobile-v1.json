@@ -2581,6 +2581,14 @@
           "modificationName" : {
             "type" : "string"
           },
+          "ownerActiveListingCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ownerCreatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
           "ownerId" : {
             "type" : "integer",
             "format" : "int64"
@@ -4848,6 +4856,18 @@
           },
           "model" : {
             "type" : "string"
+          },
+          "ownerActiveListingCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ownerCreatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "ownerId" : {
+            "type" : "integer",
+            "format" : "int64"
           },
           "ownerName" : {
             "type" : "string"

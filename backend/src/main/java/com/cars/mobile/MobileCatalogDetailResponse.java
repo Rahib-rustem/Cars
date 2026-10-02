@@ -49,7 +49,10 @@ public record MobileCatalogDetailResponse(
         Boolean isOfficial,
         Boolean hasShowroom,
         String contactName,
+        Long ownerId,
         String ownerName,
+        LocalDateTime ownerCreatedAt,
+        Long ownerActiveListingCount,
         String slug,
         String status,
         List<MobileCatalogMediaResponse> media
@@ -97,7 +100,10 @@ public record MobileCatalogDetailResponse(
                 source.getIsOfficial(),
                 source.getHasShowroom(),
                 source.getContactName(),
+                source.getOwnerId(),
                 source.getOwnerName(),
+                source.getOwnerCreatedAt(),
+                source.getOwnerActiveListingCount(),
                 source.getSlug(),
                 source.getStatus() == null ? null : source.getStatus().name(),
                 source.getMedia() == null

@@ -609,6 +609,45 @@ class AppLocalizationsRu extends AppLocalizations {
       'Слишком много запросов. Повторите попытку позже.';
 
   @override
+  String get detailSellerInfo => 'О продавце';
+
+  @override
+  String get detailSellerDetails => 'Информация о продавце';
+
+  @override
+  String get detailSellerMemberSinceLabel => 'НА САЙТЕ С';
+
+  @override
+  String detailSellerMemberSinceValue(String year) {
+    return '$year года';
+  }
+
+  @override
+  String get detailActiveListingsLabel => 'АКТИВНЫЕ ОБЪЯВЛЕНИЯ';
+
+  @override
+  String detailActiveListingsValue(int count) {
+    return '$count авто';
+  }
+
+  @override
+  String get detailChooseContactMethod => 'Выберите способ связи';
+
+  @override
+  String get detailWhatsappWrite => 'Написать в WhatsApp';
+
+  @override
+  String get detailSendMessage => 'Отправить сообщение';
+
+  @override
+  String get detailMessageAbout => 'Запрос по объявлению:';
+
+  @override
+  String detailMessageTemplate(String title) {
+    return 'Здравствуйте, объявление $title ещё актуально? Можно обсудить цену?';
+  }
+
+  @override
   String get detailShare => 'Поделиться объявлением';
 
   @override

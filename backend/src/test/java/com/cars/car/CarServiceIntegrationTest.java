@@ -462,4 +462,46 @@ class CarServiceIntegrationTest {
         carService.deleteCar(created.getId(), seller.getId(), false);
         assertTrue(carRepository.findById(created.getId()).isEmpty());
     }
+
+    // ─── Owner stats (detail view) ──────────────────────────────────────────
+
+    @Test
+    void getCarById_privateSeller_includesOwnerCreatedAtAndActiveListingCount() {
+        User seller = newBuyer();
+        CarResponse first = carService.updateStatus(create(seller, validRequest()).getId(), CarStatus.ACTIVE);
+        carService.updateStatus(create(seller, validRequest()).getId(), CarStatus.ACTIVE);
+
+        CarResponse detail = carService.getCarById(first.getId(), null);
+
+        assertEquals(seller.getCreatedAt(), detail.getOwnerCreatedAt());
+        assertEquals(2L, detail.getOwnerActiveListingCount());
+    }
+
+    @Test
+    void getCarById_dealerListing_leavesOwnerStatsNull() {
+        User dealerUser = newBuyer();
+        dealerUser.setRole(Role.DEALER);
+        userRepository.save(dealerUser);
+
+        Dealer dealer = new Dealer();
+        dealer.setUser(dealerUser);
+        dealer.setCompanyName("Stats Test Dealer " + System.nanoTime());
+        dealer.setBusinessType(DealerBusinessType.SHOWROOM);
+        dealer.setSalonStatus(SalonStatus.ACTIVE);
+        dealer.setOperatesSalon(true);
+        dealer = dealerRepository.save(dealer);
+
+        CarResponse created = carService.updateStatus(create(dealerUser, validRequest()).getId(), CarStatus.ACTIVE);
+        jdbcTemplate.update("UPDATE cars SET dealer_id = ?, owner_id = NULL WHERE id = ?", dealer.getId(), created.getId());
+
+        CarResponse detail = carService.getCarById(created.getId(), null);
+
+        assertNull(detail.getOwnerCreatedAt());
+        assertNull(detail.getOwnerActiveListingCount());
+
+        // owner_id is null on a dealer car, so the @AfterEach owner-scoped cleanup can't
+        // reach it directly — explicit cleanup rather than relying on an FK cascade.
+        jdbcTemplate.update("DELETE FROM car_media WHERE car_id = ?", created.getId());
+        jdbcTemplate.update("DELETE FROM cars WHERE id = ?", created.getId());
+    }
 }

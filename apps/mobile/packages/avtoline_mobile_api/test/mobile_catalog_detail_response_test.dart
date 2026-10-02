@@ -173,6 +173,21 @@ void main() {
       // TODO
     });
 
+    // int ownerActiveListingCount
+    test('to test the property `ownerActiveListingCount`', () async {
+      // TODO
+    });
+
+    // DateTime ownerCreatedAt
+    test('to test the property `ownerCreatedAt`', () async {
+      // TODO
+    });
+
+    // int ownerId
+    test('to test the property `ownerId`', () async {
+      // TODO
+    });
+
     // String ownerName
     test('to test the property `ownerName`', () async {
       // TODO
