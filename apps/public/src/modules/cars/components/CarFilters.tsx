@@ -11,7 +11,7 @@ import { useCatalogFilterSheet } from '@/shared/contexts/CatalogFilterSheetConte
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { Modal } from '@cars/ui/overlays';
 import { ColorSelect } from '@cars/ui/color-picker';
-import { ChevronDownIcon, SearchIcon } from '@cars/ui/icons';
+import { ChevronDownIcon } from '@cars/ui/icons';
 import { vehicleCatalogApi } from '@/modules/dashboard/services/vehicleCatalogApi';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import {
@@ -22,6 +22,7 @@ import {
   ConnectedRange,
 } from './PrimaryFilterFields';
 import { ActiveFilterChips } from './ActiveFilterChips';
+import { ListingSearchInput } from './ListingSearchInput';
 import {
   DOOR_OPTIONS,
   POPULAR_MAKES_FALLBACK,
@@ -776,18 +777,23 @@ export function CarFilters({ initialParams, basePath = '/', hideActiveChips = fa
                   type="submit"
                   variant="secondary"
                   size="md"
-                  leftIcon={<SearchIcon size={16} />}
                   className="h-10 w-full border-primary-200 text-primary-700 hover:bg-primary-50"
                 >
-                  {t('action.search')}
+                  {t('listing.filters.showResults')}
                   {activeCount > 0 ? ` · ${activeCount}` : ''}
                 </Button>
               )
             }
           />
 
-          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex min-w-0 flex-wrap items-center gap-3">
+          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
+            {/* Back here from the header trial (istifadəçi: "search əvvəlki yerinə qaytar,
+                filterin alt hissəsi") — docked in the row that already has the room. */}
+            <div className="min-w-0 flex-1 lg:max-w-sm">
+              <ListingSearchInput />
+            </div>
+
+            <div className="flex shrink-0 items-center gap-3">
               {!advancedOpen && (
                 <Button
                   type="button"
@@ -801,22 +807,21 @@ export function CarFilters({ initialParams, basePath = '/', hideActiveChips = fa
                   {advancedActiveCount > 0 ? ` · ${advancedActiveCount}` : ''}
                 </Button>
               )}
-            </div>
 
-            {/* Always rendered (never conditionally mounted) so its width never changes the
-                row's wrap point — toggling it in/out was shoving the advanced panel below
-                down every time a filter was set or cleared. */}
-            <Button
-              type="button"
-              variant="link"
-              onClick={reset}
-              className={cn(
-                'h-auto px-0 text-xs font-semibold text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline',
-                activeCount === 0 && 'invisible',
+              {/* Conditionally rendered (not an always-present `invisible` placeholder) so
+                  "Ətraflı axtarış" sits flush against the right edge when no filter is active
+                  (istifadəçi: "ətraflı axtarış tam sağ containerə sıxılmayıb"). */}
+              {activeCount > 0 && (
+                <Button
+                  type="button"
+                  variant="link"
+                  onClick={reset}
+                  className="h-auto px-0 text-xs font-semibold text-gray-500 underline-offset-2 hover:text-gray-800 hover:underline"
+                >
+                  {t('listing.filters.reset')}
+                </Button>
               )}
-            >
-              {t('listing.filters.reset')}
-            </Button>
+            </div>
           </div>
 
           {advancedOpen && (
@@ -839,11 +844,10 @@ export function CarFilters({ initialParams, basePath = '/', hideActiveChips = fa
                       type="submit"
                       variant="secondary"
                       size="md"
-                      leftIcon={<SearchIcon size={16} />}
                       className="h-10 min-w-[9.5rem] border-primary-200 text-primary-700 hover:bg-primary-50"
                       onClick={() => setAdvancedOpen(false)}
                     >
-                      {t('action.search')}
+                      {t('listing.filters.showResults')}
                       {activeCount > 0 ? ` · ${activeCount}` : ''}
                     </Button>
                   </div>
@@ -864,7 +868,7 @@ export function CarFilters({ initialParams, basePath = '/', hideActiveChips = fa
         footerClassName="px-4 py-3"
         headerAction={
           // De-emphasized on purpose — a plain text link, not a button sharing
-          // the footer's visual weight with "Axtar" (the one real action here).
+          // the footer's visual weight with "Elanı göstər" (the one real action here).
           <Button
             type="button"
             variant="link"
@@ -879,10 +883,9 @@ export function CarFilters({ initialParams, basePath = '/', hideActiveChips = fa
           <Button
             type="button"
             className="w-full"
-            leftIcon={<SearchIcon size={16} />}
             onClick={() => apply()}
           >
-            {t('action.search')}
+            {t('listing.filters.showResults')}
           </Button>
         }
       >
