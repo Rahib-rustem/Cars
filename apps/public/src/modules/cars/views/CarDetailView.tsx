@@ -275,6 +275,16 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </div>
             </header>
 
+            {/* Breaks the gallery out of the article's own px-4 edge padding on mobile only
+                (istifadəçi: "mobil veb image carusel ... full screen size edək") — the classic
+                "full-bleed" margin trick, keyed to the viewport rather than this element's own
+                width so it doesn't depend on measuring the parent's padding. display:contents
+                at sm: and up removes this wrapper from layout entirely, so tablet/desktop keep
+                today's contained, width-capped gallery unchanged. */}
+            <div
+              className="sm:contents"
+              style={{ marginLeft: 'calc(50% - 50vw)', marginRight: 'calc(50% - 50vw)' }}
+            >
             <div
               className={cn(isSold && '[&_img]:grayscale [&_video]:grayscale')}
               // Same cap as ListingPhotoGallery's hero.
@@ -326,6 +336,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   {isSold && <SoldListingStamp stamp={t('car.sold.stamp')} />}
                 </div>
               )}
+            </div>
             </div>
 
             {/* Mobile header — hidden at lg: and up, where the desktop copy above covers it.
