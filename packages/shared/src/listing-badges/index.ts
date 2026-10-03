@@ -94,6 +94,15 @@ export const LISTING_BADGE_LABEL_KEYS: Record<ListingBadgeKey, string> = {
   forParts: 'badge.accidentDamaged',
 };
 
+/** i18n keys for the hover/focus explainer panel on the two sticker badges (StarburstBadge/
+ * RibbonBadge) — istifadəçi: "Sifarişlə üzərinə hover etdikdə paneldə ... yazılsın ...
+ * eləcə də Salon". Only these two keys have one; every other badge key is left out on
+ * purpose (they don't get the sticker/panel treatment). */
+export const LISTING_BADGE_HINT_KEYS: Partial<Record<ListingBadgeKey, string>> = {
+  hasShowroom: 'badge.showroom.hint',
+  availableByOrder: 'badge.order.hint',
+};
+
 export const LISTING_BADGE_VARIANTS: Record<ListingBadgeKey, ListingBadgeVariant> = {
   isOfficial: 'green',
   hasShowroom: 'green',

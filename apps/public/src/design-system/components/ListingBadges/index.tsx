@@ -1,11 +1,15 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import type { Car } from '@cars/types';
 import {
   ListingFeatureBadges,
   ListingCardFeatureIcons,
   listingBadgeLabelResolver,
+  listingBadgeHintResolver,
 } from '@cars/ui/listing-badges';
+import type { ListingBadgeKey } from '@cars/shared/listing-badges';
+import { DealerLogo } from '@/modules/dealers/components/DealerLogo';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface ListingBadgesProps {
@@ -20,6 +24,9 @@ interface ListingBadgesProps {
     | 'creditRate'
     | 'dealerVerified'
     | 'forParts'
+    | 'dealerName'
+    | 'dealerLogoUrl'
+    | 'dealerAddress'
   >;
   display?: 'all' | 'icons' | 'text';
   className?: string;
@@ -28,10 +35,37 @@ interface ListingBadgesProps {
 /** Badges on listing card photos — status text and feature icons can be positioned independently. */
 export function ListingImageBadges({ car, display, className }: ListingBadgesProps) {
   const { t } = useI18n();
+  const baseHint = listingBadgeHintResolver(t);
+  // Both Salon and Sifarişlə stickers show the dealer's logo + name + address in their
+  // hover panel when the listing has one (by-order listings are dealer-sourced too) —
+  // istifadəçi: "salon logo, ünvan və xırda məlumat yaza hover paneldə, həm sifarişlə həm
+  // də salon talonuna hover edəndə". Reading dealerLogoUrl/dealerAddress off the same Car
+  // costs no extra query — the lazy-loaded Dealer entity is already triggered by
+  // dealerName/dealerVerified above it (see CarResponse.java). Falls back to the plain
+  // clock+car / building icon with generic hint text when there's no dealer to show.
+  function getDetail(key: ListingBadgeKey): { icons: ReactNode; description: ReactNode } | undefined {
+    if (key !== 'hasShowroom' && key !== 'availableByOrder') return undefined;
+    const name = car.dealerName?.trim();
+    if (!name) return undefined;
+    return {
+      icons: <DealerLogo url={car.dealerLogoUrl} name={name} className="h-8 w-8 shrink-0 overflow-hidden rounded" />,
+      description: (
+        <>
+          <span className="font-semibold text-gray-900">{name}</span>
+          {car.dealerAddress?.trim() ? <span className="block text-gray-500">{car.dealerAddress}</span> : null}
+        </>
+      ),
+    };
+  }
+  function getHint(key: ListingBadgeKey): string | undefined {
+    return baseHint(key);
+  }
   return (
     <ListingCardFeatureIcons
       car={car}
       getLabel={listingBadgeLabelResolver(t)}
+      getHint={getHint}
+      getDetail={getDetail}
       requireVerifiedDealerForShowroom
       display={display}
       className={className}

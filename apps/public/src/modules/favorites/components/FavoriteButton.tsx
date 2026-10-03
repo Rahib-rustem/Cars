@@ -22,6 +22,10 @@ interface FavoriteButtonProps {
    * where a bordered white-on-white circle would just read as visual noise.
    */
   variant?: 'default' | 'overlay';
+  /** Bumps the box/icon up one notch at lg+ only, mobile unchanged — istifadəçi: "Yadda
+   * saxla iconu mobil üçün ok dur amma desktopda balacadır ... desktopda size bir az
+   * artıraq amma mobilə toxunmadan". */
+  biggerOnDesktop?: boolean;
 }
 
 export function FavoriteButton({
@@ -30,6 +34,7 @@ export function FavoriteButton({
   className,
   onChanged,
   variant = 'default',
+  biggerOnDesktop = false,
 }: FavoriteButtonProps) {
   const { t } = useI18n();
   const toast = useToast();
@@ -59,6 +64,11 @@ export function FavoriteButton({
       ? 'h-4 w-4 sm:h-4 sm:w-4'
       : 'h-5 w-5 sm:h-5 sm:w-5';
   const tapAreaExpand = size === 'sm' ? 'before:-inset-2.5' : 'before:-inset-1.5';
+  // lg: only — mobile stays exactly as-is (istifadəçi: "mobilə toxunmadan"). Same
+  // cancel-the-competing-breakpoint caveat as above: a bare lg:h-10 does override cleanly
+  // here since nothing else in btnSize already claims the lg: prefix.
+  const desktopBump = biggerOnDesktop ? 'lg:h-10 lg:w-10' : '';
+  const desktopIconBump = biggerOnDesktop ? 'lg:w-5 lg:h-5' : '';
 
   async function handleClick(e: React.MouseEvent) {
     e.preventDefault();
@@ -109,6 +119,7 @@ export function FavoriteButton({
           // hover class here doesn't remove ghost's, it just leaves it in effect.
           : 'border-transparent bg-transparent shadow-none hover:bg-transparent active:bg-transparent',
         btnSize,
+        desktopBump,
         className,
       )}
     >
@@ -117,6 +128,7 @@ export function FavoriteButton({
       <BookmarkIcon
         size={iconSize}
         className={cn(
+          desktopIconBump,
           favorited && 'fill-current',
           favorited ? 'text-primary-600' : overlay ? 'text-gray-600' : 'text-gray-500',
         )}
