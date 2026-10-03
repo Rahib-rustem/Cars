@@ -77,8 +77,18 @@ void main() {
       // TODO
     });
 
+    // String dealerAddress
+    test('to test the property `dealerAddress`', () async {
+      // TODO
+    });
+
     // int dealerId
     test('to test the property `dealerId`', () async {
+      // TODO
+    });
+
+    // String dealerLogoUrl
+    test('to test the property `dealerLogoUrl`', () async {
       // TODO
     });
 

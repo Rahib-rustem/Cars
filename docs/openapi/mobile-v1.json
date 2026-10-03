@@ -2462,9 +2462,15 @@
           "customsIncluded" : {
             "type" : "boolean"
           },
+          "dealerAddress" : {
+            "type" : "string"
+          },
           "dealerId" : {
             "type" : "integer",
             "format" : "int64"
+          },
+          "dealerLogoUrl" : {
+            "type" : "string"
           },
           "dealerName" : {
             "type" : "string"

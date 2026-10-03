@@ -47,7 +47,11 @@ class CarResponse {
 
     this.customsIncluded,
 
+    this.dealerAddress,
+
     this.dealerId,
+
+    this.dealerLogoUrl,
 
     this.dealerName,
 
@@ -196,8 +200,14 @@ class CarResponse {
   @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
   final bool? customsIncluded;
 
+  @JsonKey(name: r'dealerAddress', required: false, includeIfNull: false)
+  final String? dealerAddress;
+
   @JsonKey(name: r'dealerId', required: false, includeIfNull: false)
   final int? dealerId;
+
+  @JsonKey(name: r'dealerLogoUrl', required: false, includeIfNull: false)
+  final String? dealerLogoUrl;
 
   @JsonKey(name: r'dealerName', required: false, includeIfNull: false)
   final String? dealerName;
@@ -381,7 +391,9 @@ class CarResponse {
           other.creditAvailable == creditAvailable &&
           other.creditRate == creditRate &&
           other.customsIncluded == customsIncluded &&
+          other.dealerAddress == dealerAddress &&
           other.dealerId == dealerId &&
+          other.dealerLogoUrl == dealerLogoUrl &&
           other.dealerName == dealerName &&
           other.dealerOfficialRepresentative == dealerOfficialRepresentative &&
           other.dealerPhone == dealerPhone &&
@@ -451,7 +463,9 @@ class CarResponse {
       creditAvailable.hashCode +
       creditRate.hashCode +
       customsIncluded.hashCode +
+      dealerAddress.hashCode +
       dealerId.hashCode +
+      dealerLogoUrl.hashCode +
       dealerName.hashCode +
       dealerOfficialRepresentative.hashCode +
       dealerPhone.hashCode +
