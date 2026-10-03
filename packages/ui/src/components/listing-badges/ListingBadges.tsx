@@ -186,19 +186,26 @@ export function ListingFeatureBadges({
   );
 }
 
-/** Compact markers on cards — commercial status badges remain text for clarity. */
-const CARD_ICON_KEYS = ['barterPossible', 'creditAvailable', 'vinVerified'] as const satisfies readonly ListingBadgeKey[];
+/** Compact markers on cards — commercial status badges remain text for clarity. forParts
+ * ("Qəzalı") moved here from the text/sticker group — istifadəçi: "Damaged talon over image
+ * ... it can be danger icon and danger color" (a plain red pill in the same bottom-right
+ * slot as Salon/Sifarişlə read as a loud sticker; turbo.az and every other researched
+ * platform badge accident/damage status directly on the card too, but as a small marker,
+ * never a sticker — see the accident-display research this was based on). */
+const CARD_ICON_KEYS = ['forParts', 'barterPossible', 'creditAvailable', 'vinVerified'] as const satisfies readonly ListingBadgeKey[];
 
-const CARD_TEXT_KEYS = ['forParts', 'isOfficial', 'hasShowroom', 'availableByOrder'] as const satisfies readonly ListingBadgeKey[];
+const CARD_TEXT_KEYS = ['isOfficial', 'hasShowroom', 'availableByOrder'] as const satisfies readonly ListingBadgeKey[];
 
 const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
+  // Red/danger, not the slate/amber/emerald used for the other (neutral-to-positive) icon
+  // badges here — forParts is the one signal on a card that should read as a warning.
+  forParts: 'bg-red-600 text-white',
   barterPossible: 'bg-emerald-500 text-white',
   creditAvailable: 'bg-amber-500 text-white',
   vinVerified: 'bg-slate-700 text-white',
 };
 
 const CARD_TEXT_SURFACE: Record<(typeof CARD_TEXT_KEYS)[number], string> = {
-  forParts: 'bg-red-600 text-white',
   isOfficial: 'bg-emerald-700 text-white',
   // indigo, not green — "Rəsmi" (isOfficial) already owns the green family; Salon needs a
   // shade that reads as distinct trust/structure without being mistaken for "official" when
@@ -235,7 +242,7 @@ function BadgeTooltip({ label }: { label: string }) {
         'pointer-events-none absolute left-0 top-full z-50 mt-1.5',
         'whitespace-nowrap rounded-md bg-slate-900 px-2 py-1',
         'text-[11px] font-medium leading-none text-white shadow-lg',
-        'opacity-0 transition-opacity duration-150 group-hover/badge:opacity-100',
+        'opacity-0 transition-opacity duration-150 group-hover/badge:opacity-100 group-focus/badge:opacity-100',
         // caret under the icon (not under the middle of a long label)
         'after:absolute after:bottom-full after:left-2 after:border-4',
         'after:border-transparent after:border-b-slate-900',
@@ -335,8 +342,14 @@ export function ListingCardFeatureIcons({
           <span
             key={key}
             aria-label={label}
+            tabIndex={0}
             className={cn(
-              'group/badge relative inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full',
+              // pointer-events-auto — CarCard wraps this whole row in a pointer-events-none
+              // overlay div (so the badges don't block clicks on the photo/stretched link
+              // beneath them); without re-enabling events on the badge itself, a real
+              // pointer can never trigger :hover and the tooltip below never shows (same
+              // bug already fixed once for StarburstBadge/RibbonBadge — see those files).
+              'group/badge relative inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full pointer-events-auto',
               CARD_ICON_SURFACE[key],
             )}
           >
