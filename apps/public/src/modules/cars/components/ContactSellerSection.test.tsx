@@ -20,9 +20,16 @@ vi.mock('@/shared/libs/api', () => ({
 
 import { apiClient } from '@/shared/libs/api';
 
-const realPhone = '+994551112233';
+// SellerMessageModal has its own full test suite — here we only need to know the
+// section opened it, not re-test its internals (same pattern as SellerContactBar.test.tsx).
+vi.mock('./SellerMessageModal', () => ({
+  SellerMessageModal: ({ open }: { open: boolean }) => (open ? <div>mock-message-modal</div> : null),
+}));
 
-function renderSection(sellerPhone = '+994 •••••• 233') {
+const realPhone = '+994551112233';
+const maskedPhone = '+994 •••••• 233';
+
+function renderSection(sellerPhone: string | null = maskedPhone) {
   return render(
     <I18nProvider initialDictionary={az}>
       <ContactSellerSection
@@ -37,42 +44,51 @@ function renderSection(sellerPhone = '+994 •••••• 233') {
 
 describe('ContactSellerSection', () => {
   beforeEach(() => {
-    vi.mocked(apiClient.get).mockResolvedValue({ data: { phone: realPhone } } as never);
+    vi.mocked(apiClient.get).mockReset().mockResolvedValue({ data: { phone: realPhone } } as never);
+    vi.stubGlobal('location', { ...window.location, href: '' });
     Object.defineProperty(window, 'matchMedia', {
       configurable: true,
       value: vi.fn(() => ({ matches: true })),
     });
   });
 
-  it('replaces internal messaging with a branded WhatsApp action', () => {
-    // Desktop-only now (see component doc) — the mobile fixed bar moved to
-    // SellerContactBar/DealerContactBar, covered by their own test files.
+  it('Mesaj is a direct action — opens the message modal with no WhatsApp button on screen', () => {
+    // WhatsApp is no longer a direct desktop button (istifadəçi: "desktopda da whatsap
+    // buttonu bir başa göstərməyək") — it only surfaces inside the identity row's
+    // SellerInfoSheet, same split as the mobile fixed bar.
     renderSection();
-    expect(screen.getAllByRole('button', { name: 'WhatsApp' })).toHaveLength(1);
-    expect(screen.queryByText(az['inquiry.message'])).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: az['car.contact.message'] })).toBeInTheDocument();
+    expect(screen.queryByText(az['car.contact.whatsappWrite'])).not.toBeInTheDocument();
   });
 
-  it('reveals the number into a call link on desktop', async () => {
+  it('clicking Mesaj opens the message modal directly — no sheet opens', async () => {
+    const user = userEvent.setup();
     renderSection();
-    expect(screen.getByRole('button', { name: az['car.contact.showPhone'] })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: az['car.contact.showPhone'] }));
+    await user.click(screen.getByRole('button', { name: az['car.contact.message'] }));
+
+    expect(await screen.findByText('mock-message-modal')).toBeInTheDocument();
+    expect(screen.queryByText(az['car.seller.info'])).not.toBeInTheDocument();
+  });
+
+  it('clicking the identity row opens the seller-info sheet, not a direct action', async () => {
+    const user = userEvent.setup();
+    renderSection();
+    await user.click(screen.getByText('Əli'));
+
+    expect(await screen.findByText(az['car.seller.info'])).toBeInTheDocument();
+    expect(apiClient.get).not.toHaveBeenCalled();
+  });
+
+  it('reveals the masked number into a tel: link on desktop', async () => {
+    renderSection();
+    // The button's own label IS the (masked) phone — not a fixed "Nömrəni göstər" string
+    // (istifadəçi: "zəng et button ayrı və nömrə ayrı göstərilməsin, ona kliklədikdə həmin
+    // buttonda nömrə görünməlidir").
+    expect(screen.getByRole('button', { name: maskedPhone })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: maskedPhone }));
     await waitFor(() =>
-      expect(screen.getByRole('link', { name: az['car.contact.call'] })).toHaveAttribute(
-        'href',
-        `tel:${realPhone}`,
-      ),
+      expect(screen.getByRole('link', { name: realPhone })).toHaveAttribute('href', `tel:${realPhone}`),
     );
-  });
-
-  it('reveals the protected phone and opens a prefilled WhatsApp URL', async () => {
-    const pendingTab = { location: { href: '' }, close: vi.fn() };
-    vi.spyOn(window, 'open').mockReturnValue(pendingTab as unknown as Window);
-    renderSection();
-
-    await userEvent.click(screen.getAllByRole('button', { name: 'WhatsApp' })[0]);
-
-    await waitFor(() => expect(pendingTab.location.href).toContain('https://wa.me/994551112233'));
-    expect(decodeURIComponent(pendingTab.location.href)).toContain('2026 BYD Destroyer 05');
     expect(apiClient.get).toHaveBeenCalledWith('/cars/10679/contact-phone');
   });
 });

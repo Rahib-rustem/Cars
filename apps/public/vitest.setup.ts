@@ -26,3 +26,23 @@ if (typeof Blob !== 'undefined' && !Blob.prototype.arrayBuffer) {
     });
   };
 }
+
+// jsdom doesn't implement matchMedia at all (unlike every real browser) — several
+// components query it directly (e.g. useTypewriterPlaceholder's prefers-reduced-motion
+// check), so without this they throw "window.matchMedia is not a function" the moment
+// they mount under jsdom. Reports no match by default; a test that cares about a specific
+// query result stubs window.matchMedia itself (several already do).
+if (typeof window !== 'undefined' && !window.matchMedia) {
+  window.matchMedia = function matchMedia(query: string): MediaQueryList {
+    return {
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    } as MediaQueryList;
+  };
+}
