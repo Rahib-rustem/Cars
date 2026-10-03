@@ -446,6 +446,14 @@ const en: TranslationDictionary = {
   'badge.credit':   'On credit',
   'badge.barter':   'Trade-in possible',
   'badge.accidentDamaged': 'Accident-damaged',
+  'badge.order.hint':  'This car is brought in to order.',
+  'badge.showroom.hint': 'This listing is presented by a showroom.',
+
+  // ── Trust/condition badges (car detail page, positive framing) ──
+  'car.trust.noHit':        'No accidents',
+  'car.trust.notPainted':   'Not repainted',
+  'car.trust.vinVerified':  'VIN verified',
+  'car.trust.market':       '{{market}} market',
 
   'status.pending':  'Pending review',
   'status.active':   'Active',

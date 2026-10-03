@@ -458,6 +458,14 @@ const az = {
   'badge.credit':   'Kreditlə',
   'badge.barter':   'Barter mümkündür',
   'badge.accidentDamaged': 'Qəzalı',
+  'badge.order.hint':  'Bu avtomobil sifarişlə gətirilir.',
+  'badge.showroom.hint': 'Bu elan avtosalondan təqdim olunur.',
+
+  // ── Trust/condition badges (car detail page, positive framing) ──
+  'car.trust.noHit':        'Qəzasız',
+  'car.trust.notPainted':   'Rənglənməyib',
+  'car.trust.vinVerified':  'VİN yoxlanılıb',
+  'car.trust.market':       '{{market}} bazarı',
 
   // ── Car status ────────────────────────────────────────────────
   'status.pending':  'Yoxlanılır',

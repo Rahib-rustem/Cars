@@ -18,9 +18,13 @@ interface ShareListingButtonProps {
    * variant and the mobile app's detail-screen share action.
    */
   variant?: 'default' | 'overlay';
+  /** Mirrors FavoriteButton's own prop — the two sit side by side as matching-diameter
+   * chips, so when one grows on desktop the other has to as well (istifadəçi only asked
+   * about the save icon, but leaving share at the old size would break that pairing). */
+  biggerOnDesktop?: boolean;
 }
 
-export function ShareListingButton({ title, slug, className, variant = 'default' }: ShareListingButtonProps) {
+export function ShareListingButton({ title, slug, className, variant = 'default', biggerOnDesktop = false }: ShareListingButtonProps) {
   const { t, locale } = useI18n();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
@@ -72,10 +76,11 @@ export function ShareListingButton({ title, slug, className, variant = 'default'
         className={cn(
           'relative h-8 w-8 sm:h-8 sm:w-8 rounded-full border border-gray-200 bg-white/90 shadow-sm backdrop-blur-sm hover:bg-white disabled:opacity-60',
           "before:absolute before:-inset-1.5 before:content-['']",
+          biggerOnDesktop && 'lg:h-10 lg:w-10',
           className,
         )}
       >
-        <ShareIcon size={16} className="text-gray-600" />
+        <ShareIcon size={16} className={cn('text-gray-600', biggerOnDesktop && 'lg:w-5 lg:h-5')} />
       </Button>
     );
   }

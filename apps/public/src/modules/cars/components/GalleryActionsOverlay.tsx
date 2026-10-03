@@ -15,8 +15,11 @@ interface Props {
 export function GalleryActionsOverlay({ carId, shareSlug, shareTitle }: Props) {
   return (
     <div className="absolute right-2 top-2 z-20 flex items-center gap-1.5">
-      <FavoriteButton carId={carId} size="md" variant="overlay" />
-      <ShareListingButton slug={shareSlug} title={shareTitle} variant="overlay" />
+      {/* biggerOnDesktop — istifadəçi: "Yadda saxla iconu mobil üçün ok dur amma desktopda
+          balacadır, desktopda size bir az artıraq amma mobilə toxunmadan". Applied to both
+          so they stay matching-diameter at lg+ too (see each component's own comment). */}
+      <FavoriteButton carId={carId} size="md" variant="overlay" biggerOnDesktop />
+      <ShareListingButton slug={shareSlug} title={shareTitle} variant="overlay" biggerOnDesktop />
     </div>
   );
 }

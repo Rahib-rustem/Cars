@@ -83,6 +83,11 @@ public class CarResponse {
     private Boolean dealerVerified;
     private Boolean dealerOfficialRepresentative;
     private String dealerPhone;
+    /** For the Salon/Sifarişlə sticker's hover panel on cards — reads off the same
+     * lazy-loaded Dealer the fields above already trigger, so this adds no extra query
+     * (see CarDetailView.tsx's own card-vs-detail distinction on this). */
+    private String dealerLogoUrl;
+    private String dealerAddress;
 
     private Long ownerId;
     private String ownerName;
@@ -190,6 +195,8 @@ public class CarResponse {
                 .dealerVerified(car.getDealer() != null ? car.getDealer().isSalonActive() : null)
                 .dealerOfficialRepresentative(car.getDealer() != null ? car.getDealer().isOfficialRepresentative() : null)
                 .dealerPhone(car.getDealer() != null ? car.getDealer().getPhone() : null)
+                .dealerLogoUrl(car.getDealer() != null ? car.getDealer().getLogoUrl() : null)
+                .dealerAddress(car.getDealer() != null ? car.getDealer().getAddress() : null)
                 .ownerId(car.getOwner() != null ? car.getOwner().getId() : null)
                 .ownerName(car.getOwner() != null
                         ? car.getOwner().getFirstName() + " " + car.getOwner().getLastName()
