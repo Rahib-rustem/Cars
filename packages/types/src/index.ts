@@ -251,6 +251,8 @@ export interface Car {
   dealerVerified: boolean | null;
   dealerOfficialRepresentative?: boolean | null;
   dealerPhone: string | null;
+  dealerLogoUrl?: string | null;
+  dealerAddress?: string | null;
 
   // Private seller
   ownerId: number | null;

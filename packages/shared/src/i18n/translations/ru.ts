@@ -411,6 +411,14 @@ const ru: TranslationDictionary = {
   'badge.credit':   'В кредит',
   'badge.barter':   'Возможен обмен',
   'badge.accidentDamaged': 'Аварийный',
+  'badge.order.hint':  'Этот автомобиль привозится на заказ.',
+  'badge.showroom.hint': 'Это объявление представлено автосалоном.',
+
+  // ── Trust/condition badges (car detail page, positive framing) ──
+  'car.trust.noHit':        'Не битый',
+  'car.trust.notPainted':   'Не крашеный',
+  'car.trust.vinVerified':  'VIN проверен',
+  'car.trust.market':       'Рынок: {{market}}',
 
   'status.pending':  'На проверке',
   'status.active':   'Активно',

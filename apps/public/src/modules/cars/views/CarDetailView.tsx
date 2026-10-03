@@ -11,7 +11,7 @@ import {
   conditionTypeKey,
   carListingSlug,
 } from '@cars/shared';
-import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
+import { PUBLIC_ORDER_LISTINGS_ENABLED, PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import {
   carListingSchema,
   makeHubPath,
@@ -22,8 +22,8 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { AlertIcon, CarIcon, EyeIcon } from '@cars/ui/icons';
-import { OrderListingGalleryBadge } from '@cars/ui/listing-badges';
+import { AlertIcon, CarIcon, CheckIcon, EyeIcon, GlobeIcon, ShieldIcon } from '@cars/ui/icons';
+import { StarburstBadge, RibbonBadge } from '@cars/ui/listing-badges';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
@@ -101,6 +101,13 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   // car.dealerVerified — that field is narrowly salon-only (see CarResponse.java).
   const salonDealer = car.dealerSlug ? await getDealer(car.dealerSlug) : null;
   const isOfficialDealer = Boolean(car.dealerOfficialRepresentative || salonDealer?.officialRepresentative || car.isOfficial);
+  // Same precedence as the card-level isSalonBadgeActive (packages/shared/listing-badges):
+  // official and by-order both take priority over the plain Salon sticker. Previously this
+  // never showed on the detail page at all (SalonInfoCard covered the identity instead) —
+  // istifadəçi: "detailsdə Salon talonu da görünsün", so it's added as a gallery overlay
+  // sticker too now, same spot as Sifarişlə's.
+  const showSalonBadge =
+    PUBLIC_SHOWROOM_PROGRAM_ENABLED && Boolean(salonDealer) && !isOfficialDealer && !car.availableByOrder;
   const sellerName = resolveSellerName(car, t('car.seller.private'));
   const sellerPhone = resolveSellerPhone(car);
   const priceCurrency = car.priceCurrency ?? 'AZN';
@@ -299,11 +306,18 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                     items={galleryItems}
                     alt={`${car.year} ${car.make} ${car.model}`}
                     overlay={
-                      car.availableByOrder ? (
-                        <div className="pointer-events-none absolute left-3 bottom-3 z-[2]">
-                          <OrderListingGalleryBadge label={t('badge.order')} />
-                        </div>
-                      ) : null
+                      <>
+                        {car.availableByOrder ? (
+                          <div className="pointer-events-none absolute left-3 bottom-3 z-[2]">
+                            <StarburstBadge label={t('badge.order')} className="bg-yellow-400 text-gray-900" />
+                          </div>
+                        ) : null}
+                        {showSalonBadge ? (
+                          <div className="pointer-events-none absolute left-3 bottom-3 z-[2]">
+                            <RibbonBadge label={t('badge.showroom')} className="bg-indigo-600" />
+                          </div>
+                        ) : null}
+                      </>
                     }
                   />
                   <GalleryActionsOverlay
@@ -324,7 +338,12 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   <CarIcon size={96} strokeWidth={0.75} />
                   {car.availableByOrder && (
                     <div className="pointer-events-none absolute left-3 bottom-3 z-20">
-                      <OrderListingGalleryBadge label={t('badge.order')} />
+                      <StarburstBadge label={t('badge.order')} className="bg-yellow-400 text-gray-900" />
+                    </div>
+                  )}
+                  {showSalonBadge && (
+                    <div className="pointer-events-none absolute left-3 bottom-3 z-20">
+                      <RibbonBadge label={t('badge.showroom')} className="bg-indigo-600" />
                     </div>
                   )}
                   <GalleryActionsOverlay
@@ -558,6 +577,13 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               {/* Text sizes below track the mobile app (labelSmall / bodyMedium+w600),
                   with lg: overrides that keep the desktop card unchanged. */}
               <h2 id="car-specs-heading" className="mb-3 text-base font-bold text-gray-900">{t('car.specs')}</h2>
+              {/* Top row of the specs card, not next to price (istifadəçi: "etibarlı
+                  nişanları texniki xüsusiyyətlərin ən üst rowda olmalıdır, user sectionda
+                  yox") — these are condition/trust facts, so they belong with the rest of
+                  the spec facts, not the price/contact block above. */}
+              <div className="mb-3 flex flex-wrap items-center gap-2 empty:hidden">
+                <TrustBadges car={car} t={t} />
+              </div>
               <dl className="grid grid-cols-3 gap-x-3 gap-y-2.5 text-sm sm:gap-x-4 sm:gap-y-3">
                 {specs.map((s) => (
                   <div key={s.label} className="min-w-0">
@@ -604,18 +630,56 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   );
 }
 
+/** Icon + hover tooltip, not a standing red "Qəzalı" label — matches how listing feature
+ * badges already reveal their text (see BadgeTooltip in packages/ui/listing-badges) and how
+ * other marketplaces (Turbo.az, OLX, AutoTrader) flag accident history: a small disclosure
+ * icon, not a loud red word up front. Amber/warning, not red — accidentDamaged (hasHit) is a
+ * disclosure flag, not as severe as "forParts" (the one badge that keeps solid red elsewhere
+ * in the app) — istifadəçi: "qəzalı qırmızı yazmayaq, nida iconu göstərək, hover etdikdə söz
+ * görünsün, araşdır popular platformalar necə edir". group-focus-within added on top of the
+ * existing hover-only BadgeTooltip pattern so keyboard users can reach it too. */
+/** Positive-framing trust signals (istifadəçi sent a reference from another platform:
+ * "Qəzasız", "Rənglənməyib", market, "VİN yoxlanılıb" pills) — all four fields already
+ * exist on Car (hasHit, painted, marketName, vinVerified), no backend work needed. Only
+ * shown when true/present — an absent badge reads as "not disclosed", not "bad", so this
+ * never renders a negative pill itself; the amber AccidentStatus icon above still owns
+ * the hasHit=true case. Reuses the shared Badge component's own color variants instead of
+ * one-off classes. */
+function TrustBadges({ car, t }: { car: Car; t: Awaited<ReturnType<typeof getServerT>> }) {
+  return (
+    <>
+      {!car.hasHit && (
+        <Badge variant="green" icon={<CheckIcon size={12} />}>{t('car.trust.noHit')}</Badge>
+      )}
+      {!car.painted && (
+        <Badge variant="green" icon={<CheckIcon size={12} />}>{t('car.trust.notPainted')}</Badge>
+      )}
+      {car.marketName && (
+        <Badge variant="blue" icon={<GlobeIcon size={12} />}>{t('car.trust.market', { market: car.marketName })}</Badge>
+      )}
+      {car.vinVerified && (
+        <Badge variant="gray" icon={<ShieldIcon size={12} />}>{t('car.trust.vinVerified')}</Badge>
+      )}
+    </>
+  );
+}
+
 function AccidentStatus({ label }: { label: string }) {
   return (
-    <details className="group relative shrink-0">
-      <summary
-        className="flex h-7 w-7 cursor-pointer list-none items-center justify-center rounded-full text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 [&::-webkit-details-marker]:hidden"
+    <span className="group/accident relative inline-flex shrink-0">
+      <span
+        tabIndex={0}
         aria-label={label}
+        className="flex h-7 w-7 cursor-default items-center justify-center rounded-full text-warning-600 transition-colors hover:bg-warning-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-500"
       >
         <AlertIcon size={17} />
-      </summary>
-      <span className="absolute right-0 top-8 z-20 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white shadow-lg">
+      </span>
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute right-0 top-8 z-20 whitespace-nowrap rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover/accident:opacity-100 group-focus-within/accident:opacity-100"
+      >
         {label}
       </span>
-    </details>
+    </span>
   );
 }

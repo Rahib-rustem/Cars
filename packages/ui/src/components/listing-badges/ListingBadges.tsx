@@ -1,9 +1,11 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import {
   LISTING_BADGE_KEYS,
   LISTING_BADGE_PICKER_KEYS,
   LISTING_BADGE_LABEL_KEYS,
+  LISTING_BADGE_HINT_KEYS,
   LISTING_BADGE_VARIANTS,
   LISTING_BADGES_ORDER_ENABLED,
   isOfficialBadgeActive,
@@ -15,11 +17,15 @@ import {
 import { Badge } from '../Badge';
 import { Checkbox } from '../Checkbox';
 import { Input } from '../Input';
+import { StarburstBadge } from './StarburstBadge';
+import { RibbonBadge } from './RibbonBadge';
 import {
   AlertIcon,
   BadgeCheckIcon,
   BuildingIcon,
   CalendarIcon,
+  CarSolidIcon,
+  ClockIcon,
   PercentIcon,
   RefreshIcon,
   ShieldIcon,
@@ -194,15 +200,27 @@ const CARD_ICON_SURFACE: Record<(typeof CARD_ICON_KEYS)[number], string> = {
 const CARD_TEXT_SURFACE: Record<(typeof CARD_TEXT_KEYS)[number], string> = {
   forParts: 'bg-red-600 text-white',
   isOfficial: 'bg-emerald-700 text-white',
-  // teal-700, not emerald-700: official identity replaces Salon, but a non-official
-  // showroom still needs a distinct shade from other chips if they ever sit nearby.
-  hasShowroom: 'bg-teal-700 text-white',
-  availableByOrder: 'bg-violet-600 text-white',
+  // indigo, not green — "Rəsmi" (isOfficial) already owns the green family; Salon needs a
+  // shade that reads as distinct trust/structure without being mistaken for "official" when
+  // both chips sit on the same card.
+  hasShowroom: 'bg-indigo-600 text-white',
+  // istifadəçi: "sifarişlə sarı rəngdə olsun" — dark text, not white, since yellow is too
+  // light for white text to read on.
+  availableByOrder: 'bg-yellow-400 text-gray-900',
 };
 
 export interface ListingCardFeatureIconsProps {
   car: ListingBadgeValues;
   getLabel: (key: ListingBadgeKey) => string;
+  /** Optional — only hasShowroom/availableByOrder have a hint, via listingBadgeHintResolver.
+   * Without it, those two still render as plain stickers with no hover panel. Ignored for a
+   * key that `getDetail` already answers. */
+  getHint?: (key: ListingBadgeKey) => string | undefined;
+  /** Optional — lets the caller supply the sticker's full hover-panel content (icons +
+   * description) instead of the default clock/building icon + plain-text hint, e.g. a
+   * dealer logo + name + address. Takes precedence over `getHint` for the key it answers;
+   * returning undefined for a key falls back to `getHint`. */
+  getDetail?: (key: ListingBadgeKey) => { icons: ReactNode; description: ReactNode } | undefined;
   requireVerifiedDealerForShowroom?: boolean;
   display?: 'all' | 'icons' | 'text';
   className?: string;
@@ -231,6 +249,8 @@ function BadgeTooltip({ label }: { label: string }) {
 export function ListingCardFeatureIcons({
   car,
   getLabel,
+  getHint,
+  getDetail,
   requireVerifiedDealerForShowroom = true,
   display = 'all',
   className,
@@ -254,6 +274,44 @@ export function ListingCardFeatureIcons({
     <div className={cn('flex max-w-full flex-wrap items-center gap-1', className)}>
       {textBadges.map((key) => {
         const label = getLabel(key);
+        // Salon/Sifarişlə get sticker treatments, not a plain rounded pill — different
+        // shapes per istifadəçi: "Salon lent ola bilər, sifarişlə ulduz ola bilər". forParts/
+        // isOfficial keep the existing plain pill (not part of this ask).
+        const hint = getHint?.(key);
+        // panelAlign="right" — this component is only ever placed bottom-right on the
+        // card photo (see CarCard.tsx), so a left-anchored panel would grow past the
+        // card's own right edge and get clipped by its overflow-hidden (istifadəçi:
+        // "panel elan kartının sağ və ya aşağı küncünə düşür və görüntü itir").
+        if (key === 'hasShowroom') {
+          const detail =
+            getDetail?.(key) ?? (hint ? { icons: <BuildingIcon size={14} />, description: hint } : undefined);
+          return (
+            <RibbonBadge
+              key={key}
+              label={label}
+              className={CARD_TEXT_SURFACE[key]}
+              detail={detail}
+              panelAlign="right"
+              size="sm"
+            />
+          );
+        }
+        if (key === 'availableByOrder') {
+          const detail =
+            getDetail?.(key) ??
+            (hint
+              ? { icons: <><ClockIcon size={14} /><CarSolidIcon size={14} /></>, description: hint }
+              : undefined);
+          return (
+            <StarburstBadge
+              key={key}
+              label={label}
+              className={CARD_TEXT_SURFACE[key]}
+              detail={detail}
+              panelAlign="right"
+            />
+          );
+        }
         return (
           <span
             key={key}
@@ -306,4 +364,15 @@ export function listingBadgeLabelResolver<T extends string>(
   translate: (key: T) => string,
 ): (key: ListingBadgeKey) => string {
   return (key) => translate(LISTING_BADGE_LABEL_KEYS[key] as T);
+}
+
+/** Same idea as listingBadgeLabelResolver, for the sticker badges' hover/focus explainer
+ * panel — undefined for any key without one (see LISTING_BADGE_HINT_KEYS). */
+export function listingBadgeHintResolver<T extends string>(
+  translate: (key: T) => string,
+): (key: ListingBadgeKey) => string | undefined {
+  return (key) => {
+    const hintKey = LISTING_BADGE_HINT_KEYS[key];
+    return hintKey ? translate(hintKey as T) : undefined;
+  };
 }
