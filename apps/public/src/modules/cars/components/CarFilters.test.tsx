@@ -56,7 +56,7 @@ describe('CarFilters mobile sheet', () => {
 
     const dialog = screen.getByRole('dialog');
     const inDialog = within(dialog);
-    const search = inDialog.getByRole('button', { name: az['action.search'] });
+    const search = inDialog.getByRole('button', { name: az['listing.filters.showResults'] });
     const reset = inDialog.getByRole('button', { name: az['listing.filters.reset'] });
     const scroll = dialog.querySelector('.overflow-y-auto');
 
