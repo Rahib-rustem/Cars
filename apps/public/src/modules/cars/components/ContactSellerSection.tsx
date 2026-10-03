@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button, cn } from '@/design-system';
-import { ChatBubbleIcon, ChevronRightIcon, LocationIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
+import { ChatBubbleIcon, ChevronRightIcon, EyeIcon, LocationIcon, PhoneIcon, UserIcon } from '@cars/ui/icons';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
@@ -149,18 +149,27 @@ export function ContactSellerSection({ listingId, listingTitle, sellerName, show
             <ChevronRightIcon size={14} className="ml-auto shrink-0 text-gray-300 lg:mr-0.5" />
           </div>
         ) : null}
-        {displayPhone ? <div className="hidden shrink-0 items-center gap-1.5 text-sm text-gray-800 lg:flex"><PhoneIcon size={14} className="shrink-0 text-primary-600" /><span className="font-medium tabular-nums">{displayPhone}</span></div> : null}
       </div>
       {phoneError ? <p className="mt-2 text-xs text-red-600">{phoneError}</p> : null}
       <div className={cn('mt-4 hidden lg:grid', displayPhone ? 'grid-cols-2 gap-2' : '', embedded && !showIdentityRow && 'border-t border-gray-100 pt-4 lg:ml-[78px]')}>
-        {/* Solid primary fill, no custom color override — matches the "Zəng et" button
-            inside SellerInfoSheet exactly (istifadəçi: "zəng et buttonu aktivləşəndə
-            açılan paneldə olan zəng et buttonu rəngində olmalıdır"). active:bg-primary-600
-            repeats the resting color — istifadəçi later asked for no visible press/active
-            effect on any button here at all ("ümumiyyətlə heç bir button da aktiv effekti
-            olmasın"), so this cancels the shared Button's own active:bg-primary-800 default
-            instead of just leaving it. */}
-        {displayPhone ? (revealedPhone ? <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap active:bg-primary-600')} asChild><a href={`tel:${revealedPhone}`}>{t('car.contact.call')}</a></Button> : <Button size="md" variant="secondary" className={cn(tapTarget, 'whitespace-nowrap px-3 active:bg-white')} isLoading={revealingPhone} onClick={() => void revealPhone()}>{t('car.contact.showPhone')}</Button>) : null}
+        {/* One button, not a button plus a separate number display next to the identity
+            row — desktop doesn't need both (istifadəçi: "zəng et button ayrı və nömrə ayrı
+            göstərilməsin, nömrəni göstər buttonu olmalıdır, ona kliklədikdə həmin buttonda
+            nömrə görünməlidir, bu yalnız desktopa aiddir"). Masked digits (eye icon) before
+            reveal, full digits (phone icon, solid primary fill — matches SellerInfoSheet's
+            own Zəng et) after; no separate "Zəng et" label state at all on desktop, unlike
+            mobile where a direct call actually works. active:bg-primary-600 repeats the
+            resting color — istifadəçi asked for no visible press/active effect on any
+            button here ("ümumiyyətlə heç bir button da aktiv effekti olmasın"). */}
+        {displayPhone ? (revealedPhone ? (
+          <Button size="md" variant="primary" className={cn(tapTarget, 'whitespace-nowrap tabular-nums active:bg-primary-600')} asChild>
+            <a href={`tel:${revealedPhone}`}><PhoneIcon size={14} />{revealedPhone}</a>
+          </Button>
+        ) : (
+          <Button size="md" variant="secondary" leftIcon={<EyeIcon size={14} />} className={cn(tapTarget, 'whitespace-nowrap px-3 tabular-nums active:bg-white')} isLoading={revealingPhone} onClick={() => void revealPhone()}>
+            {displayPhone}
+          </Button>
+        )) : null}
         {/* Different tack after many hue swaps didn't land (istifadəçi: "dəfələrlə
             dəyişməyimizə baxmayaraq hələ də ideal rəng tapmamışam"): the mismatch probably
             isn't the hue, it's that Zəng et is a solid, confident fill and Mesaj kept being
