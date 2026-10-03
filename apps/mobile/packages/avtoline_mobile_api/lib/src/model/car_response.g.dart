@@ -35,7 +35,11 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse customsIncluded(bool? customsIncluded);
 
+  CarResponse dealerAddress(String? dealerAddress);
+
   CarResponse dealerId(int? dealerId);
+
+  CarResponse dealerLogoUrl(String? dealerLogoUrl);
 
   CarResponse dealerName(String? dealerName);
 
@@ -162,7 +166,9 @@ abstract class _$CarResponseCWProxy {
     bool? creditAvailable,
     num? creditRate,
     bool? customsIncluded,
+    String? dealerAddress,
     int? dealerId,
+    String? dealerLogoUrl,
     String? dealerName,
     bool? dealerOfficialRepresentative,
     String? dealerPhone,
@@ -275,7 +281,15 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
       this(customsIncluded: customsIncluded);
 
   @override
+  CarResponse dealerAddress(String? dealerAddress) =>
+      this(dealerAddress: dealerAddress);
+
+  @override
   CarResponse dealerId(int? dealerId) => this(dealerId: dealerId);
+
+  @override
+  CarResponse dealerLogoUrl(String? dealerLogoUrl) =>
+      this(dealerLogoUrl: dealerLogoUrl);
 
   @override
   CarResponse dealerName(String? dealerName) => this(dealerName: dealerName);
@@ -475,7 +489,9 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? creditAvailable = const $CopyWithPlaceholder(),
     Object? creditRate = const $CopyWithPlaceholder(),
     Object? customsIncluded = const $CopyWithPlaceholder(),
+    Object? dealerAddress = const $CopyWithPlaceholder(),
     Object? dealerId = const $CopyWithPlaceholder(),
+    Object? dealerLogoUrl = const $CopyWithPlaceholder(),
     Object? dealerName = const $CopyWithPlaceholder(),
     Object? dealerOfficialRepresentative = const $CopyWithPlaceholder(),
     Object? dealerPhone = const $CopyWithPlaceholder(),
@@ -586,10 +602,18 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.customsIncluded
           // ignore: cast_nullable_to_non_nullable
           : customsIncluded as bool?,
+      dealerAddress: dealerAddress == const $CopyWithPlaceholder()
+          ? _value.dealerAddress
+          // ignore: cast_nullable_to_non_nullable
+          : dealerAddress as String?,
       dealerId: dealerId == const $CopyWithPlaceholder()
           ? _value.dealerId
           // ignore: cast_nullable_to_non_nullable
           : dealerId as int?,
+      dealerLogoUrl: dealerLogoUrl == const $CopyWithPlaceholder()
+          ? _value.dealerLogoUrl
+          // ignore: cast_nullable_to_non_nullable
+          : dealerLogoUrl as String?,
       dealerName: dealerName == const $CopyWithPlaceholder()
           ? _value.dealerName
           // ignore: cast_nullable_to_non_nullable
@@ -841,7 +865,9 @@ CarResponse _$CarResponseFromJson(
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
     creditRate: $checkedConvert('creditRate', (v) => v as num?),
     customsIncluded: $checkedConvert('customsIncluded', (v) => v as bool?),
+    dealerAddress: $checkedConvert('dealerAddress', (v) => v as String?),
     dealerId: $checkedConvert('dealerId', (v) => (v as num?)?.toInt()),
+    dealerLogoUrl: $checkedConvert('dealerLogoUrl', (v) => v as String?),
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
     dealerOfficialRepresentative: $checkedConvert(
       'dealerOfficialRepresentative',
@@ -953,7 +979,9 @@ Map<String, dynamic> _$CarResponseToJson(
   'creditAvailable': ?instance.creditAvailable,
   'creditRate': ?instance.creditRate,
   'customsIncluded': ?instance.customsIncluded,
+  'dealerAddress': ?instance.dealerAddress,
   'dealerId': ?instance.dealerId,
+  'dealerLogoUrl': ?instance.dealerLogoUrl,
   'dealerName': ?instance.dealerName,
   'dealerOfficialRepresentative': ?instance.dealerOfficialRepresentative,
   'dealerPhone': ?instance.dealerPhone,
