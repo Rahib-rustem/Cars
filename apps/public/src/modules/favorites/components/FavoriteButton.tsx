@@ -67,8 +67,12 @@ export function FavoriteButton({
   // lg: only — mobile stays exactly as-is (istifadəçi: "mobilə toxunmadan"). Same
   // cancel-the-competing-breakpoint caveat as above: a bare lg:h-10 does override cleanly
   // here since nothing else in btnSize already claims the lg: prefix.
-  const desktopBump = biggerOnDesktop ? 'lg:h-10 lg:w-10' : '';
-  const desktopIconBump = biggerOnDesktop ? 'lg:w-5 lg:h-5' : '';
+  // Card footer's `default` variant starts much smaller (sm: 16px box/12px icon) than the
+  // gallery's `overlay` chip (32px+), so it gets its own, more modest bump — istifadəçi:
+  // "listing cardlarda save iconu normaldan balacadır, desktopda bir az böyüdək amma yalnız
+  // desktopda" (mobile web + mobile app already read fine, left untouched).
+  const desktopBump = biggerOnDesktop ? (overlay ? 'lg:h-10 lg:w-10' : 'lg:h-5 lg:w-5') : '';
+  const desktopIconBump = biggerOnDesktop ? (overlay ? 'lg:w-5 lg:h-5' : 'lg:w-4 lg:h-4') : '';
 
   async function handleClick(e: React.MouseEvent) {
     e.preventDefault();
