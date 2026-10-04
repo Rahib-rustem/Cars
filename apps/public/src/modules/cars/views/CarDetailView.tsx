@@ -22,7 +22,7 @@ import {
 } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
-import { AlertIcon, CarIcon, CheckIcon, EyeIcon, GlobeIcon, ShieldIcon } from '@cars/ui/icons';
+import { AlertIcon, CarIcon, CheckIcon, EyeIcon, GlobeIcon, PercentIcon, RefreshIcon, ShieldIcon } from '@cars/ui/icons';
 import { StarburstBadge, RibbonBadge } from '@cars/ui/listing-badges';
 import { Badge, ListingDetailBadges, cn } from '@/design-system';
 import { isEmptyHtml } from '@cars/ui/rich-text-editor/html-text';
@@ -151,17 +151,31 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   })();
 
   const marketLabel = car.marketName?.trim() || car.marketId?.trim() || null;
+  const marketLabelWithFlag = marketLabel
+    ? [marketFlag(car.marketId), marketLabel].filter(Boolean).join(' ')
+    : null;
   const generationLabel = car.generationName?.trim() || null;
   const modificationLabel = car.modificationName?.trim() || null;
   const extras = (car.extras ?? []).map((e) => e.trim()).filter(Boolean);
+  // Each its own icon + color (emerald/amber), matching how the card grid already tells
+  // barter and credit apart — istifadəçi: "bunlar eyni görünür, fərqli formada necə göstərə
+  // bilərik" — a bare pair of identical orange pills made them hard to tell apart at a glance.
   const sideHighlights = [
-    car.barterPossible ? t('badge.barter') : null,
-    car.creditRate != null
-      ? t('car.credit.rate', { rate: String(car.creditRate) })
-      : car.creditAvailable
-        ? t('badge.credit')
-        : null,
-  ].filter(Boolean) as string[];
+    // Blue, not green — istifadəçi: "yaşıl rəng uyğun deyil, success info xatırladır, bu
+    // informasiya xarakterlidir" — matches the Badge component's own 'blue' variant (same
+    // tone TrustBadges' market badge already uses) rather than a positive/success color.
+    car.barterPossible
+      ? { key: 'barter', label: t('badge.barter'), icon: RefreshIcon, surface: 'bg-blue-50 text-blue-700' }
+      : null,
+    car.creditRate != null || car.creditAvailable
+      ? {
+          key: 'credit',
+          label: car.creditRate != null ? t('car.credit.rate', { rate: String(car.creditRate) }) : t('badge.credit'),
+          icon: PercentIcon,
+          surface: 'bg-amber-50 text-amber-700',
+        }
+      : null,
+  ].filter(Boolean) as { key: string; label: string; icon: typeof RefreshIcon; surface: string }[];
 
   // Whether the price card has anything to show on mobile besides the
   // (desktop-only) price+actions row and the (now-hidden-on-mobile)
@@ -199,7 +213,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     modificationLabel ? { label: t('car.modification'), value: modificationLabel } : null,
     car.doors       ? { label: t('car.doors'),  value: car.doors } : null,
     car.seats       ? { label: t('car.seats'),  value: car.seats } : null,
-    marketLabel     ? { label: t('car.market'), value: marketLabel } : null,
+    marketLabel     ? { label: t('car.market'), value: marketLabelWithFlag ?? marketLabel } : null,
   ].filter(Boolean) as { label: string; value: string | number }[];
 
   // turbo.az-style: "Bu gün, HH:mm" / "Dünən, HH:mm" for the last two calendar days,
@@ -450,27 +464,18 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                 <ListingDetailBadges car={car} />
               </div>
 
-              {/* forParts alert — orthogonal to where view-count/posted-date live
-                  (the mobile title's own meta line, or ListingMetaRow's photo
-                  overlay on desktop), so it shows the same way everywhere. */}
-              {car.forParts && (
-                <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 sm:mt-3">
-                  <p className="flex items-center gap-1 text-xs font-medium text-red-600">
-                    <AlertIcon size={14} className="shrink-0" />
-                    {t('car.condition.forParts')}
-                  </p>
-                  <span className="text-xs text-gray-500">{t('car.condition.forParts.hint')}</span>
-                </div>
-              )}
-
               {sideHighlights.length > 0 ? (
                 <div className="mt-2.5 flex flex-wrap gap-2 sm:mt-4">
-                  {sideHighlights.map((item) => (
+                  {sideHighlights.map(({ key, label, icon: Icon, surface }) => (
                     <span
-                      key={item}
-                      className="rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700 lg:text-sm lg:font-medium"
+                      key={key}
+                      className={cn(
+                        'flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold lg:text-sm lg:font-medium',
+                        surface,
+                      )}
                     >
-                      {item}
+                      <Icon size={12} className="shrink-0" />
+                      {label}
                     </span>
                   ))}
                 </div>
@@ -584,6 +589,22 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               <div className="mb-3 flex flex-wrap items-center gap-2 empty:hidden">
                 <TrustBadges car={car} t={t} />
               </div>
+              {/* forParts alert lives with the rest of the condition facts now, not up by
+                  the title — istifadəçi: "bu Texniki xüsusiyyətlər sectionda olmalıdır",
+                  flagged after seeing it sit apart from (and visually contradict) the
+                  Qəzasız/Rənglənməyib badges just above, which only know to hide themselves
+                  for a forParts listing because they're in the same section as this alert. */}
+              {car.forParts && (
+                // warning (amber), not red — matches AccidentStatus's own color — istifadəçi:
+                // "Qəzalıdır və iconun warning color et".
+                <div className="mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 rounded-lg bg-warning-50 px-3 py-2">
+                  <p className="flex items-center gap-1 text-xs font-medium text-warning-600">
+                    <AlertIcon size={14} className="shrink-0" />
+                    {t('car.condition.forParts')}
+                  </p>
+                  <span className="text-xs text-gray-500">{t('car.condition.forParts.hint')}</span>
+                </div>
+              )}
               <dl className="grid grid-cols-3 gap-x-3 gap-y-2.5 text-sm sm:gap-x-4 sm:gap-y-3">
                 {specs.map((s) => (
                   <div key={s.label} className="min-w-0">
@@ -645,17 +666,52 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
  * never renders a negative pill itself; the amber AccidentStatus icon above still owns
  * the hasHit=true case. Reuses the shared Badge component's own color variants instead of
  * one-off classes. */
+// Keyed by vehicle-catalog.json's fixed market ids (backend/src/main/resources/data/
+// vehicle-catalog.json), not the name text, since that's the one stable identifier —
+// istifadəçi: "ölkəni göstərəndə ölkəyə məxsus bayrağı da göstərək". "Avropa" gets the EU
+// flag (not a single country) per istifadəçi's own call. "Digər"/"Rəsmi diler" (9/7) aren't
+// countries, so they're deliberately left out — those fall back to the plain globe icon.
+const MARKET_FLAGS: Record<string, string> = {
+  '1': '🇺🇸', // Amerika
+  '2': '🇪🇺', // Avropa
+  '4': '🇯🇵', // Yaponiya
+  '5': '🇰🇷', // Koreya
+  '6': '🇦🇪', // Dubay
+  '8': '🇷🇺', // Rusiya
+  '42': '🇨🇳', // Çin
+};
+
+function marketFlag(marketId?: string | null): string | null {
+  return marketId ? (MARKET_FLAGS[marketId] ?? null) : null;
+}
+
 function TrustBadges({ car, t }: { car: Car; t: Awaited<ReturnType<typeof getServerT>> }) {
+  // forParts ("Qəzalıdır / Təmirə ehtiyacı var") already tells the buyer this listing isn't
+  // in sellable condition — showing "Qəzasız"/"Rənglənməyib" next to that reads as a direct
+  // contradiction regardless of the independent hasHit/painted values underneath (istifadəçi
+  // flagged exactly this: a forParts listing whose specs still showed both green badges).
+  const showConditionBadges = !car.forParts;
   return (
     <>
-      {!car.hasHit && (
+      {showConditionBadges && !car.hasHit && (
         <Badge variant="green" icon={<CheckIcon size={12} />}>{t('car.trust.noHit')}</Badge>
       )}
-      {!car.painted && (
+      {showConditionBadges && !car.painted && (
         <Badge variant="green" icon={<CheckIcon size={12} />}>{t('car.trust.notPainted')}</Badge>
       )}
       {car.marketName && (
-        <Badge variant="blue" icon={<GlobeIcon size={12} />}>{t('car.trust.market', { market: car.marketName })}</Badge>
+        <Badge
+          variant="blue"
+          icon={
+            marketFlag(car.marketId) ? (
+              <span aria-hidden className="text-sm leading-none">{marketFlag(car.marketId)}</span>
+            ) : (
+              <GlobeIcon size={12} />
+            )
+          }
+        >
+          {t('car.trust.market', { market: car.marketName })}
+        </Badge>
       )}
       {car.vinVerified && (
         <Badge variant="gray" icon={<ShieldIcon size={12} />}>{t('car.trust.vinVerified')}</Badge>
