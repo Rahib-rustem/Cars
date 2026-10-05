@@ -161,6 +161,7 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
         <FavoriteButton
           carId={car.id}
           size="sm"
+          biggerOnDesktop
           onChanged={onFavoriteChange}
           className="absolute right-2 top-1.5 z-10"
         />
