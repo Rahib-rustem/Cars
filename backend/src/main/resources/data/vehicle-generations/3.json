@@ -11816,6 +11816,2235 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "2948",
+      "modelName": "M140",
+      "generations": [
+        {
+          "id": "449",
+          "name": "II Restaylinq 2 (F20/F21)",
+          "yearsLabel": "2017 – 2020",
+          "yearFrom": 2017,
+          "yearTo": 2020,
+          "photoUrl": "catalog/photos/1abdc8ef1ee63e5e9fab.jpg",
+          "thumbnailUrl": "catalog/photos/1abdc8ef1ee63e5e9fab.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2825",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2 (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1abdc8ef1ee63e5e9fab.jpg",
+                  "thumbnailUrl": "catalog/photos/1abdc8ef1ee63e5e9fab.jpg"
+                },
+                {
+                  "id": "2824",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2 (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1abdc8ef1ee63e5e9fab.jpg",
+                  "thumbnailUrl": "catalog/photos/1abdc8ef1ee63e5e9fab.jpg"
+                },
+                {
+                  "id": "2668",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2 (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1abdc8ef1ee63e5e9fab.jpg",
+                  "thumbnailUrl": "catalog/photos/1abdc8ef1ee63e5e9fab.jpg"
+                }
+              ]
+            },
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2766",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2 (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bae040b89317c8303404.jpg",
+                  "thumbnailUrl": "catalog/photos/bae040b89317c8303404.jpg"
+                },
+                {
+                  "id": "2763",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2 (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bae040b89317c8303404.jpg",
+                  "thumbnailUrl": "catalog/photos/bae040b89317c8303404.jpg"
+                },
+                {
+                  "id": "2764",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2 (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bae040b89317c8303404.jpg",
+                  "thumbnailUrl": "catalog/photos/bae040b89317c8303404.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq (F20/F21)",
+          "yearsLabel": "2015 – 2017",
+          "yearFrom": 2015,
+          "yearTo": 2017,
+          "photoUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+          "thumbnailUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2667",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+                  "thumbnailUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg"
+                },
+                {
+                  "id": "2660",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+                  "thumbnailUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg"
+                },
+                {
+                  "id": "2669",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+                  "thumbnailUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg"
+                }
+              ]
+            },
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2761",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/42fa3905309f6866ca6e.jpg",
+                  "thumbnailUrl": "catalog/photos/42fa3905309f6866ca6e.jpg"
+                },
+                {
+                  "id": "2762",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/42fa3905309f6866ca6e.jpg",
+                  "thumbnailUrl": "catalog/photos/42fa3905309f6866ca6e.jpg"
+                },
+                {
+                  "id": "2765",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "2948",
+                  "modelName": "M140",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/42fa3905309f6866ca6e.jpg",
+                  "thumbnailUrl": "catalog/photos/42fa3905309f6866ca6e.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2950",
+      "modelName": "M135",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III (F40)",
+          "yearsLabel": "2019 – 2024",
+          "yearFrom": 2019,
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/6959c36412701230caa4.jpg",
+          "thumbnailUrl": "catalog/photos/6959c36412701230caa4.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2659",
+                  "optionName": "2.0 l / 306 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "17",
+                  "generationName": "III (F40)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 306,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6959c36412701230caa4.jpg",
+                  "thumbnailUrl": "catalog/photos/6959c36412701230caa4.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq (F20/F21)",
+          "yearsLabel": "2015 – 2017",
+          "yearFrom": 2015,
+          "yearTo": 2017,
+          "photoUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+          "thumbnailUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2655",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+                  "thumbnailUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg"
+                },
+                {
+                  "id": "2656",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+                  "thumbnailUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg"
+                },
+                {
+                  "id": "2658",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg",
+                  "thumbnailUrl": "catalog/photos/857f2d837c2cd6cc9ef4.jpg"
+                }
+              ]
+            },
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2759",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/42fa3905309f6866ca6e.jpg",
+                  "thumbnailUrl": "catalog/photos/42fa3905309f6866ca6e.jpg"
+                },
+                {
+                  "id": "2758",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/42fa3905309f6866ca6e.jpg",
+                  "thumbnailUrl": "catalog/photos/42fa3905309f6866ca6e.jpg"
+                },
+                {
+                  "id": "2753",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/42fa3905309f6866ca6e.jpg",
+                  "thumbnailUrl": "catalog/photos/42fa3905309f6866ca6e.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (F20/F21)",
+          "yearsLabel": "2011 – 2015",
+          "yearFrom": 2011,
+          "yearTo": 2015,
+          "photoUrl": "catalog/photos/36e457fe0778d771245c.jpg",
+          "thumbnailUrl": "catalog/photos/36e457fe0778d771245c.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2657",
+                  "optionName": "3.0 l / 320 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "45",
+                  "generationName": "II (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 320,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/36e457fe0778d771245c.jpg",
+                  "thumbnailUrl": "catalog/photos/36e457fe0778d771245c.jpg"
+                },
+                {
+                  "id": "2652",
+                  "optionName": "3.0 l / 320 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "45",
+                  "generationName": "II (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 320,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/36e457fe0778d771245c.jpg",
+                  "thumbnailUrl": "catalog/photos/36e457fe0778d771245c.jpg"
+                },
+                {
+                  "id": "2654",
+                  "optionName": "3.0 l / 320 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "45",
+                  "generationName": "II (F20/F21)",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 320,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/36e457fe0778d771245c.jpg",
+                  "thumbnailUrl": "catalog/photos/36e457fe0778d771245c.jpg"
+                }
+              ]
+            },
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2756",
+                  "optionName": "3.0 l / 320 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "45",
+                  "generationName": "II (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 320,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9ee87c29024d3613ece8.jpg",
+                  "thumbnailUrl": "catalog/photos/9ee87c29024d3613ece8.jpg"
+                },
+                {
+                  "id": "2755",
+                  "optionName": "3.0 l / 320 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "45",
+                  "generationName": "II (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 320,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9ee87c29024d3613ece8.jpg",
+                  "thumbnailUrl": "catalog/photos/9ee87c29024d3613ece8.jpg"
+                },
+                {
+                  "id": "2760",
+                  "optionName": "3.0 l / 320 a.g.",
+                  "modelId": "2950",
+                  "modelName": "M135",
+                  "generationId": "45",
+                  "generationName": "II (F20/F21)",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 320,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9ee87c29024d3613ece8.jpg",
+                  "thumbnailUrl": "catalog/photos/9ee87c29024d3613ece8.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2959",
+      "modelName": "M235",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II (F74)",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/efbfb193c555f71a3e38.jpg",
+          "thumbnailUrl": "catalog/photos/efbfb193c555f71a3e38.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80045",
+                  "optionName": "2.0 l / 300 a.g.",
+                  "modelId": "2959",
+                  "modelName": "M235",
+                  "generationId": "45",
+                  "generationName": "II (F74)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 300,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/efbfb193c555f71a3e38.jpg",
+                  "thumbnailUrl": "catalog/photos/efbfb193c555f71a3e38.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (F2x)",
+          "yearsLabel": "2019 – 2024",
+          "yearFrom": 2019,
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/ad1c0ba2ec04e20aea5c.jpg",
+          "thumbnailUrl": "catalog/photos/ad1c0ba2ec04e20aea5c.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74733",
+                  "optionName": "2.0 l / 306 a.g.",
+                  "modelId": "2959",
+                  "modelName": "M235",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (F2x)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 306,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ad1c0ba2ec04e20aea5c.jpg",
+                  "thumbnailUrl": "catalog/photos/ad1c0ba2ec04e20aea5c.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I (F2x)",
+          "yearsLabel": "2014 – 2017",
+          "yearFrom": 2014,
+          "yearTo": 2017,
+          "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+          "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2868",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2959",
+                  "modelName": "M235",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+                  "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg"
+                },
+                {
+                  "id": "2871",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2959",
+                  "modelName": "M235",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+                  "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg"
+                },
+                {
+                  "id": "2867",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2959",
+                  "modelName": "M235",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+                  "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2866",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2959",
+                  "modelName": "M235",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg",
+                  "thumbnailUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg"
+                },
+                {
+                  "id": "2861",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2959",
+                  "modelName": "M235",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg",
+                  "thumbnailUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg"
+                },
+                {
+                  "id": "2862",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "2959",
+                  "modelName": "M235",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg",
+                  "thumbnailUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3388",
+      "modelName": "M760",
+      "generations": [
+        {
+          "id": "21",
+          "name": "VI Restaylinq (G11/G12)",
+          "yearsLabel": "2019 – 2023",
+          "yearFrom": 2019,
+          "yearTo": 2023,
+          "photoUrl": "catalog/photos/fdfe638bcab306f378f4.jpg",
+          "thumbnailUrl": "catalog/photos/fdfe638bcab306f378f4.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4902",
+                  "optionName": "6.6 l / 585 a.g.",
+                  "modelId": "3388",
+                  "modelName": "M760",
+                  "generationId": "21",
+                  "generationName": "VI Restaylinq (G11/G12)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 6.6,
+                  "engineVolumeCc": 6600,
+                  "powerHp": 585,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fdfe638bcab306f378f4.jpg",
+                  "thumbnailUrl": "catalog/photos/fdfe638bcab306f378f4.jpg"
+                },
+                {
+                  "id": "67298",
+                  "optionName": "6.6 l / 609 a.g.",
+                  "modelId": "3388",
+                  "modelName": "M760",
+                  "generationId": "21",
+                  "generationName": "VI Restaylinq (G11/G12)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 6.6,
+                  "engineVolumeCc": 6600,
+                  "powerHp": 609,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fdfe638bcab306f378f4.jpg",
+                  "thumbnailUrl": "catalog/photos/fdfe638bcab306f378f4.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "20",
+          "name": "VI (G11/G12)",
+          "yearsLabel": "2015 – 2019",
+          "yearFrom": 2015,
+          "yearTo": 2019,
+          "photoUrl": "catalog/photos/b23f4012bd7bda869da9.jpg",
+          "thumbnailUrl": "catalog/photos/b23f4012bd7bda869da9.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4891",
+                  "optionName": "6.6 l / 610 a.g.",
+                  "modelId": "3388",
+                  "modelName": "M760",
+                  "generationId": "20",
+                  "generationName": "VI (G11/G12)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 6.6,
+                  "engineVolumeCc": 6600,
+                  "powerHp": 610,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b23f4012bd7bda869da9.jpg",
+                  "thumbnailUrl": "catalog/photos/b23f4012bd7bda869da9.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3921",
+      "modelName": "M340",
+      "generations": [
+        {
+          "id": "23",
+          "name": "VII Restaylinq (G2x)",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/54c195c21a770fd66b4f.jpg",
+          "thumbnailUrl": "catalog/photos/54c195c21a770fd66b4f.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74950",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "23",
+                  "generationName": "VII Restaylinq (G2x)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/54c195c21a770fd66b4f.jpg",
+                  "thumbnailUrl": "catalog/photos/54c195c21a770fd66b4f.jpg"
+                },
+                {
+                  "id": "74908",
+                  "optionName": "3.0 l / 374 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "23",
+                  "generationName": "VII Restaylinq (G2x)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 374,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/54c195c21a770fd66b4f.jpg",
+                  "thumbnailUrl": "catalog/photos/54c195c21a770fd66b4f.jpg"
+                },
+                {
+                  "id": "74909",
+                  "optionName": "3.0 l / 387 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "23",
+                  "generationName": "VII Restaylinq (G2x)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 387,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/54c195c21a770fd66b4f.jpg",
+                  "thumbnailUrl": "catalog/photos/54c195c21a770fd66b4f.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82503",
+                  "optionName": "3.0 l / 374 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "23",
+                  "generationName": "VII Restaylinq (G2x)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 374,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9881194f2477afc34e2d.jpg",
+                  "thumbnailUrl": "catalog/photos/9881194f2477afc34e2d.jpg"
+                },
+                {
+                  "id": "82513",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "23",
+                  "generationName": "VII Restaylinq (G2x)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9881194f2477afc34e2d.jpg",
+                  "thumbnailUrl": "catalog/photos/9881194f2477afc34e2d.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "22",
+          "name": "VII (G2x)",
+          "yearsLabel": "2018 – 2022",
+          "yearFrom": 2018,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/1ac38a38868d898c12e7.jpg",
+          "thumbnailUrl": "catalog/photos/1ac38a38868d898c12e7.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "11873",
+                  "optionName": "3.0 l / 374 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "22",
+                  "generationName": "VII (G2x)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 374,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1ac38a38868d898c12e7.jpg",
+                  "thumbnailUrl": "catalog/photos/1ac38a38868d898c12e7.jpg"
+                },
+                {
+                  "id": "67293",
+                  "optionName": "3.0 l / 387 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "22",
+                  "generationName": "VII (G2x)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 387,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1ac38a38868d898c12e7.jpg",
+                  "thumbnailUrl": "catalog/photos/1ac38a38868d898c12e7.jpg"
+                },
+                {
+                  "id": "31773",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "22",
+                  "generationName": "VII (G2x)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1ac38a38868d898c12e7.jpg",
+                  "thumbnailUrl": "catalog/photos/1ac38a38868d898c12e7.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "31775",
+                  "optionName": "3.0 l / 374 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "22",
+                  "generationName": "VII (G2x)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 374,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5c77b919c7d0a2784057.jpg",
+                  "thumbnailUrl": "catalog/photos/5c77b919c7d0a2784057.jpg"
+                },
+                {
+                  "id": "82521",
+                  "optionName": "3.0 l / 340 a.g.",
+                  "modelId": "3921",
+                  "modelName": "M340",
+                  "generationId": "22",
+                  "generationName": "VII (G2x)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5c77b919c7d0a2784057.jpg",
+                  "thumbnailUrl": "catalog/photos/5c77b919c7d0a2784057.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4240",
+      "modelName": "M440i",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2020 – 2024",
+          "yearFrom": 2020,
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/0916d1e00380304fa054.jpg",
+          "thumbnailUrl": "catalog/photos/0916d1e00380304fa054.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "31780",
+                  "optionName": "3.0 l / 374 a.g.",
+                  "modelId": "4240",
+                  "modelName": "M440i",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 374,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0916d1e00380304fa054.jpg",
+                  "thumbnailUrl": "catalog/photos/0916d1e00380304fa054.jpg"
+                },
+                {
+                  "id": "3704",
+                  "optionName": "3.0 l / 387 a.g.",
+                  "modelId": "4240",
+                  "modelName": "M440i",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 387,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0916d1e00380304fa054.jpg",
+                  "thumbnailUrl": "catalog/photos/0916d1e00380304fa054.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "12081",
+                  "optionName": "3.0 l / 374 a.g.",
+                  "modelId": "4240",
+                  "modelName": "M440i",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 374,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8036a176f17b91b99ea.jpg",
+                  "thumbnailUrl": "catalog/photos/a8036a176f17b91b99ea.jpg"
+                }
+              ]
+            },
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4092",
+                  "optionName": "3.0 l / 374 a.g.",
+                  "modelId": "4240",
+                  "modelName": "M440i",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 374,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4e3aae3ed17cb428aa1e.jpg",
+                  "thumbnailUrl": "catalog/photos/4e3aae3ed17cb428aa1e.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4582",
+      "modelName": "M760e",
+      "generations": [
+        {
+          "id": "22",
+          "name": "VII (G70)",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/7962f2df68d9b3a557d1.jpg",
+          "thumbnailUrl": "catalog/photos/7962f2df68d9b3a557d1.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4908",
+                  "optionName": "3.0 l / 18.7 kWh / 571 a.g.",
+                  "modelId": "4582",
+                  "modelName": "M760e",
+                  "generationId": "22",
+                  "generationName": "VII (G70)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 571,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7962f2df68d9b3a557d1.jpg",
+                  "thumbnailUrl": "catalog/photos/7962f2df68d9b3a557d1.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5320",
+      "modelName": "507",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1956 – 1959",
+          "yearFrom": 1956,
+          "yearTo": 1959,
+          "photoUrl": "catalog/photos/02ddbbc20cf55bbea2b2.jpg",
+          "thumbnailUrl": "catalog/photos/02ddbbc20cf55bbea2b2.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "56759",
+                  "optionName": "3.2 l / 150 a.g.",
+                  "modelId": "5320",
+                  "modelName": "507",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 150,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/02ddbbc20cf55bbea2b2.jpg",
+                  "thumbnailUrl": "catalog/photos/02ddbbc20cf55bbea2b2.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5332",
+      "modelName": "M220",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (F2x)",
+          "yearsLabel": "2014 – 2017",
+          "yearFrom": 2014,
+          "yearTo": 2017,
+          "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+          "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "56758",
+                  "optionName": "2.0 l / 184 a.g.",
+                  "modelId": "5332",
+                  "modelName": "M220",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 184,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+                  "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg"
+                },
+                {
+                  "id": "2836",
+                  "optionName": "2.0 l / 184 a.g.",
+                  "modelId": "5332",
+                  "modelName": "M220",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 184,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+                  "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "56755",
+                  "optionName": "2.0 l / 184 a.g.",
+                  "modelId": "5332",
+                  "modelName": "M220",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 184,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg",
+                  "thumbnailUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg"
+                },
+                {
+                  "id": "2835",
+                  "optionName": "2.0 l / 184 a.g.",
+                  "modelId": "5332",
+                  "modelName": "M220",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 184,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg",
+                  "thumbnailUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5333",
+      "modelName": "M228",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (F2x)",
+          "yearsLabel": "2014 – 2017",
+          "yearFrom": 2014,
+          "yearTo": 2017,
+          "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+          "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2854",
+                  "optionName": "2.0 l / 245 a.g.",
+                  "modelId": "5333",
+                  "modelName": "M228",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 245,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+                  "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg"
+                },
+                {
+                  "id": "2856",
+                  "optionName": "2.0 l / 245 a.g.",
+                  "modelId": "5333",
+                  "modelName": "M228",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 245,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8d32e4c45562f23c689.jpg",
+                  "thumbnailUrl": "catalog/photos/a8d32e4c45562f23c689.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2845",
+                  "optionName": "2.0 l / 245 a.g.",
+                  "modelId": "5333",
+                  "modelName": "M228",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 245,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg",
+                  "thumbnailUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg"
+                },
+                {
+                  "id": "2853",
+                  "optionName": "2.0 l / 245 a.g.",
+                  "modelId": "5333",
+                  "modelName": "M228",
+                  "generationId": "32",
+                  "generationName": "I (F2x)",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 245,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg",
+                  "thumbnailUrl": "catalog/photos/c1d10db675c68d3fc5b8.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5336",
+      "modelName": "M535",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II (E28)",
+          "yearsLabel": "1981 – 1988",
+          "yearFrom": 1981,
+          "yearTo": 1988,
+          "photoUrl": "catalog/photos/30512788fb7a8f56ba1f.jpg",
+          "thumbnailUrl": "catalog/photos/30512788fb7a8f56ba1f.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4145",
+                  "optionName": "3.4 l / 218 a.g.",
+                  "modelId": "5336",
+                  "modelName": "M535",
+                  "generationId": "45",
+                  "generationName": "II (E28)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.4,
+                  "engineVolumeCc": 3400,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/30512788fb7a8f56ba1f.jpg",
+                  "thumbnailUrl": "catalog/photos/30512788fb7a8f56ba1f.jpg"
+                },
+                {
+                  "id": "4144",
+                  "optionName": "3.4 l / 218 a.g.",
+                  "modelId": "5336",
+                  "modelName": "M535",
+                  "generationId": "45",
+                  "generationName": "II (E28)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.4,
+                  "engineVolumeCc": 3400,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/30512788fb7a8f56ba1f.jpg",
+                  "thumbnailUrl": "catalog/photos/30512788fb7a8f56ba1f.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq (E12)",
+          "yearsLabel": "1976 – 1981",
+          "yearFrom": 1976,
+          "yearTo": 1981,
+          "photoUrl": "catalog/photos/fb57502751e607ca45ce.jpg",
+          "thumbnailUrl": "catalog/photos/fb57502751e607ca45ce.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4122",
+                  "optionName": "3.5 l / 218 a.g.",
+                  "modelId": "5336",
+                  "modelName": "M535",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (E12)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fb57502751e607ca45ce.jpg",
+                  "thumbnailUrl": "catalog/photos/fb57502751e607ca45ce.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5337",
+      "modelName": "M635",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (E24)",
+          "yearsLabel": "1975 – 1987",
+          "yearFrom": 1975,
+          "yearTo": 1987,
+          "photoUrl": "catalog/photos/52ba3d8abf96812e6cf2.jpg",
+          "thumbnailUrl": "catalog/photos/52ba3d8abf96812e6cf2.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "56891",
+                  "optionName": "3.5 l / 286 a.g.",
+                  "modelId": "5337",
+                  "modelName": "M635",
+                  "generationId": "32",
+                  "generationName": "I (E24)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 286,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/52ba3d8abf96812e6cf2.jpg",
+                  "thumbnailUrl": "catalog/photos/52ba3d8abf96812e6cf2.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5338",
+      "modelName": "M750",
+      "generations": [
+        {
+          "id": "22",
+          "name": "VII (G70)",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/7962f2df68d9b3a557d1.jpg",
+          "thumbnailUrl": "catalog/photos/7962f2df68d9b3a557d1.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4906",
+                  "optionName": "3.0 l / 17.6 kWh / 489 a.g.",
+                  "modelId": "5338",
+                  "modelName": "M750",
+                  "generationId": "22",
+                  "generationName": "VII (G70)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 489,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7962f2df68d9b3a557d1.jpg",
+                  "thumbnailUrl": "catalog/photos/7962f2df68d9b3a557d1.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5339",
+      "modelName": "M850",
+      "generations": [
+        {
+          "id": "46",
+          "name": "II Restaylinq (G14/G15/G16)",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/6c568964a22fb571f196.jpg",
+          "thumbnailUrl": "catalog/photos/6c568964a22fb571f196.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4921",
+                  "optionName": "4.4 l / 530 a.g.",
+                  "modelId": "5339",
+                  "modelName": "M850",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (G14/G15/G16)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.4,
+                  "engineVolumeCc": 4400,
+                  "powerHp": 530,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6c568964a22fb571f196.jpg",
+                  "thumbnailUrl": "catalog/photos/6c568964a22fb571f196.jpg"
+                }
+              ]
+            },
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4925",
+                  "optionName": "4.4 l / 530 a.g.",
+                  "modelId": "5339",
+                  "modelName": "M850",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (G14/G15/G16)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.4,
+                  "engineVolumeCc": 4400,
+                  "powerHp": 530,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/709ecdf88ae5d9c608bb.jpg",
+                  "thumbnailUrl": "catalog/photos/709ecdf88ae5d9c608bb.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "4924",
+                  "optionName": "4.4 l / 530 a.g.",
+                  "modelId": "5339",
+                  "modelName": "M850",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (G14/G15/G16)",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.4,
+                  "engineVolumeCc": 4400,
+                  "powerHp": 530,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/230a25fea7834f4e0e17.jpg",
+                  "thumbnailUrl": "catalog/photos/230a25fea7834f4e0e17.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8735",
+      "modelName": "iX5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/429f5973cda9af727f70.jpg",
+          "thumbnailUrl": "catalog/photos/429f5973cda9af727f70.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82172",
+                  "optionName": "401 a.g.",
+                  "modelId": "8735",
+                  "modelName": "iX5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "39",
+                  "fuelTypeName": "Hidrogen",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 401,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/429f5973cda9af727f70.jpg",
+                  "thumbnailUrl": "catalog/photos/429f5973cda9af727f70.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9326",
+      "modelName": "X4 M Competition",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2021",
+          "yearFrom": 2019,
+          "yearTo": 2021,
+          "photoUrl": "catalog/photos/d50a97b9ad1aab1e2c4d.jpg",
+          "thumbnailUrl": "catalog/photos/d50a97b9ad1aab1e2c4d.jpg",
+          "categories": [
+            {
+              "id": "72",
+              "name": "SUV Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "60006",
+                  "optionName": "3.0 l / 510 a.g.",
+                  "modelId": "9326",
+                  "modelName": "X4 M Competition",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 510,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d50a97b9ad1aab1e2c4d.jpg",
+                  "thumbnailUrl": "catalog/photos/d50a97b9ad1aab1e2c4d.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -3379,6 +3379,76 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4676",
+      "modelName": "Leon Cupra R",
+      "generations": [
+        {
+          "id": "281",
+          "name": "III Restaylinq",
+          "yearsLabel": "2017 – 2020",
+          "yearFrom": 2017,
+          "yearTo": 2020,
+          "photoUrl": "catalog/photos/88e733cdfbf2d2abd7d1.jpg",
+          "thumbnailUrl": "catalog/photos/88e733cdfbf2d2abd7d1.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83873",
+                  "optionName": "2.0 l / 310 a.g.",
+                  "modelId": "4676",
+                  "modelName": "Leon Cupra R",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 310,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/88e733cdfbf2d2abd7d1.jpg",
+                  "thumbnailUrl": "catalog/photos/88e733cdfbf2d2abd7d1.jpg"
+                },
+                {
+                  "id": "83874",
+                  "optionName": "2.0 l / 300 a.g.",
+                  "modelId": "4676",
+                  "modelName": "Leon Cupra R",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 300,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/88e733cdfbf2d2abd7d1.jpg",
+                  "thumbnailUrl": "catalog/photos/88e733cdfbf2d2abd7d1.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

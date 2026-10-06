@@ -1081,6 +1081,145 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "9164",
+      "modelName": "Tiangong 08",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
+          "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83520",
+                  "optionName": "75.0 kWh / 344 a.g.",
+                  "modelId": "9164",
+                  "modelName": "Tiangong 08",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 344,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
+                  "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
+                },
+                {
+                  "id": "83521",
+                  "optionName": "85.0 kWh / 344 a.g.",
+                  "modelId": "9164",
+                  "modelName": "Tiangong 08",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 344,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
+                  "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
+                },
+                {
+                  "id": "83522",
+                  "optionName": "110.0 kWh / 344 a.g.",
+                  "modelId": "9164",
+                  "modelName": "Tiangong 08",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 344,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
+                  "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
+                },
+                {
+                  "id": "83523",
+                  "optionName": "85.0 kWh / 619 a.g.",
+                  "modelId": "9164",
+                  "modelName": "Tiangong 08",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 619,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
+                  "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
+                },
+                {
+                  "id": "83524",
+                  "optionName": "111.0 kWh / 619 a.g.",
+                  "modelId": "9164",
+                  "modelName": "Tiangong 08",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 619,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
+                  "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

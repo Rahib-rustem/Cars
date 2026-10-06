@@ -16210,6 +16210,618 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "3368",
+      "modelName": "Passat R36",
+      "generations": [
+        {
+          "id": "981",
+          "name": "B6",
+          "yearsLabel": "2005 – 2010",
+          "yearFrom": 2005,
+          "yearTo": 2010,
+          "photoUrl": "catalog/photos/41dbc4a0cbab7bd57954.jpg",
+          "thumbnailUrl": "catalog/photos/41dbc4a0cbab7bd57954.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "6371",
+                  "optionName": "3.6 l / 300 a.g.",
+                  "modelId": "3368",
+                  "modelName": "Passat R36",
+                  "generationId": "981",
+                  "generationName": "B6",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 3.6,
+                  "engineVolumeCc": 3600,
+                  "powerHp": 300,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/41dbc4a0cbab7bd57954.jpg",
+                  "thumbnailUrl": "catalog/photos/41dbc4a0cbab7bd57954.jpg"
+                }
+              ]
+            },
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "6386",
+                  "optionName": "3.6 l / 300 a.g.",
+                  "modelId": "3368",
+                  "modelName": "Passat R36",
+                  "generationId": "981",
+                  "generationName": "B6",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 3.6,
+                  "engineVolumeCc": 3600,
+                  "powerHp": 300,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1aa79b1bf080dfbeb98e.jpg",
+                  "thumbnailUrl": "catalog/photos/1aa79b1bf080dfbeb98e.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4093",
+      "modelName": "e-Lavida",
+      "generations": [
+        {
+          "id": "17",
+          "name": "III",
+          "yearsLabel": "2018 – 2022",
+          "yearFrom": 2018,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/c56bfb2bf7dac3157e85.jpg",
+          "thumbnailUrl": "catalog/photos/c56bfb2bf7dac3157e85.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "53872",
+                  "optionName": "38.1 kWh / 136 a.g.",
+                  "modelId": "4093",
+                  "modelName": "e-Lavida",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c56bfb2bf7dac3157e85.jpg",
+                  "thumbnailUrl": "catalog/photos/c56bfb2bf7dac3157e85.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4926",
+      "modelName": "ID.5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/3789b923c2927d275daf.jpg",
+          "thumbnailUrl": "catalog/photos/3789b923c2927d275daf.jpg",
+          "categories": [
+            {
+              "id": "72",
+              "name": "SUV Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "37514",
+                  "optionName": "77.0 kWh / 171 a.g.",
+                  "modelId": "4926",
+                  "modelName": "ID.5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 171,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3789b923c2927d275daf.jpg",
+                  "thumbnailUrl": "catalog/photos/3789b923c2927d275daf.jpg"
+                },
+                {
+                  "id": "37516",
+                  "optionName": "77.0 kWh / 201 a.g.",
+                  "modelId": "4926",
+                  "modelName": "ID.5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 201,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3789b923c2927d275daf.jpg",
+                  "thumbnailUrl": "catalog/photos/3789b923c2927d275daf.jpg"
+                },
+                {
+                  "id": "8369",
+                  "optionName": "77.0 kWh / 220 a.g.",
+                  "modelId": "4926",
+                  "modelName": "ID.5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 220,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3789b923c2927d275daf.jpg",
+                  "thumbnailUrl": "catalog/photos/3789b923c2927d275daf.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6235",
+      "modelName": "ID.4 Crozz",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/9ac75e345cfc2866d8ae.jpg",
+          "thumbnailUrl": "catalog/photos/9ac75e345cfc2866d8ae.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74306",
+                  "optionName": "55.7 kWh / 170 a.g.",
+                  "modelId": "6235",
+                  "modelName": "ID.4 Crozz",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9ac75e345cfc2866d8ae.jpg",
+                  "thumbnailUrl": "catalog/photos/9ac75e345cfc2866d8ae.jpg"
+                },
+                {
+                  "id": "74307",
+                  "optionName": "84.8 kWh / 204 a.g.",
+                  "modelId": "6235",
+                  "modelName": "ID.4 Crozz",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9ac75e345cfc2866d8ae.jpg",
+                  "thumbnailUrl": "catalog/photos/9ac75e345cfc2866d8ae.jpg"
+                },
+                {
+                  "id": "74308",
+                  "optionName": "84.8 kWh / 313 a.g.",
+                  "modelId": "6235",
+                  "modelName": "ID.4 Crozz",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 313,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9ac75e345cfc2866d8ae.jpg",
+                  "thumbnailUrl": "catalog/photos/9ac75e345cfc2866d8ae.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6236",
+      "modelName": "ID.4 X",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg",
+          "thumbnailUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74309",
+                  "optionName": "57.3 kWh / 170 a.g.",
+                  "modelId": "6236",
+                  "modelName": "ID.4 X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg",
+                  "thumbnailUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg"
+                },
+                {
+                  "id": "74311",
+                  "optionName": "83.4 kWh / 204 a.g.",
+                  "modelId": "6236",
+                  "modelName": "ID.4 X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg",
+                  "thumbnailUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg"
+                },
+                {
+                  "id": "74312",
+                  "optionName": "83.4 kWh / 313 a.g.",
+                  "modelId": "6236",
+                  "modelName": "ID.4 X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 313,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg",
+                  "thumbnailUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg"
+                },
+                {
+                  "id": "74310",
+                  "optionName": "83.4 kWh / 204 a.g.",
+                  "modelId": "6236",
+                  "modelName": "ID.4 X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg",
+                  "thumbnailUrl": "catalog/photos/abcc8cca0ff70f6ec206.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6237",
+      "modelName": "ID.6 Crozz",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/8aca9d0525813b10250b.jpg",
+          "thumbnailUrl": "catalog/photos/8aca9d0525813b10250b.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74315",
+                  "optionName": "84.8 kWh / 313 a.g.",
+                  "modelId": "6237",
+                  "modelName": "ID.6 Crozz",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 313,
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8aca9d0525813b10250b.jpg",
+                  "thumbnailUrl": "catalog/photos/8aca9d0525813b10250b.jpg"
+                },
+                {
+                  "id": "74313",
+                  "optionName": "62.6 kWh / 180 a.g.",
+                  "modelId": "6237",
+                  "modelName": "ID.6 Crozz",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 180,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8aca9d0525813b10250b.jpg",
+                  "thumbnailUrl": "catalog/photos/8aca9d0525813b10250b.jpg"
+                },
+                {
+                  "id": "74314",
+                  "optionName": "84.8 kWh / 204 a.g.",
+                  "modelId": "6237",
+                  "modelName": "ID.6 Crozz",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8aca9d0525813b10250b.jpg",
+                  "thumbnailUrl": "catalog/photos/8aca9d0525813b10250b.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6238",
+      "modelName": "ID.6 X",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f17725ba765b0e04a47d.jpg",
+          "thumbnailUrl": "catalog/photos/f17725ba765b0e04a47d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74316",
+                  "optionName": "62.6 kWh / 180 a.g.",
+                  "modelId": "6238",
+                  "modelName": "ID.6 X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 180,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f17725ba765b0e04a47d.jpg",
+                  "thumbnailUrl": "catalog/photos/f17725ba765b0e04a47d.jpg"
+                },
+                {
+                  "id": "74317",
+                  "optionName": "84.8 kWh / 204 a.g.",
+                  "modelId": "6238",
+                  "modelName": "ID.6 X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f17725ba765b0e04a47d.jpg",
+                  "thumbnailUrl": "catalog/photos/f17725ba765b0e04a47d.jpg"
+                },
+                {
+                  "id": "74318",
+                  "optionName": "84.8 kWh / 313 a.g.",
+                  "modelId": "6238",
+                  "modelName": "ID.6 X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 313,
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f17725ba765b0e04a47d.jpg",
+                  "thumbnailUrl": "catalog/photos/f17725ba765b0e04a47d.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

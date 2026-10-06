@@ -2331,6 +2331,449 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4331",
+      "modelName": "JS8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/22a71dfe5f99d9b073e5.jpg",
+          "thumbnailUrl": "catalog/photos/22a71dfe5f99d9b073e5.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82383",
+                  "optionName": "1.5 l / 180 a.g.",
+                  "modelId": "4331",
+                  "modelName": "JS8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/22a71dfe5f99d9b073e5.jpg",
+                  "thumbnailUrl": "catalog/photos/22a71dfe5f99d9b073e5.jpg"
+                },
+                {
+                  "id": "82382",
+                  "optionName": "1.5 l / 180 a.g.",
+                  "modelId": "4331",
+                  "modelName": "JS8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/22a71dfe5f99d9b073e5.jpg",
+                  "thumbnailUrl": "catalog/photos/22a71dfe5f99d9b073e5.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7112",
+      "modelName": "JS6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/31b618e990c72b09bb60.jpg",
+          "thumbnailUrl": "catalog/photos/31b618e990c72b09bb60.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72405",
+                  "optionName": "1.5 l / 180 a.g.",
+                  "modelId": "7112",
+                  "modelName": "JS6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/31b618e990c72b09bb60.jpg",
+                  "thumbnailUrl": "catalog/photos/31b618e990c72b09bb60.jpg"
+                },
+                {
+                  "id": "72404",
+                  "optionName": "1.5 l / 180 a.g.",
+                  "modelId": "7112",
+                  "modelName": "JS6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/31b618e990c72b09bb60.jpg",
+                  "thumbnailUrl": "catalog/photos/31b618e990c72b09bb60.jpg"
+                },
+                {
+                  "id": "82997",
+                  "optionName": "1.5 l / 20.0 kWh / 314 a.g.",
+                  "modelId": "7112",
+                  "modelName": "JS6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 314,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/31b618e990c72b09bb60.jpg",
+                  "thumbnailUrl": "catalog/photos/31b618e990c72b09bb60.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7118",
+      "modelName": "S8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/7b559d03ac5eeab4e5c5.jpg",
+          "thumbnailUrl": "catalog/photos/7b559d03ac5eeab4e5c5.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "2129",
+                  "optionName": "1.5 l / 184 a.g.",
+                  "modelId": "7118",
+                  "modelName": "S8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7b559d03ac5eeab4e5c5.jpg",
+                  "thumbnailUrl": "catalog/photos/7b559d03ac5eeab4e5c5.jpg"
+                },
+                {
+                  "id": "54811",
+                  "optionName": "1.5 l / 184 a.g.",
+                  "modelId": "7118",
+                  "modelName": "S8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7b559d03ac5eeab4e5c5.jpg",
+                  "thumbnailUrl": "catalog/photos/7b559d03ac5eeab4e5c5.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7119",
+      "modelName": "Sehol A5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/109c4132c24271d2b470.jpg",
+          "thumbnailUrl": "catalog/photos/109c4132c24271d2b470.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72412",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "7119",
+                  "modelName": "Sehol A5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/109c4132c24271d2b470.jpg",
+                  "thumbnailUrl": "catalog/photos/109c4132c24271d2b470.jpg"
+                },
+                {
+                  "id": "72411",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "7119",
+                  "modelName": "Sehol A5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/109c4132c24271d2b470.jpg",
+                  "thumbnailUrl": "catalog/photos/109c4132c24271d2b470.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7123",
+      "modelName": "Sehol X6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/c311bf12f3ac4e112696.jpg",
+          "thumbnailUrl": "catalog/photos/c311bf12f3ac4e112696.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72419",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "7123",
+                  "modelName": "Sehol X6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c311bf12f3ac4e112696.jpg",
+                  "thumbnailUrl": "catalog/photos/c311bf12f3ac4e112696.jpg"
+                },
+                {
+                  "id": "72420",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "7123",
+                  "modelName": "Sehol X6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c311bf12f3ac4e112696.jpg",
+                  "thumbnailUrl": "catalog/photos/c311bf12f3ac4e112696.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9187",
+      "modelName": "S3 Pro",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/0a25d54bd72ce97eb2f4.jpg",
+          "thumbnailUrl": "catalog/photos/0a25d54bd72ce97eb2f4.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83572",
+                  "optionName": "1.6 l / 109 a.g.",
+                  "modelId": "9187",
+                  "modelName": "S3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 109,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0a25d54bd72ce97eb2f4.jpg",
+                  "thumbnailUrl": "catalog/photos/0a25d54bd72ce97eb2f4.jpg"
+                },
+                {
+                  "id": "83573",
+                  "optionName": "1.6 l / 109 a.g.",
+                  "modelId": "9187",
+                  "modelName": "S3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 109,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0a25d54bd72ce97eb2f4.jpg",
+                  "thumbnailUrl": "catalog/photos/0a25d54bd72ce97eb2f4.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

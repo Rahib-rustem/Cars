@@ -21189,6 +21189,240 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4134",
+      "modelName": "RS e-tron GT",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/b042df450ae17f05ed14.jpg",
+          "thumbnailUrl": "catalog/photos/b042df450ae17f05ed14.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "49507",
+                  "optionName": "93.4 kWh / 637 a.g.",
+                  "modelId": "4134",
+                  "modelName": "RS e-tron GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 637,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b042df450ae17f05ed14.jpg",
+                  "thumbnailUrl": "catalog/photos/b042df450ae17f05ed14.jpg"
+                },
+                {
+                  "id": "78402",
+                  "optionName": "105.0 kWh / 857 a.g.",
+                  "modelId": "4134",
+                  "modelName": "RS e-tron GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 857,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b042df450ae17f05ed14.jpg",
+                  "thumbnailUrl": "catalog/photos/b042df450ae17f05ed14.jpg"
+                },
+                {
+                  "id": "78403",
+                  "optionName": "105.0 kWh / 925 a.g.",
+                  "modelId": "4134",
+                  "modelName": "RS e-tron GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 925,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b042df450ae17f05ed14.jpg",
+                  "thumbnailUrl": "catalog/photos/b042df450ae17f05ed14.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4138",
+      "modelName": "RS Q3 Sportback",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (F3)",
+          "yearsLabel": "2019 – 2026",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/1f7ef237780b3ab842c2.jpg",
+          "thumbnailUrl": "catalog/photos/1f7ef237780b3ab842c2.jpg",
+          "categories": [
+            {
+              "id": "72",
+              "name": "SUV Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "7060",
+                  "optionName": "2.5 l / 400 a.g.",
+                  "modelId": "4138",
+                  "modelName": "RS Q3 Sportback",
+                  "generationId": "32",
+                  "generationName": "I (F3)",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 400,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1f7ef237780b3ab842c2.jpg",
+                  "thumbnailUrl": "catalog/photos/1f7ef237780b3ab842c2.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5856",
+      "modelName": "Type T",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (15/75 PS)",
+          "yearsLabel": "1931 – 1932",
+          "yearFrom": 1931,
+          "yearTo": 1932,
+          "photoUrl": "catalog/photos/3f4eecf2cb12dc3be0d6.jpg",
+          "thumbnailUrl": "catalog/photos/3f4eecf2cb12dc3be0d6.jpg",
+          "categories": [
+            {
+              "id": "66",
+              "name": "Limuzin",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "59607",
+                  "optionName": "3.8 l / 74 a.g.",
+                  "modelId": "5856",
+                  "modelName": "Type T",
+                  "generationId": "32",
+                  "generationName": "I (15/75 PS)",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 74,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f4eecf2cb12dc3be0d6.jpg",
+                  "thumbnailUrl": "catalog/photos/3f4eecf2cb12dc3be0d6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9026",
+      "modelName": "RS Q8 Performance",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/06823e12e6c2ba8ad685.jpg",
+          "thumbnailUrl": "catalog/photos/06823e12e6c2ba8ad685.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79594",
+                  "optionName": "4.0 l / 640 a.g.",
+                  "modelId": "9026",
+                  "modelName": "RS Q8 Performance",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 640,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/06823e12e6c2ba8ad685.jpg",
+                  "thumbnailUrl": "catalog/photos/06823e12e6c2ba8ad685.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

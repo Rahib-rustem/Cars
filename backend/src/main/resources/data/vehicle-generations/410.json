@@ -245,6 +245,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7382",
+      "modelName": "S6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/4b0285a9c84ecdc140e7.jpg",
+          "thumbnailUrl": "catalog/photos/4b0285a9c84ecdc140e7.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74285",
+                  "optionName": "2.0 l / 188 a.g.",
+                  "modelId": "7382",
+                  "modelName": "S6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 188,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4b0285a9c84ecdc140e7.jpg",
+                  "thumbnailUrl": "catalog/photos/4b0285a9c84ecdc140e7.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

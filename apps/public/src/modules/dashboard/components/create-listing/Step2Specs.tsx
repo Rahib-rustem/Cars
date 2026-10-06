@@ -13,6 +13,7 @@ import type { ListingFormState } from './listingFormSchema';
 import { PUBLIC_AI_FEATURES_ENABLED } from '@cars/shared/product';
 import { AiSuggestionsPanel } from './AiSuggestionsPanel';
 import { CascadeSpecFields } from './CascadeSpecFields';
+import { ChipPicker } from './ChipPicker';
 import { EngineSpecCascade } from './EngineSpecCascade';
 import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
@@ -173,6 +174,19 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
               fuelError={errors.includes('fuelType') ? t('car.fuel') : undefined}
               transmissionError={errors.includes('transmission') ? t('car.transmission') : undefined}
             />
+            {/* Models with no generation data never had a way to record drivetrain at all
+                (not auto, not manual) — falls back to the global catalog option list, same
+                as the generation path does once its own model-specific list runs out. */}
+            {(meta?.gears?.length ?? 0) > 0 && (
+              <div className="space-y-2">
+                <p className="text-sm font-medium text-gray-700">{t('listing.create.drivetrain')}</p>
+                <ChipPicker
+                  options={meta?.gears ?? []}
+                  value={form.drivetrainId}
+                  onChange={(opt) => onChange({ drivetrainId: opt.id, drivetrain: opt.name })}
+                />
+              </div>
+            )}
             <Input
               label={t('car.doors')}
               type="number"

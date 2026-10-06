@@ -13,7 +13,7 @@ Usage (from repo root):
 Sync updates two places:
   1. backend/src/main/resources/data/vehicle-catalog.json  (via fetch-external-catalog.py)
   2. Postgres vehicle_makes / vehicle_model_groups / vehicle_models — INSERTs only:
-     rows the admin already edited are never touched, deletions on turbo side are
+     rows the admin already edited are never touched, deletions on the external source side are
      never propagated (existing listings may reference them).
 
 After a DB sync the running backend still serves its in-memory snapshot; refresh it
@@ -119,7 +119,7 @@ def diff() -> tuple[bool, dict]:
     for make_name, models in list(missing_models.items())[:20]:
         items = ", ".join(f"{v}({k})" for k, v in list(models.items())[:8])
         print(f"    + {make_name}: {items}" + (" …" if len(models) > 8 else ""))
-    print(f"  turbo-dan silinmiş (lokalda saxlanılır): marka {len(removed_makes)}, model {n_removed}")
+    print(f"  xarici mənbədən silinmiş (lokalda saxlanılır): marka {len(removed_makes)}, model {n_removed}")
 
     drift = bool(missing_makes or missing_models)
     return drift, {"missing_makes": missing_makes, "missing_models": missing_models}
@@ -195,10 +195,10 @@ def sync_db() -> None:
 
 def sanitize_logos(previous: dict) -> None:
     """
-    fetch-external-catalog.py brings back raw turbo.azstatic.com logo URLs, but our logos
+    fetch-external-catalog.py brings back raw external-source logo URLs, but our logos
     are self-hosted (catalog/logos/… keys, see migrate-catalog-media.py). Restore the
     previous self-hosted URL for every existing make and blank out competitor URLs for
-    brand-new makes — a turbo domain must never reach the JSON, DB or public API.
+    brand-new makes — an external-source domain must never reach the JSON, DB or public API.
     New makes' logos are then fetched to our storage via: npm run catalog:migrate-media:logos
     """
     own_logos = {m["id"]: m.get("logoUrl") for m in previous.get("makes") or []

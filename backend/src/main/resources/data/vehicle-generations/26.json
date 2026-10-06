@@ -12861,6 +12861,76 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "6336",
+      "modelName": "Eunos 800",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1993 – 1997",
+          "yearFrom": 1993,
+          "yearTo": 1997,
+          "photoUrl": "catalog/photos/4369ec26e7b6c14740e9.jpg",
+          "thumbnailUrl": "catalog/photos/4369ec26e7b6c14740e9.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "28046",
+                  "optionName": "2.3 l / 220 a.g.",
+                  "modelId": "6336",
+                  "modelName": "Eunos 800",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 220,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4369ec26e7b6c14740e9.jpg",
+                  "thumbnailUrl": "catalog/photos/4369ec26e7b6c14740e9.jpg"
+                },
+                {
+                  "id": "28047",
+                  "optionName": "2.5 l / 200 a.g.",
+                  "modelId": "6336",
+                  "modelName": "Eunos 800",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 200,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4369ec26e7b6c14740e9.jpg",
+                  "thumbnailUrl": "catalog/photos/4369ec26e7b6c14740e9.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

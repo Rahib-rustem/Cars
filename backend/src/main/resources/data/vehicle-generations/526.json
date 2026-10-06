@@ -239,6 +239,141 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7525",
+      "modelName": "i-Jet",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/70464a1d8f6f0b1cf490.jpg",
+          "thumbnailUrl": "catalog/photos/70464a1d8f6f0b1cf490.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71568",
+                  "optionName": "80.0 kWh / 585 a.g.",
+                  "modelId": "7525",
+                  "modelName": "i-Jet",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 585,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/70464a1d8f6f0b1cf490.jpg",
+                  "thumbnailUrl": "catalog/photos/70464a1d8f6f0b1cf490.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7529",
+      "modelName": "i-Space",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
+          "thumbnailUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83246",
+                  "optionName": "1.5 l / 25.1 kWh / 218 a.g.",
+                  "modelId": "7529",
+                  "modelName": "i-Space",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
+                  "thumbnailUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/458f24b8950527519e72.jpg",
+          "thumbnailUrl": "catalog/photos/458f24b8950527519e72.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71572",
+                  "optionName": "1.5 l / 17.52 kWh / 177 a.g.",
+                  "modelId": "7529",
+                  "modelName": "i-Space",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 177,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/458f24b8950527519e72.jpg",
+                  "thumbnailUrl": "catalog/photos/458f24b8950527519e72.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

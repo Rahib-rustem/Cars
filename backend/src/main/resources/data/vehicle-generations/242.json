@@ -1997,6 +1997,473 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "2508",
+      "modelName": "H8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2018",
+          "yearFrom": 2014,
+          "yearTo": 2018,
+          "photoUrl": "catalog/photos/617f52756ebd997f61d6.jpg",
+          "thumbnailUrl": "catalog/photos/617f52756ebd997f61d6.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "21013",
+                  "optionName": "2.0 l / 218 a.g.",
+                  "modelId": "2508",
+                  "modelName": "H8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/617f52756ebd997f61d6.jpg",
+                  "thumbnailUrl": "catalog/photos/617f52756ebd997f61d6.jpg"
+                },
+                {
+                  "id": "21014",
+                  "optionName": "2.0 l / 218 a.g.",
+                  "modelId": "2508",
+                  "modelName": "H8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/617f52756ebd997f61d6.jpg",
+                  "thumbnailUrl": "catalog/photos/617f52756ebd997f61d6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7292",
+      "modelName": "Chitu",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/198fba99113c0dd55a38.jpg",
+          "thumbnailUrl": "catalog/photos/198fba99113c0dd55a38.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72047",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "7292",
+                  "modelName": "Chitu",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/198fba99113c0dd55a38.jpg",
+                  "thumbnailUrl": "catalog/photos/198fba99113c0dd55a38.jpg"
+                },
+                {
+                  "id": "72048",
+                  "optionName": "1.5 l / 184 a.g.",
+                  "modelId": "7292",
+                  "modelName": "Chitu",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/198fba99113c0dd55a38.jpg",
+                  "thumbnailUrl": "catalog/photos/198fba99113c0dd55a38.jpg"
+                },
+                {
+                  "id": "72049",
+                  "optionName": "1.5 l / 1.69 kWh / 190 a.g.",
+                  "modelId": "7292",
+                  "modelName": "Chitu",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 190,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/198fba99113c0dd55a38.jpg",
+                  "thumbnailUrl": "catalog/photos/198fba99113c0dd55a38.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7304",
+      "modelName": "Shenshou",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg",
+          "thumbnailUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72104",
+                  "optionName": "2.0 l / 224 a.g.",
+                  "modelId": "7304",
+                  "modelName": "Shenshou",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 224,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg",
+                  "thumbnailUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg"
+                },
+                {
+                  "id": "72102",
+                  "optionName": "1.5 l / 184 a.g.",
+                  "modelId": "7304",
+                  "modelName": "Shenshou",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg",
+                  "thumbnailUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg"
+                },
+                {
+                  "id": "72105",
+                  "optionName": "2.0 l / 224 a.g.",
+                  "modelId": "7304",
+                  "modelName": "Shenshou",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 224,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg",
+                  "thumbnailUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg"
+                },
+                {
+                  "id": "78548",
+                  "optionName": "1.5 l / 1.69 kWh / 243 a.g.",
+                  "modelId": "7304",
+                  "modelName": "Shenshou",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 243,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg",
+                  "thumbnailUrl": "catalog/photos/f1a9f28423c951f1eacf.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7305",
+      "modelName": "Xialong",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/b977d0456dfb490bf9c6.jpg",
+          "thumbnailUrl": "catalog/photos/b977d0456dfb490bf9c6.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72106",
+                  "optionName": "1.5 l / 9.41 kWh / 252 a.g.",
+                  "modelId": "7305",
+                  "modelName": "Xialong",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 252,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b977d0456dfb490bf9c6.jpg",
+                  "thumbnailUrl": "catalog/photos/b977d0456dfb490bf9c6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8238",
+      "modelName": "F8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/6adc8cdf90c5fd67e3c3.jpg",
+          "thumbnailUrl": "catalog/photos/6adc8cdf90c5fd67e3c3.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79329",
+                  "optionName": "1.5 l / 19.27 kWh / 279 a.g.",
+                  "modelId": "8238",
+                  "modelName": "F8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 279,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6adc8cdf90c5fd67e3c3.jpg",
+                  "thumbnailUrl": "catalog/photos/6adc8cdf90c5fd67e3c3.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8395",
+      "modelName": "Jolion Pro",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/0c7d06ec933aa58b7119.jpg",
+          "thumbnailUrl": "catalog/photos/0c7d06ec933aa58b7119.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80453",
+                  "optionName": "1.5 l / 1.6 kWh / 190 a.g.",
+                  "modelId": "8395",
+                  "modelName": "Jolion Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 190,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0c7d06ec933aa58b7119.jpg",
+                  "thumbnailUrl": "catalog/photos/0c7d06ec933aa58b7119.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8894",
+      "modelName": "Jolion HEV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2024",
+          "yearFrom": 2021,
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/bd4bc8f9cbdd743bd29d.jpg",
+          "thumbnailUrl": "catalog/photos/bd4bc8f9cbdd743bd29d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81691",
+                  "optionName": "1.5 l / 1.67 kWh / 189 a.g.",
+                  "modelId": "8894",
+                  "modelName": "Jolion HEV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 189,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bd4bc8f9cbdd743bd29d.jpg",
+                  "thumbnailUrl": "catalog/photos/bd4bc8f9cbdd743bd29d.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

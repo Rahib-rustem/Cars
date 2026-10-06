@@ -1835,11 +1835,17 @@ public class VehicleCatalogService {
         List<VehicleModelGenerationsEntry> pool = new ArrayList<>();
         if (StringUtils.hasText(modelId)) {
             VehicleModelGenerationsEntry matched = findModelGenerations(makeId, modelId);
-            if (matched != null) {
+            if (matched != null && matched.getGenerations() != null && !matched.getGenerations().isEmpty()) {
                 pool.add(matched);
             }
         }
-        if (pool.isEmpty()) {
+        if (pool.isEmpty() && !StringUtils.hasText(modelId)) {
+            // modelId only stays unresolved for a named series group (e.g. "E-Class") — those
+            // have no flat modelId of their own, so the only way to label a saved generation/
+            // modification is to search every member model's entry in this make's shard.
+            // A known, single modelId that simply has no generations of its own (a genuine
+            // catalog gap) must NOT fall through here — guessing from an unrelated model in the
+            // same make risks showing a flat-out wrong generation/modification name.
             pool.addAll(file.getModels());
         }
 

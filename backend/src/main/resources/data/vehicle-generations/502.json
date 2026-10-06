@@ -53,6 +53,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7467",
+      "modelName": "BD326J (Moca)",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2011 – 2016",
+          "yearFrom": 2011,
+          "yearTo": 2016,
+          "photoUrl": "catalog/photos/c6c2893d59c87f176dd2.jpg",
+          "thumbnailUrl": "catalog/photos/c6c2893d59c87f176dd2.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "65495",
+                  "optionName": "5 a.g.",
+                  "modelId": "7467",
+                  "modelName": "BD326J (Moca)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 5,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c6c2893d59c87f176dd2.jpg",
+                  "thumbnailUrl": "catalog/photos/c6c2893d59c87f176dd2.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

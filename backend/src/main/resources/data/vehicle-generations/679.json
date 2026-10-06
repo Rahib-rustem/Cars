@@ -473,6 +473,122 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "8312",
+      "modelName": "Yunhai",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg",
+          "thumbnailUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80071",
+                  "optionName": "1.5 l / 9.5 kWh / 204 a.g.",
+                  "modelId": "8312",
+                  "modelName": "Yunhai",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg",
+                  "thumbnailUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg"
+                },
+                {
+                  "id": "80072",
+                  "optionName": "1.5 l / 20.5 kWh / 204 a.g.",
+                  "modelId": "8312",
+                  "modelName": "Yunhai",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg",
+                  "thumbnailUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg"
+                },
+                {
+                  "id": "80070",
+                  "optionName": "69.2 kWh / 204 a.g.",
+                  "modelId": "8312",
+                  "modelName": "Yunhai",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg",
+                  "thumbnailUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg"
+                },
+                {
+                  "id": "80069",
+                  "optionName": "56.7 kWh / 204 a.g.",
+                  "modelId": "8312",
+                  "modelName": "Yunhai",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg",
+                  "thumbnailUrl": "catalog/photos/ee542d649a0fbeb201dc.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

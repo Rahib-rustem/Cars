@@ -1537,6 +1537,100 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "3287",
+      "modelName": "427",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1967 – 1976",
+          "yearFrom": 1967,
+          "yearTo": 1976,
+          "photoUrl": "catalog/photos/d96c06add5a3ec933632.jpg",
+          "thumbnailUrl": "catalog/photos/d96c06add5a3ec933632.jpg",
+          "categories": [
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "64857",
+                  "optionName": "1.5 l / 75 a.g.",
+                  "modelId": "3287",
+                  "modelName": "427",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 75,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d96c06add5a3ec933632.jpg",
+                  "thumbnailUrl": "catalog/photos/d96c06add5a3ec933632.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6981",
+      "modelName": "3e",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/42c8c115348b813dc5ad.jpg",
+          "thumbnailUrl": "catalog/photos/42c8c115348b813dc5ad.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "73042",
+                  "optionName": "65.7 kWh / 193 a.g.",
+                  "modelId": "6981",
+                  "modelName": "3e",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 193,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/42c8c115348b813dc5ad.jpg",
+                  "thumbnailUrl": "catalog/photos/42c8c115348b813dc5ad.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

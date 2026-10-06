@@ -35244,6 +35244,141 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "5268",
+      "modelName": "Equator",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e0ac4c43f5b6e648ea99.jpg",
+          "thumbnailUrl": "catalog/photos/e0ac4c43f5b6e648ea99.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81461",
+                  "optionName": "1.5 l / 368 a.g.",
+                  "modelId": "5268",
+                  "modelName": "Equator",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 368,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e0ac4c43f5b6e648ea99.jpg",
+                  "thumbnailUrl": "catalog/photos/e0ac4c43f5b6e648ea99.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/de82c091238f86f8574f.jpg",
+          "thumbnailUrl": "catalog/photos/de82c091238f86f8574f.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "8030",
+                  "optionName": "2.0 l / 224 a.g.",
+                  "modelId": "5268",
+                  "modelName": "Equator",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 224,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/de82c091238f86f8574f.jpg",
+                  "thumbnailUrl": "catalog/photos/de82c091238f86f8574f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5272",
+      "modelName": "Evos",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/1f49f3bb40c74e19e0ce.jpg",
+          "thumbnailUrl": "catalog/photos/1f49f3bb40c74e19e0ce.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71656",
+                  "optionName": "2.0 l / 238 a.g.",
+                  "modelId": "5272",
+                  "modelName": "Evos",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1f49f3bb40c74e19e0ce.jpg",
+                  "thumbnailUrl": "catalog/photos/1f49f3bb40c74e19e0ce.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

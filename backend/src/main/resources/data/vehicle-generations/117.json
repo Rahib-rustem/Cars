@@ -2114,6 +2114,590 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "5082",
+      "modelName": "Landian E5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2024",
+          "yearFrom": 2023,
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/3f55744f3b1e9070769d.jpg",
+          "thumbnailUrl": "catalog/photos/3f55744f3b1e9070769d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80667",
+                  "optionName": "1.5 l / 17.52 kWh / 286 a.g.",
+                  "modelId": "5082",
+                  "modelName": "Landian E5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 286,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f55744f3b1e9070769d.jpg",
+                  "thumbnailUrl": "catalog/photos/3f55744f3b1e9070769d.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7098",
+      "modelName": "DF6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f41fda2d03a6b9ea58f6.jpg",
+          "thumbnailUrl": "catalog/photos/f41fda2d03a6b9ea58f6.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71518",
+                  "optionName": "2.3 l / 163 a.g.",
+                  "modelId": "7098",
+                  "modelName": "DF6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 163,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f41fda2d03a6b9ea58f6.jpg",
+                  "thumbnailUrl": "catalog/photos/f41fda2d03a6b9ea58f6.jpg"
+                },
+                {
+                  "id": "71519",
+                  "optionName": "2.3 l / 163 a.g.",
+                  "modelId": "7098",
+                  "modelName": "DF6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 163,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f41fda2d03a6b9ea58f6.jpg",
+                  "thumbnailUrl": "catalog/photos/f41fda2d03a6b9ea58f6.jpg"
+                },
+                {
+                  "id": "71520",
+                  "optionName": "2.5 l / 136 a.g.",
+                  "modelId": "7098",
+                  "modelName": "DF6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 136,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f41fda2d03a6b9ea58f6.jpg",
+                  "thumbnailUrl": "catalog/photos/f41fda2d03a6b9ea58f6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7108",
+      "modelName": "Rich 6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/d8ff28d00357f71ee703.jpg",
+          "thumbnailUrl": "catalog/photos/d8ff28d00357f71ee703.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "64470",
+                  "optionName": "2.5 l / 136 a.g.",
+                  "modelId": "7108",
+                  "modelName": "Rich 6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d8ff28d00357f71ee703.jpg",
+                  "thumbnailUrl": "catalog/photos/d8ff28d00357f71ee703.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8041",
+      "modelName": "E70 Pro",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f06be6885160e6681e02.jpg",
+          "thumbnailUrl": "catalog/photos/f06be6885160e6681e02.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "75104",
+                  "optionName": "48.46 kWh / 150 a.g.",
+                  "modelId": "8041",
+                  "modelName": "E70 Pro",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f06be6885160e6681e02.jpg",
+                  "thumbnailUrl": "catalog/photos/f06be6885160e6681e02.jpg"
+                },
+                {
+                  "id": "75103",
+                  "optionName": "52.85 kWh / 163 a.g.",
+                  "modelId": "8041",
+                  "modelName": "E70 Pro",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 163,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f06be6885160e6681e02.jpg",
+                  "thumbnailUrl": "catalog/photos/f06be6885160e6681e02.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8178",
+      "modelName": "YiPai 008",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/76c0e2af551038886fac.jpg",
+          "thumbnailUrl": "catalog/photos/76c0e2af551038886fac.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "78880",
+                  "optionName": "1.5 l / 34.32 kWh / 272 a.g.",
+                  "modelId": "8178",
+                  "modelName": "YiPai 008",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 272,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/76c0e2af551038886fac.jpg",
+                  "thumbnailUrl": "catalog/photos/76c0e2af551038886fac.jpg"
+                },
+                {
+                  "id": "78881",
+                  "optionName": "82.28 kWh / 272 a.g.",
+                  "modelId": "8178",
+                  "modelName": "YiPai 008",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 272,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/76c0e2af551038886fac.jpg",
+                  "thumbnailUrl": "catalog/photos/76c0e2af551038886fac.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9081",
+      "modelName": "Fengshen L8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/2803d211e536e6fb9f51.jpg",
+          "thumbnailUrl": "catalog/photos/2803d211e536e6fb9f51.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83171",
+                  "optionName": "1.5 l / 18.1 kWh / 360 a.g.",
+                  "modelId": "9081",
+                  "modelName": "Fengshen L8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 360,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2803d211e536e6fb9f51.jpg",
+                  "thumbnailUrl": "catalog/photos/2803d211e536e6fb9f51.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9131",
+      "modelName": "Landian E5 Plus",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/8f92bc012dce87df196a.jpg",
+          "thumbnailUrl": "catalog/photos/8f92bc012dce87df196a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83341",
+                  "optionName": "1.5 l / 17.5 kWh / 177 a.g.",
+                  "modelId": "9131",
+                  "modelName": "Landian E5 Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8f92bc012dce87df196a.jpg",
+                  "thumbnailUrl": "catalog/photos/8f92bc012dce87df196a.jpg"
+                },
+                {
+                  "id": "83342",
+                  "optionName": "1.5 l / 17.5 kWh / 218 a.g.",
+                  "modelId": "9131",
+                  "modelName": "Landian E5 Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8f92bc012dce87df196a.jpg",
+                  "thumbnailUrl": "catalog/photos/8f92bc012dce87df196a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9201",
+      "modelName": "T5 EVO",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/1f791613d9edabdbfddd.jpg",
+          "thumbnailUrl": "catalog/photos/1f791613d9edabdbfddd.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83896",
+                  "optionName": "1.5 l / 177 a.g.",
+                  "modelId": "9201",
+                  "modelName": "T5 EVO",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1f791613d9edabdbfddd.jpg",
+                  "thumbnailUrl": "catalog/photos/1f791613d9edabdbfddd.jpg"
+                },
+                {
+                  "id": "83592",
+                  "optionName": "1.5 l / 197 a.g.",
+                  "modelId": "9201",
+                  "modelName": "T5 EVO",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1f791613d9edabdbfddd.jpg",
+                  "thumbnailUrl": "catalog/photos/1f791613d9edabdbfddd.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9349",
+      "modelName": "Aeolus L8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/2803d211e536e6fb9f51.jpg",
+          "thumbnailUrl": "catalog/photos/2803d211e536e6fb9f51.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83748",
+                  "optionName": "1.5 l / 18.1 kWh / 360 a.g.",
+                  "modelId": "9349",
+                  "modelName": "Aeolus L8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 360,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2803d211e536e6fb9f51.jpg",
+                  "thumbnailUrl": "catalog/photos/2803d211e536e6fb9f51.jpg"
+                },
+                {
+                  "id": "83977",
+                  "optionName": "1.5 l / 30.3 kWh / 360 a.g.",
+                  "modelId": "9349",
+                  "modelName": "Aeolus L8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 360,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2803d211e536e6fb9f51.jpg",
+                  "thumbnailUrl": "catalog/photos/2803d211e536e6fb9f51.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

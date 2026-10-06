@@ -1950,6 +1950,891 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "5190",
+      "modelName": "Aion Y Plus",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+          "thumbnailUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83396",
+                  "optionName": "58.9 kWh / 136 a.g.",
+                  "modelId": "5190",
+                  "modelName": "Aion Y Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+                  "thumbnailUrl": "catalog/photos/f8fc14b196aa427c694a.jpg"
+                },
+                {
+                  "id": "83395",
+                  "optionName": "49.75 kWh / 136 a.g.",
+                  "modelId": "5190",
+                  "modelName": "Aion Y Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+                  "thumbnailUrl": "catalog/photos/f8fc14b196aa427c694a.jpg"
+                },
+                {
+                  "id": "83398",
+                  "optionName": "51.9 kWh / 136 a.g.",
+                  "modelId": "5190",
+                  "modelName": "Aion Y Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+                  "thumbnailUrl": "catalog/photos/f8fc14b196aa427c694a.jpg"
+                },
+                {
+                  "id": "83400",
+                  "optionName": "63.98 kWh / 204 a.g.",
+                  "modelId": "5190",
+                  "modelName": "Aion Y Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+                  "thumbnailUrl": "catalog/photos/f8fc14b196aa427c694a.jpg"
+                },
+                {
+                  "id": "83401",
+                  "optionName": "70.0 kWh / 204 a.g.",
+                  "modelId": "5190",
+                  "modelName": "Aion Y Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+                  "thumbnailUrl": "catalog/photos/f8fc14b196aa427c694a.jpg"
+                },
+                {
+                  "id": "83402",
+                  "optionName": "76.8 kWh / 204 a.g.",
+                  "modelId": "5190",
+                  "modelName": "Aion Y Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+                  "thumbnailUrl": "catalog/photos/f8fc14b196aa427c694a.jpg"
+                },
+                {
+                  "id": "83399",
+                  "optionName": "61.7 kWh / 204 a.g.",
+                  "modelId": "5190",
+                  "modelName": "Aion Y Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+                  "thumbnailUrl": "catalog/photos/f8fc14b196aa427c694a.jpg"
+                },
+                {
+                  "id": "83397",
+                  "optionName": "68.2 kWh / 204 a.g.",
+                  "modelId": "5190",
+                  "modelName": "Aion Y Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f8fc14b196aa427c694a.jpg",
+                  "thumbnailUrl": "catalog/photos/f8fc14b196aa427c694a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5192",
+      "modelName": "Aion LX Plus",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/3f5e337a950377476d2c.jpg",
+          "thumbnailUrl": "catalog/photos/3f5e337a950377476d2c.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71868",
+                  "optionName": "93.3 kWh / 245 a.g.",
+                  "modelId": "5192",
+                  "modelName": "Aion LX Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f5e337a950377476d2c.jpg",
+                  "thumbnailUrl": "catalog/photos/3f5e337a950377476d2c.jpg"
+                },
+                {
+                  "id": "71869",
+                  "optionName": "93.3 kWh / 490 a.g.",
+                  "modelId": "5192",
+                  "modelName": "Aion LX Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 490,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f5e337a950377476d2c.jpg",
+                  "thumbnailUrl": "catalog/photos/3f5e337a950377476d2c.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5193",
+      "modelName": "EA6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/7cf8d6ae66568ecb919f.jpg",
+          "thumbnailUrl": "catalog/photos/7cf8d6ae66568ecb919f.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80672",
+                  "optionName": "58.8 kWh / 184 a.g.",
+                  "modelId": "5193",
+                  "modelName": "EA6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7cf8d6ae66568ecb919f.jpg",
+                  "thumbnailUrl": "catalog/photos/7cf8d6ae66568ecb919f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5194",
+      "modelName": "GN8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2023",
+          "yearFrom": 2020,
+          "yearTo": 2023,
+          "photoUrl": "catalog/photos/136de6c866f3dc460f0c.jpg",
+          "thumbnailUrl": "catalog/photos/136de6c866f3dc460f0c.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "75398",
+                  "optionName": "2.0 l / 190 a.g.",
+                  "modelId": "5194",
+                  "modelName": "GN8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 190,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/136de6c866f3dc460f0c.jpg",
+                  "thumbnailUrl": "catalog/photos/136de6c866f3dc460f0c.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5199",
+      "modelName": "Aion S Max",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/3017ecd2c4f9a01deeb1.jpg",
+          "thumbnailUrl": "catalog/photos/3017ecd2c4f9a01deeb1.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79119",
+                  "optionName": "59.5 kWh / 204 a.g.",
+                  "modelId": "5199",
+                  "modelName": "Aion S Max",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3017ecd2c4f9a01deeb1.jpg",
+                  "thumbnailUrl": "catalog/photos/3017ecd2c4f9a01deeb1.jpg"
+                },
+                {
+                  "id": "79120",
+                  "optionName": "67.9 kWh / 245 a.g.",
+                  "modelId": "5199",
+                  "modelName": "Aion S Max",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3017ecd2c4f9a01deeb1.jpg",
+                  "thumbnailUrl": "catalog/photos/3017ecd2c4f9a01deeb1.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8251",
+      "modelName": "Aion ES",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/b6aa237c792a4f26ecdd.jpg",
+          "thumbnailUrl": "catalog/photos/b6aa237c792a4f26ecdd.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71873",
+                  "optionName": "50.6 kWh / 136 a.g.",
+                  "modelId": "8251",
+                  "modelName": "Aion ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b6aa237c792a4f26ecdd.jpg",
+                  "thumbnailUrl": "catalog/photos/b6aa237c792a4f26ecdd.jpg"
+                },
+                {
+                  "id": "71874",
+                  "optionName": "58.8 kWh / 204 a.g.",
+                  "modelId": "8251",
+                  "modelName": "Aion ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b6aa237c792a4f26ecdd.jpg",
+                  "thumbnailUrl": "catalog/photos/b6aa237c792a4f26ecdd.jpg"
+                },
+                {
+                  "id": "71875",
+                  "optionName": "69.9 kWh / 224 a.g.",
+                  "modelId": "8251",
+                  "modelName": "Aion ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 224,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b6aa237c792a4f26ecdd.jpg",
+                  "thumbnailUrl": "catalog/photos/b6aa237c792a4f26ecdd.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8258",
+      "modelName": "ES9",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/32431f7cf7a288b50478.jpg",
+          "thumbnailUrl": "catalog/photos/32431f7cf7a288b50478.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "78537",
+                  "optionName": "2.0 l / 25.57 kWh / 373 a.g.",
+                  "modelId": "8258",
+                  "modelName": "ES9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 373,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/32431f7cf7a288b50478.jpg",
+                  "thumbnailUrl": "catalog/photos/32431f7cf7a288b50478.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8580",
+      "modelName": "S7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/a1af33b59190c9c6110d.jpg",
+          "thumbnailUrl": "catalog/photos/a1af33b59190c9c6110d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80846",
+                  "optionName": "1.5 l / 36.3 kWh / 392 a.g.",
+                  "modelId": "8580",
+                  "modelName": "S7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 392,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a1af33b59190c9c6110d.jpg",
+                  "thumbnailUrl": "catalog/photos/a1af33b59190c9c6110d.jpg"
+                },
+                {
+                  "id": "80847",
+                  "optionName": "1.5 l / 21.3 kWh / 392 a.g.",
+                  "modelId": "8580",
+                  "modelName": "S7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 392,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a1af33b59190c9c6110d.jpg",
+                  "thumbnailUrl": "catalog/photos/a1af33b59190c9c6110d.jpg"
+                },
+                {
+                  "id": "80848",
+                  "optionName": "1.5 l / 36.3 kWh / 501 a.g.",
+                  "modelId": "8580",
+                  "modelName": "S7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 501,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a1af33b59190c9c6110d.jpg",
+                  "thumbnailUrl": "catalog/photos/a1af33b59190c9c6110d.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8684",
+      "modelName": "Aion Hyptec HL",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/3f582377873d1f3099d4.jpg",
+          "thumbnailUrl": "catalog/photos/3f582377873d1f3099d4.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81036",
+                  "optionName": "108.4 kWh / 517 a.g.",
+                  "modelId": "8684",
+                  "modelName": "Aion Hyptec HL",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 517,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f582377873d1f3099d4.jpg",
+                  "thumbnailUrl": "catalog/photos/3f582377873d1f3099d4.jpg"
+                },
+                {
+                  "id": "81035",
+                  "optionName": "108.4 kWh / 340 a.g.",
+                  "modelId": "8684",
+                  "modelName": "Aion Hyptec HL",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f582377873d1f3099d4.jpg",
+                  "thumbnailUrl": "catalog/photos/3f582377873d1f3099d4.jpg"
+                },
+                {
+                  "id": "81034",
+                  "optionName": "95.9 kWh / 340 a.g.",
+                  "modelId": "8684",
+                  "modelName": "Aion Hyptec HL",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f582377873d1f3099d4.jpg",
+                  "thumbnailUrl": "catalog/photos/3f582377873d1f3099d4.jpg"
+                },
+                {
+                  "id": "81037",
+                  "optionName": "1.5 l / 60.3 kWh / 340 a.g.",
+                  "modelId": "8684",
+                  "modelName": "Aion Hyptec HL",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 340,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f582377873d1f3099d4.jpg",
+                  "thumbnailUrl": "catalog/photos/3f582377873d1f3099d4.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9144",
+      "modelName": "S9",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/0d6eb88a0ad2ff307d03.jpg",
+          "thumbnailUrl": "catalog/photos/0d6eb88a0ad2ff307d03.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83405",
+                  "optionName": "1.5 l / 44.5 kWh / 500 a.g.",
+                  "modelId": "9144",
+                  "modelName": "S9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 500,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0d6eb88a0ad2ff307d03.jpg",
+                  "thumbnailUrl": "catalog/photos/0d6eb88a0ad2ff307d03.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9210",
+      "modelName": "Aion I60 PHEV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f5153e5dad0cc56e7f05.jpg",
+          "thumbnailUrl": "catalog/photos/f5153e5dad0cc56e7f05.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83606",
+                  "optionName": "1.5 l / 29.2 kWh / 245 a.g.",
+                  "modelId": "9210",
+                  "modelName": "Aion I60 PHEV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f5153e5dad0cc56e7f05.jpg",
+                  "thumbnailUrl": "catalog/photos/f5153e5dad0cc56e7f05.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

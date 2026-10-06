@@ -4182,6 +4182,918 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "1969",
+      "modelName": "E5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2011 – 2014",
+          "yearFrom": 2011,
+          "yearTo": 2014,
+          "photoUrl": "catalog/photos/f3121c4aa3142992aeb4.jpg",
+          "thumbnailUrl": "catalog/photos/f3121c4aa3142992aeb4.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "61000",
+                  "optionName": "1.5 l / 109 a.g.",
+                  "modelId": "1969",
+                  "modelName": "E5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 109,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3121c4aa3142992aeb4.jpg",
+                  "thumbnailUrl": "catalog/photos/f3121c4aa3142992aeb4.jpg"
+                },
+                {
+                  "id": "61001",
+                  "optionName": "1.8 l / 132 a.g.",
+                  "modelId": "1969",
+                  "modelName": "E5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 132,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3121c4aa3142992aeb4.jpg",
+                  "thumbnailUrl": "catalog/photos/f3121c4aa3142992aeb4.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4973",
+      "modelName": "Tiggo 7 Pro e+",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2024",
+          "yearFrom": 2020,
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/c01e6dfde605d29f5786.jpg",
+          "thumbnailUrl": "catalog/photos/c01e6dfde605d29f5786.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83893",
+                  "optionName": "1.5 l / 245 a.g.",
+                  "modelId": "4973",
+                  "modelName": "Tiggo 7 Pro e+",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c01e6dfde605d29f5786.jpg",
+                  "thumbnailUrl": "catalog/photos/c01e6dfde605d29f5786.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5242",
+      "modelName": "eQ7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/450ae06f0c2172643678.jpg",
+          "thumbnailUrl": "catalog/photos/450ae06f0c2172643678.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71244",
+                  "optionName": "53.87 kWh / 184 a.g.",
+                  "modelId": "5242",
+                  "modelName": "eQ7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/450ae06f0c2172643678.jpg",
+                  "thumbnailUrl": "catalog/photos/450ae06f0c2172643678.jpg"
+                },
+                {
+                  "id": "71245",
+                  "optionName": "67.12 kWh / 211 a.g.",
+                  "modelId": "5242",
+                  "modelName": "eQ7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 211,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/450ae06f0c2172643678.jpg",
+                  "thumbnailUrl": "catalog/photos/450ae06f0c2172643678.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6751",
+      "modelName": "Arrizo 5 GT",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/3ce1e4bd2a410b13ff8f.jpg",
+          "thumbnailUrl": "catalog/photos/3ce1e4bd2a410b13ff8f.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71173",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "6751",
+                  "modelName": "Arrizo 5 GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3ce1e4bd2a410b13ff8f.jpg",
+                  "thumbnailUrl": "catalog/photos/3ce1e4bd2a410b13ff8f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6755",
+      "modelName": "Arrizo 6 Pro",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/5f0872be0674ec0d82c7.jpg",
+          "thumbnailUrl": "catalog/photos/5f0872be0674ec0d82c7.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71183",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "6755",
+                  "modelName": "Arrizo 6 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5f0872be0674ec0d82c7.jpg",
+                  "thumbnailUrl": "catalog/photos/5f0872be0674ec0d82c7.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6761",
+      "modelName": "Big Ant",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (EQ5, S61)",
+          "yearsLabel": "2020 – 2022",
+          "yearFrom": 2020,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/f03ec2602a5cb5cbeea5.jpg",
+          "thumbnailUrl": "catalog/photos/f03ec2602a5cb5cbeea5.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "56744",
+                  "optionName": "70.1 kWh / 161 a.g.",
+                  "modelId": "6761",
+                  "modelName": "Big Ant",
+                  "generationId": "32",
+                  "generationName": "I (EQ5, S61)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 161,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f03ec2602a5cb5cbeea5.jpg",
+                  "thumbnailUrl": "catalog/photos/f03ec2602a5cb5cbeea5.jpg"
+                },
+                {
+                  "id": "59689",
+                  "optionName": "70.1 kWh / 178 a.g.",
+                  "modelId": "6761",
+                  "modelName": "Big Ant",
+                  "generationId": "32",
+                  "generationName": "I (EQ5, S61)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 178,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f03ec2602a5cb5cbeea5.jpg",
+                  "thumbnailUrl": "catalog/photos/f03ec2602a5cb5cbeea5.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6764",
+      "modelName": "Explore 06",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/1308fbb702e36ec0c157.jpg",
+          "thumbnailUrl": "catalog/photos/1308fbb702e36ec0c157.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71195",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "6764",
+                  "modelName": "Explore 06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1308fbb702e36ec0c157.jpg",
+                  "thumbnailUrl": "catalog/photos/1308fbb702e36ec0c157.jpg"
+                },
+                {
+                  "id": "71196",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "6764",
+                  "modelName": "Explore 06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1308fbb702e36ec0c157.jpg",
+                  "thumbnailUrl": "catalog/photos/1308fbb702e36ec0c157.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8038",
+      "modelName": "Fulwin T9",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e6d56faabe68e2266b38.jpg",
+          "thumbnailUrl": "catalog/photos/e6d56faabe68e2266b38.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "75040",
+                  "optionName": "1.5 l / 19.43 kWh / 360 a.g.",
+                  "modelId": "8038",
+                  "modelName": "Fulwin T9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 360,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e6d56faabe68e2266b38.jpg",
+                  "thumbnailUrl": "catalog/photos/e6d56faabe68e2266b38.jpg"
+                },
+                {
+                  "id": "83183",
+                  "optionName": "1.5 l / 34.46 kWh / 380 a.g.",
+                  "modelId": "8038",
+                  "modelName": "Fulwin T9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 380,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e6d56faabe68e2266b38.jpg",
+                  "thumbnailUrl": "catalog/photos/e6d56faabe68e2266b38.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8274",
+      "modelName": "Tiggo 8L",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/ff252f314de0c14dbe66.jpg",
+          "thumbnailUrl": "catalog/photos/ff252f314de0c14dbe66.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79644",
+                  "optionName": "2.0 l / 254 a.g.",
+                  "modelId": "8274",
+                  "modelName": "Tiggo 8L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 254,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ff252f314de0c14dbe66.jpg",
+                  "thumbnailUrl": "catalog/photos/ff252f314de0c14dbe66.jpg"
+                },
+                {
+                  "id": "79645",
+                  "optionName": "2.0 l / 254 a.g.",
+                  "modelId": "8274",
+                  "modelName": "Tiggo 8L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 254,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ff252f314de0c14dbe66.jpg",
+                  "thumbnailUrl": "catalog/photos/ff252f314de0c14dbe66.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8275",
+      "modelName": "Fulwin T10",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/4870630579684d3e2531.jpg",
+          "thumbnailUrl": "catalog/photos/4870630579684d3e2531.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79648",
+                  "optionName": "1.5 l / 34.5 kWh / 455 a.g.",
+                  "modelId": "8275",
+                  "modelName": "Fulwin T10",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 455,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4870630579684d3e2531.jpg",
+                  "thumbnailUrl": "catalog/photos/4870630579684d3e2531.jpg"
+                },
+                {
+                  "id": "79647",
+                  "optionName": "1.5 l / 34.5 kWh / 280 a.g.",
+                  "modelId": "8275",
+                  "modelName": "Fulwin T10",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 280,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4870630579684d3e2531.jpg",
+                  "thumbnailUrl": "catalog/photos/4870630579684d3e2531.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8277",
+      "modelName": "Fulwin T6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e78952c3875084109988.jpg",
+          "thumbnailUrl": "catalog/photos/e78952c3875084109988.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79649",
+                  "optionName": "1.5 l / 18.32 kWh / 265 a.g.",
+                  "modelId": "8277",
+                  "modelName": "Fulwin T6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 265,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e78952c3875084109988.jpg",
+                  "thumbnailUrl": "catalog/photos/e78952c3875084109988.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8772",
+      "modelName": "Fulwin A9",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/372a046a310144532a82.jpg",
+          "thumbnailUrl": "catalog/photos/372a046a310144532a82.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81287",
+                  "optionName": "1.5 l / 33.68 kWh / 360 a.g.",
+                  "modelId": "8772",
+                  "modelName": "Fulwin A9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 360,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/372a046a310144532a82.jpg",
+                  "thumbnailUrl": "catalog/photos/372a046a310144532a82.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8773",
+      "modelName": "Fulwin T8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/75ec00278854233c1a71.jpg",
+          "thumbnailUrl": "catalog/photos/75ec00278854233c1a71.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81288",
+                  "optionName": "1.5 l / 18.67 kWh / 306 a.g.",
+                  "modelId": "8773",
+                  "modelName": "Fulwin T8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 306,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/75ec00278854233c1a71.jpg",
+                  "thumbnailUrl": "catalog/photos/75ec00278854233c1a71.jpg"
+                },
+                {
+                  "id": "81289",
+                  "optionName": "1.5 l / 18.67 kWh / 360 a.g.",
+                  "modelId": "8773",
+                  "modelName": "Fulwin T8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 360,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/75ec00278854233c1a71.jpg",
+                  "thumbnailUrl": "catalog/photos/75ec00278854233c1a71.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9010",
+      "modelName": "FX",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/47100de8bafe1870cad7.jpg",
+          "thumbnailUrl": "catalog/photos/47100de8bafe1870cad7.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82837",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "9010",
+                  "modelName": "FX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/47100de8bafe1870cad7.jpg",
+                  "thumbnailUrl": "catalog/photos/47100de8bafe1870cad7.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9086",
+      "modelName": "Fulwin X3",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/00174a5390ba9f4505da.jpg",
+          "thumbnailUrl": "catalog/photos/00174a5390ba9f4505da.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83188",
+                  "optionName": "68.36 kWh / 347 a.g.",
+                  "modelId": "9086",
+                  "modelName": "Fulwin X3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 347,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/00174a5390ba9f4505da.jpg",
+                  "thumbnailUrl": "catalog/photos/00174a5390ba9f4505da.jpg"
+                },
+                {
+                  "id": "83187",
+                  "optionName": "50.79 kWh / 252 a.g.",
+                  "modelId": "9086",
+                  "modelName": "Fulwin X3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 252,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/00174a5390ba9f4505da.jpg",
+                  "thumbnailUrl": "catalog/photos/00174a5390ba9f4505da.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

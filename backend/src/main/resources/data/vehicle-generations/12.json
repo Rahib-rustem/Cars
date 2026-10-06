@@ -19334,6 +19334,309 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4572",
+      "modelName": "e:NS1",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/51ffd57363e72c6267c3.jpg",
+          "thumbnailUrl": "catalog/photos/51ffd57363e72c6267c3.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "70694",
+                  "optionName": "53.6 kWh / 180 a.g.",
+                  "modelId": "4572",
+                  "modelName": "e:NS1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/51ffd57363e72c6267c3.jpg",
+                  "thumbnailUrl": "catalog/photos/51ffd57363e72c6267c3.jpg"
+                },
+                {
+                  "id": "70695",
+                  "optionName": "68.8 kWh / 204 a.g.",
+                  "modelId": "4572",
+                  "modelName": "e:NS1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/51ffd57363e72c6267c3.jpg",
+                  "thumbnailUrl": "catalog/photos/51ffd57363e72c6267c3.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4647",
+      "modelName": "e:NP1",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/fe86f6611dfb45bfb5d8.jpg",
+          "thumbnailUrl": "catalog/photos/fe86f6611dfb45bfb5d8.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72239",
+                  "optionName": "53.6 kWh / 182 a.g.",
+                  "modelId": "4647",
+                  "modelName": "e:NP1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 182,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe86f6611dfb45bfb5d8.jpg",
+                  "thumbnailUrl": "catalog/photos/fe86f6611dfb45bfb5d8.jpg"
+                },
+                {
+                  "id": "72240",
+                  "optionName": "68.8 kWh / 204 a.g.",
+                  "modelId": "4647",
+                  "modelName": "e:NP1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe86f6611dfb45bfb5d8.jpg",
+                  "thumbnailUrl": "catalog/photos/fe86f6611dfb45bfb5d8.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4787",
+      "modelName": "S7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/a51f828581c379e6b51f.jpg",
+          "thumbnailUrl": "catalog/photos/a51f828581c379e6b51f.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79771",
+                  "optionName": "89.8 kWh / 476 a.g.",
+                  "modelId": "4787",
+                  "modelName": "S7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 476,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a51f828581c379e6b51f.jpg",
+                  "thumbnailUrl": "catalog/photos/a51f828581c379e6b51f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9156",
+      "modelName": "Prologue",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg",
+          "thumbnailUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83489",
+                  "optionName": "85.0 kWh / 212 a.g.",
+                  "modelId": "9156",
+                  "modelName": "Prologue",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 212,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg",
+                  "thumbnailUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg"
+                },
+                {
+                  "id": "83490",
+                  "optionName": "85.0 kWh / 220 a.g.",
+                  "modelId": "9156",
+                  "modelName": "Prologue",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 220,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg",
+                  "thumbnailUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg"
+                },
+                {
+                  "id": "83491",
+                  "optionName": "85.0 kWh / 288 a.g.",
+                  "modelId": "9156",
+                  "modelName": "Prologue",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 288,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg",
+                  "thumbnailUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg"
+                },
+                {
+                  "id": "83492",
+                  "optionName": "85.0 kWh / 300 a.g.",
+                  "modelId": "9156",
+                  "modelName": "Prologue",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 300,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg",
+                  "thumbnailUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

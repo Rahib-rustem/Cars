@@ -3838,6 +3838,263 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "1229",
+      "modelName": "21013",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1970 – 1989",
+          "yearFrom": 1970,
+          "yearTo": 1989,
+          "photoUrl": "catalog/photos/f34eb6dc460067213b5b.jpg",
+          "thumbnailUrl": "catalog/photos/f34eb6dc460067213b5b.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81484",
+                  "optionName": "1.2 l / 59 a.g.",
+                  "modelId": "1229",
+                  "modelName": "21013",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 59,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f34eb6dc460067213b5b.jpg",
+                  "thumbnailUrl": "catalog/photos/f34eb6dc460067213b5b.jpg"
+                },
+                {
+                  "id": "81485",
+                  "optionName": "1.2 l / 64 a.g.",
+                  "modelId": "1229",
+                  "modelName": "21013",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 64,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f34eb6dc460067213b5b.jpg",
+                  "thumbnailUrl": "catalog/photos/f34eb6dc460067213b5b.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5653",
+      "modelName": "2112-90 Tarzan-2",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1999 – 2006",
+          "yearFrom": 1999,
+          "yearTo": 2006,
+          "photoUrl": "catalog/photos/9563653b6c3bb502c2a4.jpg",
+          "thumbnailUrl": "catalog/photos/9563653b6c3bb502c2a4.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "1278",
+                  "optionName": "1.7 l / 83 a.g.",
+                  "modelId": "5653",
+                  "modelName": "2112-90 Tarzan-2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 83,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9563653b6c3bb502c2a4.jpg",
+                  "thumbnailUrl": "catalog/photos/9563653b6c3bb502c2a4.jpg"
+                },
+                {
+                  "id": "25258",
+                  "optionName": "1.8 l / 84 a.g.",
+                  "modelId": "5653",
+                  "modelName": "2112-90 Tarzan-2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 84,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9563653b6c3bb502c2a4.jpg",
+                  "thumbnailUrl": "catalog/photos/9563653b6c3bb502c2a4.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "633",
+      "modelName": "21011",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1970 – 1989",
+          "yearFrom": 1970,
+          "yearTo": 1989,
+          "photoUrl": "catalog/photos/f34eb6dc460067213b5b.jpg",
+          "thumbnailUrl": "catalog/photos/f34eb6dc460067213b5b.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81482",
+                  "optionName": "1.3 l / 64 a.g.",
+                  "modelId": "633",
+                  "modelName": "21011",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 64,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f34eb6dc460067213b5b.jpg",
+                  "thumbnailUrl": "catalog/photos/f34eb6dc460067213b5b.jpg"
+                },
+                {
+                  "id": "81483",
+                  "optionName": "1.3 l / 69 a.g.",
+                  "modelId": "633",
+                  "modelName": "21011",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 69,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f34eb6dc460067213b5b.jpg",
+                  "thumbnailUrl": "catalog/photos/f34eb6dc460067213b5b.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8172",
+      "modelName": "Aura",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/bbd99a905adac7eb3dac.jpg",
+          "thumbnailUrl": "catalog/photos/bbd99a905adac7eb3dac.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "78576",
+                  "optionName": "1.8 l / 122 a.g.",
+                  "modelId": "8172",
+                  "modelName": "Aura",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 122,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bbd99a905adac7eb3dac.jpg",
+                  "thumbnailUrl": "catalog/photos/bbd99a905adac7eb3dac.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

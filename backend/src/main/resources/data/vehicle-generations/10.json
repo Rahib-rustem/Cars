@@ -6423,6 +6423,146 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "1399",
+      "modelName": "Vision",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1993 – 1997",
+          "yearFrom": 1993,
+          "yearTo": 1997,
+          "photoUrl": "catalog/photos/a4892680201cc4d30e42.jpg",
+          "thumbnailUrl": "catalog/photos/a4892680201cc4d30e42.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "62644",
+                  "optionName": "3.5 l / 211 a.g.",
+                  "modelId": "1399",
+                  "modelName": "Vision",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 211,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a4892680201cc4d30e42.jpg",
+                  "thumbnailUrl": "catalog/photos/a4892680201cc4d30e42.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5860",
+      "modelName": "Cirrus",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1994 – 2000",
+          "yearFrom": 1994,
+          "yearTo": 2000,
+          "photoUrl": "catalog/photos/ed7b4672c8e707edcd11.jpg",
+          "thumbnailUrl": "catalog/photos/ed7b4672c8e707edcd11.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "62382",
+                  "optionName": "2.0 l / 132 a.g.",
+                  "modelId": "5860",
+                  "modelName": "Cirrus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 132,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ed7b4672c8e707edcd11.jpg",
+                  "thumbnailUrl": "catalog/photos/ed7b4672c8e707edcd11.jpg"
+                },
+                {
+                  "id": "62383",
+                  "optionName": "2.4 l / 152 a.g.",
+                  "modelId": "5860",
+                  "modelName": "Cirrus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 152,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ed7b4672c8e707edcd11.jpg",
+                  "thumbnailUrl": "catalog/photos/ed7b4672c8e707edcd11.jpg"
+                },
+                {
+                  "id": "62384",
+                  "optionName": "2.5 l / 164 a.g.",
+                  "modelId": "5860",
+                  "modelName": "Cirrus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 164,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ed7b4672c8e707edcd11.jpg",
+                  "thumbnailUrl": "catalog/photos/ed7b4672c8e707edcd11.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

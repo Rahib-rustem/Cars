@@ -370,9 +370,10 @@
       "makeId": "1",
       "makeName": "Hyundai",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Default modifications only (--skip-discovery); fuel/trans variants not expanded.",
       "modelCount": 81,
-      "updatedAt": "2026-07-13T12:32:34.385376+00:00"
+      "updatedAt": "2026-10-06T07:02:54.538230+00:00",
+      "modificationCount": 291
     },
     "2": {
       "makeId": "2",
@@ -426,9 +427,10 @@
       "makeId": "8",
       "makeName": "Kia",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Default modifications only (--skip-discovery); fuel/trans variants not expanded.",
       "modelCount": 70,
-      "updatedAt": "2026-07-14T10:13:59.109229+00:00"
+      "updatedAt": "2026-10-06T07:10:49.238393+00:00",
+      "modificationCount": 255
     },
     "9": {
       "makeId": "9",
@@ -545,10 +547,11 @@
     "23": {
       "makeId": "23",
       "makeName": "Toyota",
-      "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "status": "in_progress",
+      "note": "Fetch started.",
       "modelCount": 199,
-      "updatedAt": "2026-07-14T07:34:46.329819+00:00"
+      "updatedAt": "2026-10-06T07:15:41.282065+00:00",
+      "modificationCount": 908
     },
     "24": {
       "makeId": "24",
@@ -3280,26 +3283,19 @@
     }
   },
   "summary": {
-    "ok": 358,
-    "empty_on_source": 6,
+    "ok": 357,
+    "empty_on_turbo": 0,
     "skipped_rate_limit": 0,
     "failed": 0,
-    "in_progress": 0,
+    "in_progress": 1,
     "completedMakeIds": 364,
     "remaining": 0,
     "remainingMakeIds": [],
     "remainingMakeIdsTruncated": 0,
     "failedMakeIds": [],
     "rateLimitedMakeIds": [],
-    "emptyMakeIds": [
-      "578",
-      "632",
-      "858",
-      "861",
-      "869",
-      "884"
-    ]
+    "emptyMakeIds": []
   },
-  "updatedAt": "2026-07-20T10:43:46.173609+00:00",
-  "note": "Per-make status in makes{}. skipped_rate_limit / empty_on_source / ok are in completedMakeIds (resume skips). failed stays out of completedMakeIds so --resume retries. Re-run rate-limited with --force-refetch --make-id <id>."
+  "updatedAt": "2026-10-06T07:15:41.284000+00:00",
+  "note": "Per-make status in makes{}. skipped_rate_limit / empty_on_turbo / ok are in completedMakeIds (resume skips). failed stays out of completedMakeIds so --resume retries. Re-run rate-limited with --force-refetch --make-id <id>."
 }

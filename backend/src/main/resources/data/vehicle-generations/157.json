@@ -101,6 +101,99 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "1792",
+      "modelName": "SR-V X3",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2003 – 2006",
+          "yearFrom": 2003,
+          "yearTo": 2006,
+          "photoUrl": "catalog/photos/c09b7f241d5d77f075dc.jpg",
+          "thumbnailUrl": "catalog/photos/c09b7f241d5d77f075dc.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "56706",
+                  "optionName": "2.8 l / 157 a.g.",
+                  "modelId": "1792",
+                  "modelName": "SR-V X3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 157,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c09b7f241d5d77f075dc.jpg",
+                  "thumbnailUrl": "catalog/photos/c09b7f241d5d77f075dc.jpg"
+                },
+                {
+                  "id": "56988",
+                  "optionName": "2.2 l / 105 a.g.",
+                  "modelId": "1792",
+                  "modelName": "SR-V X3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 105,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c09b7f241d5d77f075dc.jpg",
+                  "thumbnailUrl": "catalog/photos/c09b7f241d5d77f075dc.jpg"
+                },
+                {
+                  "id": "56705",
+                  "optionName": "2.2 l / 105 a.g.",
+                  "modelId": "1792",
+                  "modelName": "SR-V X3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 105,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c09b7f241d5d77f075dc.jpg",
+                  "thumbnailUrl": "catalog/photos/c09b7f241d5d77f075dc.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

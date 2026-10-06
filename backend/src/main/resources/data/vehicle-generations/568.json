@@ -1025,6 +1025,216 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7682",
+      "modelName": "MIFA 6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/53928ff2520894e02d17.jpg",
+          "thumbnailUrl": "catalog/photos/53928ff2520894e02d17.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72777",
+                  "optionName": "1.3 l / 13.0 kWh / 245 a.g.",
+                  "modelId": "7682",
+                  "modelName": "MIFA 6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/53928ff2520894e02d17.jpg",
+                  "thumbnailUrl": "catalog/photos/53928ff2520894e02d17.jpg"
+                },
+                {
+                  "id": "72778",
+                  "optionName": "70.0 kWh / 177 a.g.",
+                  "modelId": "7682",
+                  "modelName": "MIFA 6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/53928ff2520894e02d17.jpg",
+                  "thumbnailUrl": "catalog/photos/53928ff2520894e02d17.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7683",
+      "modelName": "MIFA 9",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/035b0e42fb9c797cc50b.jpg",
+          "thumbnailUrl": "catalog/photos/035b0e42fb9c797cc50b.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72779",
+                  "optionName": "90.0 kWh / 245 a.g.",
+                  "modelId": "7683",
+                  "modelName": "MIFA 9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 245,
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/035b0e42fb9c797cc50b.jpg",
+                  "thumbnailUrl": "catalog/photos/035b0e42fb9c797cc50b.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7685",
+      "modelName": "V70",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/0f58fa3b5153924cc646.jpg",
+          "thumbnailUrl": "catalog/photos/0f58fa3b5153924cc646.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72781",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "7685",
+                  "modelName": "V70",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150,
+                  "seats": 3,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0f58fa3b5153924cc646.jpg",
+                  "thumbnailUrl": "catalog/photos/0f58fa3b5153924cc646.jpg"
+                },
+                {
+                  "id": "72783",
+                  "optionName": "2.0 l / 125 a.g.",
+                  "modelId": "7685",
+                  "modelName": "V70",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 125,
+                  "seats": 3,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0f58fa3b5153924cc646.jpg",
+                  "thumbnailUrl": "catalog/photos/0f58fa3b5153924cc646.jpg"
+                },
+                {
+                  "id": "72782",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "7685",
+                  "modelName": "V70",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0f58fa3b5153924cc646.jpg",
+                  "thumbnailUrl": "catalog/photos/0f58fa3b5153924cc646.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
