@@ -293,6 +293,122 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7337",
+      "modelName": "Saladin",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2006 – 2008",
+          "yearFrom": 2006,
+          "yearTo": 2008,
+          "photoUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg",
+          "thumbnailUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "63771",
+                  "optionName": "2.4 l / 150 a.g.",
+                  "modelId": "7337",
+                  "modelName": "Saladin",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg",
+                  "thumbnailUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg"
+                },
+                {
+                  "id": "63773",
+                  "optionName": "3.0 l / 160 a.g.",
+                  "modelId": "7337",
+                  "modelName": "Saladin",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 160,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg",
+                  "thumbnailUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg"
+                },
+                {
+                  "id": "63774",
+                  "optionName": "3.3 l / 170 a.g.",
+                  "modelId": "7337",
+                  "modelName": "Saladin",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.3,
+                  "engineVolumeCc": 3300,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg",
+                  "thumbnailUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg"
+                },
+                {
+                  "id": "63772",
+                  "optionName": "2.4 l / 150 a.g.",
+                  "modelId": "7337",
+                  "modelName": "Saladin",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg",
+                  "thumbnailUrl": "catalog/photos/0d74271c7eceee01ac5d.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

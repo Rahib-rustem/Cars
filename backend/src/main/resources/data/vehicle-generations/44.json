@@ -2060,6 +2060,451 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "3047",
+      "modelName": "Levante S",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2020",
+          "yearFrom": 2016,
+          "yearTo": 2020,
+          "photoUrl": "catalog/photos/9285587e22ee543ce869.jpg",
+          "thumbnailUrl": "catalog/photos/9285587e22ee543ce869.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "27140",
+                  "optionName": "3.0 l / 430 a.g.",
+                  "modelId": "3047",
+                  "modelName": "Levante S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 430,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9285587e22ee543ce869.jpg",
+                  "thumbnailUrl": "catalog/photos/9285587e22ee543ce869.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3159",
+      "modelName": "GranSport",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2002 – 2007",
+          "yearFrom": 2002,
+          "yearTo": 2007,
+          "photoUrl": "catalog/photos/eaf856ece601243cf44c.jpg",
+          "thumbnailUrl": "catalog/photos/eaf856ece601243cf44c.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "1133",
+                  "optionName": "4.2 l / 400 a.g.",
+                  "modelId": "3159",
+                  "modelName": "GranSport",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.2,
+                  "engineVolumeCc": 4200,
+                  "powerHp": 400,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/eaf856ece601243cf44c.jpg",
+                  "thumbnailUrl": "catalog/photos/eaf856ece601243cf44c.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3442",
+      "modelName": "GranTurismo S",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2007 – 2019",
+          "yearFrom": 2007,
+          "yearTo": 2019,
+          "photoUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg",
+          "thumbnailUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "1134",
+                  "optionName": "4.7 l / 450 a.g.",
+                  "modelId": "3442",
+                  "modelName": "GranTurismo S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4700,
+                  "powerHp": 450,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg",
+                  "thumbnailUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg"
+                },
+                {
+                  "id": "27099",
+                  "optionName": "4.7 l / 440 a.g.",
+                  "modelId": "3442",
+                  "modelName": "GranTurismo S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4700,
+                  "powerHp": 440,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg",
+                  "thumbnailUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg"
+                },
+                {
+                  "id": "27126",
+                  "optionName": "4.7 l / 450 a.g.",
+                  "modelId": "3442",
+                  "modelName": "GranTurismo S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4700,
+                  "powerHp": 450,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg",
+                  "thumbnailUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg"
+                },
+                {
+                  "id": "27129",
+                  "optionName": "4.7 l / 460 a.g.",
+                  "modelId": "3442",
+                  "modelName": "GranTurismo S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4700,
+                  "powerHp": 460,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg",
+                  "thumbnailUrl": "catalog/photos/13cb5e8d3b70faf3a428.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8803",
+      "modelName": "Grecale Modena",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+          "thumbnailUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79843",
+                  "optionName": "2.0 l / 330 a.g.",
+                  "modelId": "8803",
+                  "modelName": "Grecale Modena",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 330,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+                  "thumbnailUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8804",
+      "modelName": "Grecale Trofeo",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+          "thumbnailUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79844",
+                  "optionName": "3.0 l / 530 a.g.",
+                  "modelId": "8804",
+                  "modelName": "Grecale Trofeo",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 530,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+                  "thumbnailUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8805",
+      "modelName": "Grecale Folgore",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+          "thumbnailUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79845",
+                  "optionName": "105.0 kWh / 558 a.g.",
+                  "modelId": "8805",
+                  "modelName": "Grecale Folgore",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 558,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+                  "thumbnailUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8831",
+      "modelName": "Grecale 300",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+          "thumbnailUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81531",
+                  "optionName": "2.0 l / 300 a.g.",
+                  "modelId": "8831",
+                  "modelName": "Grecale 300",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 300,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg",
+                  "thumbnailUrl": "catalog/photos/2ee68aeb03f3ac365e52.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9185",
+      "modelName": "Quattroporte Sport GT S",
+      "generations": [
+        {
+          "id": "234",
+          "name": "V Restaylinq",
+          "yearsLabel": "2008 – 2012",
+          "yearFrom": 2008,
+          "yearTo": 2012,
+          "photoUrl": "catalog/photos/b89a3b717cb8cb9764a5.jpg",
+          "thumbnailUrl": "catalog/photos/b89a3b717cb8cb9764a5.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "31387",
+                  "optionName": "4.7 l / 440 a.g.",
+                  "modelId": "9185",
+                  "modelName": "Quattroporte Sport GT S",
+                  "generationId": "234",
+                  "generationName": "V Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4700,
+                  "powerHp": 440,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b89a3b717cb8cb9764a5.jpg",
+                  "thumbnailUrl": "catalog/photos/b89a3b717cb8cb9764a5.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

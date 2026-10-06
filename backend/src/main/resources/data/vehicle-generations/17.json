@@ -10902,6 +10902,240 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "6024",
+      "modelName": "10",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1962 – 1973",
+          "yearFrom": 1962,
+          "yearTo": 1973,
+          "photoUrl": "catalog/photos/a637a9919ac942fe7cfd.jpg",
+          "thumbnailUrl": "catalog/photos/a637a9919ac942fe7cfd.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "43915",
+                  "optionName": "1.1 l / 43 a.g.",
+                  "modelId": "6024",
+                  "modelName": "10",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.1,
+                  "engineVolumeCc": 1100,
+                  "powerHp": 43,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a637a9919ac942fe7cfd.jpg",
+                  "thumbnailUrl": "catalog/photos/a637a9919ac942fe7cfd.jpg"
+                },
+                {
+                  "id": "53512",
+                  "optionName": "1.3 l / 48 a.g.",
+                  "modelId": "6024",
+                  "modelName": "10",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 48,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a637a9919ac942fe7cfd.jpg",
+                  "thumbnailUrl": "catalog/photos/a637a9919ac942fe7cfd.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6029",
+      "modelName": "17",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1972 – 1980",
+          "yearFrom": 1972,
+          "yearTo": 1980,
+          "photoUrl": "catalog/photos/7a796539b4038bc0f1cc.jpg",
+          "thumbnailUrl": "catalog/photos/7a796539b4038bc0f1cc.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "26046",
+                  "optionName": "1.6 l / 90 a.g.",
+                  "modelId": "6029",
+                  "modelName": "17",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 90,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7a796539b4038bc0f1cc.jpg",
+                  "thumbnailUrl": "catalog/photos/7a796539b4038bc0f1cc.jpg"
+                },
+                {
+                  "id": "26436",
+                  "optionName": "1.7 l / 109 a.g.",
+                  "modelId": "6029",
+                  "modelName": "17",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 109,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7a796539b4038bc0f1cc.jpg",
+                  "thumbnailUrl": "catalog/photos/7a796539b4038bc0f1cc.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6040",
+      "modelName": "City K-ZE",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2026",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/85715028ca759c71ef0b.jpg",
+          "thumbnailUrl": "catalog/photos/85715028ca759c71ef0b.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "70743",
+                  "optionName": "26.8 kWh / 45 a.g.",
+                  "modelId": "6040",
+                  "modelName": "City K-ZE",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 45,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/85715028ca759c71ef0b.jpg",
+                  "thumbnailUrl": "catalog/photos/85715028ca759c71ef0b.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8094",
+      "modelName": "Symbioz",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/44a6d5b5fa57aad24465.jpg",
+          "thumbnailUrl": "catalog/photos/44a6d5b5fa57aad24465.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "75933",
+                  "optionName": "1.6 l / 1.2 kWh / 145 a.g.",
+                  "modelId": "8094",
+                  "modelName": "Symbioz",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 145,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44a6d5b5fa57aad24465.jpg",
+                  "thumbnailUrl": "catalog/photos/44a6d5b5fa57aad24465.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

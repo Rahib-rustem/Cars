@@ -1327,6 +1327,100 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "2126",
+      "modelName": "Besturn B90",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2012 – 2017",
+          "yearFrom": 2012,
+          "yearTo": 2017,
+          "photoUrl": "catalog/photos/dbd55524879803512707.jpg",
+          "thumbnailUrl": "catalog/photos/dbd55524879803512707.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80650",
+                  "optionName": "1.8 l / 186 a.g.",
+                  "modelId": "2126",
+                  "modelName": "Besturn B90",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 186,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/dbd55524879803512707.jpg",
+                  "thumbnailUrl": "catalog/photos/dbd55524879803512707.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6962",
+      "modelName": "Besturn X40 EV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2023",
+          "yearFrom": 2016,
+          "yearTo": 2023,
+          "photoUrl": "catalog/photos/b739eddaea11f887a988.jpg",
+          "thumbnailUrl": "catalog/photos/b739eddaea11f887a988.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71596",
+                  "optionName": "52.5 kWh / 188 a.g.",
+                  "modelId": "6962",
+                  "modelName": "Besturn X40 EV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 188,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b739eddaea11f887a988.jpg",
+                  "thumbnailUrl": "catalog/photos/b739eddaea11f887a988.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

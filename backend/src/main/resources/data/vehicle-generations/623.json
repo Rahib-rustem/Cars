@@ -149,6 +149,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7896",
+      "modelName": "V-Online DD-i",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/c575542d89fe1b5a5066.jpg",
+          "thumbnailUrl": "catalog/photos/c575542d89fe1b5a5066.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74292",
+                  "optionName": "1.5 l / 10.3 kWh / 204 a.g.",
+                  "modelId": "7896",
+                  "modelName": "V-Online DD-i",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c575542d89fe1b5a5066.jpg",
+                  "thumbnailUrl": "catalog/photos/c575542d89fe1b5a5066.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

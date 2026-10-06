@@ -53,6 +53,169 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7447",
+      "modelName": "2160",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1990 – 1999",
+          "yearFrom": 1990,
+          "yearTo": 1999,
+          "photoUrl": "catalog/photos/f1d78cb3e0326d665f4c.jpg",
+          "thumbnailUrl": "catalog/photos/f1d78cb3e0326d665f4c.jpg",
+          "categories": [
+            {
+              "id": "68",
+              "name": "Offroader / SUV, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "57112",
+                  "optionName": "1.5 l / 72 a.g.",
+                  "modelId": "7447",
+                  "modelName": "2160",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "68",
+                  "categoryName": "Offroader / SUV, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 72,
+                  "seats": 3,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f1d78cb3e0326d665f4c.jpg",
+                  "thumbnailUrl": "catalog/photos/f1d78cb3e0326d665f4c.jpg"
+                },
+                {
+                  "id": "57093",
+                  "optionName": "1.7 l / 85 a.g.",
+                  "modelId": "7447",
+                  "modelName": "2160",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "68",
+                  "categoryName": "Offroader / SUV, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 85,
+                  "seats": 3,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f1d78cb3e0326d665f4c.jpg",
+                  "thumbnailUrl": "catalog/photos/f1d78cb3e0326d665f4c.jpg"
+                },
+                {
+                  "id": "30944",
+                  "optionName": "1.6 l / 75 a.g.",
+                  "modelId": "7447",
+                  "modelName": "2160",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "68",
+                  "categoryName": "Offroader / SUV, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 75,
+                  "seats": 3,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f1d78cb3e0326d665f4c.jpg",
+                  "thumbnailUrl": "catalog/photos/f1d78cb3e0326d665f4c.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7449",
+      "modelName": "3101",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1990 – 1999",
+          "yearFrom": 1990,
+          "yearTo": 1999,
+          "photoUrl": "catalog/photos/2eb0a00481173edc2a99.jpg",
+          "thumbnailUrl": "catalog/photos/2eb0a00481173edc2a99.jpg",
+          "categories": [
+            {
+              "id": "68",
+              "name": "Offroader / SUV, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "65449",
+                  "optionName": "1.8 l / 87 a.g.",
+                  "modelId": "7449",
+                  "modelName": "3101",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "68",
+                  "categoryName": "Offroader / SUV, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 87,
+                  "seats": 3,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2eb0a00481173edc2a99.jpg",
+                  "thumbnailUrl": "catalog/photos/2eb0a00481173edc2a99.jpg"
+                },
+                {
+                  "id": "65450",
+                  "optionName": "2.0 l / 115 a.g.",
+                  "modelId": "7449",
+                  "modelName": "3101",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "68",
+                  "categoryName": "Offroader / SUV, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 115,
+                  "seats": 3,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2eb0a00481173edc2a99.jpg",
+                  "thumbnailUrl": "catalog/photos/2eb0a00481173edc2a99.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

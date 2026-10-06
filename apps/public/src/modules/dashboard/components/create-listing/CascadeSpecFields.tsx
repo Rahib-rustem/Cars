@@ -1,7 +1,7 @@
 'use client';
 
 import type { FuelType, Transmission, VehicleMeta, VehicleModelProfile } from '@cars/types';
-import { Button, cn } from '@/design-system';
+import { Button, cn, Input } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { ChipPicker } from './ChipPicker';
 import { ExtrasPicker } from './ExtrasPicker';
@@ -124,6 +124,21 @@ export function CascadeSpecFields({ form, profile, meta, errors, onChange }: Pro
             }}
           />
         </div>
+      )}
+
+      {/* A handful of catalog modifications (mostly rare/exotic makes) don't carry a doors
+          value — istifadəçi: "hazır data gəlmirsə manual input göstəririk" — only shows when
+          the catalog genuinely left it blank, same fix as the create-listing form's. */}
+      {form.modificationId && !form.doors.trim() && (
+        <Input
+          label={t('car.doors')}
+          type="number"
+          placeholder={t('listing.placeholder.doors')}
+          min={2}
+          max={6}
+          value={form.doors}
+          onChange={(e) => onChange({ doors: e.target.value })}
+        />
       )}
 
       <div className="space-y-2">

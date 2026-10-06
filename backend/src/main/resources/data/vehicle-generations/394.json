@@ -53,6 +53,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4356",
+      "modelName": "Club 11 RL",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1981 – 1991",
+          "yearFrom": 1981,
+          "yearTo": 1991,
+          "photoUrl": "catalog/photos/c352789ffd6414f387c5.jpg",
+          "thumbnailUrl": "catalog/photos/c352789ffd6414f387c5.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80720",
+                  "optionName": "1.1 l / 57 a.g.",
+                  "modelId": "4356",
+                  "modelName": "Club 11 RL",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.1,
+                  "engineVolumeCc": 1100,
+                  "powerHp": 57,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c352789ffd6414f387c5.jpg",
+                  "thumbnailUrl": "catalog/photos/c352789ffd6414f387c5.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -485,6 +485,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7738",
+      "modelName": "COS1 GT",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2020",
+          "yearFrom": 2019,
+          "yearTo": 2020,
+          "photoUrl": "catalog/photos/816decbba81d157645c6.jpg",
+          "thumbnailUrl": "catalog/photos/816decbba81d157645c6.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "73222",
+                  "optionName": "2.0 l / 230 a.g.",
+                  "modelId": "7738",
+                  "modelName": "COS1 GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 230,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/816decbba81d157645c6.jpg",
+                  "thumbnailUrl": "catalog/photos/816decbba81d157645c6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

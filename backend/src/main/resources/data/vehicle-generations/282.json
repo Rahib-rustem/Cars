@@ -149,6 +149,76 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7342",
+      "modelName": "LD",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2018 – 2026",
+          "yearFrom": 2018,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/163a409d78df836d184f.jpg",
+          "thumbnailUrl": "catalog/photos/163a409d78df836d184f.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "24890",
+                  "optionName": "1.6 l / 150 a.g.",
+                  "modelId": "7342",
+                  "modelName": "LD",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/163a409d78df836d184f.jpg",
+                  "thumbnailUrl": "catalog/photos/163a409d78df836d184f.jpg"
+                },
+                {
+                  "id": "80951",
+                  "optionName": "1.7 l / 113 a.g.",
+                  "modelId": "7342",
+                  "modelName": "LD",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 113,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/163a409d78df836d184f.jpg",
+                  "thumbnailUrl": "catalog/photos/163a409d78df836d184f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

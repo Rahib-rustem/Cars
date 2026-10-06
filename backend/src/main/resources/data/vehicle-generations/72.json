@@ -4477,6 +4477,1606 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "2254",
+      "modelName": "Emgrand EC8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2012 – 2015",
+          "yearFrom": 2012,
+          "yearTo": 2015,
+          "photoUrl": "catalog/photos/7724b32141cbea98f89a.jpg",
+          "thumbnailUrl": "catalog/photos/7724b32141cbea98f89a.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "28707",
+                  "optionName": "2.0 l / 136 a.g.",
+                  "modelId": "2254",
+                  "modelName": "Emgrand EC8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7724b32141cbea98f89a.jpg",
+                  "thumbnailUrl": "catalog/photos/7724b32141cbea98f89a.jpg"
+                },
+                {
+                  "id": "20625",
+                  "optionName": "2.4 l / 156 a.g.",
+                  "modelId": "2254",
+                  "modelName": "Emgrand EC8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 156,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7724b32141cbea98f89a.jpg",
+                  "thumbnailUrl": "catalog/photos/7724b32141cbea98f89a.jpg"
+                },
+                {
+                  "id": "28706",
+                  "optionName": "2.0 l / 136 a.g.",
+                  "modelId": "2254",
+                  "modelName": "Emgrand EC8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7724b32141cbea98f89a.jpg",
+                  "thumbnailUrl": "catalog/photos/7724b32141cbea98f89a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "2257",
+      "modelName": "GC 5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2016",
+          "yearFrom": 2014,
+          "yearTo": 2016,
+          "photoUrl": "catalog/photos/838fcdc4facddedc30e0.jpg",
+          "thumbnailUrl": "catalog/photos/838fcdc4facddedc30e0.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80628",
+                  "optionName": "1.5 l / 98 a.g.",
+                  "modelId": "2257",
+                  "modelName": "GC 5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 98,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/838fcdc4facddedc30e0.jpg",
+                  "thumbnailUrl": "catalog/photos/838fcdc4facddedc30e0.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3129",
+      "modelName": "LC Cross/GX2",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2008 – 2016",
+          "yearFrom": 2008,
+          "yearTo": 2016,
+          "photoUrl": "catalog/photos/b58513eda9e651159dea.jpg",
+          "thumbnailUrl": "catalog/photos/b58513eda9e651159dea.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "15803",
+                  "optionName": "1.5 l / 94 a.g.",
+                  "modelId": "3129",
+                  "modelName": "LC Cross/GX2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 94,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b58513eda9e651159dea.jpg",
+                  "thumbnailUrl": "catalog/photos/b58513eda9e651159dea.jpg"
+                },
+                {
+                  "id": "15801",
+                  "optionName": "1.3 l / 84 a.g.",
+                  "modelId": "3129",
+                  "modelName": "LC Cross/GX2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 84,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b58513eda9e651159dea.jpg",
+                  "thumbnailUrl": "catalog/photos/b58513eda9e651159dea.jpg"
+                },
+                {
+                  "id": "15802",
+                  "optionName": "1.5 l / 94 a.g.",
+                  "modelId": "3129",
+                  "modelName": "LC Cross/GX2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 94,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b58513eda9e651159dea.jpg",
+                  "thumbnailUrl": "catalog/photos/b58513eda9e651159dea.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3894",
+      "modelName": "Bo Rui GE",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2018 – 2020",
+          "yearFrom": 2018,
+          "yearTo": 2020,
+          "photoUrl": "catalog/photos/21f275e4ae86103242d8.jpg",
+          "thumbnailUrl": "catalog/photos/21f275e4ae86103242d8.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71907",
+                  "optionName": "1.5 l / 11.3 kWh / 261 a.g.",
+                  "modelId": "3894",
+                  "modelName": "Bo Rui GE",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 261,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/21f275e4ae86103242d8.jpg",
+                  "thumbnailUrl": "catalog/photos/21f275e4ae86103242d8.jpg"
+                },
+                {
+                  "id": "71906",
+                  "optionName": "1.5 l / 0.5 kWh / 193 a.g.",
+                  "modelId": "3894",
+                  "modelName": "Bo Rui GE",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 193,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/21f275e4ae86103242d8.jpg",
+                  "thumbnailUrl": "catalog/photos/21f275e4ae86103242d8.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3897",
+      "modelName": "Hao Yue",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/9213d120b3731cc74b90.jpg",
+          "thumbnailUrl": "catalog/photos/9213d120b3731cc74b90.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80642",
+                  "optionName": "1.8 l / 184 a.g.",
+                  "modelId": "3897",
+                  "modelName": "Hao Yue",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9213d120b3731cc74b90.jpg",
+                  "thumbnailUrl": "catalog/photos/9213d120b3731cc74b90.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4377",
+      "modelName": "Monjaro",
+      "generations": [
+        {
+          "id": "241",
+          "name": "I Restaylinq 2",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/35c74b8a8d86198ffe4e.jpg",
+          "thumbnailUrl": "catalog/photos/35c74b8a8d86198ffe4e.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83441",
+                  "optionName": "2.0 l / 272 a.g.",
+                  "modelId": "4377",
+                  "modelName": "Monjaro",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 272,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/35c74b8a8d86198ffe4e.jpg",
+                  "thumbnailUrl": "catalog/photos/35c74b8a8d86198ffe4e.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/098aca830252c211ba46.jpg",
+          "thumbnailUrl": "catalog/photos/098aca830252c211ba46.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81387",
+                  "optionName": "1.5 l / 1.64 kWh / 295 a.g.",
+                  "modelId": "4377",
+                  "modelName": "Monjaro",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 295,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/098aca830252c211ba46.jpg",
+                  "thumbnailUrl": "catalog/photos/098aca830252c211ba46.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/b602b46c99389657d0d3.jpg",
+          "thumbnailUrl": "catalog/photos/b602b46c99389657d0d3.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72024",
+                  "optionName": "2.0 l / 215 a.g.",
+                  "modelId": "4377",
+                  "modelName": "Monjaro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 215,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b602b46c99389657d0d3.jpg",
+                  "thumbnailUrl": "catalog/photos/b602b46c99389657d0d3.jpg"
+                },
+                {
+                  "id": "72026",
+                  "optionName": "2.0 l / 235 a.g.",
+                  "modelId": "4377",
+                  "modelName": "Monjaro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 235,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b602b46c99389657d0d3.jpg",
+                  "thumbnailUrl": "catalog/photos/b602b46c99389657d0d3.jpg"
+                },
+                {
+                  "id": "72025",
+                  "optionName": "2.0 l / 235 a.g.",
+                  "modelId": "4377",
+                  "modelName": "Monjaro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 235,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b602b46c99389657d0d3.jpg",
+                  "thumbnailUrl": "catalog/photos/b602b46c99389657d0d3.jpg"
+                },
+                {
+                  "id": "72027",
+                  "optionName": "1.5 l / 41.2 kWh / 245 a.g.",
+                  "modelId": "4377",
+                  "modelName": "Monjaro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b602b46c99389657d0d3.jpg",
+                  "thumbnailUrl": "catalog/photos/b602b46c99389657d0d3.jpg"
+                },
+                {
+                  "id": "83925",
+                  "optionName": "1.5 l / 29.8 kWh / 415 a.g.",
+                  "modelId": "4377",
+                  "modelName": "Monjaro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 415,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b602b46c99389657d0d3.jpg",
+                  "thumbnailUrl": "catalog/photos/b602b46c99389657d0d3.jpg"
+                },
+                {
+                  "id": "83923",
+                  "optionName": "1.5 l / 29.8 kWh / 258 a.g.",
+                  "modelId": "4377",
+                  "modelName": "Monjaro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 258,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b602b46c99389657d0d3.jpg",
+                  "thumbnailUrl": "catalog/photos/b602b46c99389657d0d3.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5110",
+      "modelName": "Galaxy L7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/8225ab76880288087c9a.jpg",
+          "thumbnailUrl": "catalog/photos/8225ab76880288087c9a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71963",
+                  "optionName": "1.5 l / 18.7 kWh / 161 a.g.",
+                  "modelId": "5110",
+                  "modelName": "Galaxy L7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 161,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8225ab76880288087c9a.jpg",
+                  "thumbnailUrl": "catalog/photos/8225ab76880288087c9a.jpg"
+                },
+                {
+                  "id": "83431",
+                  "optionName": "1.5 l / 19.09 kWh / 218 a.g.",
+                  "modelId": "5110",
+                  "modelName": "Galaxy L7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8225ab76880288087c9a.jpg",
+                  "thumbnailUrl": "catalog/photos/8225ab76880288087c9a.jpg"
+                },
+                {
+                  "id": "83432",
+                  "optionName": "1.5 l / 8.5 kWh / 218 a.g.",
+                  "modelId": "5110",
+                  "modelName": "Galaxy L7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8225ab76880288087c9a.jpg",
+                  "thumbnailUrl": "catalog/photos/8225ab76880288087c9a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5112",
+      "modelName": "Galaxy L6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/9dee789c388baf540b52.jpg",
+          "thumbnailUrl": "catalog/photos/9dee789c388baf540b52.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81595",
+                  "optionName": "1.5 l / 8.5 kWh / 218 a.g.",
+                  "modelId": "5112",
+                  "modelName": "Galaxy L6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9dee789c388baf540b52.jpg",
+                  "thumbnailUrl": "catalog/photos/9dee789c388baf540b52.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5114",
+      "modelName": "Geometry E",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/5e53b46514f7db281664.jpg",
+          "thumbnailUrl": "catalog/photos/5e53b46514f7db281664.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71967",
+                  "optionName": "29.67 kWh / 80 a.g.",
+                  "modelId": "5114",
+                  "modelName": "Geometry E",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 80,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5e53b46514f7db281664.jpg",
+                  "thumbnailUrl": "catalog/photos/5e53b46514f7db281664.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6892",
+      "modelName": "Boyue Cool",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e98615a00536145c81f6.jpg",
+          "thumbnailUrl": "catalog/photos/e98615a00536145c81f6.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71926",
+                  "optionName": "1.5 l / 181 a.g.",
+                  "modelId": "6892",
+                  "modelName": "Boyue Cool",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 181,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e98615a00536145c81f6.jpg",
+                  "thumbnailUrl": "catalog/photos/e98615a00536145c81f6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6895",
+      "modelName": "Boyue X",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/6164d3e93888b43cc700.jpg",
+          "thumbnailUrl": "catalog/photos/6164d3e93888b43cc700.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71934",
+                  "optionName": "1.8 l / 184 a.g.",
+                  "modelId": "6895",
+                  "modelName": "Boyue X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6164d3e93888b43cc700.jpg",
+                  "thumbnailUrl": "catalog/photos/6164d3e93888b43cc700.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6902",
+      "modelName": "Geometry C GE13",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2024",
+          "yearFrom": 2019,
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/baa43b775504f8f1b12f.jpg",
+          "thumbnailUrl": "catalog/photos/baa43b775504f8f1b12f.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71966",
+                  "optionName": "53.0 kWh / 204 a.g.",
+                  "modelId": "6902",
+                  "modelName": "Geometry C GE13",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/baa43b775504f8f1b12f.jpg",
+                  "thumbnailUrl": "catalog/photos/baa43b775504f8f1b12f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6903",
+      "modelName": "Geometry G6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/32288a29561ed823eb79.jpg",
+          "thumbnailUrl": "catalog/photos/32288a29561ed823eb79.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71968",
+                  "optionName": "46.11 kWh / 136 a.g.",
+                  "modelId": "6903",
+                  "modelName": "Geometry G6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/32288a29561ed823eb79.jpg",
+                  "thumbnailUrl": "catalog/photos/32288a29561ed823eb79.jpg"
+                },
+                {
+                  "id": "71969",
+                  "optionName": "53.0 kWh / 204 a.g.",
+                  "modelId": "6903",
+                  "modelName": "Geometry G6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/32288a29561ed823eb79.jpg",
+                  "thumbnailUrl": "catalog/photos/32288a29561ed823eb79.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6904",
+      "modelName": "Geometry M6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/a375b17ad741b7c8d0df.jpg",
+          "thumbnailUrl": "catalog/photos/a375b17ad741b7c8d0df.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71970",
+                  "optionName": "53.0 kWh / 204 a.g.",
+                  "modelId": "6904",
+                  "modelName": "Geometry M6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a375b17ad741b7c8d0df.jpg",
+                  "thumbnailUrl": "catalog/photos/a375b17ad741b7c8d0df.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6907",
+      "modelName": "Ji Yue 01",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/90154f976ad7c11eb7c0.jpg",
+          "thumbnailUrl": "catalog/photos/90154f976ad7c11eb7c0.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71978",
+                  "optionName": "71.4 kWh / 268 a.g.",
+                  "modelId": "6907",
+                  "modelName": "Ji Yue 01",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 268,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/90154f976ad7c11eb7c0.jpg",
+                  "thumbnailUrl": "catalog/photos/90154f976ad7c11eb7c0.jpg"
+                },
+                {
+                  "id": "71979",
+                  "optionName": "100.0 kWh / 536 a.g.",
+                  "modelId": "6907",
+                  "modelName": "Ji Yue 01",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 536,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/90154f976ad7c11eb7c0.jpg",
+                  "thumbnailUrl": "catalog/photos/90154f976ad7c11eb7c0.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6909",
+      "modelName": "Okavango L",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/504189a3e8eab00372a8.jpg",
+          "thumbnailUrl": "catalog/photos/504189a3e8eab00372a8.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71974",
+                  "optionName": "2.0 l / 200 a.g.",
+                  "modelId": "6909",
+                  "modelName": "Okavango L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 200,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/504189a3e8eab00372a8.jpg",
+                  "thumbnailUrl": "catalog/photos/504189a3e8eab00372a8.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6913",
+      "modelName": "Vision X3 Pro",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2023",
+          "yearFrom": 2021,
+          "yearTo": 2023,
+          "photoUrl": "catalog/photos/0676ecc7c3e7367af835.jpg",
+          "thumbnailUrl": "catalog/photos/0676ecc7c3e7367af835.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72014",
+                  "optionName": "1.5 l / 109 a.g.",
+                  "modelId": "6913",
+                  "modelName": "Vision X3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 109,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0676ecc7c3e7367af835.jpg",
+                  "thumbnailUrl": "catalog/photos/0676ecc7c3e7367af835.jpg"
+                },
+                {
+                  "id": "72015",
+                  "optionName": "1.5 l / 109 a.g.",
+                  "modelId": "6913",
+                  "modelName": "Vision X3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 109,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0676ecc7c3e7367af835.jpg",
+                  "thumbnailUrl": "catalog/photos/0676ecc7c3e7367af835.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8278",
+      "modelName": "Galaxy E5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f71c45a27542fb29925a.jpg",
+          "thumbnailUrl": "catalog/photos/f71c45a27542fb29925a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79722",
+                  "optionName": "49.52 kWh / 218 a.g.",
+                  "modelId": "8278",
+                  "modelName": "Galaxy E5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f71c45a27542fb29925a.jpg",
+                  "thumbnailUrl": "catalog/photos/f71c45a27542fb29925a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8618",
+      "modelName": "Galaxy Starship 7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/72606ca492ba015479df.jpg",
+          "thumbnailUrl": "catalog/photos/72606ca492ba015479df.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80912",
+                  "optionName": "1.5 l / 19.09 kWh / 218 a.g.",
+                  "modelId": "8618",
+                  "modelName": "Galaxy Starship 7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/72606ca492ba015479df.jpg",
+                  "thumbnailUrl": "catalog/photos/72606ca492ba015479df.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9147",
+      "modelName": "EX5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/619890a340b963d1ead6.jpg",
+          "thumbnailUrl": "catalog/photos/619890a340b963d1ead6.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83422",
+                  "optionName": "60.2 kWh / 95 a.g.",
+                  "modelId": "9147",
+                  "modelName": "EX5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 95,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/619890a340b963d1ead6.jpg",
+                  "thumbnailUrl": "catalog/photos/619890a340b963d1ead6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9148",
+      "modelName": "GX3 Pro",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e742a9d878cbbeacc713.jpg",
+          "thumbnailUrl": "catalog/photos/e742a9d878cbbeacc713.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83423",
+                  "optionName": "1.5 l / 102 a.g.",
+                  "modelId": "9148",
+                  "modelName": "GX3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 102,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e742a9d878cbbeacc713.jpg",
+                  "thumbnailUrl": "catalog/photos/e742a9d878cbbeacc713.jpg"
+                },
+                {
+                  "id": "83424",
+                  "optionName": "1.5 l / 102 a.g.",
+                  "modelId": "9148",
+                  "modelName": "GX3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 102,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e742a9d878cbbeacc713.jpg",
+                  "thumbnailUrl": "catalog/photos/e742a9d878cbbeacc713.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9150",
+      "modelName": "Galaxy Starshine 6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/57f71e858cb02557cfa1.jpg",
+          "thumbnailUrl": "catalog/photos/57f71e858cb02557cfa1.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83435",
+                  "optionName": "1.5 l / 8.5 kWh / 270 a.g.",
+                  "modelId": "9150",
+                  "modelName": "Galaxy Starshine 6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 270,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/57f71e858cb02557cfa1.jpg",
+                  "thumbnailUrl": "catalog/photos/57f71e858cb02557cfa1.jpg"
+                },
+                {
+                  "id": "83436",
+                  "optionName": "1.5 l / 17.0 kWh / 270 a.g.",
+                  "modelId": "9150",
+                  "modelName": "Galaxy Starshine 6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 270,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/57f71e858cb02557cfa1.jpg",
+                  "thumbnailUrl": "catalog/photos/57f71e858cb02557cfa1.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9151",
+      "modelName": "Galaxy Starshine 8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/d18c3990b60a62d5ee14.jpg",
+          "thumbnailUrl": "catalog/photos/d18c3990b60a62d5ee14.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83437",
+                  "optionName": "1.5 l / 8.5 kWh / 350 a.g.",
+                  "modelId": "9151",
+                  "modelName": "Galaxy Starshine 8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 350,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d18c3990b60a62d5ee14.jpg",
+                  "thumbnailUrl": "catalog/photos/d18c3990b60a62d5ee14.jpg"
+                },
+                {
+                  "id": "83438",
+                  "optionName": "1.5 l / 18.4 kWh / 350 a.g.",
+                  "modelId": "9151",
+                  "modelName": "Galaxy Starshine 8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 350,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d18c3990b60a62d5ee14.jpg",
+                  "thumbnailUrl": "catalog/photos/d18c3990b60a62d5ee14.jpg"
+                },
+                {
+                  "id": "83439",
+                  "optionName": "1.5 l / 18.4 kWh / 381 a.g.",
+                  "modelId": "9151",
+                  "modelName": "Galaxy Starshine 8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 381,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d18c3990b60a62d5ee14.jpg",
+                  "thumbnailUrl": "catalog/photos/d18c3990b60a62d5ee14.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

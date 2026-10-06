@@ -341,6 +341,100 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7823",
+      "modelName": "C52",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2007 – 2010",
+          "yearFrom": 2007,
+          "yearTo": 2010,
+          "photoUrl": "catalog/photos/3cccf9b30fb56712af3c.jpg",
+          "thumbnailUrl": "catalog/photos/3cccf9b30fb56712af3c.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "45559",
+                  "optionName": "1.5 l / 95 a.g.",
+                  "modelId": "7823",
+                  "modelName": "C52",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 95,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3cccf9b30fb56712af3c.jpg",
+                  "thumbnailUrl": "catalog/photos/3cccf9b30fb56712af3c.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7824",
+      "modelName": "C61",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2007 – 2010",
+          "yearFrom": 2007,
+          "yearTo": 2010,
+          "photoUrl": "catalog/photos/9cda61f07e6c0f2a6958.jpg",
+          "thumbnailUrl": "catalog/photos/9cda61f07e6c0f2a6958.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "45562",
+                  "optionName": "1.6 l / 105 a.g.",
+                  "modelId": "7824",
+                  "modelName": "C61",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 105,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9cda61f07e6c0f2a6958.jpg",
+                  "thumbnailUrl": "catalog/photos/9cda61f07e6c0f2a6958.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

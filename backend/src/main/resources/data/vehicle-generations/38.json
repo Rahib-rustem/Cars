@@ -5239,6 +5239,420 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "5207",
+      "modelName": "CT4-V",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2026",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/915405214e942b548b1f.jpg",
+          "thumbnailUrl": "catalog/photos/915405214e942b548b1f.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "60756",
+                  "optionName": "2.7 l / 325 a.g.",
+                  "modelId": "5207",
+                  "modelName": "CT4-V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2700,
+                  "powerHp": 325,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/915405214e942b548b1f.jpg",
+                  "thumbnailUrl": "catalog/photos/915405214e942b548b1f.jpg"
+                },
+                {
+                  "id": "60757",
+                  "optionName": "3.6 l / 472 a.g.",
+                  "modelId": "5207",
+                  "modelName": "CT4-V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.6,
+                  "engineVolumeCc": 3600,
+                  "powerHp": 472,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/915405214e942b548b1f.jpg",
+                  "thumbnailUrl": "catalog/photos/915405214e942b548b1f.jpg"
+                },
+                {
+                  "id": "60755",
+                  "optionName": "2.7 l / 325 a.g.",
+                  "modelId": "5207",
+                  "modelName": "CT4-V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2700,
+                  "powerHp": 325,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/915405214e942b548b1f.jpg",
+                  "thumbnailUrl": "catalog/photos/915405214e942b548b1f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6546",
+      "modelName": "CT5-V",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/44e3ef031549337806c1.jpg",
+          "thumbnailUrl": "catalog/photos/44e3ef031549337806c1.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "76244",
+                  "optionName": "3.0 l / 365 a.g.",
+                  "modelId": "6546",
+                  "modelName": "CT5-V",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 365,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44e3ef031549337806c1.jpg",
+                  "thumbnailUrl": "catalog/photos/44e3ef031549337806c1.jpg"
+                },
+                {
+                  "id": "76241",
+                  "optionName": "6.2 l / 677 a.g.",
+                  "modelId": "6546",
+                  "modelName": "CT5-V",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 6.2,
+                  "engineVolumeCc": 6200,
+                  "powerHp": 677,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44e3ef031549337806c1.jpg",
+                  "thumbnailUrl": "catalog/photos/44e3ef031549337806c1.jpg"
+                },
+                {
+                  "id": "76243",
+                  "optionName": "6.2 l / 677 a.g.",
+                  "modelId": "6546",
+                  "modelName": "CT5-V",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 6.2,
+                  "engineVolumeCc": 6200,
+                  "powerHp": 677,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44e3ef031549337806c1.jpg",
+                  "thumbnailUrl": "catalog/photos/44e3ef031549337806c1.jpg"
+                },
+                {
+                  "id": "76242",
+                  "optionName": "3.0 l / 365 a.g.",
+                  "modelId": "6546",
+                  "modelName": "CT5-V",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 365,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44e3ef031549337806c1.jpg",
+                  "thumbnailUrl": "catalog/photos/44e3ef031549337806c1.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2026",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/361ce643274c78184134.jpg",
+          "thumbnailUrl": "catalog/photos/361ce643274c78184134.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "60763",
+                  "optionName": "3.0 l / 355 a.g.",
+                  "modelId": "6546",
+                  "modelName": "CT5-V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 355,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/361ce643274c78184134.jpg",
+                  "thumbnailUrl": "catalog/photos/361ce643274c78184134.jpg"
+                },
+                {
+                  "id": "60762",
+                  "optionName": "3.0 l / 355 a.g.",
+                  "modelId": "6546",
+                  "modelName": "CT5-V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 355,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/361ce643274c78184134.jpg",
+                  "thumbnailUrl": "catalog/photos/361ce643274c78184134.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8272",
+      "modelName": "Escalade iQ",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/651763f8acbb7e52db76.jpg",
+          "thumbnailUrl": "catalog/photos/651763f8acbb7e52db76.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79637",
+                  "optionName": "200.0 kWh / 750 a.g.",
+                  "modelId": "8272",
+                  "modelName": "Escalade iQ",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 750,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/651763f8acbb7e52db76.jpg",
+                  "thumbnailUrl": "catalog/photos/651763f8acbb7e52db76.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8755",
+      "modelName": "LYRIQ-V",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/cf9bd3977882c71806e2.jpg",
+          "thumbnailUrl": "catalog/photos/cf9bd3977882c71806e2.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81265",
+                  "optionName": "615 a.g.",
+                  "modelId": "8755",
+                  "modelName": "LYRIQ-V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 615,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cf9bd3977882c71806e2.jpg",
+                  "thumbnailUrl": "catalog/photos/cf9bd3977882c71806e2.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8756",
+      "modelName": "Vistiq",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/cfec84ddad83d9b36897.jpg",
+          "thumbnailUrl": "catalog/photos/cfec84ddad83d9b36897.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81266",
+                  "optionName": "102.0 kWh / 615 a.g.",
+                  "modelId": "8756",
+                  "modelName": "Vistiq",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 615,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cfec84ddad83d9b36897.jpg",
+                  "thumbnailUrl": "catalog/photos/cfec84ddad83d9b36897.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

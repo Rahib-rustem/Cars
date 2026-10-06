@@ -753,6 +753,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "3635",
+      "modelName": "570S",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2015 – 2021",
+          "yearFrom": 2015,
+          "yearTo": 2021,
+          "photoUrl": "catalog/photos/bf951fccbcdd46feb06a.jpg",
+          "thumbnailUrl": "catalog/photos/bf951fccbcdd46feb06a.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "1142",
+                  "optionName": "3.8 l / 570 a.g.",
+                  "modelId": "3635",
+                  "modelName": "570S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 570,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bf951fccbcdd46feb06a.jpg",
+                  "thumbnailUrl": "catalog/photos/bf951fccbcdd46feb06a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

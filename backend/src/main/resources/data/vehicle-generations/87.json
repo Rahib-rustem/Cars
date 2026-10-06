@@ -1099,6 +1099,100 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4479",
+      "modelName": "X80",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2020",
+          "yearFrom": 2016,
+          "yearTo": 2020,
+          "photoUrl": "catalog/photos/4dc07d7aeaededc4e280.jpg",
+          "thumbnailUrl": "catalog/photos/4dc07d7aeaededc4e280.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80662",
+                  "optionName": "2.0 l / 192 a.g.",
+                  "modelId": "4479",
+                  "modelName": "X80",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 192,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4dc07d7aeaededc4e280.jpg",
+                  "thumbnailUrl": "catalog/photos/4dc07d7aeaededc4e280.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7036",
+      "modelName": "Cebrium (720)",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2018",
+          "yearFrom": 2014,
+          "yearTo": 2018,
+          "photoUrl": "catalog/photos/e19bf8cc0ce8864fa6aa.jpg",
+          "thumbnailUrl": "catalog/photos/e19bf8cc0ce8864fa6aa.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "26612",
+                  "optionName": "1.8 l / 128 a.g.",
+                  "modelId": "7036",
+                  "modelName": "Cebrium (720)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 128,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e19bf8cc0ce8864fa6aa.jpg",
+                  "thumbnailUrl": "catalog/photos/e19bf8cc0ce8864fa6aa.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

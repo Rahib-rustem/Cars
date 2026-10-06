@@ -533,6 +533,311 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "9068",
+      "modelName": "Friday REEV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2026",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/4584f74934db9bfb7272.jpg",
+          "thumbnailUrl": "catalog/photos/4584f74934db9bfb7272.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83149",
+                  "optionName": "1.5 l / 31.94 kWh / 207 a.g.",
+                  "modelId": "9068",
+                  "modelName": "Friday REEV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 207,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4584f74934db9bfb7272.jpg",
+                  "thumbnailUrl": "catalog/photos/4584f74934db9bfb7272.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9069",
+      "modelName": "U-TOUR HEV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2026",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/d6df4e8b69c49766b064.jpg",
+          "thumbnailUrl": "catalog/photos/d6df4e8b69c49766b064.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83150",
+                  "optionName": "1.5 l / 2.0 kWh / 197 a.g.",
+                  "modelId": "9069",
+                  "modelName": "U-TOUR HEV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 197,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d6df4e8b69c49766b064.jpg",
+                  "thumbnailUrl": "catalog/photos/d6df4e8b69c49766b064.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9071",
+      "modelName": "S7 REEV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/5b6140ba5c90c901995e.jpg",
+          "thumbnailUrl": "catalog/photos/5b6140ba5c90c901995e.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83151",
+                  "optionName": "1.5 l / 31.94 kWh / 207 a.g.",
+                  "modelId": "9071",
+                  "modelName": "S7 REEV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 207,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b6140ba5c90c901995e.jpg",
+                  "thumbnailUrl": "catalog/photos/5b6140ba5c90c901995e.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9073",
+      "modelName": "V9 PHEV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/81ecfbb10713d9abc4e6.jpg",
+          "thumbnailUrl": "catalog/photos/81ecfbb10713d9abc4e6.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83138",
+                  "optionName": "1.5 l / 20.1 kWh / 154 a.g.",
+                  "modelId": "9073",
+                  "modelName": "V9 PHEV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 154,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/81ecfbb10713d9abc4e6.jpg",
+                  "thumbnailUrl": "catalog/photos/81ecfbb10713d9abc4e6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9074",
+      "modelName": "M5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2026",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/dfe5cb3d4b56807daa48.jpg",
+          "thumbnailUrl": "catalog/photos/dfe5cb3d4b56807daa48.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83153",
+                  "optionName": "67.5 kWh / 204 a.g.",
+                  "modelId": "9074",
+                  "modelName": "M5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/dfe5cb3d4b56807daa48.jpg",
+                  "thumbnailUrl": "catalog/photos/dfe5cb3d4b56807daa48.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9135",
+      "modelName": "Lingzhi Plus",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/d8093e37aa6e30a98f4f.jpg",
+          "thumbnailUrl": "catalog/photos/d8093e37aa6e30a98f4f.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83354",
+                  "optionName": "2.0 l / 159 a.g.",
+                  "modelId": "9135",
+                  "modelName": "Lingzhi Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 159,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d8093e37aa6e30a98f4f.jpg",
+                  "thumbnailUrl": "catalog/photos/d8093e37aa6e30a98f4f.jpg"
+                },
+                {
+                  "id": "83357",
+                  "optionName": "2.0 l / 117 a.g.",
+                  "modelId": "9135",
+                  "modelName": "Lingzhi Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "3",
+                  "fuelTypeName": "Qaz",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 117,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d8093e37aa6e30a98f4f.jpg",
+                  "thumbnailUrl": "catalog/photos/d8093e37aa6e30a98f4f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

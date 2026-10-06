@@ -10,7 +10,7 @@ import type {
   VehicleModelProfile,
   VehicleOption,
 } from '@cars/types';
-import { Button, cn } from '@/design-system';
+import { Button, cn, Input } from '@/design-system';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { vehicleCatalogApi } from '../../services/vehicleCatalogApi';
@@ -1009,6 +1009,22 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
             </FormSection>
           )}
 
+          {/* A handful of catalog modifications (mostly rare/exotic makes) don't carry a
+              doors value — istifadəçi: "hazır data gəlmirsə manual input göstəririk" — this
+              is the one spot that previously broke that rule: neither auto-filled nor
+              manually enterable. Only shows when the catalog genuinely left it blank. */}
+          {showModification && form.modificationId && !form.doors.trim() && (
+            <Input
+              label={t('car.doors')}
+              type="number"
+              placeholder={t('listing.placeholder.doors')}
+              min={2}
+              max={6}
+              value={form.doors}
+              onChange={(e) => onChange({ doors: e.target.value })}
+            />
+          )}
+
           {showEngineSpecs && !(form.fuelType && form.transmission) && (
             <FormSection id="engineSpecs" label={t('listing.create.step.specs')} error={err('fuelType') || err('transmission')}>
               <EngineSpecCascade
@@ -1028,6 +1044,50 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                 transmissionError={err('transmission')}
               />
             </FormSection>
+          )}
+
+          {/* Models with no generation/modification catalog data (EngineSpecCascade above
+              handles fuel/engine/hp/transmission for them) previously had no way at all to
+              record drivetrain, seats or doors — not auto-filled (no catalog data to pull
+              from) and not manually enterable either, which is the one real gap in "hazır
+              data gəlmirsə manual input göstəririk". Drivetrain/seats fall back to the global
+              catalog option lists (meta.gears/meta.seats, the same ones the generation path
+              uses once its own model-specific lists run out); doors has no catalog list at
+              all, so it's a plain number input, same as EngineSpecCascade's own non-smart
+              fallback for engine size/horsepower. */}
+          {showEngineSpecs && form.fuelType && form.transmission && (meta?.gears?.length ?? 0) > 0 && (
+            <FormSection id="drivetrain" label={t('listing.create.drivetrain')} error={err('drivetrain')}>
+              <ChipPicker
+                options={meta?.gears ?? []}
+                value={form.drivetrainId}
+                onChange={(opt) => onChange({ drivetrainId: opt.id, drivetrain: opt.name })}
+              />
+            </FormSection>
+          )}
+
+          {showEngineSpecs && form.fuelType && form.transmission && (meta?.seats?.length ?? 0) > 0 && (
+            <div className="space-y-2.5">
+              <h3 className="text-sm font-semibold text-gray-900">{t('listing.create.seats')}</h3>
+              {/* meta.seats' id is the clean integer ("8" for the "8+" option's own name) —
+                  stored value must stay a plain Integer-parseable string for the backend. */}
+              <ChipPicker
+                options={meta?.seats ?? []}
+                value={form.seats}
+                onChange={(opt) => onChange({ seats: opt.id })}
+              />
+            </div>
+          )}
+
+          {showEngineSpecs && form.fuelType && form.transmission && (
+            <Input
+              label={t('car.doors')}
+              type="number"
+              placeholder={t('listing.placeholder.doors')}
+              min={2}
+              max={6}
+              value={form.doors}
+              onChange={(e) => onChange({ doors: e.target.value })}
+            />
           )}
 
           {showColorBlock && (profile?.seats?.length ?? 0) > 0 && (

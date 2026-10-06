@@ -377,6 +377,94 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "8880",
+      "modelName": "LS6 EREV",
+      "generations": [
+        {
+          "id": "46",
+          "name": "II Restaylinq",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/926849e7ee93d3c48ddd.jpg",
+          "thumbnailUrl": "catalog/photos/926849e7ee93d3c48ddd.jpg",
+          "categories": [
+            {
+              "id": "72",
+              "name": "SUV Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83791",
+                  "optionName": "1.5 l / 52.0 kWh / 468 a.g.",
+                  "modelId": "8880",
+                  "modelName": "LS6 EREV",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 468,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/926849e7ee93d3c48ddd.jpg",
+                  "thumbnailUrl": "catalog/photos/926849e7ee93d3c48ddd.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2024",
+          "yearFrom": 2023,
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/87d2a936eb7c7eaf9d86.jpg",
+          "thumbnailUrl": "catalog/photos/87d2a936eb7c7eaf9d86.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82351",
+                  "optionName": "1.5 l / 66.0 kWh / 329 a.g.",
+                  "modelId": "8880",
+                  "modelName": "LS6 EREV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 329,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/87d2a936eb7c7eaf9d86.jpg",
+                  "thumbnailUrl": "catalog/photos/87d2a936eb7c7eaf9d86.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

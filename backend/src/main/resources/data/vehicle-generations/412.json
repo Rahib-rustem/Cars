@@ -335,6 +335,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4697",
+      "modelName": "L9",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/3f20eb06f5a4ac6bd274.jpg",
+          "thumbnailUrl": "catalog/photos/3f20eb06f5a4ac6bd274.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "75570",
+                  "optionName": "1.5 l / 52.3 kWh / 449 a.g.",
+                  "modelId": "4697",
+                  "modelName": "L9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 449,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f20eb06f5a4ac6bd274.jpg",
+                  "thumbnailUrl": "catalog/photos/3f20eb06f5a4ac6bd274.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

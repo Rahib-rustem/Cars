@@ -10,6 +10,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
@@ -257,5 +258,80 @@ class VehicleCatalogServiceTest {
         var byId = vehicleCatalogService.extraSearchAliases(List.of(abs.getId()));
         assertTrue(byId.getFirst().contains("ABS"));
         assertTrue(byId.getFirst().contains(abs.getId()));
+    }
+
+    // Kia "Cerato Koup" (id=1180) was long thought to have zero generations of its own —
+    // the external source's public /autocatalog browse page returns nothing for this id.
+    // 2026-10-06: proven that was the WRONG data source — the source's real ad-posting catalog
+    // API (api/v2/catalog/form_data.json, see fetch-external-posting-catalog.py) has a full,
+    // direct 2-generation / 8-modification tree for it, imported into vehicle-generations/8.json by
+    // scripts/import-formdata-trees.py. No parent-model borrowing needed or used.
+    @Test
+    void modelProfile_ceratoKoupHasItsOwnDirectData() {
+        var profile = vehicleCatalogService.modelProfile("8", "1180", "Cerato Koup");
+        assertFalse(profile.getGenerations().isEmpty());
+        assertFalse(profile.getModifications().isEmpty());
+        assertTrue(
+                profile.getCategories().stream().allMatch(c -> c.getName().contains("Kupe")),
+                "Cerato Koup is Kupe-only: " + profile.getCategories()
+        );
+        assertTrue(profile.getModifications().stream().allMatch(m -> "Kupe".equals(m.getCategoryName())));
+        assertEquals("1180", profile.getModelId());
+    }
+
+    // Toyota "Crown Kluger" (6138) and "Crown Signia" (6140) — same discovery, each has its own
+    // direct generation data (both "Offroader / SUV, 5 qapı", 2021-2026 / 2023-2026
+    // respectively) — two distinct models that happen to share a body type must not bleed into
+    // each other.
+    @Test
+    void modelProfile_crownVariantsEachResolveIndependently() {
+        var kluger = vehicleCatalogService.modelProfile("23", "6138", "Crown Kluger");
+        var signia = vehicleCatalogService.modelProfile("23", "6140", "Crown Signia");
+        assertFalse(kluger.getGenerations().isEmpty());
+        assertFalse(signia.getGenerations().isEmpty());
+        assertEquals("6138", kluger.getModelId());
+        assertEquals("6140", signia.getModelId());
+    }
+
+    @Test
+    void modelProfile_unknownModelStaysEmpty() {
+        var profile = vehicleCatalogService.modelProfile("8", "no-such-model-id", "Nothing");
+        assertTrue(profile.getGenerations().isEmpty());
+        assertTrue(profile.getModifications().isEmpty());
+    }
+
+    @Test
+    void resolveListingCatalogDisplay_ceratoKoupResolvesDirectly() {
+        var display = vehicleCatalogService.resolveListingCatalogDisplay(
+                "Kia", "Cerato Koup", "45", "72529", null, List.of());
+        assertEquals("8", display.makeId());
+        assertEquals("1180", display.modelId());
+        assertEquals("II", display.generationName());
+        assertEquals("2.0 l / 150 a.g.", display.modificationName());
+    }
+
+    // A model with its own flat modelId resolved, but genuinely zero generations anywhere
+    // (confirmed against the source's real catalog API too, not just the old /autocatalog page —
+    // "Mercedes SSK" never shipped a modern trim at all) must never guess a label by scanning
+    // unrelated models in the same make — a plausible-looking wrong generation/modification name
+    // is worse than none.
+    @Test
+    void resolveListingCatalogDisplay_modelWithoutAnyDataStaysUnlabeled() {
+        var display = vehicleCatalogService.resolveListingCatalogDisplay(
+                "Mercedes", "SSK", "32", "24944", null, List.of());
+        assertEquals("4", display.makeId());
+        assertEquals("1221", display.modelId());
+        assertEquals(null, display.generationName());
+        assertEquals(null, display.modificationName());
+    }
+
+    // A named series group (e.g. "E-Class") has no flat modelId of its own — resolution must
+    // still search every member model's entry in the make's shard to find the label.
+    @Test
+    void resolveListingCatalogDisplay_groupedModelNameStillResolvesAcrossMembers() {
+        var display = vehicleCatalogService.resolveListingCatalogDisplay(
+                "Mercedes", "E-Class", "32", null, null, List.of());
+        assertEquals("4", display.makeId());
+        assertNotNull(display.generationName());
     }
 }

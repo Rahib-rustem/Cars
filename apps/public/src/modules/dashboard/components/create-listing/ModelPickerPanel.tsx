@@ -88,7 +88,7 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
         !embedded && 'rounded-xl border border-gray-200 bg-gray-50/80 p-4',
       )}
     >
-      <div className={cn('mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between')}>
+      <div className="mb-3 flex flex-col gap-2">
         {!embedded && (
           <div>
             <h3 className="text-sm font-semibold text-gray-900">{t('listing.model.pick')}</h3>
@@ -113,11 +113,12 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
       ) : (
         <div className="max-h-[min(560px,65vh)] w-full space-y-3 overflow-y-auto pr-1">
           {/* Same standard grid and card shape as the make picker — a
-              centered, truncated name, no icon slot (models have no logo
-              of their own, and repeating a generic glyph on every cell
-              read as noise) — instead of the left-aligned text row this
-              used to be, which read as an ad-hoc, differently-shaped grid
-              next to markalar. */}
+              centered name, no icon slot (models have no logo of their
+              own, and repeating a generic glyph on every cell read as
+              noise) — instead of the left-aligned text row this used to
+              be, which read as an ad-hoc, differently-shaped grid next to
+              markalar. Long names wrap to a second line rather than
+              truncating — every model's full name must stay readable. */}
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
             {visibleModels.map((model) => {
               const active = model.id === modelId || model.name === value;
@@ -134,7 +135,7 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
                       : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
                   )}
                 >
-                  <span className="w-full min-w-0 truncate text-sm font-medium text-gray-900">
+                  <span className="w-full min-w-0 break-words text-sm font-medium text-gray-900">
                     {model.name}
                   </span>
                 </Button>

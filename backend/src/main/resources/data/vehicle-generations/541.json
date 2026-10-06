@@ -1115,6 +1115,99 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7577",
+      "modelName": "Jackaroo",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1998 – 2003",
+          "yearFrom": 1998,
+          "yearTo": 2003,
+          "photoUrl": "catalog/photos/9257eb7300c9b3b675a2.jpg",
+          "thumbnailUrl": "catalog/photos/9257eb7300c9b3b675a2.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "21110",
+                  "optionName": "3.1 l / 114 a.g.",
+                  "modelId": "7577",
+                  "modelName": "Jackaroo",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.1,
+                  "engineVolumeCc": 3100,
+                  "powerHp": 114,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9257eb7300c9b3b675a2.jpg",
+                  "thumbnailUrl": "catalog/photos/9257eb7300c9b3b675a2.jpg"
+                },
+                {
+                  "id": "21111",
+                  "optionName": "3.2 l / 177 a.g.",
+                  "modelId": "7577",
+                  "modelName": "Jackaroo",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9257eb7300c9b3b675a2.jpg",
+                  "thumbnailUrl": "catalog/photos/9257eb7300c9b3b675a2.jpg"
+                },
+                {
+                  "id": "21112",
+                  "optionName": "3.2 l / 177 a.g.",
+                  "modelId": "7577",
+                  "modelName": "Jackaroo",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9257eb7300c9b3b675a2.jpg",
+                  "thumbnailUrl": "catalog/photos/9257eb7300c9b3b675a2.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

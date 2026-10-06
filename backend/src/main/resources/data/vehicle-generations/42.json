@@ -3321,6 +3321,458 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "2151",
+      "modelName": "458 Speciale",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2009 – 2015",
+          "yearFrom": 2009,
+          "yearTo": 2015,
+          "photoUrl": "catalog/photos/d9baa34f66d46bf4d69c.jpg",
+          "thumbnailUrl": "catalog/photos/d9baa34f66d46bf4d69c.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "5294",
+                  "optionName": "4.5 l / 605 a.g.",
+                  "modelId": "2151",
+                  "modelName": "458 Speciale",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4500,
+                  "powerHp": 605,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d9baa34f66d46bf4d69c.jpg",
+                  "thumbnailUrl": "catalog/photos/d9baa34f66d46bf4d69c.jpg"
+                }
+              ]
+            },
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "5295",
+                  "optionName": "4.5 l / 605 a.g.",
+                  "modelId": "2151",
+                  "modelName": "458 Speciale",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4500,
+                  "powerHp": 605,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/16627ec8c5e293f52638.jpg",
+                  "thumbnailUrl": "catalog/photos/16627ec8c5e293f52638.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3088",
+      "modelName": "599 GTO",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2006 – 2012",
+          "yearFrom": 2006,
+          "yearTo": 2012,
+          "photoUrl": "catalog/photos/05a6075881fc0510d2be.jpg",
+          "thumbnailUrl": "catalog/photos/05a6075881fc0510d2be.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "5297",
+                  "optionName": "6.0 l / 670 a.g.",
+                  "modelId": "3088",
+                  "modelName": "599 GTO",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 670,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/05a6075881fc0510d2be.jpg",
+                  "thumbnailUrl": "catalog/photos/05a6075881fc0510d2be.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3093",
+      "modelName": "F50 Spider",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1995 – 1997",
+          "yearFrom": 1995,
+          "yearTo": 1997,
+          "photoUrl": "catalog/photos/d15301a93827fa04de07.jpg",
+          "thumbnailUrl": "catalog/photos/d15301a93827fa04de07.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "37135",
+                  "optionName": "4.7 l / 520 a.g.",
+                  "modelId": "3093",
+                  "modelName": "F50 Spider",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.7,
+                  "engineVolumeCc": 4700,
+                  "powerHp": 520,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d15301a93827fa04de07.jpg",
+                  "thumbnailUrl": "catalog/photos/d15301a93827fa04de07.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6600",
+      "modelName": "360 Barchetta",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1999 – 2005",
+          "yearFrom": 1999,
+          "yearTo": 2005,
+          "photoUrl": "catalog/photos/aab95fcb677f3502eecf.jpg",
+          "thumbnailUrl": "catalog/photos/aab95fcb677f3502eecf.jpg",
+          "categories": [
+            {
+              "id": "73",
+              "name": "Spidster",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "31093",
+                  "optionName": "3.6 l / 400 a.g.",
+                  "modelId": "6600",
+                  "modelName": "360 Barchetta",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "73",
+                  "categoryName": "Spidster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 3.6,
+                  "engineVolumeCc": 3600,
+                  "powerHp": 400,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/aab95fcb677f3502eecf.jpg",
+                  "thumbnailUrl": "catalog/photos/aab95fcb677f3502eecf.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6601",
+      "modelName": "360 Modena Challange Stradale",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1999 – 2005",
+          "yearFrom": 1999,
+          "yearTo": 2005,
+          "photoUrl": "catalog/photos/ad721834de26c48f8a5c.jpg",
+          "thumbnailUrl": "catalog/photos/ad721834de26c48f8a5c.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "67196",
+                  "optionName": "3.6 l / 425 a.g.",
+                  "modelId": "6601",
+                  "modelName": "360 Modena Challange Stradale",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 3.6,
+                  "engineVolumeCc": 3600,
+                  "powerHp": 425,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ad721834de26c48f8a5c.jpg",
+                  "thumbnailUrl": "catalog/photos/ad721834de26c48f8a5c.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6620",
+      "modelName": "F430 Scuderia",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2004 – 2009",
+          "yearFrom": 2004,
+          "yearTo": 2009,
+          "photoUrl": "catalog/photos/dbd99f9a7e031c6318c5.jpg",
+          "thumbnailUrl": "catalog/photos/dbd99f9a7e031c6318c5.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "1440",
+                  "optionName": "4.3 l / 510 a.g.",
+                  "modelId": "6620",
+                  "modelName": "F430 Scuderia",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.3,
+                  "engineVolumeCc": 4300,
+                  "powerHp": 510,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/dbd99f9a7e031c6318c5.jpg",
+                  "thumbnailUrl": "catalog/photos/dbd99f9a7e031c6318c5.jpg"
+                },
+                {
+                  "id": "67210",
+                  "optionName": "4.3 l / 510 a.g.",
+                  "modelId": "6620",
+                  "modelName": "F430 Scuderia",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 4.3,
+                  "engineVolumeCc": 4300,
+                  "powerHp": 510,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/dbd99f9a7e031c6318c5.jpg",
+                  "thumbnailUrl": "catalog/photos/dbd99f9a7e031c6318c5.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6629",
+      "modelName": "SF90 Stradale",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2026",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e03890036e040d159a7d.jpg",
+          "thumbnailUrl": "catalog/photos/e03890036e040d159a7d.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "5313",
+                  "optionName": "4.0 l / 7.9 kWh / 1 000 a.g.",
+                  "modelId": "6629",
+                  "modelName": "SF90 Stradale",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 0,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e03890036e040d159a7d.jpg",
+                  "thumbnailUrl": "catalog/photos/e03890036e040d159a7d.jpg"
+                },
+                {
+                  "id": "80401",
+                  "optionName": "4.0 l / 7.9 kWh / 1 030 a.g.",
+                  "modelId": "6629",
+                  "modelName": "SF90 Stradale",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 30,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e03890036e040d159a7d.jpg",
+                  "thumbnailUrl": "catalog/photos/e03890036e040d159a7d.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8317",
+      "modelName": "F80",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e1fee4924abd312f51c8.jpg",
+          "thumbnailUrl": "catalog/photos/e1fee4924abd312f51c8.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80196",
+                  "optionName": "3.0 l / 2.28 kWh / 1 200 a.g.",
+                  "modelId": "8317",
+                  "modelName": "F80",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 200,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e1fee4924abd312f51c8.jpg",
+                  "thumbnailUrl": "catalog/photos/e1fee4924abd312f51c8.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

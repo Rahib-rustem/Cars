@@ -797,6 +797,217 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4187",
+      "modelName": "X70S-EV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2022",
+          "yearFrom": 2019,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/12270c26aadbd8976515.jpg",
+          "thumbnailUrl": "catalog/photos/12270c26aadbd8976515.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80718",
+                  "optionName": "1.5 l / 170 a.g.",
+                  "modelId": "4187",
+                  "modelName": "X70S-EV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/12270c26aadbd8976515.jpg",
+                  "thumbnailUrl": "catalog/photos/12270c26aadbd8976515.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8247",
+      "modelName": "Shanhai L6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f60a16f5b09406643e44.jpg",
+          "thumbnailUrl": "catalog/photos/f60a16f5b09406643e44.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80719",
+                  "optionName": "1.5 l / 19.43 kWh / 204 a.g.",
+                  "modelId": "8247",
+                  "modelName": "Shanhai L6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f60a16f5b09406643e44.jpg",
+                  "thumbnailUrl": "catalog/photos/f60a16f5b09406643e44.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8268",
+      "modelName": "X70C-DM",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/8e41e10aa8f2cba34c27.jpg",
+          "thumbnailUrl": "catalog/photos/8e41e10aa8f2cba34c27.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79614",
+                  "optionName": "1.5 l / 19.43 kWh / 271 a.g.",
+                  "modelId": "8268",
+                  "modelName": "X70C-DM",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 271,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8e41e10aa8f2cba34c27.jpg",
+                  "thumbnailUrl": "catalog/photos/8e41e10aa8f2cba34c27.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9105",
+      "modelName": "T2 i-DM",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg",
+          "thumbnailUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80958",
+                  "optionName": "1.5 l / 26.7 kWh / 381 a.g.",
+                  "modelId": "9105",
+                  "modelName": "T2 i-DM",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 381,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg",
+                  "thumbnailUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg"
+                },
+                {
+                  "id": "80959",
+                  "optionName": "1.5 l / 43.2 kWh / 462 a.g.",
+                  "modelId": "9105",
+                  "modelName": "T2 i-DM",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 462,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg",
+                  "thumbnailUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
