@@ -1846,6 +1846,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "6648",
+      "modelName": "Veneno",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2013",
+          "yearFrom": 2013,
+          "yearTo": 2013,
+          "photoUrl": "catalog/photos/32a6724618876312ff2c.jpg",
+          "thumbnailUrl": "catalog/photos/32a6724618876312ff2c.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "1125",
+                  "optionName": "6.5 l / 750 a.g.",
+                  "modelId": "6648",
+                  "modelName": "Veneno",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 6.5,
+                  "engineVolumeCc": 6500,
+                  "powerHp": 750,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/32a6724618876312ff2c.jpg",
+                  "thumbnailUrl": "catalog/photos/32a6724618876312ff2c.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

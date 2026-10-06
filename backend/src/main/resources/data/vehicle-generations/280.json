@@ -439,6 +439,193 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7340",
+      "modelName": "595 Competizione",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2016 – 2022",
+          "yearFrom": 2016,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+          "thumbnailUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83862",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+                  "thumbnailUrl": "catalog/photos/35ef7927417f415c84c5.jpg"
+                },
+                {
+                  "id": "83863",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+                  "thumbnailUrl": "catalog/photos/35ef7927417f415c84c5.jpg"
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82920",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/85eec729e976ec0aeac0.jpg",
+                  "thumbnailUrl": "catalog/photos/85eec729e976ec0aeac0.jpg"
+                },
+                {
+                  "id": "82919",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/85eec729e976ec0aeac0.jpg",
+                  "thumbnailUrl": "catalog/photos/85eec729e976ec0aeac0.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2012 – 2016",
+          "yearFrom": 2012,
+          "yearTo": 2016,
+          "photoUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg",
+          "thumbnailUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81652",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg",
+                  "thumbnailUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg"
+                },
+                {
+                  "id": "81655",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg",
+                  "thumbnailUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

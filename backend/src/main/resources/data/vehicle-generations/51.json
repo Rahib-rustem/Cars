@@ -3757,6 +3757,1347 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4704",
+      "modelName": "Yuan Plus",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
+          "thumbnailUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81206",
+                  "optionName": "49.92 kWh / 204 a.g.",
+                  "modelId": "4704",
+                  "modelName": "Yuan Plus",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
+                  "thumbnailUrl": "catalog/photos/044c998b980f1a975c5c.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/cef71d9811f241cd8678.jpg",
+          "thumbnailUrl": "catalog/photos/cef71d9811f241cd8678.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "78512",
+                  "optionName": "60.48 kWh / 204 a.g.",
+                  "modelId": "4704",
+                  "modelName": "Yuan Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cef71d9811f241cd8678.jpg",
+                  "thumbnailUrl": "catalog/photos/cef71d9811f241cd8678.jpg"
+                },
+                {
+                  "id": "70669",
+                  "optionName": "49.92 kWh / 204 a.g.",
+                  "modelId": "4704",
+                  "modelName": "Yuan Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cef71d9811f241cd8678.jpg",
+                  "thumbnailUrl": "catalog/photos/cef71d9811f241cd8678.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4808",
+      "modelName": "Yangwang U8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/daf2a3f6b1225ba13ac2.jpg",
+          "thumbnailUrl": "catalog/photos/daf2a3f6b1225ba13ac2.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79628",
+                  "optionName": "2.0 l / 49.05 kWh / 1 197 a.g.",
+                  "modelId": "4808",
+                  "modelName": "Yangwang U8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/daf2a3f6b1225ba13ac2.jpg",
+                  "thumbnailUrl": "catalog/photos/daf2a3f6b1225ba13ac2.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7957",
+      "modelName": "Leopard 5",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/54c345b2be186c6445fd.jpg",
+          "thumbnailUrl": "catalog/photos/54c345b2be186c6445fd.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81121",
+                  "optionName": "1.5 l / 31.8 kWh / 687 a.g.",
+                  "modelId": "7957",
+                  "modelName": "Leopard 5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 687,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/54c345b2be186c6445fd.jpg",
+                  "thumbnailUrl": "catalog/photos/54c345b2be186c6445fd.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/0c3eca80a49561e373ff.jpg",
+          "thumbnailUrl": "catalog/photos/0c3eca80a49561e373ff.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79082",
+                  "optionName": "1.5 l / 31.8 kWh / 687 a.g.",
+                  "modelId": "7957",
+                  "modelName": "Leopard 5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 687,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0c3eca80a49561e373ff.jpg",
+                  "thumbnailUrl": "catalog/photos/0c3eca80a49561e373ff.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7958",
+      "modelName": "Leopard 8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/fb4dab89546d290785a4.jpg",
+          "thumbnailUrl": "catalog/photos/fb4dab89546d290785a4.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74995",
+                  "optionName": "2.0 l / 36.8 kWh / 952 a.g.",
+                  "modelId": "7958",
+                  "modelName": "Leopard 8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 952,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fb4dab89546d290785a4.jpg",
+                  "thumbnailUrl": "catalog/photos/fb4dab89546d290785a4.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7987",
+      "modelName": "Qin L",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/fb610a170a36681c15e2.jpg",
+          "thumbnailUrl": "catalog/photos/fb610a170a36681c15e2.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "76229",
+                  "optionName": "1.5 l / 10.0 kWh / 163 a.g.",
+                  "modelId": "7987",
+                  "modelName": "Qin L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 163,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fb610a170a36681c15e2.jpg",
+                  "thumbnailUrl": "catalog/photos/fb610a170a36681c15e2.jpg"
+                },
+                {
+                  "id": "76228",
+                  "optionName": "1.5 l / 15.0 kWh / 218 a.g.",
+                  "modelId": "7987",
+                  "modelName": "Qin L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fb610a170a36681c15e2.jpg",
+                  "thumbnailUrl": "catalog/photos/fb610a170a36681c15e2.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8029",
+      "modelName": "Chazor",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/7e96964ec127d7b30689.jpg",
+          "thumbnailUrl": "catalog/photos/7e96964ec127d7b30689.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74993",
+                  "optionName": "1.5 l / 8.3 kWh / 180 a.g.",
+                  "modelId": "8029",
+                  "modelName": "Chazor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7e96964ec127d7b30689.jpg",
+                  "thumbnailUrl": "catalog/photos/7e96964ec127d7b30689.jpg"
+                },
+                {
+                  "id": "74994",
+                  "optionName": "1.5 l / 18.3 kWh / 197 a.g.",
+                  "modelId": "8029",
+                  "modelName": "Chazor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7e96964ec127d7b30689.jpg",
+                  "thumbnailUrl": "catalog/photos/7e96964ec127d7b30689.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8030",
+      "modelName": "Sea Lion 07",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg",
+          "thumbnailUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "74998",
+                  "optionName": "80.64 kWh / 530 a.g.",
+                  "modelId": "8030",
+                  "modelName": "Sea Lion 07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 530,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg",
+                  "thumbnailUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg"
+                },
+                {
+                  "id": "74996",
+                  "optionName": "71.8 kWh / 231 a.g.",
+                  "modelId": "8030",
+                  "modelName": "Sea Lion 07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 231,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg",
+                  "thumbnailUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg"
+                },
+                {
+                  "id": "74997",
+                  "optionName": "80.64 kWh / 313 a.g.",
+                  "modelId": "8030",
+                  "modelName": "Sea Lion 07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 313,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg",
+                  "thumbnailUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8234",
+      "modelName": "Seal 07",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/61718c7fe9091a04f37d.jpg",
+          "thumbnailUrl": "catalog/photos/61718c7fe9091a04f37d.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79286",
+                  "optionName": "1.5 l / 125.0 kWh / 319 a.g.",
+                  "modelId": "8234",
+                  "modelName": "Seal 07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 319,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/61718c7fe9091a04f37d.jpg",
+                  "thumbnailUrl": "catalog/photos/61718c7fe9091a04f37d.jpg"
+                },
+                {
+                  "id": "79287",
+                  "optionName": "1.5 l / 125.0 kWh / 428 a.g.",
+                  "modelId": "8234",
+                  "modelName": "Seal 07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 428,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/61718c7fe9091a04f37d.jpg",
+                  "thumbnailUrl": "catalog/photos/61718c7fe9091a04f37d.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8271",
+      "modelName": "Leopard 3",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg",
+          "thumbnailUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79634",
+                  "optionName": "72.96 kWh / 422 a.g.",
+                  "modelId": "8271",
+                  "modelName": "Leopard 3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 422,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg",
+                  "thumbnailUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg"
+                },
+                {
+                  "id": "81201",
+                  "optionName": "72.96 kWh / 218 a.g.",
+                  "modelId": "8271",
+                  "modelName": "Leopard 3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg",
+                  "thumbnailUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8522",
+      "modelName": "Seal 05",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/031a2e1650569886ae1f.jpg",
+          "thumbnailUrl": "catalog/photos/031a2e1650569886ae1f.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80794",
+                  "optionName": "1.5 l / 7.68 kWh / 163 a.g.",
+                  "modelId": "8522",
+                  "modelName": "Seal 05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 163,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/031a2e1650569886ae1f.jpg",
+                  "thumbnailUrl": "catalog/photos/031a2e1650569886ae1f.jpg"
+                },
+                {
+                  "id": "80793",
+                  "optionName": "1.5 l / 15.87 kWh / 220 a.g.",
+                  "modelId": "8522",
+                  "modelName": "Seal 05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 220,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/031a2e1650569886ae1f.jpg",
+                  "thumbnailUrl": "catalog/photos/031a2e1650569886ae1f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8574",
+      "modelName": "Yangwang U7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/59f736b148cc718e3f05.jpg",
+          "thumbnailUrl": "catalog/photos/59f736b148cc718e3f05.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80833",
+                  "optionName": "2.0 l / 52.4 kWh / 1 306 a.g.",
+                  "modelId": "8574",
+                  "modelName": "Yangwang U7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 306,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/59f736b148cc718e3f05.jpg",
+                  "thumbnailUrl": "catalog/photos/59f736b148cc718e3f05.jpg"
+                },
+                {
+                  "id": "80832",
+                  "optionName": "135.5 kWh / 1 306 a.g.",
+                  "modelId": "8574",
+                  "modelName": "Yangwang U7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 306,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/59f736b148cc718e3f05.jpg",
+                  "thumbnailUrl": "catalog/photos/59f736b148cc718e3f05.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8575",
+      "modelName": "Han L",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/df591a65a8367c708f61.jpg",
+          "thumbnailUrl": "catalog/photos/df591a65a8367c708f61.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80836",
+                  "optionName": "1.5 l / 29.46 kWh / 272 a.g.",
+                  "modelId": "8575",
+                  "modelName": "Han L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 272,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/df591a65a8367c708f61.jpg",
+                  "thumbnailUrl": "catalog/photos/df591a65a8367c708f61.jpg"
+                },
+                {
+                  "id": "80837",
+                  "optionName": "1.5 l / 29.46 kWh / 544 a.g.",
+                  "modelId": "8575",
+                  "modelName": "Han L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 544,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/df591a65a8367c708f61.jpg",
+                  "thumbnailUrl": "catalog/photos/df591a65a8367c708f61.jpg"
+                },
+                {
+                  "id": "80835",
+                  "optionName": "83.21 kWh / 1 102 a.g.",
+                  "modelId": "8575",
+                  "modelName": "Han L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 102,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/df591a65a8367c708f61.jpg",
+                  "thumbnailUrl": "catalog/photos/df591a65a8367c708f61.jpg"
+                },
+                {
+                  "id": "80834",
+                  "optionName": "83.21 kWh / 680 a.g.",
+                  "modelId": "8575",
+                  "modelName": "Han L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 680,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/df591a65a8367c708f61.jpg",
+                  "thumbnailUrl": "catalog/photos/df591a65a8367c708f61.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8671",
+      "modelName": "Tang L",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
+          "thumbnailUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80985",
+                  "optionName": "1.5 l / 35.62 kWh / 428 a.g.",
+                  "modelId": "8671",
+                  "modelName": "Tang L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 428,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
+                  "thumbnailUrl": "catalog/photos/3d130c91a505e1ec9643.jpg"
+                },
+                {
+                  "id": "80986",
+                  "optionName": "1.5 l / 35.62 kWh / 700 a.g.",
+                  "modelId": "8671",
+                  "modelName": "Tang L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 700,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
+                  "thumbnailUrl": "catalog/photos/3d130c91a505e1ec9643.jpg"
+                },
+                {
+                  "id": "80984",
+                  "optionName": "100.53 kWh / 1 102 a.g.",
+                  "modelId": "8671",
+                  "modelName": "Tang L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 102,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
+                  "thumbnailUrl": "catalog/photos/3d130c91a505e1ec9643.jpg"
+                },
+                {
+                  "id": "80983",
+                  "optionName": "100.53 kWh / 680 a.g.",
+                  "modelId": "8671",
+                  "modelName": "Tang L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 680,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
+                  "thumbnailUrl": "catalog/photos/3d130c91a505e1ec9643.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8883",
+      "modelName": "Sea Lion 06",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
+          "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81674",
+                  "optionName": "65.28 kWh / 231 a.g.",
+                  "modelId": "8883",
+                  "modelName": "Sea Lion 06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 231,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
+                  "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
+                },
+                {
+                  "id": "81675",
+                  "optionName": "78.72 kWh / 245 a.g.",
+                  "modelId": "8883",
+                  "modelName": "Sea Lion 06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
+                  "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
+                },
+                {
+                  "id": "81677",
+                  "optionName": "1.5 l / 26.6 kWh / 218 a.g.",
+                  "modelId": "8883",
+                  "modelName": "Sea Lion 06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
+                  "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
+                },
+                {
+                  "id": "81676",
+                  "optionName": "1.5 l / 18.3 kWh / 218 a.g.",
+                  "modelId": "8883",
+                  "modelName": "Sea Lion 06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
+                  "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
+                },
+                {
+                  "id": "83610",
+                  "optionName": "1.5 l / 18.3 kWh / 319 a.g.",
+                  "modelId": "8883",
+                  "modelName": "Sea Lion 06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 319,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
+                  "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8940",
+      "modelName": "Leopard 7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg",
+          "thumbnailUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82009",
+                  "optionName": "1.5 l / 35.6 kWh / 490 a.g.",
+                  "modelId": "8940",
+                  "modelName": "Leopard 7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 490,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg",
+                  "thumbnailUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg"
+                },
+                {
+                  "id": "82008",
+                  "optionName": "1.5 l / 26.6 kWh / 272 a.g.",
+                  "modelId": "8940",
+                  "modelName": "Leopard 7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 272,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg",
+                  "thumbnailUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9190",
+      "modelName": "YangWang U8L",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f0af72cbcba43b045b77.jpg",
+          "thumbnailUrl": "catalog/photos/f0af72cbcba43b045b77.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83574",
+                  "optionName": "2.0 l / 49.05 kWh / 1 197 a.g.",
+                  "modelId": "9190",
+                  "modelName": "YangWang U8L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0af72cbcba43b045b77.jpg",
+                  "thumbnailUrl": "catalog/photos/f0af72cbcba43b045b77.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9211",
+      "modelName": "Shark 6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/ef75a653773c75c52901.jpg",
+          "thumbnailUrl": "catalog/photos/ef75a653773c75c52901.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83607",
+                  "optionName": "1.5 l / 29.6 kWh / 435 a.g.",
+                  "modelId": "9211",
+                  "modelName": "Shark 6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 435,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ef75a653773c75c52901.jpg",
+                  "thumbnailUrl": "catalog/photos/ef75a653773c75c52901.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

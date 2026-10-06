@@ -557,6 +557,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "8788",
+      "modelName": "Exlantix ET",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f1255c248ba431a7e9dd.jpg",
+          "thumbnailUrl": "catalog/photos/f1255c248ba431a7e9dd.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81417",
+                  "optionName": "1.5 l / 41.2 kWh / 469 a.g.",
+                  "modelId": "8788",
+                  "modelName": "Exlantix ET",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 469,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f1255c248ba431a7e9dd.jpg",
+                  "thumbnailUrl": "catalog/photos/f1255c248ba431a7e9dd.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

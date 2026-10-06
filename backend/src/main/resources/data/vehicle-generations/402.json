@@ -629,6 +629,216 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "8332",
+      "modelName": "S09",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
+          "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80350",
+                  "optionName": "1.6 l / 190 a.g.",
+                  "modelId": "8332",
+                  "modelName": "S09",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 190,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
+                  "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg"
+                },
+                {
+                  "id": "80351",
+                  "optionName": "2.0 l / 197 a.g.",
+                  "modelId": "8332",
+                  "modelName": "S09",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 197,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
+                  "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg"
+                },
+                {
+                  "id": "80352",
+                  "optionName": "2.0 l / 197 a.g.",
+                  "modelId": "8332",
+                  "modelName": "S09",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 197,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
+                  "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8979",
+      "modelName": "S06",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/1ea861798e07194d9c59.jpg",
+          "thumbnailUrl": "catalog/photos/1ea861798e07194d9c59.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82665",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "8979",
+                  "modelName": "S06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1ea861798e07194d9c59.jpg",
+                  "thumbnailUrl": "catalog/photos/1ea861798e07194d9c59.jpg"
+                },
+                {
+                  "id": "82666",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "8979",
+                  "modelName": "S06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1ea861798e07194d9c59.jpg",
+                  "thumbnailUrl": "catalog/photos/1ea861798e07194d9c59.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8981",
+      "modelName": "S09 DM",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
+          "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83871",
+                  "optionName": "1.5 l / 271 a.g.",
+                  "modelId": "8981",
+                  "modelName": "S09 DM",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 271,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
+                  "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

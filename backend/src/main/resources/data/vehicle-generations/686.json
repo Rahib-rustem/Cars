@@ -53,6 +53,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "8301",
+      "modelName": "X-Cross 8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2025",
+          "yearFrom": 2024,
+          "yearTo": 2025,
+          "photoUrl": "catalog/photos/2c239bd735002fc262da.jpg",
+          "thumbnailUrl": "catalog/photos/2c239bd735002fc262da.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79999",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "8301",
+                  "modelName": "X-Cross 8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2c239bd735002fc262da.jpg",
+                  "thumbnailUrl": "catalog/photos/2c239bd735002fc262da.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

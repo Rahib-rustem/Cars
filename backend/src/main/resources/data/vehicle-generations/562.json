@@ -197,6 +197,76 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7634",
+      "modelName": "7 SUV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2017",
+          "yearFrom": 2013,
+          "yearTo": 2017,
+          "photoUrl": "catalog/photos/c9947a17a1b740e959fa.jpg",
+          "thumbnailUrl": "catalog/photos/c9947a17a1b740e959fa.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "26944",
+                  "optionName": "2.2 l / 175 a.g.",
+                  "modelId": "7634",
+                  "modelName": "7 SUV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 175,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c9947a17a1b740e959fa.jpg",
+                  "thumbnailUrl": "catalog/photos/c9947a17a1b740e959fa.jpg"
+                },
+                {
+                  "id": "48685",
+                  "optionName": "2.2 l / 175 a.g.",
+                  "modelId": "7634",
+                  "modelName": "7 SUV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 175,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c9947a17a1b740e959fa.jpg",
+                  "thumbnailUrl": "catalog/photos/c9947a17a1b740e959fa.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

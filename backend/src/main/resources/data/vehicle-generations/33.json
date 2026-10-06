@@ -9250,6 +9250,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "6450",
+      "modelName": "Across",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/a4cbddc939104063309e.jpg",
+          "thumbnailUrl": "catalog/photos/a4cbddc939104063309e.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "46856",
+                  "optionName": "2.5 l / 18.1 kWh / 306 a.g.",
+                  "modelId": "6450",
+                  "modelName": "Across",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 306,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a4cbddc939104063309e.jpg",
+                  "thumbnailUrl": "catalog/photos/a4cbddc939104063309e.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

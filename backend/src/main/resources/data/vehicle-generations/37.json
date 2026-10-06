@@ -6464,6 +6464,154 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "8680",
+      "modelName": "E-Doblo",
+      "generations": [
+        {
+          "id": "281",
+          "name": "III Restaylinq",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e542895e0a1e2a180282.jpg",
+          "thumbnailUrl": "catalog/photos/e542895e0a1e2a180282.jpg",
+          "categories": [
+            {
+              "id": "65",
+              "name": "Kompakt-Van",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80191",
+                  "optionName": "50.0 kWh / 136 a.g.",
+                  "modelId": "8680",
+                  "modelName": "E-Doblo",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e542895e0a1e2a180282.jpg",
+                  "thumbnailUrl": "catalog/photos/e542895e0a1e2a180282.jpg"
+                }
+              ]
+            },
+            {
+              "id": "14",
+              "name": "Furqon",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80186",
+                  "optionName": "50.0 kWh / 136 a.g.",
+                  "modelId": "8680",
+                  "modelName": "E-Doblo",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "14",
+                  "categoryName": "Furqon",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f564e143da697ba131a0.jpg",
+                  "thumbnailUrl": "catalog/photos/f564e143da697ba131a0.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "17",
+          "name": "III",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/8678b725085f8d8074ce.jpg",
+          "thumbnailUrl": "catalog/photos/8678b725085f8d8074ce.jpg",
+          "categories": [
+            {
+              "id": "65",
+              "name": "Kompakt-Van",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80178",
+                  "optionName": "50.0 kWh / 136 a.g.",
+                  "modelId": "8680",
+                  "modelName": "E-Doblo",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8678b725085f8d8074ce.jpg",
+                  "thumbnailUrl": "catalog/photos/8678b725085f8d8074ce.jpg"
+                }
+              ]
+            },
+            {
+              "id": "14",
+              "name": "Furqon",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80181",
+                  "optionName": "50.0 kWh / 136 a.g.",
+                  "modelId": "8680",
+                  "modelName": "E-Doblo",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "14",
+                  "categoryName": "Furqon",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f8d3ea2a7f7d388406b1.jpg",
+                  "thumbnailUrl": "catalog/photos/f8d3ea2a7f7d388406b1.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -149,6 +149,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "8174",
+      "modelName": "7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/90618d0f77c720d8b49c.jpg",
+          "thumbnailUrl": "catalog/photos/90618d0f77c720d8b49c.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "78585",
+                  "optionName": "68.03 kWh / 163 a.g.",
+                  "modelId": "8174",
+                  "modelName": "7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 163,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/90618d0f77c720d8b49c.jpg",
+                  "thumbnailUrl": "catalog/photos/90618d0f77c720d8b49c.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

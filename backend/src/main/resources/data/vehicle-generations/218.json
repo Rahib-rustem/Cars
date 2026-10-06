@@ -3446,6 +3446,123 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "3118",
+      "modelName": "M20",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2013 – 2017",
+          "yearFrom": 2013,
+          "yearTo": 2017,
+          "photoUrl": "catalog/photos/7501389ceddcd83e3713.jpg",
+          "thumbnailUrl": "catalog/photos/7501389ceddcd83e3713.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "67959",
+                  "optionName": "1.5 l / 106 a.g.",
+                  "modelId": "3118",
+                  "modelName": "M20",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 106,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7501389ceddcd83e3713.jpg",
+                  "thumbnailUrl": "catalog/photos/7501389ceddcd83e3713.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7243",
+      "modelName": "EX",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2018",
+          "yearFrom": 2016,
+          "yearTo": 2018,
+          "photoUrl": "catalog/photos/200245f70cd152e4fd06.jpg",
+          "thumbnailUrl": "catalog/photos/200245f70cd152e4fd06.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "56989",
+                  "optionName": "30.4 kWh / 71 a.g.",
+                  "modelId": "7243",
+                  "modelName": "EX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 71,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/200245f70cd152e4fd06.jpg",
+                  "thumbnailUrl": "catalog/photos/200245f70cd152e4fd06.jpg"
+                },
+                {
+                  "id": "56531",
+                  "optionName": "107 a.g.",
+                  "modelId": "7243",
+                  "modelName": "EX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 107,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/200245f70cd152e4fd06.jpg",
+                  "thumbnailUrl": "catalog/photos/200245f70cd152e4fd06.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

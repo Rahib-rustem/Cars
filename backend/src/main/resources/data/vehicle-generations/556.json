@@ -563,6 +563,76 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7617",
+      "modelName": "X2",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2017 – 2021",
+          "yearFrom": 2017,
+          "yearTo": 2021,
+          "photoUrl": "catalog/photos/43822e40eeb621f65c42.jpg",
+          "thumbnailUrl": "catalog/photos/43822e40eeb621f65c42.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72567",
+                  "optionName": "1.6 l / 125 a.g.",
+                  "modelId": "7617",
+                  "modelName": "X2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 125,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/43822e40eeb621f65c42.jpg",
+                  "thumbnailUrl": "catalog/photos/43822e40eeb621f65c42.jpg"
+                },
+                {
+                  "id": "72568",
+                  "optionName": "1.6 l / 125 a.g.",
+                  "modelId": "7617",
+                  "modelName": "X2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 125,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/43822e40eeb621f65c42.jpg",
+                  "thumbnailUrl": "catalog/photos/43822e40eeb621f65c42.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

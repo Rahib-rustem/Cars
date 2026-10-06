@@ -53,6 +53,99 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7658",
+      "modelName": "B2",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2010 – 2014",
+          "yearFrom": 2010,
+          "yearTo": 2014,
+          "photoUrl": "catalog/photos/4b8b17208d41e94676bb.jpg",
+          "thumbnailUrl": "catalog/photos/4b8b17208d41e94676bb.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "27011",
+                  "optionName": "2.8 l / 360 a.g.",
+                  "modelId": "7658",
+                  "modelName": "B2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 360,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4b8b17208d41e94676bb.jpg",
+                  "thumbnailUrl": "catalog/photos/4b8b17208d41e94676bb.jpg"
+                },
+                {
+                  "id": "27012",
+                  "optionName": "2.8 l / 420 a.g.",
+                  "modelId": "7658",
+                  "modelName": "B2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 420,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4b8b17208d41e94676bb.jpg",
+                  "thumbnailUrl": "catalog/photos/4b8b17208d41e94676bb.jpg"
+                },
+                {
+                  "id": "27014",
+                  "optionName": "3.5 l / 300 a.g.",
+                  "modelId": "7658",
+                  "modelName": "B2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 300,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4b8b17208d41e94676bb.jpg",
+                  "thumbnailUrl": "catalog/photos/4b8b17208d41e94676bb.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

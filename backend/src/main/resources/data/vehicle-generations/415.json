@@ -600,6 +600,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7383",
+      "modelName": "ES7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/ff18aa89ac618f57d8dd.jpg",
+          "thumbnailUrl": "catalog/photos/ff18aa89ac618f57d8dd.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "70795",
+                  "optionName": "150.0 kWh / 653 a.g.",
+                  "modelId": "7383",
+                  "modelName": "ES7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 653,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ff18aa89ac618f57d8dd.jpg",
+                  "thumbnailUrl": "catalog/photos/ff18aa89ac618f57d8dd.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

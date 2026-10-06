@@ -101,6 +101,122 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7748",
+      "modelName": "Cevennes",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2005 – 2026",
+          "yearFrom": 2005,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg",
+          "thumbnailUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "42646",
+                  "optionName": "1.6 l / 184 a.g.",
+                  "modelId": "7748",
+                  "modelName": "Cevennes",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 184,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg",
+                  "thumbnailUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg"
+                },
+                {
+                  "id": "42648",
+                  "optionName": "2.0 l / 140 a.g.",
+                  "modelId": "7748",
+                  "modelName": "Cevennes",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 140,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg",
+                  "thumbnailUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg"
+                },
+                {
+                  "id": "42647",
+                  "optionName": "1.6 l / 184 a.g.",
+                  "modelId": "7748",
+                  "modelName": "Cevennes",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 184,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg",
+                  "thumbnailUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg"
+                },
+                {
+                  "id": "42649",
+                  "optionName": "2.0 l / 140 a.g.",
+                  "modelId": "7748",
+                  "modelName": "Cevennes",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 140,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg",
+                  "thumbnailUrl": "catalog/photos/11ec28bad8ce7176d0eb.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -473,6 +473,123 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "5096",
+      "modelName": "N8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2024",
+          "yearFrom": 2023,
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/b77297a75d45826aafcb.jpg",
+          "thumbnailUrl": "catalog/photos/b77297a75d45826aafcb.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79129",
+                  "optionName": "1.5 l / 45.8 kWh / 490 a.g.",
+                  "modelId": "5096",
+                  "modelName": "N8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 490,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b77297a75d45826aafcb.jpg",
+                  "thumbnailUrl": "catalog/photos/b77297a75d45826aafcb.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5097",
+      "modelName": "EV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2018",
+          "yearFrom": 2014,
+          "yearTo": 2018,
+          "photoUrl": "catalog/photos/f178f3639c0aa3ad38a4.jpg",
+          "thumbnailUrl": "catalog/photos/f178f3639c0aa3ad38a4.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71495",
+                  "optionName": "47.5 kWh / 117 a.g.",
+                  "modelId": "5097",
+                  "modelName": "EV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 117,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f178f3639c0aa3ad38a4.jpg",
+                  "thumbnailUrl": "catalog/photos/f178f3639c0aa3ad38a4.jpg"
+                },
+                {
+                  "id": "71496",
+                  "optionName": "62.0 kWh / 184 a.g.",
+                  "modelId": "5097",
+                  "modelName": "EV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 184,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f178f3639c0aa3ad38a4.jpg",
+                  "thumbnailUrl": "catalog/photos/f178f3639c0aa3ad38a4.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

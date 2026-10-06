@@ -1740,6 +1740,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "8111",
+      "modelName": "K40",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/4c8680e17040cdd8ea1a.jpg",
+          "thumbnailUrl": "catalog/photos/4c8680e17040cdd8ea1a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "76031",
+                  "optionName": "1.5 l / 188 a.g.",
+                  "modelId": "8111",
+                  "modelName": "K40",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 188,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4c8680e17040cdd8ea1a.jpg",
+                  "thumbnailUrl": "catalog/photos/4c8680e17040cdd8ea1a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

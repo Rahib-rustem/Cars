@@ -161,7 +161,7 @@ The model exists in the properties list but has **no generation/modification tre
 
 `normalize_model()` in `fetch-external-catalog.py` keeps only `kind == "cars"` entries and drops `kind == "commercial"` (trucks, vans). This is an intentional MVP scope decision (passenger cars only), not a bug — but it has a confusing side-effect: a make whose real lineup is dominated by commercial vehicles still appears in the make picker if it happens to have even one stray `kind: "cars"` model, showing a near-empty, surprising model list for a brand associated with something else entirely (e.g. selecting **KamAz** — a Russian heavy-truck maker with 29 real truck models on the source site, all filtered out — shows exactly one model: **Kama-1**, a genuine small electric city car, correctly rendered but easy to mistake for a data bug).
 
-Audited against the live source API (`https://turbo.az/api/v2/properties?property=make`) on 2026-08-01:
+Audited against the live source API (`properties?property=make`) on 2026-08-01:
 
 - **364 makes stored vs 557 live** — the 193 missing makes are all correctly excluded (zero `kind: "cars"` models each). No real passenger-car makes are being silently dropped.
 - **7 makes** are "mixed" (real lineup dominated by commercial, but 1+ stray `cars` model survives): KamAz, Iveco, ZIL, Cengo, JMC, Piaggio, Tazzari. Of these:
@@ -170,6 +170,28 @@ Audited against the live source API (`https://turbo.az/api/v2/properties?propert
 - GAZ and FAW were also flagged by the commercial-vs-cars ratio heuristic but have 30 and 24 real passenger models respectively — not actually confusing, no action needed.
 
 **Decision:** leave the catalog as-is. Every one of these models is a real vehicle, not corrupted/fabricated data — removing any of them (even the 0-activity ones) would mean deleting a legitimate make/model a real seller could still want to list under. Do not prune makes based on this audit; only worth reconsidering if it starts causing real user confusion in practice.
+
+### 4.6 Source A was the wrong catalog — the external source has a second, more authoritative API
+
+A full gap-scan of every standalone (non-grouped) model against `fetch-external-autocatalog.py`'s source — the external site's **public `/autocatalog?make=X&model=Y` browse/compare page** — found **366 "gaps"**: models with zero stored generations and zero live generations on that page either. A first pass assumed these were genuine data gaps (or, for 25 of them, a "hidden under a shorter parent name" pattern like Kia "Cerato Koup" vs plain "Cerato").
+
+**That assumption was wrong, caught 2026-10-06 by direct user pushback on one case (Changan "Deepal L07")** that didn't fit either theory. Driving the external site's own ad-posting form with a real headless browser (Playwright) and capturing its network traffic revealed it actually runs **two entirely separate catalog systems**:
+
+| | `/autocatalog?make=X&model=Y` | `/api/v2/catalog/form_data.json` |
+|---|---|---|
+| Used by | the public "browse/compare" page | the site's own **ad-posting form** (`/autos/new`) — what real sellers use |
+| Param style | `make=X&model=Y` | Ransack predicates: `q[make_id_eq]=X&q[model_id_eq]=Y&q[generation_years][]=...&q[category_id_eq]=...` etc., one field at a time |
+| Coverage (this audit) | Empty for 366 models | Had real data for **303 of those 366 (82.8%)** |
+
+Confirmed live for Deepal L07 (`makeId=163`, `modelId=8679`): the public page's embedded JSON has zero entries tagged with that model id anywhere, while the posting-form API returns a full real tree — generation "2024 – 2026, I" with photo, Sedan, Plug-in Hibrid (2 battery variants) / Elektro (56.12 kWh, 252 hp), Arxa, Avtomat — pixel-identical to a live screenshot of the source's own form. Same story for all 25 of the earlier "hidden under parent" cases, including Cerato Koup, which turned out to have its own full 2-generation, 8-modification tree directly — **no parent-borrowing needed**. An earlier fix that made Cerato-Koup-style models borrow a parent model's data, filtered by body type (`vehicle-model-parent-fallback.json` + a `buildParentFallbackProfile` branch in `VehicleCatalogService`), was built and shipped on the wrong premise and has since been **reverted** — every one of those 25 models now has its own real, directly-imported data instead.
+
+**Fix:** `scripts/fetch-external-posting-catalog.py` — reverse-engineered client for the real API (field-by-field Ransack query building, generation-label and modification-name parsing). `scripts/rescan-gaps-via-formdata.py` re-walked all 366 gaps against it. `scripts/import-formdata-trees.py` merged the 303 real trees (743 modifications total) straight into the relevant `vehicle-generations/{makeId}.json` shards — purely additive, since every one of those 366 was genuinely empty beforehand, so there was nothing to conflict with. (The intermediate scan state/report/crawled-tree files were scratch output under `scripts/catalog-verify/` and have been deleted post-import — re-run the scripts above to regenerate them if needed.)
+
+The remaining **63 of 366** came back empty from the real API too — now a high-confidence final gap list (Mercedes 8, Maxus 6, OMODA JAECOO 6, Evolution 5, the rest scattered 1–3 each): true rarities/replicas/concepts with no structured data on either of the source's own systems.
+
+**Lingering, lower-priority finding:** `fetch-external-autocatalog.py` (and everything built on it before this discovery) still only talks to the old, less-complete public page. It happened to be "good enough" for the makes/models that already had real data, but is now known to under-report for others. Not yet revisited — a future full re-fetch should prefer `fetch-external-posting-catalog.py`'s API instead, or use both and merge.
+
+**Related fix, independent of the above — `resolveListingCatalogDisplay` no longer guesses across unrelated models.** This method (shows a saved listing's `generationName`/`modificationName` as text) used to fall back to scanning *every other model in the same make* whenever the listing's own model had no generations entry — matching purely by `generationId`/`modificationId` value, with no check that the match actually belonged to that model. Now: if a specific `modelId` is known but has no generations of its own, it returns `null` names instead of guessing — a missing label beats a wrong one. The one case that still legitimately needs the old any-model-in-this-make search is a named series group (e.g. "E-Class"), which has no flat `modelId` of its own — that path is unchanged. See `VehicleCatalogServiceTest#resolveListingCatalogDisplay_*`.
 
 ---
 
@@ -338,9 +360,8 @@ group so it can be individually ranked among the real groups; everything non-pop
 in one shared bucket, appended after. See
 `VehicleCatalogServiceTest#pickerModelsForMake_popularUngroupedModelRanksAmongPopularGroups`.
 
-The curated list — now covering the 22 makes with real turbo.az listing volume, ranked by
-that volume rather than general market-knowledge articles — is seeded in
-`V78__correct_popular_models_turboaz_data.sql` (V77 was an earlier, less accurate first pass;
+The curated list — now covering the 22 makes with real external-source listing volume, ranked by
+that volume rather than general market-knowledge articles — is seeded in a migration (V77 was an earlier, less accurate first pass;
 V78 resets and replaces it). It's also mirrored into the classpath
 `vehicle-catalog.json` — both the `popular`/`sortOrder` flags **and** the physical array order
 of `modelGroups`/`models` — because that JSON is what's used whenever the DB-backed catalog is
@@ -415,7 +436,9 @@ Prints makes/models/generations/modifications counts, empty makes, and legacy sp
 | No structured data | Short flow + manual entry | User input |
 | Live listing scrape | Last resort at runtime | `ExternalCatalogVariantClient` (opt-in) |
 
-Priority: **generation shards → stored specs → optional live external sync**.
+Priority: **generation shards → stored specs → optional live external sync**. See §4.6 for how a model
+ends up in the first row even when the external source's *public* browse page has nothing for it — the real
+ad-posting catalog API is checked (and imported) separately, not at request time.
 
 ---
 
@@ -437,6 +460,8 @@ Priority: **generation shards → stored specs → optional live external sync**
 | Fetch — generations | `scripts/fetch-external-autocatalog.py` |
 | Fetch — legacy specs | `scripts/fetch-external-model-specs.py` |
 | Backend service | `backend/.../VehicleCatalogService.java` |
+| Gap-scan audit scripts (public page, §4.6 background) | `scripts/find-catalog-gaps.py`, `scripts/deep-check-gaps.py` |
+| Real ad-posting catalog API client + rescan + import (§4.6) | `scripts/fetch-external-posting-catalog.py`, `scripts/rescan-gaps-via-formdata.py`, `scripts/import-formdata-trees.py` |
 | External clients | `backend/.../ExternalCatalog*.java` |
 | API controller | `backend/.../VehicleCatalogController.java` |
 | Frontend flow | `apps/public/.../VehicleProgressiveFlow.tsx` |

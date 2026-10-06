@@ -4659,6 +4659,193 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "3233",
+      "modelName": "718 Boxster S",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2022",
+          "yearFrom": 2016,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/4be7e46823a6b532cd59.jpg",
+          "thumbnailUrl": "catalog/photos/4be7e46823a6b532cd59.jpg",
+          "categories": [
+            {
+              "id": "8",
+              "name": "Rodster",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "5579",
+                  "optionName": "2.5 l / 350 a.g.",
+                  "modelId": "3233",
+                  "modelName": "718 Boxster S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 350,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4be7e46823a6b532cd59.jpg",
+                  "thumbnailUrl": "catalog/photos/4be7e46823a6b532cd59.jpg"
+                },
+                {
+                  "id": "1113",
+                  "optionName": "2.5 l / 350 a.g.",
+                  "modelId": "3233",
+                  "modelName": "718 Boxster S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 350,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4be7e46823a6b532cd59.jpg",
+                  "thumbnailUrl": "catalog/photos/4be7e46823a6b532cd59.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3236",
+      "modelName": "718 Cayman S",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2021",
+          "yearFrom": 2016,
+          "yearTo": 2021,
+          "photoUrl": "catalog/photos/980323518ebe743b420b.jpg",
+          "thumbnailUrl": "catalog/photos/980323518ebe743b420b.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "1118",
+                  "optionName": "2.5 l / 350 a.g.",
+                  "modelId": "3236",
+                  "modelName": "718 Cayman S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 350,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/980323518ebe743b420b.jpg",
+                  "thumbnailUrl": "catalog/photos/980323518ebe743b420b.jpg"
+                },
+                {
+                  "id": "5583",
+                  "optionName": "2.5 l / 350 a.g.",
+                  "modelId": "3236",
+                  "modelName": "718 Cayman S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 350,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/980323518ebe743b420b.jpg",
+                  "thumbnailUrl": "catalog/photos/980323518ebe743b420b.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8200",
+      "modelName": "718 Spyder RS",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2026",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/cbf1692ffb5296cfe3be.jpg",
+          "thumbnailUrl": "catalog/photos/cbf1692ffb5296cfe3be.jpg",
+          "categories": [
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80594",
+                  "optionName": "4.0 l / 500 a.g.",
+                  "modelId": "8200",
+                  "modelName": "718 Spyder RS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 500,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cbf1692ffb5296cfe3be.jpg",
+                  "thumbnailUrl": "catalog/photos/cbf1692ffb5296cfe3be.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

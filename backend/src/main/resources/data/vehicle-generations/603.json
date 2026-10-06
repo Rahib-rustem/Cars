@@ -431,6 +431,99 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7810",
+      "modelName": "G01FF",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2018 – 2026",
+          "yearFrom": 2018,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/0a50175210782d20113e.jpg",
+          "thumbnailUrl": "catalog/photos/0a50175210782d20113e.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "73491",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "7810",
+                  "modelName": "G01FF",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0a50175210782d20113e.jpg",
+                  "thumbnailUrl": "catalog/photos/0a50175210782d20113e.jpg"
+                },
+                {
+                  "id": "73492",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "7810",
+                  "modelName": "G01FF",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0a50175210782d20113e.jpg",
+                  "thumbnailUrl": "catalog/photos/0a50175210782d20113e.jpg"
+                },
+                {
+                  "id": "73490",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "7810",
+                  "modelName": "G01FF",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0a50175210782d20113e.jpg",
+                  "thumbnailUrl": "catalog/photos/0a50175210782d20113e.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -969,6 +969,76 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "393",
+      "modelName": "31514",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1985 – 2013",
+          "yearFrom": 1985,
+          "yearTo": 2013,
+          "photoUrl": "catalog/photos/b92d96869aa2867d51e7.jpg",
+          "thumbnailUrl": "catalog/photos/b92d96869aa2867d51e7.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83735",
+                  "optionName": "2.5 l / 90 a.g.",
+                  "modelId": "393",
+                  "modelName": "31514",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 90,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b92d96869aa2867d51e7.jpg",
+                  "thumbnailUrl": "catalog/photos/b92d96869aa2867d51e7.jpg"
+                },
+                {
+                  "id": "83736",
+                  "optionName": "2.9 l / 85 a.g.",
+                  "modelId": "393",
+                  "modelName": "31514",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 85,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b92d96869aa2867d51e7.jpg",
+                  "thumbnailUrl": "catalog/photos/b92d96869aa2867d51e7.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

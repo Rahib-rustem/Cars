@@ -414,6 +414,146 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4640",
+      "modelName": "U",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "yearFrom": 2020,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/6e79230c5176e38f00b2.jpg",
+          "thumbnailUrl": "catalog/photos/6e79230c5176e38f00b2.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "70701",
+                  "optionName": "54.32 kWh / 161 a.g.",
+                  "modelId": "4640",
+                  "modelName": "U",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 161,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6e79230c5176e38f00b2.jpg",
+                  "thumbnailUrl": "catalog/photos/6e79230c5176e38f00b2.jpg"
+                },
+                {
+                  "id": "70697",
+                  "optionName": "58.24 kWh / 204 a.g.",
+                  "modelId": "4640",
+                  "modelName": "U",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6e79230c5176e38f00b2.jpg",
+                  "thumbnailUrl": "catalog/photos/6e79230c5176e38f00b2.jpg"
+                },
+                {
+                  "id": "70700",
+                  "optionName": "81.57 kWh / 295 a.g.",
+                  "modelId": "4640",
+                  "modelName": "U",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 295,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6e79230c5176e38f00b2.jpg",
+                  "thumbnailUrl": "catalog/photos/6e79230c5176e38f00b2.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7381",
+      "modelName": "X",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/717769da67c4cd3dd147.jpg",
+          "thumbnailUrl": "catalog/photos/717769da67c4cd3dd147.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72260",
+                  "optionName": "55.8 kWh / 163 a.g.",
+                  "modelId": "7381",
+                  "modelName": "X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 163,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/717769da67c4cd3dd147.jpg",
+                  "thumbnailUrl": "catalog/photos/717769da67c4cd3dd147.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

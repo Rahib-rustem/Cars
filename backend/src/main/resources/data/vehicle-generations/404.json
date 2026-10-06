@@ -1266,6 +1266,193 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "4456",
+      "modelName": "Cortez",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2014 – 2018",
+          "yearFrom": 2014,
+          "yearTo": 2018,
+          "photoUrl": "catalog/photos/ab2df08d2a20f3fb1f20.jpg",
+          "thumbnailUrl": "catalog/photos/ab2df08d2a20f3fb1f20.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80727",
+                  "optionName": "1.5 l / 140 a.g.",
+                  "modelId": "4456",
+                  "modelName": "Cortez",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 140,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ab2df08d2a20f3fb1f20.jpg",
+                  "thumbnailUrl": "catalog/photos/ab2df08d2a20f3fb1f20.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4459",
+      "modelName": "Asta",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/aae1c3c49c136df368aa.jpg",
+          "thumbnailUrl": "catalog/photos/aae1c3c49c136df368aa.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82757",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "4459",
+                  "modelName": "Asta",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/aae1c3c49c136df368aa.jpg",
+                  "thumbnailUrl": "catalog/photos/aae1c3c49c136df368aa.jpg"
+                },
+                {
+                  "id": "82758",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "4459",
+                  "modelName": "Asta",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/aae1c3c49c136df368aa.jpg",
+                  "thumbnailUrl": "catalog/photos/aae1c3c49c136df368aa.jpg"
+                },
+                {
+                  "id": "82759",
+                  "optionName": "2.0 l / 1.8 kWh / 177 a.g.",
+                  "modelId": "4459",
+                  "modelName": "Asta",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/aae1c3c49c136df368aa.jpg",
+                  "thumbnailUrl": "catalog/photos/aae1c3c49c136df368aa.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9193",
+      "modelName": "Alvez S ",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/a7193a1d5e1d4aeff9ff.jpg",
+          "thumbnailUrl": "catalog/photos/a7193a1d5e1d4aeff9ff.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79108",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "9193",
+                  "modelName": "Alvez S ",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a7193a1d5e1d4aeff9ff.jpg",
+                  "thumbnailUrl": "catalog/photos/a7193a1d5e1d4aeff9ff.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

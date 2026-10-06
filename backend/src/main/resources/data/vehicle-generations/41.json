@@ -15983,6 +15983,146 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "1321",
+      "modelName": "Tacuma",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2000 – 2008",
+          "yearFrom": 2000,
+          "yearTo": 2008,
+          "photoUrl": "catalog/photos/41d88371721498829e52.jpg",
+          "thumbnailUrl": "catalog/photos/41d88371721498829e52.jpg",
+          "categories": [
+            {
+              "id": "65",
+              "name": "Kompakt-Van",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "66350",
+                  "optionName": "1.6 l / 105 a.g.",
+                  "modelId": "1321",
+                  "modelName": "Tacuma",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 105,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/41d88371721498829e52.jpg",
+                  "thumbnailUrl": "catalog/photos/41d88371721498829e52.jpg"
+                },
+                {
+                  "id": "66351",
+                  "optionName": "2.0 l / 121 a.g.",
+                  "modelId": "1321",
+                  "modelName": "Tacuma",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 121,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/41d88371721498829e52.jpg",
+                  "thumbnailUrl": "catalog/photos/41d88371721498829e52.jpg"
+                },
+                {
+                  "id": "66352",
+                  "optionName": "2.0 l / 121 a.g.",
+                  "modelId": "1321",
+                  "modelName": "Tacuma",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 121,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/41d88371721498829e52.jpg",
+                  "thumbnailUrl": "catalog/photos/41d88371721498829e52.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "6568",
+      "modelName": "Classic",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2004 – 2008",
+          "yearFrom": 2004,
+          "yearTo": 2008,
+          "photoUrl": "catalog/photos/5b40c783892177978ddf.jpg",
+          "thumbnailUrl": "catalog/photos/5b40c783892177978ddf.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "61456",
+                  "optionName": "2.2 l / 141 a.g.",
+                  "modelId": "6568",
+                  "modelName": "Classic",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 141,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b40c783892177978ddf.jpg",
+                  "thumbnailUrl": "catalog/photos/5b40c783892177978ddf.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

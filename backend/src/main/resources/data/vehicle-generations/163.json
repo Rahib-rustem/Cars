@@ -4199,6 +4199,1124 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "5174",
+      "modelName": "Deepal SL03",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg",
+          "thumbnailUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79401",
+                  "optionName": "1.5 l / 28.39 kWh / 218 a.g.",
+                  "modelId": "5174",
+                  "modelName": "Deepal SL03",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg",
+                  "thumbnailUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg"
+                },
+                {
+                  "id": "79400",
+                  "optionName": "1.5 l / 18.99 kWh / 238 a.g.",
+                  "modelId": "5174",
+                  "modelName": "Deepal SL03",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg",
+                  "thumbnailUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg"
+                },
+                {
+                  "id": "79402",
+                  "optionName": "79.97 kWh / 218 a.g.",
+                  "modelId": "5174",
+                  "modelName": "Deepal SL03",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg",
+                  "thumbnailUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg"
+                },
+                {
+                  "id": "79404",
+                  "optionName": "58.1 kWh / 258 a.g.",
+                  "modelId": "5174",
+                  "modelName": "Deepal SL03",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 258,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg",
+                  "thumbnailUrl": "catalog/photos/83bfa092e2c3b04bd4b4.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5177",
+      "modelName": "X7 Plus",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/532b26704296a8e6e806.jpg",
+          "thumbnailUrl": "catalog/photos/532b26704296a8e6e806.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79639",
+                  "optionName": "1.5 l / 170 a.g.",
+                  "modelId": "5177",
+                  "modelName": "X7 Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/532b26704296a8e6e806.jpg",
+                  "thumbnailUrl": "catalog/photos/532b26704296a8e6e806.jpg"
+                },
+                {
+                  "id": "79638",
+                  "optionName": "1.5 l / 188 a.g.",
+                  "modelId": "5177",
+                  "modelName": "X7 Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 188,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/532b26704296a8e6e806.jpg",
+                  "thumbnailUrl": "catalog/photos/532b26704296a8e6e806.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5179",
+      "modelName": "Qiyuan A05",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/f7227e33f1b9664e4b70.jpg",
+          "thumbnailUrl": "catalog/photos/f7227e33f1b9664e4b70.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "71172",
+                  "optionName": "1.5 l / 9.07 kWh / 190 a.g.",
+                  "modelId": "5179",
+                  "modelName": "Qiyuan A05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 190,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f7227e33f1b9664e4b70.jpg",
+                  "thumbnailUrl": "catalog/photos/f7227e33f1b9664e4b70.jpg"
+                },
+                {
+                  "id": "71161",
+                  "optionName": "1.5 l / 18.99 kWh / 215 a.g.",
+                  "modelId": "5179",
+                  "modelName": "Qiyuan A05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 215,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f7227e33f1b9664e4b70.jpg",
+                  "thumbnailUrl": "catalog/photos/f7227e33f1b9664e4b70.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5180",
+      "modelName": "Qiyuan A06",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/c4bef4e1563b91f65eb3.jpg",
+          "thumbnailUrl": "catalog/photos/c4bef4e1563b91f65eb3.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "78409",
+                  "optionName": "1.5 l / 28.39 kWh / 163 a.g.",
+                  "modelId": "5180",
+                  "modelName": "Qiyuan A06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 163,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c4bef4e1563b91f65eb3.jpg",
+                  "thumbnailUrl": "catalog/photos/c4bef4e1563b91f65eb3.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5181",
+      "modelName": "Qiyuan A07",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/b301814b53cbcd4e7eef.jpg",
+          "thumbnailUrl": "catalog/photos/b301814b53cbcd4e7eef.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83897",
+                  "optionName": "79.97 kWh / 218 a.g.",
+                  "modelId": "5181",
+                  "modelName": "Qiyuan A07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b301814b53cbcd4e7eef.jpg",
+                  "thumbnailUrl": "catalog/photos/b301814b53cbcd4e7eef.jpg"
+                },
+                {
+                  "id": "71162",
+                  "optionName": "58.1 kWh / 258 a.g.",
+                  "modelId": "5181",
+                  "modelName": "Qiyuan A07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 258,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b301814b53cbcd4e7eef.jpg",
+                  "thumbnailUrl": "catalog/photos/b301814b53cbcd4e7eef.jpg"
+                },
+                {
+                  "id": "71163",
+                  "optionName": "1.5 l / 28.4 kWh / 218 a.g.",
+                  "modelId": "5181",
+                  "modelName": "Qiyuan A07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b301814b53cbcd4e7eef.jpg",
+                  "thumbnailUrl": "catalog/photos/b301814b53cbcd4e7eef.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7967",
+      "modelName": "Uni-Z",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/c41d0d1439a890be9ba4.jpg",
+          "thumbnailUrl": "catalog/photos/c41d0d1439a890be9ba4.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79085",
+                  "optionName": "1.5 l / 18.4 kWh / 215 a.g.",
+                  "modelId": "7967",
+                  "modelName": "Uni-Z",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 215,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c41d0d1439a890be9ba4.jpg",
+                  "thumbnailUrl": "catalog/photos/c41d0d1439a890be9ba4.jpg"
+                },
+                {
+                  "id": "79084",
+                  "optionName": "1.5 l / 181 a.g.",
+                  "modelId": "7967",
+                  "modelName": "Uni-Z",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 181,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c41d0d1439a890be9ba4.jpg",
+                  "thumbnailUrl": "catalog/photos/c41d0d1439a890be9ba4.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8156",
+      "modelName": "Deepal G318",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/942af69a871c50f36729.jpg",
+          "thumbnailUrl": "catalog/photos/942af69a871c50f36729.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "78524",
+                  "optionName": "1.5 l / 35.07 kWh / 430 a.g.",
+                  "modelId": "8156",
+                  "modelName": "Deepal G318",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 430,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/942af69a871c50f36729.jpg",
+                  "thumbnailUrl": "catalog/photos/942af69a871c50f36729.jpg"
+                },
+                {
+                  "id": "78523",
+                  "optionName": "1.5 l / 35.07 kWh / 252 a.g.",
+                  "modelId": "8156",
+                  "modelName": "Deepal G318",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 252,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/942af69a871c50f36729.jpg",
+                  "thumbnailUrl": "catalog/photos/942af69a871c50f36729.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8273",
+      "modelName": "Deepal S05",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/fbd2cfced6226fdfd9fe.jpg",
+          "thumbnailUrl": "catalog/photos/fbd2cfced6226fdfd9fe.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79643",
+                  "optionName": "1.5 l / 17.08 kWh / 218 a.g.",
+                  "modelId": "8273",
+                  "modelName": "Deepal S05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fbd2cfced6226fdfd9fe.jpg",
+                  "thumbnailUrl": "catalog/photos/fbd2cfced6226fdfd9fe.jpg"
+                },
+                {
+                  "id": "79642",
+                  "optionName": "56.12 kWh / 238 a.g.",
+                  "modelId": "8273",
+                  "modelName": "Deepal S05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fbd2cfced6226fdfd9fe.jpg",
+                  "thumbnailUrl": "catalog/photos/fbd2cfced6226fdfd9fe.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8294",
+      "modelName": "Nevo E07",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg",
+          "thumbnailUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79924",
+                  "optionName": "1.5 l / 39.06 kWh / 492 a.g.",
+                  "modelId": "8294",
+                  "modelName": "Nevo E07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 492,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg",
+                  "thumbnailUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg"
+                },
+                {
+                  "id": "79923",
+                  "optionName": "1.5 l / 39.06 kWh / 314 a.g.",
+                  "modelId": "8294",
+                  "modelName": "Nevo E07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 314,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg",
+                  "thumbnailUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg"
+                },
+                {
+                  "id": "79922",
+                  "optionName": "89.98 kWh / 343 a.g.",
+                  "modelId": "8294",
+                  "modelName": "Nevo E07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 343,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg",
+                  "thumbnailUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg"
+                },
+                {
+                  "id": "79921",
+                  "optionName": "89.98 kWh / 598 a.g.",
+                  "modelId": "8294",
+                  "modelName": "Nevo E07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 598,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg",
+                  "thumbnailUrl": "catalog/photos/ab68e3c67507bb866c5f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8358",
+      "modelName": "Uni-V iDD",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/17df99def1e9636108e7.jpg",
+          "thumbnailUrl": "catalog/photos/17df99def1e9636108e7.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "79635",
+                  "optionName": "1.5 l / 18.99 kWh / 215 a.g.",
+                  "modelId": "8358",
+                  "modelName": "Uni-V iDD",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 215,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/17df99def1e9636108e7.jpg",
+                  "thumbnailUrl": "catalog/photos/17df99def1e9636108e7.jpg"
+                },
+                {
+                  "id": "80965",
+                  "optionName": "1.5 l / 18.99 kWh / 325 a.g.",
+                  "modelId": "8358",
+                  "modelName": "Uni-V iDD",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 325,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/17df99def1e9636108e7.jpg",
+                  "thumbnailUrl": "catalog/photos/17df99def1e9636108e7.jpg"
+                },
+                {
+                  "id": "79636",
+                  "optionName": "1.5 l / 18.4 kWh / 335 a.g.",
+                  "modelId": "8358",
+                  "modelName": "Uni-V iDD",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 335,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/17df99def1e9636108e7.jpg",
+                  "thumbnailUrl": "catalog/photos/17df99def1e9636108e7.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8565",
+      "modelName": "Nevo Q07",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/ecce57446ea611d1705a.jpg",
+          "thumbnailUrl": "catalog/photos/ecce57446ea611d1705a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82982",
+                  "optionName": "1.5 l / 21.5 kWh / 224 a.g.",
+                  "modelId": "8565",
+                  "modelName": "Nevo Q07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 224,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ecce57446ea611d1705a.jpg",
+                  "thumbnailUrl": "catalog/photos/ecce57446ea611d1705a.jpg"
+                },
+                {
+                  "id": "82981",
+                  "optionName": "1.5 l / 31.7 kWh / 374 a.g.",
+                  "modelId": "8565",
+                  "modelName": "Nevo Q07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 374,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ecce57446ea611d1705a.jpg",
+                  "thumbnailUrl": "catalog/photos/ecce57446ea611d1705a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8579",
+      "modelName": "Qiyuan Q07",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/713502a7c39501648c4a.jpg",
+          "thumbnailUrl": "catalog/photos/713502a7c39501648c4a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80845",
+                  "optionName": "1.5 l / 21.5 kWh / 224 a.g.",
+                  "modelId": "8579",
+                  "modelName": "Qiyuan Q07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 224,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/713502a7c39501648c4a.jpg",
+                  "thumbnailUrl": "catalog/photos/713502a7c39501648c4a.jpg"
+                },
+                {
+                  "id": "80844",
+                  "optionName": "1.5 l / 31.7 kWh / 374 a.g.",
+                  "modelId": "8579",
+                  "modelName": "Qiyuan Q07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 374,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/713502a7c39501648c4a.jpg",
+                  "thumbnailUrl": "catalog/photos/713502a7c39501648c4a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8616",
+      "modelName": "Deepal S09",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/264600478a4069c4dcd5.jpg",
+          "thumbnailUrl": "catalog/photos/264600478a4069c4dcd5.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80881",
+                  "optionName": "1.5 l / 40.18 kWh / 492 a.g.",
+                  "modelId": "8616",
+                  "modelName": "Deepal S09",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 492,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/264600478a4069c4dcd5.jpg",
+                  "thumbnailUrl": "catalog/photos/264600478a4069c4dcd5.jpg"
+                },
+                {
+                  "id": "80880",
+                  "optionName": "1.5 l / 40.18 kWh / 314 a.g.",
+                  "modelId": "8616",
+                  "modelName": "Deepal S09",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 314,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/264600478a4069c4dcd5.jpg",
+                  "thumbnailUrl": "catalog/photos/264600478a4069c4dcd5.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8679",
+      "modelName": "Deepal L07",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/d271b3fda425d59db403.jpg",
+          "thumbnailUrl": "catalog/photos/d271b3fda425d59db403.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80998",
+                  "optionName": "1.5 l / 28.39 kWh / 218 a.g.",
+                  "modelId": "8679",
+                  "modelName": "Deepal L07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d271b3fda425d59db403.jpg",
+                  "thumbnailUrl": "catalog/photos/d271b3fda425d59db403.jpg"
+                },
+                {
+                  "id": "80999",
+                  "optionName": "1.5 l / 35.07 kWh / 258 a.g.",
+                  "modelId": "8679",
+                  "modelName": "Deepal L07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 258,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d271b3fda425d59db403.jpg",
+                  "thumbnailUrl": "catalog/photos/d271b3fda425d59db403.jpg"
+                },
+                {
+                  "id": "80997",
+                  "optionName": "56.12 kWh / 252 a.g.",
+                  "modelId": "8679",
+                  "modelName": "Deepal L07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 252,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d271b3fda425d59db403.jpg",
+                  "thumbnailUrl": "catalog/photos/d271b3fda425d59db403.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

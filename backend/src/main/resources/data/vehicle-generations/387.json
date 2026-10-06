@@ -641,6 +641,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "9100",
+      "modelName": "Yueyi 07",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/321e22481249a3c1ae61.jpg",
+          "thumbnailUrl": "catalog/photos/321e22481249a3c1ae61.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83248",
+                  "optionName": "1.5 l / 30.9 kWh / 228 a.g.",
+                  "modelId": "9100",
+                  "modelName": "Yueyi 07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 228,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/321e22481249a3c1ae61.jpg",
+                  "thumbnailUrl": "catalog/photos/321e22481249a3c1ae61.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

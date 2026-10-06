@@ -2121,6 +2121,240 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "3143",
+      "modelName": "Sing",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2005 – 2010",
+          "yearFrom": 2005,
+          "yearTo": 2010,
+          "photoUrl": "catalog/photos/391848fcde76c39a1699.jpg",
+          "thumbnailUrl": "catalog/photos/391848fcde76c39a1699.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "29103",
+                  "optionName": "2.2 l / 105 a.g.",
+                  "modelId": "3143",
+                  "modelName": "Sing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 105,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/391848fcde76c39a1699.jpg",
+                  "thumbnailUrl": "catalog/photos/391848fcde76c39a1699.jpg"
+                },
+                {
+                  "id": "29102",
+                  "optionName": "2.2 l / 102 a.g.",
+                  "modelId": "3143",
+                  "modelName": "Sing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 102,
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/391848fcde76c39a1699.jpg",
+                  "thumbnailUrl": "catalog/photos/391848fcde76c39a1699.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8577",
+      "modelName": "WEY 03",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e1291b36a29687ca5254.jpg",
+          "thumbnailUrl": "catalog/photos/e1291b36a29687ca5254.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80842",
+                  "optionName": "2.0 l / 34.0 kWh / 367 a.g.",
+                  "modelId": "8577",
+                  "modelName": "WEY 03",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 367,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e1291b36a29687ca5254.jpg",
+                  "thumbnailUrl": "catalog/photos/e1291b36a29687ca5254.jpg"
+                },
+                {
+                  "id": "80841",
+                  "optionName": "2.0 l / 34.0 kWh / 442 a.g.",
+                  "modelId": "8577",
+                  "modelName": "WEY 03",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 442,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e1291b36a29687ca5254.jpg",
+                  "thumbnailUrl": "catalog/photos/e1291b36a29687ca5254.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8578",
+      "modelName": "WEY 07",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/b0626c19f57323692988.jpg",
+          "thumbnailUrl": "catalog/photos/b0626c19f57323692988.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "80843",
+                  "optionName": "1.5 l / 42.5 kWh / 517 a.g.",
+                  "modelId": "8578",
+                  "modelName": "WEY 07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 517,
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b0626c19f57323692988.jpg",
+                  "thumbnailUrl": "catalog/photos/b0626c19f57323692988.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8963",
+      "modelName": "WEY 05",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/84b949508e7543216fe9.jpg",
+          "thumbnailUrl": "catalog/photos/84b949508e7543216fe9.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82249",
+                  "optionName": "2.0 l / 39.96 kWh / 421 a.g.",
+                  "modelId": "8963",
+                  "modelName": "WEY 05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 421,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/84b949508e7543216fe9.jpg",
+                  "thumbnailUrl": "catalog/photos/84b949508e7543216fe9.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

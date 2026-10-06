@@ -18008,6 +18008,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "6404",
+      "modelName": "Meriva OPC",
+      "generations": [
+        {
+          "id": "1625",
+          "name": "A Restaylinq",
+          "yearsLabel": "2006 – 2010",
+          "yearFrom": 2006,
+          "yearTo": 2010,
+          "photoUrl": "catalog/photos/a8528ddff0e934bf01e1.jpg",
+          "thumbnailUrl": "catalog/photos/a8528ddff0e934bf01e1.jpg",
+          "categories": [
+            {
+              "id": "65",
+              "name": "Kompakt-Van",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "65818",
+                  "optionName": "1.6 l / 180 a.g.",
+                  "modelId": "6404",
+                  "modelName": "Meriva OPC",
+                  "generationId": "1625",
+                  "generationName": "A Restaylinq",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 180,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8528ddff0e934bf01e1.jpg",
+                  "thumbnailUrl": "catalog/photos/a8528ddff0e934bf01e1.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

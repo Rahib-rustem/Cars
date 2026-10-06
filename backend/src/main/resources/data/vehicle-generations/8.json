@@ -16753,6 +16753,396 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "1180",
+      "modelName": "Cerato Koup",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2013 – 2016",
+          "yearFrom": 2013,
+          "yearTo": 2016,
+          "photoUrl": "catalog/photos/a55802e91434d1b3a45c.jpg",
+          "thumbnailUrl": "catalog/photos/a55802e91434d1b3a45c.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72529",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "1180",
+                  "modelName": "Cerato Koup",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a55802e91434d1b3a45c.jpg",
+                  "thumbnailUrl": "catalog/photos/a55802e91434d1b3a45c.jpg"
+                },
+                {
+                  "id": "82875",
+                  "optionName": "2.0 l / 173 a.g.",
+                  "modelId": "1180",
+                  "modelName": "Cerato Koup",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 173,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a55802e91434d1b3a45c.jpg",
+                  "thumbnailUrl": "catalog/photos/a55802e91434d1b3a45c.jpg"
+                },
+                {
+                  "id": "72530",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "1180",
+                  "modelName": "Cerato Koup",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a55802e91434d1b3a45c.jpg",
+                  "thumbnailUrl": "catalog/photos/a55802e91434d1b3a45c.jpg"
+                },
+                {
+                  "id": "82874",
+                  "optionName": "2.0 l / 173 a.g.",
+                  "modelId": "1180",
+                  "modelName": "Cerato Koup",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 173,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a55802e91434d1b3a45c.jpg",
+                  "thumbnailUrl": "catalog/photos/a55802e91434d1b3a45c.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2008 – 2013",
+          "yearFrom": 2008,
+          "yearTo": 2013,
+          "photoUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg",
+          "thumbnailUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "72526",
+                  "optionName": "1.6 l / 126 a.g.",
+                  "modelId": "1180",
+                  "modelName": "Cerato Koup",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 126,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg",
+                  "thumbnailUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg"
+                },
+                {
+                  "id": "72528",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "1180",
+                  "modelName": "Cerato Koup",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg",
+                  "thumbnailUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg"
+                },
+                {
+                  "id": "72525",
+                  "optionName": "1.6 l / 126 a.g.",
+                  "modelId": "1180",
+                  "modelName": "Cerato Koup",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 126,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg",
+                  "thumbnailUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg"
+                },
+                {
+                  "id": "72527",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "1180",
+                  "modelName": "Cerato Koup",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg",
+                  "thumbnailUrl": "catalog/photos/3b9ae5f26b66b382eb8a.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5124",
+      "modelName": "EV5",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/a7c09203919c20c0d8df.jpg",
+          "thumbnailUrl": "catalog/photos/a7c09203919c20c0d8df.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82791",
+                  "optionName": "64.2 kWh / 218 a.g.",
+                  "modelId": "5124",
+                  "modelName": "EV5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f867d967f3911938ce38.jpg",
+                  "thumbnailUrl": "catalog/photos/f867d967f3911938ce38.jpg"
+                },
+                {
+                  "id": "83957",
+                  "optionName": "88.1 kWh / 218 a.g.",
+                  "modelId": "5124",
+                  "modelName": "EV5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 218,
+                  "seats": 1,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f867d967f3911938ce38.jpg",
+                  "thumbnailUrl": "catalog/photos/f867d967f3911938ce38.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8072",
+      "modelName": "KX3",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2023",
+          "yearFrom": 2019,
+          "yearTo": 2023,
+          "photoUrl": "catalog/photos/aa3ec60ed041334ed217.jpg",
+          "thumbnailUrl": "catalog/photos/aa3ec60ed041334ed217.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "75543",
+                  "optionName": "1.5 l / 115 a.g.",
+                  "modelId": "8072",
+                  "modelName": "KX3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 115,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/aa3ec60ed041334ed217.jpg",
+                  "thumbnailUrl": "catalog/photos/aa3ec60ed041334ed217.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8812",
+      "modelName": "EV6 GT",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – 2026",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e99262f0babbcfe9371b.jpg",
+          "thumbnailUrl": "catalog/photos/e99262f0babbcfe9371b.jpg",
+          "categories": [
+            {
+              "id": "2",
+              "name": "Hetçbek, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "46810",
+                  "optionName": "77.4 kWh / 576 a.g.",
+                  "modelId": "8812",
+                  "modelName": "EV6 GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 576,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e99262f0babbcfe9371b.jpg",
+                  "thumbnailUrl": "catalog/photos/e99262f0babbcfe9371b.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

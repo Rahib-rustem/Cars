@@ -679,6 +679,53 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "9030",
+      "modelName": "Chiron Pur Sport",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2016 – 2023",
+          "yearFrom": 2016,
+          "yearTo": 2023,
+          "photoUrl": "catalog/photos/1c21c75190efb9097ef4.jpg",
+          "thumbnailUrl": "catalog/photos/1c21c75190efb9097ef4.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "7167",
+                  "optionName": "8.0 l / 1 500 a.g.",
+                  "modelId": "9030",
+                  "modelName": "Chiron Pur Sport",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 8.0,
+                  "engineVolumeCc": 8000,
+                  "powerHp": 500,
+                  "seats": 2,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1c21c75190efb9097ef4.jpg",
+                  "thumbnailUrl": "catalog/photos/1c21c75190efb9097ef4.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

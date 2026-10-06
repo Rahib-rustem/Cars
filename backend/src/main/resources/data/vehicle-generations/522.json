@@ -163,6 +163,122 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "7512",
+      "modelName": "Kondor",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "1998 – 2002",
+          "yearFrom": 1998,
+          "yearTo": 2002,
+          "photoUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg",
+          "thumbnailUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "33178",
+                  "optionName": "2.0 l / 117 a.g.",
+                  "modelId": "7512",
+                  "modelName": "Kondor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 117,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg",
+                  "thumbnailUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg"
+                },
+                {
+                  "id": "64481",
+                  "optionName": "2.0 l / 133 a.g.",
+                  "modelId": "7512",
+                  "modelName": "Kondor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 133,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg",
+                  "thumbnailUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg"
+                },
+                {
+                  "id": "33177",
+                  "optionName": "2.0 l / 117 a.g.",
+                  "modelId": "7512",
+                  "modelName": "Kondor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 117,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg",
+                  "thumbnailUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg"
+                },
+                {
+                  "id": "64480",
+                  "optionName": "2.0 l / 133 a.g.",
+                  "modelId": "7512",
+                  "modelName": "Kondor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 133,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg",
+                  "thumbnailUrl": "catalog/photos/f25d95bc1ad34b8b60a6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

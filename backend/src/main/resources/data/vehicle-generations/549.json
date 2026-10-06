@@ -149,6 +149,99 @@
           ]
         }
       ]
+    },
+    {
+      "modelId": "9038",
+      "modelName": "J8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
+          "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "75514",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "9038",
+                  "modelName": "J8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
+                  "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg"
+                },
+                {
+                  "id": "82998",
+                  "optionName": "1.5 l / 34.5 kWh / 460 a.g.",
+                  "modelId": "9038",
+                  "modelName": "J8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 460,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
+                  "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg"
+                },
+                {
+                  "id": "83727",
+                  "optionName": "1.5 l / 19.4 kWh / 347 a.g.",
+                  "modelId": "9038",
+                  "modelName": "J8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 347,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
+                  "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
