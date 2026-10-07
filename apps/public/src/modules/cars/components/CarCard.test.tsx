@@ -45,6 +45,7 @@ function makeCar(overrides: Partial<Car> = {}): Car {
     marketId: null,
     extras: null,
     engineSize: null,
+    batteryCapacity: null,
     horsepower: null,
     doors: null,
     seats: null,

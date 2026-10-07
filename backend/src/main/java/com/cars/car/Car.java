@@ -77,6 +77,9 @@ public class Car {
     private String bodyType;
     private Integer engineSize;
     private Integer horsepower;
+    /** Electric/plug-in hybrid only — kWh. Null for combustion-only listings. */
+    @Column(precision = 6, scale = 2)
+    private BigDecimal batteryCapacity;
     private Integer doors;
     private Integer seats;
 

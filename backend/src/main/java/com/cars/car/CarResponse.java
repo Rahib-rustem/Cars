@@ -30,6 +30,7 @@ public class CarResponse {
     private String bodyType;
     private Integer engineSize;
     private Integer horsepower;
+    private BigDecimal batteryCapacity;
     private Integer doors;
     private Integer seats;
     private String generationId;
@@ -155,6 +156,7 @@ public class CarResponse {
                 .bodyType(car.getBodyType())
                 .engineSize(car.getEngineSize())
                 .horsepower(car.getHorsepower())
+                .batteryCapacity(car.getBatteryCapacity())
                 .doors(car.getDoors())
                 .seats(car.getSeats())
                 .generationId(car.getGenerationId())

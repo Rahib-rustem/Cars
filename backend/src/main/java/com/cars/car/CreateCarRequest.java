@@ -48,6 +48,8 @@ public class CreateCarRequest {
     private String bodyType;
     private Integer engineSize;
     private Integer horsepower;
+    @DecimalMin(value = "0.0", message = ValidationMessages.MIN)
+    private BigDecimal batteryCapacity;
     private Integer doors;
     private Integer seats;
 

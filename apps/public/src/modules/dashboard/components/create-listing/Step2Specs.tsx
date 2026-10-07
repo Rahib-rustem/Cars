@@ -159,20 +159,17 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
         ) : (
           <>
             <EngineSpecCascade
-              makeId={form.makeId}
-              modelId={form.modelId}
-              modelName={form.model}
-              year={form.year}
-              generationId={form.generationId}
-              bodyTypeId={form.bodyTypeId}
-              bodyType={form.bodyType}
               fuelType={form.fuelType}
               engineSize={form.engineSize}
               horsepower={form.horsepower}
+              batteryCapacity={form.batteryCapacity}
               transmission={form.transmission}
               onChange={onChange}
               fuelError={errors.includes('fuelType') ? t('car.fuel') : undefined}
               transmissionError={errors.includes('transmission') ? t('car.transmission') : undefined}
+              engineError={errors.includes('engineSize') ? t('car.engine') : undefined}
+              horsepowerError={errors.includes('horsepower') ? t('car.hp') : undefined}
+              engineVolumes={meta?.engineVolumes}
             />
             {/* Models with no generation data never had a way to record drivetrain at all
                 (not auto, not manual) — falls back to the global catalog option list, same
