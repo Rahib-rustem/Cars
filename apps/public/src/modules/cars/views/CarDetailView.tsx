@@ -202,6 +202,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     car.bodyType    ? { label: t('car.body'), value: car.bodyType } : null,
     car.color       ? { label: t('car.color'),  value: car.color } : null,
     { label: t('car.engine'), value: engineSummary },
+    car.batteryCapacity ? { label: t('car.battery'), value: `${car.batteryCapacity} ${t('listing.unit.kwh')}` } : null,
     { label: t('car.mileage'),      value: formatMileage(car.mileage, locale, car.mileageUnit ?? 'km') },
     { label: t('car.transmission'), value: t(transmissionTypeKey(car.transmission)) },
     car.drivetrain  ? { label: t('car.drivetrain'), value: car.drivetrain } : null,

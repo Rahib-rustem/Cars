@@ -207,6 +207,37 @@ class CarServiceIntegrationTest {
     }
 
     @Test
+    void createCar_batteryCapacity_roundTripsAndStaysOptional() {
+        User seller = newBuyer();
+
+        CreateCarRequest electric = validRequest();
+        electric.setFuelType(FuelType.ELECTRIC);
+        electric.setBatteryCapacity(BigDecimal.valueOf(75.5));
+        CarResponse created = create(seller, electric);
+        assertEquals(0, BigDecimal.valueOf(75.5).compareTo(created.getBatteryCapacity()));
+
+        CreateCarRequest petrol = validRequest();
+        CarResponse createdWithoutBattery = create(seller, petrol);
+        assertNull(createdWithoutBattery.getBatteryCapacity());
+    }
+
+    @Test
+    void updateCar_batteryCapacity_changesPersist() {
+        User seller = newBuyer();
+        CreateCarRequest initial = validRequest();
+        initial.setFuelType(FuelType.PLUG_IN_HYBRID);
+        initial.setBatteryCapacity(BigDecimal.valueOf(12.0));
+        CarResponse created = create(seller, initial);
+
+        CreateCarRequest edit = validRequest();
+        edit.setFuelType(FuelType.PLUG_IN_HYBRID);
+        edit.setBatteryCapacity(BigDecimal.valueOf(18.3));
+        CarResponse updated = carService.updateCar(created.getId(), edit, seller.getId());
+
+        assertEquals(0, BigDecimal.valueOf(18.3).compareTo(updated.getBatteryCapacity()));
+    }
+
+    @Test
     void getCarBySlug_isReadOnly_doesNotIncrementViewCount() {
         // View counting moved to the separate recordView() call (fired client-side, not tied
         // to this — cached — read path) so a cached repeat fetch doesn't silently stop counting.

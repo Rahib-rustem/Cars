@@ -141,10 +141,12 @@ describe('ListingDetailsForm — real cascade pause/resume', () => {
       await waitFor(() => expect(latest.form.transmissionId).toBe('auto'), { timeout: 2000 });
       expect(latest.cascadePaused).toBe(false);
 
-      // The user taps the answered fuel-type chip to clear it — its
-      // *answered* chip shows the mapped canonical value ('GASOLINE'),
-      // not the raw catalog label ('Benzin') the unanswered picker showed.
-      fireEvent.click(await screen.findByText('GASOLINE'));
+      // The user taps the answered fuel-type chip to clear it — the chip
+      // shows the translated label for the canonical value (t(fuelTypeKey
+      // ('GASOLINE')) === 'Benzin'), not the raw enum string. It happens to
+      // read the same as the catalog's own label here, but only one of the
+      // two is ever rendered at once (answered chip vs. unanswered picker).
+      fireEvent.click(await screen.findByText('Benzin'));
       expect(latest.cascadePaused).toBe(true);
       expect(latest.form.fuelTypeId).toBe('');
       expect(latest.form.drivetrainId).toBe('');

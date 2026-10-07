@@ -328,6 +328,7 @@ public class CarService {
                 .bodyType(request.getBodyType())
                 .engineSize(request.getEngineSize())
                 .horsepower(request.getHorsepower())
+                .batteryCapacity(request.getBatteryCapacity())
                 .doors(request.getDoors())
                 .seats(request.getSeats())
                 .generationId(request.getGenerationId())
@@ -446,6 +447,7 @@ public class CarService {
         car.setBodyType(request.getBodyType());
         car.setEngineSize(request.getEngineSize());
         car.setHorsepower(request.getHorsepower());
+        car.setBatteryCapacity(request.getBatteryCapacity());
         car.setDoors(request.getDoors());
         car.setSeats(request.getSeats());
         car.setGenerationId(request.getGenerationId());

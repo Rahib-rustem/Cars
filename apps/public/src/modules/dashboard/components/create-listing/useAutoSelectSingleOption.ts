@@ -102,8 +102,14 @@ function nextSingleAutoSelect({
 
   if (!form.year) return null;
 
-  // Body type — auto when exactly one category.
-  if (bodyCategories.length === 1 && !isVehicleFieldComplete('bodyType', form)) {
+  // Body type — auto only when the ONE category comes from real catalog
+  // generation data (hasCascade). For a model with no generation data,
+  // bodyCategories falls back to vehicle-model-specs.json's own one-best-guess
+  // category (or the global list) — turbo.az never silently narrows that for
+  // the user, so neither do we (istifadəçi: "turbo heç vaxt heç nəyi
+  // avtomatik seçmir" — confirmed bug case: Mercedes AMG One auto-picked
+  // "Coupe" from a single legacy-spec guess the user never chose).
+  if (hasCascade && bodyCategories.length === 1 && !isVehicleFieldComplete('bodyType', form)) {
     const opt = bodyCategories[0];
     return {
       bodyType: opt.name,
@@ -219,10 +225,13 @@ function nextSingleAutoSelect({
     return null;
   }
 
-  // Seats after color. Market is never auto-selected.
+  // Seats after color. Market is never auto-selected. Only for real catalog
+  // generation data (hasCascade) — profile.seats for a no-generation model is
+  // the same one-best-guess legacy source as bodyCategories above, so it gets
+  // the same "never auto-pick from a guess" treatment.
   if (!form.color.trim()) return null;
 
-  const seatOptions = profile?.seats?.length ? profile.seats : [];
+  const seatOptions = hasCascade && profile?.seats?.length ? profile.seats : [];
   if (seatOptions.length === 1 && !isVehicleFieldComplete('seats', form)) {
     return { seats: String(seatOptions[0]) };
   }
