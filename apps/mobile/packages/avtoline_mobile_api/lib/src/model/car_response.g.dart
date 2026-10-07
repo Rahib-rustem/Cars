@@ -11,6 +11,8 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse barterPossible(bool? barterPossible);
 
+  CarResponse batteryCapacity(num? batteryCapacity);
+
   CarResponse bodyType(String? bodyType);
 
   CarResponse bumpedAt(DateTime? bumpedAt);
@@ -154,6 +156,7 @@ abstract class _$CarResponseCWProxy {
   CarResponse call({
     bool? availableByOrder,
     bool? barterPossible,
+    num? batteryCapacity,
     String? bodyType,
     DateTime? bumpedAt,
     String? color,
@@ -237,6 +240,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   @override
   CarResponse barterPossible(bool? barterPossible) =>
       this(barterPossible: barterPossible);
+
+  @override
+  CarResponse batteryCapacity(num? batteryCapacity) =>
+      this(batteryCapacity: batteryCapacity);
 
   @override
   CarResponse bodyType(String? bodyType) => this(bodyType: bodyType);
@@ -477,6 +484,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   CarResponse call({
     Object? availableByOrder = const $CopyWithPlaceholder(),
     Object? barterPossible = const $CopyWithPlaceholder(),
+    Object? batteryCapacity = const $CopyWithPlaceholder(),
     Object? bodyType = const $CopyWithPlaceholder(),
     Object? bumpedAt = const $CopyWithPlaceholder(),
     Object? color = const $CopyWithPlaceholder(),
@@ -554,6 +562,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.barterPossible
           // ignore: cast_nullable_to_non_nullable
           : barterPossible as bool?,
+      batteryCapacity: batteryCapacity == const $CopyWithPlaceholder()
+          ? _value.batteryCapacity
+          // ignore: cast_nullable_to_non_nullable
+          : batteryCapacity as num?,
       bodyType: bodyType == const $CopyWithPlaceholder()
           ? _value.bodyType
           // ignore: cast_nullable_to_non_nullable
@@ -844,6 +856,7 @@ CarResponse _$CarResponseFromJson(
   final val = CarResponse(
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
     barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
+    batteryCapacity: $checkedConvert('batteryCapacity', (v) => v as num?),
     bodyType: $checkedConvert('bodyType', (v) => v as String?),
     bumpedAt: $checkedConvert(
       'bumpedAt',
@@ -967,6 +980,7 @@ Map<String, dynamic> _$CarResponseToJson(
 ) => <String, dynamic>{
   'availableByOrder': ?instance.availableByOrder,
   'barterPossible': ?instance.barterPossible,
+  'batteryCapacity': ?instance.batteryCapacity,
   'bodyType': ?instance.bodyType,
   'bumpedAt': ?instance.bumpedAt?.toIso8601String(),
   'color': ?instance.color,

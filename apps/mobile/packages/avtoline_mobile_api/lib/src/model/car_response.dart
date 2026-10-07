@@ -23,6 +23,8 @@ class CarResponse {
 
     this.barterPossible,
 
+    this.batteryCapacity,
+
     this.bodyType,
 
     this.bumpedAt,
@@ -163,6 +165,9 @@ class CarResponse {
 
   @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
   final bool? barterPossible;
+
+  @JsonKey(name: r'batteryCapacity', required: false, includeIfNull: false)
+  final num? batteryCapacity;
 
   @JsonKey(name: r'bodyType', required: false, includeIfNull: false)
   final String? bodyType;
@@ -379,6 +384,7 @@ class CarResponse {
       other is CarResponse &&
           other.availableByOrder == availableByOrder &&
           other.barterPossible == barterPossible &&
+          other.batteryCapacity == batteryCapacity &&
           other.bodyType == bodyType &&
           other.bumpedAt == bumpedAt &&
           other.color == color &&
@@ -451,6 +457,7 @@ class CarResponse {
   int get hashCode =>
       availableByOrder.hashCode +
       barterPossible.hashCode +
+      batteryCapacity.hashCode +
       bodyType.hashCode +
       bumpedAt.hashCode +
       color.hashCode +

@@ -23,6 +23,8 @@ class CreateCarRequest {
 
     this.barterPossible,
 
+    this.batteryCapacity,
+
     this.bodyType,
 
     required this.color,
@@ -109,6 +111,10 @@ class CreateCarRequest {
 
   @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
   final bool? barterPossible;
+
+  // minimum: 0.0
+  @JsonKey(name: r'batteryCapacity', required: false, includeIfNull: false)
+  final num? batteryCapacity;
 
   @JsonKey(name: r'bodyType', required: false, includeIfNull: false)
   final String? bodyType;
@@ -242,6 +248,7 @@ class CreateCarRequest {
       other is CreateCarRequest &&
           other.availableByOrder == availableByOrder &&
           other.barterPossible == barterPossible &&
+          other.batteryCapacity == batteryCapacity &&
           other.bodyType == bodyType &&
           other.color == color &&
           other.condition == condition &&
@@ -287,6 +294,7 @@ class CreateCarRequest {
   int get hashCode =>
       availableByOrder.hashCode +
       barterPossible.hashCode +
+      batteryCapacity.hashCode +
       bodyType.hashCode +
       color.hashCode +
       condition.hashCode +

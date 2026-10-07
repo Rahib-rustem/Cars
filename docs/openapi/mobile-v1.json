@@ -2229,6 +2229,11 @@
           "barterPossible" : {
             "type" : "boolean"
           },
+          "batteryCapacity" : {
+            "minimum" : 0.0,
+            "exclusiveMinimum" : false,
+            "type" : "number"
+          },
           "bodyType" : {
             "type" : "string"
           },
@@ -2422,6 +2427,9 @@
           },
           "barterPossible" : {
             "type" : "boolean"
+          },
+          "batteryCapacity" : {
+            "type" : "number"
           },
           "bodyType" : {
             "type" : "string"

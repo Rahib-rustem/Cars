@@ -11,6 +11,8 @@ abstract class _$CreateCarRequestCWProxy {
 
   CreateCarRequest barterPossible(bool? barterPossible);
 
+  CreateCarRequest batteryCapacity(num? batteryCapacity);
+
   CreateCarRequest bodyType(String? bodyType);
 
   CreateCarRequest color(String color);
@@ -102,6 +104,7 @@ abstract class _$CreateCarRequestCWProxy {
   CreateCarRequest call({
     bool? availableByOrder,
     bool? barterPossible,
+    num? batteryCapacity,
     String? bodyType,
     String color,
     CreateCarRequestConditionEnum condition,
@@ -158,6 +161,10 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
   @override
   CreateCarRequest barterPossible(bool? barterPossible) =>
       this(barterPossible: barterPossible);
+
+  @override
+  CreateCarRequest batteryCapacity(num? batteryCapacity) =>
+      this(batteryCapacity: batteryCapacity);
 
   @override
   CreateCarRequest bodyType(String? bodyType) => this(bodyType: bodyType);
@@ -309,6 +316,7 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
   CreateCarRequest call({
     Object? availableByOrder = const $CopyWithPlaceholder(),
     Object? barterPossible = const $CopyWithPlaceholder(),
+    Object? batteryCapacity = const $CopyWithPlaceholder(),
     Object? bodyType = const $CopyWithPlaceholder(),
     Object? color = const $CopyWithPlaceholder(),
     Object? condition = const $CopyWithPlaceholder(),
@@ -359,6 +367,10 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
           ? _value.barterPossible
           // ignore: cast_nullable_to_non_nullable
           : barterPossible as bool?,
+      batteryCapacity: batteryCapacity == const $CopyWithPlaceholder()
+          ? _value.batteryCapacity
+          // ignore: cast_nullable_to_non_nullable
+          : batteryCapacity as num?,
       bodyType: bodyType == const $CopyWithPlaceholder()
           ? _value.bodyType
           // ignore: cast_nullable_to_non_nullable
@@ -556,6 +568,7 @@ CreateCarRequest _$CreateCarRequestFromJson(
   final val = CreateCarRequest(
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
     barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
+    batteryCapacity: $checkedConvert('batteryCapacity', (v) => v as num?),
     bodyType: $checkedConvert('bodyType', (v) => v as String?),
     color: $checkedConvert('color', (v) => v as String),
     condition: $checkedConvert(
@@ -631,6 +644,7 @@ Map<String, dynamic> _$CreateCarRequestToJson(
 ) => <String, dynamic>{
   'availableByOrder': ?instance.availableByOrder,
   'barterPossible': ?instance.barterPossible,
+  'batteryCapacity': ?instance.batteryCapacity,
   'bodyType': ?instance.bodyType,
   'color': instance.color,
   'condition': _$CreateCarRequestConditionEnumEnumMap[instance.condition]!,

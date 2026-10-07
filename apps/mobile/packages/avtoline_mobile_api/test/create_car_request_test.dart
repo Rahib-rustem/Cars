@@ -17,6 +17,11 @@ void main() {
       // TODO
     });
 
+    // num batteryCapacity
+    test('to test the property `batteryCapacity`', () async {
+      // TODO
+    });
+
     // String bodyType
     test('to test the property `bodyType`', () async {
       // TODO
