@@ -209,6 +209,7 @@ export interface Car {
   extraCodes?: string[] | null;
   engineSize: number | null;
   horsepower: number | null;
+  batteryCapacity: number | null;
   doors: number | null;
   seats: number | null;
   description: string | null;
@@ -282,6 +283,7 @@ export interface CreateCarRequest {
   bodyType?: string;
   engineSize?: number;
   horsepower?: number;
+  batteryCapacity?: number;
   doors?: number;
   seats?: number;
   generationId?: string;
@@ -594,6 +596,7 @@ export interface AdminCar {
   bodyType: string | null;
   engineSize: number | null;
   horsepower: number | null;
+  batteryCapacity: number | null;
   doors: number | null;
   seats: number | null;
   generationId: string | null;

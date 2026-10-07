@@ -59,6 +59,12 @@ BODY_CATEGORY_FILES: dict[str, str] = {
     "6": "pickup_double_cab-3f8a2159eaebfe8dd50580a7259a510f1f6b8509222b950c499d3466317faec5.png",
     "8": "roadster-33cca2c5335a79b3908e1181b31f36a814ebc1b1d101c7519da929cb6db43559.png",
     "11": "cabriolet-ad9f5c445c3a907491934042a766d2ba8370486e4a3ac92ef699104084c88dbc.png",
+    # Category id "14" = "Furqon" (cargo/panel van) in the current real-catalog id
+    # scheme, used by 312 generations. The CDN filename says "van" because it was
+    # scraped under turbo.az's old public-catalog numbering, where id 14 was
+    # separately named "Van" there — a coincidental id collision across two
+    # different turbo.az APIs, not a renumbering of the same category. Do not
+    # move this to "19" (our current "Van" id, unused in generation data).
     "14": "van-1bcf63c08cbecca1f7edd8f7e184f53d8fa2c6dfbb96443e93c43eb468c3ed51.png",
     "21": "suv_5_doors-28adeec88a3a72e97be2ace86ad9b191ea42da270d2e3c341c21440c14c62d36.png",
     "28": "liftback-29b9fdd354f058ee862adf973ed626797003bca38c582e79525e9ee43e752261.png",

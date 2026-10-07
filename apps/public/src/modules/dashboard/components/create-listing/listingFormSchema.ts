@@ -36,6 +36,8 @@ export interface ListingFormState {
   transmission: Transmission | '';
   engineSize:  string;
   horsepower:  string;
+  /** Electric/plug-in hybrid only, kWh. */
+  batteryCapacity: string;
   doors:       string;
   seats:       string;
   vin:         string;
@@ -71,7 +73,7 @@ export const EMPTY_FORM: ListingFormState = {
   generationId: '', generationName: '', fuelTypeId: '', drivetrainId: '', drivetrain: '',
   transmissionId: '', modificationId: '', color: '', marketId: '', marketName: '', extras: [],
   price: '', priceCurrency: 'AZN', mileage: '', mileageUnit: 'km', fuelType: '', transmission: '',
-  engineSize: '', horsepower: '', doors: '', seats: '',
+  engineSize: '', horsepower: '', batteryCapacity: '', doors: '', seats: '',
   vin: '', location: '', description: '',
   hasHit: false, painted: false, forParts: false,
   contactName: '', contactPhone: '', contactEmail: '',
@@ -103,6 +105,7 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     bodyType:     f.bodyType   || undefined,
     engineSize:   f.engineSize ? Number(f.engineSize) * 1000 : undefined,
     horsepower:   f.horsepower ? Number(f.horsepower) : undefined,
+    batteryCapacity: f.batteryCapacity ? Number(f.batteryCapacity) : undefined,
     doors:        f.doors      ? Number(f.doors)      : undefined,
     seats:        f.seats      ? Number(f.seats)      : undefined,
     generationId: f.generationId || undefined,
@@ -171,6 +174,8 @@ export function validateStep1(
     if (options.hasMods && !f.modificationId) errors.push('modification');
   } else {
     if (!f.fuelType) errors.push('fuelType');
+    if (!f.engineSize.trim()) errors.push('engineSize');
+    if (!f.horsepower.trim()) errors.push('horsepower');
     if (!f.transmission) errors.push('transmission');
   }
 
@@ -287,6 +292,7 @@ export function resetVehicleCascadeFields(): Partial<ListingFormState> {
     transmission: '',
     engineSize: '',
     horsepower: '',
+    batteryCapacity: '',
     doors: '',
     seats: '',
   };

@@ -62,6 +62,7 @@ function carToForm(car: Car): ListingFormState {
     transmission: car.transmission,
     engineSize: car.engineSize ? String(car.engineSize / 1000) : '',
     horsepower: car.horsepower ? String(car.horsepower) : '',
+    batteryCapacity: car.batteryCapacity ? String(car.batteryCapacity) : '',
     doors: car.doors ? String(car.doors) : '',
     seats: car.seats ? String(car.seats) : '',
     vin: car.vin ?? '',

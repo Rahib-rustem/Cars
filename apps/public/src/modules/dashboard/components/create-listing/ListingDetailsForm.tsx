@@ -8,7 +8,6 @@ import type {
   Transmission,
   VehicleMeta,
   VehicleModelProfile,
-  VehicleOption,
 } from '@cars/types';
 import { Button, cn, Input } from '@/design-system';
 import type { TranslationKey } from '@cars/shared/i18n';
@@ -29,6 +28,7 @@ import { EngineSpecCascade } from './EngineSpecCascade';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { useAutoSelectSingleOption } from './useAutoSelectSingleOption';
 import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
+import { fuelTypeKey, transmissionTypeKey } from '@cars/shared';
 import { bodyCategoryIconUrl } from './bodyCategoryIcons';
 import { VehicleConditionFields } from './VehicleConditionFields';
 
@@ -310,7 +310,6 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
   const [meta, setMeta] = useState<VehicleMeta | null>(null);
   const [baseProfile, setBaseProfile] = useState<VehicleModelProfile | null>(null);
   const [baseProfileLoading, setBaseProfileLoading] = useState(false);
-  const [fetchedBodyCategories, setFetchedBodyCategories] = useState<VehicleOption[]>([]);
   const [makeLogoUrl, setMakeLogoUrl] = useState<string | null>(null);
 
   const { profile: cascadeProfile } = useVehicleCascadeProfile(form);
@@ -362,33 +361,17 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
     [profile?.years, meta?.years],
   );
 
+  // No-generation-data models always get the full global body-type list — never
+  // narrowed to a per-model legacy-spec guess (vehicle-model-specs.json's own
+  // categories, e.g. Mercedes AMG One's single stored "Coupe"). turbo.az shows
+  // every body type for the user to pick when it has no real catalog data for a
+  // model; narrowing to one guessed value — even just as the only visible
+  // option, auto-select aside — reads as a false "this is known" signal. Same
+  // "never silently narrow a guess" rule as the seats/fuel/engine fixes above.
   const bodyCategories = useMemo(() => {
     if (hasCascade && profile?.categories?.length) return profile.categories;
-    return fetchedBodyCategories;
-  }, [hasCascade, profile?.categories, fetchedBodyCategories]);
-
-  useEffect(() => {
-    if (!form.makeId || !form.modelId) {
-      setFetchedBodyCategories([]);
-      return;
-    }
-    if (hasCascade && profile?.categories?.length) {
-      setFetchedBodyCategories([]);
-      return;
-    }
-    let cancelled = false;
-    vehicleCatalogApi
-      .categoriesForModel(form.makeId, form.modelId, form.model)
-      .then((res) => {
-        if (!cancelled) setFetchedBodyCategories(res.data);
-      })
-      .catch(() => {
-        if (!cancelled) setFetchedBodyCategories([]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [form.makeId, form.modelId, form.model, hasCascade, profile?.categories?.length]);
+    return meta?.categories ?? [];
+  }, [hasCascade, profile?.categories, meta?.categories]);
 
   useAutoSelectSingleOption({
     form,
@@ -542,6 +525,8 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
       fuelType: 'listing.validation.fuelType',
       drivetrain: 'listing.validation.drivetrain',
       transmission: 'listing.validation.transmission',
+      engineSize: 'listing.validation.engineSize',
+      horsepower: 'listing.validation.horsepower',
       modification: 'listing.validation.modification',
       color: 'listing.validation.color',
       market: 'listing.validation.market',
@@ -852,7 +837,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                 <SelectedChip
                   id="fuelType"
                   fieldLabel={t('car.fuel')}
-                  value={form.fuelType || form.fuelTypeId}
+                  value={form.fuelType ? t(fuelTypeKey(form.fuelType as FuelType)) : form.fuelTypeId}
                   clearLabel={clearLabel}
                   onClear={() => {
                     onChange({
@@ -892,7 +877,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                 <SelectedChip
                   id="transmission"
                   fieldLabel={t('car.transmission')}
-                  value={form.transmission || form.transmissionId}
+                  value={form.transmission ? t(transmissionTypeKey(form.transmission as Transmission)) : form.transmissionId}
                   clearLabel={clearLabel}
                   onClear={() => {
                     onChange({
@@ -1028,20 +1013,17 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
           {showEngineSpecs && !(form.fuelType && form.transmission) && (
             <FormSection id="engineSpecs" label={t('listing.create.step.specs')} error={err('fuelType') || err('transmission')}>
               <EngineSpecCascade
-                makeId={form.makeId}
-                modelId={form.modelId}
-                modelName={form.model}
-                year={form.year}
-                generationId={form.generationId}
-                bodyTypeId={form.bodyTypeId}
-                bodyType={form.bodyType}
                 fuelType={form.fuelType}
                 engineSize={form.engineSize}
                 horsepower={form.horsepower}
+                batteryCapacity={form.batteryCapacity}
                 transmission={form.transmission}
                 onChange={onChange}
                 fuelError={err('fuelType')}
                 transmissionError={err('transmission')}
+                engineError={err('engineSize')}
+                horsepowerError={err('horsepower')}
+                engineVolumes={meta?.engineVolumes}
               />
             </FormSection>
           )}
@@ -1065,7 +1047,14 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
             </FormSection>
           )}
 
-          {showEngineSpecs && form.fuelType && form.transmission && (meta?.seats?.length ?? 0) > 0 && (
+          {/* No-generation-data models always get the full global seats list — never
+              narrowed by profile.seats (vehicle-model-specs.json's one-best-guess), same
+              "turbo never silently narrows a guess" rule as body type above. The
+              hasCascade-gated profile.seats block further below is mutually exclusive
+              with this one (showEngineSpecs only true when !hasCascade), so there's no
+              risk of "Yerlərin sayı" rendering twice. */}
+          {showEngineSpecs && form.fuelType && form.transmission
+            && (meta?.seats?.length ?? 0) > 0 && (
             <div className="space-y-2.5">
               <h3 className="text-sm font-semibold text-gray-900">{t('listing.create.seats')}</h3>
               {/* meta.seats' id is the clean integer ("8" for the "8+" option's own name) —
@@ -1090,7 +1079,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
             />
           )}
 
-          {showColorBlock && (profile?.seats?.length ?? 0) > 0 && (
+          {hasCascade && showColorBlock && (profile?.seats?.length ?? 0) > 0 && (
             <div className="space-y-2.5">
               <h3 className="text-sm font-semibold text-gray-900">{t('listing.create.seats')}</h3>
               <div className="flex flex-wrap gap-2">
