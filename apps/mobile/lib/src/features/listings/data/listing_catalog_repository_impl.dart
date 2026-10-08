@@ -124,6 +124,17 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
   );
 
   @override
+  Future<Result<List<int>>> getEngineVolumes() async {
+    try {
+      final volumes = (await _remote.getMeta()).engineVolumes ?? const [];
+      final unique = {...volumes}.toList()..sort();
+      return Success(unique);
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getCities({String? search}) =>
       _load(
         () => _remote.getCities(search: search),
@@ -215,8 +226,7 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
           modifications: [
             for (final item in source.modifications ?? const [])
               if ((item.id?.trim().isNotEmpty ?? false) &&
-                  ((item.label ?? item.optionName)?.trim().isNotEmpty ??
-                      false))
+                  ((item.label ?? item.optionName)?.trim().isNotEmpty ?? false))
                 ListingCatalogOption(
                   id: item.id!.trim(),
                   name: (item.label ?? item.optionName)!.trim(),

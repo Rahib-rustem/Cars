@@ -22,6 +22,12 @@ abstract interface class ListingCatalogRepository {
 
   Future<Result<List<ListingCatalogOption>>> getExtras();
 
+  /// Global engine-volume list (cc) — same role as web's `meta.engineVolumes`:
+  /// offered as a dropdown for models with no cascade/variant data instead
+  /// of a free-text field, so the value is always one the backend already
+  /// recognizes.
+  Future<Result<List<int>>> getEngineVolumes();
+
   Future<Result<List<ListingCatalogOption>>> getCities({String? search});
 
   Future<Result<ListingVehicleProfile>> getProfile(

@@ -1482,10 +1482,22 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingEngineSizeHint => '2.0';
 
   @override
+  String get listingEngineSizeCc => 'Mühərrik (sm³)';
+
+  @override
+  String get listingEngineSizeSelectHint => 'Mühərrikin həcmini seçin';
+
+  @override
   String get listingHorsepower => 'At gücü';
 
   @override
   String get listingHorsepowerHint => '150';
+
+  @override
+  String get listingBatteryCapacity => 'Batareyanın tutumu (kWh)';
+
+  @override
+  String get listingBatteryCapacityHint => '56';
 
   @override
   String get listingGear => 'Ötürücü';

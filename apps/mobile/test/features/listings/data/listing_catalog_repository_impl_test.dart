@@ -81,50 +81,56 @@ void main() {
     expect(colors.single.hex, '#1A1A1A');
   });
 
-  test(
-    'maps a modification\'s own engine size and horsepower, so the form '
-    'can auto-fill the free-entry fields from it — the trim carries this '
-    'data no other option kind has',
-    () async {
-      final repository = ListingCatalogRepositoryImpl(
-        _RemoteWithModificationSpecs(),
-        const FailureMapper(),
-      );
+  test('de-duplicates and sorts the engine-volume list from meta', () async {
+    final repository = ListingCatalogRepositoryImpl(
+      _RemoteWithEngineVolumes(),
+      const FailureMapper(),
+    );
 
-      final result = await repository.getProfile(
-        const ListingVehicleProfileQuery(makeId: 'bmw', modelId: 'x5'),
-      );
+    final result = await repository.getEngineVolumes();
 
-      final profile = (result as Success<ListingVehicleProfile>).value;
-      final modification = profile.modifications.single;
-      expect(modification.name, 'xDrive40i');
-      expect(modification.engineCapacityLiters, 3.0);
-      expect(modification.powerHp, 340);
-      expect(modification.doors, 4);
-      expect(modification.seats, 5);
-      // The profile's own valid seat counts (a plain option list, no
-      // modification data attached) feed the manual seats picker.
-      expect(profile.seats, [5, 7]);
-    },
-  );
+    final volumes = (result as Success<List<int>>).value;
+    expect(volumes, [1600, 2000, 2500]);
+  });
 
-  test(
-    'a modification with no id or name is dropped, same as every other '
-    'option kind',
-    () async {
-      final repository = ListingCatalogRepositoryImpl(
-        _RemoteWithIncompleteModification(),
-        const FailureMapper(),
-      );
+  test('maps a modification\'s own engine size and horsepower, so the form '
+      'can auto-fill the free-entry fields from it — the trim carries this '
+      'data no other option kind has', () async {
+    final repository = ListingCatalogRepositoryImpl(
+      _RemoteWithModificationSpecs(),
+      const FailureMapper(),
+    );
 
-      final result = await repository.getProfile(
-        const ListingVehicleProfileQuery(makeId: 'bmw', modelId: 'x5'),
-      );
+    final result = await repository.getProfile(
+      const ListingVehicleProfileQuery(makeId: 'bmw', modelId: 'x5'),
+    );
 
-      final profile = (result as Success<ListingVehicleProfile>).value;
-      expect(profile.modifications, isEmpty);
-    },
-  );
+    final profile = (result as Success<ListingVehicleProfile>).value;
+    final modification = profile.modifications.single;
+    expect(modification.name, 'xDrive40i');
+    expect(modification.engineCapacityLiters, 3.0);
+    expect(modification.powerHp, 340);
+    expect(modification.doors, 4);
+    expect(modification.seats, 5);
+    // The profile's own valid seat counts (a plain option list, no
+    // modification data attached) feed the manual seats picker.
+    expect(profile.seats, [5, 7]);
+  });
+
+  test('a modification with no id or name is dropped, same as every other '
+      'option kind', () async {
+    final repository = ListingCatalogRepositoryImpl(
+      _RemoteWithIncompleteModification(),
+      const FailureMapper(),
+    );
+
+    final result = await repository.getProfile(
+      const ListingVehicleProfileQuery(makeId: 'bmw', modelId: 'x5'),
+    );
+
+    final profile = (result as Success<ListingVehicleProfile>).value;
+    expect(profile.modifications, isEmpty);
+  });
 }
 
 final class _Remote implements ListingCatalogRemoteDataSource {
@@ -245,6 +251,34 @@ final class _RemoteWithColorHex implements ListingCatalogRemoteDataSource {
   Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse(
     colors: [VehicleColorResponse(id: 'black', name: 'Qara', hex: '#1A1A1A')],
   );
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
+
+  @override
+  Future<VehicleModelProfileResponse> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => VehicleModelProfileResponse();
+}
+
+final class _RemoteWithEngineVolumes implements ListingCatalogRemoteDataSource {
+  @override
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async =>
+      const [];
+
+  @override
+  Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
+      VehicleMakesGroupedResponse(popular: const [], other: const []);
+
+  @override
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
+      const [];
+
+  // Duplicates and out-of-order on purpose — the repository is the one
+  // that must de-dupe and sort, same as web's `[...new Set(engineVolumes)]
+  // .sort()`.
+  @override
+  Future<VehicleMetaResponse> getMeta() async =>
+      VehicleMetaResponse(engineVolumes: [2000, 1600, 2000, 2500]);
   @override
   Future<List<CityResponse>> getCities({String? search}) async => const [];
 

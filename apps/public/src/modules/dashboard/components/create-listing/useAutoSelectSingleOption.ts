@@ -105,10 +105,10 @@ function nextSingleAutoSelect({
   // Body type — auto only when the ONE category comes from real catalog
   // generation data (hasCascade). For a model with no generation data,
   // bodyCategories falls back to vehicle-model-specs.json's own one-best-guess
-  // category (or the global list) — turbo.az never silently narrows that for
-  // the user, so neither do we (istifadəçi: "turbo heç vaxt heç nəyi
-  // avtomatik seçmir" — confirmed bug case: Mercedes AMG One auto-picked
-  // "Coupe" from a single legacy-spec guess the user never chose).
+  // category (or the global list) — the external reference marketplace this
+  // UX matches never silently narrows that for the user, so neither do we
+  // (confirmed bug case: Mercedes AMG One auto-picked "Coupe" from a single
+  // legacy-spec guess the user never chose).
   if (hasCascade && bodyCategories.length === 1 && !isVehicleFieldComplete('bodyType', form)) {
     const opt = bodyCategories[0];
     return {

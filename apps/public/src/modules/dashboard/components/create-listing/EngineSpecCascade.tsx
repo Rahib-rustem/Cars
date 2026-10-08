@@ -24,9 +24,9 @@ interface Props {
   engineError?: string;
   horsepowerError?: string;
   /** Global engine-volume option list (cc), meta.engineVolumes. When present, offered
-   * as a dropdown instead of a free-text input — matches turbo.az's own no-data
-   * form, which never lets engine volume be typed in by hand (only horsepower is
-   * free text there). */
+   * as a dropdown instead of a free-text input — matches the external reference
+   * marketplace's own no-data form, which never lets engine volume be typed in by
+   * hand (only horsepower is free text there). */
   engineVolumes?: number[];
 }
 
@@ -67,14 +67,14 @@ function SpecSection({ label, required, error, children }: {
 /**
  * Specs picker for models with no real generation/modification catalog data.
  * Always the full global option lists (fuel types, engine volumes, transmissions)
- * with nothing pre-narrowed or pre-selected — matches turbo.az's own no-data
- * form exactly: it never guesses from a single legacy-spec data point, it just
- * lets the user pick everything by hand. (Previously this had a "smart mode"
- * that derived narrowed, often single-option grids from vehicle-model-specs.json's
- * one-best-guess variant — removed per istifadəçi: "turbo heç vaxt heç nəyi
- * avtomatik seçmir, tam seçim imkanı verir", confirmed after a real case
- * (Mercedes AMG One) showed body type/fuel/engine all silently narrowed to one
- * guessed value the user never actually chose.)
+ * with nothing pre-narrowed or pre-selected — matches the external reference
+ * marketplace's own no-data form exactly: it never guesses from a single
+ * legacy-spec data point, it just lets the user pick everything by hand.
+ * (Previously this had a "smart mode" that derived narrowed, often
+ * single-option grids from vehicle-model-specs.json's one-best-guess variant —
+ * removed per istifadəçi request to never auto-select, confirmed after a real
+ * case (Mercedes AMG One) showed body type/fuel/engine all silently narrowed
+ * to one guessed value the user never actually chose.)
  */
 export function EngineSpecCascade({
   fuelType,
