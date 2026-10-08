@@ -64,7 +64,7 @@ public record SeoLandingEntry(
         return new SeoLandingEntry(name, slug, path, count, lastModified, null, null, null, null, null, name, slug);
     }
 
-    /** City × make × model intersection — the long-tail combo turbo.az ranks well on
+    /** City × make × model intersection — the long-tail combo large classifieds rank well on
      * (e.g. "Chevrolet Equinox Bakıda") that plain make/model or city hubs can't cover. */
     public static SeoLandingEntry cityModel(
             String cityName, String citySlug,

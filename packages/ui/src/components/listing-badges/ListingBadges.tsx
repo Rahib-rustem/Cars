@@ -189,8 +189,9 @@ export function ListingFeatureBadges({
 /** Compact markers on cards — commercial status badges remain text for clarity. forParts
  * ("Qəzalı") moved here from the text/sticker group — istifadəçi: "Damaged talon over image
  * ... it can be danger icon and danger color" (a plain red pill in the same bottom-right
- * slot as Salon/Sifarişlə read as a loud sticker; turbo.az and every other researched
- * platform badge accident/damage status directly on the card too, but as a small marker,
+ * slot as Salon/Sifarişlə read as a loud sticker; the external reference marketplace and
+ * every other researched platform badge accident/damage status directly on the card too,
+ * but as a small marker,
  * never a sticker — see the accident-display research this was based on). */
 const CARD_ICON_KEYS = ['forParts', 'barterPossible', 'creditAvailable', 'vinVerified'] as const satisfies readonly ListingBadgeKey[];
 

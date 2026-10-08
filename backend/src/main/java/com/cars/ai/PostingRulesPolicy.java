@@ -27,7 +27,7 @@ final class PostingRulesPolicy {
               unchanged photos previously watermarked by this backend; only those may contain
               the diagonal "Avtoline.az" tiled mark.
             - Hard REJECT (code WATERMARK / LOGO): heavy decorative frames, collages with borders,
-              any OTHER platform's logo or watermark (e.g. turbo.az, bazaraz, avto.az, or any site
+              any OTHER platform's logo or watermark (e.g. bazaraz, avto.az, or any site
               other than Avtoline), phone numbers written on photos.
             - Hard REJECT (code UNRELATED): non-car photos (people-only, memes, documents-only,
               landscapes without the vehicle, random objects, interiors of houses, etc.).

@@ -1,14 +1,14 @@
 /**
  * Downscales + re-encodes a photo client-side before it reaches validateListingImageFile or
  * the upload step. Two separate real-world problems this addresses:
- *  1. A modern phone photo (or a photo saved off turbo.az at full resolution) can land above
- *     maxImageBytes even though it's a perfectly normal, in-focus shot — re-encoding it smaller
- *     lets it pass the existing size rule instead of bouncing the user with a rejection.
+ *  1. A modern phone photo (or a photo saved off an external site at full resolution) can land
+ *     above maxImageBytes even though it's a perfectly normal, in-focus shot — re-encoding it
+ *     smaller lets it pass the existing size rule instead of bouncing the user with a rejection.
  *  2. At scale, thousands of untouched full-resolution uploads add up in storage + bandwidth
  *     for every context that shows the photo (search grid thumbnails included, today — there's
  *     no separate thumbnail pipeline yet). Re-encoding every oversized-for-web photo to WebP at
- *     a sane cap keeps that cost down without a visible quality difference — turbo.az does the
- *     same thing (serves resized variants, e.g. the `f352x352` URL convention).
+ *     a sane cap keeps that cost down without a visible quality difference — large classifieds
+ *     do the same thing (serve resized variants via a fixed-size URL convention).
  * Never changes the actual validation rules (dimensions/blur/frame/etc. still run on whatever
  * comes out of this), and never replaces the original with a *bigger* "optimized" version.
  *

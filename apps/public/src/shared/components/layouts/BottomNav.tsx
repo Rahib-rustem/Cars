@@ -52,10 +52,11 @@ function NavItem({ href, label, icon: Icon, active }: NavItemProps) {
   );
 }
 
-/** Persistent mobile-web bottom navigation, turbo.az-style but not a copy of it —
- * turbo's own bar stays pinned; ours hides on scroll-down and reappears on
- * scroll-up (see useHideOnScroll), and the CTA takes our own brand color, not
- * turbo's red. Axtarış stands in for turbo's Seçilmişlər slot — saved stays
+/** Persistent mobile-web bottom navigation, in the style of large classifieds
+ * apps but not a copy of any one of them — the external reference's own bar
+ * stays pinned; ours hides on scroll-down and reappears on scroll-up (see
+ * useHideOnScroll), and the CTA takes our own brand color, not a copied one.
+ * Axtarış stands in for the reference's own saved-search slot — saved stays
  * a header-only entry point instead of duplicating it here (see
  * Navbar.tsx). Every other tab is always visible and tappable, logged in or
  * not: `/account/inquiries` + the Kabinet target are gated by middleware,
