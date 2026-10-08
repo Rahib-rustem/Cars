@@ -1492,10 +1492,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingEngineSizeHint => '2.0';
 
   @override
+  String get listingEngineSizeCc => 'Двигатель (см³)';
+
+  @override
+  String get listingEngineSizeSelectHint => 'Выберите объём двигателя';
+
+  @override
   String get listingHorsepower => 'Лошадиные силы';
 
   @override
   String get listingHorsepowerHint => '150';
+
+  @override
+  String get listingBatteryCapacity => 'Ёмкость батареи (кВт·ч)';
+
+  @override
+  String get listingBatteryCapacityHint => '56';
 
   @override
   String get listingGear => 'Привод';

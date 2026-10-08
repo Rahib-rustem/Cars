@@ -363,11 +363,12 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
 
   // No-generation-data models always get the full global body-type list — never
   // narrowed to a per-model legacy-spec guess (vehicle-model-specs.json's own
-  // categories, e.g. Mercedes AMG One's single stored "Coupe"). turbo.az shows
-  // every body type for the user to pick when it has no real catalog data for a
-  // model; narrowing to one guessed value — even just as the only visible
-  // option, auto-select aside — reads as a false "this is known" signal. Same
-  // "never silently narrow a guess" rule as the seats/fuel/engine fixes above.
+  // categories, e.g. Mercedes AMG One's single stored "Coupe"). The external
+  // reference marketplace shows every body type for the user to pick when it
+  // has no real catalog data for a model; narrowing to one guessed value — even
+  // just as the only visible option, auto-select aside — reads as a false
+  // "this is known" signal. Same "never silently narrow a guess" rule as the
+  // seats/fuel/engine fixes above.
   const bodyCategories = useMemo(() => {
     if (hasCascade && profile?.categories?.length) return profile.categories;
     return meta?.categories ?? [];
@@ -1049,7 +1050,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
 
           {/* No-generation-data models always get the full global seats list — never
               narrowed by profile.seats (vehicle-model-specs.json's one-best-guess), same
-              "turbo never silently narrows a guess" rule as body type above. The
+              "never silently narrow a guess" rule as body type above. The
               hasCascade-gated profile.seats block further below is mutually exclusive
               with this one (showEngineSpecs only true when !hasCascade), so there's no
               risk of "Yerlərin sayı" rendering twice. */}

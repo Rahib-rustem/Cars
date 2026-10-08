@@ -93,6 +93,11 @@ final class ListingFormController extends ChangeNotifier {
   List<ListingCatalogOption> colors = const [];
   List<ListingCatalogOption> markets = const [];
   List<ListingCatalogOption> extras = const [];
+
+  /// Global engine-volume list (cc) — same role as web's `meta.engineVolumes`:
+  /// offered to [ListingVehicleSection] as a dropdown for models with no
+  /// cascade/variant data, instead of a free-text field.
+  List<int> engineVolumes = const [];
   ListingVehicleProfile profile = const ListingVehicleProfile();
   ListingPolicy policy = ListingPolicy.personal;
   AppFailure? failure;
@@ -120,6 +125,7 @@ final class ListingFormController extends ChangeNotifier {
   void _notePick(Object? value) {
     cascadePaused = value == null;
   }
+
   int _modelRequest = 0;
   int _profileRequest = 0;
   Timer? _makeSearchDebounce;
@@ -184,7 +190,16 @@ final class ListingFormController extends ChangeNotifier {
       draft.year! <= maximumYear &&
       draft.vehicle.fuelTypeId != null &&
       draft.vehicle.transmissionId != null &&
-      _specsCascadeAnswered;
+      _specsCascadeAnswered &&
+      // Required same as web's validateStep1 — either a modification
+      // supplied both already (ListingVehicleSection's modificationAnswered
+      // implies this), or the free-entry/dropdown boxes are still on
+      // screen and need an answer. Deliberately not part of
+      // _specsCascadeAnswered: that gate also drives the seat-count
+      // auto-select, which has nothing to do with engine size/horsepower
+      // and must not wait on them.
+      draft.vehicle.engineSize.trim().isNotEmpty &&
+      draft.vehicle.horsepower.trim().isNotEmpty;
 
   bool get canContinueAppearanceStep =>
       canContinueVehicleStep && draft.contact.colorId != null;
@@ -414,6 +429,15 @@ final class ListingFormController extends ChangeNotifier {
     }
     notifyListeners();
 
+    final engineVolumesResult = await _catalog.getEngineVolumes();
+    switch (engineVolumesResult) {
+      case Success(value: final loaded):
+        engineVolumes = loaded;
+      case Failure():
+        break;
+    }
+    notifyListeners();
+
     if (draft.makeId != null) await _loadModels(draft.makeId!);
   }
 
@@ -574,6 +598,12 @@ final class ListingFormController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> updateBatteryCapacity(String value) async {
+    draft = draft.copyWith(vehicle: draft.vehicle.updateBatteryCapacity(value));
+    await _persistDraft();
+    notifyListeners();
+  }
+
   Future<void> _loadModels(String makeId) async {
     final request = ++_modelRequest;
     loadingModels = true;
@@ -698,9 +728,8 @@ final class ListingFormController extends ChangeNotifier {
   // every stage alike, not just the ones that happened to skip a fetch.
   // Scales with [autoSelectDelay] so tests that pass Duration.zero (or a
   // few milliseconds) for it stay just as fast as before.
-  Duration get _stageRevealSettle => Duration(
-    milliseconds: (autoSelectDelay.inMilliseconds * 0.35).round(),
-  );
+  Duration get _stageRevealSettle =>
+      Duration(milliseconds: (autoSelectDelay.inMilliseconds * 0.35).round());
 
   void _scheduleNextVehicleOption() {
     unawaited(

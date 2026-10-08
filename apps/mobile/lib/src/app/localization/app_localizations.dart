@@ -2848,6 +2848,18 @@ abstract class AppLocalizations {
   /// **'2.0'**
   String get listingEngineSizeHint;
 
+  /// No description provided for @listingEngineSizeCc.
+  ///
+  /// In az, this message translates to:
+  /// **'Mühərrik (sm³)'**
+  String get listingEngineSizeCc;
+
+  /// No description provided for @listingEngineSizeSelectHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Mühərrikin həcmini seçin'**
+  String get listingEngineSizeSelectHint;
+
   /// No description provided for @listingHorsepower.
   ///
   /// In az, this message translates to:
@@ -2859,6 +2871,18 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'150'**
   String get listingHorsepowerHint;
+
+  /// No description provided for @listingBatteryCapacity.
+  ///
+  /// In az, this message translates to:
+  /// **'Batareyanın tutumu (kWh)'**
+  String get listingBatteryCapacity;
+
+  /// No description provided for @listingBatteryCapacityHint.
+  ///
+  /// In az, this message translates to:
+  /// **'56'**
+  String get listingBatteryCapacityHint;
 
   /// No description provided for @listingGear.
   ///

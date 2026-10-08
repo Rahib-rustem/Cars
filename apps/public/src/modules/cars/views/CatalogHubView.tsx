@@ -74,8 +74,8 @@ export async function CatalogHubView({
   const cheapest = cheapestListedPrice(carsPage.content);
   // carsPage is sorted newest-first by default (CatalogSort.NEWEST on the backend), so the
   // first item on page 1 is the freshest listing in this hub — a real, honest freshness
-  // signal for both readers and crawlers (never invented/estimated, matches turbo.az's
-  // pattern of visible recency timestamps on category pages).
+  // signal for both readers and crawlers (never invented/estimated, matches large
+  // classifieds' pattern of visible recency timestamps on category pages).
   const freshest = carsPage.first ? carsPage.content[0] : null;
   const intro = [
     t(introKey, introParams),

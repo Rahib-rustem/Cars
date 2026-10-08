@@ -75,6 +75,9 @@ final class ListingRequestMapper {
       drivetrain: draft.vehicle.gearName,
       engineSize: _engineSizeCc(draft.vehicle.engineSize),
       horsepower: int.tryParse(draft.vehicle.horsepower.trim()),
+      batteryCapacity: double.tryParse(
+        draft.vehicle.batteryCapacity.trim().replaceAll(',', '.'),
+      ),
       doors: int.tryParse(draft.vehicle.doors.trim()),
       seats: int.tryParse(draft.vehicle.seats.trim()),
       description: _optional(contact.description),

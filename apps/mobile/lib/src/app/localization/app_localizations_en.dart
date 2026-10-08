@@ -1487,10 +1487,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingEngineSizeHint => '2.0';
 
   @override
+  String get listingEngineSizeCc => 'Engine (cc)';
+
+  @override
+  String get listingEngineSizeSelectHint => 'Select engine volume';
+
+  @override
   String get listingHorsepower => 'Horsepower';
 
   @override
   String get listingHorsepowerHint => '150';
+
+  @override
+  String get listingBatteryCapacity => 'Battery capacity (kWh)';
+
+  @override
+  String get listingBatteryCapacityHint => '56';
 
   @override
   String get listingGear => 'Drivetrain';

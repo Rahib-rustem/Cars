@@ -217,7 +217,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     marketLabel     ? { label: t('car.market'), value: marketLabelWithFlag ?? marketLabel } : null,
   ].filter(Boolean) as { label: string; value: string | number }[];
 
-  // turbo.az-style: "Bu gün, HH:mm" / "Dünən, HH:mm" for the last two calendar days,
+  // Large-classifieds style: "Bu gün, HH:mm" / "Dünən, HH:mm" for the last two calendar days,
   // otherwise a concrete date, always with the time (unlike the card grid's date-only fallback).
   const postedWhen = car.createdAt
     ? formatListingCardTime(
@@ -654,7 +654,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
 
 /** Icon + hover tooltip, not a standing red "Qəzalı" label — matches how listing feature
  * badges already reveal their text (see BadgeTooltip in packages/ui/listing-badges) and how
- * other marketplaces (Turbo.az, OLX, AutoTrader) flag accident history: a small disclosure
+ * other marketplaces (OLX, AutoTrader, and large local classifieds) flag accident history: a small disclosure
  * icon, not a loud red word up front. Amber/warning, not red — accidentDamaged (hasHit) is a
  * disclosure flag, not as severe as "forParts" (the one badge that keeps solid red elsewhere
  * in the app) — istifadəçi: "qəzalı qırmızı yazmayaq, nida iconu göstərək, hover etdikdə söz

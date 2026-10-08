@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_value_mapper.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart'
+    show formatLiters;
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_form_group_card.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_option_grid.dart';
@@ -312,12 +317,27 @@ class _VehicleDetailFields extends StatelessWidget {
           selected.fuelTypeId != null &&
           !modificationAnswered) {
         chips.addAll([
-          _SpecTextField(
-            label: context.l10n.listingEngineSize,
-            hint: context.l10n.listingEngineSizeHint,
-            value: selected.engineSize,
-            onChanged: controller.updateEngineSize,
-          ),
+          // Dropdown when the global catalog offers a concrete cc list
+          // (matches web: a fixed set of real values beats free text, and
+          // takes less space than a full picker grid) — falls back to a
+          // litres text field for the rare case the backend has none.
+          if (controller.engineVolumes.isNotEmpty)
+            _SpecDropdownField(
+              label: context.l10n.listingEngineSizeCc,
+              hint: context.l10n.listingEngineSizeSelectHint,
+              value: _ccFromLiters(selected.engineSize),
+              options: controller.engineVolumes,
+              onChanged: (cc) => controller.updateEngineSize(
+                cc == null ? '' : formatLiters(cc / 1000),
+              ),
+            )
+          else
+            _SpecTextField(
+              label: context.l10n.listingEngineSize,
+              hint: context.l10n.listingEngineSizeHint,
+              value: selected.engineSize,
+              onChanged: controller.updateEngineSize,
+            ),
           _SpecTextField(
             label: context.l10n.listingHorsepower,
             hint: context.l10n.listingHorsepowerHint,
@@ -325,6 +345,23 @@ class _VehicleDetailFields extends StatelessWidget {
             onChanged: controller.updateHorsepower,
           ),
         ]);
+        // Only for fuel types that actually carry a battery — matches
+        // web's BATTERY_FUEL_TYPES gate. Read off the canonical mapped
+        // fuel type (mapListingFuelType), not the raw catalog id/name,
+        // since those differ between the cascade catalog ('petrol') and
+        // the no-cascade fallback list ('GASOLINE').
+        final canonicalFuel = mapListingFuelType(selected.fuelTypeName);
+        if (canonicalFuel == CreateCarRequestFuelTypeEnum.ELECTRIC ||
+            canonicalFuel == CreateCarRequestFuelTypeEnum.PLUG_IN_HYBRID) {
+          chips.add(
+            _SpecTextField(
+              label: context.l10n.listingBatteryCapacity,
+              hint: context.l10n.listingBatteryCapacityHint,
+              value: selected.batteryCapacity,
+              onChanged: controller.updateBatteryCapacity,
+            ),
+          );
+        }
       }
       // Seat count — unlike engine size/horsepower, this stays available
       // even once a modification has already set one (matches web's own
@@ -389,6 +426,52 @@ class _VehicleDetailFields extends StatelessWidget {
       children: sections,
     );
   }
+}
+
+/// Litres, as typed (e.g. "1.6") → cc — inverse of [formatLiters], used to
+/// line the free-entry engine-size value up against the dropdown's cc-keyed
+/// options so the picked value shows as selected (matches web's
+/// `litersToCc`).
+int? _ccFromLiters(String liters) {
+  final parsed = double.tryParse(liters.trim().replaceAll(',', '.'));
+  if (parsed == null || parsed <= 0) return null;
+  return (parsed * 1000).round();
+}
+
+class _SpecDropdownField extends StatelessWidget {
+  const _SpecDropdownField({
+    required this.label,
+    required this.hint,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String hint;
+  final int? value;
+  final List<int> options;
+  final ValueChanged<int?> onChanged;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 160,
+    child: DropdownButtonFormField<int>(
+      key: ValueKey('spec-dropdown-$label-${options.length}'),
+      // Null when engineSize doesn't match any option (e.g. a value a
+      // modification auto-filled before the user ever opened this
+      // dropdown) — shows unselected rather than crashing on an orphaned
+      // value, same spirit as web comparing by cc instead of litres.
+      initialValue: options.contains(value) ? value : null,
+      isExpanded: true,
+      decoration: InputDecoration(labelText: label, hintText: hint),
+      items: [
+        for (final cc in options)
+          DropdownMenuItem(value: cc, child: Text('$cc')),
+      ],
+      onChanged: onChanged,
+    ),
+  );
 }
 
 class _SpecTextField extends StatefulWidget {

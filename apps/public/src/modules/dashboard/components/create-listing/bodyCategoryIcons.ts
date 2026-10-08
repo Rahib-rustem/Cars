@@ -9,8 +9,8 @@ const LOCAL = (id: string) => `/body-categories/${id}.png`;
 // "14" is "Furqon" (cargo/panel van) in the current real-catalog id scheme —
 // NOT the same category as "19" ("Van"), despite both translating loosely to
 // "van" in English. They only collide in our numbering by coincidence: this
-// icon was originally scraped under turbo.az's OLD public-catalog id scheme,
-// where id 14 happened to be named "Van" there too. A prior fix wrongly
+// icon was originally scraped under the external source's OLD public-catalog
+// id scheme, where id 14 happened to be named "Van" there too. A prior fix wrongly
 // treated that as "the same category renumbered" and moved the file to "19",
 // which broke Furqon's real icon (used by 312 generations) to relabel an id
 // ("19") that has zero real usage in our generation data. Reverted: the file

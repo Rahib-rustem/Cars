@@ -264,7 +264,7 @@ function AdvancedFiltersPanel({
       />
     </div>
   );
-  // Mobile only — turbo.az doesn't hide these two behind a dropdown either:
+  // Mobile only — large classifieds don't hide these two behind a dropdown either:
   // a handful of numbers reads and taps faster as pills than opening a
   // select just to pick one of 4-5 values. Desktop keeps the select (denser
   // grid, less room per field). Tapping the already-active pill clears it,

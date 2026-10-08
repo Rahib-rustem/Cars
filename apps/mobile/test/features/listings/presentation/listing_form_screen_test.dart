@@ -396,9 +396,7 @@ void main() {
           listingDraftStoreProvider.overrideWithValue(_Drafts()),
           listingRepositoryProvider.overrideWithValue(_Repo()),
           authRepositoryProvider.overrideWithValue(_FakeAuth()),
-          appEnvironmentProvider.overrideWithValue(
-            AppEnvironment.development,
-          ),
+          appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
           listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
         ],
       );
@@ -470,9 +468,7 @@ void main() {
           listingDraftStoreProvider.overrideWithValue(_Drafts()),
           listingRepositoryProvider.overrideWithValue(_Repo()),
           authRepositoryProvider.overrideWithValue(_FakeAuth()),
-          appEnvironmentProvider.overrideWithValue(
-            AppEnvironment.development,
-          ),
+          appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
           listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
         ],
       );
@@ -647,6 +643,9 @@ final class _Catalog implements ListingCatalogRepository {
   Future<Result<List<ListingCatalogOption>>> getExtras() async =>
       const Success([]);
   @override
+  Future<Result<List<int>>> getEngineVolumes() async => const Success([]);
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getCities({
     String? search,
   }) async => const Success([]);
@@ -685,6 +684,18 @@ final class _Catalog implements ListingCatalogRepository {
     ListingVehicleProfile(
       fuelTypes: [ListingCatalogOption(id: 'petrol', name: 'Benzin')],
       transmissions: [ListingCatalogOption(id: 'auto', name: 'Avtomat')],
+      // Single option, so it auto-fills like every other single-option
+      // field in this fake — its own engine size/horsepower data means
+      // the now-required free-entry fields are answered too, instead of
+      // leaving canContinueVehicleStep permanently false in these tests.
+      modifications: [
+        ListingCatalogOption(
+          id: 'mod',
+          name: '2.0',
+          engineCapacityLiters: 2.0,
+          powerHp: 150,
+        ),
+      ],
     ),
   );
 }

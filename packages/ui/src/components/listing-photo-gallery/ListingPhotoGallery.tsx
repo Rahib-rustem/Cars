@@ -56,8 +56,9 @@ export interface ListingPhotoGalleryProps {
  * so the common case renders at its final size immediately, no visible
  * resize jump. */
 const FALLBACK_VISIBLE_THUMBS = 9;
-/** Matches the inline strip's `gap-0.5` — turbo.az packs its thumbnails with
- * almost no gap, tighter than the lightbox strip's `gap-2`. */
+/** Matches the inline strip's `gap-0.5` — the external reference marketplace
+ * packs its thumbnails with almost no gap, tighter than the lightbox strip's
+ * `gap-2`. */
 const THUMB_GAP_PX = 2;
 
 const DEFAULT_LABELS: ListingPhotoGalleryLabels = {
@@ -84,7 +85,8 @@ function isVideoItem(item: ListingPhotoGalleryItem) {
 }
 
 /** Fallback hero box shape before the active photo's own size is known, and the clamp range for
- * it after — matches turbo.az's approach of sizing the box to each photo instead of cropping. */
+ * it after — matches the external reference marketplace's approach of sizing the box to each
+ * photo instead of cropping. */
 const FALLBACK_BOX_RATIO = 16 / 10;
 const MIN_BOX_RATIO = 0.55;
 const MAX_BOX_RATIO = 2;
@@ -224,7 +226,7 @@ function useSwipe(onSwipeLeft: () => void, onSwipeRight: () => void, enabled: bo
  * into huge tiles, and many photos stop being handed out once the count would
  * push tiles below MIN_THUMB_PX — the rest fold into the "+N" tile instead.
  * Whatever count IS visible always flexes to fill the row exactly, no gap. */
-/** Matches turbo.az's own measured minimum thumbnail width. */
+/** Matches the external reference marketplace's own measured minimum thumbnail width. */
 const MIN_THUMB_PX = 69.33;
 const MAX_THUMB_PX = 84;
 /** Sanity ceiling so an extreme photo count doesn't tile forever on very wide
@@ -710,7 +712,7 @@ export function ListingPhotoGallery({
       >
         {/* Shared width cap (typical-photo 3:2) for BOTH the hero frame and the thumbnail
             strip below it, so the strip always matches the photo's actual width instead of
-            stretching to the full column — matches turbo.az. */}
+            stretching to the full column — matches the external reference marketplace. */}
         <div
           className="space-y-3"
           style={{
@@ -751,7 +753,8 @@ export function ListingPhotoGallery({
 
             {/* Inner frame: centered, sized to the active photo's own aspect ratio (clamped) so
                 a portrait photo gets a narrower box instead of shrinking to a sliver inside a
-                fixed-wide one — matches how turbo.az sizes its own hero frame per photo. */}
+                fixed-wide one — matches how the external reference marketplace sizes its own
+                hero frame per photo. */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div
                 className="relative h-full w-fit max-w-full overflow-hidden transition-[aspect-ratio] duration-200"
