@@ -52,8 +52,8 @@ void main() {
     expect(request.availableByOrder, isFalse);
   });
 
-  test('maps engine size (litres → cc), horsepower, doors and seats, and '
-      'leaves all four null when left blank', () {
+  test('maps engine size (litres → cc), horsepower, battery capacity, doors '
+      'and seats, and leaves all five null when left blank', () {
     final withSpecs = const ListingRequestMapper().map(
       ListingDraft(
         makeName: 'BMW',
@@ -64,6 +64,7 @@ void main() {
           transmissionName: 'Avtomat (AT)',
           engineSize: '2.5',
           horsepower: '249',
+          batteryCapacity: '75.5',
           doors: '4',
           seats: '5',
         ),
@@ -84,6 +85,7 @@ void main() {
 
     expect(withSpecs.engineSize, 2500);
     expect(withSpecs.horsepower, 249);
+    expect(withSpecs.batteryCapacity, 75.5);
     expect(withSpecs.doors, 4);
     expect(withSpecs.seats, 5);
 
@@ -113,6 +115,7 @@ void main() {
 
     expect(withoutSpecs.engineSize, isNull);
     expect(withoutSpecs.horsepower, isNull);
+    expect(withoutSpecs.batteryCapacity, isNull);
     expect(withoutSpecs.doors, isNull);
     expect(withoutSpecs.seats, isNull);
   });

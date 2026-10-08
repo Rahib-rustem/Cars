@@ -152,6 +152,9 @@ final class _Catalog implements ListingCatalogRepository {
   Future<Result<List<ListingCatalogOption>>> getExtras() async =>
       const Success([]);
   @override
+  Future<Result<List<int>>> getEngineVolumes() async => const Success([]);
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getCities({
     String? search,
   }) async => const Success([]);

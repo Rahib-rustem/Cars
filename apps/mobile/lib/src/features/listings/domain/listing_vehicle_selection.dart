@@ -16,6 +16,7 @@ final class ListingVehicleSelection {
     this.modificationName,
     this.engineSize = '',
     this.horsepower = '',
+    this.batteryCapacity = '',
     this.doors = '',
     this.seats = '',
   });
@@ -40,6 +41,16 @@ final class ListingVehicleSelection {
   final String engineSize;
   final String horsepower;
 
+  /// kWh, as typed (e.g. "75.5") — free-entry, matches web's battery
+  /// capacity field. Only ever shown for ELECTRIC/PLUG_IN_HYBRID fuel
+  /// types (see ListingVehicleSection), but kept here unconditionally like
+  /// [engineSize]/[horsepower] so a value already typed survives an
+  /// unrelated field changing, and clears itself out naturally if the user
+  /// switches away from an electric fuel type and never looks at it again
+  /// (the field simply isn't shown, and nothing sends an empty string over
+  /// a real one).
+  final String batteryCapacity;
+
   /// The picked modification's own door count — matches web, never shown
   /// as its own field, only ever set via [selectModification]'s auto-fill.
   final String doors;
@@ -60,6 +71,7 @@ final class ListingVehicleSelection {
         categoryName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        batteryCapacity: batteryCapacity,
         doors: doors,
         seats: seats,
       );
@@ -72,6 +84,7 @@ final class ListingVehicleSelection {
         generationName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        batteryCapacity: batteryCapacity,
         doors: doors,
         seats: seats,
       );
@@ -86,6 +99,7 @@ final class ListingVehicleSelection {
         fuelTypeName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        batteryCapacity: batteryCapacity,
         doors: doors,
         seats: seats,
       );
@@ -102,6 +116,7 @@ final class ListingVehicleSelection {
         gearName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        batteryCapacity: batteryCapacity,
         doors: doors,
         seats: seats,
       );
@@ -120,6 +135,7 @@ final class ListingVehicleSelection {
         transmissionName: value?.name,
         engineSize: engineSize,
         horsepower: horsepower,
+        batteryCapacity: batteryCapacity,
         doors: doors,
         seats: seats,
       );
@@ -167,6 +183,7 @@ final class ListingVehicleSelection {
         horsepower: value == null
             ? ''
             : (value.powerHp != null ? value.powerHp.toString() : horsepower),
+        batteryCapacity: batteryCapacity,
         doors: value == null
             ? ''
             : (value.doors != null ? value.doors.toString() : doors),
@@ -192,6 +209,7 @@ final class ListingVehicleSelection {
         modificationName: modificationName,
         engineSize: engineSize,
         horsepower: horsepower,
+        batteryCapacity: batteryCapacity,
         doors: doors,
         seats: value?.name ?? '',
       );
@@ -212,6 +230,7 @@ final class ListingVehicleSelection {
         modificationName: modificationName,
         engineSize: value,
         horsepower: horsepower,
+        batteryCapacity: batteryCapacity,
         doors: doors,
         seats: seats,
       );
@@ -232,6 +251,32 @@ final class ListingVehicleSelection {
         modificationName: modificationName,
         engineSize: engineSize,
         horsepower: value,
+        batteryCapacity: batteryCapacity,
+        doors: doors,
+        seats: seats,
+      );
+
+  /// kWh free-entry counterpart to [updateEngineSize]/[updateHorsepower] —
+  /// only ever called while the field is shown (ELECTRIC/PLUG_IN_HYBRID
+  /// fuel type), same gating web applies before rendering its own battery
+  /// capacity input.
+  ListingVehicleSelection updateBatteryCapacity(String value) =>
+      ListingVehicleSelection(
+        generationId: generationId,
+        generationName: generationName,
+        categoryId: categoryId,
+        categoryName: categoryName,
+        fuelTypeId: fuelTypeId,
+        fuelTypeName: fuelTypeName,
+        gearId: gearId,
+        gearName: gearName,
+        transmissionId: transmissionId,
+        transmissionName: transmissionName,
+        modificationId: modificationId,
+        modificationName: modificationName,
+        engineSize: engineSize,
+        horsepower: horsepower,
+        batteryCapacity: value,
         doors: doors,
         seats: seats,
       );
@@ -254,6 +299,7 @@ final class ListingVehicleSelection {
     modificationName: modificationName,
     engineSize: engineSize,
     horsepower: horsepower,
+    batteryCapacity: batteryCapacity,
     doors: value,
     seats: seats,
   );
@@ -273,6 +319,7 @@ final class ListingVehicleSelection {
     modificationName: modificationName,
     engineSize: engineSize,
     horsepower: horsepower,
+    batteryCapacity: batteryCapacity,
     doors: doors,
     seats: value,
   );
@@ -292,6 +339,7 @@ final class ListingVehicleSelection {
     'modificationName': modificationName,
     'engineSize': engineSize,
     'horsepower': horsepower,
+    'batteryCapacity': batteryCapacity,
     'doors': doors,
     'seats': seats,
   };
@@ -312,6 +360,7 @@ final class ListingVehicleSelection {
         modificationName: json['modificationName'] as String?,
         engineSize: json['engineSize'] as String? ?? '',
         horsepower: json['horsepower'] as String? ?? '',
+        batteryCapacity: json['batteryCapacity'] as String? ?? '',
         doors: json['doors'] as String? ?? '',
         seats: json['seats'] as String? ?? '',
       );
@@ -322,7 +371,6 @@ final class ListingVehicleSelection {
 /// number (`2` not `2.0`), one decimal place otherwise (`2.5`) — matches
 /// what the free-entry engine-size field expects a user to have typed by
 /// hand, so an auto-filled value reads exactly like a manually-typed one.
-String formatLiters(double liters) =>
-    liters == liters.roundToDouble()
-        ? liters.toStringAsFixed(0)
-        : liters.toStringAsFixed(1);
+String formatLiters(double liters) => liters == liters.roundToDouble()
+    ? liters.toStringAsFixed(0)
+    : liters.toStringAsFixed(1);

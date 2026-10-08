@@ -420,6 +420,9 @@ final class _Catalog implements ListingCatalogRepository {
   Future<Result<List<ListingCatalogOption>>> getExtras() async =>
       const Success([]);
   @override
+  Future<Result<List<int>>> getEngineVolumes() async => const Success([]);
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getCities({
     String? search,
   }) async => const Success([]);
@@ -480,6 +483,9 @@ final class _SingleOptionCatalog implements ListingCatalogRepository {
   Future<Result<List<ListingCatalogOption>>> getExtras() async =>
       const Success([]);
   @override
+  Future<Result<List<int>>> getEngineVolumes() async => const Success([]);
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getCities({
     String? search,
   }) async => const Success([]);
@@ -536,6 +542,9 @@ final class _ModificationAutoFillCatalog implements ListingCatalogRepository {
   @override
   Future<Result<List<ListingCatalogOption>>> getExtras() async =>
       const Success([]);
+  @override
+  Future<Result<List<int>>> getEngineVolumes() async => const Success([]);
+
   @override
   Future<Result<List<ListingCatalogOption>>> getCities({
     String? search,
@@ -607,6 +616,9 @@ final class _ManualSeatsCatalog implements ListingCatalogRepository {
   Future<Result<List<ListingCatalogOption>>> getExtras() async =>
       const Success([]);
   @override
+  Future<Result<List<int>>> getEngineVolumes() async => const Success([]);
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getCities({
     String? search,
   }) async => const Success([]);
@@ -662,6 +674,9 @@ final class _ModificationWithoutSpecsCatalog
   Future<Result<List<ListingCatalogOption>>> getExtras() async =>
       const Success([]);
   @override
+  Future<Result<List<int>>> getEngineVolumes() async => const Success([]);
+
+  @override
   Future<Result<List<ListingCatalogOption>>> getCities({
     String? search,
   }) async => const Success([]);
@@ -715,6 +730,9 @@ final class _TwoVehicleCatalog implements ListingCatalogRepository {
   @override
   Future<Result<List<ListingCatalogOption>>> getExtras() async =>
       const Success([]);
+  @override
+  Future<Result<List<int>>> getEngineVolumes() async => const Success([]);
+
   @override
   Future<Result<List<ListingCatalogOption>>> getCities({
     String? search,
