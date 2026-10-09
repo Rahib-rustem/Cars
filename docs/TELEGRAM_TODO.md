@@ -5,7 +5,14 @@
 >
 > **Status (2026-08-04):** production-da deploy edilib və `+994708346669` ilə tam uçdan-uca
 > yoxlanılıb — `/start` → nömrə paylaşma → hesab (yoxdursa avtomatik yaradılıb) bağlandı →
-> real OTP kodu login zamanı Telegram-a çatdı. Qalan iş yoxdur.
+> real OTP kodu login zamanı Telegram-a çatdı. Funksional olaraq qalan iş yoxdur.
+>
+> **🔴 Açıq təhlükəsizlik boşluğu (2026-09-18 auditində tapıldı, həll edilməyib):**
+> `TelegramWebhookController`-də webhook payload-unun Telegram-dan həqiqətən gəldiyini
+> təsdiqləyən heç bir yoxlama (secret token/imza) yoxdur — saxta `contact.userId==from.id`
+> payload-u ilə istənilən telefon nömrəsi hücumçunun öz chat ID-sinə bağlana bilər, bu da
+> OTP oğurlanmasına/hesab ələ keçirməyə yol aça bilər. Silinmə cəhdi geri qaytarılıb, kök
+> səbəb açıq qalır — bax `docs/FULLSTACK_AUDIT_2026-09-18.md` §5.1.
 
 ---
 
