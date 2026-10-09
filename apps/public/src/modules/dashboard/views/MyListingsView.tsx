@@ -141,6 +141,8 @@ export function MyListingsView() {
                 <Link
                   href={`/elanlar/${carListingSlug(car)}`}
                   className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100"
+                  aria-hidden="true"
+                  tabIndex={-1}
                 >
                   {car.primaryImageUrl ? (
                     <Image src={car.primaryImageUrl} alt="" fill className="object-cover" />

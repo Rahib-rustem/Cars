@@ -166,7 +166,7 @@ function AppRoutes() {
         <Route
           path="admin-users"
           element={
-            <ProtectedRoute requiredPermission="admin_users.manage">
+            <ProtectedRoute requireSuperAdmin>
               <AdminUsersView />
             </ProtectedRoute>
           }
@@ -200,7 +200,7 @@ function AppRoutes() {
         <Route
           path="roles"
           element={
-            <ProtectedRoute requiredPermission="roles.manage">
+            <ProtectedRoute requireSuperAdmin>
               <RolesView />
             </ProtectedRoute>
           }

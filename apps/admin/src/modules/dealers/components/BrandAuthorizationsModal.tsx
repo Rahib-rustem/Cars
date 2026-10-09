@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Badge, Button, Input } from '@cars/ui/components';
-import { Modal, useToast } from '@cars/ui/overlays';
+import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import {
   useApproveDealerBrandAuthorizationMutation,
   useCreateDealerBrandAuthorizationMutation,
@@ -9,6 +9,7 @@ import {
   useGetDealerQuery,
   useUpdateDealerMutation,
 } from '@/services/endpoints/dealers/dealersApi';
+import { PermissionGate } from '@/shared/components/PermissionGate';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { t } from '@/shared/utils/t';
 import type { DealerBrandAuthorizationType } from '@cars/types';
@@ -31,6 +32,7 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
   const [authorizationType, setAuthorizationType] =
     useState<DealerBrandAuthorizationType>('OFFICIAL_REPRESENTATIVE');
   const toast = useToast();
+  const confirm = useConfirm();
   const { data = [], isLoading } = useGetDealerBrandAuthorizationsQuery(dealerId ?? 0, {
     skip: dealerId == null,
   });
@@ -66,6 +68,16 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
   }
 
   async function updateStatus(id: number, action: 'approve' | 'revoke') {
+    if (action === 'revoke') {
+      const ok = await confirm({
+        title: t('action.revoke'),
+        message: t('admin.dealers.brandAuthorization.revokeConfirm'),
+        confirmLabel: t('action.revoke'),
+        cancelLabel: t('action.cancel'),
+        variant: 'danger',
+      });
+      if (!ok) return;
+    }
     try {
       if (action === 'approve') await approve(id).unwrap();
       else await revoke(id).unwrap();
@@ -92,40 +104,42 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
             {dealer?.officialRepresentative ? t('status.active') : t('status.inactive')}
           </Button>
         </div>
-        <div className="flex gap-2">
-          <Input
-            label={t('admin.dealers.authorizedMake')}
-            value={make}
-            onChange={(event) => setMake(event.target.value)}
-          />
-          <Button
-            type="button"
-            className="mt-6 shrink-0"
-            onClick={() => void addAuthorization()}
-            disabled={!make.trim()}
-            isLoading={isCreating}
-          >
-            {t('action.add')}
-          </Button>
-        </div>
-        <Input
-          label={t('admin.dealers.authorizationDocuments')}
-          value={documents}
-          onChange={(event) => setDocuments(event.target.value)}
-        />
-        <div className="flex flex-wrap gap-2">
-          {(['OFFICIAL_REPRESENTATIVE', 'ORDER_LISTING'] as const).map((type) => (
+        <PermissionGate permission="dealers.update">
+          <div className="flex gap-2">
+            <Input
+              label={t('admin.dealers.authorizedMake')}
+              value={make}
+              onChange={(event) => setMake(event.target.value)}
+            />
             <Button
-              key={type}
               type="button"
-              size="sm"
-              variant={authorizationType === type ? 'primary' : 'secondary'}
-              onClick={() => setAuthorizationType(type)}
+              className="mt-6 shrink-0"
+              onClick={() => void addAuthorization()}
+              disabled={!make.trim()}
+              isLoading={isCreating}
             >
-              {t(`admin.dealers.authorizationType.${type.toLowerCase()}` as TranslationKey)}
+              {t('action.add')}
             </Button>
-          ))}
-        </div>
+          </div>
+          <Input
+            label={t('admin.dealers.authorizationDocuments')}
+            value={documents}
+            onChange={(event) => setDocuments(event.target.value)}
+          />
+          <div className="flex flex-wrap gap-2">
+            {(['OFFICIAL_REPRESENTATIVE', 'ORDER_LISTING'] as const).map((type) => (
+              <Button
+                key={type}
+                type="button"
+                size="sm"
+                variant={authorizationType === type ? 'primary' : 'secondary'}
+                onClick={() => setAuthorizationType(type)}
+              >
+                {t(`admin.dealers.authorizationType.${type.toLowerCase()}` as TranslationKey)}
+              </Button>
+            ))}
+          </div>
+        </PermissionGate>
         {isLoading ? (
           <p className="text-sm text-gray-500">{t('common.loading')}</p>
         ) : data.length === 0 ? (
@@ -146,15 +160,17 @@ export function BrandAuthorizationsModal({ dealerId, onClose }: Props) {
                     <p className="mt-1 text-xs text-gray-500">{authorization.documents}</p>
                   ) : null}
                 </div>
-                {authorization.status === 'ACTIVE' ? (
-                  <Button type="button" size="sm" variant="danger" onClick={() => void updateStatus(authorization.id, 'revoke')} isLoading={isRevoking}>
-                    {t('action.revoke')}
-                  </Button>
-                ) : (
-                  <Button type="button" size="sm" onClick={() => void updateStatus(authorization.id, 'approve')} isLoading={isApproving}>
-                    {t('action.approve')}
-                  </Button>
-                )}
+                <PermissionGate permission="dealers.update">
+                  {authorization.status === 'ACTIVE' ? (
+                    <Button type="button" size="sm" variant="danger" onClick={() => void updateStatus(authorization.id, 'revoke')} isLoading={isRevoking}>
+                      {t('action.revoke')}
+                    </Button>
+                  ) : (
+                    <Button type="button" size="sm" onClick={() => void updateStatus(authorization.id, 'approve')} isLoading={isApproving}>
+                      {t('action.approve')}
+                    </Button>
+                  )}
+                </PermissionGate>
               </div>
             ))}
           </div>

@@ -80,6 +80,19 @@ class AdminModerationServiceTest {
         return user;
     }
 
+    private User newAdmin() {
+        User user = userRepository.save(User.builder()
+                .email("modqueue-admin-" + System.nanoTime() + "@example.com")
+                .password("")
+                .firstName("Mod")
+                .lastName("Admin")
+                .phone("+99456" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                .role(Role.ADMIN)
+                .build());
+        createdUserIds.add(user.getId());
+        return user;
+    }
+
     private Car newPendingListing(User seller) {
         return carRepository.save(Car.builder()
                 .make("Toyota").model("Camry").year(2018)
@@ -96,39 +109,46 @@ class AdminModerationServiceTest {
     }
 
     @Test
-    void approve_setsActiveAndLogsAdminDecision() {
+    void approve_setsActiveAndLogsAdminDecision_withTheApprovingAdminAttributed() {
         Car car = newPendingListing(newSeller());
+        User admin = newAdmin();
 
-        var response = adminService.approveCar(car.getId());
+        var response = adminService.approveCar(car.getId(), admin.getId());
 
         assertEquals(CarStatus.ACTIVE, response.getStatus());
         assertNull(carRepository.findById(car.getId()).orElseThrow().getRejectionReason());
 
         var events = aiModerationEventRepository.findByCarIdOrderByCreatedAtDesc(car.getId(), org.springframework.data.domain.Pageable.unpaged()).getContent();
         assertTrue(events.stream().anyMatch(e ->
-                e.getStage() == ModerationStage.ADMIN && e.getDecision() == ModerationDecision.APPROVE));
+                e.getStage() == ModerationStage.ADMIN && e.getDecision() == ModerationDecision.APPROVE
+                        && admin.getId().equals(e.getAdminUserId())),
+                "the ADMIN-stage event must record which admin approved it, not just that one did");
     }
 
     @Test
-    void reject_setsRejectedWithReason_andLogsAdminDecision() {
+    void reject_setsRejectedWithReason_andLogsAdminDecision_withTheRejectingAdminAttributed() {
         Car car = newPendingListing(newSeller());
+        User admin = newAdmin();
 
-        var response = adminService.rejectCar(car.getId(), "Şəkillər aydın deyil");
+        var response = adminService.rejectCar(car.getId(), "Şəkillər aydın deyil", admin.getId());
 
         assertEquals(CarStatus.REJECTED, response.getStatus());
         assertEquals("Şəkillər aydın deyil", carRepository.findById(car.getId()).orElseThrow().getRejectionReason());
 
         var events = aiModerationEventRepository.findByCarIdOrderByCreatedAtDesc(car.getId(), org.springframework.data.domain.Pageable.unpaged()).getContent();
         assertTrue(events.stream().anyMatch(e ->
-                e.getStage() == ModerationStage.ADMIN && e.getDecision() == ModerationDecision.REJECT));
+                e.getStage() == ModerationStage.ADMIN && e.getDecision() == ModerationDecision.REJECT
+                        && admin.getId().equals(e.getAdminUserId())),
+                "the ADMIN-stage event must record which admin rejected it, not just that one did");
     }
 
     @Test
     void approve_afterRejection_clearsThePriorRejectionReason() {
         Car car = newPendingListing(newSeller());
-        adminService.rejectCar(car.getId(), "Qiymət səhvdir");
+        User admin = newAdmin();
+        adminService.rejectCar(car.getId(), "Qiymət səhvdir", admin.getId());
 
-        var response = adminService.approveCar(car.getId());
+        var response = adminService.approveCar(car.getId(), admin.getId());
 
         assertEquals(CarStatus.ACTIVE, response.getStatus());
         assertNull(response.getRejectionReason());
@@ -140,7 +160,7 @@ class AdminModerationServiceTest {
         User seller = newSeller();
         Car pending = newPendingListing(seller);
         Car rejected = newPendingListing(seller);
-        adminService.rejectCar(rejected.getId(), "Marka/model uyğun gəlmir");
+        adminService.rejectCar(rejected.getId(), "Marka/model uyğun gəlmir", newAdmin().getId());
 
         var pendingPage = adminService.getModerationQueue(CarStatus.PENDING_REVIEW, null, PageRequest.of(0, 20));
         assertTrue(pendingPage.getContent().stream().anyMatch(c -> c.getId().equals(pending.getId())));
@@ -166,7 +186,7 @@ class AdminModerationServiceTest {
     @Test
     void archive_setsArchivedStatus() {
         Car car = newPendingListing(newSeller());
-        adminService.approveCar(car.getId());
+        adminService.approveCar(car.getId(), newAdmin().getId());
 
         var response = adminService.archiveCar(car.getId());
 
@@ -185,7 +205,7 @@ class AdminModerationServiceTest {
 
     @Test
     void moderationAction_onMissingCar_notFound() {
-        ApiException ex = assertThrows(ApiException.class, () -> adminService.approveCar(-1L));
+        ApiException ex = assertThrows(ApiException.class, () -> adminService.approveCar(-1L, newAdmin().getId()));
         assertEquals(ErrorCode.CAR_NOT_FOUND, ex.getErrorCode());
     }
 
@@ -208,8 +228,9 @@ class AdminModerationServiceTest {
         // Admin rejecting for an ordinary reason (price, missing info, etc.) — no AI event at
         // all — must never move the seller toward auto-disable, no matter how many times.
         User seller = newSeller();
+        Long adminId = newAdmin().getId();
         for (int i = 0; i < maxStrikes + 2; i++) {
-            adminService.rejectCar(newPendingListing(seller).getId(), "Qiymət qeyri-realdır");
+            adminService.rejectCar(newPendingListing(seller).getId(), "Qiymət qeyri-realdır", adminId);
         }
         assertTrue(userRepository.findById(seller.getId()).orElseThrow().isEnabled());
     }
@@ -231,17 +252,18 @@ class AdminModerationServiceTest {
     @Transactional
     void reject_adminConfirmingAiAbuseCode_accumulatesStrikes_andDisablesAfterMaxStrikes() {
         User seller = newSeller();
+        Long adminId = newAdmin().getId();
         for (int i = 0; i < maxStrikes - 1; i++) {
             Car car = newPendingListing(seller);
             seedAiSuggestedCodes(car, seller, "SCAM");
-            adminService.rejectCar(car.getId(), "Skam elandır");
+            adminService.rejectCar(car.getId(), "Skam elandır", adminId);
             assertTrue(userRepository.findById(seller.getId()).orElseThrow().isEnabled(),
                     "must stay enabled before reaching max-strikes (attempt " + (i + 1) + ")");
         }
 
         Car finalCar = newPendingListing(seller);
         seedAiSuggestedCodes(finalCar, seller, "SCAM");
-        adminService.rejectCar(finalCar.getId(), "Skam elandır");
+        adminService.rejectCar(finalCar.getId(), "Skam elandır", adminId);
 
         User disabled = userRepository.findById(seller.getId()).orElseThrow();
         assertFalse(disabled.isEnabled());
@@ -256,14 +278,15 @@ class AdminModerationServiceTest {
         // stayed silently blocked from creating listings despite the admin UI showing them as
         // active again.
         User seller = newSeller();
+        User admin = newAdmin();
         for (int i = 0; i < maxStrikes; i++) {
             Car car = newPendingListing(seller);
             seedAiSuggestedCodes(car, seller, "NSFW");
-            adminService.rejectCar(car.getId(), "Uyğunsuz məzmun");
+            adminService.rejectCar(car.getId(), "Uyğunsuz məzmun", admin.getId());
         }
         assertFalse(userRepository.findById(seller.getId()).orElseThrow().isEnabled());
 
-        adminService.toggleUserEnabled(seller.getId(), true);
+        adminService.toggleUserEnabled(seller.getId(), true, admin.getId());
 
         User reenabled = userRepository.findById(seller.getId()).orElseThrow();
         assertTrue(reenabled.isEnabled());
