@@ -216,23 +216,6 @@ public class CarService {
     }
 
     @Transactional
-    public CarResponse createCarForDealer(CreateCarRequest request, Long dealerId) {
-        if (dealerId == null) {
-            throw ApiErrors.badRequest(ErrorCode.DEALER_ID_REQUIRED);
-        }
-        Dealer dealer = dealerRepository.findById(dealerId)
-                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "id", dealerId));
-        User seller = dealer.getUser();
-        if (seller == null) {
-            throw ApiErrors.notFound(ErrorCode.USER_NOT_FOUND);
-        }
-        listingAbuseGuard.assertCanCreate(seller, request);
-        CarResponse created = saveNewCar(request, dealer, null);
-        listingAbuseGuard.recordCreate(seller.getId());
-        return created;
-    }
-
-    @Transactional
     public CarResponse createCarAsAdmin(com.cars.admin.dto.AdminCreateCarRequest request) {
         Dealer dealer = null;
         User owner = null;

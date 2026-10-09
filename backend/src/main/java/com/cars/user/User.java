@@ -14,6 +14,9 @@ import java.util.List;
 @Entity
 @Table(name = "users")
 @EntityListeners(AuditingEntityListener.class)
+// Batches lazy User proxy loads (e.g. Car.owner across a page of search/listing results)
+// into one IN-clause query instead of one query per row — see Car.java's owner field.
+@org.hibernate.annotations.BatchSize(size = 48)
 @Getter
 @Setter
 @NoArgsConstructor

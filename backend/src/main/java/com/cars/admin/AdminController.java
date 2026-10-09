@@ -72,17 +72,21 @@ public class AdminController {
 
     @PatchMapping("/cars/{id}/approve")
     @RequirePermission("moderation.update")
-    public ResponseEntity<AdminCarResponse> approveCar(@PathVariable Long id) {
-        return ResponseEntity.ok(adminService.approveCar(id));
+    public ResponseEntity<AdminCarResponse> approveCar(
+            @AuthenticationPrincipal User admin,
+            @PathVariable Long id
+    ) {
+        return ResponseEntity.ok(adminService.approveCar(id, admin.getId()));
     }
 
     @PatchMapping("/cars/{id}/reject")
     @RequirePermission("moderation.update")
     public ResponseEntity<AdminCarResponse> rejectCar(
+            @AuthenticationPrincipal User admin,
             @PathVariable Long id,
             @Valid @RequestBody RejectCarRequest request
     ) {
-        return ResponseEntity.ok(adminService.rejectCar(id, request.getReason()));
+        return ResponseEntity.ok(adminService.rejectCar(id, request.getReason(), admin.getId()));
     }
 
     @PatchMapping("/cars/{id}/archive")
@@ -342,21 +346,21 @@ public class AdminController {
 
     @DeleteMapping("/users/{id}")
     @RequirePermission("users.delete")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
-        adminService.deleteUser(id);
+    public ResponseEntity<Void> deleteUser(@AuthenticationPrincipal User admin, @PathVariable Long id) {
+        adminService.deleteUser(id, admin.getId());
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/users/{id}/enable")
     @RequirePermission("users.update")
-    public ResponseEntity<AdminUserResponse> enableUser(@PathVariable Long id) {
-        return ResponseEntity.ok(adminService.toggleUserEnabled(id, true));
+    public ResponseEntity<AdminUserResponse> enableUser(@AuthenticationPrincipal User admin, @PathVariable Long id) {
+        return ResponseEntity.ok(adminService.toggleUserEnabled(id, true, admin.getId()));
     }
 
     @PatchMapping("/users/{id}/disable")
     @RequirePermission("users.update")
-    public ResponseEntity<AdminUserResponse> disableUser(@PathVariable Long id) {
-        return ResponseEntity.ok(adminService.toggleUserEnabled(id, false));
+    public ResponseEntity<AdminUserResponse> disableUser(@AuthenticationPrincipal User admin, @PathVariable Long id) {
+        return ResponseEntity.ok(adminService.toggleUserEnabled(id, false, admin.getId()));
     }
 
     // ─────────────────────────────────────────────

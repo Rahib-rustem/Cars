@@ -27,6 +27,10 @@ public class AiModerationEvent {
     private Long carId;
     private Long userId;
 
+    /** Which admin made this call — only ever set on stage=ADMIN rows (AI-stage events have
+     * no human actor). Null on rows written before this column existed. */
+    private Long adminUserId;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private ModerationStage stage;
