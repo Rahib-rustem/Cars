@@ -4,7 +4,7 @@
   "makeId": "15",
   "makeName": "Infiniti",
   "fetchedAt": "2026-07-12T16:26:56.599962+00:00",
-  "modelCount": 30,
+  "modelCount": 38,
   "models": [
     {
       "modelId": "2311",
@@ -3033,6 +3033,516 @@
                   "doors": null,
                   "photoUrl": "catalog/photos/9f95b3b7b750686ce35b.jpg",
                   "thumbnailUrl": "catalog/photos/9f95b3b7b750686ce35b.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "1785",
+      "modelName": "FX37",
+      "generations": [
+        {
+          "id": "46",
+          "name": "II Restaylinq (S51)",
+          "yearsLabel": "2012 – 2013",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "82455",
+                  "optionName": "3.7 l / 320 a.g.",
+                  "modelId": "1785",
+                  "modelName": "FX37",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3700,
+                  "powerHp": 320
+                },
+                {
+                  "id": "82456",
+                  "optionName": "3.7 l / 333 a.g.",
+                  "modelId": "1785",
+                  "modelName": "FX37",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3700,
+                  "powerHp": 333
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (S51)",
+          "yearsLabel": "2008 – 2011",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "72302",
+                  "optionName": "3.7 l / 320 a.g.",
+                  "modelId": "1785",
+                  "modelName": "FX37",
+                  "generationId": "45",
+                  "generationName": "II (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3700,
+                  "powerHp": 320
+                },
+                {
+                  "id": "72303",
+                  "optionName": "3.7 l / 333 a.g.",
+                  "modelId": "1785",
+                  "modelName": "FX37",
+                  "generationId": "45",
+                  "generationName": "II (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3700,
+                  "powerHp": 333
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "420",
+      "modelName": "FX45",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq (S50)",
+          "yearsLabel": "2006 – 2009",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "72307",
+                  "optionName": "4.5 l / 320 a.g.",
+                  "modelId": "420",
+                  "modelName": "FX45",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (S50)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4500,
+                  "powerHp": 320
+                },
+                {
+                  "id": "72308",
+                  "optionName": "4.5 l / 328 a.g.",
+                  "modelId": "420",
+                  "modelName": "FX45",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (S50)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4500,
+                  "powerHp": 328
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I (S50)",
+          "yearsLabel": "2002 – 2005",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F76b8c458-4325-4e45-b05f-8dee46aa1d1a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F76b8c458-4325-4e45-b05f-8dee46aa1d1a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "72306",
+                  "optionName": "4.5 l / 315 a.g.",
+                  "modelId": "420",
+                  "modelName": "FX45",
+                  "generationId": "32",
+                  "generationName": "I (S50)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F76b8c458-4325-4e45-b05f-8dee46aa1d1a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F76b8c458-4325-4e45-b05f-8dee46aa1d1a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4500,
+                  "powerHp": 315
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5991",
+      "modelName": "FX30d",
+      "generations": [
+        {
+          "id": "46",
+          "name": "II Restaylinq (S51)",
+          "yearsLabel": "2012 – 2013",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "82454",
+                  "optionName": "3.0 l / 238 a.g.",
+                  "modelId": "5991",
+                  "modelName": "FX30d",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 238
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (S51)",
+          "yearsLabel": "2008 – 2011",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "82478",
+                  "optionName": "3.0 l / 238 a.g.",
+                  "modelId": "5991",
+                  "modelName": "FX30d",
+                  "generationId": "45",
+                  "generationName": "II (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 238
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "704",
+      "modelName": "EX35",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (J50)",
+          "yearsLabel": "2007 – 2013",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "72290",
+                  "optionName": "3.5 l / 302 a.g.",
+                  "modelId": "704",
+                  "modelName": "EX35",
+                  "generationId": "32",
+                  "generationName": "I (J50)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 302
+                },
+                {
+                  "id": "72291",
+                  "optionName": "3.5 l / 302 a.g.",
+                  "modelId": "704",
+                  "modelName": "EX35",
+                  "generationId": "32",
+                  "generationName": "I (J50)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 302
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "767",
+      "modelName": "FX50",
+      "generations": [
+        {
+          "id": "46",
+          "name": "II Restaylinq (S51)",
+          "yearsLabel": "2012 – 2013",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "82457",
+                  "optionName": "5.0 l / 390 a.g.",
+                  "modelId": "767",
+                  "modelName": "FX50",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 390
+                },
+                {
+                  "id": "82458",
+                  "optionName": "5.0 l / 400 a.g.",
+                  "modelId": "767",
+                  "modelName": "FX50",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 400
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "45",
+          "name": "II (S51)",
+          "yearsLabel": "2008 – 2011",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "82476",
+                  "optionName": "5.0 l / 390 a.g.",
+                  "modelId": "767",
+                  "modelName": "FX50",
+                  "generationId": "45",
+                  "generationName": "II (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 390
+                },
+                {
+                  "id": "82477",
+                  "optionName": "5.0 l / 400 a.g.",
+                  "modelId": "767",
+                  "modelName": "FX50",
+                  "generationId": "45",
+                  "generationName": "II (S51)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 400
                 }
               ]
             }

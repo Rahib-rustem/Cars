@@ -4,7 +4,7 @@
   "makeId": "117",
   "makeName": "DongFeng",
   "fetchedAt": "2026-07-12T16:26:14.580421+00:00",
-  "modelCount": 35,
+  "modelCount": 48,
   "models": [
     {
       "modelId": "7090",
@@ -2692,6 +2692,274 @@
                   "doors": null,
                   "photoUrl": "catalog/photos/2803d211e536e6fb9f51.jpg",
                   "thumbnailUrl": "catalog/photos/2803d211e536e6fb9f51.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "5170",
+      "modelName": "Aeolus Shine GS",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2020 – 2026",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F19%2Fc436560b-d585-4e9f-a969-ae05d498d728%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F19%2Fc436560b-d585-4e9f-a969-ae05d498d728%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "81373",
+                  "optionName": "1.5 l / 117 a.g.",
+                  "modelId": "5170",
+                  "modelName": "Aeolus Shine GS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F19%2Fc436560b-d585-4e9f-a969-ae05d498d728%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F19%2Fc436560b-d585-4e9f-a969-ae05d498d728%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 117
+                },
+                {
+                  "id": "71515",
+                  "optionName": "1.5 l / 123 a.g.",
+                  "modelId": "5170",
+                  "modelName": "Aeolus Shine GS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F19%2Fc436560b-d585-4e9f-a969-ae05d498d728%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F19%2Fc436560b-d585-4e9f-a969-ae05d498d728%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 123
+                },
+                {
+                  "id": "81372",
+                  "optionName": "1.5 l / 190 a.g.",
+                  "modelId": "5170",
+                  "modelName": "Aeolus Shine GS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F19%2Fc436560b-d585-4e9f-a969-ae05d498d728%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F19%2Fc436560b-d585-4e9f-a969-ae05d498d728%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 190
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7097",
+      "modelName": "Aeolus Haoji",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F04%2Fff320747-1202-409f-b17c-eb2cc53b4848%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F04%2Fff320747-1202-409f-b17c-eb2cc53b4848%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "71506",
+                  "optionName": "1.5 l / 201 a.g.",
+                  "modelId": "7097",
+                  "modelName": "Aeolus Haoji",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F04%2Fff320747-1202-409f-b17c-eb2cc53b4848%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F04%2Fff320747-1202-409f-b17c-eb2cc53b4848%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 201
+                },
+                {
+                  "id": "71507",
+                  "optionName": "1.5 l / 1.8 kWh / 241 a.g.",
+                  "modelId": "7097",
+                  "modelName": "Aeolus Haoji",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F04%2Fff320747-1202-409f-b17c-eb2cc53b4848%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F04%2Fff320747-1202-409f-b17c-eb2cc53b4848%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 1.8,
+                  "powerHp": 241
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7106",
+      "modelName": "Fengon iX7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2019 – 2026",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F25%2F6919d71a-4d2e-44b9-90b3-ad520ce1ed4a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F25%2F6919d71a-4d2e-44b9-90b3-ad520ce1ed4a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "71538",
+                  "optionName": "2.0 l / 231 a.g.",
+                  "modelId": "7106",
+                  "modelName": "Fengon iX7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F25%2F6919d71a-4d2e-44b9-90b3-ad520ce1ed4a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F25%2F6919d71a-4d2e-44b9-90b3-ad520ce1ed4a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 231
+                },
+                {
+                  "id": "71539",
+                  "optionName": "2.0 l / 231 a.g.",
+                  "modelId": "7106",
+                  "modelName": "Fengon iX7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F25%2F6919d71a-4d2e-44b9-90b3-ad520ce1ed4a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F27%2F25%2F6919d71a-4d2e-44b9-90b3-ad520ce1ed4a%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 231
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8307",
+      "modelName": "Aeolus Mage EV",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F28%2F13%2F10%2F30%2Ff5e98c6b-2338-4f47-968f-3ec3fc7856f9%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F28%2F13%2F10%2F30%2Ff5e98c6b-2338-4f47-968f-3ec3fc7856f9%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "80016",
+                  "optionName": "50.82 kWh / 163 a.g.",
+                  "modelId": "8307",
+                  "modelName": "Aeolus Mage EV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F28%2F13%2F10%2F30%2Ff5e98c6b-2338-4f47-968f-3ec3fc7856f9%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F28%2F13%2F10%2F30%2Ff5e98c6b-2338-4f47-968f-3ec3fc7856f9%2F11375_qXr7-N1ppBcS2a5TEaxWRQ.jpg",
+                  "batteryCapacity": 50.82,
+                  "powerHp": 163
                 }
               ]
             }
