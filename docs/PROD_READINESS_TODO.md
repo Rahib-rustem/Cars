@@ -18,10 +18,6 @@
   dev-dəki kimi log-a yazılır, sistem sınmır. ZeptoMail hesabı/domeni doğrulanıb token EB-yə
   qoyulanda faktiki göndəriş başlayacaq.
 
-- [ ] **Email verifikasiya axını yoxdur.** `User.emailVerified` DB-də var, amma onu `true`
-  edən heç bir axın (göndər+təsdiqlə) tikilməyib — bax `docs/NOTIFICATIONS.md` §4.1 üçün tam
-  dizayn (6 rəqəmli kod, mövcud OTP pattern-i ilə eyni).
-
 - [ ] **Local `.env.local`-də `JWT_SECRET`-i əvəzləyin** — hazırkı dəyər qısadır (HS256 üçün
   tövsiyə olunan minimumdan az). Yalnız local mühitə aiddir.
 
