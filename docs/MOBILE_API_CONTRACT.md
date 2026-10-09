@@ -1,7 +1,9 @@
 # Mobile API Contract Inventory
 
-> Status: Task 6.1 baseline. Bu sənəd real backend controller/security kodunun inventarıdır;
-> native endpoint-lər Task 6.2-də implement edilənədək hazır contract hesab edilmir.
+> Status: Native `/api/mobile/v1` contract tam implement olunub və canlıdır (§3) — bu, "gələcək
+> task" planı deyil, artıq mövcud API-nin icmalıdır. Tam, avtomatik generasiya olunan, həmişə
+> real kodla sinxron contract üçün `docs/openapi/mobile-v1.json`-a bax (`MobileOpenApiContractTest`
+> hər dəyişiklikdə bunun real runtime contract-la eyni qaldığını təsdiqləyir — bax §5).
 
 ## 1. Hazır public imkanlar
 
@@ -23,27 +25,36 @@
 - `/api/auth/ws-ticket` və WebSocket notification axını.
 
 Hazır `JwtAuthFilter` yalnız `ACCESS_TOKEN` cookie oxuyur; Authorization Bearer oxumur. Login,
-OTP verify və refresh tokenləri response body-yə vermir. Buna görə mövcud auth API native tətbiq
-üçün birbaşa istifadə edilmir.
+OTP verify və refresh tokenləri response body-yə vermir — buna görə bu web-only auth API native
+tətbiq üçün birbaşa istifadə edilmir; native tətbiq öz, ayrıca `/api/mobile/v1/auth` contract-ını
+istifadə edir (§3).
 
-## 3. Task 6.2-də əlavə olunacaq native contract
+## 3. Canlı native contract — `/api/mobile/v1`
 
-Təklif olunan namespace: `/api/mobile/v1`.
+Bütün controller-lər `com.cars.mobile`/`com.cars.auth`/`com.cars.media`/`com.cars.config`/
+`com.cars.notification` paketlərində, `backend/src/main/java/...`-da yerləşir və hər biri öz
+test faylına malikdir (§5). Əsas namespace-lər:
 
-| Method/path | Məqsəd |
-|---|---|
-| `POST /auth/otp/send` | OTP göndərilməsi; generic/rate-limit-safe cavab |
-| `POST /auth/otp/verify` | access token, refresh token, expiry və user qaytarır |
-| `POST /auth/refresh` | refresh rotation; yeni token pair qaytarır |
-| `POST /auth/logout` | cari device session revoke |
-| `POST /auth/logout-all` | bütün user session-larını revoke edir |
-| `GET /auth/me` | cari user və role/business type |
-| `POST /devices` | push/device qeydiyyatı və token upsert |
-| `DELETE /devices/{deviceId}` | cihaz/push subscription revoke |
-| `GET /app-config` | minimum version, maintenance və feature gates |
+| Namespace | Controller | Məqsəd |
+|---|---|---|
+| `/auth/**` | `MobileAuthController` | OTP send/verify, refresh rotation, logout/logout-all |
+| `/catalog/**` | `MobileCatalogController` | Marka/model/elan axtarışı, listing/detail |
+| `/listings/**` | `MobileListingController` | Elan yaratma/redaktə, sahiblik yoxlaması |
+| `/account/**` | `MobileAccountController` | Profil, parametrlər |
+| `/devices` | `MobileDeviceController` | Push/device qeydiyyatı, revoke |
+| `/app-config` | `MobileAppConfigController` | min version, maintenance, feature gates |
+| `/dealers/**`, `/dashboard/**` | `MobileDealerController`, `MobileDashboardController` | Avtosalon profili və KPI icmalı |
+| `/search/**` | `MobileSearchController` | Marka/model axtarış təklifləri |
+| `/inquiries/**` | `MobileInquiryController` | Alıcı-satıcı mesajlaşma |
+| `/favorites/**` | `MobileFavoritesController` | Seçilmişlər |
+| `/notifications/**` | `MobileNotificationController` | Bildiriş siyahısı/oxunma statusu |
+| `/salon/**` | `MobileSalonController` | Salon profili (verification) draft/submit |
+| media presign/PUT/confirm | `MobileMediaController` | Şəkil/video yükləmə axını |
 
 DTO-larda raw database entity və daxili authorization məlumatı qaytarılmır. Error cavabları
-mövcud platform error envelope-u ilə uyğun, machine-readable `code` daşımalıdır.
+mövcud platform error envelope-u ilə uyğun, machine-readable `code` daşıyır. Dəqiq request/
+response sxemləri üçün `docs/openapi/mobile-v1.json`-a bax — bu sənəd adları/təyinatları
+toplu şəkildə göstərir, sahə-səviyyəli kontrakt üçün mənbə deyil.
 
 ## 4. Cross-cutting contract
 
@@ -55,13 +66,16 @@ mövcud platform error envelope-u ilə uyğun, machine-readable `code` daşımal
 - Version: app version/build/platform headers yalnız compatibility və support üçün istifadə olunur.
 - Observability: request correlation ID; token/OTP/PII redaction məcburidir.
 
-## 5. Task 6.2 contract test matrisi
+## 5. Mövcud test əhatəsi
 
-- OTP success, expiry, wrong code, per-phone və per-IP limits.
-- Access expiry + successful single refresh.
-- Concurrent refresh və revoked-token reuse.
-- Disabled/deleted user və role upgrade.
-- Current-device logout və logout-all.
-- Device token upsert/rotation/ownership/revoke.
-- Old supported app, blocked old app və maintenance mode.
-- Media presign/PUT/confirm: MIME, size, ownership, retry və orphan cleanup.
+Hər controller-in öz `backend/src/test/java/...` faylı var (məs. `MobileAuthControllerTest`,
+`MobileListingControllerTest`, `MobileCatalogControllerTest`, `MobileMediaControllerTest`,
+`MobileDeviceRateLimiterTest`, `MobilePushDeliveryServiceTest` və s.) — OTP uğur/expiry/səhv
+kod/limit halları, refresh rotation, revoked-token reuse, device token upsert/rotation/revoke,
+maintenance mode və media presign/PUT/confirm axını daxil olmaqla.
+
+`MobileOpenApiContractTest` ayrıca, bütün bu controller-lərin runtime-da yaratdığı real OpenAPI
+sxemini `docs/openapi/mobile-v1.json`-dakı checked-in snapshot ilə müqayisə edir — uyğunsuzluq
+olduqda test uğursuz olur, bu sənədin "stale" qalmasının qarşısını alır. Qəsdli API dəyişikliyindən
+sonra `scripts/generate-mobile-api.sh` işə salınmalıdır (həm bu snapshot-u, həm `apps/mobile/
+packages/avtoline_mobile_api` Dart klientini yeniləyir).

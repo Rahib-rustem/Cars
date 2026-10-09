@@ -494,20 +494,24 @@ Domain/routing detalları üçün `docs/DOMAINS.md` — **dəqiq və cari**.
 
 ---
 
-## 14. Feature flag-lər (deaktiv məhsullar)
+## 14. Feature flag-lər
 
-`packages/shared/src/product/flags.ts` — 3 flag, üçü də **`false`**:
+`packages/shared/src/product/flags.ts` — 3 flag, yalnız biri hələ **`false`**:
 
 ```typescript
-PUBLIC_SHOWROOM_PROGRAM_ENABLED = false   // Salon vitrini/kataloq/onboarding UX
-PUBLIC_ORDER_LISTINGS_ENABLED = false     // "Sifarişlə" (by-order) elan axını
+PUBLIC_SHOWROOM_PROGRAM_ENABLED = true    // 2026-08-09 aktiv edildi — Salon vitrini/kataloq/onboarding UX
+PUBLIC_ORDER_LISTINGS_ENABLED = true      // 2026-08-09 aktiv edildi — "Sifarişlə" (by-order) elan axını
 PUBLIC_AI_FEATURES_ENABLED = false        // Alıcıya görünən AI qiymət analizi/smart search
 ```
 
-Bu flag-lər söndürülü olsa da, §6-dakı Salon/İdxalçı **application pipeline-ı** (ərizə→admin
-təsdiq→profil qurma) işlək qalır — flag-lər yalnız ictimai vitrin/marketinq görünüşünü gizlədir,
-ərizə axınını bloklamır (`DashboardSidebar.tsx`-də flag söndürüldükdə belə nav item-in düzgün
-deqradasiya etdiyi təsdiqlənib).
+`PUBLIC_ORDER_LISTINGS_ENABLED=true` üçün backend tərəfdə də uyğun bayraq (`app.product.
+order-listings-enabled=true`, env `ORDER_LISTINGS_ENABLED`) aktiv olmalıdır — backend restart
+tələb edir.
+
+Hər iki aktiv flag üçün də §6-dakı Salon/İdxalçı **application pipeline-ı** (ərizə→admin
+təsdiq→profil qurma) işlək qalır. `PUBLIC_AI_FEATURES_ENABLED=false` qaldığı müddətcə flag yalnız
+ictimai vitrin/marketinq görünüşünü gizlədir, ərizə axınını bloklamır (`DashboardSidebar.tsx`-də
+flag söndürüldükdə belə nav item-in düzgün deqradasiya etdiyi təsdiqlənib).
 
 "Rəsmi" (`OFFICIAL_REPRESENTATIVE`) nişanı bunlardan **tam ayrıdır** — admin-in tək-tək elana
 verdiyi ayrı bir icazədir (`DealerBrandAuthorization`), bu flag-lərə bağlı deyil.
@@ -555,7 +559,8 @@ Hər `docs/*.md` faylı kodla üzbəüz yoxlanıldı. Nəticə:
 | `MEDIA.md` | 🔴 Əsasən xəyali/plan sənədi | TUS/Lambda/HLS yoxdur — bax §9 |
 | `README.md` (kök) | 🟢 2026-08-17-də tam yenidən yazıldı | Köhnə "Phase 1 MVP" checklist-i/həftəlik plan silindi, 4-cü tətbiq (`apps/mobile`) əlavə olundu, bu sənədə (`MASTER.md`) istinad edən qısa giriş sənədinə çevrildi |
 | `MOBILE_APP_TODO.md` | 🟢 Başlıq 2026-08-17-də düzəldildi | Əvvəl "kod hələ yaradılmayıb" deyirdi — indi kod tam, yalnız §7 (store buraxılışı) açıqdır, bax §1.9 |
-| `MOBILE_API_CONTRACT.md`, `MOBILE_DATA_FLOWS.md`, `mobile-release/*`, `adr/mobile/*`, `apps/mobile/ARCHITECTURE.md`, `apps/mobile/DEPENDENCIES.md`, `apps/mobile/README.md` | 🟢 Cari | Bu sessiyada cross-check edildi (versiyalar `pubspec.yaml`-dan doğrulanıb) — bax §1.9 |
+| `MOBILE_DATA_FLOWS.md`, `mobile-release/*`, `adr/mobile/*`, `apps/mobile/ARCHITECTURE.md`, `apps/mobile/DEPENDENCIES.md`, `apps/mobile/README.md` | 🟢 Cari | Bu sessiyada cross-check edildi (versiyalar `pubspec.yaml`-dan doğrulanıb) — bax §1.9 |
+| `MOBILE_API_CONTRACT.md` | 🟢 2026-10-09-da düzəldildi | Əvvəl "native API hələ task olaraq planlaşdırılır" deyirdi — əslində 12 mobil controller artıq tam implement və test edilib; sənəd indi canlı `/api/mobile/v1` inventarını göstərir, mənbə kimi `docs/openapi/mobile-v1.json`-a istinad edir |
 | `LIMITS.md` | 🔴 §6-sı yanlış | `dealer_overrides` DB cədvəli var, amma **sıfır Java kodu** — heç bir entity/repository/service/admin UI yoxdur, tam passiv |
 | `DESIGN_SYSTEM.md` | ⚪ Cross-check edilməyib | Sonrakı auditdə yoxlanmalıdır |
 | `REALTIME.md` | 🟡 Arxitektura düzgün, kod nümunələri illüstrativ | Bax §8 |
