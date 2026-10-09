@@ -188,6 +188,15 @@ def crawl_model(
     resolved_model_name = title.get("model") or model_name
 
     generations_by_id: dict[str, dict[str, Any]] = {}
+    # A (category, generation) pair's fuel/gear/transmission/modification/seats
+    # sub-tree never varies by which year within the generation's own range
+    # triggered the lookup (verified live: same generation_id + category_id
+    # returns byte-identical fuel_type_id lists for two different years) — only
+    # the outer year -> category -> generation discovery walk is genuinely
+    # year-scoped. Without this, a long-production nameplate (e.g. BMW 530,
+    # sold 1976-2026) re-walks the same handful of generations once per
+    # covered year, multiplying request count ~10x for no new data.
+    expanded_generations: set[tuple[str, str]] = set()
 
     for year in years:
         time.sleep(delay)
@@ -222,6 +231,10 @@ def crawl_model(
                 category = generation["categories"].setdefault(
                     cat_id, {"id": cat_id, "name": cat_name, "modifications": {}}
                 )
+
+                if (cat_id, gen_id) in expanded_generations:
+                    continue
+                expanded_generations.add((cat_id, gen_id))
 
                 time.sleep(delay)
                 gen_q = {**cat_q, "generation_id_eq": gen_id}

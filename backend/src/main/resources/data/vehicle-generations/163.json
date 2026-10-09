@@ -4,7 +4,7 @@
   "makeId": "163",
   "makeName": "Changan",
   "fetchedAt": "2026-07-15T08:04:12.725214+00:00",
-  "modelCount": 53,
+  "modelCount": 70,
   "models": [
     {
       "modelId": "1856",
@@ -5311,6 +5311,187 @@
                   "doors": null,
                   "photoUrl": "catalog/photos/d271b3fda425d59db403.jpg",
                   "thumbnailUrl": "catalog/photos/d271b3fda425d59db403.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "7190",
+      "modelName": "CS 95 Plus",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2026",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F11%2F6d687b61-6520-42f5-a013-91da8ab7d225%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F11%2F6d687b61-6520-42f5-a013-91da8ab7d225%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "71144",
+                  "optionName": "2.0 l / 233 a.g.",
+                  "modelId": "7190",
+                  "modelName": "CS 95 Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F11%2F6d687b61-6520-42f5-a013-91da8ab7d225%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F11%2F6d687b61-6520-42f5-a013-91da8ab7d225%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 233
+                },
+                {
+                  "id": "71145",
+                  "optionName": "2.0 l / 233 a.g.",
+                  "modelId": "7190",
+                  "modelName": "CS 95 Plus",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F11%2F6d687b61-6520-42f5-a013-91da8ab7d225%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F11%2F6d687b61-6520-42f5-a013-91da8ab7d225%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 233
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8359",
+      "modelName": "Nevo Q05",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2023 – 2025",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F58%2F08%2Fd0f5a741-7d84-42e0-be7b-4cc42d8ac3f8%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F58%2F08%2Fd0f5a741-7d84-42e0-be7b-4cc42d8ac3f8%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "80448",
+                  "optionName": "1.5 l / 9.07 kWh / 190 a.g.",
+                  "modelId": "8359",
+                  "modelName": "Nevo Q05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F58%2F08%2Fd0f5a741-7d84-42e0-be7b-4cc42d8ac3f8%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F58%2F08%2Fd0f5a741-7d84-42e0-be7b-4cc42d8ac3f8%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 9.07,
+                  "powerHp": 190
+                },
+                {
+                  "id": "80449",
+                  "optionName": "1.5 l / 18.99 kWh / 215 a.g.",
+                  "modelId": "8359",
+                  "modelName": "Nevo Q05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F58%2F08%2Fd0f5a741-7d84-42e0-be7b-4cc42d8ac3f8%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F58%2F08%2Fd0f5a741-7d84-42e0-be7b-4cc42d8ac3f8%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 18.99,
+                  "powerHp": 215
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9244",
+      "modelName": "Qiyuan A06R",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F15%2F12%2F25%2F45%2F6e0e32c9-be0c-402a-8561-c23273d4a404%2F40121_s0iJfDfT0Vrlb1eHp1Pxyw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F15%2F12%2F25%2F45%2F6e0e32c9-be0c-402a-8561-c23273d4a404%2F40121_s0iJfDfT0Vrlb1eHp1Pxyw.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "modifications": [
+                {
+                  "id": "83576",
+                  "optionName": "1.5 l / 28.39 kWh / 325 a.g.",
+                  "modelId": "9244",
+                  "modelName": "Qiyuan A06R",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F15%2F12%2F25%2F45%2F6e0e32c9-be0c-402a-8561-c23273d4a404%2F40121_s0iJfDfT0Vrlb1eHp1Pxyw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F15%2F12%2F25%2F45%2F6e0e32c9-be0c-402a-8561-c23273d4a404%2F40121_s0iJfDfT0Vrlb1eHp1Pxyw.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 28.39,
+                  "powerHp": 325
                 }
               ]
             }

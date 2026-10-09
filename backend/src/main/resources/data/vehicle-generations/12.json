@@ -4,7 +4,7 @@
   "makeId": "12",
   "makeName": "Honda",
   "fetchedAt": "2026-07-12T16:26:48.587611+00:00",
-  "modelCount": 99,
+  "modelCount": 105,
   "models": [
     {
       "modelId": "5881",
@@ -19631,6 +19631,116 @@
                   "doors": null,
                   "photoUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg",
                   "thumbnailUrl": "catalog/photos/ce7271da2a1f63fa7799.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4370",
+      "modelName": "Clarity",
+      "generations": [
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2016 – 2021",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F31%2F27%2F97caa6a8-4d5c-4b68-91f5-3be2e94b2aaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F31%2F27%2F97caa6a8-4d5c-4b68-91f5-3be2e94b2aaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "modifications": [
+                {
+                  "id": "72165",
+                  "optionName": "1.5 l / 17.0 kWh / 212 a.g.",
+                  "modelId": "4370",
+                  "modelName": "Clarity",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F31%2F27%2F97caa6a8-4d5c-4b68-91f5-3be2e94b2aaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F31%2F27%2F97caa6a8-4d5c-4b68-91f5-3be2e94b2aaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 17.0,
+                  "powerHp": 212
+                },
+                {
+                  "id": "72166",
+                  "optionName": "25.5 kWh / 161 a.g.",
+                  "modelId": "4370",
+                  "modelName": "Clarity",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F31%2F27%2F97caa6a8-4d5c-4b68-91f5-3be2e94b2aaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F31%2F27%2F97caa6a8-4d5c-4b68-91f5-3be2e94b2aaf%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "batteryCapacity": 25.5,
+                  "powerHp": 161
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8235",
+      "modelName": "e:NS2",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F09%2F26%2F17%2F31%2F13%2F5db512e3-4c8e-4f67-b63f-17d5fb1e64e4%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F09%2F26%2F17%2F31%2F13%2F5db512e3-4c8e-4f67-b63f-17d5fb1e64e4%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "79294",
+                  "optionName": "68.8 kWh / 204 a.g.",
+                  "modelId": "8235",
+                  "modelName": "e:NS2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F09%2F26%2F17%2F31%2F13%2F5db512e3-4c8e-4f67-b63f-17d5fb1e64e4%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F09%2F26%2F17%2F31%2F13%2F5db512e3-4c8e-4f67-b63f-17d5fb1e64e4%2F76402_Kt6M8xdUQ8mUvNPSzi54jw.jpg",
+                  "batteryCapacity": 68.8,
+                  "powerHp": 204
                 }
               ]
             }

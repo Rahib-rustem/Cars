@@ -4,7 +4,7 @@
   "makeId": "25",
   "makeName": "Volvo",
   "fetchedAt": "2026-07-12T16:29:04.986488+00:00",
-  "modelCount": 64,
+  "modelCount": 68,
   "models": [
     {
       "modelId": "6265",
@@ -6315,6 +6315,115 @@
                   "doors": null,
                   "photoUrl": "catalog/photos/f949ea7a5deb92362a4b.jpg",
                   "thumbnailUrl": "catalog/photos/f949ea7a5deb92362a4b.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8112",
+      "modelName": "EC40",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "76157",
+                  "optionName": "82.0 kWh / 408 a.g.",
+                  "modelId": "8112",
+                  "modelName": "EC40",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "batteryCapacity": 82.0,
+                  "powerHp": 408
+                },
+                {
+                  "id": "76158",
+                  "optionName": "82.0 kWh / 442 a.g.",
+                  "modelId": "8112",
+                  "modelName": "EC40",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "batteryCapacity": 82.0,
+                  "powerHp": 442
+                },
+                {
+                  "id": "76155",
+                  "optionName": "69.0 kWh / 238 a.g.",
+                  "modelId": "8112",
+                  "modelName": "EC40",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "batteryCapacity": 69.0,
+                  "powerHp": 238
+                },
+                {
+                  "id": "76156",
+                  "optionName": "78.0 kWh / 252 a.g.",
+                  "modelId": "8112",
+                  "modelName": "EC40",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "batteryCapacity": 78.0,
+                  "powerHp": 252
                 }
               ]
             }
