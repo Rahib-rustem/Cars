@@ -96,19 +96,20 @@ npm run catalog:migrate-media:dry     # preview
 
 ## 3. What We Have (Complete)
 
-*Last verified: 2026-07-12. Re-run `npm run catalog:coverage` for live numbers.*
+*Last verified: 2026-10-09 (via `npm run catalog:coverage`).*
 
 | Dataset | Count | Status |
 |---------|------:|--------|
 | Makes (total) | **364** | Complete from properties API |
 | Popular makes | **12** | Mercedes, Hyundai, LADA (VAZ), Toyota, Kia, BMW, Chevrolet, Ford, Opel, Changan, Nissan, Land Rover |
-| Models | **5,761** | Complete |
+| Models | **5,772** | Complete |
 | Gears / markets / extras | **3 / 9 / 14** | Complete |
-| Generation shards | **358** | All makes fetched; 0 failures |
-| Models with generation tree | **4,655** | Full smart cascade |
-| Total generations | **9,748** | |
-| Total modifications | **13,100** | |
-| Legacy model specs | **1,029** | Popular makes fallback |
+| Generation shards | **364** | All makes fetched; 0 failures |
+| Models with generation tree | **5,055** | Full smart cascade |
+| Models without generation tree | **717** | 6 makes fully empty (Cengo, Evolution, OMODA JAECOO, Shandong, Shelby, Yangwang) — the rest spread across 37 other makes, 71% of it in Mercedes alone. See `fix(vehicle-catalog)` commits for the live-audit methodology; ~720 of these still need a live re-check against the external source (crawl paused 2026-10-09 after triggering a Cloudflare bot challenge — resume once that clears, single-process only, see `scripts/fetch-external-posting-catalog.py`'s `crawl_model` dedup fix first) |
+| Total generations | **10,237** | |
+| Total modifications | **17,671** | |
+| Legacy model specs | **1,646** | Popular makes fallback |
 
 **Confirmed example — Hyundai Terracan 2004:**
 
