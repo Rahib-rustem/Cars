@@ -680,6 +680,13 @@ function DealersTab({
   }
 
   async function handleApprove(dealerId: number) {
+    const ok = await confirm({
+      title: t('action.approve'),
+      message: t('admin.mod.approveConfirm'),
+      confirmLabel: t('action.approve'),
+      cancelLabel: t('action.cancel'),
+    });
+    if (!ok) return;
     setLoadingId(dealerId);
     try {
       await approve(dealerId).unwrap();
@@ -826,6 +833,7 @@ function DealersTab({
 function SalonReviewsTab() {
   const table = useServerTable(20);
   const toast = useToast();
+  const confirm = useConfirm();
   const { markSalonReviewAsSeen } = useSidebarPendingCounts();
   const { data: page, isLoading, isFetching } = useGetSalonReviewsQuery(table.queryParams);
   const [approve] = useApproveSalonReviewMutation();
@@ -898,6 +906,13 @@ function SalonReviewsTab() {
   );
 
   async function handleApprove(dealerId: number) {
+    const ok = await confirm({
+      title: t('action.approve'),
+      message: t('admin.mod.approveConfirm'),
+      confirmLabel: t('action.approve'),
+      cancelLabel: t('action.cancel'),
+    });
+    if (!ok) return;
     setLoadingId(dealerId);
     try {
       await approve(dealerId).unwrap();

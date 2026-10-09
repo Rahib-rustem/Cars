@@ -44,6 +44,7 @@ export function SidebarNav({ onNavigate, className }: SidebarNavProps) {
 
   const visibleItems = ADMIN_NAV_ITEMS.filter((item) => {
     if (isSuperAdmin) return true;
+    if (item.superAdminOnly) return false;
     return hasPermission(item.permission);
   });
 

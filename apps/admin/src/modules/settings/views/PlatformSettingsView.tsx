@@ -18,14 +18,26 @@ export function PlatformSettingsView() {
   const toast = useToast();
 
   async function saveSettings() {
-    try {
-      for (const [key, value] of Object.entries(draftSettings)) {
+    let failed = false;
+    for (const [key, value] of Object.entries(draftSettings)) {
+      try {
         await updateSetting({ key, value }).unwrap();
+        // Drop only this key as soon as it's actually persisted, so a later
+        // failure in the loop doesn't leave an already-saved key sitting in
+        // the draft to be silently resent (and potentially clobber a
+        // concurrent edit) on the next save click.
+        setDraftSettings((prev) => {
+          const { [key]: _removed, ...rest } = prev;
+          return rest;
+        });
+      } catch (err) {
+        toast.error(getApiErrorMessage(err, t('common.error'), t));
+        failed = true;
+        break;
       }
-      setDraftSettings({});
+    }
+    if (!failed) {
       toast.success(t('admin.settings.saved'));
-    } catch (err) {
-      toast.error(getApiErrorMessage(err, t('common.error'), t));
     }
   }
 
