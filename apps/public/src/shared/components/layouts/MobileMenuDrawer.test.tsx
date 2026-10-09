@@ -81,10 +81,7 @@ describe('MobileMenuTrigger', () => {
 
     await user.click(screen.getByRole('button', { name: 'Menyu' }));
 
-    expect(screen.getByText('Elanlarım').closest('a')).toHaveAttribute(
-      'href',
-      '/account/listings',
-    );
+    expect(screen.getByText('Elanlarım').closest('a')).toHaveAttribute('href', '/account');
     expect(screen.getByText('Profil').closest('a')).toHaveAttribute('href', '/account/profile');
     expect(screen.queryByText('Daxil ol')).not.toBeInTheDocument();
   });

@@ -158,7 +158,7 @@ export function MobileMenuTrigger() {
                     icon={ListIcon}
                     label={t('account.myListings')}
                     tone="emerald"
-                    href={isDealer ? '/dashboard/listings' : '/account/listings'}
+                    href={isDealer ? '/dashboard/listings' : '/account'}
                     onNavigate={close}
                   />
                   <DrawerTile
