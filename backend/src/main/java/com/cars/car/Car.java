@@ -172,6 +172,10 @@ public class Car {
     @Column(columnDefinition = "jsonb")
     private String moderationRawJson;
 
+    // Batch-fetching for these two (see @BatchSize on Dealer.java/User.java — for a @ManyToOne,
+    // Hibernate reads that annotation off the TARGET entity class, not this field) turns the
+    // N+1 that CarResponse.from() otherwise causes — it unconditionally touches dealer/owner
+    // for every row — into one batched IN-clause query per page instead of one query per row.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "dealer_id")
     private Dealer dealer;

@@ -36,7 +36,8 @@ async function getSimilarCars(car: Car): Promise<Car[]> {
     if (results.length < 4) {
       add(await fetchCars({ make: car.make }));
     }
-  } catch {
+  } catch (err) {
+    console.error(`[similar-listings] failed to fetch similar cars for car #${excludeId}:`, err);
     return [];
   }
 

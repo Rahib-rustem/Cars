@@ -34,6 +34,7 @@ async function DealersGrid({
     last: true,
     empty: true,
   };
+  let failed = false;
 
   try {
     const qs = new URLSearchParams({
@@ -43,8 +44,19 @@ async function DealersGrid({
       ...(search ? { search } : {}),
     });
     result = await serverApiGet<Page<DealerPublic>>(`/dealers?${qs.toString()}`);
-  } catch {
-    /* empty */
+  } catch (err) {
+    console.error('[dealers-list] failed to fetch dealers:', err);
+    failed = true;
+  }
+
+  if (failed) {
+    return (
+      <EmptyState
+        icon="⚠️"
+        title={t('common.loadError')}
+        description={t('common.loadError.desc')}
+      />
+    );
   }
 
   if (result.empty) {

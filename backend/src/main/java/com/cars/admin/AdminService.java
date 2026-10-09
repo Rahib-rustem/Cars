@@ -21,6 +21,7 @@ import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -35,6 +36,7 @@ import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AdminService {
 
     private static final Map<String, String> CAR_SORT = Map.of("dealerName", "dealer.companyName");
@@ -156,7 +158,7 @@ public class AdminService {
     }
 
     @Transactional
-    public AdminCarResponse approveCar(Long id) {
+    public AdminCarResponse approveCar(Long id, Long adminUserId) {
         Car car = getCarOrThrow(id);
         if (!mediaService.watermarkApprovedListing(car)) {
             throw new IllegalStateException("Listing media watermarking failed");
@@ -172,6 +174,7 @@ public class AdminService {
         aiModerationEventRepository.save(AiModerationEvent.builder()
                 .carId(saved.getId())
                 .userId(saved.getSellerUser() != null ? saved.getSellerUser().getId() : null)
+                .adminUserId(adminUserId)
                 .stage(ModerationStage.ADMIN)
                 .decision(ModerationDecision.APPROVE)
                 .provider("admin")
@@ -187,7 +190,7 @@ public class AdminService {
     }
 
     @Transactional
-    public AdminCarResponse rejectCar(Long id, String reason) {
+    public AdminCarResponse rejectCar(Long id, String reason, Long adminUserId) {
         Car car = getCarOrThrow(id);
         // Read before saving our own ADMIN-stage event below, or that event would itself be
         // the "latest" row and mask whatever the AI pass had actually suggested.
@@ -198,6 +201,7 @@ public class AdminService {
         aiModerationEventRepository.save(AiModerationEvent.builder()
                 .carId(saved.getId())
                 .userId(saved.getSellerUser() != null ? saved.getSellerUser().getId() : null)
+                .adminUserId(adminUserId)
                 .stage(ModerationStage.ADMIN)
                 .decision(ModerationDecision.REJECT)
                 .provider("admin")
@@ -528,11 +532,12 @@ public class AdminService {
     }
 
     @Transactional
-    public AdminUserResponse toggleUserEnabled(Long id, boolean enabled) {
+    public AdminUserResponse toggleUserEnabled(Long id, boolean enabled, Long adminUserId) {
         User user = getUserOrThrow(id);
         if (user.getRole() == com.cars.user.Role.ADMIN) {
             throw ApiErrors.badRequest(ErrorCode.ADMIN_MANAGE_VIA_ADMIN_USERS);
         }
+        log.info("Admin {} {} user {}", adminUserId, enabled ? "enabled" : "disabled", id);
         user.setEnabled(enabled);
         if (!enabled) {
             refreshTokenService.revokeAllForUser(user.getId());
@@ -632,11 +637,16 @@ public class AdminService {
     }
 
     @Transactional
-    public void deleteUser(Long id) {
+    public void deleteUser(Long id, Long adminUserId) {
         User user = getUserOrThrow(id);
         if (user.getRole() == Role.ADMIN) {
             throw ApiErrors.badRequest(ErrorCode.ADMIN_MANAGE_VIA_ADMIN_USERS);
         }
+        // The row is hard-purged below (GDPR-style deletion, see UserDataDeletionService) —
+        // unlike approveCar/rejectCar's ai_moderation_events trail, there's no surviving row
+        // to attribute this to afterward, so a structured log line is the only audit trail
+        // for "which admin deleted this account" that can exist once it's gone.
+        log.warn("Admin {} deleted user {} ({})", adminUserId, id, user.getEmail());
         userDataDeletionService.purgeUserData(user);
     }
 

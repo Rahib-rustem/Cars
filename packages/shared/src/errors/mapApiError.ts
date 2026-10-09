@@ -207,7 +207,12 @@ export function mapApiErrorBody(
     }
   }
 
-  // Never surface raw API/exception text — codes map to i18n; unknown → fallback.
+  // Never surface raw API/exception text to the user — codes map to i18n; unknown → fallback.
+  // Still log the real code/message so an unmapped error is visible somewhere, not just "Xəta baş verdi".
+  console.error('[mapApiErrorBody] unmapped error, showing fallback message:', {
+    code: body.code,
+    message: body.message,
+  });
   return fallback;
 }
 

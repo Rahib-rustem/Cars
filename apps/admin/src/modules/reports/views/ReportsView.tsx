@@ -13,6 +13,7 @@ import { t } from '@/shared/utils/t';
 import { useServerTable } from '@/shared/hooks/useServerTable';
 import { getTableLabels } from '@/shared/utils/tableLabels';
 import { IconAction } from '@/shared/components/IconAction';
+import { PermissionGate } from '@/shared/components/PermissionGate';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 
 function ReportDetailModal({
@@ -75,13 +76,15 @@ function ReportDetailModal({
           <Button variant="ghost" onClick={onClose} disabled={dismissing}>
             {t('action.cancel')}
           </Button>
-          <Button
-            variant="primary"
-            isLoading={dismissing}
-            onClick={() => onDismiss(report.id)}
-          >
-            {t('admin.reports.dismiss')}
-          </Button>
+          <PermissionGate permission="reports.delete">
+            <Button
+              variant="primary"
+              isLoading={dismissing}
+              onClick={() => onDismiss(report.id)}
+            >
+              {t('admin.reports.dismiss')}
+            </Button>
+          </PermissionGate>
         </div>
       </div>
     </Modal>
@@ -189,14 +192,16 @@ export function ReportsView() {
             <IconAction title={t('action.view')} onClick={() => setDetail(item)}>
               <EyeIcon size={16} />
             </IconAction>
-            <IconAction
-              title={t('admin.reports.dismiss')}
-              variant="primary"
-              isLoading={dismissingId === item.id}
-              onClick={() => void handleDismiss(item.id)}
-            >
-              <CheckIcon size={16} />
-            </IconAction>
+            <PermissionGate permission="reports.delete">
+              <IconAction
+                title={t('admin.reports.dismiss')}
+                variant="primary"
+                isLoading={dismissingId === item.id}
+                onClick={() => void handleDismiss(item.id)}
+              >
+                <CheckIcon size={16} />
+              </IconAction>
+            </PermissionGate>
           </div>
         )}
       />

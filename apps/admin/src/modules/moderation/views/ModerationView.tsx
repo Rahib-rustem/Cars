@@ -15,7 +15,7 @@ import { getTableLabels } from '@/shared/utils/tableLabels';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { IconAction } from '@/shared/components/IconAction';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-import { Modal, useToast } from '@cars/ui/overlays';
+import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import { CarDetailModal } from '@/modules/cars/components/CarDetailModal';
 import { CarFormModal } from '@/modules/cars/components/CarFormModal';
 import {
@@ -47,6 +47,7 @@ function sellerLabel(car: AdminCar): string {
 export function ModerationView() {
   const table = useServerTable(20);
   const toast = useToast();
+  const confirm = useConfirm();
   const [status, setStatus] = useState<CarStatus>('PENDING_REVIEW');
 
   useEffect(() => {
@@ -79,6 +80,13 @@ export function ModerationView() {
   }
 
   async function approve(id: number) {
+    const ok = await confirm({
+      title: t('action.approve'),
+      message: t('admin.mod.approveConfirm'),
+      confirmLabel: t('action.approve'),
+      cancelLabel: t('action.cancel'),
+    });
+    if (!ok) return;
     setActionLoading(id);
     try {
       await approveCar(id).unwrap();

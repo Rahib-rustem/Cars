@@ -183,6 +183,8 @@ export function BuyerAccountView() {
                   <Link
                     href={`/elanlar/${carListingSlug(car)}`}
                     className="relative h-[4.5rem] w-[6.5rem] shrink-0 overflow-hidden rounded-xl bg-gray-100 sm:h-20 sm:w-28"
+                    aria-hidden="true"
+                    tabIndex={-1}
                   >
                     {car.primaryImageUrl ? (
                       <ListingImage

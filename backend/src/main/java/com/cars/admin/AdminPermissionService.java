@@ -78,12 +78,25 @@ public class AdminPermissionService {
         return result;
     }
 
+    /** Admin-user and role management are exclusively super-admin capabilities — never
+     * grantable through a custom role's permission set, unlike every other *.manage gate
+     * below. A non-super-admin holding the admin_users.manage/roles.manage permission key
+     * (e.g. via a misconfigured custom role) could otherwise manage other admins' roles,
+     * including escalating their own. Enforced here instead of just at the self-targeting
+     * check in AdminStaffService, so there's a single place this policy can't be bypassed
+     * by any future caller. */
     public void requireRolesManage(User admin) {
-        requirePermission(admin, "roles.manage");
+        requireSuperAdmin(admin);
     }
 
     public void requireAdminUsersManage(User admin) {
-        requirePermission(admin, "admin_users.manage");
+        requireSuperAdmin(admin);
+    }
+
+    private void requireSuperAdmin(User admin) {
+        if (!isSuperAdmin(admin.getId())) {
+            throw ApiErrors.forbidden();
+        }
     }
 
     public void requireStatisticsOrDashboardRead(User admin) {
@@ -97,18 +110,10 @@ public class AdminPermissionService {
         throw ApiErrors.forbidden();
     }
 
-    /** Roles page or inline role creation on admin-users page */
+    /** Roles page or inline role creation on admin-users page — same super-admin-only
+     * policy as requireRolesManage/requireAdminUsersManage above. */
     public void requireRolesOrAdminUsersManage(User admin) {
-        if (isSuperAdmin(admin.getId())) {
-            return;
-        }
-        List<String> perms = getPermissions(admin);
-        if (perms.contains("*")
-                || hasPermissionKey(perms, "roles.manage")
-                || hasPermissionKey(perms, "admin_users.manage")) {
-            return;
-        }
-        throw ApiErrors.forbidden();
+        requireSuperAdmin(admin);
     }
 
     public void requirePermission(User admin, String permissionKey) {
