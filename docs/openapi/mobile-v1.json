@@ -3028,6 +3028,10 @@
             "minLength" : 1,
             "type" : "string"
           },
+          "draftId" : {
+            "pattern" : "^[0-9a-fA-F-]{36}$",
+            "type" : "string"
+          },
           "fileSize" : {
             "type" : "integer",
             "format" : "int64"
@@ -3083,6 +3087,10 @@
         "required" : [ "mediaType", "publicUrl" ],
         "type" : "object",
         "properties" : {
+          "draftId" : {
+            "pattern" : "^[0-9a-fA-F-]{36}$",
+            "type" : "string"
+          },
           "mediaType" : {
             "minLength" : 1,
             "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO|COVER)$",
@@ -3092,6 +3100,14 @@
             "maxLength" : 2000,
             "minLength" : 0,
             "type" : "string"
+          },
+          "trimEndSeconds" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "trimStartSeconds" : {
+            "type" : "number",
+            "format" : "double"
           }
         }
       },

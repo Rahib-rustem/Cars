@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { Button, Alert } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
+import { ensureCsrf } from '@/shared/libs/api';
 import { cn } from '@/design-system';
 import { AsyncStatus, type AuthResponse, type Car } from '@cars/types';
 import { getApiErrorMessage, isNetworkOrTimeoutError } from '@cars/shared/errors';
@@ -34,7 +35,7 @@ import { Step4Review } from '../components/create-listing/Step4Review';
 import { PublishOtpModal } from '../components/create-listing/PublishOtpModal';
 import { ListingResultModal } from '../components/create-listing/ListingResultModal';
 import { CreateListingProgress } from '../components/create-listing/CreateListingProgress';
-import { uploadPendingMedia } from '@/shared/hooks/useMediaUpload';
+import { createMediaDraft } from '@/shared/hooks/useMediaUpload';
 import { vehicleCatalogApi } from '../services/vehicleCatalogApi';
 import { RichTextEditor } from '@cars/ui/rich-text-editor';
 import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
@@ -67,12 +68,18 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
   const [submitStatus, setSubmitStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [submitError, setSubmitError] = useState('');
   const [showOtpGate, setShowOtpGate] = useState(false);
-  const [pendingImages, setPendingImages] = useState<File[]>([]);
-  const [pendingVideo, setPendingVideo] = useState<File | null>(null);
   const [hasMarkets, setHasMarkets] = useState(false);
   const [submitResult, setSubmitResult] = useState<Car | null>(null);
   const [resultDestination, setResultDestination] = useState('/account');
   const contactAutofilledRef = useRef(false);
+  // Minted once, lazily, the first time a not-yet-signed-in guest picks a photo/video — scopes
+  // every upload in this session to the same draft until the listing is published (see
+  // Step3Media.ensureDraftId). Authenticated users never need this: their uploads are already
+  // userId-scoped. A ref (not state) because minting it must never trigger a re-render, and the
+  // in-flight promise itself has to be cached too — picking several files in quick succession
+  // before the first /media/draft call resolves must share one draftId, not mint one each.
+  const draftIdRef = useRef<string | null>(null);
+  const draftIdPromiseRef = useRef<Promise<string> | null>(null);
 
   const { profile } = useVehicleCascadeProfile(form);
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
@@ -179,6 +186,34 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
     });
   }
 
+  /** Returns the draftId scoping a guest's uploads, undefined once signed in — see draftIdRef's
+   * comment above. Caches both the resolved id and the in-flight mint so concurrent callers
+   * (e.g. several photos picked in the same batch) share one draft instead of minting several.
+   *
+   * A signed-in user already has a CSRF cookie from their login/OTP call. A guest picking a
+   * photo as their very first action on the site has never hit anything that mints one — every
+   * presign/confirm/draft call is a CSRF-protected mutation, so without this, their first photo
+   * pick would 403 before it ever reaches MediaService. */
+  async function ensureDraftId(): Promise<string | undefined> {
+    if (isAuthenticated) return undefined;
+    if (draftIdRef.current) return draftIdRef.current;
+    if (!draftIdPromiseRef.current) {
+      draftIdPromiseRef.current = ensureCsrf()
+        .then(() => createMediaDraft())
+        .then((id) => {
+          draftIdRef.current = id;
+          return id;
+        })
+        .catch((err) => {
+          // Don't poison every future upload attempt on one transient failure (e.g. a dropped
+          // connection) — clear the cache so the next pick retries the mint from scratch.
+          draftIdPromiseRef.current = null;
+          throw err;
+        });
+    }
+    return draftIdPromiseRef.current;
+  }
+
   function handlePublishClick() {
     setSubmitError('');
     const detailErrors = validateDetails(form, hasCascade, { hasMods, hasMarkets });
@@ -223,14 +258,12 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
     setSubmitError('');
 
     try {
-      let imageUrls = form.imageUrls.filter((u) => !u.startsWith('blob:'));
-      let videoUrl = form.videoUrl.startsWith('blob:') ? '' : form.videoUrl;
-
-      if (pendingImages.length > 0 || pendingVideo) {
-        const uploaded = await uploadPendingMedia(pendingImages, pendingVideo);
-        imageUrls = [...imageUrls, ...uploaded.imageUrls];
-        if (uploaded.videoUrl) videoUrl = uploaded.videoUrl;
-      }
+      // Every image/video is already uploaded for real (S3/local, confirmed, trimmed server-side
+      // if needed) by the time publish runs — guest and signed-in alike, see Step3Media's
+      // ensureDraftId. The blob: filters here only guard the race of clicking publish while a
+      // pick is still mid-upload (the button isn't disabled for that).
+      const imageUrls = form.imageUrls.filter((u) => !u.startsWith('blob:'));
+      const videoUrl = form.videoUrl.startsWith('blob:') ? '' : form.videoUrl;
 
       if (imageUrls.length === 0) {
         setFieldErrors(['photos']);
@@ -352,15 +385,7 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
               form={form}
               errors={fieldErrors}
               onChange={patch}
-              pendingImages={pendingImages}
-              pendingVideo={pendingVideo}
-              onPendingImagesChange={(files) => {
-                setPendingImages(files);
-                if (files.length > 0) {
-                  setFieldErrors((prev) => prev.filter((e) => e !== 'photos'));
-                }
-              }}
-              onPendingVideoChange={setPendingVideo}
+              ensureDraftId={ensureDraftId}
             />
           </div>
         )}
@@ -402,7 +427,10 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
             <h2 className="mb-4 text-lg font-semibold text-gray-900">
               {t('listing.create.step.review')}
             </h2>
-            <Step4Review form={form} showGuestHint={!isAuthenticated} />
+            <Step4Review
+              form={form}
+              showGuestHint={!isAuthenticated}
+            />
           </div>
         )}
 

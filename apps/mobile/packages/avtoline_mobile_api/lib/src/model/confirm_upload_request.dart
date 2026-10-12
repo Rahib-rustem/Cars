@@ -17,7 +17,20 @@ part 'confirm_upload_request.g.dart';
 )
 class ConfirmUploadRequest {
   /// Returns a new [ConfirmUploadRequest] instance.
-  ConfirmUploadRequest({required this.mediaType, required this.publicUrl});
+  ConfirmUploadRequest({
+    this.draftId,
+
+    required this.mediaType,
+
+    required this.publicUrl,
+
+    this.trimEndSeconds,
+
+    this.trimStartSeconds,
+  });
+
+  @JsonKey(name: r'draftId', required: false, includeIfNull: false)
+  final String? draftId;
 
   @JsonKey(name: r'mediaType', required: true, includeIfNull: false)
   final String mediaType;
@@ -25,15 +38,29 @@ class ConfirmUploadRequest {
   @JsonKey(name: r'publicUrl', required: true, includeIfNull: false)
   final String publicUrl;
 
+  @JsonKey(name: r'trimEndSeconds', required: false, includeIfNull: false)
+  final double? trimEndSeconds;
+
+  @JsonKey(name: r'trimStartSeconds', required: false, includeIfNull: false)
+  final double? trimStartSeconds;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ConfirmUploadRequest &&
+          other.draftId == draftId &&
           other.mediaType == mediaType &&
-          other.publicUrl == publicUrl;
+          other.publicUrl == publicUrl &&
+          other.trimEndSeconds == trimEndSeconds &&
+          other.trimStartSeconds == trimStartSeconds;
 
   @override
-  int get hashCode => mediaType.hashCode + publicUrl.hashCode;
+  int get hashCode =>
+      draftId.hashCode +
+      mediaType.hashCode +
+      publicUrl.hashCode +
+      trimEndSeconds.hashCode +
+      trimStartSeconds.hashCode;
 
   factory ConfirmUploadRequest.fromJson(Map<String, dynamic> json) =>
       _$ConfirmUploadRequestFromJson(json);

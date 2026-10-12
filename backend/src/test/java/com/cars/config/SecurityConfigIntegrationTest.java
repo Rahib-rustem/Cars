@@ -4,6 +4,7 @@ import com.cars.auth.JwtUtil;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
+import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +17,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -141,6 +143,55 @@ class SecurityConfigIntegrationTest {
                         .contentType("application/json")
                         .content("{}"))
                 .andExpect(status().isForbidden());
+    }
+
+    /**
+     * Full real filter chain (unlike MediaDraftHttpTest's standaloneSetup, which never loads
+     * SecurityConfig at all) for the anonymous upload path a not-yet-signed-in guest actually
+     * takes: permitAll at the authorization layer does NOT exempt these from CSRF — a guest's
+     * very first request on the site still needs a cookie from GET /auth/csrf first, same as
+     * any other browser mutation. This is the gap CreateListingView.ensureDraftId's ensureCsrf()
+     * call exists to close on the frontend side.
+     */
+    @Test
+    void mediaDraft_anonymousWithoutCsrfToken_isForbidden() throws Exception {
+        mockMvc.perform(post("/api/media/draft"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void mediaDraft_anonymousWithCsrfToken_succeeds() throws Exception {
+        Cookie csrfCookie = mockMvc.perform(get("/api/auth/csrf"))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getCookie("XSRF-TOKEN");
+        org.junit.jupiter.api.Assertions.assertNotNull(csrfCookie, "expected /auth/csrf to set the XSRF-TOKEN cookie");
+
+        mockMvc.perform(post("/api/media/draft")
+                        .cookie(csrfCookie)
+                        .header("X-XSRF-TOKEN", csrfCookie.getValue()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.draftId").exists());
+    }
+
+    /** Same CSRF-then-anonymous-mutation shape as the draft mint, for presign itself — not just
+     * the authorization rule but the endpoint actually being reachable end to end. */
+    @Test
+    void mediaPresign_anonymousWithCsrfToken_withoutDraftId_rejectedAsBusinessError_notAuth() throws Exception {
+        Cookie csrfCookie = mockMvc.perform(get("/api/auth/csrf"))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getCookie("XSRF-TOKEN");
+
+        mockMvc.perform(post("/api/media/presign")
+                        .cookie(csrfCookie)
+                        .header("X-XSRF-TOKEN", csrfCookie.getValue())
+                        .contentType("application/json")
+                        .content("{\"filename\":\"a.jpg\",\"contentType\":\"image/jpeg\",\"mediaType\":\"IMAGE\",\"fileSize\":1024}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.draft_required"));
     }
 
     @Test

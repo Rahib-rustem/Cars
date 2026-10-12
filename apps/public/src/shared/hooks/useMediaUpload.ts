@@ -110,9 +110,31 @@ export function resolveMediaUploadErrorMessage(
   return getApiErrorMessage(err, fallback, t);
 }
 
+/** Only meaningful for VIDEO, and only required when the source exceeds LISTING_MEDIA.maxVideoSeconds
+ * — see classifyVideoDuration / backend MediaService.resolveVideoTrim. */
+export interface VideoTrimRange {
+  trimStartSeconds: number;
+  trimEndSeconds: number;
+}
+
+interface MediaDraftResponse {
+  draftId: string;
+}
+
+/** Mints an anonymous upload draft for a not-yet-signed-in guest filling out create-listing
+ * before the publish-time OTP step — see CreateListingView.ensureDraftId. Media picked before
+ * login and after login go through the identical presign/confirm flow from here on; this is
+ * the one extra call a guest's session makes, once, the first time they pick a file. */
+export async function createMediaDraft(): Promise<string> {
+  const { data } = await apiClient.post<MediaDraftResponse>('/media/draft');
+  return data.draftId;
+}
+
 export async function uploadFileViaPresign(
   file: File,
   mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO' | 'COVER',
+  trim?: VideoTrimRange,
+  draftId?: string,
 ): Promise<string> {
   if (mediaType === 'COVER') await validateCoverFile(file);
   const { data } = await apiClient.post<PresignedResponse>('/media/presign', {
@@ -120,6 +142,7 @@ export async function uploadFileViaPresign(
     contentType: file.type,
     mediaType,
     fileSize: file.size,
+    ...(draftId ? { draftId } : {}),
   });
 
   // Local media PUT goes through our API — send cookies + CSRF (not Bearer).
@@ -134,6 +157,8 @@ export async function uploadFileViaPresign(
   const { data: confirmed } = await apiClient.post<PresignedResponse>('/media/confirm', {
     publicUrl: data.publicUrl,
     mediaType,
+    ...(trim ? { trimStartSeconds: trim.trimStartSeconds, trimEndSeconds: trim.trimEndSeconds } : {}),
+    ...(draftId ? { draftId } : {}),
   });
   if (confirmed.width != null && confirmed.height != null) {
     uploadedImageDimensions.set(data.publicUrl, { width: confirmed.width, height: confirmed.height });
@@ -151,34 +176,6 @@ export async function importMediaFromUrl(
     mediaType,
   });
   return data.publicUrl;
-}
-
-/** Upload guest-selected files after OTP login. Images upload concurrently — this whole call
- * sits behind the OTP modal (see CreateListingView.publishListing), and uploading one at a
- * time for several photos could push the total past the client request timeout on a slow
- * connection (a real report traced to exactly this). */
-export async function uploadPendingMedia(
-  images: File[],
-  video: File | null,
-  onProgress?: (message: string) => void,
-): Promise<{ imageUrls: string[]; videoUrl: string }> {
-  let completed = 0;
-  const imageUrls = await Promise.all(
-    images.map(async (image) => {
-      const url = await uploadFileViaPresign(image, 'IMAGE');
-      completed += 1;
-      onProgress?.(`${completed}/${images.length}`);
-      return url;
-    }),
-  );
-
-  let videoUrl = '';
-  if (video) {
-    onProgress?.('video');
-    videoUrl = await uploadFileViaPresign(video, 'VIDEO');
-  }
-
-  return { imageUrls, videoUrl };
 }
 
 export function useMediaUpload(resolveError?: (err: unknown) => string) {
@@ -218,18 +215,35 @@ export function useMediaUpload(resolveError?: (err: unknown) => string) {
     }
   }, [resolveError]);
 
-  const uploadVideo = useCallback(async (file: File) => {
-    const check = await validateListingVideoFile(file);
-    if (!check.ok) {
-      setError(listingVideoErrorKey(check.error ?? 'type'));
-      return null;
+  /**
+   * @param trim Pass once the user has confirmed a range in the trim UI — skips re-probing the
+   * duration (already known) and uploads straight away. Omit on the first call for any file:
+   * if the video turns out to be longer than LISTING_MEDIA.maxVideoSeconds (but still
+   * trim-eligible), this returns `{ needsTrim: true, durationSeconds }` instead of uploading —
+   * the caller opens the trim UI and calls uploadVideo again with the chosen range.
+   */
+  const uploadVideo = useCallback(async (
+    file: File,
+    trim?: VideoTrimRange,
+    draftId?: string,
+  ): Promise<{ url: string } | { needsTrim: true; durationSeconds: number } | null> => {
+    if (!trim) {
+      const check = await validateListingVideoFile(file);
+      if (check.error === 'needsTrim') {
+        return { needsTrim: true, durationSeconds: check.durationSeconds ?? LISTING_MEDIA.maxVideoSeconds };
+      }
+      if (!check.ok) {
+        setError(listingVideoErrorKey(check.error ?? 'type'));
+        return null;
+      }
     }
 
     setUploading(true);
     setError('');
     try {
       setProgress('1/1');
-      return await uploadFileViaPresign(file, 'VIDEO');
+      const url = await uploadFileViaPresign(file, 'VIDEO', trim, draftId);
+      return { url };
     } catch (err: unknown) {
       setError(resolveError?.(err) ?? 'listing.media.uploadFailed');
       return null;

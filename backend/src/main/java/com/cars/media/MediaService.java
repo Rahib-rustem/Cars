@@ -84,6 +84,10 @@ public class MediaService {
     /** Presign flow: `{userId}/photos|videos|documents/{file}` */
     private static final Pattern OWNED_UPLOAD_PATH =
             Pattern.compile("^\\d+/(photos|videos|documents)/[^/]+$");
+    /** Anonymous presign flow (not-yet-signed-in guest, before the publish-time OTP step):
+     * `draft-{uuid}/photos|videos|documents/{file}` — see /media/draft. */
+    private static final Pattern DRAFT_UPLOAD_PATH =
+            Pattern.compile("^draft-[0-9a-fA-F-]{36}/(photos|videos|documents)/[^/]+$");
     /** Legacy multipart: `cars/{carId}/{file}` */
     private static final Pattern LEGACY_CAR_MEDIA_PATH =
             Pattern.compile("^cars/\\d+/[^/]+$");
@@ -92,9 +96,20 @@ public class MediaService {
     private final CarMediaRepository carMediaRepository;
     private final S3Client s3Client;
     private final S3Presigner s3Presigner;
+    private final VideoCompressor videoCompressor;
+    private final MediaPresignRateLimiter presignRateLimiter;
+    private final MediaDraftRateLimiter draftRateLimiter;
+    /** Self-reference through the Spring proxy — calling an {@code @Async} method via {@code
+     * this} from inside the same bean bypasses the proxy and runs synchronously, silently
+     * defeating the whole point (confirmUpload would block for the length of the ffmpeg
+     * encode). Routing through {@code self} goes through the proxy instead. */
+    private final MediaService self;
 
     @Value("${app.aws.enabled:false}")
     private boolean awsEnabled;
+
+    @Value("${app.media.video-compress-enabled:true}")
+    private boolean videoCompressEnabled;
 
     @Value("${app.aws.s3.bucket-name:}")
     private String bucketName;
@@ -118,16 +133,60 @@ public class MediaService {
             CarRepository carRepository,
             CarMediaRepository carMediaRepository,
             @Autowired(required = false) S3Client s3Client,
-            @Autowired(required = false) S3Presigner s3Presigner
+            @Autowired(required = false) S3Presigner s3Presigner,
+            VideoCompressor videoCompressor,
+            MediaPresignRateLimiter presignRateLimiter,
+            MediaDraftRateLimiter draftRateLimiter,
+            @org.springframework.context.annotation.Lazy MediaService self
     ) {
         this.carRepository = carRepository;
         this.carMediaRepository = carMediaRepository;
         this.s3Client = s3Client;
         this.s3Presigner = s3Presigner;
+        this.videoCompressor = videoCompressor;
+        this.presignRateLimiter = presignRateLimiter;
+        this.draftRateLimiter = draftRateLimiter;
+        this.self = self;
+    }
+
+    /** Mints a new anonymous upload draft for a not-yet-signed-in guest — see /media/draft. */
+    public String mintDraft(String clientIp) {
+        if (draftRateLimiter.isBlocked(clientIp)) {
+            throw ApiErrors.tooManyRequests(ErrorCode.MEDIA_DRAFT_RATE_LIMIT);
+        }
+        draftRateLimiter.recordActivity(clientIp);
+        return UUID.randomUUID().toString();
     }
 
     /** Pre-create upload — user uploads before listing exists */
     public PresignResponse createPresignedUpload(Long userId, PresignRequest request) {
+        if (presignRateLimiter.isBlocked(userId)) {
+            throw ApiErrors.tooManyRequests(ErrorCode.MEDIA_PRESIGN_RATE_LIMIT);
+        }
+        ValidatedPresign v = validatePresignRequest(request);
+        presignRateLimiter.recordPresign(userId);
+        String storageKey = String.format("%d/%s/%s%s", userId, v.folder(), v.objectId(), v.ext());
+        return presignFor(storageKey, v.contentType(), request.getFileSize());
+    }
+
+    /**
+     * Same as {@link #createPresignedUpload}, for a not-yet-signed-in guest filling out
+     * create-listing before the publish-time OTP step — see /media/draft. Rate-limited by client
+     * IP instead of userId, since there is no user yet.
+     */
+    public PresignResponse createPresignedDraftUpload(String draftId, String clientIp, PresignRequest request) {
+        if (draftRateLimiter.isBlocked(clientIp)) {
+            throw ApiErrors.tooManyRequests(ErrorCode.MEDIA_DRAFT_RATE_LIMIT);
+        }
+        ValidatedPresign v = validatePresignRequest(request);
+        draftRateLimiter.recordActivity(clientIp);
+        String storageKey = String.format("draft-%s/%s/%s%s", draftId, v.folder(), v.objectId(), v.ext());
+        return presignFor(storageKey, v.contentType(), request.getFileSize());
+    }
+
+    private record ValidatedPresign(String contentType, String folder, String objectId, String ext) {}
+
+    private ValidatedPresign validatePresignRequest(PresignRequest request) {
         String contentType = request.getContentType() != null ? request.getContentType() : "image/jpeg";
         String mediaType = request.getMediaType() != null ? request.getMediaType().trim().toUpperCase() : "IMAGE";
         if (!Set.of("IMAGE", "VIDEO", "DOCUMENT", "LOGO", "COVER").contains(mediaType)) {
@@ -159,13 +218,18 @@ public class MediaService {
             }
         }
 
+        // Only requests that pass type/size validation count against the quota — a user
+        // retrying after fixing a rejected file shouldn't burn their hourly allowance for it
+        // (same "record only on success" convention as ContactPhoneRevealService).
         String ext = extensionFromFilename(null, contentType);
         String folder = isVideo ? "videos" : isDocument ? "documents" : "photos";
         String objectId = StringUtils.hasText(request.getUploadKey())
                 ? request.getUploadKey().trim()
                 : UUID.randomUUID().toString();
-        String storageKey = String.format("%d/%s/%s%s", userId, folder, objectId, ext);
+        return new ValidatedPresign(contentType, folder, objectId, ext);
+    }
 
+    private PresignResponse presignFor(String storageKey, String contentType, Long fileSize) {
         if (!awsEnabled) {
             String uploadUrl = backendPublicUrl + "/api/media/local/" + storageKey;
             String publicUrl = localPublicUrl + "/" + storageKey;
@@ -180,7 +244,7 @@ public class MediaService {
                 .bucket(bucketName)
                 .key(s3Key)
                 .contentType(contentType)
-                .contentLength(request.getFileSize())
+                .contentLength(fileSize)
                 .build();
 
         PutObjectPresignRequest presignRequest = PutObjectPresignRequest.builder()
@@ -202,12 +266,36 @@ public class MediaService {
      * and pass magic-byte sniff (S3 clients can ignore signed Content-Type).
      */
     public PresignResponse confirmUpload(Long userId, String publicUrl, String mediaType) {
+        return confirmUpload(userId, publicUrl, mediaType, null, null);
+    }
+
+    /**
+     * @param trimStartSeconds/trimEndSeconds only meaningful for VIDEO, and only required when
+     * the source exceeds MAX_VIDEO_SECONDS (see resolveVideoTrim) — null for every other call.
+     */
+    public PresignResponse confirmUpload(
+            Long userId, String publicUrl, String mediaType, Double trimStartSeconds, Double trimEndSeconds) {
         String relativeKey = requireOwnedRelativeKey(userId, publicUrl);
+        return confirmUploadAt(relativeKey, publicUrl, mediaType, trimStartSeconds, trimEndSeconds);
+    }
+
+    /** Same as {@link #confirmUpload}, for a not-yet-signed-in guest — see /media/draft. */
+    public PresignResponse confirmDraftUpload(
+            String draftId, String publicUrl, String mediaType, Double trimStartSeconds, Double trimEndSeconds) {
+        String relativeKey = requireOwnedDraftRelativeKey(draftId, publicUrl);
+        return confirmUploadAt(relativeKey, publicUrl, mediaType, trimStartSeconds, trimEndSeconds);
+    }
+
+    private PresignResponse confirmUploadAt(
+            String relativeKey, String publicUrl, String mediaType, Double trimStartSeconds, Double trimEndSeconds) {
         MediaImageProbe.Dimensions dim;
         try {
-            dim = validateStoredObject(relativeKey, mediaType);
+            MediaValidationResult validated = validateStoredObject(relativeKey, mediaType, trimStartSeconds, trimEndSeconds);
+            dim = validated.dimensions();
             if ("IMAGE".equalsIgnoreCase(mediaType)) {
                 dim = normalizeListingImage(relativeKey);
+            } else if ("VIDEO".equalsIgnoreCase(mediaType)) {
+                triggerVideoCompression(relativeKey, validated.videoTrim());
             }
         } catch (ApiException ex) {
             deleteStoredObjectQuietly(toObjectKey(relativeKey));
@@ -317,6 +405,153 @@ public class MediaService {
     }
 
     /**
+     * Re-encodes a confirmed video for web delivery and overwrites it in place at the same
+     * storage key — no DB status field, no separate copy: there is exactly one object at this
+     * key before and after, just smaller once this finishes. Unlike watermarking, this doesn't
+     * wait for moderation approval — it only changes bitrate/resolution, never visible content,
+     * so there's no "original vs. platform-branded" distinction to protect. Runs on a small,
+     * dedicated thread pool (videoCompressionExecutor, not the shared moderationExecutor) since
+     * ffmpeg encoding is CPU-heavy and can take tens of seconds, unlike the lighter jobs that
+     * pool otherwise carries. Never blocks or fails the upload: a failed/timed-out/disabled
+     * compression just leaves the original in place, logged, not retried.
+     */
+    /**
+     * Submitting an {@code @Async} task is itself synchronous — only the task body is deferred.
+     * If videoCompressionExecutor's queue is ever saturated (pool=2, queue=50: 52 compressions
+     * already pending), Spring throws RejectedExecutionException synchronously, right here,
+     * inside confirmUpload's try block. Left uncaught, that would hit the generic "something
+     * went wrong" catch below, delete the just-uploaded, perfectly valid video, and tell the
+     * user their upload failed to decode — for a reason that has nothing to do with their file.
+     * A plain (non-trim) re-encode is a best-effort size optimization and must never be able to
+     * fail the upload itself, so it stays async/fire-and-forget.
+     *
+     * Trimming is different: it changes visible content (cuts the clip down), so the object at
+     * this key is not yet "done" — serving it as-is (full length) until some later async job
+     * finishes is exactly the bug a real user hit (the create-listing preview, and the gallery
+     * after publish, briefly or indefinitely showed the untrimmed source). It runs inline here
+     * instead, on the request thread, so confirmUpload's response is only sent once the object
+     * genuinely is the trimmed result — verified real-world: ~6s for a 97s source clip, an
+     * acceptable wait given the user just finished an interactive trim step.
+     */
+    private void triggerVideoCompression(String relativeKey, double[] videoTrim) {
+        if (videoTrim != null) {
+            boolean ok = compressVideoNow(relativeKey, videoTrim[0], videoTrim[1]);
+            if (!ok) {
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_VIDEO_TRIM_FAILED);
+            }
+            return;
+        }
+        try {
+            self.compressVideoAsync(relativeKey, null, null);
+        } catch (Exception e) {
+            log.warn("Could not schedule video compression for key={}: {} — original kept uncompressed",
+                    relativeKey, e.getMessage());
+        }
+    }
+
+    /** @param trimStartSeconds/trimDurationSeconds null to encode the whole input unchanged. */
+    @org.springframework.scheduling.annotation.Async("videoCompressionExecutor")
+    public void compressVideoAsync(String relativeKey, Double trimStartSeconds, Double trimDurationSeconds) {
+        compressVideoNow(relativeKey, trimStartSeconds, trimDurationSeconds);
+    }
+
+    /** @return true once the stored object genuinely reflects the compressed/trimmed output;
+     * false (original left in place, or absent entirely if compression is disabled) on any
+     * failure. Callers decide whether that's acceptable — fine for the best-effort async
+     * re-encode, not for a required trim (see triggerVideoCompression). */
+    private boolean compressVideoNow(String relativeKey, Double trimStartSeconds, Double trimDurationSeconds) {
+        if (!videoCompressEnabled) {
+            return false;
+        }
+        String objectKey = toObjectKey(relativeKey);
+        Path workDir = null;
+        try {
+            workDir = Files.createTempDirectory("video-compress-");
+            Path input = materializeVideoForCompression(relativeKey, objectKey, workDir);
+            long originalBytes = Files.size(input);
+            Path output = workDir.resolve("output.mp4");
+
+            long startedAt = System.currentTimeMillis();
+            boolean ok = videoCompressor.compress(input, output, trimStartSeconds, trimDurationSeconds);
+            long elapsedMs = System.currentTimeMillis() - startedAt;
+
+            if (!ok) {
+                log.warn("Video compression failed for key={} after {}ms — original kept ({} bytes)",
+                        relativeKey, elapsedMs, originalBytes);
+                return false;
+            }
+
+            long compressedBytes = Files.size(output);
+            writeStoredVideo(relativeKey, objectKey, output);
+            log.info("Video compressed: key={} originalBytes={} compressedBytes={} ratio={}% elapsedMs={} trimmed={}",
+                    relativeKey, originalBytes, compressedBytes,
+                    originalBytes > 0 ? Math.round(100.0 * compressedBytes / originalBytes) : 0, elapsedMs,
+                    trimStartSeconds != null);
+            return true;
+        } catch (Exception e) {
+            log.warn("Video compression threw for key={}: {}", relativeKey, e.getMessage());
+            return false;
+        } finally {
+            deleteTree(workDir);
+        }
+    }
+
+    private Path materializeVideoForCompression(String relativeKey, String objectKey, Path workDir) throws IOException {
+        if (awsEnabled) {
+            Path input = workDir.resolve("input");
+            downloadS3Object(objectKey, input, "VIDEO", MAX_VIDEO_BYTES);
+            return input;
+        }
+        Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
+        Path root = Paths.get(localStoragePath).normalize().toAbsolutePath();
+        if (!target.toAbsolutePath().startsWith(root) || !Files.isRegularFile(target)) {
+            throw new IOException("Local video not found: " + relativeKey);
+        }
+        return target;
+    }
+
+    private void writeStoredVideo(String relativeKey, String objectKey, Path source) throws IOException {
+        if (awsEnabled) {
+            if (s3Client == null) {
+                throw new IOException("S3 client is unavailable");
+            }
+            s3Client.putObject(
+                    PutObjectRequest.builder()
+                            .bucket(bucketName)
+                            .key(objectKey)
+                            // This overwrites an object at a URL the client may already hold open
+                            // (the gallery preview, set the moment confirmUpload returns) — without
+                            // an explicit directive, a client that cached the pre-overwrite response
+                            // (however narrow that window) would keep serving the untrimmed original
+                            // indefinitely. Forces revalidation on every fetch instead.
+                            .cacheControl("no-cache")
+                            .contentType("video/mp4")
+                            .build(),
+                    RequestBody.fromFile(source));
+            return;
+        }
+        Path target = Paths.get(localStoragePath).resolve(relativeKey).normalize();
+        Files.copy(source, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    private static void deleteTree(Path directory) {
+        if (directory == null) {
+            return;
+        }
+        try (var paths = Files.walk(directory)) {
+            paths.sorted(java.util.Comparator.reverseOrder()).forEach(path -> {
+                try {
+                    Files.deleteIfExists(path);
+                } catch (IOException ignored) {
+                    /* best-effort cleanup of a temp compression workspace */
+                }
+            });
+        } catch (IOException ignored) {
+            /* best-effort cleanup of a temp compression workspace */
+        }
+    }
+
+    /**
      * Applies the platform watermark only at the publication boundary. New uploads remain
      * original during moderation, so a user-supplied watermark cannot be confused with ours.
      * Safe to retry: successfully processed rows are persisted and skipped on the next call.
@@ -416,6 +651,10 @@ public class MediaService {
         if (source == null) {
             throw new IOException("Stored image cannot be decoded");
         }
+        // The only point an original, possibly EXIF-rotated upload gets decoded before being
+        // overwritten with this normalized copy — correct it here, once, rather than at every
+        // later read (watermarking re-reads this already-normalized, already-upright copy).
+        source = ExifOrientation.apply(source, ExifOrientation.read(stored.bytes()));
         EncodedListingImage normalized = encodeListingImage(source, false);
         writeStoredJpeg(relativeKey, objectKey, normalized.bytes());
         return new MediaImageProbe.Dimensions(normalized.width(), normalized.height());
@@ -1052,6 +1291,25 @@ public class MediaService {
         return relative;
     }
 
+    /** Same as {@link #requireOwnedRelativeKey}, for a not-yet-signed-in guest's draft — the
+     * "owner" is the draftId itself rather than a userId. */
+    private String requireOwnedDraftRelativeKey(String draftId, String publicUrl) {
+        if (publicUrl == null || publicUrl.isBlank()) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+        if (!isOurStorageUrl(publicUrl)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
+        }
+        String relative = stripUploadsPrefix(extractS3Key(publicUrl));
+        if (relative.contains("..") || !DRAFT_UPLOAD_PATH.matcher(relative).matches()) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_PATH_INVALID);
+        }
+        if (!relative.startsWith("draft-" + draftId + "/")) {
+            throw ApiErrors.forbidden(ErrorCode.MEDIA_NOT_AUTHORIZED);
+        }
+        return relative;
+    }
+
     private String requireOurRelativeKey(String publicUrl) {
         if (publicUrl == null || publicUrl.isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
@@ -1063,6 +1321,7 @@ public class MediaService {
         String relative = stripUploadsPrefix(extracted);
         if (relative.contains("..")
                 || !(OWNED_UPLOAD_PATH.matcher(relative).matches()
+                || DRAFT_UPLOAD_PATH.matcher(relative).matches()
                 || LEGACY_CAR_MEDIA_PATH.matcher(relative).matches())) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_PATH_INVALID);
         }
@@ -1101,10 +1360,15 @@ public class MediaService {
         return "uploads/" + relativeKey;
     }
 
-    /** Returns the decoded pixel dimensions for an image/logo (null for video/document, or if
-     * validation didn't reach the decode step) — callers that need them (confirmUpload) get
-     * them straight from this same read, no second fetch+decode required. */
-    private MediaImageProbe.Dimensions validateStoredObject(String relativeKey, String mediaType) {
+    /** @param dimensions decoded pixel size for an image/logo (null for video/document, or if
+     * validation didn't reach the decode step) — confirmUpload gets it straight from this same
+     * read, no second fetch+decode required.
+     * @param videoTrim {startSeconds, durationSeconds} ffmpeg should encode — null for "encode
+     * the whole video" (every non-VIDEO kind, and VIDEO already within MAX_VIDEO_SECONDS). */
+    private record MediaValidationResult(MediaImageProbe.Dimensions dimensions, double[] videoTrim) {}
+
+    private MediaValidationResult validateStoredObject(
+            String relativeKey, String mediaType, Double trimStartSeconds, Double trimEndSeconds) {
         String kind = mediaType != null ? mediaType.trim().toUpperCase(Locale.ROOT) : "IMAGE";
         long maxBytes = switch (kind) {
             case "VIDEO" -> MAX_VIDEO_BYTES;
@@ -1134,7 +1398,7 @@ public class MediaService {
                         if (!matchesExpectedMedia(kind, sniffed)) {
                             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
                         }
-                        return null;
+                        return new MediaValidationResult(null, null);
                     }
 
                     temp = Files.createTempFile("media-validate-", ".bin");
@@ -1181,23 +1445,23 @@ public class MediaService {
             }
 
             if ("VIDEO".equals(kind)) {
-                assertVideoDuration(materialised);
-                return null;
+                double[] trim = resolveVideoTrim(materialised, trimStartSeconds, trimEndSeconds);
+                return new MediaValidationResult(null, trim);
             } else if ("COVER".equals(kind)) {
                 try {
-                    return CoverImageValidator.validate(Files.readAllBytes(materialised));
+                    return new MediaValidationResult(CoverImageValidator.validate(Files.readAllBytes(materialised)), null);
                 } catch (IOException e) {
                     throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
                 }
             } else if ("LOGO".equals(kind)) {
                 // Logos are small brand marks, not photos — skip the blur/framing/screenshot heuristics.
-                return assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
+                return new MediaValidationResult(assertImageDimensions(materialised, sniffed, minEdgePxFor(kind)), null);
             } else if (!"DOCUMENT".equals(kind)) {
                 MediaImageProbe.Dimensions dim = assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
                 assertImageQuality(materialised);
-                return dim;
+                return new MediaValidationResult(dim, null);
             }
-            return null;
+            return new MediaValidationResult(null, null);
         } finally {
             if (temp != null) {
                 try {
@@ -1239,7 +1503,13 @@ public class MediaService {
     private void assertImageDimensionsWithinRange(MediaImageProbe.Dimensions dim, int minEdgePx) {
         int minEdge = Math.min(dim.width(), dim.height());
         int maxEdge = Math.max(dim.width(), dim.height());
-        if (minEdge < minEdgePx || maxEdge > ListingMediaLimits.MAX_IMAGE_EDGE_PX) {
+        long pixels = (long) dim.width() * dim.height();
+        // Each edge can individually sit under MAX_IMAGE_EDGE_PX (10,000) while their product
+        // still forces a ~400MB BufferedImage on the full decode MediaImageQualityProbe does
+        // right after this check — a total-pixel cap is the guard that actually bounds that,
+        // the same one CoverImageValidator already enforces for cover photos.
+        if (minEdge < minEdgePx || maxEdge > ListingMediaLimits.MAX_IMAGE_EDGE_PX
+                || pixels > ListingMediaLimits.MAX_IMAGE_PIXELS) {
             throw ApiErrors.of(ErrorCode.MEDIA_IMAGE_DIMENSIONS, HttpStatus.BAD_REQUEST, Map.of(
                     "width", dim.width(),
                     "height", dim.height(),
@@ -1276,6 +1546,9 @@ public class MediaService {
         }
     }
 
+    /** Legacy multipart upload path only (POST /api/cars/{carId}/media) — simple hard cap, no
+     * trim support there (that flow has no trim-UI client to produce trimStart/trimEnd). The
+     * presign/confirm flow uses resolveVideoTrim below instead. */
     private void assertVideoDuration(Path path) {
         try {
             double seconds = MediaVideoProbe.readDurationSeconds(path);
@@ -1289,6 +1562,57 @@ public class MediaService {
             log.warn("Video duration probe failed for {}: {}", path, e.toString());
             throw ApiErrors.badRequest(ErrorCode.MEDIA_PROBE_FAILED);
         }
+    }
+
+    /**
+     * Resolves what ffmpeg should encode for a confirmed video upload:
+     * - source already within [MIN_VIDEO_SECONDS, MAX_VIDEO_SECONDS]: returns null (encode as-is,
+     *   trimStart/trimEnd are ignored even if sent).
+     * - source longer than MAX_VIDEO_SECONDS but within MAX_RAW_VIDEO_SECONDS_BEFORE_TRIM: a
+     *   valid [trimStartSeconds, trimEndSeconds) range is REQUIRED — the client's trim UI must
+     *   have shown and the user must have picked a range — producing a {@code
+     *   MEDIA_VIDEO_TRIM_REQUIRED}/{@code MEDIA_VIDEO_TRIM_INVALID} rejection otherwise.
+     * - shorter than MIN_VIDEO_SECONDS, or longer than MAX_RAW_VIDEO_SECONDS_BEFORE_TRIM even
+     *   with trimming: rejected outright with MEDIA_VIDEO_DURATION — not a realistic listing clip.
+     * @return {startSeconds, durationSeconds} for ffmpeg's -ss/-t, or null for "whole video".
+     */
+    private double[] resolveVideoTrim(Path path, Double trimStartSeconds, Double trimEndSeconds) {
+        double sourceSeconds;
+        try {
+            sourceSeconds = MediaVideoProbe.readDurationSeconds(path);
+        } catch (Exception e) {
+            log.warn("Video duration probe failed for {}: {}", path, e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_PROBE_FAILED);
+        }
+
+        if (sourceSeconds < ListingMediaLimits.MIN_VIDEO_SECONDS
+                || sourceSeconds > ListingMediaLimits.MAX_RAW_VIDEO_SECONDS_BEFORE_TRIM) {
+            throw ApiErrors.of(ErrorCode.MEDIA_VIDEO_DURATION, HttpStatus.BAD_REQUEST, Map.of(
+                    "durationSeconds", sourceSeconds,
+                    "min", ListingMediaLimits.MIN_VIDEO_SECONDS,
+                    "max", ListingMediaLimits.MAX_VIDEO_SECONDS));
+        }
+        if (sourceSeconds <= ListingMediaLimits.MAX_VIDEO_SECONDS) {
+            return null;
+        }
+
+        if (trimStartSeconds == null || trimEndSeconds == null) {
+            throw ApiErrors.of(ErrorCode.MEDIA_VIDEO_TRIM_REQUIRED, HttpStatus.BAD_REQUEST, Map.of(
+                    "durationSeconds", sourceSeconds,
+                    "max", ListingMediaLimits.MAX_VIDEO_SECONDS));
+        }
+        double trimmedLength = trimEndSeconds - trimStartSeconds;
+        // 0.5s tolerance: the browser's <video>.duration and our own box-parsed duration can
+        // differ by a hair due to container/probe rounding — never reject a client that picked
+        // "the whole clip" as its range just because of that drift.
+        if (trimStartSeconds < 0 || trimEndSeconds > sourceSeconds + 0.5
+                || trimmedLength < ListingMediaLimits.MIN_VIDEO_SECONDS
+                || trimmedLength > ListingMediaLimits.MAX_VIDEO_SECONDS) {
+            throw ApiErrors.of(ErrorCode.MEDIA_VIDEO_TRIM_INVALID, HttpStatus.BAD_REQUEST, Map.of(
+                    "trimStart", trimStartSeconds, "trimEnd", trimEndSeconds, "sourceDuration", sourceSeconds,
+                    "min", ListingMediaLimits.MIN_VIDEO_SECONDS, "max", ListingMediaLimits.MAX_VIDEO_SECONDS));
+        }
+        return new double[]{trimStartSeconds, trimmedLength};
     }
 
     private void downloadS3Object(String objectKey, Path target, String kind, long maxBytes) throws IOException {

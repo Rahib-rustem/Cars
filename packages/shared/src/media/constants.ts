@@ -14,6 +14,10 @@ export const LISTING_MEDIA = {
   minVideoSeconds: 5,
   /** Phone-friendly hard cap (guide soft-target stays ~30–90s). */
   maxVideoSeconds: 90,
+  /** Above maxVideoSeconds but within this, the trim UI lets the user cut down to
+   * maxVideoSeconds instead of a hard rejection — see MediaService.resolveVideoTrim. Above
+   * this even trimming won't help; not a realistic car-listing clip. */
+  maxRawVideoSecondsBeforeTrim: 600,
   imageTypes: ['image/jpeg', 'image/png', 'image/webp'] as const,
   videoTypes: ['video/mp4', 'video/quicktime'] as const,
 } as const;

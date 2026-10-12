@@ -184,6 +184,37 @@ class MediaServiceValidationTest {
         assertEquals(ErrorCode.MEDIA_UNSUPPORTED_TYPE, ex.getErrorCode());
     }
 
+    /**
+     * Integration-level check that MediaService.createPresignedUpload actually wires the rate
+     * limiter in (not just that MediaPresignRateLimiter works in isolation — see
+     * MediaPresignRateLimiterTest for that). A fresh, dedicated userId avoids interacting with
+     * this file's other ~11 successful presigns against TEST_USER_ID.
+     */
+    @Test
+    void presign_exceedsHourlyQuota_rejectedWithRateLimitCode() {
+        long freshUserId = -2_000_000L - ThreadLocalRandom.current().nextInt(1_000_000);
+        for (int i = 0; i < 30; i++) {
+            PresignResponse ok = mediaService.createPresignedUpload(freshUserId, imageRequest("image/jpeg", 1024L));
+            assertNotNull(ok, "presign " + (i + 1) + "/30 should still succeed");
+        }
+        ApiException ex = assertThrows(ApiException.class,
+                () -> mediaService.createPresignedUpload(freshUserId, imageRequest("image/jpeg", 1024L)));
+        assertEquals(ErrorCode.MEDIA_PRESIGN_RATE_LIMIT, ex.getErrorCode());
+    }
+
+    /** A rejected (invalid type/size) presign attempt must not burn the caller's quota. */
+    @Test
+    void presign_rejectedAttempts_doNotCountAgainstQuota() {
+        long freshUserId = -3_000_000L - ThreadLocalRandom.current().nextInt(1_000_000);
+        for (int i = 0; i < 40; i++) {
+            assertThrows(ApiException.class,
+                    () -> mediaService.createPresignedUpload(freshUserId, imageRequest("image/gif", 1024L)));
+        }
+        // All 40 were rejected for an unsupported type, not rate-limited — a valid request right
+        // after must still succeed.
+        assertNotNull(mediaService.createPresignedUpload(freshUserId, imageRequest("image/jpeg", 1024L)));
+    }
+
     // ─── confirmUpload gate: URL trust boundary ─────────────────────────────
 
     @Test
@@ -254,6 +285,44 @@ class MediaServiceValidationTest {
         } finally {
             Files.deleteIfExists(stored);
         }
+    }
+
+    /**
+     * Regression for a decompression-bomb-shaped gap: each edge alone was checked against
+     * MAX_IMAGE_EDGE_PX (10,000), but nothing bounded their product — a 9000x5000 image (45MP)
+     * sits under both individual edge caps yet would still force the quality probe's full,
+     * unbounded ImageIO.read() to materialize a ~180MB BufferedImage. MAX_IMAGE_PIXELS now
+     * catches this before that decode ever runs (same cap CoverImageValidator already had).
+     * Solid-color fill, not noise: this is also the realistic shape of the actual attack — huge
+     * dimensions that still compress down to a tiny file, which is exactly why MAX_IMAGE_BYTES
+     * alone can never substitute for a real pixel-count cap.
+     */
+    @Test
+    void confirm_imageUnderEdgeCapsButOverPixelCap_rejected() throws Exception {
+        String fileName = "e2e-pixelbomb-" + ThreadLocalRandom.current().nextInt(1_000_000) + ".jpg";
+        String relative = TEST_USER_ID + "/photos/" + fileName;
+        Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
+        Files.createDirectories(stored.getParent());
+        try {
+            writeSolidColorJpeg(stored.toFile(), 9000, 5000); // 45,000,000 px > MAX_IMAGE_PIXELS (40M)
+            ApiException ex = assertThrows(ApiException.class,
+                    () -> mediaService.confirmUpload(TEST_USER_ID, localPublicUrl + "/" + relative, "IMAGE"));
+            assertEquals(ErrorCode.MEDIA_IMAGE_DIMENSIONS, ex.getErrorCode());
+        } finally {
+            Files.deleteIfExists(stored);
+        }
+    }
+
+    private static void writeSolidColorJpeg(File target, int width, int height) throws Exception {
+        BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        var g = img.createGraphics();
+        try {
+            g.setColor(new java.awt.Color(120, 130, 140));
+            g.fillRect(0, 0, width, height);
+        } finally {
+            g.dispose();
+        }
+        ImageIO.write(img, "jpg", target);
     }
 
     @Test
@@ -383,6 +452,72 @@ class MediaServiceValidationTest {
         } finally {
             Files.deleteIfExists(stored);
         }
+    }
+
+    /**
+     * Regression: a phone that stores a portrait shot as landscape pixel data plus an EXIF
+     * "rotate 90 CW" tag (orientation=6 — exactly how iPhones and many Android cameras record a
+     * portrait photo) must come out of confirmUpload as portrait, not landscape. Before the
+     * ExifOrientation fix, normalizeListingImage decoded and re-encoded the raw landscape buffer
+     * verbatim, silently dropping the rotation instruction — the photo would display sideways.
+     */
+    @Test
+    void confirm_exifRotatedPortraitPhoto_isStoredUpright() throws Exception {
+        String fileName = "e2e-exif-" + ThreadLocalRandom.current().nextInt(1_000_000) + ".jpg";
+        String relative = TEST_USER_ID + "/photos/" + fileName;
+        Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
+        Files.createDirectories(stored.getParent());
+        try {
+            // Pixel buffer is landscape (1600x1200); orientation=6 says "rotate 90 CW to view".
+            writeNoisyJpegWithOrientation(stored.toFile(), 1600, 1200, 6);
+
+            PresignResponse response = mediaService.confirmUpload(
+                    TEST_USER_ID, localPublicUrl + "/" + relative, "IMAGE");
+
+            assertTrue(response.getHeight() > response.getWidth(),
+                    "a 90°-rotated landscape buffer must come out portrait, got "
+                            + response.getWidth() + "x" + response.getHeight());
+        } finally {
+            Files.deleteIfExists(stored);
+        }
+    }
+
+    private static void writeNoisyJpegWithOrientation(File target, int width, int height, int orientation)
+            throws Exception {
+        BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                img.setRGB(x, y, ((x * 31 + y * 17) % 255 << 16) | ((x * 7) % 255 << 8) | ((y * 13) % 255));
+            }
+        }
+        java.io.ByteArrayOutputStream baseOut = new java.io.ByteArrayOutputStream();
+        ImageIO.write(img, "jpg", baseOut);
+        byte[] base = baseOut.toByteArray();
+
+        byte[] app1 = buildMinimalExifApp1(orientation);
+        java.io.ByteArrayOutputStream result = new java.io.ByteArrayOutputStream();
+        result.write(base, 0, 2); // SOI
+        result.write(0xFF);
+        result.write(0xE1);
+        result.write((app1.length + 2) >> 8);
+        result.write((app1.length + 2) & 0xFF);
+        result.write(app1);
+        result.write(base, 2, base.length - 2);
+        Files.write(target.toPath(), result.toByteArray());
+    }
+
+    private static byte[] buildMinimalExifApp1(int orientation) throws Exception {
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        out.write(new byte[]{'E', 'x', 'i', 'f', 0, 0});
+        out.write(new byte[]{'I', 'I'}); // little-endian
+        out.write(new byte[]{0x2A, 0x00});
+        out.write(new byte[]{8, 0, 0, 0}); // first IFD offset = 8
+        out.write(new byte[]{1, 0}); // one entry
+        out.write(new byte[]{0x12, 0x01}); // tag 0x0112 Orientation
+        out.write(new byte[]{3, 0}); // type SHORT
+        out.write(new byte[]{1, 0, 0, 0}); // count 1
+        out.write(new byte[]{(byte) orientation, 0, 0, 0}); // value + padding
+        return out.toByteArray();
     }
 
     private static void writeNoisyJpeg(File target, int width, int height) throws Exception {

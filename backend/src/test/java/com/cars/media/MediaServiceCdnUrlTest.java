@@ -21,7 +21,7 @@ class MediaServiceCdnUrlTest {
 
     @BeforeEach
     void setUp() {
-        mediaService = new MediaService(null, null, null, null);
+        mediaService = new MediaService(null, null, null, null, null, null, null, null);
         ReflectionTestUtils.setField(mediaService, "awsEnabled", true);
         ReflectionTestUtils.setField(mediaService, "bucketName", "test-bucket");
         ReflectionTestUtils.setField(mediaService, "region", "eu-north-1");

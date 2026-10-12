@@ -14,6 +14,10 @@ public final class ListingMediaLimits {
 
     public static final int MIN_IMAGE_EDGE_PX = 640;
     public static final int MAX_IMAGE_EDGE_PX = 10_000;
+    /** Independent of the per-edge cap above: a 10,000x10,000 image (100MP) would pass that
+     * check alone but still fully decode into a ~400MB BufferedImage. Shared with
+     * CoverImageValidator so both paths reject the same decompression-bomb-shaped input. */
+    public static final long MAX_IMAGE_PIXELS = 40_000_000L;
     /** Business logos are legitimately small (brand marks, favicons) — don't hold them to listing-photo size. */
     public static final int MIN_LOGO_EDGE_PX = 120;
     /** Salon cover/banner photos are wide-format by design (e.g. 1500x500) — their short edge
@@ -22,6 +26,10 @@ public final class ListingMediaLimits {
 
     public static final int MIN_VIDEO_SECONDS = 5;
     public static final int MAX_VIDEO_SECONDS = 90;
+    /** A SOURCE video longer than MAX_VIDEO_SECONDS but within this ceiling must be trimmed
+     * (client sends trimStart/trimEnd, server cuts+compresses in one ffmpeg pass) to be
+     * accepted. Longer than this isn't a realistic car-listing clip even with trimming. */
+    public static final int MAX_RAW_VIDEO_SECONDS_BEFORE_TRIM = 600;
 
     private ListingMediaLimits() {
     }

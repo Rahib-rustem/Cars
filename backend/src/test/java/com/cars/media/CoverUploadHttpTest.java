@@ -18,7 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class CoverUploadHttpTest {
     @TempDir Path storage;
     @Test void putAndConfirmEnforceBackendRulesWithoutFrontend() throws Exception {
-        var service = new MediaService(null,null,null,null);
+        var service = new MediaService(null,null,null,null,null,null,null,null);
         ReflectionTestUtils.setField(service,"localStoragePath",storage.toString());
         ReflectionTestUtils.setField(service,"localPublicUrl","http://localhost:8080/media/files");
         var local = new LocalMediaController();

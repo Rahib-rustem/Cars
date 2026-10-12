@@ -7,29 +7,47 @@ const photoInput = (page: import('@playwright/test').Page) =>
   page.locator('input[type="file"][accept="image/jpeg,image/png,image/webp"]');
 
 test.describe('create-listing — edge cases beyond the happy path', () => {
-  test('guest fills the whole form unauthenticated, publish triggers the OTP modal, and verifying it completes the listing', async ({
+  test('guest fills the whole form unauthenticated, photos upload for real immediately (not deferred), and OTP only gates publish', async ({
     page,
   }) => {
-    // No authenticateBuyer() here — this is the untested code path: guest fills everything,
-    // photos stay as local File objects (no upload yet), publish opens PublishOtpModal,
-    // and only *after* OTP verification does uploadPendingMedia() actually upload them.
+    // No authenticateBuyer() here — this is the guest path. Uploads are no longer deferred
+    // until after OTP: every photo/video goes through the exact same real presign → PUT →
+    // confirm round trip as a signed-in user, immediately on pick, scoped to an anonymous
+    // draftId (minted via POST /media/draft) instead of a userId — see
+    // CreateListingView.ensureDraftId / Step3Media. OTP at publish time is now purely about
+    // creating the account/session, not about when media gets uploaded.
     // Randomized per run — a fixed phone/mileage would collide with the near-duplicate
     // guard (same make/model/year/mileage-within-5% from the same seller) on repeat runs
     // against a persistent DB, since this test creates its own guest account via OTP.
     const guestPhone = `050${Math.floor(1000000 + Math.random() * 8999999)}`;
     const mileage = String(60000 + Math.floor(Math.random() * 5000));
 
+    const draftRequest = page.waitForRequest(
+      (req) => req.url().includes('/api/media/draft') && req.method() === 'POST',
+    );
+
     await page.goto('/elanlar/yarat');
     await fillVehicleDetailsUpToMedia(page, { price: '27000', mileage });
 
-    // Guest path: files are NOT uploaded yet — just held as pending previews. Blob previews
-    // for all files paint immediately, but the per-file validate+accept loop that actually
-    // populates `pendingImages` (what publishListing() reads after OTP) runs after that and
-    // clears the "Yüklənir…" spinner when done — must wait for it or publish races an empty
-    // pendingImages array.
+    // Blob previews paint immediately, then each file's real upload (presign → PUT → confirm,
+    // draftId-scoped) runs and swaps the tile's src to the real URL — same visible flow as a
+    // signed-in user, no "stays pending until OTP" step anymore.
     await photoInput(page).setInputFiles(CREATE_LISTING_PHOTOS);
     await expect(page.locator('#listing-section-photos img')).toHaveCount(3, { timeout: 15000 });
     await expect(page.getByText('Yüklənir…')).toHaveCount(0, { timeout: 30000 });
+
+    // The one call that's new/different for a guest vs. a signed-in user: minting the draft
+    // that scopes these uploads. Everything downstream of it (presign/PUT/confirm) is identical.
+    await draftRequest;
+
+    // Real upload already happened — every image tile's src is the real backend-served URL,
+    // not a lingering blob: preview waiting for a later deferred upload.
+    const srcs = await page.locator('#listing-section-photos img').evaluateAll((imgs) =>
+      imgs.map((img) => (img as HTMLImageElement).src),
+    );
+    for (const src of srcs) {
+      expect(src.startsWith('blob:'), `expected a real uploaded URL, got ${src}`).toBe(false);
+    }
 
     await page.getByLabel('Adınız *').fill('Test Guest Buyer');
     await page.getByLabel('Mobil nömrə *').fill('0501234599');
@@ -44,7 +62,8 @@ test.describe('create-listing — edge cases beyond the happy path', () => {
     // OTP_EXPOSE_CODE=true pre-fills the code in dev — just confirm.
     await dialog.getByRole('button', { name: 'Təsdiq et' }).click();
 
-    // Now uploadPendingMedia() runs and the actual create-listing call fires.
+    // Publish now just creates the listing from the already-real image URLs — no media upload
+    // happens at this point anymore.
     await expect(page.getByRole('heading', { name: 'Elan yaradıldı' })).toBeVisible({ timeout: 20000 });
     await page.getByRole('button', { name: 'Anladım' }).click();
 

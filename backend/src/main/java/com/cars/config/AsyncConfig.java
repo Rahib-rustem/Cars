@@ -18,4 +18,19 @@ public class AsyncConfig {
         executor.initialize();
         return executor;
     }
+
+    /** Deliberately separate from moderationExecutor and capped at 1-2 concurrent jobs — video
+     * encoding is CPU-heavy (seconds to tens of seconds per clip, unlike the I/O-bound AI calls
+     * and light image resizes moderationExecutor otherwise handles), so sharing that pool would
+     * let a couple of concurrent video uploads starve moderation/watermark work behind them. */
+    @Bean(name = "videoCompressionExecutor")
+    public TaskExecutor videoCompressionExecutor() {
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(1);
+        executor.setMaxPoolSize(2);
+        executor.setQueueCapacity(50);
+        executor.setThreadNamePrefix("video-compress-");
+        executor.initialize();
+        return executor;
+    }
 }

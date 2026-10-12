@@ -96,9 +96,13 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
   const [submitStatus, setSubmitStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [submitError, setSubmitError] = useState('');
   const [loadError, setLoadError] = useState(false);
-  const [pendingImages, setPendingImages] = useState<File[]>([]);
-  const [pendingVideo, setPendingVideo] = useState<File | null>(null);
   const [submitResult, setSubmitResult] = useState<Car | null>(null);
+
+  // Editing an existing listing always requires being signed in — uploads here are always
+  // userId-scoped, so Step3Media never actually needs a draftId.
+  async function ensureDraftId(): Promise<string | undefined> {
+    return undefined;
+  }
 
   useEffect(() => {
     vehicleCatalogApi.meta().then((res) => setMeta(res.data)).catch(() => setMeta(null));
@@ -243,10 +247,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
           form={form}
           errors={fieldErrors}
           onChange={patch}
-          pendingImages={pendingImages}
-          pendingVideo={pendingVideo}
-          onPendingImagesChange={setPendingImages}
-          onPendingVideoChange={setPendingVideo}
+          ensureDraftId={ensureDraftId}
         />
       </section>
 

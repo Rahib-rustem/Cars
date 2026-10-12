@@ -13,7 +13,7 @@ import java.util.Set;
 public final class CoverImageValidator {
     public static final int MIN_WIDTH = 1010;
     public static final int MIN_HEIGHT = 323;
-    public static final long MAX_PIXELS = 40_000_000L;
+    public static final long MAX_PIXELS = ListingMediaLimits.MAX_IMAGE_PIXELS;
     private CoverImageValidator() {}
 
     public static MediaImageProbe.Dimensions validate(byte[] bytes) {

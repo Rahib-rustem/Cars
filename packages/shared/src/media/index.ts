@@ -11,10 +11,12 @@ export {
   validateBusinessDocumentFile,
   validateListingImageFile,
   validateListingVideoFile,
+  classifyVideoDuration,
   listingImageErrorKey,
   listingVideoErrorKey,
   type MediaValidationResult,
   type MediaValidationError,
+  type VideoValidationResult,
   type ListingImageErrorKey,
   type ListingVideoErrorKey,
 } from './validateMediaFile';

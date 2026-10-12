@@ -7,6 +7,7 @@ import { VideoUploadSlot, type VideoUploadSlotLabels } from './VideoUploadSlot';
 import {
   MediaPreviewLightbox,
   type MediaPreviewLightboxLabels,
+  type VideoTrimRange,
 } from './MediaPreviewLightbox';
 import type { PhotoAngleGuideItem } from './ListingMediaGuide';
 
@@ -53,6 +54,10 @@ export interface ListingMediaGalleryProps {
   onUploadImages: (files: FileList | File[]) => void;
   onUploadVideo: (file: File) => void;
   className?: string;
+  /** Set when videoUrl's file hasn't actually been trimmed server-side yet (e.g. a guest's
+   * pending upload, deferred until publish) — constrains the lightbox preview to [start, end]
+   * instead of playing the full untrimmed source. Omit once the file itself is really trimmed. */
+  videoTrimRange?: VideoTrimRange | null;
 }
 
 export function ListingMediaGallery({
@@ -69,6 +74,7 @@ export function ListingMediaGallery({
   onUploadImages,
   onUploadVideo,
   className,
+  videoTrimRange,
 }: ListingMediaGalleryProps) {
   const photoInputRef = React.useRef<HTMLInputElement>(null);
   const videoInputRef = React.useRef<HTMLInputElement>(null);
@@ -174,6 +180,7 @@ export function ListingMediaGallery({
         onIndexChange={setLightboxIndex}
         onClose={() => setLightboxOpen(false)}
         labels={labels.lightbox}
+        videoTrimRange={videoTrimRange}
       />
     </div>
   );

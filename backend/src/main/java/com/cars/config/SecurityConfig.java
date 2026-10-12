@@ -179,8 +179,12 @@ public class SecurityConfig {
                 auth.requestMatchers(HttpMethod.HEAD, "/media/files/**").permitAll();
                 auth.requestMatchers("/api/dashboard/**").hasRole("DEALER");
                 auth.requestMatchers("/api/account/**").hasAnyRole("BUYER", "DEALER", "ADMIN");
-                auth.requestMatchers("/api/media/presign").hasAnyRole("DEALER", "BUYER", "ADMIN");
-                auth.requestMatchers(HttpMethod.PUT, "/api/media/local/**").hasAnyRole("DEALER", "BUYER", "ADMIN");
+                // Presign/confirm/draft are open to anonymous guests filling out create-listing
+                // before the publish-time OTP step — MediaService itself enforces the real
+                // scoping (userId- or draftId-prefixed storage keys, IP rate limiting on draft
+                // minting) rather than a role check here. See MediaPresignController.
+                auth.requestMatchers("/api/media/draft", "/api/media/presign", "/api/media/confirm").permitAll();
+                auth.requestMatchers(HttpMethod.PUT, "/api/media/local/**").permitAll();
                 if (prod) {
                     auth.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").denyAll();
                 } else {
