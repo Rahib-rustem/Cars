@@ -1,34 +1,58 @@
+import type { TranslationKey } from '@cars/shared/i18n';
 import type { Car } from '@cars/types';
 import { toAzn } from './customsFormat';
 
-export interface OrderExtraCosts {
-  /** The dealer answered "add customs and shipping costs to the price?" with yes (by-order only). */
-  shown: boolean;
-  /** Server-computed customs estimate (AZN); null if not shown or not computed yet. */
-  customsAzn: number | null;
-  /** Shown, but the government calculator hasn't answered yet. */
-  customsPending: boolean;
-  /** Shipping (cargo) cost is already in the price — the dealer's switch. */
+export interface OrderPriceInfo {
+  /** By-order listing — the only kind that carries any of this. */
+  byOrder: boolean;
+  /** Dealer ticked "customs duty is included in the price". */
+  customsIncluded: boolean;
+  /** Dealer ticked "shipping (cargo) cost is included in the price". */
   transportIncluded: boolean;
-  /** Price + customs, AZN; null when either is unknown (no misleading partial sum). */
-  totalAzn: number | null;
+  /** Server-computed customs estimate (AZN) — computed for every by-order listing. */
+  customsAzn: number | null;
+  /** By-order, but the government calculator hasn't answered yet. */
+  customsPending: boolean;
+  /**
+   * Customs NOT included: price + customs, AZN — what the buyer really pays (before shipping).
+   * Null when customs is included (then the price already is the total) or a part is unknown.
+   */
+  totalWithCustomsAzn: number | null;
 }
 
-type CostFields = Pick<
+type InfoFields = Pick<
   Car,
-  'availableByOrder' | 'price' | 'priceCurrency' | 'customsShown' | 'customsDutyEstimate' | 'transportIncluded'
+  'availableByOrder' | 'price' | 'priceCurrency' | 'customsIncluded' | 'transportIncluded' | 'customsDutyEstimate'
 >;
 
-/** What a by-order listing adds on top of its price, for the detail page and the card. */
-export function orderExtraCosts(car: CostFields): OrderExtraCosts {
-  const shown = Boolean(car.availableByOrder) && car.customsShown === true;
-  const customsAzn = shown ? (car.customsDutyEstimate ?? null) : null;
+/** What a by-order listing's price includes, and the customs figures behind the info icon. */
+export function orderPriceInfo(car: InfoFields): OrderPriceInfo {
+  const byOrder = Boolean(car.availableByOrder);
+  const customsIncluded = byOrder && car.customsIncluded === true;
+  const customsAzn = byOrder ? (car.customsDutyEstimate ?? null) : null;
   const priceAzn = toAzn(car.price, car.priceCurrency ?? 'AZN');
   return {
-    shown,
+    byOrder,
+    customsIncluded,
+    transportIncluded: byOrder && car.transportIncluded === true,
     customsAzn,
-    customsPending: shown && customsAzn == null,
-    transportIncluded: shown && car.transportIncluded === true,
-    totalAzn: shown && priceAzn != null && customsAzn != null ? priceAzn + customsAzn : null,
+    customsPending: byOrder && customsAzn == null,
+    totalWithCustomsAzn: byOrder && !customsIncluded && priceAzn != null && customsAzn != null ? priceAzn + customsAzn : null,
   };
+}
+
+/** "Qiymətə … daxildir" for the line under the price; null when nothing is included. */
+export function includedPhraseKey(customs: boolean, transport: boolean): TranslationKey | null {
+  if (customs && transport) return 'customs.price.included.both';
+  if (customs) return 'customs.price.included.customs';
+  if (transport) return 'customs.price.included.transport';
+  return null;
+}
+
+/** Short card variant ("Gömrük daxildir"); null when nothing is included — the card shows nothing. */
+export function includedCardKey(customs: boolean, transport: boolean): TranslationKey | null {
+  if (customs && transport) return 'customs.card.included.both';
+  if (customs) return 'customs.card.included.customs';
+  if (transport) return 'customs.card.included.transport';
+  return null;
 }

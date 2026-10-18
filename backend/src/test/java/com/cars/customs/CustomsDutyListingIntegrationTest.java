@@ -159,7 +159,6 @@ class CustomsDutyListingIntegrationTest {
     void recalculation_usesTheDealersOrigin_andAnOriginChangeInvalidatesAResult() {
         User user = activeDealer();
         CreateCarRequest req = request(true);
-        req.setCustomsShown(true);
         req.setCustomsOrigin(CustomsOrigin.FREE_TRADE);
         CarResponse created = carService.createCar(req, user.getId());
         when(govClient.calculate(anyString(), anyInt(), anyString(), any(), any())).thenReturn(Optional.of(gov("3398.8")));

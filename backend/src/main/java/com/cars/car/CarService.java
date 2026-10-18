@@ -542,38 +542,25 @@ public class CarService {
     }
 
     /**
-     * By-order costs shown to buyers on top of the price, behind the dealer's one switch
-     * (customsShown): customs estimate (computed for customsOrigin) + optional shipping. Switch
-     * off → nothing on top, so a typed shipping cost is dropped too. In-stock listings carry
-     * none. customsIncluded is stored as sent (older clients only).
+     * By-order: what the price already includes — two independent dealer checkboxes, customs
+     * (customsIncluded) and shipping/cargo (transportIncluded). The customs estimate is computed
+     * either way (for customsOrigin, default OTHER) so buyers see it: as "included ≈ X" or as
+     * "+ ≈ X on top". Older clients send only customsIncluded, which then meant "transport AND
+     * customs" — so it also fills transportIncluded when that is absent. In-stock: nothing.
      */
     static void applyOrderExtraCosts(Car car, CreateCarRequest request, boolean byOrder) {
         if (!byOrder) {
             car.setCustomsIncluded(null);
-            car.setCustomsShown(null);
             car.setCustomsOrigin(null);
             car.setTransportIncluded(null);
-            car.setTransportCost(null);
-            car.setTransportCostCurrency(null);
             return;
         }
-        car.setCustomsIncluded(request.getCustomsIncluded());
-        boolean shown = request.getCustomsShown() != null
-                ? request.getCustomsShown()
-                : Boolean.FALSE.equals(request.getCustomsIncluded());
-        car.setCustomsShown(shown);
+        boolean customsIncluded = Boolean.TRUE.equals(request.getCustomsIncluded());
+        car.setCustomsIncluded(customsIncluded);
+        car.setTransportIncluded(request.getTransportIncluded() != null
+                ? request.getTransportIncluded()
+                : customsIncluded);
         car.setCustomsOrigin(com.cars.customs.CustomsOrigin.orDefault(request.getCustomsOrigin()));
-        car.setTransportIncluded(shown ? Boolean.TRUE.equals(request.getTransportIncluded()) : null);
-        BigDecimal transport = shown ? request.getTransportCost() : null;
-        if (transport != null && transport.signum() > 0) {
-            car.setTransportCost(transport);
-            car.setTransportCostCurrency(request.getTransportCostCurrency() != null
-                    ? request.getTransportCostCurrency()
-                    : car.getPriceCurrency() != null ? car.getPriceCurrency() : PriceCurrency.AZN);
-        } else {
-            car.setTransportCost(null);
-            car.setTransportCostCurrency(null);
-        }
     }
 
     /** dealers.phone (business contact) when set, else the dealer's own login phone. */

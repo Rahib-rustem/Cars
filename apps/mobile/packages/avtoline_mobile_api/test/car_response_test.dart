@@ -102,11 +102,6 @@ void main() {
       // TODO
     });
 
-    // bool customsShown
-    test('to test the property `customsShown`', () async {
-      // TODO
-    });
-
     // String dealerAddress
     test('to test the property `dealerAddress`', () async {
       // TODO
@@ -359,16 +354,6 @@ void main() {
 
     // String transmission
     test('to test the property `transmission`', () async {
-      // TODO
-    });
-
-    // num transportCost
-    test('to test the property `transportCost`', () async {
-      // TODO
-    });
-
-    // String transportCostCurrency
-    test('to test the property `transportCostCurrency`', () async {
       // TODO
     });
 

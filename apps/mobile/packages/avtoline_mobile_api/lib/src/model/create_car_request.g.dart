@@ -37,8 +37,6 @@ abstract class _$CreateCarRequestCWProxy {
     CreateCarRequestCustomsOriginEnum? customsOrigin,
   );
 
-  CreateCarRequest customsShown(bool? customsShown);
-
   CreateCarRequest description(String? description);
 
   CreateCarRequest doors(int? doors);
@@ -93,12 +91,6 @@ abstract class _$CreateCarRequestCWProxy {
 
   CreateCarRequest transmission(CreateCarRequestTransmissionEnum transmission);
 
-  CreateCarRequest transportCost(num? transportCost);
-
-  CreateCarRequest transportCostCurrency(
-    CreateCarRequestTransportCostCurrencyEnum? transportCostCurrency,
-  );
-
   CreateCarRequest transportIncluded(bool? transportIncluded);
 
   CreateCarRequest videoUrl(String? videoUrl);
@@ -130,7 +122,6 @@ abstract class _$CreateCarRequestCWProxy {
     num? creditRate,
     bool? customsIncluded,
     CreateCarRequestCustomsOriginEnum? customsOrigin,
-    bool? customsShown,
     String? description,
     int? doors,
     String? drivetrain,
@@ -157,8 +148,6 @@ abstract class _$CreateCarRequestCWProxy {
     CreateCarRequestPriceCurrencyEnum? priceCurrency,
     int? seats,
     CreateCarRequestTransmissionEnum transmission,
-    num? transportCost,
-    CreateCarRequestTransportCostCurrencyEnum? transportCostCurrency,
     bool? transportIncluded,
     String? videoUrl,
     String? vin,
@@ -225,10 +214,6 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
   CreateCarRequest customsOrigin(
     CreateCarRequestCustomsOriginEnum? customsOrigin,
   ) => this(customsOrigin: customsOrigin);
-
-  @override
-  CreateCarRequest customsShown(bool? customsShown) =>
-      this(customsShown: customsShown);
 
   @override
   CreateCarRequest description(String? description) =>
@@ -322,15 +307,6 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
   ) => this(transmission: transmission);
 
   @override
-  CreateCarRequest transportCost(num? transportCost) =>
-      this(transportCost: transportCost);
-
-  @override
-  CreateCarRequest transportCostCurrency(
-    CreateCarRequestTransportCostCurrencyEnum? transportCostCurrency,
-  ) => this(transportCostCurrency: transportCostCurrency);
-
-  @override
   CreateCarRequest transportIncluded(bool? transportIncluded) =>
       this(transportIncluded: transportIncluded);
 
@@ -369,7 +345,6 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
     Object? creditRate = const $CopyWithPlaceholder(),
     Object? customsIncluded = const $CopyWithPlaceholder(),
     Object? customsOrigin = const $CopyWithPlaceholder(),
-    Object? customsShown = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),
     Object? doors = const $CopyWithPlaceholder(),
     Object? drivetrain = const $CopyWithPlaceholder(),
@@ -396,8 +371,6 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
     Object? priceCurrency = const $CopyWithPlaceholder(),
     Object? seats = const $CopyWithPlaceholder(),
     Object? transmission = const $CopyWithPlaceholder(),
-    Object? transportCost = const $CopyWithPlaceholder(),
-    Object? transportCostCurrency = const $CopyWithPlaceholder(),
     Object? transportIncluded = const $CopyWithPlaceholder(),
     Object? videoUrl = const $CopyWithPlaceholder(),
     Object? vin = const $CopyWithPlaceholder(),
@@ -461,10 +434,6 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
           ? _value.customsOrigin
           // ignore: cast_nullable_to_non_nullable
           : customsOrigin as CreateCarRequestCustomsOriginEnum?,
-      customsShown: customsShown == const $CopyWithPlaceholder()
-          ? _value.customsShown
-          // ignore: cast_nullable_to_non_nullable
-          : customsShown as bool?,
       description: description == const $CopyWithPlaceholder()
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
@@ -569,15 +538,6 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
           ? _value.transmission
           // ignore: cast_nullable_to_non_nullable
           : transmission as CreateCarRequestTransmissionEnum,
-      transportCost: transportCost == const $CopyWithPlaceholder()
-          ? _value.transportCost
-          // ignore: cast_nullable_to_non_nullable
-          : transportCost as num?,
-      transportCostCurrency:
-          transportCostCurrency == const $CopyWithPlaceholder()
-          ? _value.transportCostCurrency
-          // ignore: cast_nullable_to_non_nullable
-          : transportCostCurrency as CreateCarRequestTransportCostCurrencyEnum?,
       transportIncluded: transportIncluded == const $CopyWithPlaceholder()
           ? _value.transportIncluded
           // ignore: cast_nullable_to_non_nullable
@@ -653,7 +613,6 @@ CreateCarRequest _$CreateCarRequestFromJson(
       'customsOrigin',
       (v) => $enumDecodeNullable(_$CreateCarRequestCustomsOriginEnumEnumMap, v),
     ),
-    customsShown: $checkedConvert('customsShown', (v) => v as bool?),
     description: $checkedConvert('description', (v) => v as String?),
     doors: $checkedConvert('doors', (v) => (v as num?)?.toInt()),
     drivetrain: $checkedConvert('drivetrain', (v) => v as String?),
@@ -703,14 +662,6 @@ CreateCarRequest _$CreateCarRequestFromJson(
       'transmission',
       (v) => $enumDecode(_$CreateCarRequestTransmissionEnumEnumMap, v),
     ),
-    transportCost: $checkedConvert('transportCost', (v) => v as num?),
-    transportCostCurrency: $checkedConvert(
-      'transportCostCurrency',
-      (v) => $enumDecodeNullable(
-        _$CreateCarRequestTransportCostCurrencyEnumEnumMap,
-        v,
-      ),
-    ),
     transportIncluded: $checkedConvert('transportIncluded', (v) => v as bool?),
     videoUrl: $checkedConvert('videoUrl', (v) => v as String?),
     vin: $checkedConvert('vin', (v) => v as String?),
@@ -738,7 +689,6 @@ Map<String, dynamic> _$CreateCarRequestToJson(
   'customsIncluded': ?instance.customsIncluded,
   'customsOrigin':
       ?_$CreateCarRequestCustomsOriginEnumEnumMap[instance.customsOrigin],
-  'customsShown': ?instance.customsShown,
   'description': ?instance.description,
   'doors': ?instance.doors,
   'drivetrain': ?instance.drivetrain,
@@ -768,10 +718,6 @@ Map<String, dynamic> _$CreateCarRequestToJson(
   'seats': ?instance.seats,
   'transmission':
       _$CreateCarRequestTransmissionEnumEnumMap[instance.transmission]!,
-  'transportCost': ?instance.transportCost,
-  'transportCostCurrency':
-      ?_$CreateCarRequestTransportCostCurrencyEnumEnumMap[instance
-          .transportCostCurrency],
   'transportIncluded': ?instance.transportIncluded,
   'videoUrl': ?instance.videoUrl,
   'vin': ?instance.vin,
@@ -816,10 +762,4 @@ const _$CreateCarRequestTransmissionEnumEnumMap = {
   CreateCarRequestTransmissionEnum.AUTOMATIC: 'AUTOMATIC',
   CreateCarRequestTransmissionEnum.SEMI_AUTOMATIC: 'SEMI_AUTOMATIC',
   CreateCarRequestTransmissionEnum.CVT: 'CVT',
-};
-
-const _$CreateCarRequestTransportCostCurrencyEnumEnumMap = {
-  CreateCarRequestTransportCostCurrencyEnum.AZN: 'AZN',
-  CreateCarRequestTransportCostCurrencyEnum.USD: 'USD',
-  CreateCarRequestTransportCostCurrencyEnum.EUR: 'EUR',
 };

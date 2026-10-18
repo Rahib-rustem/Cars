@@ -59,11 +59,11 @@ export interface ListingFormState {
   hasShowroom:      boolean;
   vinVerified:      boolean;
   availableByOrder: boolean;
-  /** By-order: "add customs and shipping costs to the price?" — reveals the costs block. */
-  costsEnabled: boolean;
-  /** By-order costs: made in / shipped from. Defaults to OTHER (by-order imports are almost all non-CIS). */
+  /** By-order checkbox: customs duty is included in the price (reveals origin + estimate). */
+  customsIncluded: boolean;
+  /** By-order: made in / shipped from. Defaults to OTHER (by-order imports are almost all non-CIS). */
   customsOrigin: CustomsOrigin | '';
-  /** By-order costs: "shipping (cargo) cost is included in the price" switch. */
+  /** By-order checkbox: shipping (cargo) cost is included in the price. */
   transportIncluded: boolean;
   creditAvailable:  boolean;
   barterPossible:   boolean;
@@ -83,7 +83,7 @@ export const EMPTY_FORM: ListingFormState = {
   hasHit: false, painted: false, forParts: false,
   contactName: '', contactPhone: '', contactEmail: '',
   isOfficial: false, hasShowroom: false, vinVerified: false,
-  availableByOrder: false, costsEnabled: false, customsOrigin: 'OTHER', transportIncluded: false,
+  availableByOrder: false, customsIncluded: false, customsOrigin: 'OTHER', transportIncluded: false,
   creditAvailable: false, barterPossible: false,
   imageUrls: [], videoUrl: '',
 };
@@ -129,9 +129,10 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     hasShowroom:      f.hasShowroom,
     vinVerified:      false,
     availableByOrder: f.availableByOrder,
-    customsShown:     f.availableByOrder ? f.costsEnabled : null,
-    customsOrigin:    f.availableByOrder && f.costsEnabled && f.customsOrigin ? f.customsOrigin : null,
-    transportIncluded: f.availableByOrder && f.costsEnabled ? f.transportIncluded : null,
+    customsIncluded:  f.availableByOrder ? f.customsIncluded : null,
+    // Estimated for every by-order listing (buyers see it either way) — OTHER unless chosen.
+    customsOrigin:    f.availableByOrder ? f.customsOrigin || 'OTHER' : null,
+    transportIncluded: f.availableByOrder ? f.transportIncluded : null,
     creditAvailable:  f.creditAvailable,
     barterPossible:   f.barterPossible,
     hasHit:   f.hasHit,
@@ -229,7 +230,7 @@ export function validateStep2(f: ListingFormState): string[] {
   }
   if (!normalizeAzPhone(f.contactPhone)) errors.push('contactPhone');
   if (f.availableByOrder && orderListingMissingFields(f).length > 0) errors.push('orderSpecs');
-  if (f.availableByOrder && f.costsEnabled && !f.customsOrigin) errors.push('customsOrigin');
+  if (f.availableByOrder && f.customsIncluded && !f.customsOrigin) errors.push('customsOrigin');
   return errors;
 }
 

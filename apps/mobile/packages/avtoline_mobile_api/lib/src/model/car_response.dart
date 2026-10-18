@@ -58,8 +58,6 @@ class CarResponse {
 
     this.customsOrigin,
 
-    this.customsShown,
-
     this.dealerAddress,
 
     this.dealerId,
@@ -162,10 +160,6 @@ class CarResponse {
 
     this.transmission,
 
-    this.transportCost,
-
-    this.transportCostCurrency,
-
     this.transportIncluded,
 
     this.viewCount,
@@ -237,9 +231,6 @@ class CarResponse {
 
   @JsonKey(name: r'customsOrigin', required: false, includeIfNull: false)
   final CarResponseCustomsOriginEnum? customsOrigin;
-
-  @JsonKey(name: r'customsShown', required: false, includeIfNull: false)
-  final bool? customsShown;
 
   @JsonKey(name: r'dealerAddress', required: false, includeIfNull: false)
   final String? dealerAddress;
@@ -402,16 +393,6 @@ class CarResponse {
   @JsonKey(name: r'transmission', required: false, includeIfNull: false)
   final CarResponseTransmissionEnum? transmission;
 
-  @JsonKey(name: r'transportCost', required: false, includeIfNull: false)
-  final num? transportCost;
-
-  @JsonKey(
-    name: r'transportCostCurrency',
-    required: false,
-    includeIfNull: false,
-  )
-  final CarResponseTransportCostCurrencyEnum? transportCostCurrency;
-
   @JsonKey(name: r'transportIncluded', required: false, includeIfNull: false)
   final bool? transportIncluded;
 
@@ -450,7 +431,6 @@ class CarResponse {
           other.customsDutyEstimate == customsDutyEstimate &&
           other.customsIncluded == customsIncluded &&
           other.customsOrigin == customsOrigin &&
-          other.customsShown == customsShown &&
           other.dealerAddress == dealerAddress &&
           other.dealerId == dealerId &&
           other.dealerLogoUrl == dealerLogoUrl &&
@@ -502,8 +482,6 @@ class CarResponse {
           other.slug == slug &&
           other.status == status &&
           other.transmission == transmission &&
-          other.transportCost == transportCost &&
-          other.transportCostCurrency == transportCostCurrency &&
           other.transportIncluded == transportIncluded &&
           other.viewCount == viewCount &&
           other.vin == vin &&
@@ -531,7 +509,6 @@ class CarResponse {
       customsDutyEstimate.hashCode +
       customsIncluded.hashCode +
       customsOrigin.hashCode +
-      customsShown.hashCode +
       dealerAddress.hashCode +
       dealerId.hashCode +
       dealerLogoUrl.hashCode +
@@ -583,8 +560,6 @@ class CarResponse {
       slug.hashCode +
       status.hashCode +
       transmission.hashCode +
-      transportCost.hashCode +
-      transportCostCurrency.hashCode +
       transportIncluded.hashCode +
       viewCount.hashCode +
       vin.hashCode +
@@ -741,22 +716,6 @@ enum CarResponseTransmissionEnum {
   CVT(r'CVT');
 
   const CarResponseTransmissionEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
-}
-
-enum CarResponseTransportCostCurrencyEnum {
-  @JsonValue(r'AZN')
-  AZN(r'AZN'),
-  @JsonValue(r'USD')
-  USD(r'USD'),
-  @JsonValue(r'EUR')
-  EUR(r'EUR');
-
-  const CarResponseTransportCostCurrencyEnum(this.value);
 
   final String value;
 

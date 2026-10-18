@@ -61,17 +61,12 @@ public class CarResponse {
     private Boolean hasShowroom;
     private Boolean vinVerified;
     private Boolean availableByOrder;
-    /** Legacy by-order answer; prefer customsShown / transportCost. */
+    /** By-order: customs duty is included in the price. */
     private Boolean customsIncluded;
-    /** By-order: the customs estimate is shown as a cost on top of the price. */
-    private Boolean customsShown;
     /** By-order: OTHER / FREE_TRADE — what the customs estimate was computed for. */
     private com.cars.customs.CustomsOrigin customsOrigin;
     /** By-order: shipping (cargo) cost is included in the price. */
     private Boolean transportIncluded;
-    /** Legacy: shipping amount on top of the price (older mobile builds); null = not shown. */
-    private BigDecimal transportCost;
-    private PriceCurrency transportCostCurrency;
     /** Server-computed AZN customs-duty estimate (by-order listings only); null if not computed. */
     private BigDecimal customsDutyEstimate;
     /** AZN breakdown from the government calculator, in its own order. */
@@ -194,11 +189,8 @@ public class CarResponse {
                 .vinVerified(car.getVinVerified())
                 .availableByOrder(car.getAvailableByOrder())
                 .customsIncluded(car.getCustomsIncluded())
-                .customsShown(car.getCustomsShown())
                 .customsOrigin(car.getCustomsOrigin())
                 .transportIncluded(car.getTransportIncluded())
-                .transportCost(car.getTransportCost())
-                .transportCostCurrency(car.getTransportCostCurrency())
                 .customsDutyEstimate(car.getCustomsDutyEstimate())
                 .customsDutyBreakdown(com.cars.customs.DutyLineItem.listFrom(car.getCustomsDutyBreakdown()))
                 .customsDutyCalculatedAt(car.getCustomsDutyCalculatedAt())

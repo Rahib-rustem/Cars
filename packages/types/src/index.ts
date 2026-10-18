@@ -265,17 +265,12 @@ export interface Car {
   hasShowroom: boolean;
   vinVerified: boolean;
   availableByOrder: boolean;
-  /** Legacy by-order answer "price includes transport and customs" — display uses the fields below. */
+  /** By-order: customs duty is included in the price (dealer checkbox). */
   customsIncluded: boolean | null;
-  /** By-order: the dealer chose to show customs (+ optional shipping) on top of the price. */
-  customsShown?: boolean | null;
   /** By-order: made in / shipped from — what the customs estimate is computed for. Null on legacy rows (= OTHER). */
   customsOrigin?: CustomsOrigin | null;
-  /** By-order: shipping (cargo) cost is included in the price. */
+  /** By-order: shipping (cargo) cost is included in the price (dealer checkbox). */
   transportIncluded?: boolean | null;
-  /** Legacy (older mobile builds): shipping amount on top of the price; the web shows the switch above instead. */
-  transportCost?: number | null;
-  transportCostCurrency?: PriceCurrency | null;
   /**
    * Estimated Azerbaijan import duty (AZN) from the State Customs Committee calculator,
    * computed server-side for by-order listings. Null when not by-order or not yet computed
@@ -357,18 +352,12 @@ export interface CreateCarRequest {
   hasShowroom?: boolean;
   vinVerified?: boolean;
   availableByOrder?: boolean;
-  /** Legacy by-order answer (older clients). Web sends customsShown instead. */
+  /** By-order: customs duty is included in the price (dealer checkbox). */
   customsIncluded?: boolean | null;
-  /** By-order: "add customs and shipping costs to the price?" switch. */
-  customsShown?: boolean | null;
-  /** By-order with customsShown: made in / shipped from (required in the web form). */
+  /** By-order: made in / shipped from — the customs estimate's origin; absent → OTHER. */
   customsOrigin?: CustomsOrigin | null;
-  /** By-order with customsShown: shipping (cargo) cost is included in the price. */
+  /** By-order: shipping (cargo) cost is included in the price (dealer checkbox). */
   transportIncluded?: boolean | null;
-  /** Legacy (older mobile builds): shipping amount on top of the price. The web never sends it. */
-  transportCost?: number | null;
-  /** Defaults to priceCurrency on the server. */
-  transportCostCurrency?: PriceCurrency | null;
   creditAvailable?: boolean;
   creditRate?: number;
   barterPossible?: boolean;

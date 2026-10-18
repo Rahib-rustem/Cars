@@ -78,8 +78,7 @@ function carToForm(car: Car): ListingFormState {
     hasShowroom: car.hasShowroom,
     vinVerified: car.vinVerified,
     availableByOrder: car.availableByOrder,
-    // Legacy rows carry only the old yes/no: "not included" = costs shown on top.
-    costsEnabled: car.customsShown ?? (car.availableByOrder && car.customsIncluded === false),
+    customsIncluded: Boolean(car.customsIncluded),
     // No origin stored (pre-V101) → OTHER, which is also how those rows were computed.
     customsOrigin: car.customsOrigin ?? 'OTHER',
     transportIncluded: Boolean(car.transportIncluded),

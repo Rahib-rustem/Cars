@@ -69,11 +69,11 @@ describe('validateStep2 by-order costs', () => {
     expect(EMPTY_FORM.customsOrigin).toBe('OTHER');
   });
 
-  it('requires an origin only once the costs switch is on', () => {
+  it('requires an origin only when customs is ticked', () => {
     const base = readyPriceForm({ availableByOrder: true, ...orderSpecs });
-    expect(validateStep2({ ...base, costsEnabled: false, customsOrigin: '' })).not.toContain('customsOrigin');
-    expect(validateStep2({ ...base, costsEnabled: true, customsOrigin: '' })).toContain('customsOrigin');
-    expect(validateStep2({ ...base, costsEnabled: true, customsOrigin: 'OTHER' })).not.toContain('customsOrigin');
+    expect(validateStep2({ ...base, customsIncluded: false, customsOrigin: '' })).not.toContain('customsOrigin');
+    expect(validateStep2({ ...base, customsIncluded: true, customsOrigin: '' })).toContain('customsOrigin');
+    expect(validateStep2({ ...base, customsIncluded: true, customsOrigin: 'OTHER' })).not.toContain('customsOrigin');
   });
 
 });
@@ -86,47 +86,30 @@ describe('formToRequest by-order costs', () => {
     ...orderSpecs,
   };
 
-  it('sends the shown costs on a by-order listing and never the legacy yes/no', () => {
+  it('sends both included flags and the origin on a by-order listing', () => {
     const request = formToRequest(
-      readyPriceForm({
-        ...vehicle,
-        availableByOrder: true,
-        costsEnabled: true,
-        customsOrigin: 'FREE_TRADE',
-        transportIncluded: true,
-      }),
+      readyPriceForm({ ...vehicle, availableByOrder: true, customsIncluded: true, customsOrigin: 'FREE_TRADE', transportIncluded: true }),
     );
     expect(request.availableByOrder).toBe(true);
-    expect(request.customsShown).toBe(true);
+    expect(request.customsIncluded).toBe(true);
     expect(request.customsOrigin).toBe('FREE_TRADE');
     expect(request.transportIncluded).toBe(true);
-    expect(request.transportCost).toBeUndefined();
-    expect(request.customsIncluded).toBeUndefined();
   });
 
-  it('shipping switch off by default is sent as "not included"', () => {
-    const request = formToRequest(
-      readyPriceForm({ ...vehicle, availableByOrder: true, costsEnabled: true, customsOrigin: 'OTHER' }),
-    );
-    expect(request.customsShown).toBe(true);
+  it('nothing ticked: both false, origin still sent (the estimate is shown to buyers anyway)', () => {
+    const request = formToRequest(readyPriceForm({ ...vehicle, availableByOrder: true }));
+    expect(request.customsIncluded).toBe(false);
     expect(request.transportIncluded).toBe(false);
+    expect(request.customsOrigin).toBe('OTHER');
   });
 
-  it('costs switch off: price only — no customs, origin or shipping sent', () => {
+  it('clears everything on an in-stock listing even with leftover answers', () => {
     const request = formToRequest(
-      readyPriceForm({ ...vehicle, availableByOrder: true, costsEnabled: false, customsOrigin: 'OTHER', transportIncluded: true }),
-    );
-    expect(request.customsShown).toBe(false);
-    expect(request.customsOrigin).toBeNull();
-    expect(request.transportIncluded).toBeNull();
-  });
-
-  it('clears every cost on an in-stock listing even with leftover answers', () => {
-    const request = formToRequest(
-      readyPriceForm({ ...vehicle, availableByOrder: false, costsEnabled: true, customsOrigin: 'OTHER', transportIncluded: true }),
+      readyPriceForm({ ...vehicle, availableByOrder: false, customsIncluded: true, customsOrigin: 'FREE_TRADE', transportIncluded: true }),
     );
     expect(request.availableByOrder).toBe(false);
-    expect(request.customsShown).toBeNull();
+    expect(request.customsIncluded).toBeNull();
+    expect(request.customsOrigin).toBeNull();
     expect(request.transportIncluded).toBeNull();
   });
 });

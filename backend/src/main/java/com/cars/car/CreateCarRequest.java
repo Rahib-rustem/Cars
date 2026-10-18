@@ -85,24 +85,15 @@ public class CreateCarRequest {
     private Boolean hasShowroom;
     private Boolean vinVerified;
     private Boolean availableByOrder;
-    /** Legacy by-order answer "price includes transport and customs" (older clients); stored, not required. */
-    private Boolean customsIncluded;
     /**
-     * By-order: "add customs and shipping costs to the price?" — when true buyers see the customs
-     * estimate (+ transportCost if given) on top of the price; false shows the price alone.
-     * Absent (older clients) → derived from customsIncluded: "not included" = shown.
+     * By-order: customs duty is already included in the price (dealer checkbox). Older clients
+     * meant "transport AND customs" by it — then it also sets transportIncluded when absent.
      */
-    private Boolean customsShown;
-    /** By-order with customsShown: where the car is made in / shipped from; absent → OTHER. */
+    private Boolean customsIncluded;
+    /** By-order: where the car is made in / shipped from — the customs estimate's origin; absent → OTHER. */
     private com.cars.customs.CustomsOrigin customsOrigin;
-    /** By-order with customsShown: shipping (cargo) cost is already included in the price. */
+    /** By-order: shipping (cargo) cost is included in the price (dealer checkbox). */
     private Boolean transportIncluded;
-    /** Legacy (older mobile builds): shipping amount on top of the price; null/absent = not shown. */
-    @DecimalMin(value = "0.01", message = ValidationMessages.MIN)
-    @DecimalMax(value = "10000000", message = ValidationMessages.MAX)
-    private BigDecimal transportCost;
-    /** Currency of transportCost; defaults to the listing's price currency. */
-    private PriceCurrency transportCostCurrency;
     private Boolean creditAvailable;
 
     @DecimalMin(value = "0.0", message = ValidationMessages.MIN)

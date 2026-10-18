@@ -132,25 +132,14 @@ public class Car {
     private Boolean hasShowroom      = false;
     private Boolean vinVerified      = false;
     private Boolean availableByOrder = false;
-    /**
-     * Legacy (pre-V98) by-order answer "price includes transport and customs". Still stored for
-     * older mobile builds; the display is driven by {@link #customsShown} / {@link #transportCost}.
-     */
+    /** By-order: customs duty is included in the price (dealer checkbox). */
     private Boolean customsIncluded;
-    /** By-order: the dealer chose to show customs (and optional shipping) on top of the price. */
-    private Boolean customsShown;
     /** By-order: made in / shipped from (government commerceType); null = legacy row → OTHER. */
     @Enumerated(EnumType.STRING)
     @Column(length = 16)
     private com.cars.customs.CustomsOrigin customsOrigin;
-    /** By-order: shipping (cargo) cost is already in the price — the costs block's switch. */
+    /** By-order: shipping (cargo) cost is included in the price (dealer checkbox). */
     private Boolean transportIncluded;
-    /** Legacy (older mobile builds): shipping amount on top of the price; the web no longer sends it. */
-    @Column(precision = 12, scale = 2)
-    private BigDecimal transportCost;
-    @Enumerated(EnumType.STRING)
-    @Column(length = 3)
-    private PriceCurrency transportCostCurrency;
     /**
      * Server-computed snapshot of the State Customs Committee calculator for by-order listings
      * (see CarService#applyCustomsDutyEstimate) — never accepted from client input. AZN.

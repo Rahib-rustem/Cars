@@ -17,7 +17,7 @@ type PreviewFields = Pick<
   ListingFormState,
   'availableByOrder' | 'fuelType' | 'engineSize' | 'year' | 'price' | 'priceCurrency'
 > &
-  Partial<Pick<ListingFormState, 'costsEnabled' | 'customsOrigin'>>;
+  Partial<Pick<ListingFormState, 'customsIncluded' | 'customsOrigin'>>;
 
 /**
  * Request body from the wizard's own fields, or null while something required is missing.
@@ -45,9 +45,9 @@ export function customsPreviewRequest(form: PreviewFields): CustomsDutyRequest |
  */
 export function useCustomsDutyPreview(form: PreviewFields): CustomsPreviewState {
   const [state, setState] = useState<CustomsPreviewState>({ status: 'off' });
-  // Only once the dealer turned the costs block on and picked an origin — the origin changes the
-  // import duty, so there is no honest number to show before that.
-  const active = form.availableByOrder && form.costsEnabled !== false;
+  // Only once the dealer ticked "customs is included" and an origin is set — the origin changes
+  // the import duty, so there is no honest number to show before that.
+  const active = form.availableByOrder && form.customsIncluded !== false;
   const request = active ? customsPreviewRequest(form) : null;
   const requestKey = request ? JSON.stringify(request) : null;
   const needsOrigin = active && !form.customsOrigin;

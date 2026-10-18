@@ -1,53 +1,60 @@
 import { describe, expect, it } from 'vitest';
-import { orderExtraCosts } from './orderExtraCosts';
+import { includedCardKey, includedPhraseKey, orderPriceInfo } from './orderExtraCosts';
 
-type Input = Parameters<typeof orderExtraCosts>[0];
+type Input = Parameters<typeof orderPriceInfo>[0];
 
 const base: Input = {
   availableByOrder: true,
   price: 45000,
   priceCurrency: 'AZN',
-  customsShown: true,
-  customsDutyEstimate: 7478.8,
+  customsIncluded: false,
   transportIncluded: false,
+  customsDutyEstimate: 7478.8,
 };
 
-describe('orderExtraCosts', () => {
-  it('switch on: customs on top of the price, total = price + customs', () => {
-    const costs = orderExtraCosts(base);
-    expect(costs.shown).toBe(true);
-    expect(costs.customsAzn).toBe(7478.8);
-    expect(costs.totalAzn).toBeCloseTo(52478.8);
-    expect(costs.transportIncluded).toBe(false);
+describe('orderPriceInfo', () => {
+  it('customs NOT included: estimate on top, total = price + customs', () => {
+    const info = orderPriceInfo(base);
+    expect(info.customsIncluded).toBe(false);
+    expect(info.customsAzn).toBe(7478.8);
+    expect(info.totalWithCustomsAzn).toBeCloseTo(52478.8);
   });
 
-  it('carries the "shipping included" switch', () => {
-    expect(orderExtraCosts({ ...base, transportIncluded: true }).transportIncluded).toBe(true);
+  it('customs included: no total — the price already is it', () => {
+    const info = orderPriceInfo({ ...base, customsIncluded: true });
+    expect(info.customsIncluded).toBe(true);
+    expect(info.customsAzn).toBe(7478.8);
+    expect(info.totalWithCustomsAzn).toBeNull();
   });
 
   it('converts a foreign price to AZN before adding customs', () => {
-    expect(orderExtraCosts({ ...base, price: 20000, priceCurrency: 'USD' }).totalAzn).toBeCloseTo(34000 + 7478.8);
+    expect(orderPriceInfo({ ...base, price: 20000, priceCurrency: 'USD' }).totalWithCustomsAzn).toBeCloseTo(41478.8);
   });
 
-  it('costs switch off (or legacy null): nothing on top, shipping flag ignored', () => {
-    for (const customsShown of [false, null, undefined]) {
-      const costs = orderExtraCosts({ ...base, customsShown, transportIncluded: true });
-      expect(costs.shown).toBe(false);
-      expect(costs.customsAzn).toBeNull();
-      expect(costs.transportIncluded).toBe(false);
-      expect(costs.totalAzn).toBeNull();
-    }
+  it('pending estimate: no total', () => {
+    const info = orderPriceInfo({ ...base, customsDutyEstimate: null });
+    expect(info.customsPending).toBe(true);
+    expect(info.totalWithCustomsAzn).toBeNull();
   });
 
-  it('in-stock listings never carry extra costs, whatever stale data says', () => {
-    const costs = orderExtraCosts({ ...base, availableByOrder: false, transportIncluded: true });
-    expect(costs.shown).toBe(false);
-    expect(costs.totalAzn).toBeNull();
+  it('in-stock listings carry nothing, whatever stale data says', () => {
+    const info = orderPriceInfo({ ...base, availableByOrder: false, customsIncluded: true, transportIncluded: true });
+    expect(info.byOrder).toBe(false);
+    expect(info.customsIncluded).toBe(false);
+    expect(info.transportIncluded).toBe(false);
+    expect(info.customsAzn).toBeNull();
   });
+});
 
-  it('holds back the total while the customs estimate is still missing', () => {
-    const costs = orderExtraCosts({ ...base, customsDutyEstimate: null });
-    expect(costs.customsPending).toBe(true);
-    expect(costs.totalAzn).toBeNull();
+describe('included phrases', () => {
+  it('picks the line for each combination, none when nothing is included', () => {
+    expect(includedPhraseKey(true, true)).toBe('customs.price.included.both');
+    expect(includedPhraseKey(true, false)).toBe('customs.price.included.customs');
+    expect(includedPhraseKey(false, true)).toBe('customs.price.included.transport');
+    expect(includedPhraseKey(false, false)).toBeNull();
+    expect(includedCardKey(true, true)).toBe('customs.card.included.both');
+    expect(includedCardKey(true, false)).toBe('customs.card.included.customs');
+    expect(includedCardKey(false, true)).toBe('customs.card.included.transport');
+    expect(includedCardKey(false, false)).toBeNull();
   });
 });
