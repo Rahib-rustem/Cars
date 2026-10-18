@@ -1,0 +1,45 @@
+# Agent changelog
+
+Shared, append-only log for the domain agents in this directory (`catalog-agent`, `media-agent`, `listing-agent`, `auth-agent`, `dealer-agent`, `moderation-agent`). This is the one channel agents actually have to inform each other without going through a human relay — a subagent cannot message another subagent directly, but every agent reads this file before starting work and writes to it after finishing, so information crosses domains even across separate sessions.
+
+**Every agent must:**
+1. **Read this file before starting any non-trivial task** — check for recent entries from other agents that might affect the domain you're about to touch.
+2. **Never make an undocumented change.** Before changing anything non-trivial, write a `## Planned` entry below describing what you're about to do and why. After the change lands, update it to `## Done` (or `## Reverted` / `## Blocked` if it didn't go as planned) with what actually changed.
+3. **Log every change you make**, not only ones you think cross domains — you don't always know in advance what another agent depends on; a cheap log entry costs little, a missed one can waste another agent's whole session.
+4. **Name affected domains explicitly** using the agent names above, so a reader can `grep` this file for their own domain's name and find everything relevant to them.
+
+**Entry format** (newest at top):
+
+```
+## 2026-10-16 — <agent-name> — <short title>
+Status: Planned | Done | Reverted | Blocked
+Affects: <this agent>, <other agent(s) if any, or "none known">
+What: <one or two sentences — the actual change, not just the task name>
+Why: <the reason, so a reader can judge whether it's still relevant later>
+Files: <key files touched, not an exhaustive diff>
+```
+
+Keep entries terse — this is a coordination log, not a design doc. Link to a real commit/PR/branch when one exists rather than re-explaining the change in prose.
+
+---
+
+## 2026-10-16 — catalog-agent — self-healing stall recovery in catalog-safe-refetch.py
+Status: Done
+Affects: catalog-agent
+What: `scripts/catalog-safe-refetch.py`'s `fetch_one()` now runs each make's fetch under a watchdog (`_run_watched`) that streams output live and kills+retries (up to 3x) a make whose fetch goes 10 minutes without a new output line, before moving on and logging it as failed. Previously this required a human to notice (via `ps`/`lsof`) and manually kill+resume.
+Why: the known turbo.az tarpit hang (see FLOW-HEALTH.md) hit 3 different makes in one gap-fill run (Isuzu, Chrysler, MG) — the last one went unnoticed for 2h43m because an unrelated long conversation elsewhere in the same session delayed the scheduled check-in. Manual monitoring alone proved unreliable; the fix makes the common case self-recovering instead.
+Files: `scripts/catalog-safe-refetch.py`, `.claude/skills/catalog-gap-fill/SKILL.md` (updated to describe the new behavior)
+
+## 2026-10-16 — media-agent — mobile guest-upload + video-trim parity with web
+Status: Done (backend + Flutter implementation + tests; real-device verification still pending)
+Affects: media-agent, listing-agent
+What: `feature/mobile-media-parity` branch (off `dev`). Backend: `MobileMediaController` gained a `/draft` endpoint and nullable-user branching mirroring web's `MediaPresignController` (anonymous draftId-scoped presign/confirm, `discard` stays authenticated-only); `SecurityConfig` permits `/api/mobile/v1/media/{draft,presign,confirm}` anonymously. Flutter: removed `ListingMediaCoordinator`'s `isAnonymous` simulated-upload branch — every pick now calls the real `upload()`; a picked video always surfaces as `trimCandidate` first (new `ListingVideoTrimScreen`, pushed from `ListingFormScreen`) instead of uploading straight away, with the same "confirmed full range skips trim params" safety guard web uses; `ApiListingMediaUploader` mints/caches an anonymous draftId and threads it + `trimStartSeconds`/`trimEndSeconds` into presign/confirm; `ImagePickerListingMediaPicker` probes real video duration via `video_player` and no longer hard-caps camera recording at 90s (now capped at the 600s raw-eligible ceiling, same as web's upload). `listing_form_screen.dart`'s `mediaReady` gate simplified to `media.readyForSubmit` for both auth states (previously anonymous only required local image count, now meaningless since uploads are real either way).
+Why: user explicitly asked for mobile to get exactly what was built for web earlier this session (guest-upload + video-trim), on a new branch without disturbing in-flight catalog work.
+Files: `backend/.../media/MobileMediaController.java`, `backend/.../config/SecurityConfig.java`, `apps/mobile/lib/src/features/listings/{domain/listing_media_asset.dart, data/{api_listing_media_uploader.dart, image_picker_listing_media_picker.dart, private_listing_media_file_store.dart}, presentation/{listing_media_coordinator.dart, listing_media_controller.dart, listing_providers.dart, listing_form_screen.dart, widgets/{listing_media_section.dart, listing_video_trim_screen.dart (new)}}}`, ARB files (`az`/`en`/`ru`) + regenerated `app_localizations*.dart`, plus matching test files under `apps/mobile/test/features/listings/`.
+
+## 2026-10-16 — catalog-agent — agent created, no changes yet
+Status: Done
+Affects: catalog-agent
+What: Initial agent definition written (`.claude/agents/catalog-agent.md`), covering the vehicle-catalog domain's full file inventory, DB schema, and cross-domain notes.
+Why: User requested per-domain specialized agents for this project.
+Files: `.claude/agents/catalog-agent.md`
