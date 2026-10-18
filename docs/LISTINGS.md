@@ -21,6 +21,8 @@
 | **Bump** | `bumpedAt` (nullable) — uyğunluq `max(createdAt, bumpedAt) + 24saat` ilə hesablanır |
 | Nişanlar | `isOfficial`, `hasShowroom`, `vinVerified`, `availableByOrder`, `creditAvailable`, `creditRate`, `barterPossible` — **`hasShowroom` (Salon) və `availableByOrder` (Sifarişlə) qarşılıqlı-istisnadır, bax aşağı** |
 | Tarixçə | `hasHit`, `painted`, `forParts` |
+| **Gömrük təxmini** (2026-10-18) | `customsDutyEstimate`, `customsDutyBreakdown` (jsonb), `customsDutyUsdCourse`, `customsDutyCalculatedAt` — **yalnız sifarişlə elanlarda, yalnız serverdə hesablanır** (client-dən qəbul olunmur), redaktədə silinib yenidən hesablanır. Bax [`CUSTOMS.md`](./CUSTOMS.md) |
+| **Sifarişlə əlavə xərcləri** (2026-10-18, V98) | **Əvvəl:** `customsIncluded` ("nəqliyyat və gömrük daxildir?" bəli/xeyr, sifarişlədə məcburi). **Sonra:** `customsShown` (sifarişlədə həmişə `true` — gömrük təxmini hər zaman qiymətin üstündə göstərilir, V99), `customsOrigin` (V101, OTHER/FREE_TRADE), `transportIncluded` (V102 — "nəqliyyat (karqo) qiymətə daxildir" switch-i; `transportCost`/`transportCostCurrency` yalnız köhnə mobil klientlər üçün qalır, web göndərmir). `customsIncluded` yalnız köhnə klientlər üçün qalır. Sifarişlə yalnız gömrük sahələri (il/yanacaq/mühərrik/qiymət) dolu olanda seçilə bilir. Bax [`CUSTOMS.md`](./CUSTOMS.md) |
 | **Qiymət intellekti** | `priceBadge`, `estimatedFairPrice`, `priceBadgeUpdatedAt` — **"gecə hesablanır" şərhi var, AMMA heç bir scheduled job onları çağırmır (bax §9) — hazırda ölü sütunlardır** |
 | SEO/moderasiya | `slug` (unikal), `rejectionReason` |
 | **Moderasiya audit** | `moderationDecision`, `moderationProvider`, `moderationConfidence`, `moderationCheckedAt`, `moderationRawJson` (jsonb) |

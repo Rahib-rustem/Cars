@@ -2277,6 +2277,13 @@
           "customsIncluded" : {
             "type" : "boolean"
           },
+          "customsOrigin" : {
+            "type" : "string",
+            "enum" : [ "OTHER", "FREE_TRADE" ]
+          },
+          "customsShown" : {
+            "type" : "boolean"
+          },
           "description" : {
             "maxLength" : 4000,
             "minLength" : 0,
@@ -2383,6 +2390,20 @@
             "type" : "string",
             "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
           },
+          "transportCost" : {
+            "maximum" : 10000000,
+            "exclusiveMaximum" : false,
+            "minimum" : 0.01,
+            "exclusiveMinimum" : false,
+            "type" : "number"
+          },
+          "transportCostCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "transportIncluded" : {
+            "type" : "boolean"
+          },
           "videoUrl" : {
             "type" : "string"
           },
@@ -2467,7 +2488,27 @@
           "creditRate" : {
             "type" : "number"
           },
+          "customsDutyBreakdown" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DutyLineItem"
+            }
+          },
+          "customsDutyCalculatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customsDutyEstimate" : {
+            "type" : "number"
+          },
           "customsIncluded" : {
+            "type" : "boolean"
+          },
+          "customsOrigin" : {
+            "type" : "string",
+            "enum" : [ "OTHER", "FREE_TRADE" ]
+          },
+          "customsShown" : {
             "type" : "boolean"
           },
           "dealerAddress" : {
@@ -2648,6 +2689,16 @@
             "type" : "string",
             "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
           },
+          "transportCost" : {
+            "type" : "number"
+          },
+          "transportCostCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "transportIncluded" : {
+            "type" : "boolean"
+          },
           "viewCount" : {
             "type" : "integer",
             "format" : "int32"
@@ -2661,6 +2712,20 @@
           "year" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "DutyLineItem" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "number"
           }
         }
       },

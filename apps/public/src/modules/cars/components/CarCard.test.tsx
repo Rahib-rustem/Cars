@@ -63,6 +63,9 @@ function makeCar(overrides: Partial<Car> = {}): Car {
     vinVerified: false,
     availableByOrder: false,
     customsIncluded: null,
+    customsDutyEstimate: null,
+    customsDutyBreakdown: null,
+    customsDutyCalculatedAt: null,
     creditAvailable: false,
     creditRate: null,
     barterPossible: false,
@@ -182,6 +185,38 @@ describe('CarCard identity chips and place line', () => {
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
     expect(text).toContain('≈ 80.800 ₼');
+  });
+});
+
+describe('CarCard extra-cost icons', () => {
+  it('shows a customs icon whose hover text carries the amount', () => {
+    renderCard(makeCar({ availableByOrder: true, customsShown: true, customsDutyEstimate: 10466.8 }));
+    const trigger = screen.getByRole('button', { name: /təxmini gömrük/ });
+    expect(trigger.className).toContain('text-amber-700');
+    expect((trigger.getAttribute('aria-label') ?? '').replace(/\u00A0/g, ' ')).toContain('10 466,80 AZN');
+    expect(screen.queryByRole('button', { name: az['customs.card.transportHint'] })).not.toBeInTheDocument();
+  });
+
+  it('adds a truck icon when shipping (cargo) is included in the price', () => {
+    renderCard(makeCar({ availableByOrder: true, customsShown: true, customsDutyEstimate: 5000, transportIncluded: true }));
+    expect(screen.getByRole('button', { name: /təxmini gömrük/ })).toBeInTheDocument();
+    const truck = screen.getByRole('button', { name: az['customs.card.transportHint'] });
+    expect(truck.className).toContain('text-emerald-700');
+  });
+
+  it('no customs icon while the estimate is still being computed', () => {
+    renderCard(makeCar({ availableByOrder: true, customsShown: true, customsDutyEstimate: null }));
+    expect(screen.queryByRole('button', { name: /təxmini gömrük/ })).not.toBeInTheDocument();
+  });
+
+  it('no icons when the dealer left the costs switch off', () => {
+    renderCard(makeCar({ availableByOrder: true, customsShown: false, customsDutyEstimate: 5000, transportIncluded: true }));
+    expect(screen.queryByRole('button', { name: /gömrük|nəqliyyat/i })).not.toBeInTheDocument();
+  });
+
+  it('never shows cost icons on an in-stock listing, even with stale data', () => {
+    renderCard(makeCar({ availableByOrder: false, customsShown: true, customsDutyEstimate: 5000, transportIncluded: true }));
+    expect(screen.queryByRole('button', { name: /gömrük|nəqliyyat/i })).not.toBeInTheDocument();
   });
 });
 

@@ -86,9 +86,46 @@ export type NotificationCategory =
   | 'MODERATION'
   | 'LISTING_SUBMITTED'
   | 'BUSINESS_APPROVED'
-  | 'BUSINESS_REJECTED';
+  | 'BUSINESS_REJECTED'
+  | 'CUSTOMS_RATE_CHANGE';
 
 export type MediaType = 'IMAGE' | 'VIDEO';
+
+/** One row of the government customs calculator's breakdown, e.g. { code: '32', name: 'ƏDV', value: 6233.4 } (AZN). */
+export interface CustomsDutyLineItem {
+  code: string;
+  /** Azerbaijani label as returned by the government; translate via `customs.line.<code>` where available. */
+  name: string;
+  value: number;
+}
+
+/** Response of POST /customs/preview and /customs/calculate. All money in AZN. */
+export interface CustomsDutyEstimate {
+  totalAzn: number;
+  /** Customs value the duties are based on (price converted to AZN by the government). */
+  customsValueAzn: number;
+  usdCourse: number;
+  lineItems: CustomsDutyLineItem[];
+  calculatedAt: string;
+  /** True when the manufacture date was approximated from the model year — show as an estimate. */
+  approximateYear: boolean;
+}
+
+/** Body of POST /customs/preview and /customs/calculate. engineSize in cc (optional only for ELECTRIC). */
+export interface CustomsDutyRequest {
+  fuelType: FuelType;
+  engineSize?: number | null;
+  year: number;
+  price: number;
+  priceCurrency?: PriceCurrency;
+  /**
+   * Made in and shipped from: OTHER (default — import duty applies) or FREE_TRADE (a CIS
+   * free-trade country: Russia, Georgia, Ukraine, Kazakhstan, … — import duty is 0).
+   */
+  origin?: CustomsOrigin | null;
+}
+
+export type CustomsOrigin = 'OTHER' | 'FREE_TRADE';
 
 // ─────────────────────────────────────────────
 // API Pagination
@@ -228,8 +265,25 @@ export interface Car {
   hasShowroom: boolean;
   vinVerified: boolean;
   availableByOrder: boolean;
-  /** True when a by-order price includes transport and customs; false when extra. Null if not by-order. */
+  /** Legacy by-order answer "price includes transport and customs" — display uses the fields below. */
   customsIncluded: boolean | null;
+  /** By-order: the dealer chose to show customs (+ optional shipping) on top of the price. */
+  customsShown?: boolean | null;
+  /** By-order: made in / shipped from — what the customs estimate is computed for. Null on legacy rows (= OTHER). */
+  customsOrigin?: CustomsOrigin | null;
+  /** By-order: shipping (cargo) cost is included in the price. */
+  transportIncluded?: boolean | null;
+  /** Legacy (older mobile builds): shipping amount on top of the price; the web shows the switch above instead. */
+  transportCost?: number | null;
+  transportCostCurrency?: PriceCurrency | null;
+  /**
+   * Estimated Azerbaijan import duty (AZN) from the State Customs Committee calculator,
+   * computed server-side for by-order listings. Null when not by-order or not yet computed
+   * (e.g. the government API was down at save time — retried hourly).
+   */
+  customsDutyEstimate: number | null;
+  customsDutyBreakdown: CustomsDutyLineItem[] | null;
+  customsDutyCalculatedAt: string | null;
   creditAvailable: boolean;
   creditRate: number | null;
   barterPossible: boolean;
@@ -303,8 +357,18 @@ export interface CreateCarRequest {
   hasShowroom?: boolean;
   vinVerified?: boolean;
   availableByOrder?: boolean;
-  /** Required when availableByOrder is true. Cleared for in-stock listings. */
+  /** Legacy by-order answer (older clients). Web sends customsShown instead. */
   customsIncluded?: boolean | null;
+  /** By-order: "add customs and shipping costs to the price?" switch. */
+  customsShown?: boolean | null;
+  /** By-order with customsShown: made in / shipped from (required in the web form). */
+  customsOrigin?: CustomsOrigin | null;
+  /** By-order with customsShown: shipping (cargo) cost is included in the price. */
+  transportIncluded?: boolean | null;
+  /** Legacy (older mobile builds): shipping amount on top of the price. The web never sends it. */
+  transportCost?: number | null;
+  /** Defaults to priceCurrency on the server. */
+  transportCostCurrency?: PriceCurrency | null;
   creditAvailable?: boolean;
   creditRate?: number;
   barterPossible?: boolean;

@@ -224,7 +224,9 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
       setFieldErrors(allErrors);
       setValidationAttempt((n) => n + 1);
       const contactError = allErrors.some((e) => e.startsWith('contact'));
-      const priceError = allErrors.some((e) => e === 'price' || e === 'mileage' || e === 'location');
+      const priceError = allErrors.some(
+        (e) => e === 'price' || e === 'mileage' || e === 'location' || e === 'orderSpecs' || e === 'customsOrigin',
+      );
       window.requestAnimationFrame(() => {
         window.setTimeout(() => {
           const targetId = contactError

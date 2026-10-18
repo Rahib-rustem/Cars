@@ -86,8 +86,10 @@ public class SecurityConfig {
                     // Low-stakes fire-and-forget view counter — anonymous visitors may not
                     // have a CSRF cookie yet on a cold first visit; not worth the fragility.
                     // Telegram/WhatsApp call their webhooks directly — no session/CSRF cookie at all.
+                    // The public customs calculator is a stateless read (nothing is written for the
+                    // caller) and is usually a cold visitor's first API call, before any cookie.
                     .ignoringRequestMatchers("/ws/**", "/api/cars/*/view", "/api/telegram/webhook",
-                            "/api/whatsapp/webhook", "/api/mobile/**")
+                            "/api/whatsapp/webhook", "/api/mobile/**", "/api/customs/calculate")
             )
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -175,6 +177,9 @@ public class SecurityConfig {
                 auth.requestMatchers(HttpMethod.GET, "/api/seo/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/search/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/content/**").permitAll();
+                // Anonymous calculator page; per-IP throttled in CustomsDutyController.
+                auth.requestMatchers(HttpMethod.POST, "/api/customs/calculate").permitAll();
+                auth.requestMatchers(HttpMethod.POST, "/api/customs/preview").hasAnyRole("DEALER", "ADMIN");
                 auth.requestMatchers(HttpMethod.GET, "/media/files/**").permitAll();
                 auth.requestMatchers(HttpMethod.HEAD, "/media/files/**").permitAll();
                 auth.requestMatchers("/api/dashboard/**").hasRole("DEALER");

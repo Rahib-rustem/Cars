@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { AvtolineLogo } from '@cars/ui/brand';
-import { PATH_DEALERS_HELP, withLocale } from '@cars/shared/seo';
+import { PATH_CUSTOMS_CALCULATOR, PATH_DEALERS_HELP, withLocale } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 
@@ -19,6 +19,7 @@ interface FooterLink {
     | 'footer.resources'
     | 'footer.blog'
     | 'footer.dealersHelp'
+    | 'footer.customsCalculator'
     | 'footer.autoServices'
     | 'footer.businessApply';
 }
@@ -42,6 +43,7 @@ const FOOTER_GROUPS: {
       { href: '/komek/tez-tez-verilen-suallar', labelKey: 'footer.faq' },
       { href: '/komek/alici-tehlukesizliyi', labelKey: 'footer.safety' },
       { href: '/sehifeler/qaydalar', labelKey: 'footer.postingRules' },
+      { href: PATH_CUSTOMS_CALCULATOR, labelKey: 'footer.customsCalculator' },
     ],
   },
   {

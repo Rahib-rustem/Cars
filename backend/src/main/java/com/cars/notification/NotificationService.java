@@ -238,6 +238,42 @@ public class NotificationService {
         }
     }
 
+    /**
+     * The daily customs benchmark run produced different figures than last time — the State
+     * Customs Committee changed its rates or brackets, so stored by-order estimates are now
+     * being recomputed. Called once per detected change (the monitor stores the new baseline).
+     */
+    public void customsRateChangeAlert(java.util.List<String> changes) {
+        String title = "Gömrük rüsumu dərəcələri dəyişdi";
+        String message = "Dövlət Gömrük Komitəsinin kalkulyatoru test ssenarilərində fərqli nəticə verdi "
+                + "(" + changes.size() + " dəyişiklik): " + String.join("; ", changes)
+                + ". Sifarişlə elanların təxmini gömrük məbləğləri yenidən hesablanır.";
+        notifyAdmins(NotificationType.WARNING, title, message, Map.of("changes", changes));
+    }
+
+    /**
+     * Every benchmark call failed (government API down, blocked us, or changed its request
+     * format) — or it came back after being down. Sent once per transition, not every run,
+     * so an outage doesn't spam admins daily.
+     */
+    public void customsApiStatusAlert(boolean down, String detail) {
+        String title = down ? "Gömrük kalkulyatoru əlçatmazdır" : "Gömrük kalkulyatoru yenidən işləyir";
+        String message = down
+                ? "Dövlət Gömrük Komitəsinin API-si heç bir test sorğusuna cavab vermədi (" + detail + "). "
+                        + "Yeni sifarişlə elanlar gömrük məbləğsiz qalacaq; API formatı dəyişibsə inteqrasiya yenilənməlidir."
+                : "Dövlət Gömrük Komitəsinin API-si yenidən cavab verir. Məbləğsiz qalan elanlar yenidən hesablanacaq.";
+        notifyAdmins(down ? NotificationType.ERROR : NotificationType.SUCCESS, title, message, Map.of("down", down));
+    }
+
+    private void notifyAdmins(NotificationType type, String title, String message, Map<String, Object> metadata) {
+        for (User admin : userRepository.findByRole(Role.ADMIN)) {
+            if (!admin.isEnabled()) {
+                continue;
+            }
+            send(admin.getId(), type, NotificationCategory.CUSTOMS_RATE_CHANGE, title, message, null, metadata);
+        }
+    }
+
     private boolean canManageAi(User admin) {
         if (adminPermissionService.isSuperAdmin(admin.getId())) {
             return true;

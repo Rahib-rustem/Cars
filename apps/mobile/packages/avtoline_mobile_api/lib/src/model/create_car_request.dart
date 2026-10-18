@@ -45,6 +45,10 @@ class CreateCarRequest {
 
     this.customsIncluded,
 
+    this.customsOrigin,
+
+    this.customsShown,
+
     this.description,
 
     this.doors,
@@ -97,6 +101,12 @@ class CreateCarRequest {
 
     required this.transmission,
 
+    this.transportCost,
+
+    this.transportCostCurrency,
+
+    this.transportIncluded,
+
     this.videoUrl,
 
     this.vin,
@@ -147,6 +157,12 @@ class CreateCarRequest {
 
   @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
   final bool? customsIncluded;
+
+  @JsonKey(name: r'customsOrigin', required: false, includeIfNull: false)
+  final CreateCarRequestCustomsOriginEnum? customsOrigin;
+
+  @JsonKey(name: r'customsShown', required: false, includeIfNull: false)
+  final bool? customsShown;
 
   @JsonKey(name: r'description', required: false, includeIfNull: false)
   final String? description;
@@ -228,6 +244,21 @@ class CreateCarRequest {
   @JsonKey(name: r'transmission', required: true, includeIfNull: false)
   final CreateCarRequestTransmissionEnum transmission;
 
+  // minimum: 0.01
+  // maximum: 10000000
+  @JsonKey(name: r'transportCost', required: false, includeIfNull: false)
+  final num? transportCost;
+
+  @JsonKey(
+    name: r'transportCostCurrency',
+    required: false,
+    includeIfNull: false,
+  )
+  final CreateCarRequestTransportCostCurrencyEnum? transportCostCurrency;
+
+  @JsonKey(name: r'transportIncluded', required: false, includeIfNull: false)
+  final bool? transportIncluded;
+
   @JsonKey(name: r'videoUrl', required: false, includeIfNull: false)
   final String? videoUrl;
 
@@ -259,6 +290,8 @@ class CreateCarRequest {
           other.creditAvailable == creditAvailable &&
           other.creditRate == creditRate &&
           other.customsIncluded == customsIncluded &&
+          other.customsOrigin == customsOrigin &&
+          other.customsShown == customsShown &&
           other.description == description &&
           other.doors == doors &&
           other.drivetrain == drivetrain &&
@@ -285,6 +318,9 @@ class CreateCarRequest {
           other.priceCurrency == priceCurrency &&
           other.seats == seats &&
           other.transmission == transmission &&
+          other.transportCost == transportCost &&
+          other.transportCostCurrency == transportCostCurrency &&
+          other.transportIncluded == transportIncluded &&
           other.videoUrl == videoUrl &&
           other.vin == vin &&
           other.vinVerified == vinVerified &&
@@ -305,6 +341,8 @@ class CreateCarRequest {
       creditAvailable.hashCode +
       creditRate.hashCode +
       customsIncluded.hashCode +
+      customsOrigin.hashCode +
+      customsShown.hashCode +
       description.hashCode +
       doors.hashCode +
       drivetrain.hashCode +
@@ -331,6 +369,9 @@ class CreateCarRequest {
       priceCurrency.hashCode +
       seats.hashCode +
       transmission.hashCode +
+      transportCost.hashCode +
+      transportCostCurrency.hashCode +
+      transportIncluded.hashCode +
       videoUrl.hashCode +
       vin.hashCode +
       vinVerified.hashCode +
@@ -356,6 +397,20 @@ enum CreateCarRequestConditionEnum {
   CERTIFIED_PRE_OWNED(r'CERTIFIED_PRE_OWNED');
 
   const CreateCarRequestConditionEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
+enum CreateCarRequestCustomsOriginEnum {
+  @JsonValue(r'OTHER')
+  OTHER(r'OTHER'),
+  @JsonValue(r'FREE_TRADE')
+  FREE_TRADE(r'FREE_TRADE');
+
+  const CreateCarRequestCustomsOriginEnum(this.value);
 
   final String value;
 
@@ -428,6 +483,22 @@ enum CreateCarRequestTransmissionEnum {
   CVT(r'CVT');
 
   const CreateCarRequestTransmissionEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
+enum CreateCarRequestTransportCostCurrencyEnum {
+  @JsonValue(r'AZN')
+  AZN(r'AZN'),
+  @JsonValue(r'USD')
+  USD(r'USD'),
+  @JsonValue(r'EUR')
+  EUR(r'EUR');
+
+  const CreateCarRequestTransportCostCurrencyEnum(this.value);
 
   final String value;
 

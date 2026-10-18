@@ -21,7 +21,8 @@ import { PriceCurrencyField } from './PriceCurrencyField';
 import { MileageUnitField } from './MileageUnitField';
 import { VehicleConditionFields } from './VehicleConditionFields';
 import { ListingContactFields } from './ListingContactFields';
-import { ListingCustomsField } from './ListingCustomsField';
+import { ListingOrderCostsField } from './ListingOrderCostsField';
+import { useMissingOrderFieldsText, useOrderLockReason } from './useOrderLockReason';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { apiClient } from '@/shared/libs/api';
 import { formatPrice } from '@cars/shared';
@@ -52,6 +53,8 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
   const { t } = useI18n();
   const { user } = useAuth();
   const orderListingEligible = useOrderListingEligible();
+  const orderLockReason = useOrderLockReason(form);
+  const missingOrderFields = useMissingOrderFieldsText(form);
   const loadCities = useLoadCities();
   const [priceAssessment, setPriceAssessment] = useState<PriceAssessment | null>(null);
   const { profile, loading: profileLoading } = useVehicleCascadeProfile(form);
@@ -69,7 +72,7 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
 
   useEffect(() => {
     if (!orderListingEligible && form.availableByOrder) {
-      onChange({ availableByOrder: false, customsIncluded: null });
+      onChange({ availableByOrder: false });
     }
   }, [orderListingEligible, form.availableByOrder, onChange]);
 
@@ -252,21 +255,19 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
           onChange({
             ...rest,
             vinVerified: false,
-            ...(patch.availableByOrder === false ? { customsIncluded: null } : {}),
           });
         }}
         getLabel={(key) => badgeLabel(key, t)}
         hiddenKeys={
           orderListingEligible ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
         }
+        lockedKeys={orderLockReason ? { availableByOrder: orderLockReason } : undefined}
       />
 
-      <ListingCustomsField
-        availableByOrder={form.availableByOrder}
-        value={form.customsIncluded}
-        error={errors.includes('customs') ? t('listing.validation.customs') : undefined}
-        onChange={(customsIncluded) => onChange({ customsIncluded })}
-      />
+      {form.availableByOrder && errors.includes('orderSpecs') && missingOrderFields ? (
+        <p className="text-xs text-red-600">{t('listing.validation.orderSpecs', { fields: missingOrderFields })}</p>
+      ) : null}
+      <ListingOrderCostsField form={form} errors={errors} onChange={onChange} />
 
       <ListingContactFields
         form={form}

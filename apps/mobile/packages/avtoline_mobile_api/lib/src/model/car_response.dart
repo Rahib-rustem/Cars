@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:avtoline_mobile_api/src/model/duty_line_item.dart';
 import 'package:avtoline_mobile_api/src/model/media_item.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -47,7 +48,17 @@ class CarResponse {
 
     this.creditRate,
 
+    this.customsDutyBreakdown,
+
+    this.customsDutyCalculatedAt,
+
+    this.customsDutyEstimate,
+
     this.customsIncluded,
+
+    this.customsOrigin,
+
+    this.customsShown,
 
     this.dealerAddress,
 
@@ -151,6 +162,12 @@ class CarResponse {
 
     this.transmission,
 
+    this.transportCost,
+
+    this.transportCostCurrency,
+
+    this.transportIncluded,
+
     this.viewCount,
 
     this.vin,
@@ -202,8 +219,27 @@ class CarResponse {
   @JsonKey(name: r'creditRate', required: false, includeIfNull: false)
   final num? creditRate;
 
+  @JsonKey(name: r'customsDutyBreakdown', required: false, includeIfNull: false)
+  final List<DutyLineItem>? customsDutyBreakdown;
+
+  @JsonKey(
+    name: r'customsDutyCalculatedAt',
+    required: false,
+    includeIfNull: false,
+  )
+  final DateTime? customsDutyCalculatedAt;
+
+  @JsonKey(name: r'customsDutyEstimate', required: false, includeIfNull: false)
+  final num? customsDutyEstimate;
+
   @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
   final bool? customsIncluded;
+
+  @JsonKey(name: r'customsOrigin', required: false, includeIfNull: false)
+  final CarResponseCustomsOriginEnum? customsOrigin;
+
+  @JsonKey(name: r'customsShown', required: false, includeIfNull: false)
+  final bool? customsShown;
 
   @JsonKey(name: r'dealerAddress', required: false, includeIfNull: false)
   final String? dealerAddress;
@@ -366,6 +402,19 @@ class CarResponse {
   @JsonKey(name: r'transmission', required: false, includeIfNull: false)
   final CarResponseTransmissionEnum? transmission;
 
+  @JsonKey(name: r'transportCost', required: false, includeIfNull: false)
+  final num? transportCost;
+
+  @JsonKey(
+    name: r'transportCostCurrency',
+    required: false,
+    includeIfNull: false,
+  )
+  final CarResponseTransportCostCurrencyEnum? transportCostCurrency;
+
+  @JsonKey(name: r'transportIncluded', required: false, includeIfNull: false)
+  final bool? transportIncluded;
+
   @JsonKey(name: r'viewCount', required: false, includeIfNull: false)
   final int? viewCount;
 
@@ -396,7 +445,12 @@ class CarResponse {
           other.createdAt == createdAt &&
           other.creditAvailable == creditAvailable &&
           other.creditRate == creditRate &&
+          other.customsDutyBreakdown == customsDutyBreakdown &&
+          other.customsDutyCalculatedAt == customsDutyCalculatedAt &&
+          other.customsDutyEstimate == customsDutyEstimate &&
           other.customsIncluded == customsIncluded &&
+          other.customsOrigin == customsOrigin &&
+          other.customsShown == customsShown &&
           other.dealerAddress == dealerAddress &&
           other.dealerId == dealerId &&
           other.dealerLogoUrl == dealerLogoUrl &&
@@ -448,6 +502,9 @@ class CarResponse {
           other.slug == slug &&
           other.status == status &&
           other.transmission == transmission &&
+          other.transportCost == transportCost &&
+          other.transportCostCurrency == transportCostCurrency &&
+          other.transportIncluded == transportIncluded &&
           other.viewCount == viewCount &&
           other.vin == vin &&
           other.vinVerified == vinVerified &&
@@ -469,7 +526,12 @@ class CarResponse {
       createdAt.hashCode +
       creditAvailable.hashCode +
       creditRate.hashCode +
+      customsDutyBreakdown.hashCode +
+      customsDutyCalculatedAt.hashCode +
+      customsDutyEstimate.hashCode +
       customsIncluded.hashCode +
+      customsOrigin.hashCode +
+      customsShown.hashCode +
       dealerAddress.hashCode +
       dealerId.hashCode +
       dealerLogoUrl.hashCode +
@@ -521,6 +583,9 @@ class CarResponse {
       slug.hashCode +
       status.hashCode +
       transmission.hashCode +
+      transportCost.hashCode +
+      transportCostCurrency.hashCode +
+      transportIncluded.hashCode +
       viewCount.hashCode +
       vin.hashCode +
       vinVerified.hashCode +
@@ -546,6 +611,20 @@ enum CarResponseConditionEnum {
   CERTIFIED_PRE_OWNED(r'CERTIFIED_PRE_OWNED');
 
   const CarResponseConditionEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
+enum CarResponseCustomsOriginEnum {
+  @JsonValue(r'OTHER')
+  OTHER(r'OTHER'),
+  @JsonValue(r'FREE_TRADE')
+  FREE_TRADE(r'FREE_TRADE');
+
+  const CarResponseCustomsOriginEnum(this.value);
 
   final String value;
 
@@ -662,6 +741,22 @@ enum CarResponseTransmissionEnum {
   CVT(r'CVT');
 
   const CarResponseTransmissionEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
+enum CarResponseTransportCostCurrencyEnum {
+  @JsonValue(r'AZN')
+  AZN(r'AZN'),
+  @JsonValue(r'USD')
+  USD(r'USD'),
+  @JsonValue(r'EUR')
+  EUR(r'EUR');
+
+  const CarResponseTransportCostCurrencyEnum(this.value);
 
   final String value;
 

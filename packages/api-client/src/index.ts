@@ -7,6 +7,16 @@ export interface ApiClientConfig {
   onUnauthorized?: () => void;
 }
 
+declare module 'axios' {
+  interface AxiosRequestConfig {
+    /**
+     * Public, anonymous-by-design calls (e.g. the customs calculator): a 401 is surfaced to the
+     * caller as an ordinary error — no silent refresh, and never a redirect to /login.
+     */
+    skipAuthRedirect?: boolean;
+  }
+}
+
 const CSRF_COOKIE = 'XSRF-TOKEN';
 const CSRF_HEADER = 'X-XSRF-TOKEN';
 
@@ -75,7 +85,7 @@ export function createApiClient(config: ApiClientConfig): AxiosInstance {
     (res) => res,
     async (error) => {
       const original = error.config as RetryConfig | undefined;
-      if (error.response?.status !== 401 || !original) {
+      if (error.response?.status !== 401 || !original || original.skipAuthRedirect) {
         return Promise.reject(error);
       }
 

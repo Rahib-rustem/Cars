@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import type { Car } from '@cars/types';
-import { CarIcon, VideoIcon } from '@cars/ui/icons';
+import { CarIcon, CustomsIcon, TruckIcon, VideoIcon } from '@cars/ui/icons';
+import { InfoTooltip } from '@cars/ui/components';
 import {
   buildListingCardPriceRow,
   formatMileage,
@@ -16,6 +17,8 @@ import {
 } from '@cars/shared';
 import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
 import { ListingImageBadges } from '@/design-system';
+import { formatAzn } from '@/modules/customs/lib/customsFormat';
+import { orderExtraCosts } from '@/modules/customs/lib/orderExtraCosts';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -75,6 +78,9 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
       )
     : null;
   const place = car.availableByOrder ? t('badge.order') : location;
+  // By-order prices aren't comparable at a glance unless buyers know what comes on top of them —
+  // an icon per extra cost the dealer shows, explained (with the amount) on hover/tap.
+  const extraCosts = orderExtraCosts(car);
   const priceRow = buildListingCardPriceRow({
     price: car.price,
     priceCurrency: car.priceCurrency,
@@ -166,13 +172,37 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
           className="absolute right-2 top-1.5 z-10"
         />
 
-        <div className="w-fit max-w-full self-start pr-8">
+        <div className="flex w-fit max-w-full items-center gap-1 self-start pr-8">
           <ListingCardPriceRow
             foreignAmount={priceRow?.foreignAmount}
             foreignCurrency={priceRow?.foreignCurrency}
             foreignIsApprox={priceRow?.foreignIsApprox}
             primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
           />
+          {/* z-10: above the stretched card link so hover/tap reaches the icon. Portal: the
+              card's overflow-hidden would clip an in-place bubble. */}
+          {extraCosts.customsAzn != null ? (
+            <InfoTooltip
+              text={t('customs.card.customsHint', { amount: formatAzn(extraCosts.customsAzn) })}
+              icon={<CustomsIcon size={14} />}
+              triggerClassName="text-amber-700 hover:text-amber-800"
+              side="top"
+              portal
+              bubbleClassName="w-44"
+              className="relative z-10 shrink-0"
+            />
+          ) : null}
+          {extraCosts.transportIncluded ? (
+            <InfoTooltip
+              text={t('customs.card.transportHint')}
+              icon={<TruckIcon size={14} />}
+              triggerClassName="text-emerald-700 hover:text-emerald-800"
+              side="top"
+              portal
+              bubbleClassName="w-44"
+              className="relative z-10 shrink-0"
+            />
+          ) : null}
         </div>
 
         <h2

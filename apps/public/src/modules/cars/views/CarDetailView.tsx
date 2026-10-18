@@ -47,6 +47,7 @@ import { VinLookupRow } from '../components/VinLookupRow';
 import { SalonInfoCard } from '../components/SalonInfoCard';
 import { carsApi } from '../services/carsApi';
 import { getDealer } from '@/modules/dealers/views/DealerDetailView';
+import { OrderExtraCostsPanel } from '@/modules/customs/components/OrderExtraCostsPanel';
 
 
 export async function getCar(slug: string): Promise<Car | null> {
@@ -185,8 +186,11 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   // nothing on the detail page except a VIN-verified badge (every other
   // flag it's given is forced off — see that component) — vinVerified is
   // the one real signal from it worth checking here.
+  // By-order listings always state what comes on top of the price (customs / shipping) — buyers
+  // mostly don't know what an imported car's price leaves out; a sold car no longer needs it.
+  const showCustomsDuty = car.availableByOrder && !isSold;
   const hasMobileCardContent =
-    isSold || Boolean(car.vinVerified) || car.forParts || sideHighlights.length > 0;
+    isSold || Boolean(car.vinVerified) || car.forParts || sideHighlights.length > 0 || showCustomsDuty;
 
   const engineSummary = [
     car.engineSize ? `${car.engineSize / 1000} L` : null,
@@ -456,6 +460,10 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               </div>
               {isSold ? (
                 <p className="mt-1 text-sm font-semibold text-slate-700 lg:mt-1">{t('car.sold.banner')}</p>
+              ) : null}
+
+              {showCustomsDuty ? (
+                <OrderExtraCostsPanel car={car} className="lg:mt-3" />
               ) : null}
 
               <div

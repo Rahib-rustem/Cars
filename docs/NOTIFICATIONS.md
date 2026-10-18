@@ -35,6 +35,12 @@
 `ListingModerationService`), yəni `NotificationService.carApproved()` və `carRejected()`-ə email
 əlavə etsək, həm create, həm edit ssenarisini avtomatik örtür — ayrıca kod lazım deyil.
 
+**Admin: gömrük tarifləri (2026-10-18)** — yeni kateqoriya `CUSTOMS_RATE_CHANGE`, bütün aktiv
+adminlərə in-app + push: (a) DGK kalkulyatorunun gündəlik benchmark nəticələri dəyişəndə
+(`customsRateChangeAlert`), (b) DGK API tam əlçatmaz olanda və bərpa olunanda — hər keçiddə bir
+dəfə, hər gün yox (`customsApiStatusAlert`). Mətnlər digər backend bildirişləri kimi yalnız AZ-dır.
+Bax [`CUSTOMS.md`](./CUSTOMS.md) §4.
+
 **SMS bu axın üçün işlədilmir** — email-i olmayan istifadəçi yalnız in-app bildiriş alır, əlavə
 SMS xərci yoxdur. (Elan bildirişləri OTP-dən fərqli olaraq blocking/kritik deyil.)
 

@@ -35,7 +35,17 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse creditRate(num? creditRate);
 
+  CarResponse customsDutyBreakdown(List<DutyLineItem>? customsDutyBreakdown);
+
+  CarResponse customsDutyCalculatedAt(DateTime? customsDutyCalculatedAt);
+
+  CarResponse customsDutyEstimate(num? customsDutyEstimate);
+
   CarResponse customsIncluded(bool? customsIncluded);
+
+  CarResponse customsOrigin(CarResponseCustomsOriginEnum? customsOrigin);
+
+  CarResponse customsShown(bool? customsShown);
 
   CarResponse dealerAddress(String? dealerAddress);
 
@@ -139,6 +149,14 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse transmission(CarResponseTransmissionEnum? transmission);
 
+  CarResponse transportCost(num? transportCost);
+
+  CarResponse transportCostCurrency(
+    CarResponseTransportCostCurrencyEnum? transportCostCurrency,
+  );
+
+  CarResponse transportIncluded(bool? transportIncluded);
+
   CarResponse viewCount(int? viewCount);
 
   CarResponse vin(String? vin);
@@ -168,7 +186,12 @@ abstract class _$CarResponseCWProxy {
     DateTime? createdAt,
     bool? creditAvailable,
     num? creditRate,
+    List<DutyLineItem>? customsDutyBreakdown,
+    DateTime? customsDutyCalculatedAt,
+    num? customsDutyEstimate,
     bool? customsIncluded,
+    CarResponseCustomsOriginEnum? customsOrigin,
+    bool? customsShown,
     String? dealerAddress,
     int? dealerId,
     String? dealerLogoUrl,
@@ -220,6 +243,9 @@ abstract class _$CarResponseCWProxy {
     String? slug,
     CarResponseStatusEnum? status,
     CarResponseTransmissionEnum? transmission,
+    num? transportCost,
+    CarResponseTransportCostCurrencyEnum? transportCostCurrency,
+    bool? transportIncluded,
     int? viewCount,
     String? vin,
     bool? vinVerified,
@@ -284,8 +310,28 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   CarResponse creditRate(num? creditRate) => this(creditRate: creditRate);
 
   @override
+  CarResponse customsDutyBreakdown(List<DutyLineItem>? customsDutyBreakdown) =>
+      this(customsDutyBreakdown: customsDutyBreakdown);
+
+  @override
+  CarResponse customsDutyCalculatedAt(DateTime? customsDutyCalculatedAt) =>
+      this(customsDutyCalculatedAt: customsDutyCalculatedAt);
+
+  @override
+  CarResponse customsDutyEstimate(num? customsDutyEstimate) =>
+      this(customsDutyEstimate: customsDutyEstimate);
+
+  @override
   CarResponse customsIncluded(bool? customsIncluded) =>
       this(customsIncluded: customsIncluded);
+
+  @override
+  CarResponse customsOrigin(CarResponseCustomsOriginEnum? customsOrigin) =>
+      this(customsOrigin: customsOrigin);
+
+  @override
+  CarResponse customsShown(bool? customsShown) =>
+      this(customsShown: customsShown);
 
   @override
   CarResponse dealerAddress(String? dealerAddress) =>
@@ -463,6 +509,19 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
       this(transmission: transmission);
 
   @override
+  CarResponse transportCost(num? transportCost) =>
+      this(transportCost: transportCost);
+
+  @override
+  CarResponse transportCostCurrency(
+    CarResponseTransportCostCurrencyEnum? transportCostCurrency,
+  ) => this(transportCostCurrency: transportCostCurrency);
+
+  @override
+  CarResponse transportIncluded(bool? transportIncluded) =>
+      this(transportIncluded: transportIncluded);
+
+  @override
   CarResponse viewCount(int? viewCount) => this(viewCount: viewCount);
 
   @override
@@ -496,7 +555,12 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? creditAvailable = const $CopyWithPlaceholder(),
     Object? creditRate = const $CopyWithPlaceholder(),
+    Object? customsDutyBreakdown = const $CopyWithPlaceholder(),
+    Object? customsDutyCalculatedAt = const $CopyWithPlaceholder(),
+    Object? customsDutyEstimate = const $CopyWithPlaceholder(),
     Object? customsIncluded = const $CopyWithPlaceholder(),
+    Object? customsOrigin = const $CopyWithPlaceholder(),
+    Object? customsShown = const $CopyWithPlaceholder(),
     Object? dealerAddress = const $CopyWithPlaceholder(),
     Object? dealerId = const $CopyWithPlaceholder(),
     Object? dealerLogoUrl = const $CopyWithPlaceholder(),
@@ -548,6 +612,9 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? slug = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
     Object? transmission = const $CopyWithPlaceholder(),
+    Object? transportCost = const $CopyWithPlaceholder(),
+    Object? transportCostCurrency = const $CopyWithPlaceholder(),
+    Object? transportIncluded = const $CopyWithPlaceholder(),
     Object? viewCount = const $CopyWithPlaceholder(),
     Object? vin = const $CopyWithPlaceholder(),
     Object? vinVerified = const $CopyWithPlaceholder(),
@@ -610,10 +677,31 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.creditRate
           // ignore: cast_nullable_to_non_nullable
           : creditRate as num?,
+      customsDutyBreakdown: customsDutyBreakdown == const $CopyWithPlaceholder()
+          ? _value.customsDutyBreakdown
+          // ignore: cast_nullable_to_non_nullable
+          : customsDutyBreakdown as List<DutyLineItem>?,
+      customsDutyCalculatedAt:
+          customsDutyCalculatedAt == const $CopyWithPlaceholder()
+          ? _value.customsDutyCalculatedAt
+          // ignore: cast_nullable_to_non_nullable
+          : customsDutyCalculatedAt as DateTime?,
+      customsDutyEstimate: customsDutyEstimate == const $CopyWithPlaceholder()
+          ? _value.customsDutyEstimate
+          // ignore: cast_nullable_to_non_nullable
+          : customsDutyEstimate as num?,
       customsIncluded: customsIncluded == const $CopyWithPlaceholder()
           ? _value.customsIncluded
           // ignore: cast_nullable_to_non_nullable
           : customsIncluded as bool?,
+      customsOrigin: customsOrigin == const $CopyWithPlaceholder()
+          ? _value.customsOrigin
+          // ignore: cast_nullable_to_non_nullable
+          : customsOrigin as CarResponseCustomsOriginEnum?,
+      customsShown: customsShown == const $CopyWithPlaceholder()
+          ? _value.customsShown
+          // ignore: cast_nullable_to_non_nullable
+          : customsShown as bool?,
       dealerAddress: dealerAddress == const $CopyWithPlaceholder()
           ? _value.dealerAddress
           // ignore: cast_nullable_to_non_nullable
@@ -820,6 +908,19 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.transmission
           // ignore: cast_nullable_to_non_nullable
           : transmission as CarResponseTransmissionEnum?,
+      transportCost: transportCost == const $CopyWithPlaceholder()
+          ? _value.transportCost
+          // ignore: cast_nullable_to_non_nullable
+          : transportCost as num?,
+      transportCostCurrency:
+          transportCostCurrency == const $CopyWithPlaceholder()
+          ? _value.transportCostCurrency
+          // ignore: cast_nullable_to_non_nullable
+          : transportCostCurrency as CarResponseTransportCostCurrencyEnum?,
+      transportIncluded: transportIncluded == const $CopyWithPlaceholder()
+          ? _value.transportIncluded
+          // ignore: cast_nullable_to_non_nullable
+          : transportIncluded as bool?,
       viewCount: viewCount == const $CopyWithPlaceholder()
           ? _value.viewCount
           // ignore: cast_nullable_to_non_nullable
@@ -877,7 +978,26 @@ CarResponse _$CarResponseFromJson(
     ),
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
     creditRate: $checkedConvert('creditRate', (v) => v as num?),
+    customsDutyBreakdown: $checkedConvert(
+      'customsDutyBreakdown',
+      (v) => (v as List<dynamic>?)
+          ?.map((e) => DutyLineItem.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    ),
+    customsDutyCalculatedAt: $checkedConvert(
+      'customsDutyCalculatedAt',
+      (v) => v == null ? null : DateTime.parse(v as String),
+    ),
+    customsDutyEstimate: $checkedConvert(
+      'customsDutyEstimate',
+      (v) => v as num?,
+    ),
     customsIncluded: $checkedConvert('customsIncluded', (v) => v as bool?),
+    customsOrigin: $checkedConvert(
+      'customsOrigin',
+      (v) => $enumDecodeNullable(_$CarResponseCustomsOriginEnumEnumMap, v),
+    ),
+    customsShown: $checkedConvert('customsShown', (v) => v as bool?),
     dealerAddress: $checkedConvert('dealerAddress', (v) => v as String?),
     dealerId: $checkedConvert('dealerId', (v) => (v as num?)?.toInt()),
     dealerLogoUrl: $checkedConvert('dealerLogoUrl', (v) => v as String?),
@@ -967,6 +1087,13 @@ CarResponse _$CarResponseFromJson(
       'transmission',
       (v) => $enumDecodeNullable(_$CarResponseTransmissionEnumEnumMap, v),
     ),
+    transportCost: $checkedConvert('transportCost', (v) => v as num?),
+    transportCostCurrency: $checkedConvert(
+      'transportCostCurrency',
+      (v) =>
+          $enumDecodeNullable(_$CarResponseTransportCostCurrencyEnumEnumMap, v),
+    ),
+    transportIncluded: $checkedConvert('transportIncluded', (v) => v as bool?),
     viewCount: $checkedConvert('viewCount', (v) => (v as num?)?.toInt()),
     vin: $checkedConvert('vin', (v) => v as String?),
     vinVerified: $checkedConvert('vinVerified', (v) => v as bool?),
@@ -992,7 +1119,16 @@ Map<String, dynamic> _$CarResponseToJson(
   'createdAt': ?instance.createdAt?.toIso8601String(),
   'creditAvailable': ?instance.creditAvailable,
   'creditRate': ?instance.creditRate,
+  'customsDutyBreakdown': ?instance.customsDutyBreakdown
+      ?.map((e) => e.toJson())
+      .toList(),
+  'customsDutyCalculatedAt': ?instance.customsDutyCalculatedAt
+      ?.toIso8601String(),
+  'customsDutyEstimate': ?instance.customsDutyEstimate,
   'customsIncluded': ?instance.customsIncluded,
+  'customsOrigin':
+      ?_$CarResponseCustomsOriginEnumEnumMap[instance.customsOrigin],
+  'customsShown': ?instance.customsShown,
   'dealerAddress': ?instance.dealerAddress,
   'dealerId': ?instance.dealerId,
   'dealerLogoUrl': ?instance.dealerLogoUrl,
@@ -1045,6 +1181,11 @@ Map<String, dynamic> _$CarResponseToJson(
   'slug': ?instance.slug,
   'status': ?_$CarResponseStatusEnumEnumMap[instance.status],
   'transmission': ?_$CarResponseTransmissionEnumEnumMap[instance.transmission],
+  'transportCost': ?instance.transportCost,
+  'transportCostCurrency':
+      ?_$CarResponseTransportCostCurrencyEnumEnumMap[instance
+          .transportCostCurrency],
+  'transportIncluded': ?instance.transportIncluded,
   'viewCount': ?instance.viewCount,
   'vin': ?instance.vin,
   'vinVerified': ?instance.vinVerified,
@@ -1055,6 +1196,11 @@ const _$CarResponseConditionEnumEnumMap = {
   CarResponseConditionEnum.NEW: 'NEW',
   CarResponseConditionEnum.USED: 'USED',
   CarResponseConditionEnum.CERTIFIED_PRE_OWNED: 'CERTIFIED_PRE_OWNED',
+};
+
+const _$CarResponseCustomsOriginEnumEnumMap = {
+  CarResponseCustomsOriginEnum.OTHER: 'OTHER',
+  CarResponseCustomsOriginEnum.FREE_TRADE: 'FREE_TRADE',
 };
 
 const _$CarResponseFuelTypeEnumEnumMap = {
@@ -1101,4 +1247,10 @@ const _$CarResponseTransmissionEnumEnumMap = {
   CarResponseTransmissionEnum.AUTOMATIC: 'AUTOMATIC',
   CarResponseTransmissionEnum.SEMI_AUTOMATIC: 'SEMI_AUTOMATIC',
   CarResponseTransmissionEnum.CVT: 'CVT',
+};
+
+const _$CarResponseTransportCostCurrencyEnumEnumMap = {
+  CarResponseTransportCostCurrencyEnum.AZN: 'AZN',
+  CarResponseTransportCostCurrencyEnum.USD: 'USD',
+  CarResponseTransportCostCurrencyEnum.EUR: 'EUR',
 };

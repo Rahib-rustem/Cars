@@ -77,8 +77,33 @@ void main() {
       // TODO
     });
 
+    // List<DutyLineItem> customsDutyBreakdown
+    test('to test the property `customsDutyBreakdown`', () async {
+      // TODO
+    });
+
+    // DateTime customsDutyCalculatedAt
+    test('to test the property `customsDutyCalculatedAt`', () async {
+      // TODO
+    });
+
+    // num customsDutyEstimate
+    test('to test the property `customsDutyEstimate`', () async {
+      // TODO
+    });
+
     // bool customsIncluded
     test('to test the property `customsIncluded`', () async {
+      // TODO
+    });
+
+    // String customsOrigin
+    test('to test the property `customsOrigin`', () async {
+      // TODO
+    });
+
+    // bool customsShown
+    test('to test the property `customsShown`', () async {
       // TODO
     });
 
@@ -334,6 +359,21 @@ void main() {
 
     // String transmission
     test('to test the property `transmission`', () async {
+      // TODO
+    });
+
+    // num transportCost
+    test('to test the property `transportCost`', () async {
+      // TODO
+    });
+
+    // String transportCostCurrency
+    test('to test the property `transportCostCurrency`', () async {
+      // TODO
+    });
+
+    // bool transportIncluded
+    test('to test the property `transportIncluded`', () async {
       // TODO
     });
 

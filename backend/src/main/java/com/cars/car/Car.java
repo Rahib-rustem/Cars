@@ -132,8 +132,38 @@ public class Car {
     private Boolean hasShowroom      = false;
     private Boolean vinVerified      = false;
     private Boolean availableByOrder = false;
-    /** True when a by-order price includes customs; false when the buyer pays extra. Null if not by-order or unknown. */
+    /**
+     * Legacy (pre-V98) by-order answer "price includes transport and customs". Still stored for
+     * older mobile builds; the display is driven by {@link #customsShown} / {@link #transportCost}.
+     */
     private Boolean customsIncluded;
+    /** By-order: the dealer chose to show customs (and optional shipping) on top of the price. */
+    private Boolean customsShown;
+    /** By-order: made in / shipped from (government commerceType); null = legacy row → OTHER. */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 16)
+    private com.cars.customs.CustomsOrigin customsOrigin;
+    /** By-order: shipping (cargo) cost is already in the price — the costs block's switch. */
+    private Boolean transportIncluded;
+    /** Legacy (older mobile builds): shipping amount on top of the price; the web no longer sends it. */
+    @Column(precision = 12, scale = 2)
+    private BigDecimal transportCost;
+    @Enumerated(EnumType.STRING)
+    @Column(length = 3)
+    private PriceCurrency transportCostCurrency;
+    /**
+     * Server-computed snapshot of the State Customs Committee calculator for by-order listings
+     * (see CarService#applyCustomsDutyEstimate) — never accepted from client input. AZN.
+     * Null when not by-order, or when the government API was unavailable at save time.
+     */
+    private BigDecimal customsDutyEstimate;
+    /** Line-by-line breakdown ([{code,name,value}], AZN) returned alongside the estimate. */
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
+    @Column(name = "customs_duty_breakdown", columnDefinition = "jsonb")
+    private com.fasterxml.jackson.databind.JsonNode customsDutyBreakdown;
+    /** AZN-per-USD rate the government applied for this estimate. */
+    private BigDecimal customsDutyUsdCourse;
+    private LocalDateTime customsDutyCalculatedAt;
     private Boolean creditAvailable  = false;
     private BigDecimal creditRate;
     private Boolean barterPossible   = false;

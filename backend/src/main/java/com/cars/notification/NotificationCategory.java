@@ -18,5 +18,7 @@ public enum NotificationCategory {
     /** Buyer/dealer: business (Avtosalon) application approved */
     BUSINESS_APPROVED,
     /** Buyer/dealer: business application rejected */
-    BUSINESS_REJECTED
+    BUSINESS_REJECTED,
+    /** Admin: government customs calculator rates changed, or its API went down / recovered */
+    CUSTOMS_RATE_CHANGE
 }
