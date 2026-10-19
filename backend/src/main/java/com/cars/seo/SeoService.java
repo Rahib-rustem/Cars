@@ -43,7 +43,7 @@ public class SeoService {
         List<SitemapEntryDto> cars = rows.stream()
                 .map(row -> SitemapEntryDto.builder()
                         .path("/elanlar/" + row[0])
-                        .lastModified((LocalDateTime) row[1])
+                        .lastModified(asLocalDateTime(row[1]))
                         .imageUrl(row[2] != null ? row[2].toString() : null)
                         .build())
                 .toList();
@@ -94,6 +94,31 @@ public class SeoService {
                 .toList();
     }
 
+    /**
+     * Timestamp columns come back as LocalDateTime from JPQL but as java.sql.Timestamp from native
+     * queries — and as Timestamp once wrapped in an expression like COALESCE(updated_at, created_at).
+     * A blind (LocalDateTime) cast made /api/seo/sitemap throw for every request since 2026-07-25,
+     * silently emptying the listings and hub sitemaps (found 2026-10-19).
+     */
+    static LocalDateTime asLocalDateTime(Object value) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof LocalDateTime ldt) {
+            return ldt;
+        }
+        if (value instanceof java.sql.Timestamp ts) {
+            return ts.toLocalDateTime();
+        }
+        if (value instanceof java.time.OffsetDateTime odt) {
+            return odt.toLocalDateTime();
+        }
+        if (value instanceof java.time.Instant instant) {
+            return LocalDateTime.ofInstant(instant, java.time.ZoneOffset.UTC);
+        }
+        throw new IllegalArgumentException("Unsupported timestamp type: " + value.getClass().getName());
+    }
+
     /** Loose match between free-text listing makes ("LADA") and catalog names ("LADA (VAZ)"). */
     static String normalizeMakeKey(String name) {
         if (name == null) {
@@ -141,7 +166,7 @@ public class SeoService {
         for (Object[] row : carRepository.findModelLandingStatsByMake(makeName, CarStatus.ACTIVE)) {
             String modelName = (String) row[0];
             long count = (Long) row[1];
-            LocalDateTime updated = (LocalDateTime) row[2];
+            LocalDateTime updated = asLocalDateTime(row[2]);
             String modelSlug = slugService.toSlug(modelName);
             if (isReservedHubSlug(modelSlug) || count < 1) continue;
             models.add(SeoLandingEntry.model(
@@ -172,7 +197,7 @@ public class SeoService {
         for (Object[] row : carRepository.findYearLandingStatsByMakeAndModel(makeName, modelName, CarStatus.ACTIVE)) {
             Integer year = (Integer) row[0];
             long count = (Long) row[1];
-            LocalDateTime updated = (LocalDateTime) row[2];
+            LocalDateTime updated = asLocalDateTime(row[2]);
             if (count < 1) continue;
             years.add(SeoLandingEntry.year(
                     makeName, makeSlug, modelName, modelSlug, year,
@@ -260,7 +285,7 @@ public class SeoService {
             String modelName = (String) row[0];
             if (!modelSlug.equals(slugService.toSlug(modelName))) continue;
             long count = (Long) row[1];
-            LocalDateTime updated = (LocalDateTime) row[2];
+            LocalDateTime updated = asLocalDateTime(row[2]);
             if (count < 1) return Optional.empty();
             return Optional.of(SeoLandingEntry.cityModel(
                     cityName, citySlug, makeName, makeSlug, modelName, modelSlug,
@@ -288,7 +313,7 @@ public class SeoService {
         for (Object[] row : carRepository.findMakeLandingStats(CarStatus.ACTIVE)) {
             String name = (String) row[0];
             long count = (Long) row[1];
-            LocalDateTime updated = (LocalDateTime) row[2];
+            LocalDateTime updated = asLocalDateTime(row[2]);
             String slug = slugService.toSlug(name);
             if (isReservedHubSlug(slug) || count < 1) continue;
             makes.add(SeoLandingEntry.make(name, slug, "/elanlar/marka/" + slug, count, updated));
@@ -299,7 +324,7 @@ public class SeoService {
             String makeName = (String) row[0];
             String modelName = (String) row[1];
             long count = (Long) row[2];
-            LocalDateTime updated = (LocalDateTime) row[3];
+            LocalDateTime updated = asLocalDateTime(row[3]);
             String makeSlug = slugService.toSlug(makeName);
             String modelSlug = slugService.toSlug(modelName);
             if (isReservedHubSlug(makeSlug) || isReservedHubSlug(modelSlug) || count < 1) continue;
@@ -314,7 +339,7 @@ public class SeoService {
         for (Object[] row : carRepository.findCityLandingStats(CarStatus.ACTIVE)) {
             String name = (String) row[0];
             long count = (Long) row[1];
-            LocalDateTime updated = (LocalDateTime) row[2];
+            LocalDateTime updated = asLocalDateTime(row[2]);
             String slug = slugService.toSlug(name);
             if (isReservedHubSlug(slug) || count < 1) continue;
             cities.add(SeoLandingEntry.city(name, slug, "/elanlar/sheher/" + slug, count, updated));
@@ -326,7 +351,7 @@ public class SeoService {
             String modelName = (String) row[1];
             Integer year = (Integer) row[2];
             long count = (Long) row[3];
-            LocalDateTime updated = (LocalDateTime) row[4];
+            LocalDateTime updated = asLocalDateTime(row[4]);
             String makeSlug = slugService.toSlug(makeName);
             String modelSlug = slugService.toSlug(modelName);
             if (isReservedHubSlug(makeSlug) || isReservedHubSlug(modelSlug) || count < 1) continue;
@@ -343,7 +368,7 @@ public class SeoService {
             String makeName = (String) row[1];
             String modelName = (String) row[2];
             long count = (Long) row[3];
-            LocalDateTime updated = (LocalDateTime) row[4];
+            LocalDateTime updated = asLocalDateTime(row[4]);
             String citySlug = slugService.toSlug(cityName);
             String makeSlug = slugService.toSlug(makeName);
             String modelSlug = slugService.toSlug(modelName);

@@ -67,7 +67,10 @@ export async function loadSeoSitemapData(): Promise<SitemapData | null> {
     return await serverApiGet<SitemapData>('/seo/sitemap', {
       tags: [CACHE_TAGS.seoSitemap, CACHE_TAGS.cars],
     });
-  } catch {
+  } catch (err) {
+    // Without this the listings + hubs sitemaps silently went empty for months (a backend 500
+    // from 2026-07-25 to 2026-10-19). Keep serving the static pages, but say why loudly.
+    console.error('[sitemap] /seo/sitemap failed — listing and hub URLs are missing from the sitemap', err);
     return null;
   }
 }
