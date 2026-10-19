@@ -23,6 +23,8 @@ backend/data/uploads/
 backend/target/
 backend/target-dev/
 backend/target-verify/
+# any other isolated build dir (-Dcars.build.dir=target-…, e.g. per-agent test builds)
+backend/target-*/
 apps/e2e/test-results/
 apps/e2e/playwright-report/
 apps/e2e/.auth/
