@@ -29,3 +29,5 @@ apps/e2e/.auth/
 artifacts/mobile-store/
 
 .DS_Store
+# Nightly catalog checker state/report/logs — machine-local (docs/catalog-parity is the shared view)
+scripts/catalog-verify/

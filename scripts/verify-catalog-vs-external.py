@@ -35,8 +35,13 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import sys
+import threading
 import time
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -51,8 +56,11 @@ STATE_PATH = STATE_DIR / "state.json"
 REPORT_PATH = STATE_DIR / "report.md"
 CHECKLIST_PATH = STATE_DIR / "checklist.md"
 
+PARITY_DIR = REPO_ROOT / "docs" / "catalog-parity"
+
 DEFAULT_LIMIT = 20
-DEFAULT_DELAY = 2.5  # seconds between models — polite, not a speed race
+DEFAULT_DELAY = 1.0  # seconds between models per worker
+DEFAULT_WORKERS = 3  # models checked in parallel; × --discover-workers requests in flight
 RECHECK_AFTER_DAYS_DEFAULT = 30
 
 
@@ -325,6 +333,129 @@ def diff_models(stored: dict[str, Any], fresh: dict[str, Any]) -> list[str]:
     return issues
 
 
+def api_issues(api_base: str, make_id: str, model_id: str, fresh: dict[str, Any]) -> list[str]:
+    """What a dealer is actually OFFERED on Avtoline, per generation, vs the source — the
+    service merges more than the JSON (e.g. model-wide specs), so a correct shard can still be
+    served wrong. That is exactly how the 2012 Sorento got Hybrid (found 2026-10-18)."""
+    issues: list[str] = []
+    for gen in fresh.get("generations") or []:
+        mods = [m for c in gen.get("categories") or [] for m in c.get("modifications") or []]
+        # A freshly fetched shard carries only "2009 – 2012"; stored ones also have yearFrom.
+        year = gen.get("yearFrom")
+        if not year:
+            found = re.search(r"\b(19|20)\d{2}\b", gen.get("yearsLabel") or "")
+            year = int(found.group(0)) if found else None
+        if not mods or not year:
+            continue
+        qs = urllib.parse.urlencode({"year": year, "generationId": gen.get("id")})
+        url = f"{api_base}/api/vehicle/makes/{make_id}/models/{model_id}/profile?{qs}"
+        try:
+            with urllib.request.urlopen(url, timeout=15) as resp:
+                profile = json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001 — reported, not fatal
+            issues.append(f"API gen {gen.get('id')} ({gen.get('name')}): sorğu alınmadı — {exc}")
+            continue
+        label = f"{gen.get('name')}, {gen.get('yearsLabel') or year}"
+        for field, ours_key, title in (
+            ("fuelTypeName", "fuelTypes", "yanacaq növləri"),
+            ("transmissionName", "transmissions", "sürətlər qutusu"),
+        ):
+            source = sorted({m.get(field) for m in mods if m.get(field)})
+            ours = sorted({o.get("name") for o in profile.get(ours_key) or [] if o.get("name")})
+            if source != ours:
+                issues.append(f"SAYT gen {gen.get('id')} ({label}): {title} — saytda={ours} mənbədə={source}")
+    return issues
+
+
+def make_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def notes_path(make_id: str, make_name: str, popular_ids: set[str]) -> Path:
+    """Popular makes have their own agent (catalog-make-<slug>) and folder; the rest share
+    catalog-make-others and one file per make under others/."""
+    slug = make_slug(make_name)
+    if make_id in popular_ids:
+        return PARITY_DIR / slug / "NOTES.md"
+    return PARITY_DIR / "others" / f"{slug}.md"
+
+
+def write_make_notes(make_id: str, make_name: str, state: dict[str, Any], popular_ids: set[str]) -> Path:
+    """NOTES for the make's owner agent: open problems (oldest first, with first-seen date) and
+    recently resolved ones. Regenerated from state every run, so it is always current."""
+    entries = {k: v for k, v in state["entries"].items() if k.split(":")[0] == make_id}
+    resolved = [r for r in state.get("resolved", []) if r["key"].split(":")[0] == make_id]
+    open_items = sorted(
+        ((k, v) for k, v in entries.items() if v.get("status") in ("mismatch", "error")),
+        key=lambda kv: kv[1].get("openSince") or kv[1].get("checkedAt") or "",
+    )
+    ok = sum(1 for v in entries.values() if v.get("status") == "ok")
+    lines = [
+        f"# {make_name} (make id {make_id}) — mənbə ilə uyğunluq qeydləri",
+        "",
+        f"_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə "
+        f"{datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}. Əl ilə redaktə etməyin — "
+        f"agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._",
+        "",
+        f"**Yoxlanılıb:** {len(entries)} model · **uyğun:** {ok} · **açıq problem:** {len(open_items)}",
+        "",
+        "## Açıq problemlər",
+        "",
+    ]
+    if not open_items:
+        lines.append("Yoxdur.")
+    for key, v in open_items:
+        lines.append(
+            f"### {v.get('modelName')} ({v.get('years')}) — `{key}` — {v.get('status')}, "
+            f"ilk dəfə {str(v.get('openSince') or v.get('checkedAt'))[:10]}, son yoxlama {str(v.get('checkedAt'))[:10]}"
+        )
+        lines.extend(f"- {issue}" for issue in v.get("issues") or [])
+        lines.append("")
+    lines += ["", "## Həll olunanlar (son 50)", ""]
+    if not resolved:
+        lines.append("Hələ yoxdur.")
+    for r in resolved[-50:][::-1]:
+        lines.append(f"- {str(r['resolvedAt'])[:10]} — {r.get('modelName')} (`{r['key']}`): {len(r.get('previousIssues') or [])} problem bağlandı")
+    path = notes_path(make_id, make_name, popular_ids)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
+def write_make_facts(make_id: str, make_name: str, popular_ids: set[str]) -> None:
+    """What we currently store for the make — the owner agent's starting knowledge."""
+    shard_path = GENERATIONS_DIR / f"{make_id}.json"
+    if not shard_path.exists():
+        return
+    shard = load_json(shard_path)
+    lines = [f"# {make_name} (make id {make_id}) — bizdəki kataloq", "",
+             f"_Avtomatik: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}_", "",
+             "| Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |",
+             "|---|---|---|---|---|---|---|"]
+    for m in sorted(shard.get("models") or [], key=lambda x: (x.get("modelName") or "").lower()):
+        for g in m.get("generations") or []:
+            mods = [x for c in g.get("categories") or [] for x in c.get("modifications") or []]
+            cats = sorted({c.get("name") for c in g.get("categories") or [] if c.get("name")})
+            fuels = sorted({x.get("fuelTypeName") for x in mods if x.get("fuelTypeName")})
+            trans = sorted({x.get("transmissionName") for x in mods if x.get("transmissionName")})
+            lines.append(f"| {m.get('modelName')} | {g.get('name')} | {g.get('yearsLabel') or ''} | "
+                         f"{', '.join(cats)} | {', '.join(fuels)} | {', '.join(trans)} | {len(mods)} |")
+    base = notes_path(make_id, make_name, popular_ids)
+    path = base.with_name("FACTS.md") if make_id in popular_ids else base.with_name(f"{make_slug(make_name)}.facts.md")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def api_reachable(api_base: str | None) -> bool:
+    if not api_base:
+        return False
+    try:
+        with urllib.request.urlopen(f"{api_base}/api/vehicle/makes/popular", timeout=5) as resp:
+            return resp.status == 200
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def append_report(lines: list[str]) -> None:
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     header = f"\n## Run {datetime.now(timezone.utc).isoformat(timespec='seconds')}Z\n\n"
@@ -392,7 +523,14 @@ def main() -> int:
     parser.add_argument("--discover-workers", type=int, default=2)
     parser.add_argument("--recheck-after-days", type=int, default=RECHECK_AFTER_DAYS_DEFAULT)
     parser.add_argument("--make-id", action="append", dest="make_ids", help="Only these makes (repeatable)")
+    parser.add_argument("--model-id", action="append", dest="model_ids",
+                        help="Only these models (repeatable; re-checks them even if not due)")
     parser.add_argument("--status", action="store_true", help="Print progress and exit, no network calls")
+    parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="Models checked in parallel")
+    parser.add_argument("--api-base", default="http://localhost:8080",
+                        help="Also compare what our running API offers per generation ('' to skip)")
+    parser.add_argument("--notes-only", action="store_true",
+                        help="Regenerate docs/catalog-parity notes/facts from state, no network")
     args = parser.parse_args()
 
     catalog = load_json(CATALOG_PATH)
@@ -405,6 +543,20 @@ def main() -> int:
 
     state = load_state()
     entries = state["entries"]
+    popular_ids = set(catalog.get("popularMakeIds") or [])
+    make_names = {m["id"]: m["name"] for m in catalog["makes"]}
+
+    def write_notes() -> None:
+        touched = sorted({k.split(":")[0] for k in entries} | ({p[0] for p in priority} & popular_ids))
+        for mid in touched:
+            if mid in make_names:
+                write_make_notes(mid, make_names[mid], state, popular_ids)
+                write_make_facts(mid, make_names[mid], popular_ids)
+        print(f"Notes: {PARITY_DIR} ({len(touched)} makes)")
+
+    if args.notes_only:
+        write_notes()
+        return 0
 
     if args.status:
         write_checklist(state, priority)
@@ -414,70 +566,74 @@ def main() -> int:
 
     fetcher.apply_request_auth()
 
-    todo = [p for p in priority if due_for_check(entries.get(f"{p[0]}:{p[1]}"), args.recheck_after_days)]
+    if args.model_ids:
+        wanted_models = set(args.model_ids)
+        todo = [p for p in priority if p[1] in wanted_models]
+    else:
+        todo = [p for p in priority if due_for_check(entries.get(f"{p[0]}:{p[1]}"), args.recheck_after_days)]
     batch = todo[: args.limit]
     print(f"Checking {len(batch)} of {len(todo)} due models ({len(priority)} total in catalog)...")
 
+    use_api = api_reachable(args.api_base)
+    print(f"API check: {'on — ' + args.api_base if use_api else 'off (backend not reachable)'}; workers={args.workers}")
+
     report_lines: list[str] = []
-    for make_id, model_id, make_name, model_name in batch:
+    lock = threading.Lock()
+    now = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")  # noqa: E731
+
+    def record(key: str, entry: dict[str, Any], lines: list[str]) -> None:
+        with lock:
+            previous = entries.get(key) or {}
+            if entry["status"] in ("mismatch", "error"):
+                entry["openSince"] = previous.get("openSince") if previous.get("status") in ("mismatch", "error") else entry["checkedAt"]
+            elif previous.get("status") in ("mismatch", "error"):
+                state.setdefault("resolved", []).append({
+                    "key": key, "modelName": entry.get("modelName"), "resolvedAt": entry["checkedAt"],
+                    "openSince": previous.get("openSince"), "previousIssues": previous.get("issues"),
+                })
+            entries[key] = entry
+            report_lines.extend(lines)
+            save_json(STATE_PATH, state)  # persist after every model — a killed run loses nothing
+
+    def check(item: tuple[str, str, str, str]) -> None:
+        make_id, model_id, make_name, model_name = item
         key = f"{make_id}:{model_id}"
-        print(f"- {make_name} {model_name} ({key})")
+        print(f"- {make_name} {model_name} ({key})", flush=True)
+        base = {"makeName": make_name, "modelName": model_name, "checkedAt": now()}
         stored = find_stored_model(make_id, model_id)
         if stored is None:
-            entries[key] = {
-                "status": "ok", "makeName": make_name, "modelName": model_name, "years": "—",
-                "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "issues": [], "note": "no generation data on our side to compare (variant-only or no catalog data)",
-            }
-            report_lines.append(f"- OK  {make_name} {model_name} — nothing stored to compare (variant-only model)")
-            save_json(STATE_PATH, state)
+            record(key, {**base, "status": "ok", "years": "—", "issues": [],
+                         "note": "no generation data on our side to compare (variant-only or no catalog data)"},
+                   [f"- OK  {make_name} {model_name} — nothing stored to compare (variant-only model)"])
             time.sleep(args.delay)
-            continue
-
+            return
         years = years_span(stored)
         try:
-            fresh = fetch_fresh_model(
-                fetcher, make_id, model_id, model_name,
-                discover_delay=args.discover_delay, discover_workers=args.discover_workers,
-            )
+            fresh = fetch_fresh_model(fetcher, make_id, model_id, model_name,
+                                      discover_delay=args.discover_delay, discover_workers=args.discover_workers)
         except Exception as exc:  # noqa: BLE001
-            entries[key] = {
-                "status": "error", "makeName": make_name, "modelName": model_name, "years": years,
-                "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "issues": [str(exc)],
-            }
-            report_lines.append(f"- ERROR  {make_name} {model_name} ({years}) — {exc}")
-            save_json(STATE_PATH, state)
+            record(key, {**base, "status": "error", "years": years, "issues": [str(exc)]},
+                   [f"- ERROR  {make_name} {model_name} ({years}) — {exc}"])
             time.sleep(args.delay)
-            continue
-
+            return
         if fresh is None:
-            entries[key] = {
-                "status": "error", "makeName": make_name, "modelName": model_name, "years": years,
-                "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "issues": ["the external source returned no generations live for this model right now"],
-            }
-            report_lines.append(f"- ERROR  {make_name} {model_name} ({years}) — no live data returned (rate limit or model removed?)")
-            save_json(STATE_PATH, state)
+            record(key, {**base, "status": "error", "years": years,
+                         "issues": ["the external source returned no generations live for this model right now"]},
+                   [f"- ERROR  {make_name} {model_name} ({years}) — no live data returned (rate limit or model removed?)"])
             time.sleep(args.delay)
-            continue
-
+            return
         issues = diff_models(stored, fresh)
-        status = "mismatch" if issues else "ok"
-        entries[key] = {
-            "status": status, "makeName": make_name, "modelName": model_name, "years": years,
-            "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "issues": issues,
-        }
-        if issues:
-            report_lines.append(f"- MISMATCH  {make_name} {model_name} ({years})")
-            report_lines.extend(f"    - {issue}" for issue in issues)
-        else:
-            report_lines.append(f"- OK  {make_name} {model_name} ({years})")
-
-        save_json(STATE_PATH, state)  # persist after every model — a killed run loses nothing
+        if use_api:
+            issues += api_issues(args.api_base, make_id, model_id, fresh)
+        lines = [f"- {'MISMATCH' if issues else 'OK'}  {make_name} {model_name} ({years})"]
+        lines += [f"    - {issue}" for issue in issues]
+        record(key, {**base, "status": "mismatch" if issues else "ok", "years": years, "issues": issues}, lines)
         time.sleep(args.delay)
 
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        list(pool.map(check, batch))
+
+    write_notes()
     append_report(report_lines)
     write_checklist(state, priority)
     print()

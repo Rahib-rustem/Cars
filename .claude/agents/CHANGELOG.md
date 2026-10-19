@@ -11,6 +11,19 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 **Entry format** (newest at top):
 
 ```
+
+## 2026-10-18 — catalog: one owner agent per popular make + one for the rest — Done
+- Added `catalog-make-<slug>` for the 12 popular makes (Mercedes, Hyundai, LADA, Kia, Toyota, BMW,
+  Chevrolet, Ford, Changan, Opel, Nissan, Land Rover) and `catalog-make-others` for the remaining
+  352. Each owns parity with the external source for its makes only, must verify through the API,
+  must not touch curated `modelGroups`/`popular`/`sortOrder`, and writes `docs/catalog-parity/*.md`.
+- Same day, two root causes found that these agents must keep in mind:
+  1. Code bug (fixed): `VehicleCatalogService.supplementModificationsFromSpecs` fanned model-wide
+     listing specs into every generation — 665 generations / 213 models offered fuel types they
+     don't have (2012 Sorento showed Hybrid). Now only generations with no real mods are filled.
+  2. Uncommitted import (not fixed yet): `vehicle-catalog.json` lost curated popular modelGroups
+     for 19 makes (Hyundai 6→1, Kia 6→1, …) and 8 models in 5 makes.
+
 ## 2026-10-16 — <agent-name> — <short title>
 Status: Planned | Done | Reverted | Blocked
 Affects: <this agent>, <other agent(s) if any, or "none known">
