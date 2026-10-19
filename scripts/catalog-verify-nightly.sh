@@ -10,6 +10,6 @@ exec >>"$LOG_DIR/$(date +%F).log" 2>&1
 echo "=== $(date) nightly catalog verify ==="
 /usr/bin/python3 scripts/verify-catalog-vs-external.py \
   --limit "${CATALOG_VERIFY_LIMIT:-1500}" \
-  --workers "${CATALOG_VERIFY_WORKERS:-3}" \
+  --workers "${CATALOG_VERIFY_WORKERS:-1}" \
   --recheck-after-days "${CATALOG_VERIFY_RECHECK_DAYS:-7}"
 echo "=== $(date) done (exit $?) ==="

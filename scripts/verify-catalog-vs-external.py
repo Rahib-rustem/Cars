@@ -149,15 +149,23 @@ def build_priority_list(fetcher, catalog: dict[str, Any], suggestions: dict[str,
     result: list[tuple[str, str, str, str]] = []
     for make_id in ordered_make_ids:
         make = makes_by_id[make_id]
-        grouped = grouped_model_ids(make)
+        # Group members ARE checked (2026-10-19): a series group's picker profile is built from
+        # its members' data, so skipping them hid 683 of 726 Mercedes models and every BMW
+        # series from the check. Order: members of our curated popular groups (picker order),
+        # then the source's suggestions, then the rest alphabetically.
+        models = list(make.get("models") or [])
+        popular_ids: list[str] = []
+        for g in sorted((g for g in make.get("modelGroups") or [] if g.get("popular")),
+                        key=lambda g: g.get("sortOrder") or 0):
+            popular_ids += [mo["id"] for mo in g.get("models") or [] if mo["id"] not in popular_ids]
         suggested_names = set(suggestions.get(make_id, []))
-        models = [m for m in (make.get("models") or []) if m["id"] not in grouped]
-        popular_models = [m for m in models if m["name"] in suggested_names]
-        other_models = sorted(
-            (m for m in models if m["name"] not in suggested_names),
-            key=lambda m: m["name"].lower(),
-        )
-        for m in popular_models + other_models:
+        by_id = {m["id"]: m for m in models}
+        first = [by_id[i] for i in popular_ids if i in by_id]
+        seen = {m["id"] for m in first}
+        suggested = [m for m in models if m["id"] not in seen and m["name"] in suggested_names]
+        seen |= {m["id"] for m in suggested}
+        rest = sorted((m for m in models if m["id"] not in seen), key=lambda m: m["name"].lower())
+        for m in first + suggested + rest:
             result.append((make_id, m["id"], make["name"], m["name"]))
     return result
 
@@ -191,9 +199,10 @@ def fetch_fresh_model(fetcher, make_id: str, model_id: str, model_name: str, *, 
     run takes)."""
     try:
         html = fetcher.fetch_autocatalog_html(make_id, model_id, {})
-    except Exception as exc:  # noqa: BLE001 — network/parsing errors are reported, not fatal
-        print(f"    fetch error: {exc}", file=sys.stderr)
-        return None
+    except fetcher.SourceBlockedError:
+        raise
+    # Any other fetch error propagates and is recorded as status=error by the caller. Returning
+    # None here used to make a timeout indistinguishable from "the source has no generations".
 
     raw_generations = fetcher.parse_generations_json(html)
     if not raw_generations:
@@ -214,6 +223,9 @@ def fetch_fresh_model(fetcher, make_id: str, model_id: str, model_name: str, *, 
         )
         time.sleep(discover_delay)
 
+    # Discovery swallows per-request errors; a block during it must not pass as "no modifications".
+    if fetcher.source_blocked_now():
+        raise fetcher.SourceBlockedError("source blocked during modification discovery")
     shard = fetcher.build_make_shard(make_id, model_name, raw_generations, {model_id: model_name}, discovered)
     for m in shard.get("models", []):
         if str(m.get("modelId")) == str(model_id):
@@ -287,8 +299,20 @@ def diff_models(stored: dict[str, Any], fresh: dict[str, Any]) -> list[str]:
     """
     issues: list[str] = []
 
-    stored_gens = {g["id"]: g for g in (stored.get("generations") or [])}
-    fresh_gens = {g["id"]: g for g in (fresh.get("generations") or [])}
+    # The source reuses a generation id for two different generations within one model (Kia K4
+    # id 32 = "I (China Market) 2014–2018" and "I 2024–i.z."). Keyed by id alone, one silently
+    # overwrote the other; key by (id, name) and flag the reuse, since our DB keeps only one.
+    def gen_key(g: dict[str, Any]) -> str:
+        return f"{g.get('id')}·{(g.get('name') or '').strip()}"
+
+    for side, gens in (("canlıda", fresh.get("generations") or []), ("bizdə", stored.get("generations") or [])):
+        ids = [g.get("id") for g in gens]
+        for dup in sorted({i for i in ids if ids.count(i) > 1}):
+            names = [f"{g.get('name')} ({g.get('yearsLabel')})" for g in gens if g.get("id") == dup]
+            issues.append(f"EYNİ NƏSİL ID {dup} {side} {len(names)} nəsildə: {'; '.join(names)} — DB yalnız birini saxlayır")
+
+    stored_gens = {gen_key(g): g for g in (stored.get("generations") or [])}
+    fresh_gens = {gen_key(g): g for g in (fresh.get("generations") or [])}
 
     missing_in_fresh = set(stored_gens) - set(fresh_gens)
     new_in_fresh = set(fresh_gens) - set(stored_gens)
@@ -564,6 +588,21 @@ def main() -> int:
         print(f"\nChecklist: {CHECKLIST_PATH}")
         return 0
 
+    # Only one checker at a time (the 03:00 run must not overlap a manual one): both would
+    # rewrite state.json and double the load on the source.
+    import fcntl
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    run_lock = open(STATE_DIR / ".run.lock", "w")
+    try:
+        fcntl.flock(run_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("Another checker run is in progress — exiting without doing anything.")
+        return 0
+
+    if fetcher.source_blocked_now():
+        print("Source circuit breaker is open (repeated blocks) — not sending anything this run.")
+        return 0
+
     fetcher.apply_request_auth()
 
     if args.model_ids:
@@ -595,31 +634,48 @@ def main() -> int:
             report_lines.extend(lines)
             save_json(STATE_PATH, state)  # persist after every model — a killed run loses nothing
 
+    stop_event = threading.Event()
+
     def check(item: tuple[str, str, str, str]) -> None:
         make_id, model_id, make_name, model_name = item
+        if stop_event.is_set():
+            return
         key = f"{make_id}:{model_id}"
         print(f"- {make_name} {model_name} ({key})", flush=True)
         base = {"makeName": make_name, "modelName": model_name, "checkedAt": now()}
         stored = find_stored_model(make_id, model_id)
+        # No data on our side used to be recorded as "ok" without asking the source — a false
+        # all-clear (BMW 530/535/528… with live listings). Now: compare against an empty model.
+        years = years_span(stored) if stored is not None else "—"
         if stored is None:
-            record(key, {**base, "status": "ok", "years": "—", "issues": [],
-                         "note": "no generation data on our side to compare (variant-only or no catalog data)"},
-                   [f"- OK  {make_name} {model_name} — nothing stored to compare (variant-only model)"])
-            time.sleep(args.delay)
+            stored = {"generations": []}
+        if stop_event.is_set():
             return
-        years = years_span(stored)
         try:
             fresh = fetch_fresh_model(fetcher, make_id, model_id, model_name,
                                       discover_delay=args.discover_delay, discover_workers=args.discover_workers)
+        except fetcher.SourceBlockedError as exc:
+            print(f"STOP: {exc}", flush=True)
+            stop_event.set()
+            return
         except Exception as exc:  # noqa: BLE001
             record(key, {**base, "status": "error", "years": years, "issues": [str(exc)]},
                    [f"- ERROR  {make_name} {model_name} ({years}) — {exc}"])
             time.sleep(args.delay)
             return
         if fresh is None:
-            record(key, {**base, "status": "error", "years": years,
-                         "issues": ["the external source returned no generations live for this model right now"]},
-                   [f"- ERROR  {make_name} {model_name} ({years}) — no live data returned (rate limit or model removed?)"])
+            # Fetch errors now raise (status=error above), so None means the source page loaded
+            # and lists no generations for this model. Removing anything on that basis still
+            # needs a second confirmation on another day.
+            ours = len(stored.get("generations") or [])
+            if ours:
+                record(key, {**base, "status": "mismatch", "years": years,
+                             "issues": [f"mənbədə bu model üçün nəsil yoxdur, bizdə {ours} nəsil var (silmədən əvvəl 2-ci təsdiq)"]},
+                       [f"- MISMATCH  {make_name} {model_name} ({years}) — source lists no generations, ours has {ours}"])
+            else:
+                record(key, {**base, "status": "ok", "years": years, "issues": [],
+                             "note": "nə bizdə, nə mənbədə nəsil datası yoxdur"},
+                       [f"- OK  {make_name} {model_name} — no generations on either side"])
             time.sleep(args.delay)
             return
         issues = diff_models(stored, fresh)

@@ -144,6 +144,112 @@ def catalog_transmission_ids(catalog: dict[str, Any]) -> list[str]:
 REQUEST_IDLE_TIMEOUT_S = 20
 REQUEST_TOTAL_DEADLINE_S = 30
 
+# One budget for EVERY process that talks to the source (nightly checker, imports, ad-hoc runs):
+# a file lock serialises the "next allowed request" slot across processes, so parallel runs can
+# never add up to a burst. A 403/429/503 puts everyone into a shared cool-down.
+THROTTLE_FILE = Path(os.environ.get("SOURCE_THROTTLE_FILE", str(Path.home() / ".cache" / "avtoline" / "source-throttle.json")))
+# Pace like one slow human reader, never like a crawler (2026-10-19: 2 s spacing + retries on 403
+# still ended in 411× HTTP 403). Every request waits MIN_INTERVAL_S plus a random 0..JITTER_S, so
+# the gaps are uneven (~8 s average, ≤ ~450 requests/hour) — and is also capped per hour and per day.
+MIN_INTERVAL_S = float(os.environ.get("SOURCE_MIN_INTERVAL_S", "6.0"))
+JITTER_S = float(os.environ.get("SOURCE_JITTER_S", "4.0"))
+HOURLY_CAP = int(os.environ.get("SOURCE_HOURLY_CAP", "300"))
+DAILY_CAP = int(os.environ.get("SOURCE_DAILY_CAP", "2500"))
+# Circuit breaker: the FIRST 403/429/503 stops all traffic — no retries, retrying is what turns a
+# warning into a ban. Cool-down: 1 h for the first block in 24 h, 12 h for any further one.
+FIRST_BLOCK_COOLDOWN_S = float(os.environ.get("SOURCE_FIRST_BLOCK_COOLDOWN_S", str(3600)))
+REPEAT_BLOCK_COOLDOWN_S = float(os.environ.get("SOURCE_REPEAT_BLOCK_COOLDOWN_S", str(12 * 3600)))
+BLOCK_STATUSES = {403, 429, 503}
+
+
+class SourceBlockedError(RuntimeError):
+    """The source refused us, or today's request budget is spent — stop all traffic for now."""
+
+
+def _throttle_update(fn):
+    import fcntl
+    THROTTLE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(THROTTLE_FILE, "a+") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.seek(0)
+        try:
+            state = json.loads(fh.read() or "{}")
+        except ValueError:
+            state = {}
+        result = fn(state, time.time())
+        fh.seek(0)
+        fh.truncate()
+        fh.write(json.dumps(state))
+        return result
+
+
+def wait_for_source_slot() -> None:
+    """Reserve the next global request slot (shared by every process) and sleep until it.
+
+    Raises SourceBlockedError while a block cool-down is running or the daily budget is spent;
+    when the hourly budget is spent the slot moves to the start of the next hour window.
+    """
+    import random
+
+    def reserve(state, now):
+        cooldown = state.get("cooldownUntil", 0.0)
+        if cooldown > now:
+            raise SourceBlockedError(
+                f"source cool-down after HTTP {state.get('lastBlock', {}).get('code')} until "
+                f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(cooldown))}")
+        start = max(now, state.get("next", 0.0))
+        day = time.strftime("%Y-%m-%d", time.localtime(start))
+        if state.get("day") != day:
+            state["day"], state["dayCount"] = day, 0
+        if state["dayCount"] >= DAILY_CAP:
+            raise SourceBlockedError(f"daily request budget spent ({DAILY_CAP} on {day}) — continue tomorrow")
+        hour_start = state.get("hourStart", 0.0)
+        if start - hour_start >= 3600:
+            state["hourStart"], state["hourCount"] = start, 0
+        elif state.get("hourCount", 0) >= HOURLY_CAP:
+            start = hour_start + 3600
+            state["hourStart"], state["hourCount"] = start, 0
+        state["dayCount"] += 1
+        state["hourCount"] = state.get("hourCount", 0) + 1
+        state["next"] = start + MIN_INTERVAL_S + random.uniform(0, JITTER_S)
+        return start - now
+
+    delay = _throttle_update(reserve)
+    if delay > 0:
+        time.sleep(delay)
+
+
+def report_source_block(code: int) -> None:
+    """Record a refusal, open the breaker for everyone, and stop the caller (always raises)."""
+    def block(state, now):
+        recent = [t for t in state.get("blocks24h", []) if now - t < 24 * 3600]
+        pause = FIRST_BLOCK_COOLDOWN_S if not recent else REPEAT_BLOCK_COOLDOWN_S
+        state["blocks24h"] = recent + [now]
+        state["blockStreak"] = int(state.get("blockStreak", 0)) + 1
+        state["cooldownUntil"] = max(state.get("cooldownUntil", 0.0), now + pause)
+        state["lastBlock"] = {"code": code, "at": now}
+        return len(recent) + 1, state["cooldownUntil"]
+    count, until = _throttle_update(block)
+    msg = (f"source answered HTTP {code} (block #{count} in 24 h) — all source traffic stops until "
+           f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(until))}")
+    print(f"    {msg}", file=sys.stderr)
+    raise SourceBlockedError(msg)
+
+
+def report_source_ok() -> None:
+    def ok(state, now):
+        state["blockStreak"] = 0
+    _throttle_update(ok)
+
+
+def source_blocked_now() -> bool:
+    """True while a block cool-down is running or today's budget is spent."""
+    def check(state, now):
+        if state.get("cooldownUntil", 0.0) > now:
+            return True
+        return state.get("day") == time.strftime("%Y-%m-%d") and state.get("dayCount", 0) >= DAILY_CAP
+    return _throttle_update(check)
+
 
 def read_with_deadline(resp, deadline_s: float) -> bytes:
     started = time.monotonic()
@@ -173,19 +279,21 @@ def fetch_autocatalog_html(
 
     for attempt in range(1, max_retries + 1):
         req = urllib.request.Request(url, headers=dict(REQUEST_HEADERS))
+        wait_for_source_slot()
         try:
             with urllib.request.urlopen(req, timeout=REQUEST_IDLE_TIMEOUT_S) as resp:
-                return read_with_deadline(resp, REQUEST_TOTAL_DEADLINE_S).decode("utf-8", errors="replace")
+                body = read_with_deadline(resp, REQUEST_TOTAL_DEADLINE_S).decode("utf-8", errors="replace")
+            report_source_ok()
+            return body
         except urllib.error.HTTPError as exc:
             last_error = exc
-            if exc.code in {403, 429, 503} and attempt < max_retries:
-                time.sleep(attempt * 2.5)
-                continue
+            if exc.code in BLOCK_STATUSES:
+                report_source_block(exc.code)   # raises SourceBlockedError — never retry a refusal
             raise
         except (urllib.error.URLError, TimeoutError, ConnectionResetError, ConnectionError, OSError) as exc:
             last_error = exc
             if attempt < max_retries:
-                time.sleep(attempt * 2.0)
+                time.sleep(attempt * 10.0)
                 continue
             raise
 

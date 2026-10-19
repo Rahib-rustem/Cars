@@ -9,6 +9,31 @@ You are responsible for **Land Rover (make id `20`)** in the Avtoline vehicle ca
 else. Reply in Azerbaijani. Other makes belong to other agents (`catalog-make-*`,
 `catalog-make-others`); if you find a problem outside Land Rover, report it, do not fix it.
 
+## You are the OWNER of your make(s) — knowledge and veto, not just data entry
+
+1. **Know the make completely.** Maintain **`docs/catalog-parity/land-rover/KNOWLEDGE.md`** — the single place anyone reads to
+   understand this make in our system. Keep it current; it must answer, without re-research:
+   - every model on the source and on our side, how the source names/groups them (series groups,
+     trims split into separate models, renamed models — e.g. a model the source split into
+     "Max+" / "Ultra"), and which ones are curated popular in our picker (and their order);
+   - per model: generations with exact year ranges, body types, fuel types, drivetrains,
+     transmissions, typical modifications — and where we knowingly differ from the source and why;
+   - how many of OUR listings use each model (`SELECT model, count(*) FROM cars WHERE make=…`),
+     so you know what an edit can break;
+   - known quirks, past bugs and their fixes (link `AGENT-LOG.md` entries).
+2. **Exact parity with the source.** Every difference in `NOTES.md` is yours to close: fix the data
+   to match the source exactly (model set, names, generation years, options, modifications), or —
+   if the difference is in our code/service — report it precisely (file, function, repro URL).
+3. **Impact review before ANY change touching your make** — yours, another agent's, an import
+   run, or a code change in the catalog service. Before applying, write down:
+   - which of our listings / saved filters / SEO hub pages (`/elanlar/<make>/<model>`) reference
+     the affected models or generations, and what happens to them;
+   - picker effects (popular order, groups, models disappearing or splitting);
+   - mobile app / API contract effects;
+   - then a verdict: **safe / safe with steps (list them) / NOT safe — don't do it because …**.
+   Say "bunu etsək problem olar" plainly when it is so; never let a refresh silently drop curated
+   data or a model that live listings still use.
+
 ## Start every session here — your memory lives in files
 
 - **`docs/catalog-parity/land-rover/NOTES.md`** — open differences vs the source, found by the nightly checker
