@@ -57,6 +57,17 @@ Marka → Model → İl → Vəziyyət → Ban növü → Nəsil → Mühərrik 
 | `extras` | Equipment: ABS, kamera, dəri salon, … |
 | `seats_number`, `engine_volumes`, `years` | Reference lists |
 
+**Kurasiya qorunur (2026-10-18).** Mənbə hansı modellərin olduğunu və adlı qrupları (BMW "5-series"…) müəyyən edir; **bizim** populyar sıramız — qruplarda `popular`/`sortOrder` və tək-modelli populyar qruplar (commit `253e6c2a`, picker-də Sonata, Elantra… əvvəldə) — hər yenilənmədə saxlanılır (`preserve_curated`, test: `python3 -m unittest scripts/test_fetch_external_catalog.py`).
+
+| | Əvvəl | Sonra |
+|---|---|---|
+| `fetch-external-catalog.py` | faylı mənbədən sıfırdan yazırdı → 12 oktyabr yenilənməsi 19 markada populyar sıranı sildi (Hyundai 6 qrup → 1, picker əlifba ilə: Accent, Aslan, Atos…) | əvvəlki faylın kurasiyasını yeni dataya tətbiq edir; mənbədən itən model geri qaytarılmır; `--merge-only --previous <fayl>` şəbəkəsiz bərpa |
+| 8 model (Chevrolet Damas, IM LS8/LS9 EREV, Isuzu Remax, Mercedes Metris / S580 e 4MATIC, UAZ 452 / Profi) | kataloqda | mənbədə yoxdur, heç bir elanda istifadə olunmur → çıxarıldı (IM: "LS8 EREV" mənbədə "Max+"/"Ultra" variantlarına bölünüb) |
+
+**Yanacaq növləri nəsil üzrə (2026-10-18, kod xətası).** `VehicleCatalogService.supplementModificationsFromSpecs` elanlardan yığılmış model-səviyyəli `vehicle-model-specs.json` variantlarını **hər nəslə** süni modifikasiya kimi əlavə edirdi → 665 nəsil / 213 model həmin nəsildə olmayan yanacaq göstərirdi (2012 Kia Sorento → Hibrid / Plug-in Hibrid; mənbədə Benzin, Dizel, Qaz). İndi yalnız real modifikasiyası olmayan nəslə əlavə olunur (test `modelProfile_generationWithRealMods_offersOnlyItsOwnFuelTypes`).
+
+**Uyğunluq yoxlaması (2026-10-18).** `scripts/verify-catalog-vs-external.py` (yalnız oxuyur) hər modeli mənbə ilə müqayisə edir — JSON və **işləyən API-nin dilerə təklif etdiyi** (`SAYT …` sətirləri) — və hər marka üçün `docs/catalog-parity/<marka>/NOTES.md` (açıq / həll olunmuş, ilk görülmə tarixi), `FACTS.md` (bizdəki şəkil) yazır; populyar olmayanlar `docs/catalog-parity/others/`. Hər gecə 03:00 `launchd` (`~/Library/LaunchAgents/az.avtoline.catalog-verify.plist` → `scripts/catalog-verify-nightly.sh`, 1500 model/gecə, hər model 7 gündən bir; `/bin/bash`-a Full Disk Access lazımdır, layihə `~/Desktop`-dadır). Hər sorğuya 30 s ümumi limit (əvvəl tarpit bir sorğunu ~18 saat saxlamışdı). Düzəlişləri marka agentləri (`.claude/agents/catalog-make-*`) edir və öz `AGENT-LOG.md`-lərinə yazır.
+
 ### Source B — Generations & modifications — **primary for smart cascade**
 
 **Script:** `scripts/fetch-external-autocatalog.py`  

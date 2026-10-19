@@ -39,7 +39,7 @@ CHECKPOINT_FILE = Path("backend/src/main/resources/data/vehicle-generations/.che
 
 # Make fetch outcomes recorded in checkpoint + shard JSON.
 STATUS_OK = "ok"
-STATUS_EMPTY = "empty_on_turbo"
+STATUS_EMPTY = "empty_on_source"
 STATUS_RATE_LIMIT = "skipped_rate_limit"
 STATUS_FAILED = "failed"
 STATUS_IN_PROGRESS = "in_progress"
@@ -138,6 +138,25 @@ def catalog_transmission_ids(catalog: dict[str, Any]) -> list[str]:
     return [str(t["id"]) for t in catalog.get("transmissions") or []]
 
 
+# A tarpitted connection drips a few bytes at a time: urllib's `timeout` is per socket operation,
+# so it never fires and one request hung BMW's import for ~18 h (2026-10-16). Every request now
+# also has a TOTAL deadline; past it the read is abandoned as a TimeoutError and retried.
+REQUEST_IDLE_TIMEOUT_S = 20
+REQUEST_TOTAL_DEADLINE_S = 30
+
+
+def read_with_deadline(resp, deadline_s: float) -> bytes:
+    started = time.monotonic()
+    chunks: list[bytes] = []
+    while True:
+        if time.monotonic() - started > deadline_s:
+            raise TimeoutError(f"response not complete within {deadline_s:.0f}s (slow/tarpitted connection)")
+        chunk = resp.read(65536)
+        if not chunk:
+            return b"".join(chunks)
+        chunks.append(chunk)
+
+
 def fetch_autocatalog_html(
     make_id: str,
     model_id: str,
@@ -155,8 +174,8 @@ def fetch_autocatalog_html(
     for attempt in range(1, max_retries + 1):
         req = urllib.request.Request(url, headers=dict(REQUEST_HEADERS))
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                return resp.read().decode("utf-8", errors="replace")
+            with urllib.request.urlopen(req, timeout=REQUEST_IDLE_TIMEOUT_S) as resp:
+                return read_with_deadline(resp, REQUEST_TOTAL_DEADLINE_S).decode("utf-8", errors="replace")
         except urllib.error.HTTPError as exc:
             last_error = exc
             if exc.code in {403, 429, 503} and attempt < max_retries:
@@ -617,7 +636,7 @@ def save_checkpoint(
 ) -> None:
     """
     Merge completed ids + per-make status so we always know:
-      ok / empty_on_turbo / skipped_rate_limit / failed / remaining
+      ok / empty_on_source / skipped_rate_limit / failed / remaining
     """
     CHECKPOINT_FILE.parent.mkdir(parents=True, exist_ok=True)
     doc = load_checkpoint_doc()
@@ -646,7 +665,7 @@ def save_checkpoint(
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "note": (
             "Per-make status in makes{}. "
-            "skipped_rate_limit / empty_on_turbo / ok are in completedMakeIds (resume skips). "
+            "skipped_rate_limit / empty_on_source / ok are in completedMakeIds (resume skips). "
             "failed stays out of completedMakeIds so --resume retries. "
             "Re-run rate-limited with --force-refetch --make-id <id>."
         ),
@@ -680,7 +699,7 @@ def _checkpoint_summary(
 
     return {
         "ok": len(by_status[STATUS_OK]),
-        "empty_on_turbo": len(by_status[STATUS_EMPTY]),
+        "empty_on_source": len(by_status[STATUS_EMPTY]),
         "skipped_rate_limit": len(by_status[STATUS_RATE_LIMIT]),
         "failed": len(by_status[STATUS_FAILED]),
         "in_progress": len(by_status[STATUS_IN_PROGRESS]),
@@ -703,7 +722,7 @@ def print_checkpoint_status(catalog_make_ids: list[str] | None = None) -> None:
     )
     print("=== catalog fetch status ===", flush=True)
     print(
-        f"  ok={summary.get('ok', 0)}  empty={summary.get('empty_on_turbo', 0)}  "
+        f"  ok={summary.get('ok', 0)}  empty={summary.get('empty_on_source', 0)}  "
         f"rate_limited={summary.get('skipped_rate_limit', 0)}  failed={summary.get('failed', 0)}  "
         f"remaining={summary.get('remaining', '?')}",
         flush=True,
@@ -1105,7 +1124,7 @@ def main() -> int:
             )
             print(
                 f"[{i}/{len(makes)}] {make_name} ({make_id}): "
-                f"empty on turbo — marked done (no generations)",
+                f"empty on source — marked done (no generations)",
                 flush=True,
             )
             if args.delay > 0:
