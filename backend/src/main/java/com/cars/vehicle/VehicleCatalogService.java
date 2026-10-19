@@ -1182,6 +1182,13 @@ public class VehicleCatalogService {
         }
 
         for (VehicleGenerationEntry generation : generations) {
+            // Specs are listing-derived and model-wide (no years per variant). Fanning them into a
+            // generation that already has real catalog modifications injected other generations'
+            // engines — e.g. 2020+ Sorento hybrids into the 2012 Sorento (665 generations / 213
+            // models, found 2026-10-18). Only fill a generation the catalog has nothing for.
+            if (hasRealModifications(generation)) {
+                continue;
+            }
             for (VehicleVariantEntry variant : spec.getVariants()) {
                 if (!StringUtils.hasText(variant.getSourceFuelTypeId())
                         || !StringUtils.hasText(variant.getSourceTransmissionId())) {
@@ -1203,6 +1210,14 @@ public class VehicleCatalogService {
             }
         }
         return enriched;
+    }
+
+    private static boolean hasRealModifications(VehicleGenerationEntry generation) {
+        if (generation.getCategories() == null) {
+            return false;
+        }
+        return generation.getCategories().stream()
+                .anyMatch(c -> c.getModifications() != null && !c.getModifications().isEmpty());
     }
 
     private static VehicleGenerationCategoryEntry findTemplateCategory(List<VehicleGenerationEntry> generations) {
