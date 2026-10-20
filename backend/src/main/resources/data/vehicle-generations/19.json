@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "19",
   "makeName": "Bentley",
-  "fetchedAt": "2026-07-17T11:33:51.306716+00:00",
-  "modelCount": 18,
+  "fetchedAt": "2026-10-16T09:05:33.456343+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 19,
   "models": [
     {
       "modelId": "2947",
@@ -106,8 +108,8 @@
           "yearsLabel": "1995 – 2003",
           "yearFrom": 1995,
           "yearTo": 2003,
-          "photoUrl": "catalog/photos/db77bbd33f3bf36010d2.jpg",
-          "thumbnailUrl": "catalog/thumbs/49330043bdbe7a73e30e.jpg",
+          "photoUrl": "catalog/photos/24d2ca38145f146c9d87.jpg",
+          "thumbnailUrl": "catalog/thumbs/013fa2795ecad09d3b99.jpg",
           "categories": [
             {
               "id": "11",
@@ -135,8 +137,8 @@
                   "powerHp": 389,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/db77bbd33f3bf36010d2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/49330043bdbe7a73e30e.jpg"
+                  "photoUrl": "catalog/photos/24d2ca38145f146c9d87.jpg",
+                  "thumbnailUrl": "catalog/thumbs/013fa2795ecad09d3b99.jpg"
                 }
               ]
             }
@@ -148,8 +150,8 @@
           "yearsLabel": "2005 – 2009",
           "yearFrom": 2005,
           "yearTo": 2009,
-          "photoUrl": "catalog/photos/cb8a9ebbc1311d2290e4.jpg",
-          "thumbnailUrl": "catalog/thumbs/8b74b58366997f9e18e6.jpg",
+          "photoUrl": "catalog/photos/60d61292090a337cb0b3.jpg",
+          "thumbnailUrl": "catalog/thumbs/fa253c96f9775ad70f1b.jpg",
           "categories": [
             {
               "id": "11",
@@ -177,8 +179,8 @@
                   "powerHp": 457,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/cb8a9ebbc1311d2290e4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8b74b58366997f9e18e6.jpg"
+                  "photoUrl": "catalog/photos/60d61292090a337cb0b3.jpg",
+                  "thumbnailUrl": "catalog/thumbs/fa253c96f9775ad70f1b.jpg"
                 }
               ]
             }
@@ -196,8 +198,8 @@
           "yearsLabel": "2015 – 2020",
           "yearFrom": 2015,
           "yearTo": 2020,
-          "photoUrl": "catalog/photos/089eaf14aef67fd6dbf5.jpg",
-          "thumbnailUrl": "catalog/thumbs/3b2a8033b1ed8704828f.jpg",
+          "photoUrl": "catalog/photos/1548cac7c0651716e4c1.jpg",
+          "thumbnailUrl": "catalog/thumbs/5a13ea9dab3487c35c37.jpg",
           "categories": [
             {
               "id": "21",
@@ -223,10 +225,10 @@
                   "engineCapacityLiters": 4.0,
                   "engineVolumeCc": 3996,
                   "powerHp": 550,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/089eaf14aef67fd6dbf5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3b2a8033b1ed8704828f.jpg"
+                  "photoUrl": "catalog/photos/1548cac7c0651716e4c1.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5a13ea9dab3487c35c37.jpg"
                 },
                 {
                   "id": "59706",
@@ -249,8 +251,8 @@
                   "powerHp": 435,
                   "seats": null,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/089eaf14aef67fd6dbf5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3b2a8033b1ed8704828f.jpg"
+                  "photoUrl": "catalog/photos/1548cac7c0651716e4c1.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5a13ea9dab3487c35c37.jpg"
                 }
               ]
             }
@@ -759,6 +761,96 @@
               "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
               "modifications": [
                 {
+                  "id": "83916",
+                  "optionName": "GT S 4.0 Plug-in Hybrid",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3996,
+                  "powerHp": 680,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "catalog/photos/1626684d963a2b46c1b9.jpg",
+                  "thumbnailUrl": "catalog/thumbs/a9f8e6afbeb5a5597c77.jpg"
+                },
+                {
+                  "id": "83049",
+                  "optionName": "",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3996,
+                  "powerHp": 682,
+                  "seats": 2,
+                  "doors": 2,
+                  "photoUrl": "catalog/photos/fd01056a00e709940070.jpg",
+                  "thumbnailUrl": "catalog/thumbs/fe5b1075ef8b928c82f7.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "18",
+          "name": "IV",
+          "yearsLabel": "2026 – i.z.",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/1626684d963a2b46c1b9.jpg",
+          "thumbnailUrl": "catalog/thumbs/a9f8e6afbeb5a5597c77.jpg",
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
+              "modifications": [
+                {
+                  "id": "83916",
+                  "optionName": "GT S 4.0 Plug-in Hybrid",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3996,
+                  "powerHp": 680,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "catalog/photos/1626684d963a2b46c1b9.jpg",
+                  "thumbnailUrl": "catalog/thumbs/a9f8e6afbeb5a5597c77.jpg"
+                },
+                {
                   "id": "83049",
                   "optionName": "",
                   "modelId": "367",
@@ -1089,7 +1181,7 @@
                   "engineCapacityLiters": 6.0,
                   "engineVolumeCc": 5998,
                   "powerHp": 560,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/dd81b4ece53a206e2542.jpg",
                   "thumbnailUrl": "catalog/thumbs/f67482ef9caf97af7c67.jpg"
@@ -1131,7 +1223,7 @@
                   "engineCapacityLiters": 4.0,
                   "engineVolumeCc": 3993,
                   "powerHp": 507,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/bcf7e8c1565c56c09d93.jpg",
                   "thumbnailUrl": "catalog/thumbs/a45fe2db8612ed2d8d78.jpg"
@@ -1535,7 +1627,7 @@
                   "engineCapacityLiters": 6.8,
                   "engineVolumeCc": 6752,
                   "powerHp": 512,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/fc2c08653627cc71f46f.jpg",
                   "thumbnailUrl": "catalog/thumbs/258ee57602282047b514.jpg"
@@ -2026,6 +2118,54 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/53caf0cea021156bd8c5.jpg",
                   "thumbnailUrl": "catalog/thumbs/cc30b999fcc70e5a2c14.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9549",
+      "modelName": "Torcal",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2026 – i.z.",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/465512eadc92f384c9ce.jpg",
+          "thumbnailUrl": "catalog/thumbs/72c4c8418625c53db860.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "83992",
+                  "optionName": "Torcal",
+                  "modelId": "9549",
+                  "modelName": "Torcal",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 821,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/465512eadc92f384c9ce.jpg",
+                  "thumbnailUrl": "catalog/thumbs/72c4c8418625c53db860.jpg"
                 }
               ]
             }

@@ -133,7 +133,7 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 296,
-                  "seats": null,
+                  "seats": 5,
                   "doors": null,
                   "photoUrl": "catalog/photos/596206665c11caa4bf8f.jpg",
                   "thumbnailUrl": "catalog/thumbs/510b0516aba783172c8e.jpg"
@@ -181,14 +181,56 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 296,
-                  "seats": null,
-                  "doors": null,
+                  "seats": 5,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/436176caad5656a56e90.jpg",
                   "thumbnailUrl": "catalog/thumbs/5a344576e168b4032562.jpg"
                 }
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/754adaf0e2c7a8d10b69.png",
+              "id": "72",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/754adaf0e2c7a8d10b69.png",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "id": "83958",
+                  "modelId": "9380",
+                  "modelName": "G7",
+                  "optionName": "1.5 PHEV",
+                  "photoUrl": "catalog/photos/79ecea1c8adbf497e847.jpg",
+                  "powerHp": 296,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/e41e9e417ddb2aec0f44.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
+                }
+              ],
+              "name": "SUV Kupe"
+            }
+          ],
+          "id": "44",
+          "name": "I Restaylinq",
+          "photoUrl": "catalog/photos/79ecea1c8adbf497e847.jpg",
+          "thumbnailUrl": "catalog/thumbs/e41e9e417ddb2aec0f44.jpg",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "yearsLabel": "2026 – i.z."
         }
       ]
     },
@@ -505,7 +547,7 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 367,
-                  "seats": null,
+                  "seats": 5,
                   "doors": null,
                   "photoUrl": "catalog/photos/bc68ff13647a3590a80d.jpg",
                   "thumbnailUrl": "catalog/thumbs/16e01e0989e52e0a5348.jpg"

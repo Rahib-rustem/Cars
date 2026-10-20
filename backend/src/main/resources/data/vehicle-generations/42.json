@@ -4,7 +4,7 @@
   "makeId": "42",
   "makeName": "Ferrari",
   "fetchedAt": "2026-07-12T16:26:24.331979+00:00",
-  "modelCount": 60,
+  "modelCount": 68,
   "models": [
     {
       "modelId": "8044",
@@ -3167,7 +3167,7 @@
                   "engineCapacityLiters": 3.9,
                   "engineVolumeCc": 3855,
                   "powerHp": 620,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/30e758d1233d795f5526.jpg",
                   "thumbnailUrl": "catalog/thumbs/e130aa5fe8a39bcc00c7.jpg"

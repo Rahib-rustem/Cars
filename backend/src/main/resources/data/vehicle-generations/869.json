@@ -3,9 +3,9 @@
   "source": "external-catalog",
   "makeId": "869",
   "makeName": "Shelby",
-  "fetchedAt": "2026-07-20T08:47:52.941969+00:00",
+  "fetchedAt": "2026-10-16T07:32:25.812524+00:00",
   "fetchStatus": "empty_on_source",
   "modelCount": 0,
   "models": [],
-  "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch."
+  "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch."
 }

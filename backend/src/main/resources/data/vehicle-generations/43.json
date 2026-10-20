@@ -4,7 +4,7 @@
   "makeId": "43",
   "makeName": "Lamborghini",
   "fetchedAt": "2026-07-12T16:27:17.726495+00:00",
-  "modelCount": 26,
+  "modelCount": 27,
   "models": [
     {
       "modelId": "6631",
@@ -1840,6 +1840,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/cc98f68e63acdae6a95a.jpg",
                   "thumbnailUrl": "catalog/thumbs/7b30764ad6cd3fc35c6d.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3996,
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "84010",
+                  "modelId": "8916",
+                  "modelName": "Urus SE",
+                  "optionName": "SE",
+                  "photoUrl": "catalog/photos/6c04adb8a91b1175f627.jpg",
+                  "powerHp": 800,
+                  "seats": 4,
+                  "thumbnailUrl": "catalog/thumbs/f46c9e6caaae7a20e7fe.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
                 }
               ]
             }

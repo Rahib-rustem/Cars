@@ -4,7 +4,7 @@
   "makeId": "410",
   "makeName": "VGV",
   "fetchedAt": "2026-07-12T16:29:01.856827+00:00",
-  "modelCount": 5,
+  "modelCount": 6,
   "models": [
     {
       "modelId": "4669",
@@ -61,8 +61,8 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
-          "yearFrom": 2024,
+          "yearsLabel": "2025 – i.z.",
+          "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/da6eb6d68995f2b8edcb.jpg",
           "thumbnailUrl": "catalog/thumbs/9d76c0f1099701a555b1.jpg",
@@ -95,6 +95,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/da6eb6d68995f2b8edcb.jpg",
                   "thumbnailUrl": "catalog/thumbs/9d76c0f1099701a555b1.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1494,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "84005",
+                  "modelId": "9104",
+                  "modelName": "U70 Plus",
+                  "optionName": "1.5 MT",
+                  "photoUrl": "catalog/photos/75a1722a14871de8010b.jpg",
+                  "powerHp": 188,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/acb8b84fa496f7061e9d.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
                 }
               ]
             }

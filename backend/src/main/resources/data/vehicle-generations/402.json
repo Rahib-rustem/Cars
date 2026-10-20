@@ -4,7 +4,7 @@
   "makeId": "402",
   "makeName": "Soueast",
   "fetchedAt": "2026-07-12T16:28:38.758344+00:00",
-  "modelCount": 13,
+  "modelCount": 17,
   "models": [
     {
       "modelId": "4425",
@@ -837,6 +837,75 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "modelId": "9467",
+      "modelName": "S05",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – i.z.",
+          "photoUrl": "catalog/photos/28d2d15326c1c61846d7.jpg",
+          "thumbnailUrl": "catalog/photos/28d2d15326c1c61846d7.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "83826",
+                  "optionName": "1.5 l / 116 a.g.",
+                  "modelId": "9467",
+                  "modelName": "S05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/28d2d15326c1c61846d7.jpg",
+                  "thumbnailUrl": "catalog/photos/28d2d15326c1c61846d7.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 116
+                },
+                {
+                  "id": "83827",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "9467",
+                  "modelName": "S05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/28d2d15326c1c61846d7.jpg",
+                  "thumbnailUrl": "catalog/photos/28d2d15326c1c61846d7.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2025,
+          "yearTo": 2026
         }
       ]
     }

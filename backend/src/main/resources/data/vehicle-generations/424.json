@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "424",
   "makeName": "IM",
-  "fetchedAt": "2026-07-12T16:26:55.729017+00:00",
-  "modelCount": 6,
+  "fetchedAt": "2026-10-16T07:53:48.434645+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 9,
   "models": [
     {
       "modelId": "7969",
@@ -244,8 +246,8 @@
           "yearsLabel": "2023 – i.z.",
           "yearFrom": 2023,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/a2932b04c21d20c56534.jpg",
-          "thumbnailUrl": "catalog/thumbs/d51b3a578e3c489ab1cb.jpg",
+          "photoUrl": "catalog/photos/61a468ca625095be8fab.jpg",
+          "thumbnailUrl": "catalog/thumbs/cd731d14008d64d38a24.jpg",
           "categories": [
             {
               "id": "21",
@@ -273,8 +275,104 @@
                   "powerHp": 340,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/a2932b04c21d20c56534.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d51b3a578e3c489ab1cb.jpg"
+                  "photoUrl": "catalog/photos/61a468ca625095be8fab.jpg",
+                  "thumbnailUrl": "catalog/thumbs/cd731d14008d64d38a24.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9531",
+      "modelName": "LS8 EREV Max+",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2026 – i.z.",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/d98e5f51ee1bef699aeb.jpg",
+          "thumbnailUrl": "catalog/thumbs/1fbcebf2a70c826afb13.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "83906",
+                  "optionName": "52 Max+",
+                  "modelId": "9531",
+                  "modelName": "LS8 EREV Max+",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1496,
+                  "powerHp": 313,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/d98e5f51ee1bef699aeb.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1fbcebf2a70c826afb13.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9537",
+      "modelName": "LS9 EREV 52 Ultra",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – i.z.",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/1f1fa850069051b00ddd.jpg",
+          "thumbnailUrl": "catalog/thumbs/01ee07333b01e9c541a6.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "83608",
+                  "optionName": "52 kWh",
+                  "modelId": "9537",
+                  "modelName": "LS9 EREV 52 Ultra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1496,
+                  "powerHp": 517,
+                  "seats": 6,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1f1fa850069051b00ddd.jpg",
+                  "thumbnailUrl": "catalog/thumbs/01ee07333b01e9c541a6.jpg"
                 }
               ]
             }

@@ -1959,7 +1959,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1968,
                   "powerHp": 240,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/69ce26899526be68865a.jpg",
                   "thumbnailUrl": "catalog/thumbs/a8c80a25f5b4031ee731.jpg"
@@ -2712,7 +2712,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1984,
                   "powerHp": 200,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/bf40dada4f02e9baa78d.jpg",
                   "thumbnailUrl": "catalog/thumbs/815c5033c083495a8f31.jpg"

@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "79",
   "makeName": "FAW",
-  "fetchedAt": "2026-07-12T16:26:23.551481+00:00",
-  "modelCount": 21,
+  "fetchedAt": "2026-10-16T09:31:34.468749+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 23,
   "models": [
     {
       "modelId": "6958",
@@ -514,8 +516,8 @@
           "yearsLabel": "2018 – 2022",
           "yearFrom": 2018,
           "yearTo": 2022,
-          "photoUrl": "catalog/photos/8f27c498749398c3ea95.jpg",
-          "thumbnailUrl": "catalog/thumbs/9f19b3ec8c75c0b8c9c4.jpg",
+          "photoUrl": "catalog/photos/1774eadbbb286d534ebb.jpg",
+          "thumbnailUrl": "catalog/thumbs/13e48ef6a9a23a3d3016.jpg",
           "categories": [
             {
               "id": "21",
@@ -543,8 +545,8 @@
                   "powerHp": 142,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/8f27c498749398c3ea95.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9f19b3ec8c75c0b8c9c4.jpg"
+                  "photoUrl": "catalog/photos/1774eadbbb286d534ebb.jpg",
+                  "thumbnailUrl": "catalog/thumbs/13e48ef6a9a23a3d3016.jpg"
                 }
               ]
             }
@@ -850,8 +852,8 @@
           "yearsLabel": "2012 – 2015",
           "yearFrom": 2012,
           "yearTo": 2015,
-          "photoUrl": "catalog/photos/13422675d2fee5712830.jpg",
-          "thumbnailUrl": "catalog/thumbs/4601b28afbda89471f7a.jpg",
+          "photoUrl": "catalog/photos/e8540a547c1e77080259.jpg",
+          "thumbnailUrl": "catalog/thumbs/7a9c9e3d46bff04c69d0.jpg",
           "categories": [
             {
               "id": "2",
@@ -879,8 +881,8 @@
                   "powerHp": 102,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/7c306db43c8a78365f80.jpg",
-                  "thumbnailUrl": "catalog/thumbs/86f9918a1022e9b653c7.jpg"
+                  "photoUrl": "catalog/photos/cee515a87f0a16e71718.jpg",
+                  "thumbnailUrl": "catalog/thumbs/47b386898ce0357cc6b8.jpg"
                 }
               ]
             },
@@ -910,8 +912,8 @@
                   "powerHp": 102,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/13422675d2fee5712830.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4601b28afbda89471f7a.jpg"
+                  "photoUrl": "catalog/photos/e8540a547c1e77080259.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7a9c9e3d46bff04c69d0.jpg"
                 }
               ]
             }

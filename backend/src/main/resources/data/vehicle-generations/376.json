@@ -164,7 +164,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
                   "powerHp": 197,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/01ef768ad3ad8b56860e.jpg",
                   "thumbnailUrl": "catalog/thumbs/819cb83b9d2eafb1385f.jpg"
@@ -252,6 +252,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/0e678cc2ea5c5f621236.jpg",
                   "thumbnailUrl": "catalog/thumbs/1fef4cf2ed083b5fb564.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2497,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "id": "83878",
+                  "modelId": "4038",
+                  "modelName": "G80",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/0e678cc2ea5c5f621236.jpg",
+                  "powerHp": 304,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/1fef4cf2ed083b5fb564.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
                 }
               ]
             }

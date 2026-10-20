@@ -4,7 +4,7 @@
   "makeId": "29",
   "makeName": "Opel",
   "fetchedAt": "2026-07-15T07:18:04.924306+00:00",
-  "modelCount": 50,
+  "modelCount": 51,
   "models": [
     {
       "modelId": "6393",
@@ -5712,6 +5712,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "id": "5",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "234",
+                  "generationName": "V Restaylinq",
+                  "id": "83891",
+                  "modelId": "838",
+                  "modelName": "Combo",
+                  "optionName": "1.5 CDTI MT",
+                  "photoUrl": "catalog/photos/0ab8a414b97f19d6ff53.jpg",
+                  "powerHp": 102,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/95bd40200c0e121bb8c4.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Minivan"
+            }
+          ],
+          "id": "234",
+          "name": "V Restaylinq",
+          "photoUrl": "catalog/photos/0ab8a414b97f19d6ff53.jpg",
+          "thumbnailUrl": "catalog/thumbs/95bd40200c0e121bb8c4.jpg",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "yearsLabel": "2024 – i.z."
         }
       ]
     },
@@ -14866,7 +14908,7 @@
                   "engineCapacityLiters": 2.2,
                   "engineVolumeCc": 2198,
                   "powerHp": 141,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9c5bfee2ae11f0b560a7.jpg",
                   "thumbnailUrl": "catalog/thumbs/0ff2e615e7deb2fd9fdd.jpg"
@@ -17176,7 +17218,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 97,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b8c4bd6279dc68a07476.jpg",
                   "thumbnailUrl": "catalog/thumbs/a6b38f8ff15768058731.jpg"
@@ -17470,7 +17512,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 115,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/dd295165982dbbc0bdb0.jpg",
                   "thumbnailUrl": "catalog/thumbs/05453737f5c8bbcfecb3.jpg"
@@ -17584,7 +17626,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1364,
                   "powerHp": 120,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/af2dc8c78fc061fb1d9a.jpg",
                   "thumbnailUrl": "catalog/thumbs/babb105fed32198d725a.jpg"
@@ -17698,7 +17740,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1364,
                   "powerHp": 120,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/353331586618472a8149.jpg",
                   "thumbnailUrl": "catalog/thumbs/0f01e50c3e068eb4e8aa.jpg"
@@ -17914,7 +17956,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
                   "powerHp": 192,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/af41ecc12ea25b00aafd.jpg",
                   "thumbnailUrl": "catalog/thumbs/d1600e4b32602dc77cbd.jpg"
@@ -17956,7 +17998,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
                   "powerHp": 200,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/80feb602fb05fa3e6600.jpg",
                   "thumbnailUrl": "catalog/thumbs/55d0fed7107f57095854.jpg"
@@ -17998,7 +18040,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
                   "powerHp": 240,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7938d00b7ab1dfc4939c.jpg",
                   "thumbnailUrl": "catalog/thumbs/18fc0ee56df912d457b4.jpg"

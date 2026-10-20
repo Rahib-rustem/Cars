@@ -603,7 +603,7 @@
                   "engineCapacityLiters": 3.6,
                   "engineVolumeCc": 3564,
                   "powerHp": 275,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/851400f428a87be9a492.jpg",
                   "thumbnailUrl": "catalog/thumbs/f96a7c6bb2a30daefc89.jpg"
@@ -645,7 +645,7 @@
                   "engineCapacityLiters": 3.6,
                   "engineVolumeCc": 3564,
                   "powerHp": 288,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7708267d76f9f2d9a995.jpg",
                   "thumbnailUrl": "catalog/thumbs/d02011adc07adb9e4e05.jpg"
@@ -687,7 +687,7 @@
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3649,
                   "powerHp": 310,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/51110c122349ca7c63f3.jpg",
                   "thumbnailUrl": "catalog/thumbs/58eea9f21463061fadbe.jpg"
@@ -2118,7 +2118,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
                   "powerHp": 237,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b01b4306db4ca4f8e311.jpg",
                   "thumbnailUrl": "catalog/thumbs/64e67e8a318b26d3d55c.jpg"
@@ -2280,7 +2280,7 @@
                   "engineCapacityLiters": 3.6,
                   "engineVolumeCc": 3564,
                   "powerHp": 243,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/340c9141f336760ce1ae.jpg",
                   "thumbnailUrl": "catalog/thumbs/927bb6d00f258fcbe13f.jpg"
@@ -2288,6 +2288,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "id": "1",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2384,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "10730",
+                  "generationName": "I (China Market)",
+                  "id": "60476",
+                  "modelId": "995",
+                  "modelName": "LaCrosse",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/51e48d7e054c049719f1.jpg",
+                  "powerHp": 168,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/b44b3ac5067876a5544f.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Sedan"
+            }
+          ],
+          "id": "10730",
+          "name": "I (China Market)",
+          "photoUrl": "catalog/photos/51e48d7e054c049719f1.jpg",
+          "thumbnailUrl": "catalog/thumbs/b44b3ac5067876a5544f.jpg",
+          "yearFrom": 2007,
+          "yearTo": 2009,
+          "yearsLabel": "2007 – 2009"
         },
         {
           "id": "32",
@@ -2350,6 +2392,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/340c9141f336760ce1ae.jpg",
                   "thumbnailUrl": "catalog/thumbs/927bb6d00f258fcbe13f.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2980,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "60477",
+                  "modelId": "995",
+                  "modelName": "LaCrosse",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/51e48d7e054c049719f1.jpg",
+                  "powerHp": 176,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/b44b3ac5067876a5544f.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
                 }
               ]
             }
@@ -3086,7 +3152,7 @@
                   "engineCapacityLiters": 3.8,
                   "engineVolumeCc": 3791,
                   "powerHp": 197,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/c3f8c7a77e4eea894aa2.jpg",
                   "thumbnailUrl": "catalog/thumbs/3570594fd181ac941a0a.jpg"
@@ -3128,7 +3194,7 @@
                   "engineCapacityLiters": 3.9,
                   "engineVolumeCc": 3880,
                   "powerHp": 227,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/009fe35ad9d3d73ab357.jpg",
                   "thumbnailUrl": "catalog/thumbs/06df09dd94a4e9f9d4ee.jpg"
@@ -4112,7 +4178,7 @@
                   "engineCapacityLiters": 3.4,
                   "engineVolumeCc": 3350,
                   "powerHp": 187,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/49f4976f959181bcffdd.jpg",
                   "thumbnailUrl": "catalog/thumbs/bc815322dd0b1476cff7.jpg"

@@ -235,7 +235,7 @@
                   "engineCapacityLiters": 2.1,
                   "engineVolumeCc": 2112,
                   "powerHp": 62,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b871d1f87d836c75281c.jpg",
                   "thumbnailUrl": "catalog/thumbs/a5cfe1444945ea90b804.jpg"

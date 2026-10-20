@@ -387,17 +387,23 @@
       "makeId": "3",
       "makeName": "BMW",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 83,
-      "updatedAt": "2026-07-20T08:53:03.060581+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 86,
+      "updatedAt": "2026-10-17T17:30:26.033652+00:00",
+      "discoveryDone": 218,
+      "discoveryTotal": 218,
+      "modificationCount": 444
     },
     "4": {
       "makeId": "4",
       "makeName": "Mercedes",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 189,
-      "updatedAt": "2026-07-13T09:39:32.997147+00:00"
+      "updatedAt": "2026-10-18T18:23:20.415449+00:00",
+      "discoveryDone": 288,
+      "discoveryTotal": 288,
+      "modificationCount": 491
     },
     "5": {
       "makeId": "5",
@@ -444,9 +450,12 @@
       "makeId": "10",
       "makeName": "Chrysler",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 36,
-      "updatedAt": "2026-07-17T20:19:49.249844+00:00"
+      "updatedAt": "2026-10-16T13:07:25.602996+00:00",
+      "discoveryDone": 94,
+      "discoveryTotal": 94,
+      "modificationCount": 171
     },
     "11": {
       "makeId": "11",
@@ -476,17 +485,23 @@
       "makeId": "14",
       "makeName": "Lexus",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 42,
-      "updatedAt": "2026-07-12T16:27:21.186367+00:00"
+      "updatedAt": "2026-10-17T18:56:17.928896+00:00",
+      "discoveryDone": 88,
+      "discoveryTotal": 88,
+      "modificationCount": 90
     },
     "15": {
       "makeId": "15",
       "makeName": "Infiniti",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 30,
-      "updatedAt": "2026-07-12T16:26:56.599962+00:00"
+      "updatedAt": "2026-10-16T18:12:41.046798+00:00",
+      "discoveryDone": 55,
+      "discoveryTotal": 55,
+      "modificationCount": 76
     },
     "16": {
       "makeId": "16",
@@ -516,9 +531,12 @@
       "makeId": "19",
       "makeName": "Bentley",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 18,
-      "updatedAt": "2026-07-17T11:33:51.306716+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 19,
+      "updatedAt": "2026-10-16T09:05:33.461436+00:00",
+      "discoveryDone": 38,
+      "discoveryTotal": 38,
+      "modificationCount": 55
     },
     "20": {
       "makeId": "20",
@@ -547,19 +565,21 @@
     "23": {
       "makeId": "23",
       "makeName": "Toyota",
-      "status": "in_progress",
-      "note": "Fetch started.",
-      "modelCount": 199,
-      "updatedAt": "2026-10-06T07:15:41.282065+00:00",
-      "modificationCount": 908
+      "status": "ok",
+      "note": "Restored from on-disk shard (full tree).",
+      "modelCount": 212,
+      "updatedAt": "2026-07-14T07:34:46.329819+00:00"
     },
     "24": {
       "makeId": "24",
       "makeName": "Volkswagen",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 86,
-      "updatedAt": "2026-07-12T16:29:04.080988+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 87,
+      "updatedAt": "2026-10-18T07:02:21.597190+00:00",
+      "discoveryDone": 269,
+      "discoveryTotal": 269,
+      "modificationCount": 835
     },
     "25": {
       "makeId": "25",
@@ -613,17 +633,23 @@
       "makeId": "31",
       "makeName": "Mini",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 15,
-      "updatedAt": "2026-07-12T16:27:45.024871+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 16,
+      "updatedAt": "2026-10-16T08:45:23.861536+00:00",
+      "discoveryDone": 49,
+      "discoveryTotal": 49,
+      "modificationCount": 114
     },
     "32": {
       "makeId": "32",
       "makeName": "Porsche",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 39,
-      "updatedAt": "2026-07-12T16:28:05.795800+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 41,
+      "updatedAt": "2026-10-17T18:17:37.876198+00:00",
+      "discoveryDone": 90,
+      "discoveryTotal": 90,
+      "modificationCount": 118
     },
     "33": {
       "makeId": "33",
@@ -757,9 +783,12 @@
       "makeId": "50",
       "makeName": "GWM (Great Wall Motor)",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 38,
-      "updatedAt": "2026-07-12T16:26:38.706505+00:00"
+      "updatedAt": "2026-10-16T18:44:38.520745+00:00",
+      "discoveryDone": 42,
+      "discoveryTotal": 42,
+      "modificationCount": 61
     },
     "51": {
       "makeId": "51",
@@ -837,9 +866,12 @@
       "makeId": "64",
       "makeName": "IJ",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 6,
-      "updatedAt": "2026-07-12T16:26:54.965642+00:00"
+      "updatedAt": "2026-10-16T07:37:43.374050+00:00",
+      "discoveryDone": 8,
+      "discoveryTotal": 8,
+      "modificationCount": 12
     },
     "65": {
       "makeId": "65",
@@ -877,17 +909,23 @@
       "makeId": "72",
       "makeName": "Geely",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 63,
-      "updatedAt": "2026-07-12T16:26:33.213304+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 65,
+      "updatedAt": "2026-10-18T08:03:43.902151+00:00",
+      "discoveryDone": 98,
+      "discoveryTotal": 98,
+      "modificationCount": 116
     },
     "74": {
       "makeId": "74",
       "makeName": "Isuzu",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 31,
-      "updatedAt": "2026-07-12T16:27:00.949152+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 32,
+      "updatedAt": "2026-10-16T11:36:35.559220+00:00",
+      "discoveryDone": 54,
+      "discoveryTotal": 54,
+      "modificationCount": 160
     },
     "76": {
       "makeId": "76",
@@ -917,9 +955,12 @@
       "makeId": "79",
       "makeName": "FAW",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 21,
-      "updatedAt": "2026-07-12T16:26:23.551481+00:00"
+      "updatedAt": "2026-10-16T09:31:34.472661+00:00",
+      "discoveryDone": 27,
+      "discoveryTotal": 27,
+      "modificationCount": 29
     },
     "80": {
       "makeId": "80",
@@ -1005,9 +1046,12 @@
       "makeId": "94",
       "makeName": "Saipa",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 8,
-      "updatedAt": "2026-07-12T16:28:25.383225+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 9,
+      "updatedAt": "2026-10-16T07:50:17.929853+00:00",
+      "discoveryDone": 10,
+      "discoveryTotal": 10,
+      "modificationCount": 11
     },
     "98": {
       "makeId": "98",
@@ -1037,9 +1081,12 @@
       "makeId": "109",
       "makeName": "JMC",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 5,
-      "updatedAt": "2026-07-12T16:27:09.990046+00:00"
+      "updatedAt": "2026-10-16T07:39:56.227080+00:00",
+      "discoveryDone": 5,
+      "discoveryTotal": 5,
+      "modificationCount": 9
     },
     "116": {
       "makeId": "116",
@@ -1077,9 +1124,12 @@
       "makeId": "127",
       "makeName": "MG",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 40,
-      "updatedAt": "2026-07-12T16:27:42.915545+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 41,
+      "updatedAt": "2026-10-16T17:52:18.936246+00:00",
+      "discoveryDone": 56,
+      "discoveryTotal": 56,
+      "modificationCount": 83
     },
     "134": {
       "makeId": "134",
@@ -1117,9 +1167,12 @@
       "makeId": "148",
       "makeName": "Dayun",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 3,
-      "updatedAt": "2026-07-12T16:26:07.697341+00:00"
+      "updatedAt": "2026-10-16T07:33:51.283694+00:00",
+      "discoveryDone": 3,
+      "discoveryTotal": 3,
+      "modificationCount": 3
     },
     "152": {
       "makeId": "152",
@@ -1141,9 +1194,12 @@
       "makeId": "163",
       "makeName": "Changan",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 53,
-      "updatedAt": "2026-07-15T08:04:12.725214+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 55,
+      "updatedAt": "2026-10-18T08:42:46.894668+00:00",
+      "discoveryDone": 84,
+      "discoveryTotal": 84,
+      "modificationCount": 102
     },
     "168": {
       "makeId": "168",
@@ -1165,9 +1221,12 @@
       "makeId": "175",
       "makeName": "GAC",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 32,
-      "updatedAt": "2026-07-12T16:26:31.489877+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 33,
+      "updatedAt": "2026-10-16T18:28:52.854640+00:00",
+      "discoveryDone": 43,
+      "discoveryTotal": 43,
+      "modificationCount": 50
     },
     "180": {
       "makeId": "180",
@@ -1197,9 +1256,12 @@
       "makeId": "226",
       "makeName": "BAW",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 5,
-      "updatedAt": "2026-07-17T11:18:28.873517+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 6,
+      "updatedAt": "2026-10-13T07:11:49.657808+00:00",
+      "discoveryDone": 7,
+      "discoveryTotal": 7,
+      "modificationCount": 9
     },
     "231": {
       "makeId": "231",
@@ -1213,9 +1275,12 @@
       "makeId": "233",
       "makeName": "Triumph",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 9,
-      "updatedAt": "2026-07-12T16:28:55.851621+00:00"
+      "updatedAt": "2026-10-16T07:58:47.329150+00:00",
+      "discoveryDone": 12,
+      "discoveryTotal": 12,
+      "modificationCount": 16
     },
     "236": {
       "makeId": "236",
@@ -1269,9 +1334,12 @@
       "makeId": "252",
       "makeName": "Mercedes-Maybach",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 11,
-      "updatedAt": "2026-07-12T16:27:40.680001+00:00"
+      "updatedAt": "2026-10-16T09:14:20.693415+00:00",
+      "discoveryDone": 15,
+      "discoveryTotal": 15,
+      "modificationCount": 15
     },
     "255": {
       "makeId": "255",
@@ -1405,9 +1473,12 @@
       "makeId": "384",
       "makeName": "JETOUR",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 13,
-      "updatedAt": "2026-07-12T16:27:06.058266+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 14,
+      "updatedAt": "2026-10-16T08:19:10.058940+00:00",
+      "discoveryDone": 18,
+      "discoveryTotal": 18,
+      "modificationCount": 21
     },
     "387": {
       "makeId": "387",
@@ -1493,9 +1564,12 @@
       "makeId": "405",
       "makeName": "DFSK",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 7,
-      "updatedAt": "2026-07-12T16:26:12.299708+00:00"
+      "updatedAt": "2026-10-16T07:46:03.683746+00:00",
+      "discoveryDone": 7,
+      "discoveryTotal": 7,
+      "modificationCount": 8
     },
     "408": {
       "makeId": "408",
@@ -1549,17 +1623,23 @@
       "makeId": "415",
       "makeName": "Nio",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 10,
-      "updatedAt": "2026-07-12T16:27:51.027739+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 11,
+      "updatedAt": "2026-10-16T08:04:36.416669+00:00",
+      "discoveryDone": 13,
+      "discoveryTotal": 13,
+      "modificationCount": 13
     },
     "417": {
       "makeId": "417",
       "makeName": "Voyah",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 5,
-      "updatedAt": "2026-07-12T16:29:06.168886+00:00"
+      "note": "Full autocatalog tree with modification discovery.",
+      "modelCount": 6,
+      "updatedAt": "2026-10-16T07:43:02.368172+00:00",
+      "discoveryDone": 7,
+      "discoveryTotal": 7,
+      "modificationCount": 11
     },
     "419": {
       "makeId": "419",
@@ -1589,9 +1669,12 @@
       "makeId": "424",
       "makeName": "IM",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 6,
-      "updatedAt": "2026-07-12T16:26:55.729017+00:00"
+      "updatedAt": "2026-10-16T07:53:48.435866+00:00",
+      "discoveryDone": 8,
+      "discoveryTotal": 8,
+      "modificationCount": 8
     },
     "425": {
       "makeId": "425",
@@ -1676,10 +1759,10 @@
     "476": {
       "makeId": "476",
       "makeName": "Seres",
-      "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
-      "modelCount": 1,
-      "updatedAt": "2026-07-12T16:28:29.398939+00:00"
+      "status": "empty_on_source",
+      "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "modelCount": 0,
+      "updatedAt": "2026-10-16T07:32:27.606532+00:00"
     },
     "477": {
       "makeId": "477",
@@ -1693,9 +1776,12 @@
       "makeId": "478",
       "makeName": "Forthing",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 11,
-      "updatedAt": "2026-07-12T16:26:27.435093+00:00"
+      "updatedAt": "2026-10-16T08:10:20.669529+00:00",
+      "discoveryDone": 11,
+      "discoveryTotal": 11,
+      "modificationCount": 11
     },
     "479": {
       "makeId": "479",
@@ -2413,9 +2499,12 @@
       "makeId": "568",
       "makeName": "Maxus",
       "status": "ok",
-      "note": "Restored from on-disk shard (full tree).",
+      "note": "Full autocatalog tree with modification discovery.",
       "modelCount": 16,
-      "updatedAt": "2026-07-12T16:27:37.246427+00:00"
+      "updatedAt": "2026-10-16T09:43:48.927158+00:00",
+      "discoveryDone": 22,
+      "discoveryTotal": 22,
+      "modificationCount": 40
     },
     "569": {
       "makeId": "569",
@@ -2493,9 +2582,9 @@
       "makeId": "578",
       "makeName": "OMODA JAECOO",
       "status": "empty_on_source",
-      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
-      "updatedAt": "2026-07-20T08:47:52.940855+00:00"
+      "updatedAt": "2026-10-16T07:33:55.182397+00:00"
     },
     "579": {
       "makeId": "579",
@@ -2925,9 +3014,9 @@
       "makeId": "632",
       "makeName": "Yangwang",
       "status": "empty_on_source",
-      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
-      "updatedAt": "2026-07-20T08:47:52.941463+00:00"
+      "updatedAt": "2026-10-16T07:32:24.078382+00:00"
     },
     "633": {
       "makeId": "633",
@@ -3205,17 +3294,17 @@
       "makeId": "858",
       "makeName": "Evolution",
       "status": "empty_on_source",
-      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
-      "updatedAt": "2026-07-20T08:47:52.941665+00:00"
+      "updatedAt": "2026-10-16T07:33:53.351237+00:00"
     },
     "861": {
       "makeId": "861",
       "makeName": "Shandong",
       "status": "empty_on_source",
-      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
-      "updatedAt": "2026-07-20T08:47:52.941806+00:00"
+      "updatedAt": "2026-10-16T07:32:22.324400+00:00"
     },
     "864": {
       "makeId": "864",
@@ -3245,9 +3334,9 @@
       "makeId": "869",
       "makeName": "Shelby",
       "status": "empty_on_source",
-      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
-      "updatedAt": "2026-07-20T08:47:52.941969+00:00"
+      "updatedAt": "2026-10-16T07:32:25.815862+00:00"
     },
     "871": {
       "makeId": "871",
@@ -3277,25 +3366,33 @@
       "makeId": "884",
       "makeName": "Cengo",
       "status": "empty_on_source",
-      "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch.",
+      "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch.",
       "modelCount": 0,
-      "updatedAt": "2026-07-20T08:47:52.942034+00:00"
+      "updatedAt": "2026-10-16T07:32:20.418030+00:00"
     }
   },
   "summary": {
     "ok": 357,
-    "empty_on_turbo": 0,
+    "empty_on_source": 7,
     "skipped_rate_limit": 0,
     "failed": 0,
-    "in_progress": 1,
+    "in_progress": 0,
     "completedMakeIds": 364,
     "remaining": 0,
     "remainingMakeIds": [],
     "remainingMakeIdsTruncated": 0,
     "failedMakeIds": [],
     "rateLimitedMakeIds": [],
-    "emptyMakeIds": []
+    "emptyMakeIds": [
+      "476",
+      "578",
+      "632",
+      "858",
+      "861",
+      "869",
+      "884"
+    ]
   },
-  "updatedAt": "2026-10-06T07:15:41.284000+00:00",
-  "note": "Per-make status in makes{}. skipped_rate_limit / empty_on_turbo / ok are in completedMakeIds (resume skips). failed stays out of completedMakeIds so --resume retries. Re-run rate-limited with --force-refetch --make-id <id>."
+  "updatedAt": "2026-10-18T18:23:20.924301+00:00",
+  "note": "Per-make status in makes{}. skipped_rate_limit / empty_on_source / ok are in completedMakeIds (resume skips). failed stays out of completedMakeIds so --resume retries. Re-run rate-limited with --force-refetch --make-id <id>."
 }

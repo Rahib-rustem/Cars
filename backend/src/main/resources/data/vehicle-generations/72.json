@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "72",
   "makeName": "Geely",
-  "fetchedAt": "2026-07-12T16:26:33.213304+00:00",
-  "modelCount": 63,
+  "fetchedAt": "2026-10-18T08:03:43.891558+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 89,
   "models": [
     {
       "modelId": "6886",
@@ -133,6 +135,30 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1477,
                   "powerHp": 177,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6f2daf8eae94ae114114.jpg",
+                  "thumbnailUrl": "catalog/thumbs/3703ed652b7c9fe02f01.jpg"
+                },
+                {
+                  "id": "8091",
+                  "optionName": "",
+                  "modelId": "4063",
+                  "modelName": "Atlas Pro",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1477,
+                  "powerHp": 190,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6f2daf8eae94ae114114.jpg",
@@ -605,6 +631,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/66002a77cba1bfc6a907.jpg",
                   "thumbnailUrl": "catalog/thumbs/9703698967875aeb3344.jpg"
+                },
+                {
+                  "id": "71899",
+                  "optionName": "1.5TD 260T MHEV DCT Battle",
+                  "modelId": "6890",
+                  "modelName": "Binyue",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1477,
+                  "powerHp": 258,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/66002a77cba1bfc6a907.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9703698967875aeb3344.jpg"
                 }
               ]
             }
@@ -643,6 +693,30 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1398,
                   "powerHp": 139,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/df8f44ef301e8d565c70.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c4dd49effe5b422740c6.jpg"
+                },
+                {
+                  "id": "71905",
+                  "optionName": "PHEV 1.5TD 260T DCT Honor",
+                  "modelId": "6890",
+                  "modelName": "Binyue",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1477,
+                  "powerHp": 177,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/df8f44ef301e8d565c70.jpg",
@@ -779,6 +853,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/a8f2ab4cab0f939feef2.jpg",
                   "thumbnailUrl": "catalog/thumbs/08de85752b0f731cd68d.jpg"
+                },
+                {
+                  "id": "76686",
+                  "optionName": "Super Fast",
+                  "modelId": "6891",
+                  "modelName": "Boyue",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a8f2ab4cab0f939feef2.jpg",
+                  "thumbnailUrl": "catalog/thumbs/08de85752b0f731cd68d.jpg"
                 }
               ]
             }
@@ -865,6 +963,30 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1499,
                   "powerHp": 181,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2be8de4f153132f30af3.jpg",
+                  "thumbnailUrl": "catalog/thumbs/366056ae29a06d48eca1.jpg"
+                },
+                {
+                  "id": "71929",
+                  "optionName": "Thor HiF 1.5 TD DHT Super Rui",
+                  "modelId": "6893",
+                  "modelName": "Boyue L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 245,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2be8de4f153132f30af3.jpg",
@@ -1548,6 +1670,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/1d137b0cd9691bface20.jpg",
                   "thumbnailUrl": "catalog/thumbs/6b2581d703898e8743e5.jpg"
+                },
+                {
+                  "id": "71948",
+                  "optionName": "PHEV 1.5T DCT Smart",
+                  "modelId": "6896",
+                  "modelName": "Emgrand GL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1477,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/1d137b0cd9691bface20.jpg",
+                  "thumbnailUrl": "catalog/thumbs/6b2581d703898e8743e5.jpg"
                 }
               ]
             }
@@ -1590,6 +1736,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/0f527a6ac4b1ebbd4abf.jpg",
                   "thumbnailUrl": "catalog/thumbs/e67eb5b3a9c975a0152c.jpg"
+                },
+                {
+                  "id": "71952",
+                  "optionName": "1.5T MHEV DCT Premium Smart",
+                  "modelId": "6896",
+                  "modelName": "Emgrand GL",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1477,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/0f527a6ac4b1ebbd4abf.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e67eb5b3a9c975a0152c.jpg"
                 }
               ]
             }
@@ -1628,6 +1798,30 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1398,
                   "powerHp": 141,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/0a7ea7dcdbf5fba7d23a.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4cdb4914ba58f9c47299.jpg"
+                },
+                {
+                  "id": "71956",
+                  "optionName": "EV 51.8 kWh Online Edition",
+                  "modelId": "6896",
+                  "modelName": "Emgrand GL",
+                  "generationId": "292",
+                  "generationName": "I Restaylinq 3",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 136,
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/0a7ea7dcdbf5fba7d23a.jpg",
@@ -1718,6 +1912,30 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1398,
                   "powerHp": 141,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/55cb4bc24696bfa06952.jpg",
+                  "thumbnailUrl": "catalog/thumbs/927f3b11320093860579.jpg"
+                },
+                {
+                  "id": "57794",
+                  "optionName": "Electric",
+                  "modelId": "3901",
+                  "modelName": "Emgrand GS",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 60,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/55cb4bc24696bfa06952.jpg",
@@ -1854,6 +2072,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/69b08f9570cf8b7ce526.jpg",
                   "thumbnailUrl": "catalog/thumbs/036a7017651c60e4c358.jpg"
+                },
+                {
+                  "id": "71915",
+                  "optionName": "PHEV ePro 1.5T DCT Exclusive",
+                  "modelId": "3903",
+                  "modelName": "Emgrand GT",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1477,
+                  "powerHp": 177,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/69b08f9570cf8b7ce526.jpg",
+                  "thumbnailUrl": "catalog/thumbs/036a7017651c60e4c358.jpg"
                 }
               ]
             }
@@ -1898,6 +2140,30 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1398,
                   "powerHp": 141,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/cab83e3111018e1561b0.jpg",
+                  "thumbnailUrl": "catalog/thumbs/03fdaf296b40ed832fc5.jpg"
+                },
+                {
+                  "id": "71959",
+                  "optionName": "PHEV HiP 1.5TD DHT Executive",
+                  "modelId": "6897",
+                  "modelName": "Emgrand L",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 181,
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/cab83e3111018e1561b0.jpg",
@@ -1967,8 +2233,8 @@
           "yearsLabel": "2011 – 2016",
           "yearFrom": 2011,
           "yearTo": 2016,
-          "photoUrl": "catalog/photos/15e6dcfc66d3a6cd0e17.jpg",
-          "thumbnailUrl": "catalog/thumbs/7ab54c4faed703ec0256.jpg",
+          "photoUrl": "catalog/photos/d6b3e36a98c01251c4a0.jpg",
+          "thumbnailUrl": "catalog/thumbs/1fefb5a1b7d99608cee6.jpg",
           "categories": [
             {
               "id": "21",
@@ -1996,8 +2262,8 @@
                   "powerHp": 126,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/15e6dcfc66d3a6cd0e17.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7ab54c4faed703ec0256.jpg"
+                  "photoUrl": "catalog/photos/d6b3e36a98c01251c4a0.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1fefb5a1b7d99608cee6.jpg"
                 }
               ]
             }
@@ -2051,8 +2317,8 @@
           "yearsLabel": "2018 – 2021",
           "yearFrom": 2018,
           "yearTo": 2021,
-          "photoUrl": "catalog/photos/00fdf358559ec6a64b94.jpg",
-          "thumbnailUrl": "catalog/thumbs/82f90d39274de0c3f2a7.jpg",
+          "photoUrl": "catalog/photos/af023d7d7317b7b64bea.jpg",
+          "thumbnailUrl": "catalog/thumbs/cd096a1b7710e597ffa4.jpg",
           "categories": [
             {
               "id": "21",
@@ -2080,8 +2346,8 @@
                   "powerHp": 131,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/00fdf358559ec6a64b94.jpg",
-                  "thumbnailUrl": "catalog/thumbs/82f90d39274de0c3f2a7.jpg"
+                  "photoUrl": "catalog/photos/af023d7d7317b7b64bea.jpg",
+                  "thumbnailUrl": "catalog/thumbs/cd096a1b7710e597ffa4.jpg"
                 }
               ]
             }
@@ -2282,12 +2548,60 @@
       ]
     },
     {
+      "modelId": "9472",
+      "modelName": "EX5 EM-i",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – i.z.",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e62c1609d43fad2225d5.jpg",
+          "thumbnailUrl": "catalog/thumbs/4a233be5d65eed59c717.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "83832",
+                  "optionName": "1.5 DHT EM-i Pro",
+                  "modelId": "9472",
+                  "modelName": "EX5 EM-i",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 313,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e62c1609d43fad2225d5.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4a233be5d65eed59c717.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "modelId": "6899",
       "modelName": "Farizon FX",
       "generations": [
         {
           "id": "32",
-          "name": "I (FY11)",
+          "name": "I",
           "yearsLabel": "2020 – 2023",
           "yearFrom": 2020,
           "yearTo": 2023,
@@ -2586,6 +2900,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/1a4614b917d875f0abc3.jpg",
                   "thumbnailUrl": "catalog/thumbs/0fd288e0b041347d3578.jpg"
+                },
+                {
+                  "id": "81769",
+                  "optionName": "",
+                  "modelId": "8903",
+                  "modelName": "Galaxy A7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/1a4614b917d875f0abc3.jpg",
+                  "thumbnailUrl": "catalog/thumbs/0fd288e0b041347d3578.jpg"
                 }
               ]
             }
@@ -2612,7 +2950,7 @@
               "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
               "modifications": [
                 {
-                  "id": "83425",
+                  "id": "83426",
                   "optionName": "",
                   "modelId": "5115",
                   "modelName": "Galaxy E8",
@@ -2690,17 +3028,17 @@
       ]
     },
     {
-      "modelId": "8959",
-      "modelName": "Galaxy M9",
+      "modelId": "9535",
+      "modelName": "Galaxy M7",
       "generations": [
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
-          "yearFrom": 2025,
+          "yearsLabel": "2026 – i.z.",
+          "yearFrom": 2026,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/0170497d1425d34013a3.jpg",
-          "thumbnailUrl": "catalog/thumbs/4210356fb0bd256d1c2a.jpg",
+          "photoUrl": "catalog/photos/1cea094dceda57cddcb1.jpg",
+          "thumbnailUrl": "catalog/thumbs/02dfa29c021a91ab500a.jpg",
           "categories": [
             {
               "id": "21",
@@ -2708,10 +3046,10 @@
               "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
-                  "id": "82182",
-                  "optionName": "",
-                  "modelId": "8959",
-                  "modelName": "Galaxy M9",
+                  "id": "83942",
+                  "optionName": "1.5 DHT",
+                  "modelId": "9535",
+                  "modelName": "Galaxy M7",
                   "generationId": "32",
                   "generationName": "I",
                   "categoryId": "21",
@@ -2724,12 +3062,12 @@
                   "transmissionId": "38",
                   "transmissionName": "Avtomat (DHT)",
                   "engineCapacityLiters": 1.5,
-                  "engineVolumeCc": 1477,
-                  "powerHp": 381,
-                  "seats": 6,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 238,
+                  "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/0170497d1425d34013a3.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4210356fb0bd256d1c2a.jpg"
+                  "photoUrl": "catalog/photos/1cea094dceda57cddcb1.jpg",
+                  "thumbnailUrl": "catalog/thumbs/02dfa29c021a91ab500a.jpg"
                 }
               ]
             }
@@ -2778,6 +3116,54 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/3fa6125d328562d1a13e.jpg",
                   "thumbnailUrl": "catalog/thumbs/18bb8f7a2034bc2478f3.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9507",
+      "modelName": "Galaxy Starshine 7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2026 – i.z.",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/e5d59465a892a24758b2.jpg",
+          "thumbnailUrl": "catalog/thumbs/52a8c0b87072e9182572.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "modifications": [
+                {
+                  "id": "83926",
+                  "optionName": "2WD",
+                  "modelId": "9507",
+                  "modelName": "Galaxy Starshine 7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/e5d59465a892a24758b2.jpg",
+                  "thumbnailUrl": "catalog/thumbs/52a8c0b87072e9182572.jpg"
                 }
               ]
             }
@@ -3029,8 +3415,8 @@
           "yearsLabel": "2022 – i.z.",
           "yearFrom": 2022,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/e7201aaa2b28a82753ed.jpg",
-          "thumbnailUrl": "catalog/thumbs/28fcf2b537c09ce0b85c.jpg",
+          "photoUrl": "catalog/photos/5c4d26fe9461207f14fc.jpg",
+          "thumbnailUrl": "catalog/thumbs/20b3a240bcd2e7550271.jpg",
           "categories": [
             {
               "id": "63",
@@ -3058,8 +3444,8 @@
                   "powerHp": 27,
                   "seats": 4,
                   "doors": 3,
-                  "photoUrl": "catalog/photos/e7201aaa2b28a82753ed.jpg",
-                  "thumbnailUrl": "catalog/thumbs/28fcf2b537c09ce0b85c.jpg"
+                  "photoUrl": "catalog/photos/5c4d26fe9461207f14fc.jpg",
+                  "thumbnailUrl": "catalog/thumbs/20b3a240bcd2e7550271.jpg"
                 }
               ]
             }
@@ -3290,6 +3676,30 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1477,
                   "powerHp": 174,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6cb8dbeb6ec4d14ba967.jpg",
+                  "thumbnailUrl": "catalog/thumbs/2708bac7ea8f41574f38.jpg"
+                },
+                {
+                  "id": "71981",
+                  "optionName": "1.5TD MHEV DCT Premium",
+                  "modelId": "3895",
+                  "modelName": "Jiaji",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1477,
+                  "powerHp": 258,
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6cb8dbeb6ec4d14ba967.jpg",
@@ -3849,7 +4259,7 @@
               "icon": "catalog/icons/b651205e15ffa7f7de31.png",
               "modifications": [
                 {
-                  "id": "83454",
+                  "id": "83452",
                   "optionName": "",
                   "modelId": "9154",
                   "modelName": "Radar King Kong",
@@ -3933,11 +4343,11 @@
         {
           "id": "32",
           "name": "I (FY11)",
-          "yearsLabel": "2020 – 2023",
+          "yearsLabel": "2020 – 2024",
           "yearFrom": 2020,
-          "yearTo": 2023,
-          "photoUrl": "catalog/photos/4af4c3ca14de15e688bb.jpg",
-          "thumbnailUrl": "catalog/thumbs/30800131ca90f9b85bfe.jpg",
+          "yearTo": 2024,
+          "photoUrl": "catalog/photos/3016d4722630c73a2db8.jpg",
+          "thumbnailUrl": "catalog/thumbs/825af9b662d0f772776b.jpg",
           "categories": [
             {
               "id": "72",
@@ -3965,8 +4375,32 @@
                   "powerHp": 199,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/4af4c3ca14de15e688bb.jpg",
-                  "thumbnailUrl": "catalog/thumbs/30800131ca90f9b85bfe.jpg"
+                  "photoUrl": "catalog/photos/3016d4722630c73a2db8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/825af9b662d0f772776b.jpg"
+                },
+                {
+                  "id": "8103",
+                  "optionName": "400T Xingyue 15.2kWh",
+                  "modelId": "4121",
+                  "modelName": "Tugella",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "categoryIcon": "catalog/icons/754adaf0e2c7a8d10b69.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1477,
+                  "powerHp": 258,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/3016d4722630c73a2db8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/825af9b662d0f772776b.jpg"
                 }
               ]
             }
@@ -4011,6 +4445,54 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2378,
                   "powerHp": 129,
+                  "seats": 7,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/fb247a1009afc744534e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ec7c96d36373fdf7a2af.jpg"
+                },
+                {
+                  "id": "8988",
+                  "optionName": "",
+                  "modelId": "2884",
+                  "modelName": "TX4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "categoryIcon": "catalog/icons/088886ff2a397eb3936f.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2499,
+                  "powerHp": 102,
+                  "seats": 7,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/fb247a1009afc744534e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ec7c96d36373fdf7a2af.jpg"
+                },
+                {
+                  "id": "8987",
+                  "optionName": "",
+                  "modelId": "2884",
+                  "modelName": "TX4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "categoryIcon": "catalog/icons/088886ff2a397eb3936f.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2499,
+                  "powerHp": 102,
                   "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/fb247a1009afc744534e.jpg",
@@ -4471,6 +4953,54 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/fcdb27ee26488103f9c4.jpg",
                   "thumbnailUrl": "catalog/thumbs/216495019eb667f390d8.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8959",
+      "modelName": "Galaxy M9",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – i.z.",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/0170497d1425d34013a3.jpg",
+          "thumbnailUrl": "catalog/thumbs/4210356fb0bd256d1c2a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "82182",
+                  "optionName": "",
+                  "modelId": "8959",
+                  "modelName": "Galaxy M9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1477,
+                  "powerHp": 381,
+                  "seats": 6,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0170497d1425d34013a3.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4210356fb0bd256d1c2a.jpg"
                 }
               ]
             }

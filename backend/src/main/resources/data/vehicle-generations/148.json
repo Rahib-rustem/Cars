@@ -3,7 +3,9 @@
   "source": "cars-catalog",
   "makeId": "148",
   "makeName": "Dayun",
-  "fetchedAt": "2026-07-12T16:26:07.697341+00:00",
+  "fetchedAt": "2026-10-16T07:33:51.281177+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
   "modelCount": 3,
   "models": [
     {

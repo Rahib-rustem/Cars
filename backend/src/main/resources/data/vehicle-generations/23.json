@@ -600,6 +600,90 @@
       "modelName": "Allex",
       "generations": [
         {
+          "categories": [
+            {
+              "icon": "catalog/icons/92dcf5ec383e39f87c84.png",
+              "id": "2",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/92dcf5ec383e39f87c84.png",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1496,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "13350",
+                  "modelId": "6105",
+                  "modelName": "Allex",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/81330315d59530cb63b3.jpg",
+                  "powerHp": 105,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/1639c40748d7769841ad.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Hetçbek, 5 qapı"
+            }
+          ],
+          "id": "32",
+          "name": "I",
+          "photoUrl": "catalog/photos/81330315d59530cb63b3.jpg",
+          "thumbnailUrl": "catalog/thumbs/1639c40748d7769841ad.jpg",
+          "yearFrom": 2001,
+          "yearTo": 2002,
+          "yearsLabel": "2001 – 2002"
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/92dcf5ec383e39f87c84.png",
+              "id": "2",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/92dcf5ec383e39f87c84.png",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1496,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "id": "13363",
+                  "modelId": "6105",
+                  "modelName": "Allex",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/9f8a4119b6670a795ec0.jpg",
+                  "powerHp": 105,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/37c5d76ba166323728fc.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Hetçbek, 5 qapı"
+            }
+          ],
+          "id": "44",
+          "name": "I Restaylinq",
+          "photoUrl": "catalog/photos/9f8a4119b6670a795ec0.jpg",
+          "thumbnailUrl": "catalog/thumbs/37c5d76ba166323728fc.jpg",
+          "yearFrom": 2002,
+          "yearTo": 2004,
+          "yearsLabel": "2002 – 2004"
+        },
+        {
           "id": "241",
           "name": "I Restaylinq 2",
           "yearsLabel": "2004 – 2006",
@@ -647,6 +731,90 @@
       "modelId": "6106",
       "modelName": "Allion",
       "generations": [
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "id": "1",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1496,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "47573",
+                  "modelId": "6106",
+                  "modelName": "Allion",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/37a5fc3cc4f56a589d47.jpg",
+                  "powerHp": 109,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/9bc1dd0b6a30148a3b1a.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Sedan"
+            }
+          ],
+          "id": "32",
+          "name": "I",
+          "photoUrl": "catalog/photos/37a5fc3cc4f56a589d47.jpg",
+          "thumbnailUrl": "catalog/thumbs/9bc1dd0b6a30148a3b1a.jpg",
+          "yearFrom": 2001,
+          "yearTo": 2004,
+          "yearsLabel": "2001 – 2004"
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "id": "1",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1496,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "id": "47569",
+                  "modelId": "6106",
+                  "modelName": "Allion",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/29c8c626621af1e9f60c.jpg",
+                  "powerHp": 109,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/7753df3d54d182063b7c.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Sedan"
+            }
+          ],
+          "id": "44",
+          "name": "I Restaylinq",
+          "photoUrl": "catalog/photos/29c8c626621af1e9f60c.jpg",
+          "thumbnailUrl": "catalog/thumbs/7753df3d54d182063b7c.jpg",
+          "yearFrom": 2004,
+          "yearTo": 2007,
+          "yearsLabel": "2004 – 2007"
+        },
         {
           "id": "45",
           "name": "II (R70/XU40)",
@@ -4728,7 +4896,7 @@
       "generations": [
         {
           "id": "32",
-          "name": "I (XU20)",
+          "name": "I",
           "yearsLabel": "2000 – 2003",
           "yearFrom": 2000,
           "yearTo": 2003,
@@ -5312,6 +5480,54 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/335bafc4d22015166768.jpg",
                   "thumbnailUrl": "catalog/thumbs/93a8f6ffaa918ac866bd.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "80797",
+                  "modelId": "8545",
+                  "modelName": "bZ3X",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/335bafc4d22015166768.jpg",
+                  "powerHp": 204,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/93a8f6ffaa918ac866bd.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "80799",
+                  "modelId": "8545",
+                  "modelName": "bZ3X",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/335bafc4d22015166768.jpg",
+                  "powerHp": 204,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/93a8f6ffaa918ac866bd.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -6755,6 +6971,48 @@
           ]
         },
         {
+          "categories": [
+            {
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "id": "1",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1838,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "id": "56280",
+                  "modelId": "273",
+                  "modelName": "Camry",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/5de185433b89a28b5b1c.jpg",
+                  "powerHp": 125,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/2cb98563139ea90c36d4.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Sedan"
+            }
+          ],
+          "id": "18",
+          "name": "IV (V40)",
+          "photoUrl": "catalog/photos/5de185433b89a28b5b1c.jpg",
+          "thumbnailUrl": "catalog/thumbs/2cb98563139ea90c36d4.jpg",
+          "yearFrom": 1994,
+          "yearTo": 1998,
+          "yearsLabel": "1994 – 1998"
+        },
+        {
           "id": "18",
           "name": "IV (XV20)",
           "yearsLabel": "1996 – 2002",
@@ -7542,6 +7800,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/a81b5ae39582dbee199b.jpg",
                   "thumbnailUrl": "catalog/thumbs/3dbe21234315f2a0cc76.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2487,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "213",
+                  "generationName": "IX",
+                  "id": "83886",
+                  "modelId": "273",
+                  "modelName": "Camry",
+                  "optionName": "2.5",
+                  "photoUrl": "catalog/photos/a81b5ae39582dbee199b.jpg",
+                  "powerHp": 204,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/3dbe21234315f2a0cc76.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
                 }
               ]
             }
@@ -14212,61 +14494,6 @@
                   "thumbnailUrl": "catalog/thumbs/2c82bc9906d27e33b340.jpg"
                 }
               ]
-            },
-            {
-              "id": "4",
-              "name": "Universal, 5 qapı",
-              "icon": "catalog/icons/18640102a8df44ec6dfe.png",
-              "modifications": [
-                {
-                  "id": "48714",
-                  "optionName": "",
-                  "modelId": "275",
-                  "modelName": "Corolla",
-                  "generationId": "220",
-                  "generationName": "XII",
-                  "categoryId": "4",
-                  "categoryName": "Universal, 5 qapı",
-                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "1",
-                  "transmissionName": "Mexaniki (MT)",
-                  "engineCapacityLiters": 1.2,
-                  "engineVolumeCc": 1197,
-                  "powerHp": 116,
-                  "seats": 5,
-                  "doors": 5,
-                  "photoUrl": "catalog/photos/a2b78a9651501240e2b1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b39086f3454d2772c9b5.jpg"
-                },
-                {
-                  "id": "48715",
-                  "optionName": "",
-                  "modelId": "275",
-                  "modelName": "Corolla",
-                  "generationId": "220",
-                  "generationName": "XII",
-                  "categoryId": "4",
-                  "categoryName": "Universal, 5 qapı",
-                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
-                  "fuelTypeId": "5",
-                  "fuelTypeName": "Hibrid",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "4",
-                  "transmissionName": "Avtomat (Variator)",
-                  "engineCapacityLiters": 1.8,
-                  "engineVolumeCc": 1798,
-                  "powerHp": 98,
-                  "seats": 5,
-                  "doors": 5,
-                  "photoUrl": "catalog/photos/a2b78a9651501240e2b1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b39086f3454d2772c9b5.jpg"
-                }
-              ]
             }
           ]
         },
@@ -14386,61 +14613,6 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/e7496fe3a158523f711d.jpg",
                   "thumbnailUrl": "catalog/thumbs/f334198b411b62bfaa3d.jpg"
-                }
-              ]
-            },
-            {
-              "id": "4",
-              "name": "Universal, 5 qapı",
-              "icon": "catalog/icons/18640102a8df44ec6dfe.png",
-              "modifications": [
-                {
-                  "id": "73893",
-                  "optionName": "Touring 1.5 G",
-                  "modelId": "275",
-                  "modelName": "Corolla",
-                  "generationId": "8859",
-                  "generationName": "XII Restaylinq",
-                  "categoryId": "4",
-                  "categoryName": "Universal, 5 qapı",
-                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "4",
-                  "transmissionName": "Avtomat (Variator)",
-                  "engineCapacityLiters": 1.5,
-                  "engineVolumeCc": 1490,
-                  "powerHp": 120,
-                  "seats": 5,
-                  "doors": 5,
-                  "photoUrl": "catalog/photos/11bb1ee38f66388fded1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4e6e9e172cdc15f5e039.jpg"
-                },
-                {
-                  "id": "73894",
-                  "optionName": "Touring 1.8 Hybrid G",
-                  "modelId": "275",
-                  "modelName": "Corolla",
-                  "generationId": "8859",
-                  "generationName": "XII Restaylinq",
-                  "categoryId": "4",
-                  "categoryName": "Universal, 5 qapı",
-                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
-                  "fuelTypeId": "5",
-                  "fuelTypeName": "Hibrid",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "4",
-                  "transmissionName": "Avtomat (Variator)",
-                  "engineCapacityLiters": 1.8,
-                  "engineVolumeCc": 1798,
-                  "powerHp": 98,
-                  "seats": 5,
-                  "doors": 5,
-                  "photoUrl": "catalog/photos/11bb1ee38f66388fded1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4e6e9e172cdc15f5e039.jpg"
                 }
               ]
             }
@@ -16023,8 +16195,81 @@
                   "thumbnailUrl": "catalog/thumbs/0d23954e5664d45f53ce.jpg"
                 }
               ]
+            },
+            {
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
+              "id": "3",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "doors": 2,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1452,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "id": "48747",
+                  "modelId": "6131",
+                  "modelName": "Corolla Levin",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/9988727a49d3a8666e53.jpg",
+                  "powerHp": 85,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/24ae2dccb16e91239295.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Kupe"
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
+              "id": "3",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "doors": 2,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1498,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "19",
+                  "generationName": "V",
+                  "id": "48752",
+                  "modelId": "6131",
+                  "modelName": "Corolla Levin",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/0d2cd6ca9c5bece8f950.jpg",
+                  "powerHp": 85,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/13ee0baf5bfaf184517b.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Kupe"
+            }
+          ],
+          "id": "19",
+          "name": "V (AE91/AE92)",
+          "photoUrl": "catalog/photos/0d2cd6ca9c5bece8f950.jpg",
+          "thumbnailUrl": "catalog/thumbs/13ee0baf5bfaf184517b.jpg",
+          "yearFrom": 1987,
+          "yearTo": 1991,
+          "yearsLabel": "1987 – 1991"
         },
         {
           "id": "20",
@@ -16478,7 +16723,7 @@
       "generations": [
         {
           "id": "32",
-          "name": "I (T24)",
+          "name": "I",
           "yearsLabel": "2001 – 2004",
           "yearFrom": 2001,
           "yearTo": 2004,
@@ -16544,7 +16789,7 @@
         },
         {
           "id": "44",
-          "name": "I Restaylinq (T24)",
+          "name": "I Restaylinq",
           "yearsLabel": "2004 – 2007",
           "yearFrom": 2004,
           "yearTo": 2007,
@@ -16575,7 +16820,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 110,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7decb4b486fa9789fc4b.jpg",
                   "thumbnailUrl": "catalog/thumbs/8070ab9b76f41a3cfc8b.jpg"
@@ -16599,7 +16844,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1995,
                   "powerHp": 116,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7decb4b486fa9789fc4b.jpg",
                   "thumbnailUrl": "catalog/thumbs/8070ab9b76f41a3cfc8b.jpg"
@@ -16641,7 +16886,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 110,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/eb091d2374992327f73a.jpg",
                   "thumbnailUrl": "catalog/thumbs/dda19dfbbf8e4216ac69.jpg"
@@ -16665,7 +16910,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1995,
                   "powerHp": 116,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/eb091d2374992327f73a.jpg",
                   "thumbnailUrl": "catalog/thumbs/dda19dfbbf8e4216ac69.jpg"
@@ -17971,6 +18216,79 @@
           ]
         },
         {
+          "categories": [
+            {
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
+              "id": "63",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "doors": 3,
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1296,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "id": "77959",
+                  "modelId": "6137",
+                  "modelName": "Corsa",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/13a96a42c3c814a15420.jpg",
+                  "powerHp": 73,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/6b10cf083b7483dfcc11.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Hetçbek, 3 qapı"
+            },
+            {
+              "icon": "catalog/icons/92dcf5ec383e39f87c84.png",
+              "id": "2",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/92dcf5ec383e39f87c84.png",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1296,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "id": "77969",
+                  "modelId": "6137",
+                  "modelName": "Corsa",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/635f926c60b6d00c0dc3.jpg",
+                  "powerHp": 73,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/af9dd836e46aa4b3246c.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Hetçbek, 5 qapı"
+            }
+          ],
+          "id": "17",
+          "name": "III (L30)",
+          "photoUrl": "catalog/photos/635f926c60b6d00c0dc3.jpg",
+          "thumbnailUrl": "catalog/thumbs/af9dd836e46aa4b3246c.jpg",
+          "yearFrom": 1986,
+          "yearTo": 1990,
+          "yearsLabel": "1986 – 1990"
+        },
+        {
           "id": "18",
           "name": "IV (L40)",
           "yearsLabel": "1990 – 1994",
@@ -18035,6 +18353,79 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
+              "id": "63",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "doors": 3,
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1331,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "234",
+                  "generationName": "V Restaylinq",
+                  "id": "31059",
+                  "modelId": "6137",
+                  "modelName": "Corsa",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/815441332803ecd43e25.jpg",
+                  "powerHp": 85,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/784db890e4168e3d5cdf.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Hetçbek, 3 qapı"
+            },
+            {
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "id": "1",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1331,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "234",
+                  "generationName": "V Restaylinq",
+                  "id": "48897",
+                  "modelId": "6137",
+                  "modelName": "Corsa",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/f725e1b212b6e7a49f7f.jpg",
+                  "powerHp": 85,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/c94898e4c30a58b12f6c.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Sedan"
+            }
+          ],
+          "id": "234",
+          "name": "V Restaylinq (L50)",
+          "photoUrl": "catalog/photos/815441332803ecd43e25.jpg",
+          "thumbnailUrl": "catalog/thumbs/784db890e4168e3d5cdf.jpg",
+          "yearFrom": 1997,
+          "yearTo": 1999,
+          "yearsLabel": "1997 – 1999"
         }
       ]
     },
@@ -22078,6 +22469,48 @@
       "modelName": "Estima",
       "generations": [
         {
+          "categories": [
+            {
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "id": "5",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 4,
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2438,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "67551",
+                  "modelId": "1185",
+                  "modelName": "Estima",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/488d267db1ed1fe8093c.jpg",
+                  "powerHp": 132,
+                  "seats": 7,
+                  "thumbnailUrl": "catalog/thumbs/30a03d9520d2425a6b47.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Minivan"
+            }
+          ],
+          "id": "32",
+          "name": "I",
+          "photoUrl": "catalog/photos/488d267db1ed1fe8093c.jpg",
+          "thumbnailUrl": "catalog/thumbs/30a03d9520d2425a6b47.jpg",
+          "yearFrom": 1990,
+          "yearTo": 2000,
+          "yearsLabel": "1990 – 2000"
+        },
+        {
           "id": "45",
           "name": "II (XA20)",
           "yearsLabel": "2000 – 2003",
@@ -22110,7 +22543,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2364,
                   "powerHp": 160,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/530658cc783e62a6a315.jpg",
                   "thumbnailUrl": "catalog/thumbs/fc228854454e2f5f79a9.jpg"
@@ -22242,7 +22675,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2362,
                   "powerHp": 170,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/fd9a9f0c08b9ff44275b.jpg",
                   "thumbnailUrl": "catalog/thumbs/dce8b561783f8b76f6dc.jpg"
@@ -23360,7 +23793,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1988,
                   "powerHp": 135,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/eee216179475f72043ff.jpg",
                   "thumbnailUrl": "catalog/thumbs/9e644f797d5260341a1b.jpg"
@@ -23384,7 +23817,7 @@
                   "engineCapacityLiters": 2.2,
                   "engineVolumeCc": 2184,
                   "powerHp": 94,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/eee216179475f72043ff.jpg",
                   "thumbnailUrl": "catalog/thumbs/9e644f797d5260341a1b.jpg"
@@ -23624,7 +24057,7 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2693,
                   "powerHp": 145,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e0e39621f72aeae169d3.jpg",
                   "thumbnailUrl": "catalog/thumbs/e84cde260338e88cc784.jpg"
@@ -23648,7 +24081,7 @@
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 2982,
                   "powerHp": 130,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e0e39621f72aeae169d3.jpg",
                   "thumbnailUrl": "catalog/thumbs/e84cde260338e88cc784.jpg"
@@ -24303,7 +24736,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1812,
                   "powerHp": 95,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/06f6a7c2f874ddc1de85.jpg",
                   "thumbnailUrl": "catalog/thumbs/a7f6301bae0d36af0e67.jpg"
@@ -24327,7 +24760,7 @@
                   "engineCapacityLiters": 2.2,
                   "engineVolumeCc": 2188,
                   "powerHp": 72,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/06f6a7c2f874ddc1de85.jpg",
                   "thumbnailUrl": "catalog/thumbs/a7f6301bae0d36af0e67.jpg"
@@ -25149,7 +25582,7 @@
                   "engineCapacityLiters": 3.5,
                   "engineVolumeCc": 3456,
                   "powerHp": 281,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b3d1664b50554021b8d2.jpg",
                   "thumbnailUrl": "catalog/thumbs/0d68da0c2c8ecd791e46.jpg"
@@ -25173,7 +25606,7 @@
                   "engineCapacityLiters": 2.8,
                   "engineVolumeCc": 2755,
                   "powerHp": 156,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b3d1664b50554021b8d2.jpg",
                   "thumbnailUrl": "catalog/thumbs/0d68da0c2c8ecd791e46.jpg"
@@ -25197,7 +25630,7 @@
                   "engineCapacityLiters": 2.8,
                   "engineVolumeCc": 2755,
                   "powerHp": 156,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b3d1664b50554021b8d2.jpg",
                   "thumbnailUrl": "catalog/thumbs/0d68da0c2c8ecd791e46.jpg"
@@ -28780,7 +29213,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2362,
                   "powerHp": 160,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c93879a75f4a18bbd307.jpg",
                   "thumbnailUrl": "catalog/thumbs/eaf3751140b8b1c18818.jpg"
@@ -28822,7 +29255,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2362,
                   "powerHp": 160,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/bbb971528e817df338f9.jpg",
                   "thumbnailUrl": "catalog/thumbs/f2b5f354e1bb4b08620f.jpg"
@@ -29392,7 +29825,7 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2700,
                   "powerHp": 187,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/618b86e9a702f309d38f.jpg",
                   "thumbnailUrl": "catalog/thumbs/e24b9c4baf6279bd4f19.jpg"
@@ -29400,6 +29833,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2700,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "id": "49585",
+                  "modelId": "1417",
+                  "modelName": "Kluger",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/674331c55a58db25d81e.jpg",
+                  "powerHp": 187,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/ec292c2eb416be3d3c89.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "46",
+          "name": "II Restaylinq (R70/XU40)",
+          "photoUrl": "catalog/photos/674331c55a58db25d81e.jpg",
+          "thumbnailUrl": "catalog/thumbs/ec292c2eb416be3d3c89.jpg",
+          "yearFrom": 2010,
+          "yearTo": 2013,
+          "yearsLabel": "2010 – 2013"
         }
       ]
     },
@@ -29440,7 +29915,7 @@
                   "engineCapacityLiters": 3.4,
                   "engineVolumeCc": 3386,
                   "powerHp": 84,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/fc8aee0b6b147cbfec2e.jpg",
                   "thumbnailUrl": "catalog/thumbs/79ad1b0ab8fae84036ce.jpg"
@@ -29544,7 +30019,7 @@
                   "engineCapacityLiters": 3.9,
                   "engineVolumeCc": 3878,
                   "powerHp": 133,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/ce45599923c3bed36de8.jpg",
                   "thumbnailUrl": "catalog/thumbs/4374e1ff182774220ce0.jpg"
@@ -30353,7 +30828,7 @@
                   "engineCapacityLiters": 4.5,
                   "engineVolumeCc": 4477,
                   "powerHp": 205,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1a7b2d4d9f8c85a91ebe.jpg",
                   "thumbnailUrl": "catalog/thumbs/4102500a434818ccf201.jpg"
@@ -30443,7 +30918,7 @@
                   "engineCapacityLiters": 4.5,
                   "engineVolumeCc": 4477,
                   "powerHp": 212,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/00d832affc05050a8c9a.jpg",
                   "thumbnailUrl": "catalog/thumbs/a0d8ab31aa08d286ef5c.jpg"
@@ -30733,7 +31208,7 @@
                   "engineCapacityLiters": 4.5,
                   "engineVolumeCc": 4476,
                   "powerHp": 212,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b132a5744acfcbf8917a.jpg",
                   "thumbnailUrl": "catalog/thumbs/b54f95999c9c3b64b898.jpg"
@@ -30823,7 +31298,7 @@
                   "engineCapacityLiters": 4.5,
                   "engineVolumeCc": 4476,
                   "powerHp": 212,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/bde2b5b0e6de1acebd98.jpg",
                   "thumbnailUrl": "catalog/thumbs/86f6db78db2bca732e73.jpg"
@@ -31082,7 +31557,7 @@
                   "engineCapacityLiters": 4.0,
                   "engineVolumeCc": 3956,
                   "powerHp": 228,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0d804505ef9a7673b78e.jpg",
                   "thumbnailUrl": "catalog/thumbs/43883b103d3934843d1a.jpg"
@@ -31430,72 +31905,6 @@
           ]
         },
         {
-          "id": "906",
-          "name": "300 Series",
-          "yearsLabel": "2021 – i.z.",
-          "yearFrom": 2021,
-          "yearTo": 2026,
-          "photoUrl": "catalog/photos/c1e317a0258be7420621.jpg",
-          "thumbnailUrl": "catalog/thumbs/0ccb4039d6d892759dbd.jpg",
-          "categories": [
-            {
-              "id": "21",
-              "name": "Offroader / SUV, 5 qapı",
-              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
-              "modifications": [
-                {
-                  "id": "8274",
-                  "optionName": "",
-                  "modelId": "278",
-                  "modelName": "Land Cruiser",
-                  "generationId": "906",
-                  "generationName": "300 Series",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "3",
-                  "gearName": "Tam",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "engineCapacityLiters": 3.4,
-                  "engineVolumeCc": 3445,
-                  "powerHp": 415,
-                  "seats": null,
-                  "doors": 5,
-                  "photoUrl": "catalog/photos/c1e317a0258be7420621.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0ccb4039d6d892759dbd.jpg"
-                },
-                {
-                  "id": "8272",
-                  "optionName": "",
-                  "modelId": "278",
-                  "modelName": "Land Cruiser",
-                  "generationId": "906",
-                  "generationName": "300 Series",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
-                  "fuelTypeId": "2",
-                  "fuelTypeName": "Dizel",
-                  "gearId": "3",
-                  "gearName": "Tam",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "engineCapacityLiters": 3.3,
-                  "engineVolumeCc": 3346,
-                  "powerHp": 299,
-                  "seats": null,
-                  "doors": 5,
-                  "photoUrl": "catalog/photos/c1e317a0258be7420621.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0ccb4039d6d892759dbd.jpg"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "9288",
           "name": "70 Series Restaylinq 4",
           "yearsLabel": "2023 – i.z.",
@@ -31721,6 +32130,96 @@
                   "doors": 2,
                   "photoUrl": "catalog/photos/c5bc5d3a3cad6adf0df3.jpg",
                   "thumbnailUrl": "catalog/thumbs/1519a0d24d21678d32be.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "906",
+          "name": "300 Series",
+          "yearsLabel": "2026 – i.z.",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/c1e317a0258be7420621.jpg",
+          "thumbnailUrl": "catalog/thumbs/0ccb4039d6d892759dbd.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "8274",
+                  "optionName": "",
+                  "modelId": "278",
+                  "modelName": "Land Cruiser",
+                  "generationId": "906",
+                  "generationName": "300 Series",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.4,
+                  "engineVolumeCc": 3445,
+                  "powerHp": 415,
+                  "seats": null,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c1e317a0258be7420621.jpg",
+                  "thumbnailUrl": "catalog/thumbs/0ccb4039d6d892759dbd.jpg"
+                },
+                {
+                  "id": "8272",
+                  "optionName": "",
+                  "modelId": "278",
+                  "modelName": "Land Cruiser",
+                  "generationId": "906",
+                  "generationName": "300 Series",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.3,
+                  "engineVolumeCc": 3346,
+                  "powerHp": 299,
+                  "seats": null,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c1e317a0258be7420621.jpg",
+                  "thumbnailUrl": "catalog/thumbs/0ccb4039d6d892759dbd.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3445,
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "906",
+                  "generationName": "300 Series",
+                  "id": "83903",
+                  "modelId": "278",
+                  "modelName": "Land Cruiser",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/97a51b6e43f26381824f.jpg",
+                  "powerHp": 457,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/eb1f71a6116f2b77022e.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
                 }
               ]
             }
@@ -31952,7 +32451,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2446,
                   "powerHp": 85,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a7e6fd93c342aadc6aba.jpg",
                   "thumbnailUrl": "catalog/thumbs/a55768abefd111f29926.jpg"
@@ -32387,7 +32886,7 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2694,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d13273e9f3b4d5ef94ec.jpg",
                   "thumbnailUrl": "catalog/thumbs/bd78e2b2e90a91de0353.jpg"
@@ -32556,7 +33055,7 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2693,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6da5292f6cf56dea5877.jpg",
                   "thumbnailUrl": "catalog/thumbs/fed42695e0d779d564a8.jpg"
@@ -32701,7 +33200,7 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2693,
                   "powerHp": 163,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7a31a5bd060a95939362.jpg",
                   "thumbnailUrl": "catalog/thumbs/54756bb9929e95f6ae77.jpg"
@@ -32870,7 +33369,7 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2694,
                   "powerHp": 163,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cd9173058c3a4382353b.jpg",
                   "thumbnailUrl": "catalog/thumbs/36700e5060015f792be5.jpg"
@@ -32918,7 +33417,7 @@
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 2982,
                   "powerHp": 173,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cd9173058c3a4382353b.jpg",
                   "thumbnailUrl": "catalog/thumbs/36700e5060015f792be5.jpg"
@@ -33225,6 +33724,37 @@
                   "thumbnailUrl": "catalog/thumbs/8d4096fba25f6d1011db.jpg"
                 }
               ]
+            },
+            {
+              "icon": "catalog/icons/fde0949e2cf6c7965704.png",
+              "id": "68",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/fde0949e2cf6c7965704.png",
+                  "categoryId": "68",
+                  "categoryName": "Offroader / SUV, 3 qapı",
+                  "doors": 3,
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2754,
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "6381",
+                  "generationName": "150 Series Restaylinq 3",
+                  "id": "84045",
+                  "modelId": "6158",
+                  "modelName": "Land Cruiser Prado",
+                  "optionName": "2.8 MT 3dr",
+                  "photoUrl": "catalog/photos/78e2bbdfb059bd4cc955.jpg",
+                  "powerHp": 177,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/ae2c5befa65ced305175.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Offroader / SUV, 3 qapı"
             }
           ]
         },
@@ -33509,7 +34039,7 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1486,
                   "powerHp": 70,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/92be680834560e279f80.jpg",
                   "thumbnailUrl": "catalog/thumbs/e8747437825de63bb098.jpg"
@@ -33533,7 +34063,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1974,
                   "powerHp": 70,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/92be680834560e279f80.jpg",
                   "thumbnailUrl": "catalog/thumbs/e8747437825de63bb098.jpg"
@@ -33678,7 +34208,7 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1486,
                   "powerHp": 70,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/405d788cb4a943950e52.jpg",
                   "thumbnailUrl": "catalog/thumbs/fbe68db36a5927fb362b.jpg"
@@ -33702,7 +34232,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1974,
                   "powerHp": 85,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/405d788cb4a943950e52.jpg",
                   "thumbnailUrl": "catalog/thumbs/fbe68db36a5927fb362b.jpg"
@@ -33726,7 +34256,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1974,
                   "powerHp": 85,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/405d788cb4a943950e52.jpg",
                   "thumbnailUrl": "catalog/thumbs/fbe68db36a5927fb362b.jpg"
@@ -35952,7 +36482,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1986,
                   "powerHp": 140,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8a4c77085c4e8e671375.jpg",
                   "thumbnailUrl": "catalog/thumbs/2cd23bab8b4b3cc7e34d.jpg"
@@ -35960,6 +36490,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "id": "5",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1987,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "id": "49998",
+                  "modelId": "2113",
+                  "modelName": "Noah",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/2b02f8742aeaad1b98b5.jpg",
+                  "powerHp": 152,
+                  "seats": 7,
+                  "thumbnailUrl": "catalog/thumbs/ed62f6b26e6c164ed561.jpg",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)"
+                }
+              ],
+              "name": "Minivan"
+            }
+          ],
+          "id": "17",
+          "name": "III (R80)",
+          "photoUrl": "catalog/photos/2b02f8742aeaad1b98b5.jpg",
+          "thumbnailUrl": "catalog/thumbs/ed62f6b26e6c164ed561.jpg",
+          "yearFrom": 2014,
+          "yearTo": 2017,
+          "yearsLabel": "2014 – 2017"
         },
         {
           "id": "281",
@@ -36547,7 +37119,7 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1495,
                   "powerHp": 109,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c6d8508b9c0705ff5304.jpg",
                   "thumbnailUrl": "catalog/thumbs/c4d31ebdb6a0fad09a29.jpg"
@@ -37215,6 +37787,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "id": "1",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1496,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "449",
+                  "generationName": "II Restaylinq 2",
+                  "id": "50049",
+                  "modelId": "5111",
+                  "modelName": "Premio",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/054fbffed310fb6cc2a9.jpg",
+                  "powerHp": 109,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/2b365c73920e6f9ef963.jpg",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)"
+                }
+              ],
+              "name": "Sedan"
+            }
+          ],
+          "id": "449",
+          "name": "II Restaylinq 2 (T26)",
+          "photoUrl": "catalog/photos/054fbffed310fb6cc2a9.jpg",
+          "thumbnailUrl": "catalog/thumbs/2b365c73920e6f9ef963.jpg",
+          "yearFrom": 2016,
+          "yearTo": 2021,
+          "yearsLabel": "2016 – 2021"
         }
       ]
     },
@@ -37387,7 +38001,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2362,
                   "powerHp": 156,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4e2125e183b1fc6d68d8.jpg",
                   "thumbnailUrl": "catalog/thumbs/266026e2e39f532e1a6f.jpg"
@@ -37971,6 +38585,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "id": "5",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1797,
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "id": "74206",
+                  "modelId": "6185",
+                  "modelName": "Prius Plus",
+                  "optionName": "1.8h CVT",
+                  "photoUrl": "catalog/photos/f50034fe3de97053fb3f.jpg",
+                  "powerHp": 99,
+                  "seats": 7,
+                  "thumbnailUrl": "catalog/thumbs/79a426b3a0e20221df9b.jpg",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)"
+                }
+              ],
+              "name": "Minivan"
+            }
+          ],
+          "id": "44",
+          "name": "I Restaylinq (ZVW40/41)",
+          "photoUrl": "catalog/photos/f50034fe3de97053fb3f.jpg",
+          "thumbnailUrl": "catalog/thumbs/79a426b3a0e20221df9b.jpg",
+          "yearFrom": 2014,
+          "yearTo": 2021,
+          "yearsLabel": "2014 – 2021"
         }
       ]
     },
@@ -38010,7 +38666,7 @@
                   "transmissionName": "Avtomat (Variator)",
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1797,
-                  "powerHp": 97,
+                  "powerHp": 121,
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/a631784aa7658fc0d8d3.jpg",
@@ -38289,6 +38945,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "id": "5",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1997,
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "id": "84001",
+                  "modelId": "4571",
+                  "modelName": "Proace",
+                  "optionName": "Verso ",
+                  "photoUrl": "catalog/photos/0568de2bdb1dc019959f.jpg",
+                  "powerHp": 177,
+                  "seats": 8,
+                  "thumbnailUrl": "catalog/thumbs/4a021c42aabf286fc2ac.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Minivan"
+            }
+          ],
+          "id": "46",
+          "name": "II Restaylinq",
+          "photoUrl": "catalog/photos/0568de2bdb1dc019959f.jpg",
+          "thumbnailUrl": "catalog/thumbs/4a021c42aabf286fc2ac.jpg",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "yearsLabel": "2023 – i.z."
         }
       ]
     },
@@ -39305,7 +40003,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
                   "powerHp": 129,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/5639281ea042e239e411.jpg",
                   "thumbnailUrl": "catalog/thumbs/f396498b3f5113e9f7c4.jpg"
@@ -40405,6 +41103,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/b77c4ee36dd995b220c4.jpg",
                   "thumbnailUrl": "catalog/thumbs/27e4f24007a6a1282695.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2487,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "20",
+                  "generationName": "VI",
+                  "id": "83899",
+                  "modelId": "279",
+                  "modelName": "RAV4",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/b77c4ee36dd995b220c4.jpg",
+                  "powerHp": 171,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/27e4f24007a6a1282695.jpg",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)"
                 }
               ]
             }
@@ -40449,7 +41171,7 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2694,
                   "powerHp": 145,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/c205315d93aebe64e3b2.jpg",
                   "thumbnailUrl": "catalog/thumbs/895620102fb63aab1384.jpg"
@@ -41067,7 +41789,7 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1496,
                   "powerHp": 104,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b9b47785ca23d7a21429.jpg",
                   "thumbnailUrl": "catalog/thumbs/6bd5505403b379870467.jpg"
@@ -41321,7 +42043,7 @@
                   "engineCapacityLiters": 4.7,
                   "engineVolumeCc": 4664,
                   "powerHp": 243,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8404ffd0288960188326.jpg",
                   "thumbnailUrl": "catalog/thumbs/fd4c965dbc80a985310e.jpg"
@@ -41332,7 +42054,7 @@
         },
         {
           "id": "44",
-          "name": "I Restaylinq (T24)",
+          "name": "I Restaylinq",
           "yearsLabel": "2004 – 2007",
           "yearFrom": 2004,
           "yearTo": 2007,
@@ -41363,7 +42085,7 @@
                   "engineCapacityLiters": 4.7,
                   "engineVolumeCc": 4664,
                   "powerHp": 243,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/bd7a42316ebb65f3ecee.jpg",
                   "thumbnailUrl": "catalog/thumbs/5fba4ce2fca36ad11f32.jpg"
@@ -43688,6 +44410,90 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
+              "id": "3",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "doors": 2,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1498,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "20",
+                  "generationName": "VI",
+                  "id": "50445",
+                  "modelId": "6204",
+                  "modelName": "Sprinter Trueno",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/88e4d661c220eb8ed2c9.jpg",
+                  "powerHp": 105,
+                  "seats": 4,
+                  "thumbnailUrl": "catalog/thumbs/ffd1b392c557ee647650.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Kupe"
+            }
+          ],
+          "id": "20",
+          "name": "VI (AE100/AE101)",
+          "photoUrl": "catalog/photos/88e4d661c220eb8ed2c9.jpg",
+          "thumbnailUrl": "catalog/thumbs/ffd1b392c557ee647650.jpg",
+          "yearFrom": 1991,
+          "yearTo": 1995,
+          "yearsLabel": "1991 – 1995"
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
+              "id": "3",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "doors": 2,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1497,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "22",
+                  "generationName": "VII",
+                  "id": "50453",
+                  "modelId": "6204",
+                  "modelName": "Sprinter Trueno",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/59c57796a8c3d9c5fe7e.jpg",
+                  "powerHp": 100,
+                  "seats": 4,
+                  "thumbnailUrl": "catalog/thumbs/41022424a6559a7466cb.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Kupe"
+            }
+          ],
+          "id": "22",
+          "name": "VII (AE110/AE111)",
+          "photoUrl": "catalog/photos/59c57796a8c3d9c5fe7e.jpg",
+          "thumbnailUrl": "catalog/thumbs/41022424a6559a7466cb.jpg",
+          "yearFrom": 1995,
+          "yearTo": 2000,
+          "yearsLabel": "1995 – 2000"
         }
       ]
     },
@@ -45460,6 +46266,48 @@
           ]
         },
         {
+          "categories": [
+            {
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
+              "id": "63",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "doors": 3,
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1331,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "id": "70084",
+                  "modelId": "280",
+                  "modelName": "Tercel",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/69a6598d4f9cb24a66b8.jpg",
+                  "powerHp": 97,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/8668cf4d0b11432ac087.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Hetçbek, 3 qapı"
+            }
+          ],
+          "id": "18",
+          "name": "IV (L40)",
+          "photoUrl": "catalog/photos/69a6598d4f9cb24a66b8.jpg",
+          "thumbnailUrl": "catalog/thumbs/8668cf4d0b11432ac087.jpg",
+          "yearFrom": 1990,
+          "yearTo": 1994,
+          "yearsLabel": "1990 – 1994"
+        },
+        {
           "id": "19",
           "name": "V (L50)",
           "yearsLabel": "1994 – 1997",
@@ -45958,7 +46806,7 @@
                   "engineCapacityLiters": 1.3,
                   "engineVolumeCc": 1290,
                   "powerHp": 69,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/20d07a7f1f06f28a3f9a.jpg",
                   "thumbnailUrl": "catalog/thumbs/732658da26ef76800be5.jpg"
@@ -46211,7 +47059,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
                   "powerHp": 97,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/2d3ff469f18549764cf9.jpg",
                   "thumbnailUrl": "catalog/thumbs/76a1ed7365fb556fdc6f.jpg"
@@ -47503,7 +48351,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2362,
                   "powerHp": 170,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/17488be91bd8db9b6b8a.jpg",
                   "thumbnailUrl": "catalog/thumbs/cedde39b96bbc100ed68.jpg"
@@ -47911,7 +48759,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 132,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7fe0412bf00b7ea89d92.jpg",
                   "thumbnailUrl": "catalog/thumbs/e5151af0086a6602bbd3.jpg"
@@ -48001,7 +48849,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 132,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fbbad1a9f519a38c1efb.jpg",
                   "thumbnailUrl": "catalog/thumbs/7c9aff5e38002360406c.jpg"
@@ -49096,7 +49944,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1986,
                   "powerHp": 140,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8fa81c3e99d21771636c.jpg",
                   "thumbnailUrl": "catalog/thumbs/6a2c5abe7a3d97b49ccb.jpg"
@@ -49107,7 +49955,7 @@
         },
         {
           "id": "46",
-          "name": "II Restaylinq (R70/U40)",
+          "name": "II Restaylinq (R70/XU40)",
           "yearsLabel": "2010 – 2013",
           "yearFrom": 2010,
           "yearTo": 2013,
@@ -49138,7 +49986,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1987,
                   "powerHp": 155,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/97711f3dc6013587c984.jpg",
                   "thumbnailUrl": "catalog/thumbs/cf8f36edae02ec8a953e.jpg"
@@ -49212,6 +50060,90 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "id": "5",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1987,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "id": "78082",
+                  "modelId": "6218",
+                  "modelName": "Voxy",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/148ebaa1711c79ed87de.jpg",
+                  "powerHp": 152,
+                  "seats": 7,
+                  "thumbnailUrl": "catalog/thumbs/976b8bf945368c4a618f.jpg",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)"
+                }
+              ],
+              "name": "Minivan"
+            }
+          ],
+          "id": "281",
+          "name": "III Restaylinq (R80)",
+          "photoUrl": "catalog/photos/148ebaa1711c79ed87de.jpg",
+          "thumbnailUrl": "catalog/thumbs/976b8bf945368c4a618f.jpg",
+          "yearFrom": 2017,
+          "yearTo": 2021,
+          "yearsLabel": "2017 – 2021"
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "id": "5",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1986,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "id": "74271",
+                  "modelId": "6218",
+                  "modelName": "Voxy",
+                  "optionName": "2.0 S-G (7-Seater)",
+                  "photoUrl": "catalog/photos/545f472ce483cef58533.jpg",
+                  "powerHp": 170,
+                  "seats": 7,
+                  "thumbnailUrl": "catalog/thumbs/4737882d526b489e1ce7.jpg",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)"
+                }
+              ],
+              "name": "Minivan"
+            }
+          ],
+          "id": "18",
+          "name": "IV",
+          "photoUrl": "catalog/photos/545f472ce483cef58533.jpg",
+          "thumbnailUrl": "catalog/thumbs/4737882d526b489e1ce7.jpg",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "yearsLabel": "2022 – i.z."
         }
       ]
     },
@@ -49900,7 +50832,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1794,
                   "powerHp": 125,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/963a0f97503f5b20434b.jpg",
                   "thumbnailUrl": "catalog/thumbs/78ea65fc8df1bba1d7d2.jpg"
@@ -49942,7 +50874,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1794,
                   "powerHp": 125,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1bde9fdc1c7ecf915f49.jpg",
                   "thumbnailUrl": "catalog/thumbs/1dd7256218b0f084a6cf.jpg"
@@ -49984,7 +50916,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1794,
                   "powerHp": 132,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ccd0a0a9ee68a9f8c1fd.jpg",
                   "thumbnailUrl": "catalog/thumbs/d237d017dd5f56475b15.jpg"
@@ -50026,7 +50958,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1797,
                   "powerHp": 130,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f497cf6b5203dedc610d.jpg",
                   "thumbnailUrl": "catalog/thumbs/45d57b83dd5fe16c0a23.jpg"
@@ -51535,6 +52467,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/f47f0fdcdb04a4421ed6.jpg",
                   "thumbnailUrl": "catalog/thumbs/57763a38269d24e7f5a9.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1490,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "50977",
+                  "modelId": "4246",
+                  "modelName": "Yaris Cross",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/0414063fd708d521185e.jpg",
+                  "powerHp": 120,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/8a54d290a0f3bf3d7b4c.jpg",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)"
                 }
               ]
             }
@@ -52868,142 +53824,13 @@
       "modelName": "Kluger V",
       "generations": [
         {
-          "id": "44",
-          "name": "I Restaylinq",
-          "yearsLabel": "2003 – 2007",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "categories": [
-            {
-              "id": "21",
-              "name": "Offroader / SUV, 5 qapı",
-              "modifications": [
-                {
-                  "id": "74137",
-                  "optionName": "2.4 l / 160 a.g.",
-                  "modelId": "6156",
-                  "modelName": "Kluger V",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "engineCapacityLiters": 2.4,
-                  "engineVolumeCc": 2400,
-                  "powerHp": 160
-                },
-                {
-                  "id": "74139",
-                  "optionName": "3.0 l / 220 a.g.",
-                  "modelId": "6156",
-                  "modelName": "Kluger V",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "engineCapacityLiters": 3.0,
-                  "engineVolumeCc": 3000,
-                  "powerHp": 220
-                },
-                {
-                  "id": "74138",
-                  "optionName": "2.4 l / 160 a.g.",
-                  "modelId": "6156",
-                  "modelName": "Kluger V",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "3",
-                  "gearName": "Tam",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "engineCapacityLiters": 2.4,
-                  "engineVolumeCc": 2400,
-                  "powerHp": 160
-                },
-                {
-                  "id": "74140",
-                  "optionName": "3.0 l / 220 a.g.",
-                  "modelId": "6156",
-                  "modelName": "Kluger V",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "3",
-                  "gearName": "Tam",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "engineCapacityLiters": 3.0,
-                  "engineVolumeCc": 3000,
-                  "powerHp": 220
-                },
-                {
-                  "id": "74141",
-                  "optionName": "3.3 l / 1.9 kWh / 211 a.g.",
-                  "modelId": "6156",
-                  "modelName": "Kluger V",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "fuelTypeId": "5",
-                  "fuelTypeName": "Hibrid",
-                  "gearId": "3",
-                  "gearName": "Tam",
-                  "transmissionId": "4",
-                  "transmissionName": "Avtomat (Variator)",
-                  "seats": 7,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2F4137940b-59b6-4d0c-a930-b6b15eb6ac05%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "engineCapacityLiters": 3.3,
-                  "engineVolumeCc": 3300,
-                  "batteryCapacity": 1.9,
-                  "powerHp": 211
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "32",
           "name": "I",
           "yearsLabel": "2000 – 2003",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "yearFrom": 2000,
+          "yearTo": 2003,
+          "photoUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
+          "thumbnailUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
           "categories": [
             {
               "id": "21",
@@ -53026,8 +53853,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "photoUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
+                  "thumbnailUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2400,
                   "powerHp": 160
@@ -53049,8 +53876,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "photoUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
+                  "thumbnailUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 3000,
                   "powerHp": 220
@@ -53071,11 +53898,11 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
+                  "thumbnailUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
                   "engineCapacityLiters": 2.4,
-                  "engineVolumeCc": 2400,
+                  "engineVolumeCc": 2362,
                   "powerHp": 160
                 },
                 {
@@ -53095,11 +53922,144 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F43%2F11%2Fdeed79e0-4b3c-4f76-8844-a6aab53bc271%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "photoUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
+                  "thumbnailUrl": "catalog/photos/75fc806a9dae827a8684.jpg",
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 3000,
                   "powerHp": 220
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2003 – 2007",
+          "yearFrom": 2003,
+          "yearTo": 2007,
+          "photoUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+          "thumbnailUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "74137",
+                  "optionName": "2.4 l / 160 a.g.",
+                  "modelId": "6156",
+                  "modelName": "Kluger V",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "thumbnailUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "74139",
+                  "optionName": "3.0 l / 220 a.g.",
+                  "modelId": "6156",
+                  "modelName": "Kluger V",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "thumbnailUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 220
+                },
+                {
+                  "id": "74138",
+                  "optionName": "2.4 l / 160 a.g.",
+                  "modelId": "6156",
+                  "modelName": "Kluger V",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "thumbnailUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "74140",
+                  "optionName": "3.0 l / 220 a.g.",
+                  "modelId": "6156",
+                  "modelName": "Kluger V",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "thumbnailUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 220
+                },
+                {
+                  "id": "74141",
+                  "optionName": "3.3 l / 1.9 kWh / 211 a.g.",
+                  "modelId": "6156",
+                  "modelName": "Kluger V",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 7,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "thumbnailUrl": "catalog/photos/e08ee65f4666d487e682.jpg",
+                  "engineCapacityLiters": 3.3,
+                  "engineVolumeCc": 3300,
+                  "batteryCapacity": 1.9,
+                  "powerHp": 211
                 }
               ]
             }
@@ -53112,11 +54072,124 @@
       "modelName": "Corolla Touring",
       "generations": [
         {
+          "id": "220",
+          "name": "XII (E210)",
+          "yearsLabel": "2018 – 2022",
+          "yearFrom": 2018,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+          "thumbnailUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+          "categories": [
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "modifications": [
+                {
+                  "id": "48714",
+                  "optionName": "1.2 l / 116 a.g.",
+                  "modelId": "9476",
+                  "modelName": "Corolla Touring",
+                  "generationId": "220",
+                  "generationName": "XII (E210)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+                  "thumbnailUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1197,
+                  "powerHp": 116
+                },
+                {
+                  "id": "56494",
+                  "optionName": "1.2 l / 116 a.g.",
+                  "modelId": "9476",
+                  "modelName": "Corolla Touring",
+                  "generationId": "220",
+                  "generationName": "XII (E210)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+                  "thumbnailUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 116
+                },
+                {
+                  "id": "48715",
+                  "optionName": "1.8 l / 0.75 kWh / 98 a.g.",
+                  "modelId": "9476",
+                  "modelName": "Corolla Touring",
+                  "generationId": "220",
+                  "generationName": "XII (E210)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+                  "thumbnailUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1798,
+                  "batteryCapacity": 0.75,
+                  "powerHp": 98
+                },
+                {
+                  "id": "48716",
+                  "optionName": "2.0 l / 1.4 kWh / 153 a.g.",
+                  "modelId": "9476",
+                  "modelName": "Corolla Touring",
+                  "generationId": "220",
+                  "generationName": "XII (E210)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+                  "thumbnailUrl": "catalog/photos/4d14e9b458997255ca50.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "batteryCapacity": 1.4,
+                  "powerHp": 153
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "8859",
           "name": "XII Restaylinq",
-          "yearsLabel": "2022 – 2026",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F29%2F13%2F44%2F44%2Feb842b62-e275-4f1c-877d-8c1fe70ccea3%2F10538_KwhNUvVHuYBfXhuAQAw-fA.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F29%2F13%2F44%2F44%2Feb842b62-e275-4f1c-877d-8c1fe70ccea3%2F10538_KwhNUvVHuYBfXhuAQAw-fA.jpg",
+          "yearsLabel": "2022 – i.z.",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/eca20f393c53f5922ef5.jpg",
+          "thumbnailUrl": "catalog/photos/eca20f393c53f5922ef5.jpg",
           "categories": [
             {
               "id": "4",
@@ -53138,11 +54211,11 @@
                   "transmissionId": "4",
                   "transmissionName": "Avtomat (Variator)",
                   "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F29%2F13%2F44%2F44%2Feb842b62-e275-4f1c-877d-8c1fe70ccea3%2F10538_KwhNUvVHuYBfXhuAQAw-fA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F29%2F13%2F44%2F44%2Feb842b62-e275-4f1c-877d-8c1fe70ccea3%2F10538_KwhNUvVHuYBfXhuAQAw-fA.jpg",
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/eca20f393c53f5922ef5.jpg",
+                  "thumbnailUrl": "catalog/photos/eca20f393c53f5922ef5.jpg",
                   "engineCapacityLiters": 1.5,
-                  "engineVolumeCc": 1500,
+                  "engineVolumeCc": 1490,
                   "powerHp": 120
                 },
                 {
@@ -53161,11 +54234,11 @@
                   "transmissionId": "4",
                   "transmissionName": "Avtomat (Variator)",
                   "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F29%2F13%2F44%2F44%2Feb842b62-e275-4f1c-877d-8c1fe70ccea3%2F10538_KwhNUvVHuYBfXhuAQAw-fA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F29%2F13%2F44%2F44%2Feb842b62-e275-4f1c-877d-8c1fe70ccea3%2F10538_KwhNUvVHuYBfXhuAQAw-fA.jpg",
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/eca20f393c53f5922ef5.jpg",
+                  "thumbnailUrl": "catalog/photos/eca20f393c53f5922ef5.jpg",
                   "engineCapacityLiters": 1.8,
-                  "engineVolumeCc": 1800,
+                  "engineVolumeCc": 1798,
                   "batteryCapacity": 0.75,
                   "powerHp": 98
                 },
@@ -53186,121 +54259,12 @@
                   "transmissionName": "Avtomat (Variator)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F29%2F13%2F44%2F44%2Feb842b62-e275-4f1c-877d-8c1fe70ccea3%2F10538_KwhNUvVHuYBfXhuAQAw-fA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F29%2F13%2F44%2F44%2Feb842b62-e275-4f1c-877d-8c1fe70ccea3%2F10538_KwhNUvVHuYBfXhuAQAw-fA.jpg",
+                  "photoUrl": "catalog/photos/eca20f393c53f5922ef5.jpg",
+                  "thumbnailUrl": "catalog/photos/eca20f393c53f5922ef5.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
                   "batteryCapacity": 1.3,
                   "powerHp": 98
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "220",
-          "name": "XII",
-          "yearsLabel": "2018 – 2022",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "categories": [
-            {
-              "id": "4",
-              "name": "Universal, 5 qapı",
-              "modifications": [
-                {
-                  "id": "48714",
-                  "optionName": "1.2 l / 116 a.g.",
-                  "modelId": "9476",
-                  "modelName": "Corolla Touring",
-                  "generationId": "220",
-                  "generationName": "XII",
-                  "categoryId": "4",
-                  "categoryName": "Universal, 5 qapı",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "1",
-                  "transmissionName": "Mexaniki (MT)",
-                  "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "engineCapacityLiters": 1.2,
-                  "engineVolumeCc": 1200,
-                  "powerHp": 116
-                },
-                {
-                  "id": "56494",
-                  "optionName": "1.2 l / 116 a.g.",
-                  "modelId": "9476",
-                  "modelName": "Corolla Touring",
-                  "generationId": "220",
-                  "generationName": "XII",
-                  "categoryId": "4",
-                  "categoryName": "Universal, 5 qapı",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "4",
-                  "transmissionName": "Avtomat (Variator)",
-                  "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "engineCapacityLiters": 1.2,
-                  "engineVolumeCc": 1200,
-                  "powerHp": 116
-                },
-                {
-                  "id": "48715",
-                  "optionName": "1.8 l / 0.75 kWh / 98 a.g.",
-                  "modelId": "9476",
-                  "modelName": "Corolla Touring",
-                  "generationId": "220",
-                  "generationName": "XII",
-                  "categoryId": "4",
-                  "categoryName": "Universal, 5 qapı",
-                  "fuelTypeId": "5",
-                  "fuelTypeName": "Hibrid",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "4",
-                  "transmissionName": "Avtomat (Variator)",
-                  "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "engineCapacityLiters": 1.8,
-                  "engineVolumeCc": 1800,
-                  "batteryCapacity": 0.75,
-                  "powerHp": 98
-                },
-                {
-                  "id": "48716",
-                  "optionName": "2.0 l / 1.4 kWh / 153 a.g.",
-                  "modelId": "9476",
-                  "modelName": "Corolla Touring",
-                  "generationId": "220",
-                  "generationName": "XII",
-                  "categoryId": "4",
-                  "categoryName": "Universal, 5 qapı",
-                  "fuelTypeId": "5",
-                  "fuelTypeName": "Hibrid",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "4",
-                  "transmissionName": "Avtomat (Variator)",
-                  "seats": 5,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F41%2F31%2F538b9dce-9d75-4ebb-8670-9cd8a4bbba5b%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "engineCapacityLiters": 2.0,
-                  "engineVolumeCc": 2000,
-                  "batteryCapacity": 1.4,
-                  "powerHp": 153
                 }
               ]
             }

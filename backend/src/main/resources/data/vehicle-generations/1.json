@@ -4,7 +4,7 @@
   "makeId": "1",
   "makeName": "Hyundai",
   "fetchedAt": "2026-07-13T12:32:34.385376+00:00",
-  "modelCount": 81,
+  "modelCount": 85,
   "models": [
     {
       "modelId": "101",
@@ -1785,6 +1785,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "id": "1",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1598,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "22",
+                  "generationName": "VII",
+                  "id": "76924",
+                  "modelId": "5245",
+                  "modelName": "Avante",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/8e83dd532cc7495889d8.jpg",
+                  "powerHp": 123,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/8bacb7296588c9d41c0d.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Sedan"
+            }
+          ],
+          "id": "22",
+          "name": "VII",
+          "photoUrl": "catalog/photos/8e83dd532cc7495889d8.jpg",
+          "thumbnailUrl": "catalog/thumbs/8bacb7296588c9d41c0d.jpg",
+          "yearFrom": 2020,
+          "yearTo": 2023,
+          "yearsLabel": "2020 – 2023"
         }
       ]
     },
@@ -2001,6 +2043,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "id": "1",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 1,
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "22",
+                  "generationName": "VII",
+                  "id": "81737",
+                  "modelId": "472",
+                  "modelName": "Azera",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/9f12b7600de55e6158dd.jpg",
+                  "powerHp": 198,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/098d7c4174071b8a51bb.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Sedan"
+            }
+          ],
+          "id": "22",
+          "name": "VII",
+          "photoUrl": "catalog/photos/9f12b7600de55e6158dd.jpg",
+          "thumbnailUrl": "catalog/thumbs/098d7c4174071b8a51bb.jpg",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "yearsLabel": "2022 – i.z."
         }
       ]
     },
@@ -2274,6 +2358,48 @@
       "modelName": "Coupe",
       "generations": [
         {
+          "categories": [
+            {
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
+              "id": "3",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "doors": 2,
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1599,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "22646",
+                  "modelId": "105",
+                  "modelName": "Coupe",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/f29fc104fa51f2869eae.jpg",
+                  "powerHp": 114,
+                  "seats": 4,
+                  "thumbnailUrl": "catalog/thumbs/26f3349d45c422802138.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Kupe"
+            }
+          ],
+          "id": "32",
+          "name": "I (RD)",
+          "photoUrl": "catalog/photos/f29fc104fa51f2869eae.jpg",
+          "thumbnailUrl": "catalog/thumbs/26f3349d45c422802138.jpg",
+          "yearFrom": 1996,
+          "yearTo": 1999,
+          "yearsLabel": "1996 – 1999"
+        },
+        {
           "id": "45",
           "name": "II (GK)",
           "yearsLabel": "2002 – 2007",
@@ -2306,7 +2432,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1600,
                   "powerHp": 105,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/0e7fec880cf02190d6cb.jpg",
                   "thumbnailUrl": "catalog/thumbs/2336cc72542c50d8cbdb.jpg"
@@ -2348,7 +2474,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1599,
                   "powerHp": 105,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/d8974325ad24487c9e03.jpg",
                   "thumbnailUrl": "catalog/thumbs/077ae0a053be7d0c5c36.jpg"
@@ -3762,9 +3888,9 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – 2023",
+          "yearsLabel": "2020 – i.z.",
           "yearFrom": 2020,
-          "yearTo": 2023,
+          "yearTo": 2026,
           "photoUrl": "catalog/photos/d562027305d6aea83957.jpg",
           "thumbnailUrl": "catalog/thumbs/7b1edf4a60210209076e.jpg",
           "categories": [
@@ -4972,7 +5098,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2351,
                   "powerHp": 110,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/2bc2f613792feaf6cf9f.jpg",
                   "thumbnailUrl": "catalog/thumbs/56e07a579b6f24aec15e.jpg"
@@ -5020,7 +5146,7 @@
                   "engineCapacityLiters": 2.5,
                   "engineVolumeCc": 2477,
                   "powerHp": 80,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/2bc2f613792feaf6cf9f.jpg",
                   "thumbnailUrl": "catalog/thumbs/56e07a579b6f24aec15e.jpg"
@@ -6193,7 +6319,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2359,
                   "powerHp": 190,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/82dba4267fc17dd8bf75.jpg",
                   "thumbnailUrl": "catalog/thumbs/b5a2f1b738e45068edba.jpg"
@@ -6217,7 +6343,7 @@
                   "engineCapacityLiters": 2.2,
                   "engineVolumeCc": 2199,
                   "powerHp": 202,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/82dba4267fc17dd8bf75.jpg",
                   "thumbnailUrl": "catalog/thumbs/b5a2f1b738e45068edba.jpg"
@@ -6307,7 +6433,7 @@
                   "engineCapacityLiters": 2.5,
                   "engineVolumeCc": 2497,
                   "powerHp": 198,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/365fdde18768071e9d81.jpg",
                   "thumbnailUrl": "catalog/thumbs/f93ac8c99794dbcd64af.jpg"
@@ -7076,7 +7202,7 @@
                   "engineCapacityLiters": 2.5,
                   "engineVolumeCc": 2497,
                   "powerHp": 136,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0a651fde9433c2c0aed1.jpg",
                   "thumbnailUrl": "catalog/thumbs/99816fd8c85ad4dfcca1.jpg"
@@ -7124,7 +7250,7 @@
                   "engineCapacityLiters": 2.5,
                   "engineVolumeCc": 2497,
                   "powerHp": 136,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0a651fde9433c2c0aed1.jpg",
                   "thumbnailUrl": "catalog/thumbs/99816fd8c85ad4dfcca1.jpg"
@@ -7505,7 +7631,7 @@
                   "engineCapacityLiters": 1.0,
                   "engineVolumeCc": 998,
                   "powerHp": 66,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7996628c9e7655900394.jpg",
                   "thumbnailUrl": "catalog/thumbs/ce9e568a3b3accb97502.jpg"
@@ -7529,7 +7655,7 @@
                   "engineCapacityLiters": 1.0,
                   "engineVolumeCc": 998,
                   "powerHp": 67,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7996628c9e7655900394.jpg",
                   "thumbnailUrl": "catalog/thumbs/ce9e568a3b3accb97502.jpg"
@@ -13059,7 +13185,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2359,
                   "powerHp": 174,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d1c1c800b402bcdb77ad.jpg",
                   "thumbnailUrl": "catalog/thumbs/d9b6ad3eca0409db1119.jpg"
@@ -13107,7 +13233,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1991,
                   "powerHp": 151,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d1c1c800b402bcdb77ad.jpg",
                   "thumbnailUrl": "catalog/thumbs/d9b6ad3eca0409db1119.jpg"
@@ -13419,7 +13545,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
                   "powerHp": 235,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/48fd9bd8cdef05450f86.jpg",
                   "thumbnailUrl": "catalog/thumbs/90feb1aaa5d0a93da442.jpg"
@@ -16587,7 +16713,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1997,
                   "powerHp": 136,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/50fb14f582632e5d3b69.jpg",
                   "thumbnailUrl": "catalog/thumbs/ac200edb1019831fd1bb.jpg"
@@ -16611,7 +16737,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1991,
                   "powerHp": 113,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/50fb14f582632e5d3b69.jpg",
                   "thumbnailUrl": "catalog/thumbs/ac200edb1019831fd1bb.jpg"
@@ -16635,7 +16761,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1991,
                   "powerHp": 113,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/50fb14f582632e5d3b69.jpg",
                   "thumbnailUrl": "catalog/thumbs/ac200edb1019831fd1bb.jpg"
@@ -16677,7 +16803,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1997,
                   "powerHp": 137,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/89fb91927c3b86126267.jpg",
                   "thumbnailUrl": "catalog/thumbs/abbfb951446d4046d573.jpg"
@@ -16701,7 +16827,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1991,
                   "powerHp": 112,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/89fb91927c3b86126267.jpg",
                   "thumbnailUrl": "catalog/thumbs/abbfb951446d4046d573.jpg"
@@ -16725,7 +16851,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1991,
                   "powerHp": 112,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/89fb91927c3b86126267.jpg",
                   "thumbnailUrl": "catalog/thumbs/abbfb951446d4046d573.jpg"

@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "10",
   "makeName": "Chrysler",
-  "fetchedAt": "2026-07-17T20:19:49.249844+00:00",
-  "modelCount": 36,
+  "fetchedAt": "2026-10-16T13:07:25.592276+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 38,
   "models": [
     {
       "modelId": "5857",
@@ -664,7 +666,7 @@
                   "engineCapacityLiters": 4.7,
                   "engineVolumeCc": 4701,
                   "powerHp": 234,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2e33b21d13a82ab5bdd6.jpg",
                   "thumbnailUrl": "catalog/thumbs/5c2d3a5623e6fe22f584.jpg"
@@ -685,8 +687,8 @@
           "yearsLabel": "1992 – 1997",
           "yearFrom": 1992,
           "yearTo": 1997,
-          "photoUrl": "catalog/photos/f5af61dd22b057ae9d9f.jpg",
-          "thumbnailUrl": "catalog/thumbs/0932c41ad97cd6514b7b.jpg",
+          "photoUrl": "catalog/photos/f45b5acd0c0aa1f00114.jpg",
+          "thumbnailUrl": "catalog/thumbs/0a4aa0d99992d34b2443.jpg",
           "categories": [
             {
               "id": "1",
@@ -714,8 +716,8 @@
                   "powerHp": 163,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/f5af61dd22b057ae9d9f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0932c41ad97cd6514b7b.jpg"
+                  "photoUrl": "catalog/photos/f45b5acd0c0aa1f00114.jpg",
+                  "thumbnailUrl": "catalog/thumbs/0a4aa0d99992d34b2443.jpg"
                 }
               ]
             }
@@ -727,8 +729,8 @@
           "yearsLabel": "1997 – 2004",
           "yearFrom": 1997,
           "yearTo": 2004,
-          "photoUrl": "catalog/photos/4ef82c63bf14de9b4bf2.jpg",
-          "thumbnailUrl": "catalog/thumbs/15cb66f426e580c62746.jpg",
+          "photoUrl": "catalog/photos/512b4eb0238044b43dfb.jpg",
+          "thumbnailUrl": "catalog/thumbs/07702d91483f14044363.jpg",
           "categories": [
             {
               "id": "1",
@@ -754,10 +756,10 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2736,
                   "powerHp": 203,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/4ef82c63bf14de9b4bf2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/15cb66f426e580c62746.jpg"
+                  "photoUrl": "catalog/photos/512b4eb0238044b43dfb.jpg",
+                  "thumbnailUrl": "catalog/thumbs/07702d91483f14044363.jpg"
                 }
               ]
             }
@@ -796,7 +798,7 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2736,
                   "powerHp": 203,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/7ebd6ff887a647597c99.jpg",
                   "thumbnailUrl": "catalog/thumbs/3b19f334bd4731c26c55.jpg"
@@ -907,8 +909,8 @@
           "yearsLabel": "2003 – 2007",
           "yearFrom": 2003,
           "yearTo": 2007,
-          "photoUrl": "catalog/photos/827d501699a1fc491e70.jpg",
-          "thumbnailUrl": "catalog/thumbs/7cdbceaaae085b0baa7c.jpg",
+          "photoUrl": "catalog/photos/fda9074ef40963c832c5.jpg",
+          "thumbnailUrl": "catalog/thumbs/fb87f5ae60bb46794163.jpg",
           "categories": [
             {
               "id": "11",
@@ -936,8 +938,8 @@
                   "powerHp": 215,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/c0ed0878e74ae0d28b98.jpg",
-                  "thumbnailUrl": "catalog/thumbs/43e9b5a511ba505b078f.jpg"
+                  "photoUrl": "catalog/photos/63730619df535082e204.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4bcef321c31b668b8c6a.jpg"
                 }
               ]
             },
@@ -967,8 +969,8 @@
                   "powerHp": 215,
                   "seats": 2,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/827d501699a1fc491e70.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7cdbceaaae085b0baa7c.jpg"
+                  "photoUrl": "catalog/photos/fda9074ef40963c832c5.jpg",
+                  "thumbnailUrl": "catalog/thumbs/fb87f5ae60bb46794163.jpg"
                 }
               ]
             }
@@ -2021,8 +2023,8 @@
           "yearsLabel": "1977 – 1981",
           "yearFrom": 1977,
           "yearTo": 1981,
-          "photoUrl": "catalog/photos/fa12c0c54ba2205103c2.jpg",
-          "thumbnailUrl": "catalog/thumbs/57796a927f676fa0c19c.jpg",
+          "photoUrl": "catalog/photos/940e49fccad6f5081db9.jpg",
+          "thumbnailUrl": "catalog/thumbs/eaafa348a96b01d74891.jpg",
           "categories": [
             {
               "id": "3",
@@ -2081,8 +2083,8 @@
                   "powerHp": 91,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/fa12c0c54ba2205103c2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/57796a927f676fa0c19c.jpg"
+                  "photoUrl": "catalog/photos/940e49fccad6f5081db9.jpg",
+                  "thumbnailUrl": "catalog/thumbs/eaafa348a96b01d74891.jpg"
                 }
               ]
             },
@@ -2112,8 +2114,8 @@
                   "powerHp": 91,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/244ece36681d30ea022f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4d714ac9a9d3ab713ce8.jpg"
+                  "photoUrl": "catalog/photos/0c059d6ee2c08a49405c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5fb93fbf0d64a2604c81.jpg"
                 }
               ]
             }
@@ -2125,8 +2127,8 @@
           "yearsLabel": "1981 – 1989",
           "yearFrom": 1981,
           "yearTo": 1989,
-          "photoUrl": "catalog/photos/ddf5fec7541fe18fce96.jpg",
-          "thumbnailUrl": "catalog/thumbs/6bf033b193765cd81a29.jpg",
+          "photoUrl": "catalog/photos/a60c71092d7c258f0296.jpg",
+          "thumbnailUrl": "catalog/thumbs/e2191d4eb0452a3b643f.jpg",
           "categories": [
             {
               "id": "11",
@@ -2216,8 +2218,8 @@
                   "powerHp": 101,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/ddf5fec7541fe18fce96.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6bf033b193765cd81a29.jpg"
+                  "photoUrl": "catalog/photos/a60c71092d7c258f0296.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e2191d4eb0452a3b643f.jpg"
                 }
               ]
             },
@@ -2687,7 +2689,7 @@
                   "engineCapacityLiters": 4.9,
                   "engineVolumeCc": 4894,
                   "powerHp": 110,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/43eb5833efd279b3ce5f.jpg",
                   "thumbnailUrl": "catalog/thumbs/72fcde586bc010a55547.jpg"
@@ -2718,7 +2720,7 @@
                   "engineCapacityLiters": 4.9,
                   "engineVolumeCc": 4894,
                   "powerHp": 110,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/bd2de28ab9940dccace4.jpg",
                   "thumbnailUrl": "catalog/thumbs/6113a28c833c84d98224.jpg"
@@ -2749,7 +2751,7 @@
                   "engineCapacityLiters": 4.9,
                   "engineVolumeCc": 4894,
                   "powerHp": 110,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/fec3f5c1a58a3c210969.jpg",
                   "thumbnailUrl": "catalog/thumbs/22db7cd861cee4e5ac05.jpg"
@@ -2791,7 +2793,7 @@
                   "engineCapacityLiters": 5.3,
                   "engineVolumeCc": 5302,
                   "powerHp": 135,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/c74d9ae7adaec072b6da.jpg",
                   "thumbnailUrl": "catalog/thumbs/396509e4b335b9a32458.jpg"
@@ -2822,7 +2824,7 @@
                   "engineCapacityLiters": 5.3,
                   "engineVolumeCc": 5302,
                   "powerHp": 135,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/03770d332c0740deeeee.jpg",
                   "thumbnailUrl": "catalog/thumbs/352a572bf5d79ab9fe0a.jpg"
@@ -2853,7 +2855,7 @@
                   "engineCapacityLiters": 5.3,
                   "engineVolumeCc": 5302,
                   "powerHp": 135,
-                  "seats": null,
+                  "seats": 5,
                   "doors": null,
                   "photoUrl": "catalog/photos/5b693bea2100d90ddfee.jpg",
                   "thumbnailUrl": "catalog/thumbs/30fbd4f87798ebbb50fd.jpg"
@@ -2868,8 +2870,8 @@
           "yearsLabel": "1949 – 1954",
           "yearFrom": 1949,
           "yearTo": 1954,
-          "photoUrl": "catalog/photos/b319382b16a341cb7209.jpg",
-          "thumbnailUrl": "catalog/thumbs/97ce417b1049cd6e725e.jpg",
+          "photoUrl": "catalog/photos/5f60bf4409b5086bfba2.jpg",
+          "thumbnailUrl": "catalog/thumbs/0ef47622006173fad6df.jpg",
           "categories": [
             {
               "id": "11",
@@ -2926,7 +2928,7 @@
                   "engineCapacityLiters": 5.4,
                   "engineVolumeCc": 5425,
                   "powerHp": 180,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/57cf0f6d09811cbfa8a4.jpg",
                   "thumbnailUrl": "catalog/thumbs/e2fe4499ca030332df44.jpg"
@@ -2959,8 +2961,8 @@
                   "powerHp": 135,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/b319382b16a341cb7209.jpg",
-                  "thumbnailUrl": "catalog/thumbs/97ce417b1049cd6e725e.jpg"
+                  "photoUrl": "catalog/photos/5f60bf4409b5086bfba2.jpg",
+                  "thumbnailUrl": "catalog/thumbs/0ef47622006173fad6df.jpg"
                 }
               ]
             }
@@ -3136,8 +3138,8 @@
                   "powerHp": 325,
                   "seats": 5,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/247b11c7503afaef5a10.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8142e4321a4ee2d74f1c.jpg"
+                  "photoUrl": "catalog/photos/d2ff1acbefae30f8f640.jpg",
+                  "thumbnailUrl": "catalog/thumbs/b874ea0dd2bfdbd888a1.jpg"
                 }
               ]
             },
@@ -3165,7 +3167,7 @@
                   "engineCapacityLiters": 6.4,
                   "engineVolumeCc": 6400,
                   "powerHp": 325,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1bce99d4fa2108854fec.jpg",
                   "thumbnailUrl": "catalog/thumbs/9b5c7181a21aa512afbc.jpg"
@@ -3196,7 +3198,7 @@
                   "engineCapacityLiters": 6.4,
                   "engineVolumeCc": 6400,
                   "powerHp": 325,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/722da140c78e9e8d7729.jpg",
                   "thumbnailUrl": "catalog/thumbs/2140151ab4e82c44ab16.jpg"
@@ -3211,8 +3213,8 @@
           "yearsLabel": "1960 – 1964",
           "yearFrom": 1960,
           "yearTo": 1964,
-          "photoUrl": "catalog/photos/b976f89215e99055c992.jpg",
-          "thumbnailUrl": "catalog/thumbs/8ea30e6514ae28ac366d.jpg",
+          "photoUrl": "catalog/photos/f8c7523b73f1d67580cc.jpg",
+          "thumbnailUrl": "catalog/thumbs/7b25bc28d60f93c65fcf.jpg",
           "categories": [
             {
               "id": "11",
@@ -3302,8 +3304,8 @@
                   "powerHp": 180,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/b976f89215e99055c992.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8ea30e6514ae28ac366d.jpg"
+                  "photoUrl": "catalog/photos/f8c7523b73f1d67580cc.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7b25bc28d60f93c65fcf.jpg"
                 }
               ]
             },
@@ -3331,7 +3333,7 @@
                   "engineCapacityLiters": 6.8,
                   "engineVolumeCc": 6771,
                   "powerHp": 345,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/07226664282a427d836a.jpg",
                   "thumbnailUrl": "catalog/thumbs/38f06c3d715109d22458.jpg"
@@ -3404,7 +3406,7 @@
                   "engineCapacityLiters": 7.2,
                   "engineVolumeCc": 7206,
                   "powerHp": 375,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/abf3670ef0a80a578656.jpg",
                   "thumbnailUrl": "catalog/thumbs/b4067d5df25c9b364f6f.jpg"
@@ -3435,7 +3437,7 @@
                   "engineCapacityLiters": 7.2,
                   "engineVolumeCc": 7206,
                   "powerHp": 375,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/23d64a4316c69a000030.jpg",
                   "thumbnailUrl": "catalog/thumbs/5689f232901c73edd241.jpg"
@@ -3521,8 +3523,8 @@
                   "powerHp": 226,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/217d5d4c4ab03a40a671.jpg",
-                  "thumbnailUrl": "catalog/thumbs/eb2e96fd521a92c3c29d.jpg"
+                  "photoUrl": "catalog/photos/dacd49558bcd6d39f9c0.jpg",
+                  "thumbnailUrl": "catalog/thumbs/6004e514161c8430c164.jpg"
                 }
               ]
             },
@@ -3550,7 +3552,7 @@
                   "engineCapacityLiters": 5.9,
                   "engineVolumeCc": 5898,
                   "powerHp": 172,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/7db700275cfbbb2aa00f.jpg",
                   "thumbnailUrl": "catalog/thumbs/e4cfb3495b4d46ef4b2f.jpg"
@@ -3592,7 +3594,7 @@
                   "engineCapacityLiters": 5.2,
                   "engineVolumeCc": 5210,
                   "powerHp": 122,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/5783204c777764d76c3d.jpg",
                   "thumbnailUrl": "catalog/thumbs/0fc5790590b3a8bc17af.jpg"
@@ -3634,7 +3636,7 @@
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3682,
                   "powerHp": 91,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/e2c9ab5a2b0546b1dc16.jpg",
                   "thumbnailUrl": "catalog/thumbs/fcda2e4ddbb8fa57fcbc.jpg"
@@ -3808,7 +3810,7 @@
                   "engineCapacityLiters": 5.3,
                   "engineVolumeCc": 5309,
                   "powerHp": 135,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1c77880b57e45211b7aa.jpg",
                   "thumbnailUrl": "catalog/thumbs/0e79708b8853cda64699.jpg"
@@ -3850,7 +3852,7 @@
                   "engineCapacityLiters": 4.1,
                   "engineVolumeCc": 4106,
                   "powerHp": 116,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/6500c7323de4b2de212b.jpg",
                   "thumbnailUrl": "catalog/thumbs/d490aeef01a46c2b3888.jpg"
@@ -3892,7 +3894,7 @@
                   "engineCapacityLiters": 5.9,
                   "engineVolumeCc": 5915,
                   "powerHp": 269,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/94f7014f0f3f7b2dc393.jpg",
                   "thumbnailUrl": "catalog/thumbs/8459d52b609afa60e31f.jpg"
@@ -3923,7 +3925,7 @@
                   "engineCapacityLiters": 5.9,
                   "engineVolumeCc": 5915,
                   "powerHp": 269,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/92b382130a1d8c9f4879.jpg",
                   "thumbnailUrl": "catalog/thumbs/973053da898df680b5a5.jpg"
@@ -3954,7 +3956,7 @@
                   "engineCapacityLiters": 5.9,
                   "engineVolumeCc": 5915,
                   "powerHp": 269,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/b45124cb7a71923279ff.jpg",
                   "thumbnailUrl": "catalog/thumbs/d3758ad51a6efe433e5c.jpg"
@@ -3985,7 +3987,7 @@
                   "engineCapacityLiters": 5.9,
                   "engineVolumeCc": 5915,
                   "powerHp": 269,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/df8b7a19a27b0d43c671.jpg",
                   "thumbnailUrl": "catalog/thumbs/9c1505504e63cee71010.jpg"
@@ -4027,7 +4029,7 @@
                   "engineCapacityLiters": 6.3,
                   "engineVolumeCc": 6276,
                   "powerHp": 270,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/0bd7d9d5f92108afef80.jpg",
                   "thumbnailUrl": "catalog/thumbs/f0858073c16fcf091b4c.jpg"
@@ -4058,7 +4060,7 @@
                   "engineCapacityLiters": 6.3,
                   "engineVolumeCc": 6276,
                   "powerHp": 270,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/0cb5c188d6c7e835078a.jpg",
                   "thumbnailUrl": "catalog/thumbs/70c3ba2a923ab9a28d73.jpg"
@@ -4089,7 +4091,7 @@
                   "engineCapacityLiters": 6.3,
                   "engineVolumeCc": 6276,
                   "powerHp": 270,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/e95fc828631cc22b2b2e.jpg",
                   "thumbnailUrl": "catalog/thumbs/815a29353c1c18ca197d.jpg"
@@ -4120,7 +4122,7 @@
                   "engineCapacityLiters": 6.3,
                   "engineVolumeCc": 6276,
                   "powerHp": 270,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cfb20d099df292146d3d.jpg",
                   "thumbnailUrl": "catalog/thumbs/0b6bb28fd4eadb400f5d.jpg"
@@ -4418,7 +4420,7 @@
                   "engineCapacityLiters": 3.5,
                   "engineVolumeCc": 3518,
                   "powerHp": 253,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a8c3acd6eb807639c4fd.jpg",
                   "thumbnailUrl": "catalog/thumbs/8b6f616da3f39c8083a6.jpg"
@@ -4703,8 +4705,8 @@
                   "powerHp": 141,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/950d4eb6d8a84bf40142.jpg",
-                  "thumbnailUrl": "catalog/thumbs/23a243a6e6d2621ec5ad.jpg"
+                  "photoUrl": "catalog/photos/139314d3d2e12e014e4d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/290fe34934f66e8acdc3.jpg"
                 }
               ]
             }
@@ -4716,8 +4718,8 @@
           "yearsLabel": "2005 – 2010",
           "yearFrom": 2005,
           "yearTo": 2010,
-          "photoUrl": "catalog/photos/f37ed82a274e01a416b6.jpg",
-          "thumbnailUrl": "catalog/thumbs/36215644dcfdced37672.jpg",
+          "photoUrl": "catalog/photos/0c744b4f77d3a342cd1a.jpg",
+          "thumbnailUrl": "catalog/thumbs/b802329687e816f11aed.jpg",
           "categories": [
             {
               "id": "2",
@@ -4745,8 +4747,8 @@
                   "powerHp": 116,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/f37ed82a274e01a416b6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/36215644dcfdced37672.jpg"
+                  "photoUrl": "catalog/photos/0c744b4f77d3a342cd1a.jpg",
+                  "thumbnailUrl": "catalog/thumbs/b802329687e816f11aed.jpg"
                 }
               ]
             },
@@ -4776,8 +4778,8 @@
                   "powerHp": 143,
                   "seats": 4,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/ba285eb3d8c691d1b6d7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6567b7e6816602fa02c9.jpg"
+                  "photoUrl": "catalog/photos/a72535a5de91a2ae12f6.jpg",
+                  "thumbnailUrl": "catalog/thumbs/87beecdbf74642510f18.jpg"
                 }
               ]
             }
@@ -4843,8 +4845,8 @@
           "yearsLabel": "1994 – 2000",
           "yearFrom": 1994,
           "yearTo": 2000,
-          "photoUrl": "catalog/photos/2561211beac997f1e97f.jpg",
-          "thumbnailUrl": "catalog/thumbs/c92e0fe755afdf32a8a4.jpg",
+          "photoUrl": "catalog/photos/8f6e69c9a79c6a2b8a4d.jpg",
+          "thumbnailUrl": "catalog/thumbs/e629a641df1ac6cf8502.jpg",
           "categories": [
             {
               "id": "3",
@@ -4872,8 +4874,8 @@
                   "powerHp": 141,
                   "seats": 5,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/2561211beac997f1e97f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c92e0fe755afdf32a8a4.jpg"
+                  "photoUrl": "catalog/photos/8f6e69c9a79c6a2b8a4d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e629a641df1ac6cf8502.jpg"
                 }
               ]
             }
@@ -4885,8 +4887,8 @@
           "yearsLabel": "2000 – 2003",
           "yearFrom": 2000,
           "yearTo": 2003,
-          "photoUrl": "catalog/photos/28390b5c9b40be91d237.jpg",
-          "thumbnailUrl": "catalog/thumbs/dc0628259c477f0b4788.jpg",
+          "photoUrl": "catalog/photos/c31018820a64ab2e57eb.jpg",
+          "thumbnailUrl": "catalog/thumbs/e16e2508a0a721c2896b.jpg",
           "categories": [
             {
               "id": "11",
@@ -4945,8 +4947,8 @@
                   "powerHp": 147,
                   "seats": 5,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/7511ec29b1cdf1e8bff7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0449e4a3a99630229753.jpg"
+                  "photoUrl": "catalog/photos/a30a55ba11e017aeb829.jpg",
+                  "thumbnailUrl": "catalog/thumbs/da802debfd56c65ba97a.jpg"
                 }
               ]
             },
@@ -4976,8 +4978,8 @@
                   "powerHp": 141,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/28390b5c9b40be91d237.jpg",
-                  "thumbnailUrl": "catalog/thumbs/dc0628259c477f0b4788.jpg"
+                  "photoUrl": "catalog/photos/c31018820a64ab2e57eb.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e16e2508a0a721c2896b.jpg"
                 }
               ]
             }
@@ -4989,8 +4991,8 @@
           "yearsLabel": "2003 – 2006",
           "yearFrom": 2003,
           "yearTo": 2006,
-          "photoUrl": "catalog/photos/357b9a71e7fc5008c9c8.jpg",
-          "thumbnailUrl": "catalog/thumbs/28af3bc9061cf3effc83.jpg",
+          "photoUrl": "catalog/photos/be3e32c6aa0289a1d356.jpg",
+          "thumbnailUrl": "catalog/thumbs/314933b479a13fb2267c.jpg",
           "categories": [
             {
               "id": "11",
@@ -5049,8 +5051,8 @@
                   "powerHp": 147,
                   "seats": 5,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/f1f9cce6cf9d634ff966.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e38884ce99afbf433ecd.jpg"
+                  "photoUrl": "catalog/photos/e4f2d33bcd874b1b95b3.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c2237af8b3f27179933b.jpg"
                 }
               ]
             },
@@ -5080,8 +5082,8 @@
                   "powerHp": 141,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/357b9a71e7fc5008c9c8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/28af3bc9061cf3effc83.jpg"
+                  "photoUrl": "catalog/photos/be3e32c6aa0289a1d356.jpg",
+                  "thumbnailUrl": "catalog/thumbs/314933b479a13fb2267c.jpg"
                 }
               ]
             }
@@ -5093,8 +5095,8 @@
           "yearsLabel": "2006 – 2010",
           "yearFrom": 2006,
           "yearTo": 2010,
-          "photoUrl": "catalog/photos/cc8adad7d793b776d60c.jpg",
-          "thumbnailUrl": "catalog/thumbs/3efdfdf55d31181a2571.jpg",
+          "photoUrl": "catalog/photos/2f87f57f315477a22b02.jpg",
+          "thumbnailUrl": "catalog/thumbs/7bcc103934e51e8fdbe5.jpg",
           "categories": [
             {
               "id": "11",
@@ -5122,8 +5124,8 @@
                   "powerHp": 156,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/859a9478116cefd801ee.jpg",
-                  "thumbnailUrl": "catalog/thumbs/81a9d7e0c64b2750ccd7.jpg"
+                  "photoUrl": "catalog/photos/1aa4f1c07db31ee60720.jpg",
+                  "thumbnailUrl": "catalog/thumbs/892cb60c44fff336b6d9.jpg"
                 },
                 {
                   "id": "62591",
@@ -5146,8 +5148,8 @@
                   "powerHp": 140,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/859a9478116cefd801ee.jpg",
-                  "thumbnailUrl": "catalog/thumbs/81a9d7e0c64b2750ccd7.jpg"
+                  "photoUrl": "catalog/photos/1aa4f1c07db31ee60720.jpg",
+                  "thumbnailUrl": "catalog/thumbs/892cb60c44fff336b6d9.jpg"
                 },
                 {
                   "id": "62594",
@@ -5170,8 +5172,8 @@
                   "powerHp": 150,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/859a9478116cefd801ee.jpg",
-                  "thumbnailUrl": "catalog/thumbs/81a9d7e0c64b2750ccd7.jpg"
+                  "photoUrl": "catalog/photos/1aa4f1c07db31ee60720.jpg",
+                  "thumbnailUrl": "catalog/thumbs/892cb60c44fff336b6d9.jpg"
                 }
               ]
             },
@@ -5201,8 +5203,8 @@
                   "powerHp": 156,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/cc8adad7d793b776d60c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3efdfdf55d31181a2571.jpg"
+                  "photoUrl": "catalog/photos/2f87f57f315477a22b02.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7bcc103934e51e8fdbe5.jpg"
                 },
                 {
                   "id": "62627",
@@ -5225,8 +5227,8 @@
                   "powerHp": 140,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/cc8adad7d793b776d60c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3efdfdf55d31181a2571.jpg"
+                  "photoUrl": "catalog/photos/2f87f57f315477a22b02.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7bcc103934e51e8fdbe5.jpg"
                 },
                 {
                   "id": "32215",
@@ -5249,8 +5251,8 @@
                   "powerHp": 140,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/cc8adad7d793b776d60c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3efdfdf55d31181a2571.jpg"
+                  "photoUrl": "catalog/photos/2f87f57f315477a22b02.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7bcc103934e51e8fdbe5.jpg"
                 }
               ]
             }
@@ -5268,8 +5270,8 @@
           "yearsLabel": "1994 – 2000",
           "yearFrom": 1994,
           "yearTo": 2000,
-          "photoUrl": "catalog/photos/01deb889e626d8e466b7.jpg",
-          "thumbnailUrl": "catalog/thumbs/8318cc30c790008057e6.jpg",
+          "photoUrl": "catalog/photos/a89bac328dd9fa346444.jpg",
+          "thumbnailUrl": "catalog/thumbs/4e0b2d04db38ed0f0667.jpg",
           "categories": [
             {
               "id": "11",
@@ -5297,8 +5299,8 @@
                   "powerHp": 131,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/0ee294c98bfafa2ecd06.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f3f392f699c63ca9eace.jpg"
+                  "photoUrl": "catalog/photos/4c38b9c0543f409179cc.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1796974bab9c56aac523.jpg"
                 }
               ]
             },
@@ -5328,8 +5330,8 @@
                   "powerHp": 131,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/01deb889e626d8e466b7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8318cc30c790008057e6.jpg"
+                  "photoUrl": "catalog/photos/a89bac328dd9fa346444.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4e0b2d04db38ed0f0667.jpg"
                 }
               ]
             }
@@ -5395,8 +5397,8 @@
           "yearsLabel": "1941 – 1988",
           "yearFrom": 1941,
           "yearTo": 1988,
-          "photoUrl": "catalog/photos/4ee12d635c51d231d09d.jpg",
-          "thumbnailUrl": "catalog/thumbs/515909f73afd39ed14ff.jpg",
+          "photoUrl": "catalog/photos/9921cd924c549afd827d.jpg",
+          "thumbnailUrl": "catalog/thumbs/34f4ce35ae14b729d73a.jpg",
           "categories": [
             {
               "id": "11",
@@ -5424,8 +5426,8 @@
                   "powerHp": 136,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/4ee12d635c51d231d09d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/515909f73afd39ed14ff.jpg"
+                  "photoUrl": "catalog/photos/9921cd924c549afd827d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/34f4ce35ae14b729d73a.jpg"
                 }
               ]
             }
@@ -5605,8 +5607,8 @@
           "yearsLabel": "2010 – 2016",
           "yearFrom": 2010,
           "yearTo": 2016,
-          "photoUrl": "catalog/photos/5f039461e9c0f413763b.jpg",
-          "thumbnailUrl": "catalog/thumbs/29c4c1176e6d81457eae.jpg",
+          "photoUrl": "catalog/photos/716ca94a537734ba3af0.jpg",
+          "thumbnailUrl": "catalog/thumbs/3e547b02c67c0f12895f.jpg",
           "categories": [
             {
               "id": "5",
@@ -5634,8 +5636,8 @@
                   "powerHp": 287,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/5f039461e9c0f413763b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/29c4c1176e6d81457eae.jpg"
+                  "photoUrl": "catalog/photos/716ca94a537734ba3af0.jpg",
+                  "thumbnailUrl": "catalog/thumbs/3e547b02c67c0f12895f.jpg"
                 }
               ]
             }
@@ -5954,8 +5956,8 @@
           "yearsLabel": "2000 – 2004",
           "yearFrom": 2000,
           "yearTo": 2004,
-          "photoUrl": "catalog/photos/ba90fecdc2493ab4a1e4.jpg",
-          "thumbnailUrl": "catalog/thumbs/b36f0070c4dd845098d7.jpg",
+          "photoUrl": "catalog/photos/28b5ac2bbd5c89733ebb.jpg",
+          "thumbnailUrl": "catalog/thumbs/3f92f5b5db15fa7c3a38.jpg",
           "categories": [
             {
               "id": "5",
@@ -5983,8 +5985,8 @@
                   "powerHp": 147,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/ba90fecdc2493ab4a1e4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b36f0070c4dd845098d7.jpg"
+                  "photoUrl": "catalog/photos/28b5ac2bbd5c89733ebb.jpg",
+                  "thumbnailUrl": "catalog/thumbs/3f92f5b5db15fa7c3a38.jpg"
                 },
                 {
                   "id": "10002",
@@ -6007,8 +6009,8 @@
                   "powerHp": 141,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/ba90fecdc2493ab4a1e4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b36f0070c4dd845098d7.jpg"
+                  "photoUrl": "catalog/photos/28b5ac2bbd5c89733ebb.jpg",
+                  "thumbnailUrl": "catalog/thumbs/3f92f5b5db15fa7c3a38.jpg"
                 },
                 {
                   "id": "10003",
@@ -6031,8 +6033,8 @@
                   "powerHp": 141,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/ba90fecdc2493ab4a1e4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b36f0070c4dd845098d7.jpg"
+                  "photoUrl": "catalog/photos/28b5ac2bbd5c89733ebb.jpg",
+                  "thumbnailUrl": "catalog/thumbs/3f92f5b5db15fa7c3a38.jpg"
                 }
               ]
             }
@@ -6044,8 +6046,8 @@
           "yearsLabel": "2004 – 2008",
           "yearFrom": 2004,
           "yearTo": 2008,
-          "photoUrl": "catalog/photos/72c4f790ec125248b845.jpg",
-          "thumbnailUrl": "catalog/thumbs/1e177815207d92cb33be.jpg",
+          "photoUrl": "catalog/photos/cbaca6eedb5ad6116b2c.jpg",
+          "thumbnailUrl": "catalog/thumbs/e8b7b12403357b526f9e.jpg",
           "categories": [
             {
               "id": "5",
@@ -6073,8 +6075,8 @@
                   "powerHp": 147,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/72c4f790ec125248b845.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1e177815207d92cb33be.jpg"
+                  "photoUrl": "catalog/photos/cbaca6eedb5ad6116b2c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e8b7b12403357b526f9e.jpg"
                 },
                 {
                   "id": "10014",
@@ -6097,8 +6099,8 @@
                   "powerHp": 143,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/72c4f790ec125248b845.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1e177815207d92cb33be.jpg"
+                  "photoUrl": "catalog/photos/cbaca6eedb5ad6116b2c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e8b7b12403357b526f9e.jpg"
                 },
                 {
                   "id": "10011",
@@ -6121,8 +6123,8 @@
                   "powerHp": 143,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/72c4f790ec125248b845.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1e177815207d92cb33be.jpg"
+                  "photoUrl": "catalog/photos/cbaca6eedb5ad6116b2c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e8b7b12403357b526f9e.jpg"
                 }
               ]
             }
@@ -6134,8 +6136,8 @@
           "yearsLabel": "2007 – 2010",
           "yearFrom": 2007,
           "yearTo": 2010,
-          "photoUrl": "catalog/photos/39bf0b29dbee8e253802.jpg",
-          "thumbnailUrl": "catalog/thumbs/2636b10013b68ff5c57d.jpg",
+          "photoUrl": "catalog/photos/8768cea46fe2f656f6ab.jpg",
+          "thumbnailUrl": "catalog/thumbs/f4e286c6caf074ccc1e4.jpg",
           "categories": [
             {
               "id": "5",
@@ -6161,10 +6163,10 @@
                   "engineCapacityLiters": 3.3,
                   "engineVolumeCc": 3301,
                   "powerHp": 174,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/39bf0b29dbee8e253802.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2636b10013b68ff5c57d.jpg"
+                  "photoUrl": "catalog/photos/8768cea46fe2f656f6ab.jpg",
+                  "thumbnailUrl": "catalog/thumbs/f4e286c6caf074ccc1e4.jpg"
                 },
                 {
                   "id": "23227",
@@ -6187,8 +6189,8 @@
                   "powerHp": 150,
                   "seats": null,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/39bf0b29dbee8e253802.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2636b10013b68ff5c57d.jpg"
+                  "photoUrl": "catalog/photos/8768cea46fe2f656f6ab.jpg",
+                  "thumbnailUrl": "catalog/thumbs/f4e286c6caf074ccc1e4.jpg"
                 }
               ]
             }
@@ -6200,8 +6202,8 @@
           "yearsLabel": "2011 – 2016",
           "yearFrom": 2011,
           "yearTo": 2016,
-          "photoUrl": "catalog/photos/7ba02d671a1745997302.jpg",
-          "thumbnailUrl": "catalog/thumbs/e985d4e9b53e6acf5c6d.jpg",
+          "photoUrl": "catalog/photos/c0c1b491ef728dbcafae.jpg",
+          "thumbnailUrl": "catalog/thumbs/4257320ab5289a4877db.jpg",
           "categories": [
             {
               "id": "5",
@@ -6229,8 +6231,8 @@
                   "powerHp": 283,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/7ba02d671a1745997302.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e985d4e9b53e6acf5c6d.jpg"
+                  "photoUrl": "catalog/photos/c0c1b491ef728dbcafae.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4257320ab5289a4877db.jpg"
                 },
                 {
                   "id": "10024",
@@ -6253,8 +6255,8 @@
                   "powerHp": 163,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/7ba02d671a1745997302.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e985d4e9b53e6acf5c6d.jpg"
+                  "photoUrl": "catalog/photos/c0c1b491ef728dbcafae.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4257320ab5289a4877db.jpg"
                 }
               ]
             }
@@ -6266,8 +6268,8 @@
           "yearsLabel": "2019 – i.z.",
           "yearFrom": 2019,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/ec91b4e3123955ac2325.jpg",
-          "thumbnailUrl": "catalog/thumbs/172eaa7da8a57d23d3cc.jpg",
+          "photoUrl": "catalog/photos/ba49efca31e60e3fbd32.jpg",
+          "thumbnailUrl": "catalog/thumbs/6e671e391188c6a5647e.jpg",
           "categories": [
             {
               "id": "5",
@@ -6295,8 +6297,8 @@
                   "powerHp": 283,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/ec91b4e3123955ac2325.jpg",
-                  "thumbnailUrl": "catalog/thumbs/172eaa7da8a57d23d3cc.jpg"
+                  "photoUrl": "catalog/photos/ba49efca31e60e3fbd32.jpg",
+                  "thumbnailUrl": "catalog/thumbs/6e671e391188c6a5647e.jpg"
                 }
               ]
             }

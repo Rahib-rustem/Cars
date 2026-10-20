@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "32",
   "makeName": "Porsche",
-  "fetchedAt": "2026-07-12T16:28:05.795800+00:00",
-  "modelCount": 39,
+  "fetchedAt": "2026-10-17T18:17:37.865760+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 45,
   "models": [
     {
       "modelId": "6439",
@@ -2920,8 +2922,8 @@
           "yearsLabel": "1981 – 1991",
           "yearFrom": 1981,
           "yearTo": 1991,
-          "photoUrl": "catalog/photos/98f3dc7089a541541cd4.jpg",
-          "thumbnailUrl": "catalog/thumbs/fcdfc8fce197e5b6e250.jpg",
+          "photoUrl": "catalog/photos/f0894b27d28a3290165d.jpg",
+          "thumbnailUrl": "catalog/thumbs/2d8083e79f8f1874a1ab.jpg",
           "categories": [
             {
               "id": "11",
@@ -2980,8 +2982,8 @@
                   "powerHp": 150,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/98f3dc7089a541541cd4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fcdfc8fce197e5b6e250.jpg"
+                  "photoUrl": "catalog/photos/f0894b27d28a3290165d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/2d8083e79f8f1874a1ab.jpg"
                 }
               ]
             }
@@ -3547,6 +3549,54 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/95125cfed5a3083a26f5.jpg",
                   "thumbnailUrl": "catalog/thumbs/559915625fc718b46583.jpg"
+                },
+                {
+                  "id": "31590",
+                  "optionName": "",
+                  "modelId": "334",
+                  "modelName": "Cayenne",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2967,
+                  "powerHp": 239,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/95125cfed5a3083a26f5.jpg",
+                  "thumbnailUrl": "catalog/thumbs/559915625fc718b46583.jpg"
+                },
+                {
+                  "id": "53426",
+                  "optionName": "S Hybrid",
+                  "modelId": "334",
+                  "modelName": "Cayenne",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 333,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/95125cfed5a3083a26f5.jpg",
+                  "thumbnailUrl": "catalog/thumbs/559915625fc718b46583.jpg"
                 }
               ]
             }
@@ -3631,6 +3681,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/6651b86a40720275d748.jpg",
                   "thumbnailUrl": "catalog/thumbs/847af66ee280251faccb.jpg"
+                },
+                {
+                  "id": "77593",
+                  "optionName": "E-Hybrid",
+                  "modelId": "334",
+                  "modelName": "Cayenne",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 470,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6651b86a40720275d748.jpg",
+                  "thumbnailUrl": "catalog/thumbs/847af66ee280251faccb.jpg"
                 }
               ]
             }
@@ -3679,6 +3753,102 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/b50592ae17139dc048e2.jpg",
                   "thumbnailUrl": "catalog/thumbs/f960e4b27f18843e8d2c.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9494",
+      "modelName": "Cayenne Coupe Electric",
+      "generations": [
+        {
+          "id": "18",
+          "name": "IV",
+          "yearsLabel": "2026 – i.z.",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/8d377a376e64a2272778.jpg",
+          "thumbnailUrl": "catalog/thumbs/44893ae5f9656c4fb8d9.jpg",
+          "categories": [
+            {
+              "id": "72",
+              "name": "SUV Kupe",
+              "icon": "catalog/icons/754adaf0e2c7a8d10b69.png",
+              "modifications": [
+                {
+                  "id": "83912",
+                  "optionName": "Porsche Cayenne Coupé Electric",
+                  "modelId": "9494",
+                  "modelName": "Cayenne Coupe Electric",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "categoryIcon": "catalog/icons/754adaf0e2c7a8d10b69.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 442,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8d377a376e64a2272778.jpg",
+                  "thumbnailUrl": "catalog/thumbs/44893ae5f9656c4fb8d9.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9493",
+      "modelName": "Cayenne Electric",
+      "generations": [
+        {
+          "id": "18",
+          "name": "IV",
+          "yearsLabel": "2026 – i.z.",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/788b4dc80e32f893661e.jpg",
+          "thumbnailUrl": "catalog/thumbs/9b755730b1414ea8b581.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "83911",
+                  "optionName": "Porsche Cayenne Electric ",
+                  "modelId": "9493",
+                  "modelName": "Cayenne Electric",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 442,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/788b4dc80e32f893661e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9b755730b1414ea8b581.jpg"
                 }
               ]
             }
@@ -4003,6 +4173,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/2c32870293ebeba6a026.jpg",
                   "thumbnailUrl": "catalog/thumbs/48293e45a94724a8d4d5.jpg"
+                },
+                {
+                  "id": "5595",
+                  "optionName": "Diesel",
+                  "modelId": "2445",
+                  "modelName": "Macan",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2967,
+                  "powerHp": 211,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2c32870293ebeba6a026.jpg",
+                  "thumbnailUrl": "catalog/thumbs/48293e45a94724a8d4d5.jpg"
                 }
               ]
             }
@@ -4049,7 +4243,13 @@
               ]
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "modelId": "8489",
+      "modelName": "Macan 4",
+      "generations": [
         {
           "id": "45",
           "name": "II",
@@ -4065,10 +4265,10 @@
               "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
               "modifications": [
                 {
-                  "id": "79951",
-                  "optionName": "",
-                  "modelId": "2445",
-                  "modelName": "Macan",
+                  "id": "80575",
+                  "optionName": "Macan 4",
+                  "modelId": "8489",
+                  "modelName": "Macan 4",
                   "generationId": "45",
                   "generationName": "II",
                   "categoryId": "21",
@@ -4231,6 +4431,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/275d68e2642f54d2d052.jpg",
                   "thumbnailUrl": "catalog/thumbs/4e05fa6c986e9b0e4bb2.jpg"
+                },
+                {
+                  "id": "5604",
+                  "optionName": "Hybrid",
+                  "modelId": "911",
+                  "modelName": "Panamera",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 333,
+                  "seats": 4,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/275d68e2642f54d2d052.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4e05fa6c986e9b0e4bb2.jpg"
                 }
               ]
             }
@@ -4269,7 +4493,7 @@
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 2997,
                   "powerHp": 420,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7293502e58d0123cea17.jpg",
                   "thumbnailUrl": "catalog/thumbs/af282b4ce8ab40d92204.jpg"
@@ -4287,6 +4511,37 @@
           "photoUrl": "catalog/photos/f4a7a5636d72d78c5ea1.jpg",
           "thumbnailUrl": "catalog/thumbs/bc6caeccf4d803b06441.jpg",
           "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": "catalog/icons/b04bc2ac97bbc2175aff.png",
+              "modifications": [
+                {
+                  "id": "83902",
+                  "optionName": "",
+                  "modelId": "911",
+                  "modelName": "Panamera",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2894,
+                  "powerHp": 330,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/5a59512941b8611dfac7.jpg",
+                  "thumbnailUrl": "catalog/thumbs/78b9b33a7d77b4fbc656.jpg"
+                }
+              ]
+            },
             {
               "id": "4",
               "name": "Universal, 5 qapı",
@@ -4357,54 +4612,6 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/cfad2b9b63645466078b.jpg",
                   "thumbnailUrl": "catalog/thumbs/9f85cfe9ca9a682e2cd0.jpg"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "modelId": "3238",
-      "modelName": "Panamera 4 Executive",
-      "generations": [
-        {
-          "id": "46",
-          "name": "II Restaylinq (971)",
-          "yearsLabel": "2020 – 2023",
-          "yearFrom": 2020,
-          "yearTo": 2023,
-          "photoUrl": "catalog/photos/5a59512941b8611dfac7.jpg",
-          "thumbnailUrl": "catalog/thumbs/78b9b33a7d77b4fbc656.jpg",
-          "categories": [
-            {
-              "id": "28",
-              "name": "Liftbek",
-              "icon": "catalog/icons/b04bc2ac97bbc2175aff.png",
-              "modifications": [
-                {
-                  "id": "2251",
-                  "optionName": "Executive",
-                  "modelId": "3238",
-                  "modelName": "Panamera 4 Executive",
-                  "generationId": "46",
-                  "generationName": "II Restaylinq",
-                  "categoryId": "28",
-                  "categoryName": "Liftbek",
-                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "1",
-                  "gearName": "Arxa",
-                  "transmissionId": "3",
-                  "transmissionName": "Avtomat (Robot)",
-                  "engineCapacityLiters": 2.9,
-                  "engineVolumeCc": 2995,
-                  "powerHp": 330,
-                  "seats": 5,
-                  "doors": 5,
-                  "photoUrl": "catalog/photos/5a59512941b8611dfac7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/78b9b33a7d77b4fbc656.jpg"
                 }
               ]
             }
@@ -4518,8 +4725,8 @@
           "yearsLabel": "2019 – 2024",
           "yearFrom": 2019,
           "yearTo": 2024,
-          "photoUrl": "catalog/photos/d30cd2ebdc13d8c4de5d.jpg",
-          "thumbnailUrl": "catalog/thumbs/9581910b843467f6b4f5.jpg",
+          "photoUrl": "catalog/photos/cb750543dac16e9f7d5e.jpg",
+          "thumbnailUrl": "catalog/thumbs/98af03820dffd30c0575.jpg",
           "categories": [
             {
               "id": "1",
@@ -4547,8 +4754,8 @@
                   "powerHp": 408,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/d30cd2ebdc13d8c4de5d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9581910b843467f6b4f5.jpg"
+                  "photoUrl": "catalog/photos/cb750543dac16e9f7d5e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/98af03820dffd30c0575.jpg"
                 }
               ]
             },
@@ -4653,6 +4860,54 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/7fd72f16c86193f774d9.jpg",
                   "thumbnailUrl": "catalog/thumbs/24982407fa28b564f1d3.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3238",
+      "modelName": "Panamera 4 Executive",
+      "generations": [
+        {
+          "id": "46",
+          "name": "II Restaylinq (971)",
+          "yearsLabel": "2020 – 2023",
+          "yearFrom": 2020,
+          "yearTo": 2023,
+          "photoUrl": "catalog/photos/5a59512941b8611dfac7.jpg",
+          "thumbnailUrl": "catalog/thumbs/78b9b33a7d77b4fbc656.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "icon": "catalog/icons/b04bc2ac97bbc2175aff.png",
+              "modifications": [
+                {
+                  "id": "2251",
+                  "optionName": "Executive",
+                  "modelId": "3238",
+                  "modelName": "Panamera 4 Executive",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2995,
+                  "powerHp": 330,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/5a59512941b8611dfac7.jpg",
+                  "thumbnailUrl": "catalog/thumbs/78b9b33a7d77b4fbc656.jpg"
                 }
               ]
             }
