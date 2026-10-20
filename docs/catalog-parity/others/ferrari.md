@@ -1,15 +1,13 @@
 # Ferrari (make id 42) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 11:31 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 68 model · **uyğun:** 59 · **açıq problem:** 1
+**Yoxlanılıb:** 68 model · **uyğun:** 60 · **açıq problem:** 0
 
 ## Açıq problemlər
 
-### Roma (2019–2019+) — `42:5236` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 32·I modifikasiya 5305 (Kupe/Benzin/3855cc/620hp) — yer sayı: ours='None' live='4'
-
+Yoxdur.
 
 ## Həll olunanlar (son 50)
 
-Hələ yoxdur.
+- 2026-10-20 — Roma (`42:5236`): 1 problem bağlandı

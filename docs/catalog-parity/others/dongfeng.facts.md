@@ -1,6 +1,6 @@
 # DongFeng (make id 117) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Aeolus Huge | I | 2022 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | Aeolus L7 | I | 2024 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | Aeolus L8 | I | 2025 – 2026 | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (DHT) | 2 |
-| Aeolus Mage EV | I | 2024 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
+| Aeolus Mage EV | I | 2024 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | Aeolus Mage HEV | I | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | Aeolus S30 | I | 2013 – 2017 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Aeolus Shine | I | 2019 – 2022 | Sedan | Benzin | Mexaniki (MT) | 1 |
@@ -50,7 +50,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Nammi Box | I | 2024 – i.z. | Hetçbek, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | Nano Box | I | 2023 – 2024 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | Paladin | I Restaylinq | 2024 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
-| Rich | I | 2007 – 2009 | Offroader / SUV, 5 qapı, Pikap, ikiqat kabin | Benzin, Dizel | Mexaniki (MT) | 2 |
+| Rich | I | 2007 – 2014 | Offroader / SUV, 5 qapı, Pikap, ikiqat kabin | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Rich | II | 2014 – 2018 | Pikap, ikiqat kabin | Benzin | Mexaniki (MT) | 1 |
 | Rich | II Restaylinq 2 | 2021 – 2023 | Pikap, ikiqat kabin | Benzin | Mexaniki (MT) | 1 |
 | Rich | II Restaylinq 3 | 2023 – i.z. | Pikap, ikiqat kabin | Benzin | Mexaniki (MT) | 1 |

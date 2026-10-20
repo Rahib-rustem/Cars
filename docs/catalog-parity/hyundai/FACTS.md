@@ -1,6 +1,6 @@
 # Hyundai (make id 1) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -21,6 +21,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Avante | V (MD, GD) | 2010 – 2015 | Sedan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
 | Avante | VI | 2015 – 2018 | Sedan | Benzin, Dizel, Qaz | Avtomat (AT), Avtomat (Robot), Mexaniki (MT) | 4 |
 | Avante | VI Restaylinq | 2018 – 2020 | Sedan | Benzin, Dizel, Qaz | Avtomat (AT), Avtomat (Robot) | 3 |
+| Avante | VII | 2020 – 2023 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Avante N | VII Restaylinq | 2023 – 2026 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Avante N | VII | 2020 – 2023 | Sedan | Benzin | Avtomat (Robot), Mexaniki (MT) | 2 |
 | Azera | I | 2005 – 2011 | Sedan | Benzin | Avtomat (AT) | 1 |
@@ -28,6 +29,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Azera | II Restaylinq | 2014 – 2017 | Sedan | Benzin | Avtomat (AT) | 1 |
 | Azera | III | 2016 – 2019 | Sedan | Benzin | Avtomat (AT) | 1 |
 | Azera | III Restaylinq | 2019 – 2022 | Sedan | Benzin | Avtomat (AT) | 1 |
+| Azera | VII | 2022 – i.z. | Sedan | Benzin | Avtomat (AT) | 1 |
 | Bayon | I | 2021 – 2024 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Casper | I | 2021 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Celesta | I | 2017 – 2023 | Sedan | Benzin | Avtomat (AT) | 1 |
@@ -35,6 +37,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Centennial | II | 2009 – 2016 | Limuzin, Sedan | Benzin | Avtomat (AT) | 2 |
 | Click | I Restaylinq | 2005 – 2011 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 6 |
 | Click | I | 2002 – 2005 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin | Avtomat (AT), Mexaniki (MT) | 8 |
+| Coupe | I (RD) | 1996 – 1999 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Coupe | II (GK) | 2002 – 2007 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Coupe | II Restaylinq (GK) | 2006 – 2009 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Creta | I | 2016 – 2020 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |

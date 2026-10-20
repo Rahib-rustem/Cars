@@ -1,6 +1,6 @@
 # Kia (make id 8) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -52,7 +52,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Concord | I | 1987 – 1995 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Elan | I | 1996 – 1999 | Kabriolet | Benzin | Mexaniki (MT) | 1 |
 | Enterprise | I | 1997 – 2002 | Sedan | Benzin | Avtomat (AT) | 1 |
-| EV3 | I | 2024 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
+| EV3 | I | 2024 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | EV5 | I | 2024 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | EV6 | I | 2021 – i.z. | Hetçbek, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | EV6 GT | I | 2021 – 2026 | Hetçbek, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
@@ -77,7 +77,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | K5 | I Restaylinq (TF) | 2013 – 2015 | Sedan | Benzin, Hibrid, Qaz | Avtomat (AT), Mexaniki (MT) | 3 |
 | K5 | II (JF) | 2015 – 2020 | Sedan | Benzin, Dizel, Hibrid, Qaz | Avtomat (AT), Avtomat (Robot) | 4 |
 | K5 | III (DL3) | 2019 – i.z. | Sedan | Benzin, Hibrid, Qaz | Avtomat (AT), Avtomat (Robot) | 3 |
-| K5 | III Restaylinq (DL3) | 2023 – i.z. | Sedan | Benzin, Hibrid, Qaz | Avtomat (AT) | 3 |
+| K5 | III Restaylinq (DL3) | 2023 – i.z. | Sedan | Benzin, Hibrid, Qaz | Avtomat (AT), Avtomat (Robot) | 4 |
 | K7 | I (VG) | 2009 – 2012 | Sedan | Benzin, Qaz | Avtomat (AT) | 2 |
 | K7 | I Restaylinq (VG) | 2012 – 2015 | Sedan | Benzin, Hibrid, Qaz | Avtomat (AT) | 3 |
 | K7 | II (YG) | 2016 – 2019 | Sedan | Benzin, Dizel, Hibrid, Qaz | Avtomat (AT) | 4 |

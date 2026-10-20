@@ -1,6 +1,6 @@
 # Opel (make id 29) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -42,6 +42,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Combo | E | 2018 – 2024 | Furqon, Kompakt-Van | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 5 |
 | Combo | Cargo | 2021 – 2023 | Furqon | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Combo | E Restaylinq | 2021 – 2023 | Kompakt-Van | Benzin, Dizel | Mexaniki (MT) | 2 |
+| Combo | V Restaylinq | 2024 – i.z. | Minivan | Dizel | Mexaniki (MT) | 1 |
 | Commodore | A | 1967 – 1971 | Kabriolet, Kupe, Sedan | Benzin | Mexaniki (MT) | 3 |
 | Commodore | B | 1972 – 1978 | Kupe, Sedan | Benzin | Mexaniki (MT) | 2 |
 | Commodore | C | 1978 – 1982 | Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 2 |

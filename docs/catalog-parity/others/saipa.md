@@ -1,16 +1,13 @@
 # Saipa (make id 94) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 11:31 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 9 model · **uyğun:** 8 · **açıq problem:** 1
+**Yoxlanılıb:** 9 model · **uyğun:** 9 · **açıq problem:** 0
 
 ## Açıq problemlər
 
-### Saba (1993–2007) — `94:9484` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- SAYT gen 32 (I, 1993 – 2007): yanacaq növləri — mənbədə var, saytda yoxdur: ['Benzin']
-- SAYT gen 32 (I, 1993 – 2007): sürətlər qutusu — mənbədə var, saytda yoxdur: ['Mexaniki (MT)']
-
+Yoxdur.
 
 ## Həll olunanlar (son 50)
 
-Hələ yoxdur.
+- 2026-10-20 — Saba (`94:9484`): 2 problem bağlandı

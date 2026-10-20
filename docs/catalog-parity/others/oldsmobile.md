@@ -1,15 +1,13 @@
 # Oldsmobile (make id 106) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 11:31 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 19 model · **uyğun:** 18 · **açıq problem:** 1
+**Yoxlanılıb:** 19 model · **uyğun:** 19 · **açıq problem:** 0
 
 ## Açıq problemlər
 
-### Alero (1999–2004) — `106:7067` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 32·I modifikasiya 8323 (Kupe/Benzin/2198cc/141hp) — yer sayı: ours='None' live='5'
-
+Yoxdur.
 
 ## Həll olunanlar (son 50)
 
-Hələ yoxdur.
+- 2026-10-20 — Alero (`106:7067`): 1 problem bağlandı

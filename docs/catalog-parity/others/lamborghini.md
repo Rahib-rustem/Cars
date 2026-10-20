@@ -1,15 +1,14 @@
 # Lamborghini (make id 43) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 11:31 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 27 model · **uyğun:** 25 · **açıq problem:** 1
+**Yoxlanılıb:** 27 model · **uyğun:** 26 · **açıq problem:** 0
 
 ## Açıq problemlər
 
-### Urus SE (2022–2022+) — `43:8916` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 32·I: modifikasiya canlıda var, bizdə yoxdur — Offroader / SUV, 5 qapı/Plug-in Hibrid/3996cc/800hp (id=84010)
-
+Yoxdur.
 
 ## Həll olunanlar (son 50)
 
+- 2026-10-20 — Urus SE (`43:8916`): 1 problem bağlandı
 - 2026-10-20 — Espada (`43:6636`): 1 problem bağlandı

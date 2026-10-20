@@ -1,6 +1,6 @@
 # LADA (VAZ) (make id 5) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -64,14 +64,14 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Priora | I Restaylinq | 2013 – 2018 | Hetçbek, 3 qapı, Hetçbek, 5 qapı, Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 4 |
 | Revolution | Sport | 2003 – 2004 | Spidster | Benzin | Mexaniki (MT) | 1 |
 | Revolution | SuperSport | 2006 – 2006 | Spidster | Benzin | Mexaniki (MT) | 1 |
-| Vesta | I | 2015 – 2022 | Sedan | Benzin, Qaz | Mexaniki (MT) | 2 |
+| Vesta | I (2181 ) | 2015 – 2022 | Sedan | Benzin, Qaz | Mexaniki (MT) | 2 |
 | Vesta | I Restaylinq | 2022 – i.z. | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Vesta Cross | I | 2018 – 2022 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Vesta Sport | I Restaylinq | 2022 – 2026 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Vesta Sport | I | 2015 – 2022 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Vesta SW | I | 2015 – 2022 | Universal, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Vesta SW | I Restaylinq | 2022 – i.z. | Universal, 5 qapı | Benzin | Mexaniki (MT) | 1 |
-| Vesta SW Cross | I Restaylinq | 2022 – 2026 | Universal, 5 qapı | Benzin | Avtomat (Variator), Mexaniki (MT) | 4 |
 | Vesta SW Cross | I (2181 ) | 2015 – 2022 | Universal, 5 qapı | Benzin | Avtomat (Variator), Mexaniki (MT) | 4 |
-| XRAY | I | 2015 – 2022 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
-| XRAY Cross | I | 2015 – 2022 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
+| Vesta SW Cross | I Restaylinq | 2022 – 2026 | Universal, 5 qapı | Benzin | Avtomat (Variator), Mexaniki (MT) | 4 |
+| XRAY | I (2181 ) | 2015 – 2022 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
+| XRAY Cross | I (2181 ) | 2015 – 2022 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |

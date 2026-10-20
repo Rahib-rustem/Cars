@@ -1,24 +1,16 @@
 # Adler (make id 480) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 11:31 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 12 model · **uyğun:** 7 · **açıq problem:** 4
+**Yoxlanılıb:** 12 model · **uyğun:** 11 · **açıq problem:** 0
 
 ## Açıq problemlər
 
-### 2.5 Liter (1937–1940) — `480:7406` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 32·I modifikasiya 7948 (Kabriolet/Benzin/2494cc/57hp) — yer sayı: ours='None' live='4'
-
-### 7/17 PS (1910–1912) — `480:7410` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 32·I modifikasiya 7935 (Kabriolet/Benzin/1768cc/17hp) — yer sayı: ours='None' live='4'
-
-### 9/24 PS (1914–1914) — `480:7411` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 32·I modifikasiya 56587 (Kabriolet/Benzin/2313cc/24hp) — yer sayı: ours='None' live='5'
-
-### Favorit (1928–1934) — `480:7413` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 32·I modifikasiya 57319 (Limuzin/Benzin/1943cc/35hp) — yer sayı: ours='None' live='5'
-
+Yoxdur.
 
 ## Həll olunanlar (son 50)
 
-Hələ yoxdur.
+- 2026-10-20 — Favorit (`480:7413`): 1 problem bağlandı
+- 2026-10-20 — 9/24 PS (`480:7411`): 1 problem bağlandı
+- 2026-10-20 — 7/17 PS (`480:7410`): 1 problem bağlandı
+- 2026-10-20 — 2.5 Liter (`480:7406`): 1 problem bağlandı

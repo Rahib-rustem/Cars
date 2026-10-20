@@ -1,6 +1,6 @@
 # Nissan (make id 7) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -247,7 +247,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | March | I Restaylinq 2 (K10) | 1989 – 1991 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 2 |
 | March | II (K11) | 1992 – 2003 | Hetçbek, 3 qapı, Hetçbek, 5 qapı, Universal, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 5 |
 | March | II Restaylinq (K11) | 1995 – 1997 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 2 |
-| March | III (K12) | 2002 – 2010 | Hetçbek, 5 qapı | Benzin, Dizel | Mexaniki (MT) | 2 |
+| March | III (K12) | 2002 – 2010 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin, Dizel | Mexaniki (MT) | 3 |
 | March | III Restaylinq (K12) | 2005 – 2007 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | March | III Restaylinq 2 (K12) | 2007 – 2010 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | March | IV Restaylinq (K13) | 2013 – 2022 | Hetçbek, 5 qapı | Benzin | Avtomat (Variator) | 1 |
@@ -264,7 +264,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Maxima | VIII Restaylinq (A36) | 2018 – 2023 | Sedan | Benzin | Avtomat (Variator) | 1 |
 | Micra | I (K10) | 1982 – 1992 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 2 |
 | Micra | II (K11) | 1992 – 2002 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin, Dizel | Mexaniki (MT) | 4 |
-| Micra | III (K12) | 2002 – 2010 | Hetçbek, 3 qapı, Kabriolet | Benzin, Dizel | Mexaniki (MT) | 3 |
+| Micra | III (K12) | 2002 – 2010 | Hetçbek, 3 qapı, Hetçbek, 5 qapı, Kabriolet | Benzin, Dizel | Mexaniki (MT) | 4 |
 | Micra | IV (K13) | 2010 – 2013 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Micra | IV Restaylinq (K13/C26) | 2013 – 2016 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Micra | V | 2017 – 2023 | Hetçbek, 5 qapı | Benzin, Dizel | Mexaniki (MT) | 2 |
@@ -310,7 +310,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Otti | II (H92) | 2006 – 2008 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Otti | II Restaylinq (H92) | 2008 – 2013 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Pao | I | 1989 – 1991 | Hetçbek, 3 qapı | Benzin | Mexaniki (MT) | 1 |
-| Pathfinder | I (WD21) | 1985 – 1995 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
+| Pathfinder | I (WD21) | 1985 – 1995 | Offroader / SUV, 3 qapı, Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 4 |
 | Pathfinder | II Restaylinq (P11/R50) | 1999 – 2002 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Pathfinder | II Restaylinq 2 (R50) | 2002 – 2004 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Pathfinder | III (D40/R51) | 2004 – 2010 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
@@ -374,6 +374,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Qashqai | II Restaylinq 2 | 2024 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Variator) | 1 |
 | Qashqai | III Restaylinq | 2024 – i.z. | Offroader / SUV, 5 qapı | Benzin, Hibrid | Avtomat (AT), Mexaniki (MT) | 2 |
 | Qashqai+2 | I | 2008 – 2010 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
+| Qashqai+2 | I Restaylinq | 2010 – 2013 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Quest | I (V40) | 1992 – 1998 | Minivan | Benzin | Avtomat (AT) | 1 |
 | Quest | II (V41) | 1999 – 2002 | Minivan | Benzin | Avtomat (AT) | 1 |
 | Quest | II Restaylinq (V41) | 2000 – 2002 | Minivan | Benzin | Avtomat (AT) | 1 |
@@ -386,7 +387,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Rogue | I | 2007 – 2010 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Variator) | 1 |
 | Rogue | II | 2013 – 2016 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Variator) | 1 |
 | Rogue | II Restaylinq (E12) | 2016 – 2020 | Offroader / SUV, 5 qapı | Benzin, Hibrid | Avtomat (Variator) | 2 |
-| Rogue | III | 2020 – 2023 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Variator) | 1 |
+| Rogue | III | 2020 – 2023 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Variator) | 2 |
 | Rogue | III Restaylinq | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Variator) | 1 |
 | Rogue Sport | I | 2017 – 2019 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Variator) | 1 |
 | Rogue Sport | I Restaylinq | 2019 – 2024 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Variator) | 1 |
@@ -487,7 +488,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Teana | III | 2014 – 2020 | Sedan | Benzin | Avtomat (Variator) | 1 |
 | Terra | I | 2018 – 2023 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 2 |
 | Terra | I Restaylinq | 2021 – i.z. | Offroader / SUV, 5 qapı | Dizel | Avtomat (AT) | 1 |
-| Terrano | I (WD21) | 1985 – 1995 | Offroader / SUV, 3 qapı | Benzin, Dizel | Mexaniki (MT) | 2 |
+| Terrano | I (WD21) | 1985 – 1995 | Offroader / SUV, 3 qapı, Offroader / SUV, 5 qapı | Benzin, Dizel | Mexaniki (MT) | 3 |
 | Terrano | I Restaylinq (WD21) | 1993 – 1996 | Offroader / SUV, 3 qapı, Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 6 |
 | Terrano | II (R50) | 1995 – 2004 | Offroader / SUV, 3 qapı, Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 5 |
 | Terrano | II Restaylinq (R50) | 1999 – 2006 | Offroader / SUV, 3 qapı, Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 6 |

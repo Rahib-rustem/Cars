@@ -1,6 +1,6 @@
 # Buick (make id 84) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -50,7 +50,8 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | GL8 | IV | 2022 – i.z. | Minivan | Benzin | Avtomat (AT) | 1 |
 | GS | I | 1970 – 1972 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | LaCrosse | I (North America) | 2004 – 2009 | Sedan | Benzin | Avtomat (AT) | 2 |
-| LaCrosse | I (China) | 2007 – 2009 | Sedan | Benzin | Avtomat (AT) | 2 |
+| LaCrosse | I (China Market) | 2007 – 2009 | Sedan | Benzin | Avtomat (AT) | 1 |
+| LaCrosse | I (China) | 2007 – 2009 | Sedan | Benzin | Avtomat (AT) | 3 |
 | LaCrosse | II | 2009 – 2013 | Sedan | Benzin, Hibrid | Avtomat (AT) | 2 |
 | LaCrosse | II Restaylinq | 2013 – 2016 | Sedan | Benzin, Hibrid | Avtomat (AT) | 2 |
 | LaCrosse | III | 2016 – 2019 | Sedan | Benzin | Avtomat (AT) | 1 |

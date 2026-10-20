@@ -1,6 +1,6 @@
 # Baic (make id 218) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -34,7 +34,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | EC5 | I | 2019 – 2019 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | EU260 | I | 2015 – 2017 | Sedan | Elektro | Avtomat (Reduktor) | 1 |
 | EU5 | I | 2018 – 2022 | Sedan | Elektro | Avtomat (Reduktor) | 2 |
-| EU5 | I Restaylinq (Plus) | 2021 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 1 |
+| EU5 | I Restaylinq (Plus) | 2021 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 2 |
 | EU5 Plus | I | 2021 – 2023 | Sedan | Elektro | Avtomat (Reduktor) | 1 |
 | EU7 | I | 2019 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 1 |
 | EX | I | 2016 – 2018 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
@@ -56,6 +56,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Senova D50 | II | 2017 – i.z. | Sedan | Benzin | Avtomat (Variator) | 1 |
 | Senova D70 | I | 2013 – 2018 | Sedan | Benzin | Avtomat (AT) | 1 |
 | Senova D70 | II | 2019 – i.z. | Sedan | Benzin | Mexaniki (MT) | 1 |
+| Senova X55 | I | 2015 – 2018 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Senova X55 | II | 2017 – i.z. | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Senova Zhixing | I | 2018 – 2020 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | U5 Plus | I | 2021 – i.z. | Sedan | Benzin | Mexaniki (MT) | 1 |

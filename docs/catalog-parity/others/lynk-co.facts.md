@@ -1,6 +1,6 @@
 # Lynk & Co (make id 414) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -14,9 +14,9 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | 06 | I | 2020 – 2024 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | 06 | I Restaylinq | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | 07 | I | 2024 – 2026 | Sedan | Hibrid | Avtomat (AT) | 1 |
-| 08 | I | 2023 – i.z. | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (Reduktor) | 1 |
+| 08 | I | 2023 – i.z. | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (DHT) | 1 |
 | 09 | I | 2021 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
-| 10 EM-P | I | 2025 – 2026 | Sedan | Plug-in Hibrid | Avtomat (DHT) | 2 |
-| 900 | I | 2025 – i.z. | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (AT) | 1 |
-| Z10 | I (EU Market) | 2024 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 1 |
+| 10 EM-P | I | 2025 – i.z. | Sedan | Plug-in Hibrid | Avtomat (DHT) | 2 |
+| 900 | I | 2025 – i.z. | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (DHT) | 1 |
+| Z10 | I (EU Market) | 2024 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 2 |
 | Z20 | I | 2024 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |

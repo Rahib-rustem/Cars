@@ -1,6 +1,6 @@
 # BMW (make id 3) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | 318 | V Restaylinq (E90/E91/E92/E93) | 2008 – 2013 | Kabriolet, Kupe, Universal, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 4 |
 | 318 | VI Restaylinq (F3x) | 2015 – 2020 | Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 2 |
 | 318 | VII (G2x) | 2018 – 2022 | Sedan, Universal, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 6 |
-| 318 | VII Restaylinq (G2x) | 2022 – i.z. | Universal, 5 qapı | Benzin, Dizel | Avtomat (AT) | 2 |
+| 318 | VII Restaylinq (G2x) | 2022 – i.z. | Sedan, Universal, 5 qapı | Benzin, Dizel | Avtomat (AT) | 3 |
 | 318 | VIII (G5x) | 2026 – i.z. | Sedan | Benzin | Avtomat (AT) | 1 |
 | 320 | V (E90/E91/E92/E93) | 2005 – 2010 | Kabriolet, Kupe | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 6 |
 | 320 | VI Restaylinq (F3x) | 2015 – 2020 | Liftbek | Benzin | Mexaniki (MT) | 1 |
@@ -256,7 +256,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | X6 | I Restaylinq (E71) | 2012 – 2014 | SUV Kupe | Benzin, Dizel | Avtomat (AT) | 2 |
 | X6 | II (F16) | 2014 – 2020 | SUV Kupe | Benzin | Avtomat (AT) | 1 |
 | X6 | III (F95/G06) | 2019 – 2023 | SUV Kupe | Benzin, Dizel | Avtomat (AT) | 2 |
-| X6 | III Restaylinq (F95/G06) | 2023 – i.z. | SUV Kupe | Benzin, Dizel | Avtomat (AT) | 2 |
+| X6 | III Restaylinq (F96/G06) | 2023 – i.z. | SUV Kupe | Benzin, Dizel | Avtomat (AT) | 2 |
 | X6 M | I (E84/E71) | 2009 – 2012 | SUV Kupe | Benzin | Avtomat (AT) | 1 |
 | X6 M | III Restaylinq (F96/G06) | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | X6 M Sport | II | 2014 – 2020 | SUV Kupe | Benzin | Avtomat (AT) | 1 |

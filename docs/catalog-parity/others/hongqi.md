@@ -1,21 +1,15 @@
 # Hongqi (make id 388) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 11:31 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 16 model · **uyğun:** 12 · **açıq problem:** 3
+**Yoxlanılıb:** 16 model · **uyğun:** 15 · **açıq problem:** 0
 
 ## Açıq problemlər
 
-### E-HS9 (2020–2020+) — `388:4239` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 32·I modifikasiya 8257 (Offroader / SUV, 5 qapı/Elektro/Nonecc/429hp) — yer sayı: ours='None' live='5'
-
-### E-QM5 (2021–2025+) — `388:7351` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 44·I Restaylinq: modifikasiya canlıda var, bizdə yoxdur — Sedan/Elektro/Nonecc/150hp (id=83502)
-
-### Tiangong 06 (2025–2025+) — `388:9163` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
-- gen 32·I: modifikasiya canlıda var, bizdə yoxdur — Offroader / SUV, 5 qapı/Elektro/Nonecc/286hp (id=83517)
-
+Yoxdur.
 
 ## Həll olunanlar (son 50)
 
-Hələ yoxdur.
+- 2026-10-20 — Tiangong 06 (`388:9163`): 1 problem bağlandı
+- 2026-10-20 — E-QM5 (`388:7351`): 1 problem bağlandı
+- 2026-10-20 — E-HS9 (`388:4239`): 1 problem bağlandı

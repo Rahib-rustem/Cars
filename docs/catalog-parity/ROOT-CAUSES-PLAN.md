@@ -50,6 +50,13 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
 - Yeni nəsillərin şəkilləri `migrate-catalog-media.py --resume` ilə bizim `catalog/...` açarlarına köçürülür.
 - **Qalan:** bu JSON hələ sayta (DB) çatmayıb — K1.
 
+## Qrup üzvləri — təsdiqsiz, saxlanılır (2026-10-20)
+- 426 qrup üzvü mənbədə model səhifəsi ilə yoxlana bilmir; onlardan 105-nin datası son commit-dən fərqlidir və K1 ilə sayta çıxıb. İstifadəçi qərarı: **saxlanılır** (köhnə data da yoxlanmamışdı; qaytarmaq düzgün importu da itirə bilərdi). Siyahı: [UNVERIFIED-GROUP-MEMBERS.md](UNVERIFIED-GROUP-MEMBERS.md). Növbəti iş: qrup üzvləri üçün yoxlama yolu.
+
+## Deploy qeydi
+- Kataloq JSON-u `catalog/photos|thumbs|icons/...` açarlarına istinad edir; fayllar `backend/data/uploads/catalog`-dadır (git-də deyil, ~206 MB). Prod-a data deploy olunmazdan əvvəl `scripts/upload-catalog-media-s3.py` ilə yüklənməlidir, yoxsa yeni nəsillərin şəkli görünməz.
+- Prod DB üçün: V104 (backend deploy) → `scripts/resync-catalog-db.py` (quru) → `--apply` (DB_* env ilə).
+
 ## İnternet kəsintisi (2026-10-20)
 - **Əvvəl:** bağlantı kəsiləndə hər model ~1 dəq təkrar cəhddən sonra `error` yazılırdı və dövrə davam edirdi — uzun kəsintidə yüzlərlə model səhvən "xəta" olur, əvvəlki nəticələri silinir, 3 gün yenidən yoxlanmırdı.
 - **Sonra:** şəbəkə xətası model haqqında nəticə sayılmır — heç nə yazılmır (əvvəlki nəticə qalır), ardıcıl 3 belə xətada dövrə dayanır; 10 dəqiqədən bir yeni dövrə qaldığı yerdən davam edir. `error` statuslu modellər növbəti dövrədə dərhal yenidən yoxlanır.
@@ -73,6 +80,8 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
    - Sonra: bir tranzaksiyada əlavə + düzəliş (ad, illər, şəkil, modifikasiyanın nəsli/ban/yanacaq/qutu/ötürücü/cc/at gücü/yer/qapı); **silmə yoxdur** (yalnız DB-də olanlar ⏸ siyahısında); adminkada əl ilə dəyişdirilmiş sətrə toxunmur (`updated_at > source_synced_at`); K2 təkrar nəsil id-də birincisi saxlanır, digəri siyahıya düşür; sonda Redis `vehicle-catalog-changed` siqnalı ilə backend keşi yenilənir.
    - Elanlar nəsil/modifikasiyaya mənbə id-si ilə bağlıdır (`cars.generation_id/modification_id` mətn), sətrin yerində yenilənməsi elanı qırmır.
    - Quru yoxlama: `RESYNC-PLAN.md`; tətbiq: `--apply` → `RESYNC-APPLIED-<tarix>.md`.
+   - Keş: əvvəl DB birbaşa yazılanda sayt köhnə datanı backend restart olunana qədər göstərirdi (Redis olmayan mühitdə siqnal heç kimə çatmırdı) → indi `VehicleCatalogDbChangeWatcher` hər dəqiqə kataloq cədvəllərinin imzasını (son `updated_at` + say) yoxlayır, dəyişibsə keşi yeniləyir. Söndürmək: `app.vehicle-catalog.db-watch.enabled=false`.
+   - 2026-10-20 tətbiq: 1-ci dövrə 2859 əmr (26 model, 170+7 nəsil, 1143+12 mod əlavə; 386+4 nəsil, 1134+23 mod düzəliş), təkrar quru yoxlama 0.
 3. **K2 + K5 — nəsil kimliyi** `(legacyId, name, yearFrom)`: DB migration + API `generationId` + mobil kontrakt — addımlarla, testlərlə.
 4. **K6 kodu** — ✅ 2026-10-19 (`VehicleCatalogService.effectiveYears/filterGenerationsByYear/yearInRange`, test `VehicleGenerationYearsTest`):
    - İli olmayan nəsil: əvvəl hər ilə uyğun sayılırdı → indi siyahıda illi nəsil varsa çıxarılır; modelin heç bir nəslində il yoxdursa hamısı qalır (filtrləməyə əsas yoxdur).

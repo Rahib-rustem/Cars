@@ -1,6 +1,6 @@
 # Chevrolet (make id 41) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -88,7 +88,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Corvette | C7 | 2013 – 2019 | Kabriolet, Kupe | Benzin | Mexaniki (MT) | 2 |
 | Corvette | C8 | 2020 – i.z. | Kabriolet, Tarqa | Benzin, Hibrid | Avtomat (Robot) | 3 |
 | Cruze | I (J300) | 2009 – 2012 | Hetçbek, 5 qapı, Sedan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 5 |
-| Cruze | I Restaylinq (J300) | 2012 – 2016 | Hetçbek, 5 qapı, Sedan, Universal, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 9 |
+| Cruze | I Restaylinq (J300) | 2012 – 2017 | Hetçbek, 5 qapı, Sedan, Universal, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 9 |
 | Cruze | II (D2LC) | 2015 – 2019 | Hetçbek, 5 qapı, Sedan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 4 |
 | Cruze | II Restaylinq (D2LC) | 2018 – 2019 | Hetçbek, 5 qapı, Sedan | Benzin, Dizel | Avtomat (AT) | 4 |
 | Cruze (HR) | I | 2001 – 2008 | Hetçbek, 5 qapı | Benzin | Avtomat (AT) | 1 |
@@ -187,7 +187,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Sonic | I Restaylinq | 2016 – 2020 | Hetçbek, 5 qapı, Sedan | Benzin | Mexaniki (MT) | 2 |
 | Spark | II | 2005 – 2009 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Spark | III | 2009 – 2016 | Hetçbek, 5 qapı | Benzin, Elektro | Avtomat (Reduktor), Mexaniki (MT) | 2 |
-| Spark | IV | 2015 – 2022 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
+| Spark | IV | 2015 – 2022 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 2 |
 | Spark | IV Restaylinq | 2018 – i.z. | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Spark | III Restaylinq (M300) | 2020 – i.z. | Hetçbek, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Spark EUV | I | 2025 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
@@ -225,7 +225,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | TrailBlazer | III Restaylinq | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Variator) | 1 |
 | Trans Sport | I | 1996 – 2005 | Minivan | Benzin | Avtomat (AT) | 1 |
 | Traverse | I | 2008 – 2012 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
-| Traverse | I Restaylinq | 2012 – 2017 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
+| Traverse | I Restaylinq (J300) | 2012 – 2017 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Traverse | II | 2017 – 2021 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Traverse | III | 2024 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Trax | I | 2012 – 2017 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 2 |

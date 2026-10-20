@@ -1,6 +1,6 @@
 # Daihatsu (make id 66) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -149,6 +149,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Terios | II Restaylinq | 2009 – 2018 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Terios | III | 2017 – i.z. | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Terios Kid | I | 1998 – 2000 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
+| Terios Kid | I Restaylinq | 2000 – 2006 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Terios Kid | I Restaylinq 2 | 2006 – 2012 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Terios Lucia | I | 2002 – 2003 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Thor | I | 2016 – 2020 | Mikrovan | Benzin | Avtomat (Variator) | 1 |

@@ -1,6 +1,6 @@
 # Lamborghini (make id 43) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -35,5 +35,5 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Urraco | I | 1972 – 1981 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Urus | I | 2017 – i.z. | SUV Kupe | Benzin | Avtomat (AT) | 1 |
 | Urus | I Restaylinq | 2022 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
-| Urus SE | I | 2022 – i.z. | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (AT) | 1 |
+| Urus SE | I | 2022 – i.z. | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (AT) | 2 |
 | Veneno | I | 2013 – 2013 | Kupe | Benzin | Avtomat (Robot) | 1 |

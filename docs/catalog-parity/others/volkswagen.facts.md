@@ -1,6 +1,6 @@
 # Volkswagen (make id 24) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -38,6 +38,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Caravelle | T3 | 1980 – 1991 | Minivan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
 | Caravelle | T4 | 1991 – 2003 | Minivan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
 | Caravelle | T6 | 2015 – 2020 | Minivan | Benzin, Dizel | Avtomat (Robot), Mexaniki (MT) | 3 |
+| Caravelle | T6 Restaylinq | 2019 – i.z. | Minivan | Dizel | Mexaniki (MT) | 1 |
 | Corrado | I | 1988 – 1995 | Hetçbek, 3 qapı | Benzin | Mexaniki (MT) | 1 |
 | Derby | I | 1977 – 1981 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Derby | II | 1981 – 1984 | Kupe | Benzin | Mexaniki (MT) | 1 |
@@ -143,6 +144,8 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Magotan | B9 | 2024 – i.z. | Sedan | Benzin | Avtomat (Robot) | 1 |
 | Multivan | T3 | 1984 – 1992 | Minivan | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Multivan | T4 | 1992 – 2003 | Minivan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
+| Multivan | T5 Restaylinq | 2009 – 2015 | Minivan | Benzin | Mexaniki (MT) | 1 |
+| Multivan | T6 | 2015 – 2020 | Minivan | Benzin | Mexaniki (MT) | 1 |
 | Multivan | T6 Restaylinq | 2019 – i.z. | Minivan | Dizel | Avtomat (Robot), Mexaniki (MT) | 2 |
 | Multivan | T7 | 2021 – i.z. | Minivan | Benzin, Dizel, Plug-in Hibrid | Avtomat (Robot) | 3 |
 | Parati | III | 2005 – 2012 | Universal, 5 qapı | Benzin | Mexaniki (MT) | 1 |
@@ -265,7 +268,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Transporter | T4 | 1990 – 2003 | Furqon, Minivan, Pikap, ikiqat kabin, Pikap, tək kabin | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 12 |
 | Transporter | T5 | 2003 – 2009 | Furqon, Minivan, Pikap, ikiqat kabin, Pikap, tək kabin | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 12 |
 | Transporter | T5 Restaylinq | 2009 – 2015 | Furqon, Minivan, Pikap, ikiqat kabin, Pikap, tək kabin | Benzin, Dizel | Avtomat (AT), Avtomat (Robot), Mexaniki (MT) | 11 |
-| Transporter | T6 | 2015 – 2019 | Furqon, Pikap, ikiqat kabin, Pikap, tək kabin | Benzin, Dizel | Avtomat (Robot), Mexaniki (MT) | 9 |
+| Transporter | T6 | 2015 – 2019 | Furqon, Minivan, Pikap, ikiqat kabin, Pikap, tək kabin | Benzin, Dizel | Avtomat (Robot), Mexaniki (MT) | 10 |
 | Transporter | T6 Restaylinq | 2019 – 2023 | Furqon, Minivan, Pikap, ikiqat kabin, Pikap, tək kabin | Dizel | Avtomat (Robot), Mexaniki (MT) | 8 |
 | Transporter | T7 | 2024 – i.z. | Furqon | Dizel | Avtomat (AT), Mexaniki (MT) | 2 |
 | Type 1 | I | 1938 – 2003 | Kabriolet, Kupe | Benzin | Mexaniki (MT) | 2 |

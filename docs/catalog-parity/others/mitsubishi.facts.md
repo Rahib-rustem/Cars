@@ -1,6 +1,6 @@
 # Mitsubishi (make id 6) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -250,6 +250,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Pajero Sport | II | 2008 – 2013 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Pajero Sport | II Restaylinq | 2013 – 2016 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Pajero Sport | III | 2015 – 2021 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
+| Pajero Sport | III Restaylinq | 2019 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Pistachio | I | 1999 – 2000 | Hetçbek, 3 qapı | Benzin | Mexaniki (MT) | 1 |
 | Proudia | I | 1999 – 2001 | Sedan | Benzin | Avtomat (AT) | 1 |
 | Proudia | II | 2012 – 2016 | Sedan | Benzin | Avtomat (AT) | 1 |

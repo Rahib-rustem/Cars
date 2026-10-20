@@ -1,6 +1,6 @@
 # Suzuki (make id 33) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -70,7 +70,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Every | VI | 2015 – i.z. | Mikrovan | Benzin | Mexaniki (MT) | 1 |
 | Forenza | I | 2003 – 2008 | Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 2 |
 | Fronte | I (CB72) | 1986 – 1988 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
-| Fronx | I | 2023 – 2026 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT), Mexaniki (MT) | 2 |
+| Fronx | I | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT), Mexaniki (MT) | 2 |
 | Grand Escudo | I | 2000 – 2003 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Grand Escudo | I Restaylinq | 2003 – 2005 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Grand Vitara | II | 1997 – 2001 | Offroader / SUV, 3 qapı, Offroader / SUV, 5 qapı, Offroader / SUV, açıq | Benzin | Mexaniki (MT) | 3 |

@@ -1,6 +1,6 @@
 # Acura (make id 28) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -20,6 +20,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Integra | IV | 2022 – i.z. | Liftbek | Benzin | Mexaniki (MT) | 1 |
 | Legend | I | 1986 – 1990 | Kupe, Sedan | Benzin | Mexaniki (MT) | 2 |
 | Legend | II | 1990 – 1996 | Kupe, Sedan | Benzin | Mexaniki (MT) | 2 |
+| MDX | I | 2000 – 2003 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | MDX | I (YD1) | 2000 – 2006 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | MDX | II (YD2) | 2006 – 2010 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | MDX | II Restaylinq | 2010 – 2013 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |

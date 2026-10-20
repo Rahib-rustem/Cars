@@ -1,6 +1,6 @@
 # Genesis (make id 376) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -8,7 +8,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | G70 | I Restaylinq | 2020 – i.z. | Sedan, Universal, 5 qapı | Benzin | Avtomat (AT) | 2 |
 | G80 | I | 2016 – 2020 | Sedan | Benzin | Avtomat (AT) | 1 |
 | G80 | II | 2020 – 2024 | Liftbek | Benzin | Avtomat (AT) | 1 |
-| G80 | II Restaylinq | 2023 – i.z. | Sedan | Benzin | Avtomat (AT) | 1 |
+| G80 | II Restaylinq | 2023 – i.z. | Sedan | Benzin | Avtomat (AT) | 2 |
 | G90 | I | 2016 – 2019 | Sedan | Benzin | Avtomat (AT) | 1 |
 | G90 | I Restaylinq | 2019 – 2022 | Sedan | Benzin | Avtomat (AT) | 1 |
 | G90 | II | 2021 – i.z. | Sedan | Benzin | Avtomat (AT) | 1 |

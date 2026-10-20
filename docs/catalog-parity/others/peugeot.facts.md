@@ -1,6 +1,6 @@
 # Peugeot (make id 16) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -91,6 +91,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | 5008 | I | 2009 – 2013 | Kompakt-Van | Benzin | Mexaniki (MT) | 1 |
 | 5008 | I Restaylinq | 2013 – 2016 | Minivan | Benzin | Mexaniki (MT) | 1 |
 | 5008 | II | 2017 – 2020 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
+| 5008 | II Restaylinq | 2020 – 2024 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | 5008 | III | 2024 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | 504 | I | 1968 – 1996 | Hetçbek, 3 qapı, Kabriolet, Kupe, Pikap, ikiqat kabin, Pikap, tək kabin, Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 7 |
 | 505 | I | 1979 – 1992 | Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 2 |

@@ -1,10 +1,10 @@
 # Haval (make id 242) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
-| Chitu | I | 2021 – 2026 | Offroader / SUV, 5 qapı | Benzin, Hibrid | Avtomat (Reduktor), Avtomat (Robot) | 3 |
+| Chitu | I | 2021 – i.z. | Offroader / SUV, 5 qapı | Benzin, Hibrid | Avtomat (Reduktor), Avtomat (Robot) | 3 |
 | Cool Dog KaGou | I | 2021 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | DaGou (Big Dog) | I | 2020 – 2023 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | DaGou (Big Dog) | I Restaylinq | 2022 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
@@ -38,6 +38,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | H6 GT | II | 2021 – i.z. | SUV Kupe | Benzin | Avtomat (Robot) | 1 |
 | H7 | I Restaylinq | 2016 – 2018 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | H7 | I Restaylinq 2 | 2018 – 2021 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
+| H7 | II | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | H8 | I | 2014 – 2018 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 2 |
 | H9 | I | 2014 – 2017 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | H9 | I Restaylinq | 2017 – 2024 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |

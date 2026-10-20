@@ -1,6 +1,6 @@
 # Renault (make id 17) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -154,6 +154,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Safrane | II | 2008 – 2010 | Sedan | Benzin | Avtomat (AT) | 1 |
 | Sandero | I | 2009 – 2014 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Sandero | II | 2013 – 2018 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
+| Sandero | II Restaylinq | 2018 – 2022 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Sandero RS | I | 2015 – 2021 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Sandero Stepway | I | 2010 – 2014 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Sandero Stepway | II | 2014 – 2018 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |

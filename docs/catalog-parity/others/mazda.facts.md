@@ -1,6 +1,6 @@
 # Mazda (make id 26) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -207,7 +207,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Roadster | II Restaylinq (NB2) | 2000 – 2005 | Kupe, Rodster | Benzin | Avtomat (AT), Mexaniki (MT) | 2 |
 | Roadster | III Restaylinq (NC) | 2008 – 2012 | Rodster | Benzin | Avtomat (AT) | 1 |
 | Roadster | III Restaylinq 2 (NC) | 2012 – 2015 | Rodster | Benzin | Avtomat (AT) | 1 |
-| Roadster | IV (ND) | 2015 – i.z. | Tarqa | Benzin | Mexaniki (MT) | 1 |
+| Roadster | IV (ND) | 2015 – i.z. | Rodster, Tarqa | Benzin | Mexaniki (MT) | 2 |
 | RX-7 | I (SA) | 1979 – 1986 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | RX-7 | II (FC) | 1985 – 1992 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | RX-7 | III (FD) | 1992 – 2002 | Kupe | Benzin | Mexaniki (MT) | 1 |

@@ -1,6 +1,6 @@
 # Daewoo (make id 11) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -23,7 +23,9 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Lacetti Premiere | J300 | 2008 – 2011 | Sedan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
 | Lanos | I (T100) | 1997 – 2002 | Hetçbek, 3 qapı, Hetçbek, 5 qapı, Kabriolet, Sedan | Benzin | Mexaniki (MT) | 4 |
 | Lanos | I Restaylinq (T150) | 2000 – 2008 | Hetçbek, 3 qapı, Sedan | Benzin | Mexaniki (MT) | 2 |
+| Lanos | I | 2004 – 2009 | Furqon | Benzin | Mexaniki (MT) | 1 |
 | Lanos | I Restaylinq 2 (UA) | 2008 – 2017 | Hetçbek, 5 qapı, Sedan | Benzin | Avtomat (AT), Mexaniki (MT) | 2 |
+| Lanos | I Restaylinq | 2009 – 2013 | Furqon | Benzin | Mexaniki (MT) | 1 |
 | Leganza | I | 1997 – 2008 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | LeMans | I | 1986 – 1994 | Hetçbek, 3 qapı, Hetçbek, 5 qapı, Sedan | Benzin | Mexaniki (MT) | 3 |
 | Lublin | I | 1997 – 2004 | Minivan | Dizel | Mexaniki (MT) | 1 |

@@ -1,12 +1,12 @@
 # Hongqi (make id 388) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
 | E-HS9 | I | 2020 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | E-QM5 | I | 2021 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 1 |
-| E-QM5 | I Restaylinq | 2025 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 1 |
+| E-QM5 | I Restaylinq | 2025 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 2 |
 | H5 | I | 2018 – 2022 | Sedan | Benzin | Avtomat (Robot) | 1 |
 | H5 | II | 2022 – i.z. | Sedan | Benzin | Avtomat (Robot) | 1 |
 | H6 | I | 2023 – i.z. | Liftbek | Benzin | Avtomat (AT) | 1 |
@@ -25,5 +25,5 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | L5 | II | 2023 – i.z. | Limuzin | Benzin | Avtomat (AT) | 1 |
 | LS7 | I | 2022 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Tiangong 05 | I | 2025 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 1 |
-| Tiangong 06 | I | 2025 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
+| Tiangong 06 | I | 2025 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | Tiangong 08 | I | 2025 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 5 |

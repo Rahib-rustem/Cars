@@ -1,6 +1,6 @@
 # Fiat (make id 37) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -88,7 +88,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Ritmo | I Restaylinq | 1982 – 1988 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Scudo | I | 1996 – 2007 | Furqon, Minivan | Benzin | Mexaniki (MT) | 2 |
 | Scudo | II | 2007 – 2016 | Furqon, Minivan | Benzin, Dizel | Mexaniki (MT) | 2 |
-| Scudo | III | 2022 – 2023 | Furqon, Minivan | Dizel, Elektro | Avtomat (Reduktor), Mexaniki (MT) | 2 |
+| Scudo | III | 2022 – 2023 | Furqon, Minivan | Dizel, Elektro | Avtomat (Reduktor), Mexaniki (MT) | 3 |
 | Scudo | III Restaylinq | 2024 – i.z. | Minivan | Dizel | Mexaniki (MT) | 1 |
 | Sedici | I | 2005 – 2014 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Seicento | I | 1998 – 2005 | Hetçbek, 3 qapı | Benzin | Mexaniki (MT) | 1 |

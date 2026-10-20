@@ -1,6 +1,6 @@
 # Chery (make id 52) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | eQ7 | I | 2023 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | Explore 06 | I | 2023 – 2026 | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 2 |
 | Face | I | 2007 – 2015 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
-| Fengyun X3 | I | 2025 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
+| Fengyun X3 | I | 2025 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | Fora (A21) | I | 2006 – 2011 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Fulwin 2 | I | 2009 – 2015 | Hetçbek, 5 qapı, Liftbek | Benzin | Mexaniki (MT) | 2 |
 | Fulwin A8 | I | 2023 – i.z. | Sedan | Plug-in Hibrid | Avtomat (AT) | 1 |
@@ -96,11 +96,12 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Tiggo 8 Plus | I Restaylinq 2 | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | Tiggo 8 Plus | I Restaylinq 3 | 2024 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | Tiggo 8 Pro | I | 2021 – 2024 | Offroader / SUV, 5 qapı | Benzin, Hibrid, Plug-in Hibrid | Avtomat (AT), Avtomat (Robot) | 3 |
-| Tiggo 8 Pro e+ | I | 2023 – 2025 | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (DHT) | 1 |
+| Tiggo 8 Pro | I (China Market) | 2022 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
+| Tiggo 8 Pro e+ | I | 2022 – 2025 | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (DHT) | 1 |
 | Tiggo 8 Pro Max | I Restaylinq | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | Tiggo 8L | I | 2024 – 2026 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 2 |
 | Tiggo 9 | I (China Market) | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
-| Tiggo 9 | I Restaylinq (China Market) | 2024 – i.z. | Offroader / SUV, 5 qapı | Benzin, Plug-in Hibrid | Avtomat (Robot), Avtomat (Variator) | 2 |
+| Tiggo 9 | I Restaylinq (China Market) | 2024 – i.z. | Offroader / SUV, 5 qapı | Benzin, Plug-in Hibrid | Avtomat (AT), Avtomat (Robot), Avtomat (Variator) | 3 |
 | Tiggo e | I | 2019 – 2020 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | Tiggo e | II | 2020 – 2022 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | Very (A13) | I | 2011 – 2014 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |

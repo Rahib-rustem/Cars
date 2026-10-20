@@ -14,8 +14,8 @@ After: one idempotent run that
     tracked in source_synced_at, V104) — those are listed instead;
   - keeps only the first of two generations sharing an id in one model (K2, DB unique key) and
     lists the other;
-  - runs in ONE transaction, then tells the backend to drop its catalog cache (Redis channel
-    vehicle-catalog-changed; without Redis, restart the backend).
+  - runs in ONE transaction; the backend notices the changed tables and reloads its catalog cache
+    within ~1 min (VehicleCatalogDbChangeWatcher), immediately when Redis relays the signal.
 
 Listings reference generations/modifications by their source ids (cars.generation_id /
 modification_id are strings), so updating a row in place never breaks a listing.
@@ -338,9 +338,8 @@ def main() -> int:
         if shutil.which("docker") and subprocess.run(["docker", "inspect", "cars-redis"], capture_output=True).returncode == 0:
             r = subprocess.run(["docker", "exec", "cars-redis", "redis-cli", "PUBLISH", "vehicle-catalog-changed", "changed"],
                                capture_output=True, text=True)
-            print(f"cache refresh signal sent to {r.stdout.strip() or 0} backend(s) — 0 means restart the backend")
-        else:
-            print("no Redis here — restart the backend so it reloads the catalog")
+            print(f"cache refresh signal sent to {r.stdout.strip() or 0} backend(s) via Redis")
+        print("backends also reload by themselves within ~1 min (VehicleCatalogDbChangeWatcher)")
     return 0
 
 

@@ -1,6 +1,6 @@
 # Honda (make id 12) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -137,7 +137,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | e:NP1 | I | 2022 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | e:NP2 | I | 2024 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | e:NS1 | I | 2021 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
-| e:NS2 | I | 2024 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
+| e:NS2 | I | 2024 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | Edix | I | 2004 – 2006 | Kompakt-Van | Benzin | Avtomat (AT) | 1 |
 | Edix | I Restaylinq | 2006 – 2009 | Kompakt-Van | Benzin | Avtomat (AT) | 1 |
 | Element | I | 2002 – 2006 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
@@ -189,7 +189,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Insight | I (ZE1) | 1999 – 2006 | Hetçbek, 3 qapı | Benzin | Mexaniki (MT) | 1 |
 | Insight | II (ZE2) | 2009 – 2011 | Liftbek | Hibrid | Avtomat (Variator) | 1 |
 | Insight | II Restaylinq (ZE2, ZE3) | 2011 – 2014 | Liftbek | Hibrid | Avtomat (Variator) | 1 |
-| Insight | III (ZE4) | 2018 – 2022 | Sedan | Hibrid | Avtomat (Variator) | 1 |
+| Insight | III (ZE4) | 2018 – 2022 | Sedan | Hibrid | Avtomat (Variator) | 2 |
 | Inspire | I | 1989 – 1992 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Inspire | I Restaylinq | 1992 – 1995 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Inspire | III | 1998 – 2001 | Sedan | Benzin | Avtomat (AT) | 1 |

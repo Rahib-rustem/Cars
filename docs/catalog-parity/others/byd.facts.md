@@ -1,6 +1,6 @@
 # BYD (make id 51) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | e3 | I | 2019 – 2023 | Sedan | Elektro | Avtomat (Reduktor) | 1 |
 | E5 | I | 2016 – 2018 | Sedan | Elektro | Avtomat (Reduktor) | 1 |
 | E6 | I | 2011 – 2021 | Hetçbek, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
-| E7 | I | 2025 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 1 |
+| E7 | I | 2025 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 2 |
 | F0 | I | 2008 – 2015 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | F3 | I | 2005 – 2014 | Hetçbek, 5 qapı, Sedan | Benzin | Mexaniki (MT) | 2 |
 | F3 | II | 2012 – 2018 | Sedan | Benzin | Mexaniki (MT) | 1 |
@@ -46,7 +46,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Qin L | I | 2024 – 2026 | Sedan | Plug-in Hibrid | Avtomat (Variator) | 2 |
 | Qin L EV | I | 2024 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 1 |
 | Qin Plus | I | 2020 – 2025 | Sedan | Elektro, Plug-in Hibrid | Avtomat (Reduktor), Avtomat (Variator) | 3 |
-| Qin Plus | I Restaylinq | 2025 – i.z. | Sedan | Elektro, Plug-in Hibrid | Avtomat (Reduktor), Avtomat (Variator) | 2 |
+| Qin Plus | I Restaylinq | 2025 – i.z. | Sedan | Elektro, Plug-in Hibrid | Avtomat (Reduktor), Avtomat (Variator) | 3 |
 | Qin Pro | I | 2018 – 2022 | Sedan | Benzin, Elektro, Plug-in Hibrid | Avtomat (Reduktor), Avtomat (Robot), Mexaniki (MT) | 3 |
 | S6 | I | 2011 – 2015 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Sea Lion 05 | I Restaylinq | 2025 – i.z. | Offroader / SUV, 5 qapı | Elektro, Plug-in Hibrid | Avtomat (Reduktor), Avtomat (Variator) | 2 |
@@ -78,13 +78,14 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Tang | II | 2018 – 2021 | Offroader / SUV, 5 qapı | Elektro, Plug-in Hibrid | Avtomat (Reduktor), Avtomat (Robot) | 2 |
 | Tang | II Restaylinq | 2021 – 2025 | Offroader / SUV, 5 qapı | Elektro, Plug-in Hibrid | Avtomat (Reduktor), Avtomat (Variator) | 2 |
 | Tang L | I | 2025 – 2026 | Offroader / SUV, 5 qapı | Elektro, Plug-in Hibrid | Avtomat (Reduktor), Avtomat (Variator) | 4 |
+| Ti 7 | I | 2026 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | Yangwang U7 | I | 2024 – 2026 | Sedan | Elektro, Hibrid | Avtomat (Reduktor), Avtomat (Variator) | 2 |
 | Yangwang U8 | I | 2023 – 2026 | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (Reduktor) | 1 |
 | YangWang U8L | I | 2025 – 2026 | Offroader / SUV, 5 qapı | Plug-in Hibrid | Avtomat (Reduktor) | 1 |
 | Yangwang U9 | I | 2024 – i.z. | Kupe | Elektro | Avtomat (Reduktor) | 1 |
 | Yuan | I | 2015 – 2017 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Yuan | I Restaylinq | 2018 – 2023 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
+| Yuan Plus | I | 2021 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | Yuan Plus | I Restaylinq | 2025 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
-| Yuan Plus | I | 2021 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | Yuan Pro | I Restaylinq 2 | 2021 – 2024 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 1 |
 | Yuan Up | I | 2024 – i.z. | Offroader / SUV, 5 qapı | Elektro, Plug-in Hibrid | Avtomat (DHT), Avtomat (Reduktor) | 2 |

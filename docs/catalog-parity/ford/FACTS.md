@@ -1,6 +1,6 @@
 # Ford (make id 2) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 11:31 UTC_
+_Avtomatik: 2026-10-20 13:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -226,6 +226,7 @@ _Avtomatik: 2026-10-20 11:31 UTC_
 | Galaxy | III | 2015 – 2019 | Minivan | Benzin, Dizel | Avtomat (Robot), Mexaniki (MT) | 3 |
 | Galaxy | III Restaylinq | 2019 – i.z. | Minivan | Benzin, Dizel, Hibrid | Avtomat (AT), Avtomat (Variator), Mexaniki (MT) | 4 |
 | GPA | I | 1942 – 1943 | Offroader / SUV, açıq | Benzin | Mexaniki (MT) | 1 |
+| Gran Torino | III | 1972 – 1976 | Fastbek, Kupe | Benzin | Mexaniki (MT) | 2 |
 | Granada | I | 1972 – 1977 | Kupe, Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 4 |
 | Granada | I (US) | 1975 – 1980 | Sedan | Benzin | Mexaniki (MT) | 2 |
 | Granada | II | 1977 – 1985 | Sedan, Universal, 5 qapı | Benzin, Dizel | Mexaniki (MT) | 5 |

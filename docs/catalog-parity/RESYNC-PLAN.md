@@ -1,8 +1,8 @@
 # K1 — JSON → DB sinxron planı
 
-_Quru yoxlama, DB-yə heç nə yazılmayıb — 2026-10-20 15:48, `scripts/resync-catalog-db.py`._
+_Quru yoxlama, DB-yə heç nə yazılmayıb — 2026-10-20 17:25, `scripts/resync-catalog-db.py`._
 
-**Əlavə:** 0 model, 0 nəsil, 0 modifikasiya · **Düzəliş:** 0 model, 0 nəsil, 0 modifikasiya · **Toxunulmadı:** adminkada dəyişdirilmiş 0, K2 49, JSON-da təkrar mod 6, həll olunmayan istinad 1 · **Yalnız DB-də (silinmir):** 11 nəsil, 60 modifikasiya
+**Əlavə:** 0 model, 0 nəsil, 0 modifikasiya · **Düzəliş:** 0 model, 0 nəsil, 0 modifikasiya · **Toxunulmadı:** adminkada dəyişdirilmiş 0, K2 50, JSON-da təkrar mod 6, həll olunmayan istinad 1 · **Yalnız DB-də (silinmir):** 11 nəsil, 64 modifikasiya
 
 ➕ əlavə · ✏️ düzəliş · ✋ adminkada əl ilə dəyişdirilib, toxunulmur · 🔁 təkrar id · ⏸ yalnız DB-də, silinmir · ⚠️ keçildi
 
@@ -149,6 +149,10 @@ _Quru yoxlama, DB-yə heç nə yazılmayıb — 2026-10-20 15:48, `scripts/resyn
 ## Suzuki
 
 🔁 Swift: nəsil id 32 iki dəfə — 'I (1983 – 1989)' saxlanır, 'I (Japan) (2000 – 2004)' DB-yə sığmır (K2)
+
+## Toyota
+
+🔁 Camry: nəsil id 18 iki dəfə — 'IV (V40) (1994 – 1998)' saxlanır, 'IV (XV20) (1996 – 2002)' DB-yə sığmır (K2)
 
 ## Triumph
 
