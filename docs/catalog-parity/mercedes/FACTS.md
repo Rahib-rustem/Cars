@@ -1,6 +1,6 @@
 # Mercedes (make id 4) — bizdəki kataloq
 
-_Avtomatik: 2026-10-18T19:27+00:00Z_
+_Avtomatik: 2026-10-20 11:31 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ _Avtomatik: 2026-10-18T19:27+00:00Z_
 | AMG GT 43 | II (X254/C254) | 2023 – i.z. | Kupe | Benzin | Avtomat (AT) | 1 |
 | AMG GT 43 4MATIC+ | I Restaylinq | 2017 – i.z. | Liftbek | Benzin | Avtomat (Robot) | 1 |
 | AMG GT 55 Coupe | II | 2026 – i.z. | Liftbek | Elektro | Avtomat (Reduktor) | 1 |
-| AMG GT 63 | II (X254/C254) | 2023 – i.z. | Kupe | Benzin, Hibrid | Avtomat (AT) | 2 |
+| AMG GT 63 | II (X254/C254) | 2023 – i.z. | Kupe | Hibrid | Avtomat (AT) | 1 |
 | B 150 | I (W245) | 2005 – 2009 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | B 160 | I Restaylinq (W245) | 2008 – 2011 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | B 160 | II Restaylinq (С218, X218/W246) | 2014 – 2018 | Hetçbek, 5 qapı | Benzin, Dizel | Avtomat (Robot), Mexaniki (MT) | 3 |
@@ -204,7 +204,6 @@ _Avtomatik: 2026-10-18T19:27+00:00Z_
 | GLK 300 4MATIC | I (X204) | 2008 – 2012 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | GLS 400 4MATIC | I (X166) | 2012 – 2019 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | GLS 450 4MATIC | II (C118, X118/X167/C167) | 2019 – 2023 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
-| Metris | I (W166) | 2015 – 2020 | Minivan | Benzin | Avtomat (AT) | 1 |
 | ML 230 | I (W168/W163) | 1997 – 2001 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | ML 320 | I Restaylinq (W163) | 2001 – 2005 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | ML 350 4MATIC | II (W164) | 2005 – 2008 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |

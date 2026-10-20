@@ -1,6 +1,6 @@
 # BMW (make id 3) — bizdəki kataloq
 
-_Avtomatik: 2026-10-18T19:27+00:00Z_
+_Avtomatik: 2026-10-20 11:31 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -254,9 +254,11 @@ _Avtomatik: 2026-10-18T19:27+00:00Z_
 | X5 M | III Restaylinq (F95/G06) | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | X6 | I (E71) | 2007 – 2012 | SUV Kupe | Benzin, Dizel, Hibrid | Avtomat (AT) | 3 |
 | X6 | I Restaylinq (E71) | 2012 – 2014 | SUV Kupe | Benzin, Dizel | Avtomat (AT) | 2 |
+| X6 | II (F16) | 2014 – 2020 | SUV Kupe | Benzin | Avtomat (AT) | 1 |
 | X6 | III (F95/G06) | 2019 – 2023 | SUV Kupe | Benzin, Dizel | Avtomat (AT) | 2 |
 | X6 | III Restaylinq (F95/G06) | 2023 – i.z. | SUV Kupe | Benzin, Dizel | Avtomat (AT) | 2 |
 | X6 M | I (E84/E71) | 2009 – 2012 | SUV Kupe | Benzin | Avtomat (AT) | 1 |
+| X6 M | III Restaylinq (F96/G06) | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | X6 M Sport | II | 2014 – 2020 | SUV Kupe | Benzin | Avtomat (AT) | 1 |
 | X7 | I (F91/F92/F93/G07) | 2019 – 2022 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT) | 2 |
 | X7 | I Restaylinq (F91/F92/F93/G07) | 2022 – i.z. | Offroader / SUV, 5 qapı | Benzin, Dizel, Hibrid | Avtomat (AT) | 3 |

@@ -34,10 +34,32 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
 ## Mənbəni qoruma qaydaları (2026-10-19, `fetch-external-autocatalog.py`)
 | | Əvvəl | Sonra |
 |---|---|---|
-| Sorğular arası | sabit 2 s | 6 s + təsadüfi 0–4 s (orta ~8 s) |
-| Limit | yox | saatda 300, gündə 2500 (bütün proseslər birlikdə) |
+| Sorğular arası | sabit 2 s, 3 paralel | 6 s + təsadüfi 0–4 s (orta ~8 s), tək axın |
+| Limit | yox | saatda 450, gündə 3000 (bütün proseslər birlikdə). 2026-10-20: 8000 ilə ~12 saatda ~4350 sorğudan sonra 1 dəfə 403 aldıq (saat tempi problem deyildi, ümumi həcm idi) → qərar: gündəlik sabit limit yoxdur — blok yoxdursa davam, 403 gələndə fasilə (1 s / 12 s) |
 | 403/429/503 | 4 dəfə təkrar, 2 dəq-dən ikiqat fasilə, 6-cıdan sonra dayan | **ilk blokda dərhal dayan**, təkrar yox; 1 saat fasilə, 24 saat ərzində ikinci blokda 12 saat |
-| Gecə işi | 3 paralel worker | 1 worker |
+| Avtomatik iş | hər gecə 03:00, 3 paralel worker | hər 10 dəqiqədən bir yoxlanır: əvvəlki dövrə bitibsə yenisi dərhal başlayır (gecəni gözləmir); 1 worker. Bloku sorğu tempi önləyir, dövrələr arası boşluq yox. Dövrə işlədikcə `caffeinate` Mac-ı yuxuya getməyə qoymur (elektrikə qoşulu halda); qapaq bağlananda yenə yuxuya gedir. 2026-10-20: 1 saatlıq fasilə zamanı Mac yatdı və heç nə davam etmədi → indi ≤ 2 saatlıq fasiləni skript oyaq gözləyir, sonra özü davam edir |
+
+## İlk tam yoxlama nəticəsi (quick, 2026-10-20 14:14 — 5801/5801)
+- 4939 uyğun, 862 "fərq". Onlardan **425-i yalançı**: hamısı qrup üzvüdür (BMW 328, Lexus…) — mənbə qrup üzvünə ayrıca səhifə vermir, "nəsil yoxdur" görünür. Skript düzəldildi: əvvəl `mismatch` → indi `unverified` ("problem sayılmır", qrup/marka səhifəsi ilə yoxlanmalıdır).
+- **Real fərq: 437 model**, onlardan 218-i yalnız "yer sayı bizdə boşdur" (importer bu sahəni yazmayıb — kiçik). Qalan **219 model** (populyar markalarda 102): 96 modeldə saytda mənbədəki yanacaq/qutu yoxdur, 46 K2 eyni nəsil id, 45 nəsil bizdə yoxdur, 37 nəsil mənbədə yoxdur, 40 modifikasiya bizdə yoxdur, 16 illər fərqli, 12 ban növü fərqli, 22 qapı sayı, 15 mühərrik həcmi.
+
+## Mənbədən təsdiqlənmiş düzəlişlərin tətbiqi (2026-10-20)
+- **Əvvəl:** yoxlayıcı yalnız "fərq var" yazırdı; düzəlişi agent əl ilə edirdi (zəmanətsiz).
+- **Sonra:** yoxlayıcı mənbənin cavabını saxlayır (`scripts/catalog-verify/snapshots/<marka>/<model>.json`); `scripts/apply-verified-snapshots.py` fərqi mənbənin dəyəri ilə düzəldir — quru rejimdə `APPLY-PLAN.md`, `--apply` ilə ehtiyat nüsxə + yazma + `APPLIED-<tarix>.md` qeydi. Silmə yoxdur (⏸ — ikinci təsdiq).
+- İlk tətbiq: 343 model, 566 dəyişiklik → [APPLIED-2026-10-20.md](APPLIED-2026-10-20.md). Təkrar quru yoxlama: 0 dəyişiklik.
+- Yeni nəsillərin şəkilləri `migrate-catalog-media.py --resume` ilə bizim `catalog/...` açarlarına köçürülür.
+- **Qalan:** bu JSON hələ sayta (DB) çatmayıb — K1.
+
+## İnternet kəsintisi (2026-10-20)
+- **Əvvəl:** bağlantı kəsiləndə hər model ~1 dəq təkrar cəhddən sonra `error` yazılırdı və dövrə davam edirdi — uzun kəsintidə yüzlərlə model səhvən "xəta" olur, əvvəlki nəticələri silinir, 3 gün yenidən yoxlanmırdı.
+- **Sonra:** şəbəkə xətası model haqqında nəticə sayılmır — heç nə yazılmır (əvvəlki nəticə qalır), ardıcıl 3 belə xətada dövrə dayanır; 10 dəqiqədən bir yeni dövrə qaldığı yerdən davam edir. `error` statuslu modellər növbəti dövrədə dərhal yenidən yoxlanır.
+
+## İki səviyyəli yoxlama (2026-10-19, `--depth quick|deep`)
+- **Əvvəl:** hər model üçün bütün yanacaq × qutu birləşmələri soruşulurdu — model başına ~100–150 sorğu, 1 saatda 4 model bitmədi; 5801 model aylarla çəkərdi.
+- **Sonra — quick (default):** model başına 1 sorğu (model səhifəsi): nəsillər, adlar, illər, ban növləri, eyni id-li nəsillər, səhifədəki nümunə modifikasiyanın sahələri, saytda olmayan yanacaq/qutu. "Bizdə artıq modifikasiya var" bu səviyyədə yoxlanmır (canlıda hər ban üçün 1 nümunə var). Test: 4 model 44 saniyədə.
+- **Sonra — deep:** mühərrik/qutu səviyyəsində tam yoxlama; yalnız populyar markalar və quick-də fərq çıxan modellər (fərq çıxanlar öndə), 30 gündən bir.
+- Quick nəticəsi deep-in tapdığı problemləri bağlamır — `deepIssues` saxlanır, birləşdirilir.
+- Dövrə: əvvəl quick (bütün kataloq ≈ 13 saat, hər model 3 gündən bir), quick üçün vaxtı çatan model qalmayanda deep (20 model/dövrə, hər model 30 gündən bir).
 
 ## Təklif olunan sıra
 1. **K4 — yoxlayıcını düzəlt** — ✅ 2026-10-19, kodda (`verify-catalog-vs-external.py`), commit gözləyir:
@@ -46,8 +68,16 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
    - Fetch xətası: əvvəl `None` kimi udulurdu → indi `status=error` + real səbəb.
    - Mənbədə nəsil yoxdur: əvvəl "error" → indi bizdə nəsil varsa `mismatch` (silmədən əvvəl 2-ci təsdiq), yoxdursa `ok`.
    - Eyni id-li nəsillər: əvvəl id ilə üst-üstə yazılırdı → indi `id·ad` açarı + `EYNİ NƏSİL ID … — DB yalnız birini saxlayır` xəbərdarlığı.
-2. **K1 — idempotent JSON → DB resync** (ən böyük təsir): upsert; silmə yalnız elan istinad etmirsə və iki canlı təsdiqdən sonra; əvvəl dry-run hesabatı; modları köçürmə (Corolla → Corolla Touring, K50 75031). K6 datası (146 nəslin illəri) də bununla sayta çatır.
+2. **K1 — JSON → DB resync** — alət hazırdır: `scripts/resync-catalog-db.py` + migration `V104` (`source_synced_at`).
+   - Əvvəl: backfill yalnız INSERT edirdi və default söndürülmüşdü → JSON düzəlişləri sayta çatmırdı.
+   - Sonra: bir tranzaksiyada əlavə + düzəliş (ad, illər, şəkil, modifikasiyanın nəsli/ban/yanacaq/qutu/ötürücü/cc/at gücü/yer/qapı); **silmə yoxdur** (yalnız DB-də olanlar ⏸ siyahısında); adminkada əl ilə dəyişdirilmiş sətrə toxunmur (`updated_at > source_synced_at`); K2 təkrar nəsil id-də birincisi saxlanır, digəri siyahıya düşür; sonda Redis `vehicle-catalog-changed` siqnalı ilə backend keşi yenilənir.
+   - Elanlar nəsil/modifikasiyaya mənbə id-si ilə bağlıdır (`cars.generation_id/modification_id` mətn), sətrin yerində yenilənməsi elanı qırmır.
+   - Quru yoxlama: `RESYNC-PLAN.md`; tətbiq: `--apply` → `RESYNC-APPLIED-<tarix>.md`.
 3. **K2 + K5 — nəsil kimliyi** `(legacyId, name, yearFrom)`: DB migration + API `generationId` + mobil kontrakt — addımlarla, testlərlə.
-4. **K6 kodu** — ili olmayan nəsli hər ilə açmamaq.
+4. **K6 kodu** — ✅ 2026-10-19 (`VehicleCatalogService.effectiveYears/filterGenerationsByYear/yearInRange`, test `VehicleGenerationYearsTest`):
+   - İli olmayan nəsil: əvvəl hər ilə uyğun sayılırdı → indi siyahıda illi nəsil varsa çıxarılır; modelin heç bir nəslində il yoxdursa hamısı qalır (filtrləməyə əsas yoxdur).
+   - DB-də `year_from/year_to` boş, amma `years_label` dolu (158 sətir): əvvəl ilsiz sayılırdı → indi illər etiketdən oxunur ("2011 – 2016").
+   - "i.z." (hazırda istehsalda): əvvəl `yearTo` = məlumatın çəkildiyi il (2026-da donurdu) → indi cari ilə qədər.
+   - Yalnız başlanğıc ili olan nəsil: əvvəl il siyahısına düşmürdü → indi başlanğıcdan cari ilə qədər.
 5. **K3 — importer**: ötürücü + mühərrik kəşfi, timeout-u udmamaq; mənbə blokdan çıxandan sonra populyar markalar üçün yavaş tam refetch (qlobal limit, açar).
 6. Mənbə açılanda `LIVE-RECHECK-QUEUE.md`-ni ardıcıl işlət, agentlər açıq maddələri bağlasın.

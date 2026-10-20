@@ -1,6 +1,6 @@
 # Hyundai (make id 1) — bizdəki kataloq
 
-_Avtomatik: 2026-10-18T19:27+00:00Z_
+_Avtomatik: 2026-10-20 11:31 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -60,7 +60,7 @@ _Avtomatik: 2026-10-18T19:27+00:00Z_
 | Elantra GT | VI Restaylinq | 2018 – 2020 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Elantra N | I | 2021 – 2023 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Elantra N | I Restaylinq | 2023 – i.z. | Sedan | Benzin | Mexaniki (MT) | 1 |
-| Elantra N Line | I | 2020 – 2023 | Sedan | Benzin | Mexaniki (MT) | 1 |
+| Elantra N Line | I | 2020 – i.z. | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Elexio | I | 2025 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | Entourage | I | 2006 – 2009 | Minivan | Benzin | Avtomat (AT) | 1 |
 | EON | I | 2011 – 2019 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |

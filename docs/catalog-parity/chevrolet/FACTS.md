@@ -1,6 +1,6 @@
 # Chevrolet (make id 41) — bizdəki kataloq
 
-_Avtomatik: 2026-10-18T19:27+00:00Z_
+_Avtomatik: 2026-10-20 11:31 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|

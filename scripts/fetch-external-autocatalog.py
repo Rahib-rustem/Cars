@@ -153,8 +153,10 @@ THROTTLE_FILE = Path(os.environ.get("SOURCE_THROTTLE_FILE", str(Path.home() / ".
 # the gaps are uneven (~8 s average, ≤ ~450 requests/hour) — and is also capped per hour and per day.
 MIN_INTERVAL_S = float(os.environ.get("SOURCE_MIN_INTERVAL_S", "6.0"))
 JITTER_S = float(os.environ.get("SOURCE_JITTER_S", "4.0"))
-HOURLY_CAP = int(os.environ.get("SOURCE_HOURLY_CAP", "300"))
-DAILY_CAP = int(os.environ.get("SOURCE_DAILY_CAP", "2500"))
+HOURLY_CAP = int(os.environ.get("SOURCE_HOURLY_CAP", "450"))
+# No fixed daily stop (user, 2026-10-20: "blokda deyilsə davam et, blokladısa gözləyək") — the
+# pace + the 403 breaker decide. SOURCE_DAILY_CAP can still set one.
+DAILY_CAP = int(os.environ.get("SOURCE_DAILY_CAP", "1000000"))
 # Circuit breaker: the FIRST 403/429/503 stops all traffic — no retries, retrying is what turns a
 # warning into a ban. Cool-down: 1 h for the first block in 24 h, 12 h for any further one.
 FIRST_BLOCK_COOLDOWN_S = float(os.environ.get("SOURCE_FIRST_BLOCK_COOLDOWN_S", str(3600)))

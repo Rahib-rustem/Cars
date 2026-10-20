@@ -39,6 +39,7 @@ import re
 import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -53,6 +54,9 @@ SUGGESTIONS_PATH = REPO_ROOT / "backend/src/main/resources/data/vehicle-picker-s
 GENERATIONS_DIR = REPO_ROOT / "backend/src/main/resources/data/vehicle-generations"
 STATE_DIR = REPO_ROOT / "scripts" / "catalog-verify"
 STATE_PATH = STATE_DIR / "state.json"
+# Exactly what the source returned for each checked model (same shape as our shards), so a fix
+# is copied from the source's own answer, never re-typed: scripts/apply-verified-snapshots.py.
+SNAPSHOT_DIR = STATE_DIR / "snapshots"
 REPORT_PATH = STATE_DIR / "report.md"
 CHECKLIST_PATH = STATE_DIR / "checklist.md"
 
@@ -173,6 +177,9 @@ def build_priority_list(fetcher, catalog: dict[str, Any], suggestions: dict[str,
 def due_for_check(entry: dict[str, Any] | None, recheck_after_days: int) -> bool:
     if entry is None:
         return True
+    # An error (block, timeout) is not a result — retry it in the next round, not days later.
+    if entry.get("status") == "error":
+        return True
     checked_at = entry.get("checkedAt")
     if not checked_at:
         return True
@@ -191,7 +198,8 @@ def find_stored_model(make_id: str, model_id: str) -> dict[str, Any] | None:
     return None
 
 
-def fetch_fresh_model(fetcher, make_id: str, model_id: str, model_name: str, *, discover_delay: float, discover_workers: int) -> dict[str, Any] | None:
+def fetch_fresh_model(fetcher, make_id: str, model_id: str, model_name: str, *, discover_delay: float,
+                      discover_workers: int, deep: bool = True) -> dict[str, Any] | None:
     """Live the external source generations+modifications for exactly this one model, in
     the same shape as our stored shards — base fetch for the generation list,
     then full fuel/transmission discovery per generation (scoped to this one
@@ -212,9 +220,12 @@ def fetch_fresh_model(fetcher, make_id: str, model_id: str, model_name: str, *, 
     fuel_ids = fetcher.catalog_fuel_ids(catalog)
     trans_ids = fetcher.catalog_transmission_ids(catalog)
 
+    # Quick depth stops here: the model page alone (1 request) lists every generation with its
+    # years and body types, plus one sample modification per body type. Deep depth also walks
+    # every fuel × transmission combination (~100–150 requests per model).
     targets = {
         (mid, gid) for (mid, gid) in fetcher.extract_targets(raw_generations) if mid == model_id
-    }
+    } if deep else set()
     discovered: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for mid, gid in targets:
         discovered[(mid, gid)] = fetcher.discover_modifications_for_target(
@@ -286,7 +297,7 @@ MOD_FIELDS: list[tuple[str, str]] = [
 ]
 
 
-def diff_models(stored: dict[str, Any], fresh: dict[str, Any]) -> list[str]:
+def diff_models(stored: dict[str, Any], fresh: dict[str, Any], *, quick: bool = False) -> list[str]:
     """Human-readable mismatch lines — empty list means a clean match.
 
     Modifications are matched by the source's own stable modification id
@@ -332,6 +343,15 @@ def diff_models(stored: dict[str, Any], fresh: dict[str, Any]) -> list[str]:
         if bool(s_gen.get("photoUrl")) and not f_gen.get("photoUrl"):
             issues.append(f"gen {gid} ({s_gen.get('name')}): bizdə şəkil var, canlıda indi yoxdur")
 
+        # The model page lists every body type of the generation, even at quick depth.
+        s_cats = {c.get("name") for c in s_gen.get("categories") or [] if c.get("name")}
+        f_cats = {c.get("name") for c in f_gen.get("categories") or [] if c.get("name")}
+        if s_cats != f_cats:
+            if f_cats - s_cats:
+                issues.append(f"gen {gid} ({s_gen.get('name')}): ban növü canlıda var, bizdə yoxdur — {', '.join(sorted(f_cats - s_cats))}")
+            if s_cats - f_cats:
+                issues.append(f"gen {gid} ({s_gen.get('name')}): ban növü bizdə var, canlıda yoxdur — {', '.join(sorted(s_cats - f_cats))}")
+
         s_mods: dict[str, dict[str, Any]] = {}
         for cat in s_gen.get("categories") or []:
             for m in cat.get("modifications") or []:
@@ -341,7 +361,9 @@ def diff_models(stored: dict[str, Any], fresh: dict[str, Any]) -> list[str]:
             for m in cat.get("modifications") or []:
                 f_mods[m.get("id") or f"nokey:{mod_key(m)}"] = m
 
-        for mod_id in set(s_mods) - set(f_mods):
+        # At quick depth the live side holds only one sample per body type, so "ours has more"
+        # means nothing there; a live sample we lack, or one whose fields differ, still counts.
+        for mod_id in (set() if quick else set(s_mods) - set(f_mods)):
             issues.append(f"gen {gid}: modifikasiya bizdə var, canlıda yoxdur — {mod_label(s_mods[mod_id])} (id={mod_id})")
         for mod_id in set(f_mods) - set(s_mods):
             issues.append(f"gen {gid}: modifikasiya canlıda var, bizdə yoxdur — {mod_label(f_mods[mod_id])} (id={mod_id})")
@@ -357,7 +379,7 @@ def diff_models(stored: dict[str, Any], fresh: dict[str, Any]) -> list[str]:
     return issues
 
 
-def api_issues(api_base: str, make_id: str, model_id: str, fresh: dict[str, Any]) -> list[str]:
+def api_issues(api_base: str, make_id: str, model_id: str, fresh: dict[str, Any], *, quick: bool = False) -> list[str]:
     """What a dealer is actually OFFERED on Avtoline, per generation, vs the source — the
     service merges more than the JSON (e.g. model-wide specs), so a correct shard can still be
     served wrong. That is exactly how the 2012 Sorento got Hybrid (found 2026-10-18)."""
@@ -386,7 +408,11 @@ def api_issues(api_base: str, make_id: str, model_id: str, fresh: dict[str, Any]
         ):
             source = sorted({m.get(field) for m in mods if m.get(field)})
             ours = sorted({o.get("name") for o in profile.get(ours_key) or [] if o.get("name")})
-            if source != ours:
+            if quick:
+                lacking = sorted(set(source) - set(ours))
+                if lacking:
+                    issues.append(f"SAYT gen {gen.get('id')} ({label}): {title} — mənbədə var, saytda yoxdur: {lacking}")
+            elif source != ours:
                 issues.append(f"SAYT gen {gen.get('id')} ({label}): {title} — saytda={ours} mənbədə={source}")
     return issues
 
@@ -490,7 +516,7 @@ def append_report(lines: list[str]) -> None:
     REPORT_PATH.write_text(title + "\n" + header + body + rest, encoding="utf-8")
 
 
-STATUS_ICON = {"ok": "✅", "mismatch": "⚠️", "error": "❌"}
+STATUS_ICON = {"ok": "✅", "mismatch": "⚠️", "error": "❌", "unverified": "❔"}
 
 
 def write_checklist(state: dict[str, Any], priority: list[tuple[str, str, str, str]]) -> None:
@@ -530,8 +556,9 @@ def print_status(state: dict[str, Any], total: int) -> None:
     ok = sum(1 for e in entries.values() if e["status"] == "ok")
     mismatch = sum(1 for e in entries.values() if e["status"] == "mismatch")
     error = sum(1 for e in entries.values() if e["status"] == "error")
+    unverified = sum(1 for e in entries.values() if e["status"] == "unverified")
     checked = len(entries)
-    print(f"Checked: {checked}/{total}  ok={ok}  mismatch={mismatch}  error={error}  remaining={total - checked}")
+    print(f"Checked: {checked}/{total}  ok={ok}  mismatch={mismatch}  error={error}  unverified={unverified}  remaining={total - checked}")
     if mismatch:
         print("\nModels with a mismatch:")
         for key, e in sorted(entries.items(), key=lambda kv: kv[1].get("checkedAt", "")):
@@ -550,6 +577,10 @@ def main() -> int:
     parser.add_argument("--model-id", action="append", dest="model_ids",
                         help="Only these models (repeatable; re-checks them even if not due)")
     parser.add_argument("--status", action="store_true", help="Print progress and exit, no network calls")
+    parser.add_argument("--depth", choices=("quick", "deep"), default="quick",
+                        help="quick: 1 request per model (generations, years, body types); "
+                             "deep: every fuel × transmission (~100–150 requests per model) — popular makes "
+                             "and models with an open quick mismatch only")
     parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="Models checked in parallel")
     parser.add_argument("--api-base", default="http://localhost:8080",
                         help="Also compare what our running API offers per generation ('' to skip)")
@@ -568,6 +599,18 @@ def main() -> int:
     state = load_state()
     entries = state["entries"]
     popular_ids = set(catalog.get("popularMakeIds") or [])
+    # Group members (E-Class, 3-series…): the source's page for a member id lists no generations
+    # (2026-10-20: all 425 "source has no generations" findings were group members). That is how
+    # the source is built, not a catalog problem — record "unverified", never "mismatch".
+    group_member_keys = {
+        f"{mk['id']}:{mo['id']}"
+        for mk in catalog["makes"] for g in mk.get("modelGroups") or [] for mo in g.get("models") or []
+    }
+    for k, v in entries.items():
+        if (k in group_member_keys and v.get("status") == "mismatch"
+                and any("mənbədə bu model üçün nəsil yoxdur" in i for i in v.get("issues") or [])):
+            v["status"] = "unverified"
+            v["issues"] = ["qrup üzvü: mənbə bu modeli ayrıca səhifədə göstərmir (nəsilləri qrup/marka səhifəsində) — bu yoxlama ilə təsdiq/inkar edilə bilmir, problem SAYILMIR"]
     make_names = {m["id"]: m["name"] for m in catalog["makes"]}
 
     def write_notes() -> None:
@@ -605,13 +648,23 @@ def main() -> int:
 
     fetcher.apply_request_auth()
 
+    deep = args.depth == "deep"
     if args.model_ids:
-        wanted_models = set(args.model_ids)
+        # Accept both "35" and "3:35".
+        wanted_models = {m.split(":")[-1] for m in args.model_ids}
         todo = [p for p in priority if p[1] in wanted_models]
+    elif deep:
+        def deep_due(p: tuple[str, str, str, str]) -> bool:
+            e = entries.get(f"{p[0]}:{p[1]}") or {}
+            if p[0] not in popular_ids and e.get("status") != "mismatch":
+                return False
+            return due_for_check({"checkedAt": e.get("deepCheckedAt")}, args.recheck_after_days)
+        todo = sorted((p for p in priority if deep_due(p)),
+                      key=lambda p: (entries.get(f"{p[0]}:{p[1]}") or {}).get("status") != "mismatch")
     else:
         todo = [p for p in priority if due_for_check(entries.get(f"{p[0]}:{p[1]}"), args.recheck_after_days)]
     batch = todo[: args.limit]
-    print(f"Checking {len(batch)} of {len(todo)} due models ({len(priority)} total in catalog)...")
+    print(f"Checking {len(batch)} of {len(todo)} due models ({len(priority)} total in catalog), depth={args.depth}...")
 
     use_api = api_reachable(args.api_base)
     print(f"API check: {'on — ' + args.api_base if use_api else 'off (backend not reachable)'}; workers={args.workers}")
@@ -623,9 +676,25 @@ def main() -> int:
     def record(key: str, entry: dict[str, Any], lines: list[str]) -> None:
         with lock:
             previous = entries.get(key) or {}
+            entry["depth"] = args.depth
+            if entry["status"] != "error":
+                if deep:
+                    entry["deepCheckedAt"] = entry["checkedAt"]
+                    entry["deepIssues"] = list(entry.get("issues") or [])
+                elif previous.get("deepIssues"):
+                    # A quick run cannot see engine/transmission-level problems, so it must not
+                    # close the ones the last deep run found; merged, deduplicated.
+                    entry["deepCheckedAt"] = previous.get("deepCheckedAt")
+                    entry["deepIssues"] = previous["deepIssues"]
+                    merged = list(dict.fromkeys((entry.get("issues") or []) + previous["deepIssues"]))
+                    entry["issues"] = merged
+                    if merged and entry["status"] == "ok":
+                        entry["status"] = "mismatch"
+                elif previous.get("deepCheckedAt"):
+                    entry["deepCheckedAt"] = previous.get("deepCheckedAt")
             if entry["status"] in ("mismatch", "error"):
                 entry["openSince"] = previous.get("openSince") if previous.get("status") in ("mismatch", "error") else entry["checkedAt"]
-            elif previous.get("status") in ("mismatch", "error"):
+            elif entry["status"] == "ok" and previous.get("status") in ("mismatch", "error"):
                 state.setdefault("resolved", []).append({
                     "key": key, "modelName": entry.get("modelName"), "resolvedAt": entry["checkedAt"],
                     "openSince": previous.get("openSince"), "previousIssues": previous.get("issues"),
@@ -635,6 +704,12 @@ def main() -> int:
             save_json(STATE_PATH, state)  # persist after every model — a killed run loses nothing
 
     stop_event = threading.Event()
+    # Our own connection dropping is not a finding about the model: don't record anything (the
+    # previous result stays, an unchecked model stays due) and stop after a few in a row, instead
+    # of marking hundreds of models "error" while the Wi-Fi is down. The next round (launchd,
+    # every 10 min) picks up where this one stopped.
+    MAX_NETWORK_FAILURES = 3
+    network_failures = [0]
 
     def check(item: tuple[str, str, str, str]) -> None:
         make_id, model_id, make_name, model_name = item
@@ -653,10 +728,24 @@ def main() -> int:
             return
         try:
             fresh = fetch_fresh_model(fetcher, make_id, model_id, model_name,
-                                      discover_delay=args.discover_delay, discover_workers=args.discover_workers)
+                                      discover_delay=args.discover_delay, discover_workers=args.discover_workers,
+                                      deep=deep)
         except fetcher.SourceBlockedError as exc:
             print(f"STOP: {exc}", flush=True)
             stop_event.set()
+            return
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+            if isinstance(exc, urllib.error.HTTPError):
+                record(key, {**base, "status": "error", "years": years, "issues": [f"HTTP {exc.code}: {exc}"]},
+                       [f"- ERROR  {make_name} {model_name} ({years}) — HTTP {exc.code}"])
+                return
+            with lock:
+                network_failures[0] += 1
+                failures = network_failures[0]
+            print(f"  network failure #{failures} ({make_name} {model_name}): {exc!r} — not recorded", flush=True)
+            if failures >= MAX_NETWORK_FAILURES:
+                print(f"STOP: {failures} network failures in a row — connection down? Next round retries.", flush=True)
+                stop_event.set()
             return
         except Exception as exc:  # noqa: BLE001
             record(key, {**base, "status": "error", "years": years, "issues": [str(exc)]},
@@ -664,11 +753,15 @@ def main() -> int:
             time.sleep(args.delay)
             return
         if fresh is None:
+            network_failures[0] = 0
             # Fetch errors now raise (status=error above), so None means the source page loaded
             # and lists no generations for this model. Removing anything on that basis still
             # needs a second confirmation on another day.
             ours = len(stored.get("generations") or [])
-            if ours:
+            if key in group_member_keys:
+                record(key, {**base, "status": "unverified", "years": years, "issues": ["qrup üzvü: mənbə bu modeli ayrıca səhifədə göstərmir (nəsilləri qrup/marka səhifəsində) — bu yoxlama ilə təsdiq/inkar edilə bilmir, problem SAYILMIR"]},
+                       [f"- UNVERIFIED  {make_name} {model_name} ({years}) — group member, source has no own page"])
+            elif ours:
                 record(key, {**base, "status": "mismatch", "years": years,
                              "issues": [f"mənbədə bu model üçün nəsil yoxdur, bizdə {ours} nəsil var (silmədən əvvəl 2-ci təsdiq)"]},
                        [f"- MISMATCH  {make_name} {model_name} ({years}) — source lists no generations, ours has {ours}"])
@@ -678,9 +771,14 @@ def main() -> int:
                        [f"- OK  {make_name} {model_name} — no generations on either side"])
             time.sleep(args.delay)
             return
-        issues = diff_models(stored, fresh)
+        network_failures[0] = 0
+        snap = SNAPSHOT_DIR / make_id / f"{model_id}.json"
+        snap.parent.mkdir(parents=True, exist_ok=True)
+        save_json(snap, {"makeId": make_id, "modelId": model_id, "makeName": make_name, "depth": args.depth,
+                         "fetchedAt": base["checkedAt"], "model": fresh})
+        issues = diff_models(stored, fresh, quick=not deep)
         if use_api:
-            issues += api_issues(args.api_base, make_id, model_id, fresh)
+            issues += api_issues(args.api_base, make_id, model_id, fresh, quick=not deep)
         lines = [f"- {'MISMATCH' if issues else 'OK'}  {make_name} {model_name} ({years})"]
         lines += [f"    - {issue}" for issue in issues]
         record(key, {**base, "status": "mismatch" if issues else "ok", "years": years, "issues": issues}, lines)

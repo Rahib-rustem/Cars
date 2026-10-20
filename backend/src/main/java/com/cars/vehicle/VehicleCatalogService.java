@@ -1290,35 +1290,76 @@ public class VehicleCatalogService {
                 + ":" + Objects.toString(mod.getTransmissionId(), "");
     }
 
-    private static List<Integer> computeYears(List<VehicleGenerationEntry> generations) {
+    private static final java.util.regex.Pattern LABEL_YEAR = java.util.regex.Pattern.compile("\\b(19|20)\\d{2}\\b");
+
+    /**
+     * {from, to} production years of a generation; either may be null. The numeric columns win;
+     * when they are empty (158 DB rows came over without them) the label "2011 – 2016" is used.
+     * A label ending in "i.z." (still in production) runs to the current year — the stored yearTo
+     * is the year the data was fetched and would freeze the picker at that year.
+     */
+    static Integer[] effectiveYears(VehicleGenerationEntry g, int currentYear) {
+        Integer from = g.getYearFrom();
+        Integer to = g.getYearTo();
+        String label = g.getYearsLabel();
+        if ((from == null || to == null) && StringUtils.hasText(label)) {
+            List<Integer> nums = LABEL_YEAR.matcher(label).results()
+                    .map(m -> Integer.valueOf(m.group()))
+                    .toList();
+            if (from == null && !nums.isEmpty()) from = nums.get(0);
+            if (to == null && nums.size() >= 2) to = nums.get(1);
+        }
+        boolean inProduction = label != null && label.contains("i.z.");
+        if (from != null && (inProduction || to == null)) {
+            to = Math.max(to != null ? to : from, currentYear);
+        }
+        return new Integer[]{from, to};
+    }
+
+    static List<Integer> computeYears(List<VehicleGenerationEntry> generations) {
+        int currentYear = java.time.Year.now().getValue();
         Set<Integer> years = new LinkedHashSet<>();
         for (VehicleGenerationEntry generation : generations) {
-            Integer from = generation.getYearFrom();
-            Integer to = generation.getYearTo();
-            if (from != null && to != null && from <= to) {
-                IntStream.rangeClosed(from, to).forEach(years::add);
+            Integer[] range = effectiveYears(generation, currentYear);
+            if (range[0] != null && range[1] != null && range[0] <= range[1]) {
+                IntStream.rangeClosed(range[0], range[1]).forEach(years::add);
             }
         }
         return years.stream().sorted(Comparator.reverseOrder()).toList();
     }
 
-    private static List<VehicleGenerationEntry> filterGenerationsByYear(
+    /**
+     * Generations produced in {@code year}. A generation without any year used to match EVERY year
+     * (BMW 5-series 2019 offered E12 1976–81 because a group member had no years). Now an undated
+     * generation is left out whenever the list has dated ones; only a model with no dates at all
+     * keeps everything, because there is nothing to filter by.
+     */
+    static List<VehicleGenerationEntry> filterGenerationsByYear(
             List<VehicleGenerationEntry> generations,
             Integer year
     ) {
         if (year == null) {
             return generations;
         }
+        int currentYear = java.time.Year.now().getValue();
+        boolean anyDated = generations.stream()
+                .anyMatch(g -> effectiveYears(g, currentYear)[0] != null || effectiveYears(g, currentYear)[1] != null);
+        if (!anyDated) {
+            return generations;
+        }
         return generations.stream()
-                .filter(g -> yearInRange(year, g.getYearFrom(), g.getYearTo()))
+                .filter(g -> {
+                    Integer[] range = effectiveYears(g, currentYear);
+                    return yearInRange(year, range[0], range[1]);
+                })
                 .toList();
     }
 
-    private static boolean yearInRange(int year, Integer from, Integer to) {
-        if (from == null || to == null) {
-            return true;
+    static boolean yearInRange(int year, Integer from, Integer to) {
+        if (from == null && to == null) {
+            return false;
         }
-        return year >= from && year <= to;
+        return (from == null || year >= from) && (to == null || year <= to);
     }
 
     private static List<VehicleModificationEntry> filterModsByGenerations(

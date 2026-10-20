@@ -1,6 +1,6 @@
 # Toyota (make id 23) — bizdəki kataloq
 
-_Avtomatik: 2026-10-18T19:27+00:00Z_
+_Avtomatik: 2026-10-20 11:31 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -67,7 +67,7 @@ _Avtomatik: 2026-10-18T19:27+00:00Z_
 | Aygo | II Restaylinq (XP170) | 2018 – 2022 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Aygo | III (XK70) | 2021 – i.z. | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Aygo X | I | 2021 – 2025 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
-| bB | I (XU20) | 2000 – 2003 | Kompakt-Van, Pikap, bir yarım kabin | Benzin | Avtomat (AT) | 2 |
+| bB | I | 2000 – 2003 | Kompakt-Van, Pikap, bir yarım kabin | Benzin | Avtomat (AT) | 2 |
 | bB | I Restaylinq (XP10) | 2003 – 2005 | Kompakt-Van | Benzin | Avtomat (AT) | 1 |
 | bB | II | 2005 – 2008 | Kompakt-Van | Benzin | Avtomat (AT) | 1 |
 | bB | II Restaylinq | 2008 – 2016 | Kompakt-Van | Benzin | Avtomat (AT) | 1 |
@@ -171,8 +171,8 @@ _Avtomatik: 2026-10-18T19:27+00:00Z_
 | Corolla | XI (E160, E170, E180) | 2012 – 2016 | Hetçbek, 5 qapı, Sedan, Universal, 5 qapı | Benzin, Dizel, Hibrid | Avtomat (AT), Avtomat (Variator), Mexaniki (MT) | 7 |
 | Corolla | XI Restaylinq (E160, E170, E180) | 2015 – 2022 | Hetçbek, 5 qapı, Sedan, Universal, 5 qapı | Benzin, Dizel, Hibrid | Avtomat (Variator), Mexaniki (MT) | 7 |
 | Corolla | XI Restaylinq 2 (E160, E170) | 2017 – 2020 | Sedan, Universal, 5 qapı | Benzin, Hibrid | Avtomat (Variator) | 4 |
-| Corolla | XII (E210) | 2018 – 2022 | Hetçbek, 5 qapı, Sedan, Universal, 5 qapı | Benzin, Hibrid | Avtomat (Variator), Mexaniki (MT) | 6 |
-| Corolla | XII Restaylinq | 2022 – i.z. | Hetçbek, 5 qapı, Sedan, Universal, 5 qapı | Benzin, Hibrid | Avtomat (Variator), Mexaniki (MT) | 6 |
+| Corolla | XII (E210) | 2018 – 2022 | Hetçbek, 5 qapı, Sedan | Benzin, Hibrid | Avtomat (Variator), Mexaniki (MT) | 4 |
+| Corolla | XII Restaylinq | 2022 – i.z. | Hetçbek, 5 qapı, Sedan | Benzin, Hibrid | Avtomat (Variator), Mexaniki (MT) | 4 |
 | Corolla Altis | I | 2000 – 2004 | Sedan | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Corolla Altis | I Restaylinq | 2004 – 2008 | Sedan | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Corolla Axio | I | 2006 – 2008 | Sedan | Benzin | Avtomat (Variator) | 1 |
@@ -210,9 +210,9 @@ _Avtomatik: 2026-10-18T19:27+00:00Z_
 | Corolla Runx | I Restaylinq | 2002 – 2004 | Hetçbek, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Corolla Spacio | I | 1997 – 2001 | Kompakt-Van | Benzin | Mexaniki (MT) | 1 |
 | Corolla Spacio | II | 2001 – 2007 | Kompakt-Van | Benzin | Avtomat (AT) | 1 |
-| Corolla Touring | XII Restaylinq | 2022 – 2026 | Universal, 5 qapı | Benzin, Hibrid | Avtomat (Variator) | 3 |
-| Corolla Touring | XII | 2018 – 2022 | Universal, 5 qapı | Benzin, Hibrid | Avtomat (Variator), Mexaniki (MT) | 4 |
-| Corolla Verso | I (T24) | 2001 – 2004 | Kompakt-Van | Benzin, Dizel | Mexaniki (MT) | 2 |
+| Corolla Touring | XII Restaylinq | 2022 – i.z. | Universal, 5 qapı | Benzin, Hibrid | Avtomat (Variator) | 3 |
+| Corolla Touring | XII (E210) | 2018 – 2022 | Universal, 5 qapı | Benzin, Hibrid | Avtomat (Variator), Mexaniki (MT) | 4 |
+| Corolla Verso | I | 2001 – 2004 | Kompakt-Van | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Corolla Verso | I Restaylinq (T24) | 2004 – 2007 | Kompakt-Van | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Corolla Verso | I Restaylinq 2 | 2007 – 2009 | Kompakt-Van | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Corona | V (T100, T110, T120) | 1973 – 1979 | Kupe, Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 3 |
