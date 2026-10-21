@@ -1,8 +1,8 @@
 # BMW (make id 3) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-21 05:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 183 model · **uyğun:** 146 · **açıq problem:** 5
+**Yoxlanılıb:** 183 model · **uyğun:** 177 · **açıq problem:** 6
 
 ## Açıq problemlər
 
@@ -12,6 +12,9 @@ _Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 
 
 ### 318 (1990–2026+) — `3:28` — mismatch, ilk dəfə 2026-10-19, son yoxlama 2026-10-20
 - gen 23·VII Restaylinq (G2x) (VII Restaylinq (G2x)): ban növü bizdə var, canlıda yoxdur — Sedan
+
+### 430 (2020–2024) — `3:2964` — mismatch, ilk dəfə 2026-10-19, son yoxlama 2026-10-20
+- illər mənbədə var, bizdə yox: 2013–2019 (elan formu)
 
 ### 218 (2014–2024) — `3:2953` — mismatch, ilk dəfə 2026-10-19, son yoxlama 2026-10-20
 - EYNİ NƏSİL ID 44 canlıda 2 nəsildə: I Restaylinq (F2x) (2017 – 2021); I Restaylinq (F2x) (2019 – 2024) — DB yalnız birini saxlayır

@@ -1,6 +1,6 @@
 # Mercedes (make id 4) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 13:18 UTC_
+_Avtomatik: 2026-10-21 05:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -203,6 +203,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | GLK 200 | I Restaylinq (X204) | 2012 – 2015 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
 | GLK 300 4MATIC | I (X204) | 2008 – 2012 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | GLS 400 4MATIC | I (X166) | 2012 – 2019 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
+| GLS 400 4MATIC | II (X167) | 2019 – 2023 | Offroader / SUV, 5 qapı | Dizel | Avtomat (AT) | 1 |
 | GLS 450 4MATIC | II (C118, X118/X167/C167) | 2019 – 2023 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | ML 230 | I (W168/W163) | 1997 – 2001 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | ML 320 | I Restaylinq (W163) | 2001 – 2005 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
@@ -219,6 +220,8 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | S 280 | III Restaylinq (W140) | 1994 – 1999 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | S 280 | IV (W220) | 1998 – 2005 | Sedan | Benzin | Avtomat (AT) | 1 |
 | S 280 | IV Restaylinq (W220) | 2002 – 2005 | Sedan | Benzin | Avtomat (AT) | 1 |
+| S 300 | III Restaylinq (W140) | 1994 – 1999 | Sedan | Dizel | Avtomat (AT) | 1 |
+| S 300 | V Restaylinq | 2009 – 2013 | Sedan | Benzin | Avtomat (AT) | 1 |
 | S 300 | V Restaylinq (W221) | 2009 – 2013 | Sedan | Benzin | Avtomat (AT) | 1 |
 | S 320 | V (W221) | 2005 – 2009 | Sedan | Benzin, Dizel | Avtomat (AT) | 2 |
 | S 320 | V Restaylinq (W221) | 2009 – 2013 | Sedan | Benzin | Avtomat (AT) | 1 |
@@ -275,6 +278,8 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | T 160 | I (V295) | 2022 – i.z. | Minivan | Benzin, Dizel | Avtomat (Robot), Mexaniki (MT) | 3 |
 | T 180 | I | 2022 – 2026 | Minivan | Benzin, Dizel | Avtomat (Robot), Mexaniki (MT) | 4 |
 | V 200 | I (W638) | 1996 – 2003 | Minivan | Benzin | Mexaniki (MT) | 1 |
+| V 200 | III (W447) | 2014 – 2020 | Minivan | Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
+| V 200 | III Restaylinq (W447) | 2019 – 2023 | Minivan | Dizel | Avtomat (AT) | 1 |
 | V 250 | III (W447) | 2014 – 2020 | Minivan | Benzin, Dizel | Avtomat (AT) | 2 |
 | V 250 | III Restaylinq (W447) | 2019 – 2023 | Minivan | Benzin | Avtomat (AT) | 1 |
 | V 300 d 4MATIC | III Restaylinq | 2023 – i.z. | Minivan | Dizel | Avtomat (AT) | 1 |
@@ -284,6 +289,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Vito 113 | I (W638) | 1996 – 2003 | Minivan | Benzin | Mexaniki (MT) | 1 |
 | Vito 119 | II (W639) | 2003 – 2010 | Minivan | Benzin | Mexaniki (MT) | 1 |
 | Vito 121 | III (W447) | 2014 – 2019 | Minivan | Benzin | Avtomat (AT) | 1 |
+| Vito 121 | III Restaylinq (W447) | 2019 – 2023 | Minivan | Benzin | Avtomat (AT) | 1 |
 | Vito 124 | III Restaylinq 2 (W447) | 2023 – i.z. | Minivan | Benzin | Avtomat (AT) | 1 |
 | Vito 126 | II Restaylinq (C216/W639) | 2010 – 2014 | Minivan | Benzin | Avtomat (AT) | 1 |
 | W100 | I | 1964 – 1981 | Sedan | Benzin | Avtomat (AT) | 1 |

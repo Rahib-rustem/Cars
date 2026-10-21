@@ -1,8 +1,8 @@
 # Forthing (make id 478) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-21 05:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 18 model · **uyğun:** 12 · **açıq problem:** 0
+**Yoxlanılıb:** 18 model · **uyğun:** 18 · **açıq problem:** 0
 
 ## Açıq problemlər
 

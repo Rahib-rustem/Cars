@@ -66,8 +66,13 @@ def mods_of(gen: dict[str, Any]) -> dict[str, tuple[dict[str, Any], dict[str, An
     return {m["id"]: (c, m) for c in gen.get("categories") or [] for m in c.get("modifications") or [] if m.get("id")}
 
 
-def merge_model(ours: dict[str, Any], src: dict[str, Any]) -> tuple[list[str], list[str]]:
-    """Mutates `ours` toward `src`. Returns (changes, left_for_confirmation)."""
+def merge_model(ours: dict[str, Any], src: dict[str, Any], *, additions_only: bool = False) -> tuple[list[str], list[str]]:
+    """Mutates `ours` toward `src`. Returns (changes, left_for_confirmation).
+
+    additions_only: the snapshot covers only part of the model (the posting-form crawl of the
+    years we lack) and its numbers are parsed from labels ("2.0 L" → 2000 cc), so nothing that
+    is already ours is renamed, re-dated, re-valued or listed as "only ours" — only what is
+    missing is added."""
     changes: list[str] = []
     later: list[str] = []
     ours.setdefault("generations", [])
@@ -77,7 +82,7 @@ def merge_model(ours: dict[str, Any], src: dict[str, Any]) -> tuple[list[str], l
     # Renames: same id, exactly one unmatched generation on each side.
     only_o = [k for k in o_by if k not in s_by]
     only_s = [k for k in s_by if k not in o_by]
-    for sk in list(only_s):
+    for sk in ([] if additions_only else list(only_s)):
         sid = s_by[sk].get("id")
         o_same = [k for k in only_o if o_by[k].get("id") == sid]
         s_same = [k for k in only_s if s_by[k].get("id") == sid]
@@ -95,14 +100,14 @@ def merge_model(ours: dict[str, Any], src: dict[str, Any]) -> tuple[list[str], l
         o_by[sk] = g
         n = sum(len(c.get("modifications") or []) for c in g.get("categories") or [])
         changes.append(f"nəsil əlavə: {g.get('name')} ({g.get('yearsLabel')}), {len(g.get('categories') or [])} ban, {n} modifikasiya")
-    for ok in only_o:
+    for ok in ([] if additions_only else only_o):
         later.append(f"nəsil yalnız bizdə: {o_by[ok].get('name')} ({o_by[ok].get('yearsLabel')}) — silmək üçün 2-ci təsdiq")
 
     for sk, sg in s_by.items():
         og = o_by[sk]
         if og is sg:
             continue  # just added
-        for f in GEN_FIELDS:
+        for f in ([] if additions_only else GEN_FIELDS):
             if sg.get(f) is not None and og.get(f) != sg.get(f):
                 changes.append(f"{og.get('name')}: {f} '{og.get(f)}' → '{sg.get(f)}'")
                 og[f] = sg.get(f)
@@ -114,7 +119,7 @@ def merge_model(ours: dict[str, Any], src: dict[str, Any]) -> tuple[list[str], l
                 o_cats[c.get("name")] = c
                 changes.append(f"{og.get('name')}: ban əlavə — {c.get('name')} ({len(c.get('modifications') or [])} modifikasiya)")
         s_cat_names = {c.get("name") for c in sg.get("categories") or []}
-        for name in o_cats:
+        for name in ([] if additions_only else o_cats):
             if name not in s_cat_names:
                 later.append(f"{og.get('name')}: ban yalnız bizdə — {name} — silmək üçün 2-ci təsdiq")
         o_mods = mods_of(og)
@@ -126,7 +131,7 @@ def merge_model(ours: dict[str, Any], src: dict[str, Any]) -> tuple[list[str], l
                                f"{sm.get('engineVolumeCc')}cc/{sm.get('powerHp')}hp/{sm.get('transmissionName')} (id {mid})")
                 continue
             om = o_mods[mid][1]
-            for f, label in MOD_FIELDS:
+            for f, label in ([] if additions_only else MOD_FIELDS):
                 if sm.get(f) is not None and om.get(f) != sm.get(f):
                     changes.append(f"{og.get('name')}: modifikasiya {mid} {label} '{om.get(f)}' → '{sm.get(f)}'")
                     om[f] = sm.get(f)
@@ -165,7 +170,7 @@ def main() -> int:
         if ours is None:
             ours = {"modelId": model_id, "modelName": entry.get("modelName"), "generations": []}
             models.append(ours)
-        changes, later = merge_model(ours, snap["model"])
+        changes, later = merge_model(ours, snap["model"], additions_only=bool(snap.get("partial")))
         if changes or later:
             totals["models"] += 1
             totals["changes"] += len(changes)

@@ -1,12 +1,14 @@
 # Porsche (make id 32) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-21 05:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 107 model · **uyğun:** 103 · **açıq problem:** 0
+**Yoxlanılıb:** 107 model · **uyğun:** 106 · **açıq problem:** 1
 
 ## Açıq problemlər
 
-Yoxdur.
+### Panamera 4 Executive (2020–2023) — `32:3238` — mismatch, ilk dəfə 2026-10-19, son yoxlama 2026-10-20
+- illər mənbədə var, bizdə yox: 2016–2019 (elan formu)
+
 
 ## Həll olunanlar (son 50)
 

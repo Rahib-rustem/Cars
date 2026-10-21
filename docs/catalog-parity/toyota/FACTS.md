@@ -1,6 +1,6 @@
 # Toyota (make id 23) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 13:18 UTC_
+_Avtomatik: 2026-10-21 05:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -17,6 +17,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Allex | I Restaylinq | 2002 – 2004 | Hetçbek, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Allex | I Restaylinq 2 | 2004 – 2006 | Hetçbek, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Allion | I | 2001 – 2004 | Sedan | Benzin | Avtomat (AT) | 1 |
+| Allion | I Restaylinq | 2004 – 2007 | Sedan | Benzin | Avtomat (AT) | 1 |
 | Allion | II (R70/XU40) | 2007 – 2010 | Sedan | Benzin | Avtomat (Variator) | 1 |
 | Allion | II Restaylinq | 2010 – 2016 | Sedan | Benzin | Avtomat (Variator) | 1 |
 | Allion | II Restaylinq 2 | 2016 – 2021 | Sedan | Benzin | Avtomat (Variator) | 1 |
@@ -80,7 +81,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Blizzard | II | 1984 – 1994 | Offroader / SUV, 3 qapı, Offroader / SUV, açıq | Dizel | Mexaniki (MT) | 2 |
 | Brevis | I (R60) | 2001 – 2007 | Sedan | Benzin | Avtomat (AT) | 1 |
 | bZ3 | I | 2023 – i.z. | Sedan | Elektro | Avtomat (Reduktor) | 1 |
-| bZ3X | I | 2025 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
+| bZ3X | I | 2025 – i.z. | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 3 |
 | bZ4X | I | 2021 – 2025 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | bZ5 | I | 2025 – 2026 | Offroader / SUV, 5 qapı | Elektro | Avtomat (Reduktor) | 2 |
 | C+pod | I | 2020 – 2024 | Hetçbek, 3 qapı | Elektro | Avtomat (Reduktor) | 1 |
@@ -100,6 +101,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Camry | III (V30) | 1990 – 1994 | Sedan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
 | Camry | III (XV10) | 1991 – 1997 | Sedan, Universal, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 4 |
 | Camry | III Restaylinq (V30) | 1992 – 1994 | Sedan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
+| Camry | IV (V40) | 1994 – 1998 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Camry | IV (XV20) | 1996 – 2002 | Sedan, Universal, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 4 |
 | Camry | IV Restaylinq (XV20) | 1999 – 2002 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Camry | V (XV30) | 2001 – 2006 | Sedan | Benzin | Avtomat (AT) | 1 |
@@ -203,7 +205,8 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Corolla II | V (L50) | 1994 – 1999 | Hetçbek, 3 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
 | Corolla iM | I | 2016 – 2018 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Corolla Levin | III (TE71) | 1979 – 1983 | Hetçbek, 3 qapı | Benzin | Mexaniki (MT) | 1 |
-| Corolla Levin | IV (AE85/AE86) | 1983 – 1987 | Hetçbek, 3 qapı | Benzin | Mexaniki (MT) | 1 |
+| Corolla Levin | IV (AE85/AE86) | 1983 – 1987 | Hetçbek, 3 qapı, Kupe | Benzin | Mexaniki (MT) | 2 |
+| Corolla Levin | V (AE91/AE92) | 1987 – 1991 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Corolla Levin | VI (AE100/AE101) | 1991 – 1995 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Corolla Levin | VII (AE110/AE111) | 1995 – 2000 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Corolla Levin | XI (E170) | 2014 – 2019 | Sedan | Benzin, Hibrid | Avtomat (Variator), Mexaniki (MT) | 2 |
@@ -216,7 +219,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Corolla Touring | XII (E210) | 2018 – 2022 | Universal, 5 qapı | Benzin, Hibrid | Avtomat (Variator), Mexaniki (MT) | 4 |
 | Corolla Touring | XII Restaylinq | 2022 – i.z. | Universal, 5 qapı | Benzin, Hibrid | Avtomat (Variator) | 3 |
 | Corolla Verso | I | 2001 – 2004 | Kompakt-Van | Benzin, Dizel | Mexaniki (MT) | 2 |
-| Corolla Verso | I Restaylinq (T24) | 2004 – 2007 | Kompakt-Van | Benzin, Dizel | Mexaniki (MT) | 2 |
+| Corolla Verso | I Restaylinq | 2004 – 2007 | Kompakt-Van | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Corolla Verso | I Restaylinq 2 | 2007 – 2009 | Kompakt-Van | Benzin, Dizel | Mexaniki (MT) | 2 |
 | Corona | V (T100, T110, T120) | 1973 – 1979 | Kupe, Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 3 |
 | Corona | VI (T130) | 1979 – 1981 | Kupe, Liftbek, Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 4 |
@@ -233,8 +236,9 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Corona SF | X | 1992 – 1994 | Liftbek | Benzin | Mexaniki (MT) | 1 |
 | Corona SF | X Restaylinq | 1994 – 1996 | Liftbek | Benzin | Mexaniki (MT) | 1 |
 | Corsa | II (L20) | 1982 – 1989 | Hetçbek, 5 qapı, Sedan | Benzin | Mexaniki (MT) | 2 |
+| Corsa | III (L30) | 1986 – 1990 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 2 |
 | Corsa | IV (L40) | 1990 – 1994 | Sedan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 2 |
-| Corsa | V Restaylinq (L50) | 1997 – 1999 | Hetçbek, 3 qapı | Benzin | Mexaniki (MT) | 1 |
+| Corsa | V Restaylinq (L50) | 1997 – 1999 | Hetçbek, 3 qapı, Sedan | Benzin | Mexaniki (MT) | 2 |
 | Cressida | I (X30, X40) | 1977 – 1981 | Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 2 |
 | Cressida | II (X50, X60) | 1980 – 1985 | Sedan, Universal, 5 qapı | Benzin | Mexaniki (MT) | 2 |
 | Cressida | IV (X80) | 1988 – 1996 | Sedan | Benzin | Avtomat (AT) | 1 |
@@ -368,6 +372,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | JPN TAXI | I | 2017 – i.z. | Minivan | Hibrid | Avtomat (Variator) | 1 |
 | Kluger | I (XU20) | 2000 – 2003 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Kluger | II (R70/XU40) | 2007 – 2010 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
+| Kluger | II Restaylinq (R70/XU40) | 2010 – 2013 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Kluger V | I | 2000 – 2003 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 4 |
 | Kluger V | I Restaylinq | 2003 – 2007 | Offroader / SUV, 5 qapı | Benzin, Hibrid | Avtomat (AT), Avtomat (Variator) | 5 |
 | Land Cruiser | BJ | 1951 – 1954 | Offroader / SUV, açıq | Benzin | Mexaniki (MT) | 1 |
@@ -468,7 +473,9 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Porte | II | 2012 – 2020 | Kompakt-Van | Benzin | Avtomat (Variator) | 1 |
 | Premio | I (T24) | 2001 – 2004 | Sedan | Benzin | Avtomat (AT) | 1 |
 | Premio | I Restaylinq (T24) | 2004 – 2007 | Sedan | Benzin | Avtomat (AT) | 1 |
-| Premio | II Restaylinq 2 (T26) | 2016 – 2021 | Sedan | Benzin | Avtomat (Variator) | 1 |
+| Premio | II (T26) | 2007 – 2010 | Sedan | Benzin | Avtomat (Variator) | 6 |
+| Premio | II Restaylinq (T26) | 2010 – 2016 | Sedan | Benzin | Avtomat (Variator) | 5 |
+| Premio | II Restaylinq 2 (T26) | 2016 – 2021 | Sedan | Benzin | Avtomat (Variator) | 4 |
 | Previa | I (XR10, XR20) | 1990 – 2000 | Minivan | Benzin | Mexaniki (MT) | 1 |
 | Previa | II (XR30, XR40) | 2000 – 2006 | Minivan | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 3 |
 | Previa | III (XR50) | 2006 – 2019 | Minivan | Benzin | Mexaniki (MT) | 1 |
@@ -479,6 +486,8 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Prius | IV (XW50) | 2015 – 2023 | Liftbek | Hibrid | Avtomat (Variator) | 1 |
 | Prius | IV Restaylinq (XW50) | 2019 – 2022 | Liftbek | Hibrid | Avtomat (Variator) | 1 |
 | Prius | V | 2022 – i.z. | Liftbek | Hibrid | Avtomat (Variator) | 1 |
+| Prius Alpha | I | 2011 – 2014 | Minivan | Hibrid | Avtomat (Variator) | 1 |
+| Prius Alpha | I Restaylinq | 2014 – 2021 | Minivan | Hibrid | Avtomat (Variator) | 1 |
 | Prius Alpha | I Restaylinq (ZVW40/41) | 2014 – 2021 | Minivan | Hibrid | Avtomat (Variator) | 1 |
 | Prius C | I (NHP10) | 2011 – 2015 | Hetçbek, 5 qapı | Hibrid | Avtomat (Variator) | 1 |
 | Prius C | I Restaylinq | 2015 – 2021 | Hetçbek, 5 qapı | Hibrid | Avtomat (Variator) | 1 |
@@ -531,7 +540,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Scepter | I | 1992 – 1996 | Kupe, Sedan, Universal, 5 qapı | Benzin | Avtomat (AT) | 3 |
 | SD | I | 1949 – 1952 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | Sequoia | I | 2000 – 2004 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
-| Sequoia | I Restaylinq (T24) | 2004 – 2007 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
+| Sequoia | I Restaylinq | 2004 – 2007 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Sequoia | II | 2008 – 2017 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Sequoia | II Restaylinq | 2017 – 2022 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Sera | I | 1990 – 1994 | Kupe | Benzin | Mexaniki (MT) | 1 |
@@ -571,6 +580,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Sprinter Carib | III (N180) | 1995 – 2002 | Universal, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Sprinter Trueno | IV (AE85/AE86) | 1983 – 1987 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Sprinter Trueno | V (AE91/AE92) | 1987 – 1991 | Kupe | Benzin | Mexaniki (MT) | 1 |
+| Sprinter Trueno | VI (AE100/AE101) | 1991 – 1995 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Sprinter Trueno | VII (AE110/AE111) | 1995 – 2000 | Kupe | Benzin | Mexaniki (MT) | 1 |
 | Starlet | II (P60) | 1978 – 1984 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 2 |
 | Starlet | III (P70) | 1985 – 1989 | Hetçbek, 3 qapı, Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 2 |
@@ -644,8 +654,10 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Voltz | I | 2002 – 2004 | Hetçbek, 5 qapı | Benzin | Avtomat (AT) | 1 |
 | Voxy | I (R60) | 2001 – 2007 | Kompakt-Van | Benzin | Avtomat (AT) | 1 |
 | Voxy | II (R70/XU40) | 2007 – 2010 | Minivan | Benzin | Avtomat (Variator) | 1 |
-| Voxy | II Restaylinq (R70/U40) | 2010 – 2013 | Minivan | Benzin | Avtomat (Variator) | 1 |
+| Voxy | II Restaylinq (R70/XU40) | 2010 – 2013 | Minivan | Benzin | Avtomat (Variator) | 1 |
 | Voxy | III (R80) | 2014 – 2017 | Minivan | Benzin, Hibrid | Avtomat (Variator) | 2 |
+| Voxy | III Restaylinq (R80) | 2017 – 2021 | Minivan | Benzin | Avtomat (Variator) | 1 |
+| Voxy | IV | 2022 – i.z. | Minivan | Benzin | Avtomat (Variator) | 1 |
 | Wigo | I | 2014 – 2017 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Wigo | I Restaylinq | 2017 – 2020 | Hetçbek, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Wigo | I Restaylinq 2 | 2020 – i.z. | Hetçbek, 5 qapı | Benzin | Avtomat (AT) | 1 |

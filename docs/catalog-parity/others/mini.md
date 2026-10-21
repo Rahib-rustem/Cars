@@ -1,12 +1,14 @@
 # Mini (make id 31) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-21 05:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 19 model · **uyğun:** 15 · **açıq problem:** 0
+**Yoxlanılıb:** 19 model · **uyğun:** 18 · **açıq problem:** 1
 
 ## Açıq problemlər
 
-Yoxdur.
+### Countryman Cooper S (2020–2024) — `31:8669` — mismatch, ilk dəfə 2026-10-20, son yoxlama 2026-10-20
+- illər mənbədə var, bizdə yox: 2010–2019 (elan formu)
+
 
 ## Həll olunanlar (son 50)
 

@@ -1,6 +1,6 @@
 # Porsche (make id 32) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 13:18 UTC_
+_Avtomatik: 2026-10-21 05:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -93,6 +93,7 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Panamera | I Restaylinq (970) | 2013 – 2016 | Liftbek | Benzin | Mexaniki (MT) | 1 |
 | Panamera | II Restaylinq (971) | 2020 – 2023 | Liftbek, Universal, 5 qapı | Benzin | Avtomat (Robot) | 2 |
 | Panamera | III (972) | 2023 – i.z. | Liftbek | Benzin | Avtomat (Robot) | 1 |
+| Panamera 4 Executive | II (971) | 2016 – 2020 | Liftbek | Benzin | Avtomat (Robot) | 1 |
 | Panamera 4 Executive | II Restaylinq (971) | 2020 – 2023 | Liftbek | Benzin | Avtomat (Robot) | 1 |
 | Panamera 4S | II (971) | 2016 – 2020 | Liftbek | Benzin | Avtomat (Robot) | 1 |
 | Panamera Turbo Sport Turismo | II (971) | 2016 – 2020 | Universal, 5 qapı | Benzin | Avtomat (Robot) | 1 |

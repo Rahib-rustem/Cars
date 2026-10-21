@@ -417,6 +417,20 @@ def api_issues(api_base: str, make_id: str, model_id: str, fresh: dict[str, Any]
     return issues
 
 
+_STAMP_RE = re.compile(r"\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2})?(?:\+00:00)?(?: UTC|Z)?")
+
+
+def write_if_changed(path: Path, text: str) -> bool:
+    """Write generated notes only when something besides the generation timestamp changed —
+    every round used to rewrite ~700 per-make files whose only diff was "son yeniləmə" (2026-10-21)."""
+    if path.exists():
+        old = path.read_text(encoding="utf-8")
+        if _STAMP_RE.sub("", old) == _STAMP_RE.sub("", text):
+            return False
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
 def make_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -468,7 +482,7 @@ def write_make_notes(make_id: str, make_name: str, state: dict[str, Any], popula
         lines.append(f"- {str(r['resolvedAt'])[:10]} — {r.get('modelName')} (`{r['key']}`): {len(r.get('previousIssues') or [])} problem bağlandı")
     path = notes_path(make_id, make_name, popular_ids)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_if_changed(path, "\n".join(lines) + "\n")
     return path
 
 
@@ -493,7 +507,7 @@ def write_make_facts(make_id: str, make_name: str, popular_ids: set[str]) -> Non
     base = notes_path(make_id, make_name, popular_ids)
     path = base.with_name("FACTS.md") if make_id in popular_ids else base.with_name(f"{make_slug(make_name)}.facts.md")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_if_changed(path, "\n".join(lines) + "\n")
 
 
 def api_reachable(api_base: str | None) -> bool:
@@ -610,7 +624,7 @@ def main() -> int:
         if (k in group_member_keys and v.get("status") == "mismatch"
                 and any("mənbədə bu model üçün nəsil yoxdur" in i for i in v.get("issues") or [])):
             v["status"] = "unverified"
-            v["issues"] = ["qrup üzvü: mənbə bu modeli ayrıca səhifədə göstərmir (nəsilləri qrup/marka səhifəsində) — bu yoxlama ilə təsdiq/inkar edilə bilmir, problem SAYILMIR"]
+            v["issues"] = ["mənbənin kataloq səhifəsi bu model üçün boşdur (datası mənbənin elan formasından gəlib) — bu səhifə ilə yoxlanmır; elan forması ilə: verify-unpaged-models-formdata.py"]
     make_names = {m["id"]: m["name"] for m in catalog["makes"]}
 
     def write_notes() -> None:
@@ -758,8 +772,13 @@ def main() -> int:
             # and lists no generations for this model. Removing anything on that basis still
             # needs a second confirmation on another day.
             ours = len(stored.get("generations") or [])
-            if key in group_member_keys:
-                record(key, {**base, "status": "unverified", "years": years, "issues": ["qrup üzvü: mənbə bu modeli ayrıca səhifədə göstərmir (nəsilləri qrup/marka səhifəsində) — bu yoxlama ilə təsdiq/inkar edilə bilmir, problem SAYILMIR"]},
+            prev = entries.get(key) or {}
+            if prev.get("depth") == "formdata-years":
+                # Checked through the posting form instead (the only place the source has it);
+                # an empty catalog page says nothing new about it — keep that result.
+                print(f"  catalog page empty — keeping the posting-form result ({prev.get('status')})", flush=True)
+            elif key in group_member_keys:
+                record(key, {**base, "status": "unverified", "years": years, "issues": ["mənbənin kataloq səhifəsi bu model üçün boşdur (datası mənbənin elan formasından gəlib) — bu səhifə ilə yoxlanmır; elan forması ilə: verify-unpaged-models-formdata.py"]},
                        [f"- UNVERIFIED  {make_name} {model_name} ({years}) — group member, source has no own page"])
             elif ours:
                 record(key, {**base, "status": "mismatch", "years": years,

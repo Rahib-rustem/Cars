@@ -1,8 +1,8 @@
 # Mitsubishi (make id 6) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-21 05:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 93 model · **uyğun:** 89 · **açıq problem:** 3
+**Yoxlanılıb:** 93 model · **uyğun:** 90 · **açıq problem:** 3
 
 ## Açıq problemlər
 

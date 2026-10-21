@@ -1,8 +1,8 @@
 # LADA (VAZ) (make id 5) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-21 05:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 54 model · **uyğun:** 45 · **açıq problem:** 4
+**Yoxlanılıb:** 54 model · **uyğun:** 50 · **açıq problem:** 4
 
 ## Açıq problemlər
 

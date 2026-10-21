@@ -1,6 +1,6 @@
 # Mini (make id 31) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 13:18 UTC_
+_Avtomatik: 2026-10-21 05:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -44,6 +44,9 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | Countryman | II (F60) | 2016 – 2020 | Offroader / SUV, 5 qapı | Benzin, Dizel, Hibrid | Avtomat (AT), Avtomat (Robot), Mexaniki (MT) | 5 |
 | Countryman | II Restaylinq (F60) | 2020 – 2024 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Avtomat (Robot), Mexaniki (MT) | 4 |
 | Countryman C | III | 2023 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
+| Countryman Cooper S | I | 2010 – 2016 | Offroader / SUV, 5 qapı | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 4 |
+| Countryman Cooper S | II | 2016 – 2020 | Offroader / SUV, 5 qapı | Benzin | Avtomat (AT) | 2 |
+| Countryman Cooper S | II Restaylinq | 2020 – 2024 | Offroader / SUV, 5 qapı | Benzin, Dizel, Hibrid | Avtomat (AT), Avtomat (Robot), Mexaniki (MT) | 8 |
 | Countryman Cooper S | II Restaylinq (F60) | 2020 – 2024 | Offroader / SUV, 5 qapı | Benzin | Mexaniki (MT) | 1 |
 | Countryman S | III | 2024 – i.z. | Offroader / SUV, 5 qapı | Benzin | Avtomat (Robot) | 1 |
 | Coupe | I | 2011 – 2015 | Kupe | Benzin | Mexaniki (MT) | 1 |

@@ -1,8 +1,8 @@
 # K1 — JSON → DB sinxron planı
 
-_Quru yoxlama, DB-yə heç nə yazılmayıb — 2026-10-20 17:25, `scripts/resync-catalog-db.py`._
+_Quru yoxlama, DB-yə heç nə yazılmayıb — 2026-10-20 21:58, `scripts/resync-catalog-db.py`._
 
-**Əlavə:** 0 model, 0 nəsil, 0 modifikasiya · **Düzəliş:** 0 model, 0 nəsil, 0 modifikasiya · **Toxunulmadı:** adminkada dəyişdirilmiş 0, K2 50, JSON-da təkrar mod 6, həll olunmayan istinad 1 · **Yalnız DB-də (silinmir):** 11 nəsil, 64 modifikasiya
+**Əlavə:** 0 model, 0 nəsil, 0 modifikasiya · **Düzəliş:** 0 model, 0 nəsil, 0 modifikasiya · **Toxunulmadı:** adminkada dəyişdirilmiş 0, K2 53, JSON-da təkrar mod 6, həll olunmayan istinad 1 · **Yalnız DB-də (silinmir):** 11 nəsil, 64 modifikasiya
 
 ➕ əlavə · ✏️ düzəliş · ✋ adminkada əl ilə dəyişdirilib, toxunulmur · 🔁 təkrar id · ⏸ yalnız DB-də, silinmir · ⚠️ keçildi
 
@@ -122,6 +122,14 @@ _Quru yoxlama, DB-yə heç nə yazılmayıb — 2026-10-20 17:25, `scripts/resyn
 
 🔁 Quattroporte: nəsil id 32 iki dəfə — 'I (AM107) (1963 – 1966)' saxlanır, 'I (AM121) (1971 – 1974)' DB-yə sığmır (K2)
 
+## Mercedes
+
+🔁 S 300: nəsil id 234 iki dəfə — 'V Restaylinq (2009 – 2013)' saxlanır, 'V Restaylinq (W221) (2009 – 2013)' DB-yə sığmır (K2)
+
+## Mini
+
+🔁 Countryman Cooper S: nəsil id 46 iki dəfə — 'II Restaylinq (2020 – 2024)' saxlanır, 'II Restaylinq (F60) (2020 – 2024)' DB-yə sığmır (K2)
+
 ## Mitsubishi
 
 🔁 Colt: nəsil id 20 iki dəfə — 'VI (Z20) (2002 – 2009)' saxlanır, 'VI (Z30) (2002 – 2004)' DB-yə sığmır (K2)
@@ -153,6 +161,7 @@ _Quru yoxlama, DB-yə heç nə yazılmayıb — 2026-10-20 17:25, `scripts/resyn
 ## Toyota
 
 🔁 Camry: nəsil id 18 iki dəfə — 'IV (V40) (1994 – 1998)' saxlanır, 'IV (XV20) (1996 – 2002)' DB-yə sığmır (K2)
+🔁 Prius Alpha: nəsil id 44 iki dəfə — 'I Restaylinq (2014 – 2021)' saxlanır, 'I Restaylinq (ZVW40/41) (2014 – 2021)' DB-yə sığmır (K2)
 
 ## Triumph
 

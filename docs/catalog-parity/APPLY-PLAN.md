@@ -1,8 +1,8 @@
 # Kataloq düzəliş planı — mənbənin öz cavabından
 
-_Quru yoxlama (heç nə yazılmayıb) — 2026-10-20 17:24, `scripts/apply-verified-snapshots.py`._
+_Quru yoxlama (heç nə yazılmayıb) — 2026-10-20 21:57, `scripts/apply-verified-snapshots.py`._
 
-**43 model · 0 dəyişiklik (✏️) · 52 2-ci təsdiq gözləyir (⏸)** · snapshot-u olmayan mismatch: 0
+**52 model · 21 dəyişiklik (✏️) · 52 2-ci təsdiq gözləyir (⏸)** · snapshot-u olmayan mismatch: 0
 
 ✏️ = mənbənin dəyəri götürülür. ⏸ = yalnız bizdə var, silinmir — başqa gün ikinci yoxlamadan sonra.
 
@@ -10,6 +10,12 @@ _Quru yoxlama (heç nə yazılmayıb) — 2026-10-20 17:24, `scripts/apply-verif
 
 ### BMW 318 (`3:28`, mənbə 2026-10-20T12:30)
 - ⏸ VII Restaylinq (G2x): ban yalnız bizdə — Sedan — silmək üçün 2-ci təsdiq
+
+### BMW 430 (`3:2964`, mənbə 2026-10-20T17:43)
+- ✏️ nəsil əlavə: I Restaylinq (F32/F33/F36) (2017 – 2020), 3 ban, 19 modifikasiya
+- ✏️ nəsil əlavə: I (F32/F33/F36) (2013 – 2017), 3 ban, 15 modifikasiya
+- ✏️ II (G22/G23/G26): ban əlavə — Kupe (1 modifikasiya)
+- ✏️ II (G22/G23/G26): ban əlavə — Kabriolet (1 modifikasiya)
 
 ### BMW X5 M (`3:903`, mənbə 2026-10-20T12:32)
 - ⏸ nəsil yalnız bizdə: III Restaylinq (F95/G06) (2023 – i.z.) — silmək üçün 2-ci təsdiq
@@ -80,8 +86,29 @@ _Quru yoxlama (heç nə yazılmayıb) — 2026-10-20 17:24, `scripts/apply-verif
 ### Mercedes C 63 AMG 4MATIC (`4:5432`, mənbə 2026-10-20T12:19)
 - ⏸ V (W206): ban yalnız bizdə — Sedan — silmək üçün 2-ci təsdiq
 
+### Mercedes GLS 400 4MATIC (`4:5581`, mənbə 2026-10-20T17:53)
+- ✏️ nəsil əlavə: II (X167) (2019 – 2023), 1 ban, 1 modifikasiya
+
+### Mercedes S 300 (`4:198`, mənbə 2026-10-20T17:46)
+- ✏️ nəsil əlavə: V Restaylinq (2009 – 2013), 1 ban, 1 modifikasiya
+- ✏️ nəsil əlavə: III Restaylinq (W140) (1994 – 1999), 1 ban, 1 modifikasiya
+
 ### Mercedes S 320 (`4:199`, mənbə 2026-10-20T12:19)
 - ⏸ nəsil yalnız bizdə: V Restaylinq (W221) (2009 – 2013) — silmək üçün 2-ci təsdiq
+
+### Mercedes V 200 (`4:3187`, mənbə 2026-10-20T17:51)
+- ✏️ nəsil əlavə: III Restaylinq (W447) (2019 – 2023), 1 ban, 1 modifikasiya
+- ✏️ nəsil əlavə: III (W447) (2014 – 2020), 1 ban, 3 modifikasiya
+
+### Mercedes Vito 121 (`4:5630`, mənbə 2026-10-20T17:55)
+- ✏️ nəsil əlavə: III Restaylinq (W447) (2019 – 2023), 1 ban, 1 modifikasiya
+
+## Mini
+
+### Mini Countryman Cooper S (`31:8669`, mənbə 2026-10-20T17:21)
+- ✏️ nəsil əlavə: II Restaylinq (2020 – 2024), 1 ban, 8 modifikasiya
+- ✏️ nəsil əlavə: II (2016 – 2020), 1 ban, 2 modifikasiya
+- ✏️ nəsil əlavə: I (2010 – 2016), 1 ban, 4 modifikasiya
 
 ## Mitsubishi
 
@@ -109,6 +136,11 @@ _Quru yoxlama (heç nə yazılmayıb) — 2026-10-20 17:24, `scripts/apply-verif
 
 ### Peugeot 3008 (`16:1394`, mənbə 2026-10-20T12:58)
 - ⏸ nəsil yalnız bizdə: II Restaylinq (2020 – 2024) — silmək üçün 2-ci təsdiq
+
+## Porsche
+
+### Porsche Panamera 4 Executive (`32:3238`, mənbə 2026-10-20T17:24)
+- ✏️ nəsil əlavə: II (971) (2016 – 2020), 1 ban, 1 modifikasiya
 
 ## Renault
 
@@ -147,6 +179,17 @@ _Quru yoxlama (heç nə yazılmayıb) — 2026-10-20 17:24, `scripts/apply-verif
 ### Toyota Noah (`23:2113`, mənbə 2026-10-20T12:25)
 - ⏸ nəsil yalnız bizdə: III Restaylinq (R80) (2017 – 2021) — silmək üçün 2-ci təsdiq
 - ⏸ nəsil yalnız bizdə: IV (2022 – i.z.) — silmək üçün 2-ci təsdiq
+
+### Toyota Premio (`23:5111`, mənbə 2026-10-20T17:10)
+- ✏️ nəsil əlavə: II Restaylinq (T26) (2010 – 2016), 1 ban, 5 modifikasiya
+- ✏️ nəsil əlavə: II (T26) (2007 – 2010), 1 ban, 6 modifikasiya
+- ✏️ II Restaylinq 2 (T26): modifikasiya əlavə — Sedan/Benzin/1800cc/143hp/Avtomat (Variator) (id 50051)
+- ✏️ II Restaylinq 2 (T26): modifikasiya əlavə — Sedan/Benzin/2000cc/152hp/Avtomat (Variator) (id 50052)
+- ✏️ II Restaylinq 2 (T26): modifikasiya əlavə — Sedan/Benzin/1800cc/131hp/Avtomat (Variator) (id 50050)
+
+### Toyota Prius Alpha (`23:6183`, mənbə 2026-10-20T17:13)
+- ✏️ nəsil əlavə: I Restaylinq (2014 – 2021), 1 ban, 1 modifikasiya
+- ✏️ nəsil əlavə: I (2011 – 2014), 1 ban, 1 modifikasiya
 
 ### Toyota Sprinter Trueno (`23:6204`, mənbə 2026-10-20T12:27)
 - ⏸ nəsil yalnız bizdə: IV (AE85/AE86) (1983 – 1987) — silmək üçün 2-ci təsdiq

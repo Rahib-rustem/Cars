@@ -1,14 +1,17 @@
 # Kia (make id 8) — mənbə ilə uyğunluq qeydləri
 
-_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-20 13:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
+_Avtomatik yaradılır: `scripts/verify-catalog-vs-external.py`, son yeniləmə 2026-10-21 05:18 UTC. Əl ilə redaktə etməyin — agentin öz şərhləri üçün `AGENT-LOG.md` istifadə edin._
 
-**Yoxlanılıb:** 74 model · **uyğun:** 66 · **açıq problem:** 4
+**Yoxlanılıb:** 74 model · **uyğun:** 69 · **açıq problem:** 5
 
 ## Açıq problemlər
 
 ### Sportage (1993–2024+) — `8:121` — mismatch, ilk dəfə 2026-10-19, son yoxlama 2026-10-20
 - EYNİ NƏSİL ID 17 canlıda 2 nəsildə: III (SL) (2010 – 2014); III (CD/China Market) (2018 – 2021) — DB yalnız birini saxlayır
 - EYNİ NƏSİL ID 17 bizdə 2 nəsildə: III (SL) (2010 – 2014); III (CD/China Market) (2018 – 2021) — DB yalnız birini saxlayır
+
+### EV5 (2024–2026) — `8:5124` — mismatch, ilk dəfə 2026-10-19, son yoxlama 2026-10-20
+- illər mənbədə var, bizdə yox: 2023 (elan formu)
 
 ### Forte (2008–2022+) — `8:5813` — mismatch, ilk dəfə 2026-10-19, son yoxlama 2026-10-20
 - EYNİ NƏSİL ID 32 canlıda 2 nəsildə: I (2008 – 2013); I (China Market) (2017 – 2022) — DB yalnız birini saxlayır

@@ -4872,6 +4872,46 @@
       "modelName": "Panamera 4 Executive",
       "generations": [
         {
+          "id": "45",
+          "name": "II (971)",
+          "yearsLabel": "2016 – 2020",
+          "photoUrl": "catalog/photos/465b55cf66d52e23a4bf.jpg",
+          "thumbnailUrl": "catalog/photos/465b55cf66d52e23a4bf.jpg",
+          "categories": [
+            {
+              "id": "28",
+              "name": "Liftbek",
+              "modifications": [
+                {
+                  "id": "2250",
+                  "optionName": "3.0 l / 330 a.g.",
+                  "modelId": "3238",
+                  "modelName": "Panamera 4 Executive",
+                  "generationId": "45",
+                  "generationName": "II (971)",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/465b55cf66d52e23a4bf.jpg",
+                  "thumbnailUrl": "catalog/photos/465b55cf66d52e23a4bf.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 330
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2016,
+          "yearTo": 2020
+        },
+        {
           "id": "46",
           "name": "II Restaylinq (971)",
           "yearsLabel": "2020 – 2023",

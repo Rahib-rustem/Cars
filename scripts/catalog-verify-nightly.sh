@@ -37,6 +37,9 @@ fi
   --workers 1 \
   --recheck-after-days "${CATALOG_VERIFY_RECHECK_DAYS:-3}"
 echo "=== $(date) quick done (exit $?) ==="
+# 1b) Models the catalog page shows nothing for: years via the source's ad-posting form.
+/usr/bin/python3 scripts/verify-unpaged-models-formdata.py --recheck-after-days "${CATALOG_VERIFY_RECHECK_DAYS:-3}"
+echo "=== $(date) posting-form years done (exit $?) ==="
 # 2) Deep: engine/transmission level, ~100–150 requests per model — popular makes and models the
 #    quick pass flagged, each again after 30 days. Runs whenever no quick check is due.
 /usr/bin/python3 scripts/verify-catalog-vs-external.py --depth deep \

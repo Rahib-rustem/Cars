@@ -95,33 +95,54 @@ def build_query(q: dict[str, Any]) -> str:
     return urllib.parse.urlencode(parts)
 
 
+def _shared_throttle():
+    """The autocatalog fetcher owns the one cross-process request budget + block breaker; every
+    request to the source must go through it (this endpoint used to call urlopen directly and
+    retry 403s, outside the throttle)."""
+    import importlib.util
+    from pathlib import Path
+    global _FETCHER
+    try:
+        return _FETCHER
+    except NameError:
+        spec = importlib.util.spec_from_file_location(
+            "fetch_external_autocatalog", Path(__file__).resolve().parent / "fetch-external-autocatalog.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _FETCHER = mod
+        return mod
+
+
 def fetch_form_data(
     q: dict[str, Any],
     *,
     catalog_item_id: str | int | None = None,
-    max_retries: int = 4,
+    max_retries: int = 3,
 ) -> dict[str, Any]:
     qs = build_query(q)
     if catalog_item_id is not None:
         qs += f"&catalog_item_id={catalog_item_id}"
     url = f"{BASE_URL}?{qs}"
+    throttle = _shared_throttle()
 
     last_error: Exception | None = None
     for attempt in range(1, max_retries + 1):
         req = urllib.request.Request(url, headers=REQUEST_HEADERS)
+        throttle.wait_for_source_slot()   # raises SourceBlockedError during a cool-down
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+            with urllib.request.urlopen(req, timeout=throttle.REQUEST_IDLE_TIMEOUT_S) as resp:
+                body = throttle.read_with_deadline(resp, throttle.REQUEST_TOTAL_DEADLINE_S)
+            throttle.report_source_ok()
+            return json.loads(body.decode("utf-8"))
         except urllib.error.HTTPError as exc:
             last_error = exc
-            if exc.code in {403, 429, 503} and attempt < max_retries:
-                time.sleep(attempt * 2.0)
-                continue
+            if exc.code in throttle.BLOCK_STATUSES:
+                throttle.report_source_block(exc.code)   # raises — never retry a refusal
             raise
         except (urllib.error.URLError, TimeoutError, ConnectionResetError, OSError) as exc:
             last_error = exc
             if attempt < max_retries:
-                time.sleep(attempt * 1.5)
+                time.sleep(attempt * 10.0)
                 continue
             raise
     raise last_error or RuntimeError("fetch_form_data failed with no error captured")

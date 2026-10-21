@@ -50,8 +50,12 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
 - Yeni nəsillərin şəkilləri `migrate-catalog-media.py --resume` ilə bizim `catalog/...` açarlarına köçürülür.
 - **Qalan:** bu JSON hələ sayta (DB) çatmayıb — K1.
 
-## Qrup üzvləri — təsdiqsiz, saxlanılır (2026-10-20)
-- 426 qrup üzvü mənbədə model səhifəsi ilə yoxlana bilmir; onlardan 105-nin datası son commit-dən fərqlidir və K1 ilə sayta çıxıb. İstifadəçi qərarı: **saxlanılır** (köhnə data da yoxlanmamışdı; qaytarmaq düzgün importu da itirə bilərdi). Siyahı: [UNVERIFIED-GROUP-MEMBERS.md](UNVERIFIED-GROUP-MEMBERS.md). Növbəti iş: qrup üzvləri üçün yoxlama yolu.
+## Kataloq səhifəsi boş olan modellər — elan forması ilə yoxlanır (2026-10-20)
+- **Düzəliş:** əvvəl bunları "qrup üzvləri" adlandırdıq — səhv idi (kataloqda demək olar bütün modellər qrupdadır; 320, 316 kimi qrup üzvləri normal yoxlanır). Əsl səbəb: mənbənin ictimai kataloq səhifəsi bu 426 model üçün boşdur; datası mənbənin **elan yerləşdirmə formasından** (`fetch-external-posting-catalog.py`, satıcıların istifadə etdiyi API) gəlib.
+- Həmin skript əvvəl ortaq tempdən kənar idi və 403-də təkrar cəhd edirdi → indi `fetch_form_data` ortaq budcə + blok qoruyucusundan keçir.
+- **`scripts/verify-unpaged-models-formdata.py`:** model başına 1 sorğu ilə illər müqayisəsi. Nəticə: 415 eyni (`ok`, qeyd: "nəsil/modifikasiya hələ yoxlanmayıb"), 10 fərqli, 1 (Seres SF5) heç yerdə data yoxdur. Avtomatik dövrəyə qoşulub (3 gündən bir).
+- `--crawl-missing`: fərqli 10 model üçün yalnız çatışmayan illər formadan tam çəkildi → `apply-verified-snapshots.py` **yalnız əlavə** rejimində (`partial`: bizdəkini dəyişmir, adlandırmır, "yalnız bizdə" yazmır — formada cc "2.0 L"-dən oxunur, dəqiq rəqəmi poza bilərdi) → 21 əlavə (BMW 430 F32 + Restaylinq, Premio T26, Prius Alpha, Countryman, Panamera 4 Executive, S 300, V 200, GLS 400, Vito 121, EV5) → K1 91 əmr.
+- Bu siyahının köhnə adı/faylı: [UNVERIFIED-GROUP-MEMBERS.md](UNVERIFIED-GROUP-MEMBERS.md) (105 model, istifadəçi qərarı A — saxlanılır); onların illəri indi formadan təsdiqlənib.
 
 ## Deploy qeydi
 - Kataloq JSON-u `catalog/photos|thumbs|icons/...` açarlarına istinad edir; fayllar `backend/data/uploads/catalog`-dadır (git-də deyil, ~206 MB). Prod-a data deploy olunmazdan əvvəl `scripts/upload-catalog-media-s3.py` ilə yüklənməlidir, yoxsa yeni nəsillərin şəkli görünməz.

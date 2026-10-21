@@ -1,6 +1,6 @@
 # BMW (make id 3) — bizdəki kataloq
 
-_Avtomatik: 2026-10-20 13:18 UTC_
+_Avtomatik: 2026-10-21 05:18 UTC_
 
 | Model | Nəsil | İllər | Kuzov | Yanacaq | Sürətlər qutusu | Modifikasiya |
 |---|---|---|---|---|---|---|
@@ -78,7 +78,9 @@ _Avtomatik: 2026-10-20 13:18 UTC_
 | 420 | I Restaylinq (F32/F33/F36/I12) | 2017 – 2020 | Kabriolet, Kupe, Liftbek | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 7 |
 | 420 | II (G22/G23/G26) | 2020 – 2024 | Kabriolet, Kupe, Liftbek | Benzin, Dizel | Avtomat (AT) | 5 |
 | 420 | II Restaylinq (G42/G82/G83/G22, G23) | 2024 – i.z. | Liftbek | Benzin, Dizel | Avtomat (AT), Avtomat (Robot) | 2 |
-| 430 | II (G22/G23/G26) | 2020 – 2024 | Liftbek | Benzin | Avtomat (AT) | 1 |
+| 430 | I (F32/F33/F36) | 2013 – 2017 | Kabriolet, Kupe, Liftbek | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 15 |
+| 430 | I Restaylinq (F32/F33/F36) | 2017 – 2020 | Kabriolet, Kupe, Liftbek | Benzin, Dizel | Avtomat (AT), Mexaniki (MT) | 19 |
+| 430 | II (G22/G23/G26) | 2020 – 2024 | Kabriolet, Kupe, Liftbek | Benzin | Avtomat (AT) | 3 |
 | 430Xi | II | 2020 – 2024 | Kupe, Liftbek | Benzin | Avtomat (AT) | 2 |
 | 501 | I | 1952 – 1958 | Sedan | Benzin | Mexaniki (MT) | 1 |
 | 502 | I | 1954 – 1961 | Sedan | Benzin | Mexaniki (MT) | 1 |
