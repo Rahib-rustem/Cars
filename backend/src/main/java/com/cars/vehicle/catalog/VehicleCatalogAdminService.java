@@ -43,6 +43,21 @@ public class VehicleCatalogAdminService {
     private final VehicleCatalogService vehicleCatalogService;
     private final VehicleCatalogChangeRelay vehicleCatalogChangeRelay;
     private final ObjectMapper objectMapper;
+    private final VehicleCatalogDeletionRepository deletionRepository;
+
+    /**
+     * A row created here has no source id; it gets "a<dbId>" so the JSON export
+     * (scripts/export-admin-catalog-edits.py) and the API id agree from the first moment —
+     * the prefix can never clash with the source's numeric ids.
+     */
+    static final String ADMIN_ID_PREFIX = "a";
+
+    private void logDeletion(VehicleCatalogDeletion.Entity entity, String legacyId, String makeLegacyId,
+                             String modelLegacyId, String optionType, String name, String yearsLabel) {
+        deletionRepository.save(VehicleCatalogDeletion.builder()
+                .entity(entity).legacySourceId(legacyId).makeLegacyId(makeLegacyId).modelLegacyId(modelLegacyId)
+                .optionType(optionType).name(name).yearsLabel(yearsLabel).build());
+    }
 
     /** Out-of-band cache reload — see VehicleCatalogAdminController#refreshCache. */
     public void refreshCache() {
@@ -75,6 +90,10 @@ public class VehicleCatalogAdminService {
         VehicleMake make = new VehicleMake();
         applyMake(make, request);
         VehicleMake saved = makeRepository.save(make);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = makeRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleMakeAdminResponse.from(saved, mediaUrl());
     }
@@ -83,12 +102,17 @@ public class VehicleCatalogAdminService {
         VehicleMake make = getMakeOrThrow(id);
         applyMake(make, request);
         VehicleMake saved = makeRepository.save(make);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = makeRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleMakeAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteMake(Long id) {
         VehicleMake make = getMakeOrThrow(id);
+        logDeletion(VehicleCatalogDeletion.Entity.MAKE, make.getLegacySourceId(), make.getLegacySourceId(), null, null, make.getName(), null);
         makeRepository.delete(make);
         vehicleCatalogChangeRelay.publish();
     }
@@ -119,6 +143,10 @@ public class VehicleCatalogAdminService {
         VehicleModelGroup group = new VehicleModelGroup();
         applyModelGroup(group, request);
         VehicleModelGroup saved = modelGroupRepository.save(group);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = modelGroupRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleModelGroupAdminResponse.from(saved);
     }
@@ -127,12 +155,17 @@ public class VehicleCatalogAdminService {
         VehicleModelGroup group = getModelGroupOrThrow(id);
         applyModelGroup(group, request);
         VehicleModelGroup saved = modelGroupRepository.save(group);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = modelGroupRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleModelGroupAdminResponse.from(saved);
     }
 
     public void deleteModelGroup(Long id) {
         VehicleModelGroup group = getModelGroupOrThrow(id);
+        logDeletion(VehicleCatalogDeletion.Entity.MODEL_GROUP, group.getLegacySourceId(), group.getMake() != null ? group.getMake().getLegacySourceId() : null, null, null, group.getName(), null);
         modelGroupRepository.delete(group);
         vehicleCatalogChangeRelay.publish();
     }
@@ -167,6 +200,10 @@ public class VehicleCatalogAdminService {
         VehicleModel model = new VehicleModel();
         applyModel(model, request);
         VehicleModel saved = modelRepository.save(model);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = modelRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleModelAdminResponse.from(saved);
     }
@@ -175,12 +212,17 @@ public class VehicleCatalogAdminService {
         VehicleModel model = getModelOrThrow(id);
         applyModel(model, request);
         VehicleModel saved = modelRepository.save(model);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = modelRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleModelAdminResponse.from(saved);
     }
 
     public void deleteModel(Long id) {
         VehicleModel model = getModelOrThrow(id);
+        logDeletion(VehicleCatalogDeletion.Entity.MODEL, model.getLegacySourceId(), model.getMake().getLegacySourceId(), model.getLegacySourceId(), null, model.getName(), null);
         modelRepository.delete(model);
         vehicleCatalogChangeRelay.publish();
     }
@@ -214,6 +256,10 @@ public class VehicleCatalogAdminService {
         VehicleGeneration generation = new VehicleGeneration();
         applyGeneration(generation, request);
         VehicleGeneration saved = generationRepository.save(generation);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = generationRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleGenerationAdminResponse.from(saved, mediaUrl());
     }
@@ -222,12 +268,17 @@ public class VehicleCatalogAdminService {
         VehicleGeneration generation = getGenerationOrThrow(id);
         applyGeneration(generation, request);
         VehicleGeneration saved = generationRepository.save(generation);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = generationRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleGenerationAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteGeneration(Long id) {
         VehicleGeneration generation = getGenerationOrThrow(id);
+        logDeletion(VehicleCatalogDeletion.Entity.GENERATION, generation.getLegacySourceId(), generation.getModel().getMake().getLegacySourceId(), generation.getModel().getLegacySourceId(), null, generation.getName(), generation.getYearsLabel());
         generationRepository.delete(generation);
         vehicleCatalogChangeRelay.publish();
     }
@@ -262,6 +313,10 @@ public class VehicleCatalogAdminService {
         VehicleCategory category = new VehicleCategory();
         applyCategory(category, request);
         VehicleCategory saved = categoryRepository.save(category);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = categoryRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleCategoryAdminResponse.from(saved, mediaUrl());
     }
@@ -270,12 +325,17 @@ public class VehicleCatalogAdminService {
         VehicleCategory category = getCategoryOrThrow(id);
         applyCategory(category, request);
         VehicleCategory saved = categoryRepository.save(category);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = categoryRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleCategoryAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteCategory(Long id) {
         VehicleCategory category = getCategoryOrThrow(id);
+        logDeletion(VehicleCatalogDeletion.Entity.CATEGORY, category.getLegacySourceId(), null, null, null, category.getName(), null);
         categoryRepository.delete(category);
         vehicleCatalogChangeRelay.publish();
     }
@@ -307,6 +367,10 @@ public class VehicleCatalogAdminService {
         VehicleReferenceOption option = new VehicleReferenceOption();
         applyReferenceOption(option, request);
         VehicleReferenceOption saved = referenceOptionRepository.save(option);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = referenceOptionRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleReferenceOptionAdminResponse.from(saved, objectMapper);
     }
@@ -315,12 +379,17 @@ public class VehicleCatalogAdminService {
         VehicleReferenceOption option = getReferenceOptionOrThrow(id);
         applyReferenceOption(option, request);
         VehicleReferenceOption saved = referenceOptionRepository.save(option);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = referenceOptionRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleReferenceOptionAdminResponse.from(saved, objectMapper);
     }
 
     public void deleteReferenceOption(Long id) {
         VehicleReferenceOption option = getReferenceOptionOrThrow(id);
+        logDeletion(VehicleCatalogDeletion.Entity.REFERENCE_OPTION, option.getLegacySourceId(), null, null, option.getOptionType() != null ? option.getOptionType().name() : null, option.getName(), null);
         referenceOptionRepository.delete(option);
         vehicleCatalogChangeRelay.publish();
     }
@@ -365,6 +434,10 @@ public class VehicleCatalogAdminService {
         VehicleModification mod = new VehicleModification();
         applyModification(mod, request);
         VehicleModification saved = modificationRepository.save(mod);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = modificationRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleModificationAdminResponse.from(saved, mediaUrl());
     }
@@ -373,12 +446,17 @@ public class VehicleCatalogAdminService {
         VehicleModification mod = getModificationOrThrow(id);
         applyModification(mod, request);
         VehicleModification saved = modificationRepository.save(mod);
+        if (saved.getLegacySourceId() == null) {
+            saved.setLegacySourceId(ADMIN_ID_PREFIX + saved.getId());
+            saved = modificationRepository.save(saved);
+        }
         vehicleCatalogChangeRelay.publish();
         return VehicleModificationAdminResponse.from(saved, mediaUrl());
     }
 
     public void deleteModification(Long id) {
         VehicleModification mod = getModificationOrThrow(id);
+        logDeletion(VehicleCatalogDeletion.Entity.MODIFICATION, mod.getLegacySourceId(), mod.getGeneration().getModel().getMake().getLegacySourceId(), mod.getGeneration().getModel().getLegacySourceId(), null, mod.getOptionName(), mod.getGeneration().getYearsLabel());
         modificationRepository.delete(mod);
         vehicleCatalogChangeRelay.publish();
     }

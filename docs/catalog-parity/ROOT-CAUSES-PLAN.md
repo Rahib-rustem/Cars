@@ -61,6 +61,15 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
 - **Əvvəl:** yoxlayıcının avtomatik yazdığı marka qeydləri (`<marka>/NOTES.md`, `FACTS.md`, `others/<marka>.md`, `others/<marka>.facts.md` — ~720 fayl) və quru plan faylları (`APPLY-PLAN.md`, `RESYNC-PLAN.md`) commit olunurdu; hər dövrə yüzlərlə dəyişiklik yaradırdı.
 - **Sonra:** bunlar `.gitignore`-dadır — lokalda yaranmağa davam edir (agentlər oxuyur), git-ə düşmür. Git-də yalnız əl ilə yazılan bilik (`KNOWLEDGE.md`, `others/*.knowledge.md`, `others/INDEX.md`, `AGENT-LOG.md`), bu plan və tətbiq qeydləri (`APPLIED-*`, `RESYNC-APPLIED-*`) qalır.
 
+## Admin düzəlişləri → JSON (2026-10-23)
+- **Əvvəl:** admin paneldə kataloq dəyişikliyi yalnız DB-yə yazılırdı; JSON (versiyalı, tam kataloq) geri qalırdı, sinxronizasiya isə admin-in sildiyini JSON-dan yenidən əlavə edərdi.
+- **Sonra:**
+  - V107: bütün kataloq cədvəllərində `source_synced_at`; `vehicle_catalog_deletions` — admin silmələrinin jurnalı.
+  - Admin servisi yeni yaradılan sətrə `a<dbId>` id verir (mənbənin rəqəmli id-ləri ilə toqquşmur, API id-si ilə JSON id-si eynidir) və hər silməni jurnala yazır.
+  - `scripts/export-admin-catalog-edits.py`: dəyişdirilmiş (`updated_at > source_synced_at`), yaradılmış və silinmiş marka / qrup / model / nəsil / modifikasiya / ban / seçimləri JSON-a yazır (ehtiyat nüsxə ilə), sonra onları "ixrac olunub" işarələyir. Quru rejim default, `--apply` yazır.
+  - `resync-catalog-db.py` ixrac olunmamış silmələri bərpa etmir (🗑).
+  - Test (müvəqqəti DB + data kopyası): 7 admin dəyişikliyi ixrac olundu; ixracdan sonra sinxronizasiya və təkrar ixrac — 0 dəyişiklik.
+
 ## Deploy qeydi
 - Kataloq JSON-u `catalog/photos|thumbs|icons/...` açarlarına istinad edir; fayllar `backend/data/uploads/catalog`-dadır (git-də deyil, ~206 MB). Prod-a data deploy olunmazdan əvvəl `scripts/upload-catalog-media-s3.py` ilə yüklənməlidir, yoxsa yeni nəsillərin şəkli görünməz.
 - Prod DB üçün: V104 (backend deploy) → `scripts/resync-catalog-db.py` (quru) → `--apply` (DB_* env ilə).

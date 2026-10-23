@@ -42,7 +42,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "backend/src/main/resources/data"
+# CATALOG_DATA_DIR / CATALOG_DB_NAME point a test run at a copy instead of the real catalog + DB.
+DATA = Path(os.getenv("CATALOG_DATA_DIR", str(ROOT / "backend/src/main/resources/data")))
 SHARDS = DATA / "vehicle-generations"
 CATALOG = DATA / "vehicle-catalog.json"
 PLAN = ROOT / "docs/catalog-parity/RESYNC-PLAN.md"
@@ -62,7 +63,7 @@ FIELD_AZ = {"name": "ad", "years_label": "illər", "year_from": "ilk il", "year_
 def psql_cmd() -> tuple[list[str], dict[str, str]]:
     env = os.environ.copy()
     if shutil.which("docker") and subprocess.run(["docker", "inspect", "cars-postgres"], capture_output=True).returncode == 0:
-        return ["docker", "exec", "-i", "cars-postgres", "psql", "-U", "postgres", "-d", "carsdb",
+        return ["docker", "exec", "-i", "cars-postgres", "psql", "-U", "postgres", "-d", os.getenv("CATALOG_DB_NAME", "carsdb"),
                 "-v", "ON_ERROR_STOP=1", "-X", "-q"], env
     env["PGPASSWORD"] = os.getenv("DB_PASSWORD", "postgres")
     return ["psql", "-h", os.getenv("DB_HOST", "localhost"), "-p", os.getenv("DB_PORT", "5433"),
@@ -148,6 +149,20 @@ def main() -> int:
         "select id, option_type, legacy_source_id from vehicle_reference_options")}
     gen_db_by_id = {r["id"]: r for r in gens_db_rows}
 
+    # Admin deletions not yet exported to the JSON (V107): the JSON still has those rows, and
+    # re-inserting them would silently undo the admin's delete.
+    pending_deleted: set[tuple[str, ...]] = set()
+    if query("select 1 as x from information_schema.tables where table_name='vehicle_catalog_deletions'"):
+        for d in query("select entity, legacy_source_id, model_legacy_id, name, years_label "
+                       "from vehicle_catalog_deletions where exported_at is null"):
+            if d["entity"] == "MODEL":
+                pending_deleted.add(("MODEL", d["legacy_source_id"]))
+            elif d["entity"] == "GENERATION":
+                pending_deleted.add(("GENERATION", d["model_legacy_id"], d["legacy_source_id"],
+                                     d["name"] or "", d["years_label"] or ""))
+            elif d["entity"] == "MODIFICATION":
+                pending_deleted.add(("MODIFICATION", d["legacy_source_id"]))
+
     def edited(row: dict[str, Any]) -> bool:
         base = row.get("source_synced_at") or row.get("created_at")
         return bool(row.get("updated_at") and base and row["updated_at"][:19] > base[:19])
@@ -182,6 +197,9 @@ def main() -> int:
         for m in shard.get("models") or []:
             mid = str(m["modelId"])
             name = model_names.get(mid) or m.get("modelName")
+            if ("MODEL", mid) in pending_deleted:
+                note(make_name, f"🗑 model {name}: adminkada silinib, ixrac gözləyir — əlavə edilmədi", later)
+                continue
             mrow = models_db.get(mid)
             if mrow is None:
                 sql.append(f"INSERT INTO vehicle_models (legacy_source_id, make_id, name, source_synced_at) "
@@ -250,6 +268,9 @@ def main() -> int:
 
             for g, grow, pub in plan_gens:
                 gid = str(g["id"])
+                if grow is None and ("GENERATION", mid, gid, g.get("name") or "", g.get("yearsLabel") or "") in pending_deleted:
+                    note(make_name, f"🗑 {name} {g.get('name')}: adminkada silinib, ixrac gözləyir — əlavə edilmədi", later)
+                    continue
                 want = {"name": g.get("name"), "years_label": g.get("yearsLabel"), "year_from": g.get("yearFrom"),
                         "year_to": g.get("yearTo"), "photo_url": g.get("photoUrl"), "thumbnail_url": g.get("thumbnailUrl")}
                 if grow is not None:
@@ -289,6 +310,9 @@ def main() -> int:
                     for mod in c.get("modifications") or []:
                         mod_id = str(mod.get("id") or "")
                         if not mod_id:
+                            continue
+                        if ("MODIFICATION", mod_id) in pending_deleted:
+                            seen_mods[mod_id] = "silinib"
                             continue
                         if mod_id in seen_mods:
                             counts["dupmod"] += 1
