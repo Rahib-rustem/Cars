@@ -57,6 +57,10 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
 - `--crawl-missing`: fərqli 10 model üçün yalnız çatışmayan illər formadan tam çəkildi → `apply-verified-snapshots.py` **yalnız əlavə** rejimində (`partial`: bizdəkini dəyişmir, adlandırmır, "yalnız bizdə" yazmır — formada cc "2.0 L"-dən oxunur, dəqiq rəqəmi poza bilərdi) → 21 əlavə (BMW 430 F32 + Restaylinq, Premio T26, Prius Alpha, Countryman, Panamera 4 Executive, S 300, V 200, GLS 400, Vito 121, EV5) → K1 91 əmr.
 - Bu siyahının köhnə adı/faylı: [UNVERIFIED-GROUP-MEMBERS.md](UNVERIFIED-GROUP-MEMBERS.md) (105 model, istifadəçi qərarı A — saxlanılır); onların illəri indi formadan təsdiqlənib.
 
+## Git-də nə saxlanır (2026-10-23)
+- **Əvvəl:** yoxlayıcının avtomatik yazdığı marka qeydləri (`<marka>/NOTES.md`, `FACTS.md`, `others/<marka>.md`, `others/<marka>.facts.md` — ~720 fayl) və quru plan faylları (`APPLY-PLAN.md`, `RESYNC-PLAN.md`) commit olunurdu; hər dövrə yüzlərlə dəyişiklik yaradırdı.
+- **Sonra:** bunlar `.gitignore`-dadır — lokalda yaranmağa davam edir (agentlər oxuyur), git-ə düşmür. Git-də yalnız əl ilə yazılan bilik (`KNOWLEDGE.md`, `others/*.knowledge.md`, `others/INDEX.md`, `AGENT-LOG.md`), bu plan və tətbiq qeydləri (`APPLIED-*`, `RESYNC-APPLIED-*`) qalır.
+
 ## Deploy qeydi
 - Kataloq JSON-u `catalog/photos|thumbs|icons/...` açarlarına istinad edir; fayllar `backend/data/uploads/catalog`-dadır (git-də deyil, ~206 MB). Prod-a data deploy olunmazdan əvvəl `scripts/upload-catalog-media-s3.py` ilə yüklənməlidir, yoxsa yeni nəsillərin şəkli görünməz.
 - Prod DB üçün: V104 (backend deploy) → `scripts/resync-catalog-db.py` (quru) → `--apply` (DB_* env ilə).

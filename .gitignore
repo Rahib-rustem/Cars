@@ -33,3 +33,15 @@ artifacts/mobile-store/
 .DS_Store
 # Nightly catalog checker state/report/logs — machine-local (docs/catalog-parity is the shared view)
 scripts/catalog-verify/
+
+# Catalog checker's generated per-make notes (regenerated every round from scripts/catalog-verify/
+# state.json and the JSON shards — same data, ~700 files of churn). Hand-written knowledge stays.
+docs/catalog-parity/*/NOTES.md
+docs/catalog-parity/*/FACTS.md
+docs/catalog-parity/others/*.md
+!docs/catalog-parity/others/INDEX.md
+!docs/catalog-parity/others/AGENT-LOG.md
+!docs/catalog-parity/others/*.knowledge.md
+# Dry-run plans (rewritten on every run); applied records APPLIED-*/RESYNC-APPLIED-* are kept.
+docs/catalog-parity/APPLY-PLAN.md
+docs/catalog-parity/RESYNC-PLAN.md
