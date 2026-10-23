@@ -11,13 +11,15 @@ export function AccountView() {
 
   useEffect(() => {
     if (isLoading || !user) return;
-    if (user.role === 'DEALER' || user.role === 'ADMIN') {
+    // Only dealers have a dashboard (its guard and API are DEALER-only). Admins used to be sent
+    // there too, and the dashboard guard sent them back here — a redirect loop (2026-10-23).
+    if (user.role === 'DEALER') {
       router.replace('/dashboard/account');
     }
   }, [isLoading, user, router]);
 
   // Auth loading UI is handled by AuthGuard fallback — avoid a second skeleton.
   if (isLoading || !user) return null;
-  if (user.role === 'BUYER') return <BuyerAccountView />;
-  return null;
+  if (user.role === 'DEALER') return null;
+  return <BuyerAccountView />;
 }

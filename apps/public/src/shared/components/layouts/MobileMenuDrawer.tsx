@@ -104,7 +104,7 @@ export function MobileMenuTrigger() {
   }, [open]);
 
   const close = () => setOpen(false);
-  const isDealer = user?.role === 'DEALER' || user?.role === 'ADMIN';
+  const isDealer = user?.role === 'DEALER'; // admins have no salon or /dashboard
   const restoring = !user && isLoading && authHint;
 
   return (

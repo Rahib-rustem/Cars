@@ -295,7 +295,7 @@ export function CreateListingView({ successPath }: CreateListingViewProps) {
 
       const role = authRole ?? user?.role;
       const destination =
-        successPath ?? (role === 'DEALER' || role === 'ADMIN' ? '/dashboard/listings' : '/account');
+        successPath ?? (role === 'DEALER' ? '/dashboard/listings' : '/account');
       // Listing is created as pending; approve/reject arrives later via notifications
       setResultDestination(destination);
       setSubmitResult(created);

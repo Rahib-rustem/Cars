@@ -58,7 +58,7 @@ export function Navbar() {
   const postHref = localizeHref(locale, '/elanlar/yarat');
   const showAccount = !!user || authHint;
   const cabinetHref = user ? accountHref(user.role) : '/account';
-  const isDealer = user?.role === 'DEALER' || user?.role === 'ADMIN';
+  const isDealer = user?.role === 'DEALER'; // admins have no salon or /dashboard
   const companyName = useSalonCompanyName(Boolean(isDealer));
   const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();
   const accountEmail = displayAccountEmail(user?.email);
