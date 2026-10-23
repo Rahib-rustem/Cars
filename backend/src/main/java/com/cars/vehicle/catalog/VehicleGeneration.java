@@ -22,9 +22,19 @@ public class VehicleGeneration {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /** Only unique within {@link #model} — see the composite constraint in V53. */
+    /**
+     * The source's generation id. Not unique even within {@link #model}: the source reuses one id
+     * for two generations (K2), so identity is (model, legacySourceId, name) — see V105.
+     */
     @Column(name = "legacy_source_id")
     private String legacySourceId;
+
+    /**
+     * Id exposed to the API/listings when it differs from {@link #legacySourceId}: set only for
+     * the second generation sharing a source id ("32-2024"). Null → the source id is used.
+     */
+    @Column(name = "public_id")
+    private String publicId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "model_id", nullable = false)

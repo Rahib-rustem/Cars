@@ -330,6 +330,115 @@ public class VehicleCatalogService {
         return StringUtils.hasText(legacySourceId) ? legacySourceId : String.valueOf(dbId);
     }
 
+    /**
+     * A generation's API id: its own public_id when it shares the source id with another
+     * generation of the same model (K2, "32-2024"), otherwise the source id as before.
+     */
+    static String generationPublicId(com.cars.vehicle.catalog.VehicleGeneration generation) {
+        return StringUtils.hasText(generation.getPublicId())
+                ? generation.getPublicId()
+                : publicId(generation.getLegacySourceId(), generation.getId());
+    }
+
+    /**
+     * K2 twins (two generations of a model with the same source id, e.g. Tiida "II (C12)" and
+     * "II (China Market)") share their modifications on the source — it lists the same ones under
+     * both. A modification row can hang under only one generation, so the twin left without any
+     * shows its sibling's, re-pointed at its own id; otherwise it would offer nothing to pick.
+     */
+    static void shareModificationsBetweenSourceTwins(
+            List<com.cars.vehicle.catalog.VehicleGeneration> gens,
+            List<VehicleGenerationEntry> entries
+    ) {
+        Map<String, List<Integer>> bySourceId = new LinkedHashMap<>();
+        for (int i = 0; i < gens.size(); i++) {
+            String source = gens.get(i).getLegacySourceId();
+            if (StringUtils.hasText(source)) {
+                bySourceId.computeIfAbsent(source, k -> new ArrayList<>()).add(i);
+            }
+        }
+        for (List<Integer> twins : bySourceId.values()) {
+            if (twins.size() < 2) {
+                continue;
+            }
+            VehicleGenerationEntry donor = twins.stream().map(entries::get)
+                    .filter(e -> e.getCategories() != null && !e.getCategories().isEmpty())
+                    .findFirst().orElse(null);
+            if (donor == null) {
+                continue;
+            }
+            for (int i : twins) {
+                VehicleGenerationEntry twin = entries.get(i);
+                if (twin == donor || (twin.getCategories() != null && !twin.getCategories().isEmpty())) {
+                    continue;
+                }
+                List<VehicleGenerationCategoryEntry> copies = new ArrayList<>();
+                for (VehicleGenerationCategoryEntry c : donor.getCategories()) {
+                    VehicleGenerationCategoryEntry copy = new VehicleGenerationCategoryEntry();
+                    copy.setId(c.getId());
+                    copy.setName(c.getName());
+                    copy.setIcon(c.getIcon());
+                    List<VehicleModificationEntry> mods = new ArrayList<>();
+                    for (VehicleModificationEntry m : c.getModifications() == null ? List.<VehicleModificationEntry>of() : c.getModifications()) {
+                        VehicleModificationEntry mc = objectMapperCopy(m);
+                        mc.setGenerationId(twin.getId());
+                        mc.setGenerationName(twin.getName());
+                        mods.add(mc);
+                    }
+                    copy.setModifications(mods);
+                    copies.add(copy);
+                }
+                twin.setCategories(copies);
+            }
+        }
+    }
+
+    private static final com.fasterxml.jackson.databind.ObjectMapper COPY_MAPPER = new com.fasterxml.jackson.databind.ObjectMapper();
+
+    private static VehicleModificationEntry objectMapperCopy(VehicleModificationEntry m) {
+        return COPY_MAPPER.convertValue(m, VehicleModificationEntry.class);
+    }
+
+    /**
+     * Same rule for generations read from the classpath JSON (no DB row to carry a public_id):
+     * the first generation with a source id keeps it, a later one in the same model becomes
+     * "<id>-<yearFrom>", and its modifications point at that id. Without this the two shared one
+     * id and the picker mixed their modifications (K50 2020 offered PHEV).
+     */
+    static void disambiguateDuplicateGenerationIds(VehicleModelGenerationsEntry model) {
+        if (model == null || model.getGenerations() == null) {
+            return;
+        }
+        Set<String> taken = new HashSet<>();
+        for (VehicleGenerationEntry g : model.getGenerations()) {
+            if (StringUtils.hasText(g.getId())) {
+                taken.add(g.getId());
+            }
+        }
+        Set<String> seen = new HashSet<>();
+        for (VehicleGenerationEntry g : model.getGenerations()) {
+            String id = g.getId();
+            if (!StringUtils.hasText(id) || seen.add(id)) {
+                continue;
+            }
+            String base = id + "-" + (g.getYearFrom() != null ? g.getYearFrom() : "2");
+            String unique = base;
+            for (int n = 2; taken.contains(unique); n++) {
+                unique = base + "-" + n;
+            }
+            taken.add(unique);
+            g.setId(unique);
+            final String assigned = unique;
+            if (g.getCategories() != null) {
+                for (VehicleGenerationCategoryEntry c : g.getCategories()) {
+                    if (c.getModifications() != null) {
+                        c.getModifications().forEach(m -> m.setGenerationId(assigned));
+                    }
+                }
+            }
+        }
+    }
+
     private void applyCatalogIndexes() {
         makesById = catalog.getMakes().stream()
                 .collect(Collectors.toUnmodifiableMap(VehicleMakeEntry::getId, m -> m));
@@ -990,7 +1099,11 @@ public class VehicleCatalogService {
             return null;
         }
         try (InputStream in = resource.getInputStream()) {
-            return objectMapper.readValue(in, VehicleGenerationsFile.class);
+            VehicleGenerationsFile file = objectMapper.readValue(in, VehicleGenerationsFile.class);
+            if (file.getModels() != null) {
+                file.getModels().forEach(VehicleCatalogService::disambiguateDuplicateGenerationIds);
+            }
+            return file;
         } catch (IOException ex) {
             log.warn("Failed to load vehicle-generations/{}.json: {}", makeId, ex.getMessage());
             return null;
@@ -1041,9 +1154,11 @@ public class VehicleCatalogService {
             VehicleModelGenerationsEntry modelEntry = new VehicleModelGenerationsEntry();
             modelEntry.setModelId(publicId(dbModel.getLegacySourceId(), dbModel.getId()));
             modelEntry.setModelName(dbModel.getName());
-            modelEntry.setGenerations(gens.stream()
+            List<VehicleGenerationEntry> genEntries = gens.stream()
                     .map(dbGen -> toGenerationEntry(dbGen, dbModel, modsByGenerationId.getOrDefault(dbGen.getId(), List.of())))
-                    .toList());
+                    .toList();
+            shareModificationsBetweenSourceTwins(gens, genEntries);
+            modelEntry.setGenerations(genEntries);
             modelEntries.add(modelEntry);
         }
         file.setModels(modelEntries);
@@ -1057,7 +1172,7 @@ public class VehicleCatalogService {
             List<VehicleModification> mods
     ) {
         VehicleGenerationEntry genEntry = new VehicleGenerationEntry();
-        genEntry.setId(publicId(dbGen.getLegacySourceId(), dbGen.getId()));
+        genEntry.setId(generationPublicId(dbGen));
         genEntry.setName(dbGen.getName());
         genEntry.setYearsLabel(dbGen.getYearsLabel());
         genEntry.setYearFrom(dbGen.getYearFrom());
@@ -1097,7 +1212,7 @@ public class VehicleCatalogService {
         e.setOptionName(mod.getOptionName());
         e.setModelId(publicId(model.getLegacySourceId(), model.getId()));
         e.setModelName(model.getName());
-        e.setGenerationId(publicId(generation.getLegacySourceId(), generation.getId()));
+        e.setGenerationId(generationPublicId(generation));
         e.setGenerationName(StringUtils.hasText(mod.getGenerationNameSnapshot())
                 ? mod.getGenerationNameSnapshot()
                 : generation.getName());

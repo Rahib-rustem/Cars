@@ -86,7 +86,12 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
    - Quru yoxlama: `RESYNC-PLAN.md`; tətbiq: `--apply` → `RESYNC-APPLIED-<tarix>.md`.
    - Keş: əvvəl DB birbaşa yazılanda sayt köhnə datanı backend restart olunana qədər göstərirdi (Redis olmayan mühitdə siqnal heç kimə çatmırdı) → indi `VehicleCatalogDbChangeWatcher` hər dəqiqə kataloq cədvəllərinin imzasını (son `updated_at` + say) yoxlayır, dəyişibsə keşi yeniləyir. Söndürmək: `app.vehicle-catalog.db-watch.enabled=false`.
    - 2026-10-20 tətbiq: 1-ci dövrə 2859 əmr (26 model, 170+7 nəsil, 1143+12 mod əlavə; 386+4 nəsil, 1134+23 mod düzəliş), təkrar quru yoxlama 0.
-3. **K2 + K5 — nəsil kimliyi** `(legacyId, name, yearFrom)`: DB migration + API `generationId` + mobil kontrakt — addımlarla, testlərlə.
+3. **K2 — eyni id-li nəsillər** — kod hazırdır (2026-10-21), V105 + resync gözləyir:
+   - Əvvəl: `UNIQUE(model_id, legacy_source_id)` ikinci nəsli atırdı; 53 nəsil (Camry IV V40, Kia K4 2024+, Sportage III China…) və onların modları saytda yox idi, modlar birinciyə qarışırdı.
+   - Sonra: kimlik `(model_id, legacy_source_id, name)` (V105); API id-si `public_id` — mövcud sətirlərdə NULL (mənbə id-si, köhnə elanlar eyni qalır), eyni id-li ikinci nəsil `"<id>-<ilk il>"` alır (məs. `32-2024`) və DB-də saxlanır ki, dəyişməsin. JSON fallback eyni qaydanı yaddaşda tətbiq edir. `resync-catalog-db.py` nəsilləri id+ad ilə tutuşdurur, ikincini öz id-si ilə əlavə edir; backfill runner da eyni.
+   - Bütün id-lər frontend/mobil/elanlarda mətn kimi işlənir — format dəyişikliyi kontraktı pozmur.
+   - Testlər: `VehicleGenerationIdentityTest`, `VehicleGenerationRepositoryTest` (iki nəsil birlikdə; eyni ad rədd olunur).
+   - **K5 (qrup profilində id ilə birləşmə) ayrıca qalır.**
 4. **K6 kodu** — ✅ 2026-10-19 (`VehicleCatalogService.effectiveYears/filterGenerationsByYear/yearInRange`, test `VehicleGenerationYearsTest`):
    - İli olmayan nəsil: əvvəl hər ilə uyğun sayılırdı → indi siyahıda illi nəsil varsa çıxarılır; modelin heç bir nəslində il yoxdursa hamısı qalır (filtrləməyə əsas yoxdur).
    - DB-də `year_from/year_to` boş, amma `years_label` dolu (158 sətir): əvvəl ilsiz sayılırdı → indi illər etiketdən oxunur ("2011 – 2016").

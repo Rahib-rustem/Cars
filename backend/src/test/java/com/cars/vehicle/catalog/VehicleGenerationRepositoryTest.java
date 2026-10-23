@@ -5,7 +5,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.springframework.dao.DataIntegrityViolationException;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -44,12 +47,60 @@ class VehicleGenerationRepositoryTest {
         generationRepository.save(VehicleGeneration.builder()
                 .legacySourceId("32").model(modelB).name("Generation I (Model B)").build());
 
-        var resolvedA = generationRepository.findByModelIdAndLegacySourceId(modelA.getId(), "32");
-        var resolvedB = generationRepository.findByModelIdAndLegacySourceId(modelB.getId(), "32");
+        var resolvedA = generationRepository.findFirstByModelIdAndLegacySourceIdOrderByIdAsc(modelA.getId(), "32");
+        var resolvedB = generationRepository.findFirstByModelIdAndLegacySourceIdOrderByIdAsc(modelB.getId(), "32");
 
         assertTrue(resolvedA.isPresent());
         assertTrue(resolvedB.isPresent());
         assertEquals("Generation I (Model A)", resolvedA.get().getName());
         assertEquals("Generation I (Model B)", resolvedB.get().getName());
+    }
+
+    /** K2 (V105): the source gives one id to two generations of the SAME model — both must fit. */
+    @Test
+    void twoGenerationsSharingASourceIdInOneModel_coexist_withTheirOwnPublicIds() {
+        VehicleMake make = makeRepository.save(VehicleMake.builder()
+                .legacySourceId("test-make-k2").name("Make K2").build());
+        VehicleModel model = modelRepository.save(VehicleModel.builder()
+                .legacySourceId("test-model-k2").make(make).name("K4").build());
+
+        generationRepository.saveAndFlush(VehicleGeneration.builder()
+                .legacySourceId("32").model(model).name("I (China Market)").yearFrom(2014).build());
+        generationRepository.saveAndFlush(VehicleGeneration.builder()
+                .legacySourceId("32").publicId("32-2024").model(model).name("I").yearFrom(2024).build());
+
+        assertEquals(2, generationRepository.countByModelId(model.getId()));
+        assertEquals("I (China Market)", generationRepository
+                .findFirstByModelIdAndLegacySourceIdOrderByIdAsc(model.getId(), "32").orElseThrow().getName());
+        assertEquals("32-2024", generationRepository
+                .findFirstByModelIdAndLegacySourceIdAndNameAndYearsLabelOrderByIdAsc(model.getId(), "32", "I", null)
+                .orElseThrow().getPublicId());
+    }
+
+    /** V106: same id AND name, different years (BMW 218 "I Restaylinq (F2x)") — both fit. */
+    @Test
+    void sameSourceIdAndName_differentYears_coexist() {
+        VehicleMake make = makeRepository.save(VehicleMake.builder()
+                .legacySourceId("test-make-k2-years").name("Make K2 years").build());
+        VehicleModel model = modelRepository.save(VehicleModel.builder()
+                .legacySourceId("test-model-k2-years").make(make).name("218").build());
+        generationRepository.saveAndFlush(VehicleGeneration.builder()
+                .legacySourceId("44").model(model).name("I Restaylinq (F2x)").yearsLabel("2017 – 2021").build());
+        generationRepository.saveAndFlush(VehicleGeneration.builder()
+                .legacySourceId("44").publicId("44-2019").model(model).name("I Restaylinq (F2x)").yearsLabel("2019 – 2024").build());
+        assertEquals(2, generationRepository.countByModelId(model.getId()));
+    }
+
+    @Test
+    void sameSourceIdAndSameName_inOneModel_isStillRejected() {
+        VehicleMake make = makeRepository.save(VehicleMake.builder()
+                .legacySourceId("test-make-k2-dup").name("Make K2 dup").build());
+        VehicleModel model = modelRepository.save(VehicleModel.builder()
+                .legacySourceId("test-model-k2-dup").make(make).name("Model").build());
+        generationRepository.saveAndFlush(VehicleGeneration.builder()
+                .legacySourceId("32").model(model).name("I").build());
+
+        assertThrows(DataIntegrityViolationException.class, () -> generationRepository.saveAndFlush(
+                VehicleGeneration.builder().legacySourceId("32").model(model).name("I").build()));
     }
 }

@@ -127,14 +127,20 @@ def main() -> int:
             return 2
         print("note: V104 not applied yet — dry run treats every row as never synced (created_at is the baseline)")
     synced = "source_synced_at" if has_synced else "NULL AS source_synced_at"
+    has_public = "public_id" in cols
 
     catalog = load_json(CATALOG)
     makes_db = {r["legacy_source_id"]: r for r in query("select id, legacy_source_id, name from vehicle_makes")}
     models_db = {r["legacy_source_id"]: r for r in query(
         "select id, legacy_source_id, make_id, name, created_at, updated_at, " + synced + " from vehicle_models")}
     gens_db_rows = query("select g.id, g.model_id, g.legacy_source_id, g.name, g.years_label, g.year_from, g.year_to, "
-                         "g.photo_url, g.thumbnail_url, g.created_at, g.updated_at, " + synced + " from vehicle_generations g")
-    gens_db = {(r["model_id"], r["legacy_source_id"]): r for r in gens_db_rows}
+                         "g.photo_url, g.thumbnail_url, g.created_at, g.updated_at, " + synced + ", "
+                         + ("g.public_id" if has_public else "NULL AS public_id") + " from vehicle_generations g")
+    gens_db_by_key: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in sorted(gens_db_rows, key=lambda r: int(r["id"])):
+        gens_db_by_key.setdefault((r["model_id"], r["legacy_source_id"]), []).append(r)
+    matched_gen_ids: set[str] = set()
+    only_db_rows: list[dict[str, Any]] = []
     mods_db = {r["legacy_source_id"]: r for r in query(
         "select id, legacy_source_id, " + ", ".join(MOD_FIELDS) + ", created_at, updated_at, " + synced + " from vehicle_modifications")}
     cats_db = {r["legacy_source_id"]: r["id"] for r in query("select id, legacy_source_id from vehicle_categories")}
@@ -160,7 +166,6 @@ def main() -> int:
     model_names.update({mo["id"]: mo["name"] for mk in catalog["makes"] for g in mk.get("modelGroups") or []
                         for mo in g.get("models") or []})
     seen_mods: dict[str, str] = {}
-    json_gen_keys: set[tuple[str, str]] = set()
 
     for shard_path in sorted(SHARDS.glob("[0-9]*.json"), key=lambda p: int(p.stem)):
         make_id = shard_path.stem
@@ -196,30 +201,74 @@ def main() -> int:
                         counts["model~"] += 1
                         note(make_name, f"✏️ model ad: '{mrow['name']}' → '{name}'")
 
-            seen_gen_ids: dict[str, str] = {}
+            # K2: the source reuses one generation id for two generations of a model. Match JSON
+            # generations to DB rows per source id: same name first, then the rest in order (a
+            # rename); a JSON generation left over is inserted — with its own public_id when the
+            # source id is already taken in this model ("32-2024", V105).
+            plan_gens: list[tuple[dict[str, Any], dict[str, Any] | None, str | None]] = []
+            by_gid: dict[str, list[dict[str, Any]]] = {}
             for g in m.get("generations") or []:
-                gid = str(g.get("id") or "")
-                if not gid:
-                    continue
-                if gid in seen_gen_ids:
+                if str(g.get("id") or ""):
+                    by_gid.setdefault(str(g["id"]), []).append(g)
+            for gid, jgens in by_gid.items():
+                rows = list(gens_db_by_key.get((mrow["id"], gid), [])) if mrow else []
+                if len(jgens) > 1:
                     counts["k2"] += 1
-                    note(make_name, f"🔁 {name}: nəsil id {gid} iki dəfə — '{seen_gen_ids[gid]}' saxlanır, "
-                                    f"'{g.get('name')} ({g.get('yearsLabel')})' DB-yə sığmır (K2)", later)
-                    continue
-                seen_gen_ids[gid] = f"{g.get('name')} ({g.get('yearsLabel')})"
+                pairs: dict[int, dict[str, Any]] = {}
+                # name + years first (the source even repeats id AND name across years — V106),
+                # then name alone, then whatever is left in order (a rename)
+                for same in (lambda r, g: (r["name"] or "") == (g.get("name") or "")
+                             and (r["years_label"] or "") == (g.get("yearsLabel") or ""),
+                             lambda r, g: (r["name"] or "") == (g.get("name") or "")):
+                    for i, g in enumerate(jgens):
+                        if i in pairs:
+                            continue
+                        hit = next((r for r in rows if same(r, g)), None)
+                        if hit:
+                            pairs[i] = hit
+                            rows.remove(hit)
+                for i, g in enumerate(jgens):
+                    if i not in pairs and rows:
+                        pairs[i] = rows.pop(0)
+                for r in rows:
+                    only_db_rows.append(r)
+                taken = {r.get("public_id") or r["legacy_source_id"] for r in gens_db_by_key.get((mrow["id"], gid), [])} if mrow else set()
+                for i, g in enumerate(jgens):
+                    if i in pairs:
+                        plan_gens.append((g, pairs[i], None))
+                        continue
+                    if gid not in taken:
+                        pub = None
+                        taken.add(gid)
+                    else:
+                        pub = base = f"{gid}-{g.get('yearFrom') or 2}"
+                        n = 2
+                        while pub in taken:
+                            pub, n = f"{base}-{n}", n + 1
+                        taken.add(pub)
+                    plan_gens.append((g, None, pub))
+
+            for g, grow, pub in plan_gens:
+                gid = str(g["id"])
                 want = {"name": g.get("name"), "years_label": g.get("yearsLabel"), "year_from": g.get("yearFrom"),
                         "year_to": g.get("yearTo"), "photo_url": g.get("photoUrl"), "thumbnail_url": g.get("thumbnailUrl")}
-                grow = gens_db.get((mrow["id"], gid)) if mrow else None
-                if mrow:
-                    json_gen_keys.add((mrow["id"], gid))
+                if grow is not None:
+                    matched_gen_ids.add(grow["id"])
                 if grow is None:
-                    sql.append("INSERT INTO vehicle_generations (legacy_source_id, model_id, " + ", ".join(GEN_FIELDS) +
-                               ", source_synced_at) VALUES (" + ", ".join([q(gid), str(model_ref)] +
-                                                                          [q(want[f]) for f in GEN_FIELDS]) + f", {now});")
+                    cols_sql = ["legacy_source_id", "model_id"] + GEN_FIELDS + (["public_id"] if has_public else [])
+                    vals_sql = [q(gid), str(model_ref)] + [q(want[f]) for f in GEN_FIELDS] + ([q(pub)] if has_public else [])
+                    if pub and not has_public:
+                        counts["unresolved"] += 1
+                        note(make_name, f"⚠️ {name}: '{g.get('name')}' ikinci id {gid} — V105 yoxdur, keçildi", later)
+                        continue
+                    sql.append(f"INSERT INTO vehicle_generations ({', '.join(cols_sql)}, source_synced_at) "
+                               f"VALUES ({', '.join(vals_sql)}, {now});")
                     counts["gen+"] += 1
-                    note(make_name, f"➕ {name}: nəsil {g.get('name')} ({g.get('yearsLabel')})")
+                    note(make_name, f"➕ {name}: nəsil {g.get('name')} ({g.get('yearsLabel')})"
+                                    + (f" — öz id-si {pub} (mənbə id {gid} təkrarlanır, K2)" if pub else ""))
                     gen_ref = (f"(SELECT id FROM vehicle_generations WHERE legacy_source_id = {q(gid)} AND model_id = "
-                               f"{model_ref})")
+                               f"{model_ref} AND COALESCE(name, '') = {q(g.get('name') or '')} "
+                               f"AND COALESCE(years_label, '') = {q(g.get('yearsLabel') or '')})")
                 else:
                     gen_ref = grow["id"]
                     diff = [f for f in GEN_FIELDS if norm(grow[f]) != norm(want[f]) and want[f] is not None]
@@ -302,8 +351,8 @@ def main() -> int:
     # Rows only the DB has (never deleted here).
     if not args.make_ids:
         legacy_by_model_db = {r["id"]: r for r in models_db.values()}
-        for key, r in gens_db.items():
-            if key not in json_gen_keys:
+        for r in gens_db_rows:
+            if r["id"] not in matched_gen_ids:
                 mrow = legacy_by_model_db.get(r["model_id"]) or {}
                 counts["only_db_gen"] += 1
                 note("— yalnız DB-də olan nəsillər", f"⏸ model {mrow.get('name')} (id {mrow.get('legacy_source_id')}): "
