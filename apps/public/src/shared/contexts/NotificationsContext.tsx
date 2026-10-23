@@ -86,7 +86,8 @@ interface NotificationsContextValue {
 const NotificationsContext = createContext<NotificationsContextValue | null>(null);
 
 export function NotificationsProvider({ children }: { children: ReactNode }) {
-  const { isAuthenticated } = useAuth();
+  // background fetches + the socket wait for the confirmed session (see isSessionReady)
+  const { isSessionReady: isAuthenticated } = useAuth();
   const [items, setItems] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(false);

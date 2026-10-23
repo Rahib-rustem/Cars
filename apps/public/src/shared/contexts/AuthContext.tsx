@@ -31,6 +31,13 @@ interface AuthContextValue {
   /** False until session bootstrap finished (or skipped when no session hint). */
   isLoading: boolean;
   isAuthenticated: boolean;
+  /**
+   * A logged-in session the server has confirmed (bootstrap /auth/me, incl. a silent refresh,
+   * finished). Gate background fetches on this, not isAuthenticated: the cached user makes
+   * isAuthenticated true at once, and with an expired access token every provider's first
+   * request then hit 401 and was retried after the refresh (~15 requests per reload, 2026-10-23).
+   */
+  isSessionReady: boolean;
   /** True when a logged-in session is expected (cookie and/or user) — avoids avatar flash */
   authHint: boolean;
   login: (response: AuthResponse) => void;
@@ -144,7 +151,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       try {
         const data = await Promise.race([
           (async () => {
-            await ensureCsrf();
+            // GET needs no CSRF token — fetching one here added a serial round trip before
+            // /auth/me on every page load; mutating calls get it on demand (api-client).
             const res = await apiClient.get<AuthResponse>('/auth/me');
             return res.data;
           })(),
@@ -239,6 +247,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       user,
       isLoading,
       isAuthenticated: !!user,
+      isSessionReady: !!user && !isLoading,
       authHint: authHint || !!user,
       login,
       logout,

@@ -11,8 +11,13 @@ interface ContentPageApiResponse {
   content: InfoPageContent;
 }
 
+/** A focus re-check at most this often — CMS edits are rare and the SSR page is revalidated on demand. */
+const FOCUS_RECHECK_MS = 5 * 60_000;
+
 /**
- * Live CMS content: SSR/static initial, then API refresh on focus + interval.
+ * CMS content: the server-rendered copy (kept fresh by on-demand revalidation), re-checked when
+ * the visitor comes back to the tab after a while. Before (2026-10-23 audit): an immediate
+ * client refetch of what SSR had just rendered, then one every minute and on every focus.
  */
 export function useInfoPageContent(
   pageId: InfoPageId,
@@ -38,14 +43,15 @@ export function useInfoPageContent(
 
   useEffect(() => {
     setContent(sanitizePublicInfoContent(initialContent ?? getInfoPageContent(locale, pageId)));
-    fetchLive();
-    const interval = setInterval(fetchLive, 60_000);
-    const onFocus = () => fetchLive();
-    window.addEventListener('focus', onFocus);
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('focus', onFocus);
+    let checkedAt = Date.now();
+    if (!initialContent) void fetchLive(); // only the static fallback was available — ask once
+    const onFocus = () => {
+      if (Date.now() - checkedAt < FOCUS_RECHECK_MS) return;
+      checkedAt = Date.now();
+      void fetchLive();
     };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, [initialContent, locale, pageId, fetchLive]);
 
   return content;

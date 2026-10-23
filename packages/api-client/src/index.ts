@@ -20,7 +20,9 @@ declare module 'axios' {
 const CSRF_COOKIE = 'XSRF-TOKEN';
 const CSRF_HEADER = 'X-XSRF-TOKEN';
 
-type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean };
+type RetryConfig = InternalAxiosRequestConfig & { _retry?: boolean; _csrfRetry?: boolean };
+
+const MUTATING = new Set(['post', 'put', 'patch', 'delete']);
 
 function readCookie(name: string): string | null {
   if (typeof document === 'undefined') return null;
@@ -52,13 +54,31 @@ export function createApiClient(config: ApiClientConfig): AxiosInstance {
   });
 
   let refreshPromise: Promise<boolean> | null = null;
+  let csrfPromise: Promise<void> | null = null;
+
+  /**
+   * The XSRF-TOKEN cookie is needed only for mutating calls. It used to be fetched eagerly — on
+   * every page load (auth bootstrap) and before every refresh — 3× per reload (2026-10-23).
+   * Now: fetched once, only when a mutating call finds no cookie (or `force` after a 403).
+   */
+  function ensureCsrfToken(force = false): Promise<void> {
+    if (!force && readCookie(CSRF_COOKIE)) return Promise.resolve();
+    if (!csrfPromise) {
+      csrfPromise = client
+        .get('/auth/csrf')
+        .then(() => undefined)
+        .finally(() => {
+          csrfPromise = null;
+        });
+    }
+    return csrfPromise;
+  }
 
   async function trySilentRefresh(): Promise<boolean> {
     if (!refreshPromise) {
       refreshPromise = (async () => {
         try {
-          await client.get('/auth/csrf');
-          await client.post('/auth/refresh');
+          await client.post('/auth/refresh'); // the request interceptor brings the CSRF token
           return true;
         } catch {
           return false;
@@ -70,9 +90,12 @@ export function createApiClient(config: ApiClientConfig): AxiosInstance {
     return refreshPromise;
   }
 
-  client.interceptors.request.use((req: InternalAxiosRequestConfig) => {
+  client.interceptors.request.use(async (req: InternalAxiosRequestConfig) => {
     const method = (req.method ?? 'get').toLowerCase();
-    if (method !== 'get' && method !== 'head' && method !== 'options') {
+    if (MUTATING.has(method)) {
+      // public, anonymous-by-design calls (skipAuthRedirect) are CSRF-exempt on the server —
+      // don't make a cold visitor's first request wait for a token it doesn't need
+      if (!(req as RetryConfig).skipAuthRedirect) await ensureCsrfToken();
       const csrf = readCookie(CSRF_COOKIE);
       if (csrf && req.headers) {
         req.headers[CSRF_HEADER] = csrf;
@@ -85,6 +108,13 @@ export function createApiClient(config: ApiClientConfig): AxiosInstance {
     (res) => res,
     async (error) => {
       const original = error.config as RetryConfig | undefined;
+      // A stale/mismatched CSRF cookie answers 403: take a fresh token and retry once.
+      if (error.response?.status === 403 && original && !original._csrfRetry
+          && MUTATING.has((original.method ?? 'get').toLowerCase())) {
+        original._csrfRetry = true;
+        await ensureCsrfToken(true);
+        return client.request(original);
+      }
       if (error.response?.status !== 401 || !original || original.skipAuthRedirect) {
         return Promise.reject(error);
       }

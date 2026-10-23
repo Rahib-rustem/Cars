@@ -7,7 +7,7 @@ import type { DealerBusinessType } from '@cars/types';
 
 /** businessType of the currently logged-in dealer, or null while loading / not a dealer. */
 export function useDealerBusinessType(): DealerBusinessType | null {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isSessionReady: isAuthenticated } = useAuth(); // wait for the confirmed session
   const [businessType, setBusinessType] = useState<DealerBusinessType | null>(null);
 
   useEffect(() => {

@@ -28,6 +28,7 @@ const getStats = vi.fn();
 const getMyListings = vi.fn();
 const getSalon = vi.fn();
 vi.mock('../services/dashboardApi', () => ({
+  invalidateSalonCache: vi.fn(),
   dashboardApi: {
     getStats: (...args: unknown[]) => getStats(...args),
     getMyListings: (...args: unknown[]) => getMyListings(...args),

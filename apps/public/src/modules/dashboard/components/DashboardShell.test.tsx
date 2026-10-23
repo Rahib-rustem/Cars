@@ -30,6 +30,7 @@ vi.mock('@/shared/contexts/AuthContext', () => ({
 }));
 
 vi.mock('../services/dashboardApi', () => ({
+  invalidateSalonCache: vi.fn(),
   dashboardApi: {
     getSalon: vi.fn().mockResolvedValue({ published: null, pending: null }),
   },
