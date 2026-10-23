@@ -4243,6 +4243,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "id": "79951",
+                  "modelId": "2445",
+                  "modelName": "Macan",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/b1493448a84eea986037.jpg",
+                  "powerHp": 360,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/cbde2326f079031a6805.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "45",
+          "name": "II",
+          "photoUrl": "catalog/photos/b1493448a84eea986037.jpg",
+          "thumbnailUrl": "catalog/thumbs/cbde2326f079031a6805.jpg",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "yearsLabel": "2024 – i.z."
         }
       ]
     },

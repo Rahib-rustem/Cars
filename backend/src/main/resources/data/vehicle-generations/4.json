@@ -16818,7 +16818,7 @@
       "generations": [
         {
           "id": "32",
-          "name": "I (V295)",
+          "name": "I",
           "yearsLabel": "2022 – i.z.",
           "yearFrom": 2022,
           "yearTo": 2026,
@@ -17218,6 +17218,90 @@
       "modelId": "428",
       "modelName": "Viano",
       "generations": [
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "id": "5",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "33497",
+                  "modelId": "428",
+                  "modelName": "Viano",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/3642e09dc6c88fe570a2.jpg",
+                  "powerHp": 129,
+                  "seats": 7,
+                  "thumbnailUrl": "catalog/thumbs/bea8b2a0aae81eebedd0.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Minivan"
+            }
+          ],
+          "id": "32",
+          "name": "I (W638)",
+          "photoUrl": "catalog/photos/3642e09dc6c88fe570a2.jpg",
+          "thumbnailUrl": "catalog/thumbs/bea8b2a0aae81eebedd0.jpg",
+          "yearFrom": 1996,
+          "yearTo": 2003,
+          "yearsLabel": "1996 – 2003"
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "id": "5",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 4,
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "id": "68434",
+                  "modelId": "428",
+                  "modelName": "Viano",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/74e2f1c4ff8da74007e5.jpg",
+                  "powerHp": 258,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/1ce5734d9e80e92b0a31.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Minivan"
+            }
+          ],
+          "id": "46",
+          "name": "II Restaylinq (C216/W639)",
+          "photoUrl": "catalog/photos/74e2f1c4ff8da74007e5.jpg",
+          "thumbnailUrl": "catalog/thumbs/1ce5734d9e80e92b0a31.jpg",
+          "yearFrom": 2010,
+          "yearTo": 2014,
+          "yearsLabel": "2010 – 2014"
+        },
         {
           "id": "17",
           "name": "III (W447)",
@@ -18721,7 +18805,7 @@
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 2996,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/1db495e4609ae7452466.jpg",
                   "thumbnailUrl": "catalog/thumbs/3d4a1aaf9105f0d68b9d.jpg"
