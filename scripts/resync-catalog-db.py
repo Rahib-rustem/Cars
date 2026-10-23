@@ -362,7 +362,7 @@ def main() -> int:
     head = [
         "# K1 — JSON → DB sinxron planı",
         "",
-        f"_{'TƏTBİQ OLUNDU' if args.apply else 'Quru yoxlama, DB-yə heç nə yazılmayıb'} — {datetime.now():%Y-%m-%d %H:%M}, "
+        f"_{'Tətbiq planı' if args.apply else 'Quru yoxlama, DB-yə heç nə yazılmayıb'} — {datetime.now():%Y-%m-%d %H:%M}, "
         f"`scripts/resync-catalog-db.py`._",
         "",
         f"**Əlavə:** {counts['model+']} model, {counts['gen+']} nəsil, {counts['mod+']} modifikasiya · "
@@ -377,13 +377,18 @@ def main() -> int:
     body: list[str] = []
     for make in sorted(set(plan) | set(later)):
         body += [f"## {make}", ""] + plan.get(make, []) + later.get(make, []) + [""]
-    out = PLAN.with_name(f"RESYNC-APPLIED-{datetime.now():%Y-%m-%d-%H%M}.md") if args.apply else PLAN
-    out.write_text("\n".join(head + body) + "\n", encoding="utf-8")
-    print(json.dumps(counts), "→", out)
+    # The dated "applied" record is written only after the transaction committed — a rolled-back
+    # run used to leave a RESYNC-APPLIED file claiming it was applied (2026-10-23).
+    PLAN.write_text("\n".join(head + body) + "\n", encoding="utf-8")
+    print(json.dumps(counts), "→", PLAN)
 
     if args.apply and sql:
         execute_file("\n".join(sql) + "\n")
         print(f"applied {len(sql)} statements in one transaction")
+        applied = PLAN.with_name(f"RESYNC-APPLIED-{datetime.now():%Y-%m-%d-%H%M}.md")
+        applied.write_text("\n".join(head + body).replace("Tətbiq planı", "TƏTBİQ OLUNDU", 1) + "\n",
+                           encoding="utf-8")
+        print("record →", applied)
         if shutil.which("docker") and subprocess.run(["docker", "inspect", "cars-redis"], capture_output=True).returncode == 0:
             r = subprocess.run(["docker", "exec", "cars-redis", "redis-cli", "PUBLISH", "vehicle-catalog-changed", "changed"],
                                capture_output=True, text=True)
