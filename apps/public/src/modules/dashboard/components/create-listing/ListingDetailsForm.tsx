@@ -241,11 +241,14 @@ export function FormSection({
 }
 
 /** Content-sized selected chips — never stretched to full row width. */
+/** Clicks on a just-appeared selection chip within this window are ignored (see SelectedChip). */
+export const CHIP_CLEAR_GUARD_MS = 500;
+
 function SelectedChipRow({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-center gap-2">{children}</div>;
 }
 
-function SelectedChip({
+export function SelectedChip({
   id,
   fieldLabel,
   value,
@@ -263,13 +266,25 @@ function SelectedChip({
   /** Allow full value text (e.g. generation years + name) without ellipsis. */
   wrapValue?: boolean;
 }) {
+  // The chip replaces the option menu in the same spot, and the whole chip clears the field. When
+  // a single option is auto-selected (useAutoSelectSingleOption, 480 ms) just as the user clicks
+  // that option, the click lands on the fresh chip and silently undoes the selection — the e2e
+  // cascade hit exactly this (2026-10-23). A click in its first moments is not a decision to clear.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
+  const handleClear = () => {
+    if (Date.now() - shownAt.current < CHIP_CLEAR_GUARD_MS) return;
+    onClear();
+  };
   return (
     <section id={sectionDomId(id)} className="scroll-mt-24 w-fit max-w-full">
       <Button
         type="button"
         variant="ghost"
         size="auto"
-        onClick={onClear}
+        onClick={handleClear}
         aria-label={clearLabel}
         title={clearLabel}
         className={cn(

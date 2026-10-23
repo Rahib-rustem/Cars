@@ -60,6 +60,7 @@
 | Magic-bytes yoxlaması | — | müdafiə iki qatlıdır (tip + dekod); tək mutasiya saxta faylı keçirmir — davranış qorunur |
 
 ### Tapılan məhsul məsələsi
-- **Tək seçimli addımda 480 ms yarışı** (`useAutoSelectSingleOption`): avtomatik seçim gecikmə ilə gəlir; istifadəçi o 480 ms-də özü klikləsə, taymer seçimi geri götürür (toggle) — test də elə ilişirdi. Məhsul düzəlişi istifadəçi qərarı gözləyir.
+- **Tək seçimli addımda 480 ms yarışı** — ✅ düzəldildi (2026-10-23). Mexanizm: seçim menyusu eyni yerdə "seçilmiş" çiplə əvəz olunur və **bütün çip** seçimi silən düymədir; avtomatik seçim (480 ms) istifadəçinin klikindən bir an əvvəl gəlirsə, klik çipə düşüb seçimi silirdi (e2e kaskadı da elə ilişirdi). **Əvvəl:** ilk anda çipə klik = seçim silinir. **İndi:** `SelectedChip` görünəndən sonra ilk `CHIP_CLEAR_GUARD_MS` (500 ms) ərzində klik nəzərə alınmır; sonrakı qəsdli klik yenə silir. Test: `SelectedChip.clearGuard.test.tsx` — qorumasız ✘, qoruma ilə ✔.
+- **Müşahidə (araşdırılacaq):** video testlərindən dərhal sonra şəkil yükləməsi bir dəfə 30 s-dən çox "Yüklənir…" qaldı; ayrıca 5/5 keçdi. Server yük altında (video emalı) şəkil təsdiqinin yavaşlaması ola bilər — mərhələ 2-də ölçüləcək.
 
 **Məhdudiyyət:** mobil tətbiq (Flutter) üçün avtomatik toxunma aləti hələ yoxdur — bu plan web + admin üçündür.
