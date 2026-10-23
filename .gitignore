@@ -45,3 +45,8 @@ docs/catalog-parity/others/*.md
 # Dry-run plans (rewritten on every run); applied records APPLIED-*/RESYNC-APPLIED-* are kept.
 docs/catalog-parity/APPLY-PLAN.md
 docs/catalog-parity/RESYNC-PLAN.md
+
+# isolated e2e stand (scripts/e2e/stack.sh)
+.next-e2e
+.e2e-stack/
+apps/e2e/fixtures/media/

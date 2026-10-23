@@ -1,0 +1,65 @@
+# E2E strategiyası — real istifadəçi kimi, sübutla
+
+**Məqsəd:** "yaşıl" e2e = həmin istifadəçi səyahəti real işləyir. Bunun üçün testin özü də sübut olunmalıdır.
+
+## Qaydalar (hər test üçün məcburi)
+1. **Qırmızı → yaşıl sübutu.** Yeni test qəbul edilməzdən əvvəl bilərəkdən sındırılmış davranışa qarşı işə salınır və **uğursuz olmalıdır** (məs. yükləmə endpoint-i 500, status keçidi atlanır). Heç vaxt sınmayan test qəbul edilmir. Sübut PR/commit qeydində yazılır.
+2. **Nəticəni yoxla, kliki yox.** UI-də görünən nəticə **və** sistemin vəziyyəti: elan statusu API-də, axtarışda görünmə, şəkil brauzerdə real göstərilir (`naturalWidth > 0`), video oynayır (`duration`), bildiriş gəlib.
+3. **Deterministik mühit.** Hər qaçış təmiz baza + eyni seed; xarici xidmət yoxdur (S3 → lokal, AI moderasiya söndürülüb → admin qərarı manual, SMS/WhatsApp/Telegram yox).
+4. **Kor gözləmə yoxdur.** `waitForTimeout` qadağandır (yalnız ölçmə alətlərində); konkret vəziyyət gözlənilir: `expect.poll`, `waitForResponse`, görünmə.
+5. **Müstəqillik.** Hər test öz istifadəçisini/elanını yaradır; sıradan asılı deyil; paralel işləyə bilər.
+6. **Qeyri-sabitliyə sıfır dözüm.** Yeni test `--repeat-each=10` ilə 10/10 keçməlidir. Avtomatik retry lokalda söndürülüb — flaky test bug sayılır.
+7. **Mənfi yollar da.** Səhv fayl, limit, icazəsiz əməliyyat, bitmiş sessiya.
+8. **Düzgün qat.** E2E — tam səyahət; çoxlu kombinasiya (20 fayl formatı) — API/inteqrasiya testi (daha sürətli, daha dəqiq).
+9. **Stabil selektorlar.** Rol/label/`data-testid`; CSS strukturu yox.
+
+## Arxitektura
+- **Təcrid olunmuş stend** (`scripts/e2e/stack.sh up|down|status|logs`): ayrıca Postgres (təmiz, tmpfs), backend `:18080` (`target-e2e`), public `:13000` (`.next-e2e`), admin `:13001` (ayrı vite cache). İşlək dev serverlərə və dev bazasına **toxunmur**.
+- **Seed** (Playwright `globalSetup`): admin bootstrap, test dilerləri, sabit kataloq (classpath JSON).
+- **Fixture kitabxanası** (`apps/e2e/fixtures/media`, ffmpeg ilə yaradılır, ölçüləri məlum): JPG/PNG/WebP/HEIC, EXIF fırlanma, minimum altı, limit üstü, saxta (uzantı jpg, içi mətn), video: 4 s / 30 s / 120 s, mp4/mov, səssiz/səsli.
+- **Köməkçilər:** rol üzrə login (OTP API), elan yaratma axını, admin moderasiya, API ilə vəziyyət yoxlaması.
+
+## Əhatə xəritəsi (rol × səyahət)
+| Səyahət | Qonaq | Alıcı | Diler | Admin |
+|---|---|---|---|---|
+| Axtarış, filtr, SEO hub | ✔ | ✔ | | |
+| OTP giriş / çıxış / bitmiş sessiya | | ✔ | ✔ | ✔ |
+| Elan yarat (şəkil + video) → gözləmədə | ✔ (OTP publish-də) | ✔ | ✔ | |
+| Moderasiya: təsdiq → axtarışda görünür; rədd → görünmür, səbəb satıcıya | | | | ✔ |
+| Redaktə (qiymət → yenidən yoxlama), sil, satıldı | | ✔ | ✔ | |
+| Favorit (lokal → girişdə birləşmə) | ✔ | ✔ | | |
+| Əlaqə nömrəsi açma, limit | ✔ | ✔ | | |
+| Sifarişlə elan + gömrük | | | ✔ | |
+| Biznes müraciəti → admin təsdiqi → diler | | ✔ | | ✔ |
+| Media: formatlar, limitlər, fırlanma, video kəsmə/sıxılma, göstərilmə | | ✔ | ✔ | ✔ (baxış) |
+
+## Mərhələlər
+1. **Stend + seed + fixture-lər** — bir əmrlə təmiz mühit.
+2. **Mövcud dəsti yaşıl etmək** — 480 ms kaskad yarışı, kor gözləmələr, OTP limiti.
+3. **Media dərin dəsti** — yükləmə → saxlama → göstərilmə, bütün formatlar və limitlər, API qatında kombinasiyalar.
+4. **Əsas səyahətlər** — yuxarıdakı xəritə, hər biri qırmızı→yaşıl sübutu ilə.
+5. **Avtomatlaşdırma** — gecə tam dəst (launchd), push-dan əvvəl qısa "smoke"; nəticə hesabatı; QA agenti uğursuzluğu araşdırır.
+
+## Vəziyyət (2026-10-23)
+| Mərhələ | Vəziyyət |
+|---|---|
+| 1. Stend + fixture-lər | ✅ `scripts/e2e/stack.sh` (up/down/status/logs/restart-backend); `apps/e2e/fixtures/make-media-fixtures.py` — 19 fixture, `manifest.json`, `globalSetup` avtomatik yaradır |
+| 2. Mövcud dəst | 🔶 kaskad yarışı düzəldildi (`pickFirstOption` tək seçimdə avtomatik seçimi gözləyir) → elan yaratma testləri keçir; qalanlar: search-filter, contact-reveal, real-business-flow, edge-cases |
+| 3. Media dəsti | ✅ `tests/public/media/` — 22 test (aşağıda); 10× təkrar yoxlaması |
+| 4–5 | gözləyir |
+
+### Media dəsti (`tests/public/media/`)
+- `listing-media.spec.ts` — JPG/PNG/WebP/640 px qəbul + göstərilmə; EXIF fırlanma (brauzer yolu); kiçik / 40 MP-dan böyük rədd; 12 MB brauzerdə yenidən kodlanır və ≤10 MB saxlanır; saxta .jpg və PDF rədd; dublikat; MP4/MOV/səssiz video tam müddətlə oynayır; 120 s → server 90 s-ə kəsir; 4 s və 700 s modalsız rədd; **səyahət:** şəkil+video → gözləmə (ziyarətçiyə görünmür) → admin təsdiqi → ictimai səhifədə şəkillər dekod olunur, video oynayır; **rədd:** ziyarətçiyə görünmür, sahib səbəbi görür.
+- `media-api-trust-boundary.spec.ts` — brauzersiz (presign → PUT → confirm): limit üstü / qeyri-media presign rədd; düzgün şəkil ≤1024 px (eyni nisbət) qayıdır; **birbaşa EXIF yükləməsi düz saxlanır**; ölçü yalanı (1 MB elan, 12 MB yüklə), saxta tip, 640 px-dən kiçik, 4 s video — server rədd edir.
+
+### Qırmızı → yaşıl sübutları
+| Bilərəkdən sındırılan | Gözlənən | Nəticə |
+|---|---|---|
+| `MediaService.normalizeListingImage` — EXIF düzəlişi söndürüldü | EXIF testi uğursuz | UI testi **keçdi** → brauzer özü düzəldirdi, test serveri yoxlamırdı. Brauzersiz test əlavə olundu: mutasiya ilə ✘ (1024×768), bərpadan sonra ✔ |
+| `listingFormSchema` — video create sorğusundan çıxarıldı | səyahət testi uğursuz | ✘ "gözlənilən 1 video, alınan 0"; bərpadan sonra ✔ |
+| Magic-bytes yoxlaması | — | müdafiə iki qatlıdır (tip + dekod); tək mutasiya saxta faylı keçirmir — davranış qorunur |
+
+### Tapılan məhsul məsələsi
+- **Tək seçimli addımda 480 ms yarışı** (`useAutoSelectSingleOption`): avtomatik seçim gecikmə ilə gəlir; istifadəçi o 480 ms-də özü klikləsə, taymer seçimi geri götürür (toggle) — test də elə ilişirdi. Məhsul düzəlişi istifadəçi qərarı gözləyir.
+
+**Məhdudiyyət:** mobil tətbiq (Flutter) üçün avtomatik toxunma aləti hələ yoxdur — bu plan web + admin üçündür.

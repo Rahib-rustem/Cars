@@ -166,6 +166,9 @@ function buildProductionCsp(): string {
 }
 
 const nextConfig: NextConfig = {
+  // The isolated e2e stand (scripts/e2e/stack.sh) runs a second dev server from this same app;
+  // sharing .next with the real dev server crashes it, so it builds into its own folder.
+  distDir: process.env.NEXT_DIST_DIR?.trim() || '.next',
   poweredByHeader: false,
   compress: true,
   transpilePackages: ['@cars/ui', '@cars/shared', '@cars/api-client', '@cars/types'],

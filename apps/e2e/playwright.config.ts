@@ -11,6 +11,7 @@ const ADMIN_PORT = new URL(ADMIN_URL).port || '3001';
 
 export default defineConfig({
   testDir: path.resolve(rootDir, 'tests'),
+  globalSetup: path.resolve(rootDir, 'tests/support/global-setup.ts'),
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

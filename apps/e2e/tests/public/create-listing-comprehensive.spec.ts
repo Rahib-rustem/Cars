@@ -1,17 +1,12 @@
-import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { authenticateBuyer } from './helpers/auth';
 import { CREATE_LISTING_PHOTOS, fillVehicleDetailsUpToMedia } from './helpers/createListingFlow';
 
-const FIXTURES = path.resolve(__dirname, '../fixtures');
-const VIDEO_VALID = path.join(FIXTURES, 'car-test-video.mp4'); // 12s, real car photos slideshow
-const VIDEO_TOO_SHORT = path.join(FIXTURES, 'car-test-video-tooshort.mp4'); // 3s (< 5s min)
-const VIDEO_TOO_LONG = path.join(FIXTURES, 'car-test-video-toolong.mp4'); // 95s (> 90s max)
+// Video upload (trim modal, 5 s minimum, 90 s trim, server-side limits) lives in
+// tests/public/media/ — it replaced the video cases here, which predated the trim modal.
 
 const photoInput = (page: import('@playwright/test').Page) =>
   page.locator('input[type="file"][accept="image/jpeg,image/png,image/webp"]');
-const videoInput = (page: import('@playwright/test').Page) =>
-  page.locator('input[type="file"][accept="video/mp4,video/quicktime"]');
 
 /** Waits for the 3 photos to be selected AND fully uploaded/confirmed (not just previewed
  * locally) — VideoUploadSlot/photo grid render local blob previews immediately on selection,
@@ -24,69 +19,6 @@ async function uploadPhotosAndWait(page: import('@playwright/test').Page, files:
 }
 
 test.describe('create-listing — media + validation, professional pass', () => {
-  test('valid full flow: photos + real video publishes successfully', async ({ page }) => {
-    await authenticateBuyer(page);
-    await page.goto('/elanlar/yarat');
-
-    await fillVehicleDetailsUpToMedia(page);
-    await uploadPhotosAndWait(page, CREATE_LISTING_PHOTOS);
-
-    await videoInput(page).setInputFiles(VIDEO_VALID);
-    // VideoUploadSlot swaps its "add video" button for a <video src=…> preview once uploaded.
-    await expect(page.locator('#listing-section-photos video')).toBeVisible({ timeout: 30000 });
-    await expect(page.getByText('Yüklənir…')).toHaveCount(0, { timeout: 30000 });
-    await expect(page.getByText('Yükləmə uğursuz oldu')).toHaveCount(0);
-
-    await page.getByLabel('Adınız *').fill('Test Buyer Video');
-    await page.getByLabel('Mobil nömrə *').fill('0501234568');
-
-    await page.getByRole('button', { name: 'Elan yayımla' }).first().click();
-    await expect(page.getByRole('heading', { name: 'Elan yaradıldı' })).toBeVisible({ timeout: 15000 });
-    await page.getByRole('button', { name: 'Anladım' }).click();
-
-    // Confirm the created listing actually persisted the video, not just the UI toast.
-    // CarResponse exposes media as `media: MediaItem[]` (+ `primaryImageUrl`), not
-    // `imageUrls`/`videoUrl` — those field names belong to CreateCarRequest, not the response.
-    const res = await page.request.get('/api/account/listings?size=1&page=0&sort=createdAt,desc');
-    expect(res.ok()).toBeTruthy();
-    const body = await res.json();
-    const listing = body.content[0];
-    expect(listing.status).toBe('PENDING_REVIEW');
-    const images = listing.media.filter((m: { mediaType: string }) => m.mediaType === 'IMAGE');
-    const videos = listing.media.filter((m: { mediaType: string }) => m.mediaType === 'VIDEO');
-    expect(images.length).toBeGreaterThanOrEqual(3);
-    expect(videos.length).toBe(1);
-    expect(listing.primaryImageUrl).toBeTruthy();
-  });
-
-  test('video shorter than 5s is rejected client-side, does not block publishing without it', async ({ page }) => {
-    await authenticateBuyer(page);
-    await page.goto('/elanlar/yarat');
-    await fillVehicleDetailsUpToMedia(page);
-    await uploadPhotosAndWait(page, CREATE_LISTING_PHOTOS);
-
-    await videoInput(page).setInputFiles(VIDEO_TOO_SHORT);
-    await expect(page.getByText('Video 5–90 saniyə arasında olmalıdır')).toBeVisible({ timeout: 15000 });
-    await expect(page.locator('#listing-section-photos video')).toHaveCount(0);
-
-    // Rejecting the video must not block publishing the rest of a valid listing.
-    await page.getByLabel('Adınız *').fill('Test Buyer Short Video');
-    await page.getByLabel('Mobil nömrə *').fill('0501234569');
-    await page.getByRole('button', { name: 'Elan yayımla' }).first().click();
-    await expect(page.getByRole('heading', { name: 'Elan yaradıldı' })).toBeVisible({ timeout: 15000 });
-  });
-
-  test('video longer than 90s is rejected client-side', async ({ page }) => {
-    await authenticateBuyer(page);
-    await page.goto('/elanlar/yarat');
-    await fillVehicleDetailsUpToMedia(page);
-    await uploadPhotosAndWait(page, CREATE_LISTING_PHOTOS);
-
-    await videoInput(page).setInputFiles(VIDEO_TOO_LONG);
-    await expect(page.getByText('Video 5–90 saniyə arasında olmalıdır')).toBeVisible({ timeout: 20000 });
-    await expect(page.locator('#listing-section-photos video')).toHaveCount(0);
-  });
-
   test('fewer than 3 photos blocks publish with a minimum-photos error', async ({ page }) => {
     await authenticateBuyer(page);
     await page.goto('/elanlar/yarat');

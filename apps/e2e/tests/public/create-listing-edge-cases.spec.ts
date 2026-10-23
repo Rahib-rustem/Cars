@@ -1,4 +1,3 @@
-import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import { authenticateBuyer } from './helpers/auth';
 import { CREATE_LISTING_PHOTOS, fillVehicleDetailsUpToMedia } from './helpers/createListingFlow';
