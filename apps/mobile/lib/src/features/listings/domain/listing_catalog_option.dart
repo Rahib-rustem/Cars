@@ -11,6 +11,7 @@ final class ListingCatalogOption {
     this.powerHp,
     this.doors,
     this.seats,
+    this.seatsOptions = const [],
   });
 
   final String id;
@@ -58,6 +59,19 @@ final class ListingCatalogOption {
   /// no modification data attached) for the manual seats picker.
   final int? seats;
 
+  /// Every seat count the source offers for this modification (sorted) —
+  /// matches web's `mod.seatsOptions` (Palisade 3.5: 7 or 8). Empty for
+  /// any other option kind, and for older catalog rows that only carry
+  /// [seats].
+  final List<int> seatsOptions;
+
+  /// Seat counts a seller can pick once this modification is chosen:
+  /// [seatsOptions], else the single [seats], else none — web's
+  /// `modificationSeatChoices`.
+  List<int> get seatChoices => seatsOptions.isNotEmpty
+      ? seatsOptions
+      : (seats != null ? [seats!] : const []);
+
   @override
   bool operator ==(Object other) =>
       other is ListingCatalogOption &&
@@ -71,7 +85,8 @@ final class ListingCatalogOption {
       other.engineCapacityLiters == engineCapacityLiters &&
       other.powerHp == powerHp &&
       other.doors == doors &&
-      other.seats == seats;
+      other.seats == seats &&
+      _sameInts(other.seatsOptions, seatsOptions);
 
   @override
   int get hashCode => Object.hash(
@@ -83,6 +98,14 @@ final class ListingCatalogOption {
     photoUrl,
     featured,
     engineCapacityLiters,
-    Object.hash(powerHp, doors, seats),
+    Object.hash(powerHp, doors, seats, Object.hashAll(seatsOptions)),
   );
+}
+
+bool _sameInts(List<int> a, List<int> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }

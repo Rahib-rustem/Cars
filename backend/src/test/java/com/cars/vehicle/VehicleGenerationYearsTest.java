@@ -74,6 +74,70 @@ class VehicleGenerationYearsTest {
         assertArrayEquals(new Integer[]{2022, NOW}, VehicleCatalogService.effectiveYears(g, NOW));
     }
 
+    // V108 — the source's posting form lists a generation under years outside its production range:
+    // Palisade (live, 2026-10-24): 2018 → I (2018–2022), I Restyle (2022–2026), I Restyle 2 (2024–2026);
+    // 2023 → only the two restyles. The catalog offers exactly what the source offers.
+    private static VehicleGenerationEntry offered(String id, Integer from, Integer to, String label, List<Integer> years) {
+        var g = gen(id, from, to, label);
+        g.setOfferedYears(years);
+        return g;
+    }
+
+    @Test
+    void offeredYears_decideTheYearFilter_notTheProductionRange() {
+        var i = offered("I", 2018, 2022, "2018 – 2022", List.of(2018, 2019, 2020, 2021, 2022));
+        var r1 = offered("R1", 2022, 2026, "2022 – 2026", List.of(2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026));
+        var r2 = offered("R2", 2024, 2026, "2024 – 2026", List.of(2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026));
+        assertEquals(List.of("I", "R1", "R2"), ids(VehicleCatalogService.filterGenerationsByYear(List.of(i, r1, r2), 2018)));
+        assertEquals(List.of("R1", "R2"), ids(VehicleCatalogService.filterGenerationsByYear(List.of(i, r1, r2), 2023)));
+        assertEquals(List.of(), ids(VehicleCatalogService.filterGenerationsByYear(List.of(i, r1, r2), 2017)));
+    }
+
+    @Test
+    void offeredYears_formTheModelsYearList() {
+        var i = offered("I", 2018, 2022, "2018 – 2022", List.of(2019, 2018));
+        var r = offered("R", 2022, 2026, "2022 – 2026", List.of(2026, 2025));
+        assertEquals(List.of(2026, 2025, 2019, 2018), VehicleCatalogService.computeYears(List.of(i, r)));
+    }
+
+    @Test
+    void withoutOfferedYears_theProductionRangeStillApplies() {
+        var withYears = offered("new", 2024, 2026, "2024 – 2026", List.of(2026));
+        var plain = gen("old", 2010, 2015, "2010 – 2015");
+        assertEquals(List.of("old"), ids(VehicleCatalogService.filterGenerationsByYear(List.of(withYears, plain), 2012)));
+        // an empty list means "unknown", not "never offered" — the range decides
+        var empty = offered("empty", 2010, 2015, "2010 – 2015", List.of());
+        assertEquals(List.of("empty"), ids(VehicleCatalogService.filterGenerationsByYear(List.of(empty), 2012)));
+    }
+
+    @Test
+    void modificationOfferedYears_limitItToThoseYears_withoutThemEveryYear() {
+        var only2024 = new VehicleModificationEntry();
+        only2024.setId("only2024");
+        only2024.setOfferedYears(List.of(2024));
+        var always = new VehicleModificationEntry();
+        always.setId("always");
+        var ids = (java.util.function.Function<List<VehicleModificationEntry>, List<String>>)
+                l -> l.stream().map(VehicleModificationEntry::getId).toList();
+        assertEquals(List.of("only2024", "always"),
+                ids.apply(VehicleCatalogService.filterModsByOfferedYear(List.of(only2024, always), 2024)));
+        assertEquals(List.of("always"),
+                ids.apply(VehicleCatalogService.filterModsByOfferedYear(List.of(only2024, always), 2023)));
+        assertEquals(2, VehicleCatalogService.filterModsByOfferedYear(List.of(only2024, always), null).size());
+    }
+
+    @Test
+    void seatsOptions_listEverySourceChoice_elseTheSingleValue() {
+        var m = new VehicleModificationEntry();
+        m.setSeats(7);
+        m.setSeatsOptions(List.of(8, 7));
+        assertEquals(List.of(7, 8), VehicleCatalogService.seatsOptions(m));
+        var single = new VehicleModificationEntry();
+        single.setSeats(5);
+        assertEquals(List.of(5), VehicleCatalogService.seatsOptions(single));
+        assertEquals(List.of(), VehicleCatalogService.seatsOptions(new VehicleModificationEntry()));
+    }
+
     @Test
     void yearInRange_edges() {
         assertFalse(VehicleCatalogService.yearInRange(2019, null, null));

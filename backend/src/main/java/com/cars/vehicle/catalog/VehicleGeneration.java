@@ -2,11 +2,14 @@ package com.cars.vehicle.catalog;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "vehicle_generations")
@@ -50,6 +53,14 @@ public class VehicleGeneration {
 
     @Column(name = "year_to")
     private Integer yearTo;
+
+    /**
+     * Years under which the source's ad-posting form lists this generation (V108) — it does not
+     * follow the production range. Null → the range above decides, as before.
+     */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "offered_years", columnDefinition = "jsonb")
+    private List<Integer> offeredYears;
 
     @Column(name = "photo_url")
     private String photoUrl;

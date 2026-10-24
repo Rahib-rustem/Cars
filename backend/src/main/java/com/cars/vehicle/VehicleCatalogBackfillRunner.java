@@ -380,6 +380,7 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
                                 .yearsLabel(genEntry.getYearsLabel())
                                 .yearFrom(genEntry.getYearFrom())
                                 .yearTo(genEntry.getYearTo())
+                                .offeredYears(genEntry.getOfferedYears())
                                 .photoUrl(genEntry.getPhotoUrl())
                                 .thumbnailUrl(genEntry.getThumbnailUrl())
                                 .build());
@@ -424,6 +425,8 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
                                 .engineVolumeCc(modEntry.getEngineVolumeCc())
                                 .powerHp(modEntry.getPowerHp())
                                 .seats(modEntry.getSeats())
+                                .seatsOptions(modEntry.getSeatsOptions())
+                                .offeredYears(modEntry.getOfferedYears())
                                 .doors(modEntry.getDoors())
                                 .photoUrl(modEntry.getPhotoUrl())
                                 .thumbnailUrl(modEntry.getThumbnailUrl())

@@ -187,8 +187,24 @@ final class ListingVehicleSelection {
         doors: value == null
             ? ''
             : (value.doors != null ? value.doors.toString() : doors),
-        seats: value?.seats != null ? value!.seats.toString() : seats,
+        seats: _seatsAfterModificationPick(value, seats),
       );
+
+  // Web's `seatsAfterModificationPick`: the modification's only seat count
+  // is filled in; with several (the source offers 7 or 8) the field is left
+  // empty so the seller picks one, as on the source, instead of guessing
+  // the first; a modification without any seat data — or a clear — keeps
+  // the current value.
+  static String _seatsAfterModificationPick(
+    ListingCatalogOption? value,
+    String current,
+  ) {
+    if (value == null) return current;
+    final choices = value.seatChoices;
+    if (choices.length == 1) return choices.first.toString();
+    if (choices.length > 1) return '';
+    return current;
+  }
 
   /// Manual seat-count pick from [ListingVehicleProfile.seats] — matches
   /// web's own seats picker, which stays available even after a

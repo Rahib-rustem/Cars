@@ -31,6 +31,7 @@ import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers
 import { fuelTypeKey, transmissionTypeKey } from '@cars/shared';
 import { bodyCategoryIconUrl } from './bodyCategoryIcons';
 import { VehicleConditionFields } from './VehicleConditionFields';
+import { modificationSeatChoices, seatsAfterModificationPick } from './modificationSeats';
 
 interface Props {
   form: ListingFormState;
@@ -441,6 +442,16 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
     : null;
   const selectedColor = meta?.colors?.find((c) => c.name === form.color);
   const selectedMod = mods.find((m) => m.id === form.modificationId);
+  // seat counts offered: the chosen modification's own (the source's list for it), else the step's union
+  const selectedModSeats = modificationSeatChoices(selectedMod);
+  const seatChoices = selectedModSeats.length ? selectedModSeats : profile?.seats ?? [];
+  // chips show the catalog's own option text ("Avtomat (AT)"), the same words the option button had
+  const catalogFuelName = form.fuelTypeId
+    ? (profile?.fuelTypes ?? []).find((o) => o.id === form.fuelTypeId)?.name ?? selectedMod?.fuelTypeName ?? ''
+    : '';
+  const catalogTransmissionName = form.transmissionId
+    ? (profile?.transmissions ?? []).find((o) => o.id === form.transmissionId)?.name ?? selectedMod?.transmissionName ?? ''
+    : '';
 
   const prevErrorsKeyRef = useRef('');
   const prevIncompleteRef = useRef<SectionId | null>(null);
@@ -844,7 +855,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
       )}
 
       {(showFuel || showDrivetrain || showTransmission || showModification || showEngineSpecs
-        || (showColorBlock && (profile?.seats?.length ?? 0) > 0)) && (
+        || (showColorBlock && seatChoices.length > 0)) && (
         <FormGroup title={t('listing.create.step.specs')}>
           {(form.fuelTypeId || form.drivetrainId || form.transmissionId || form.modificationId
             || (!hasCascade && Boolean(form.fuelType && form.transmission))) && (
@@ -853,7 +864,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                 <SelectedChip
                   id="fuelType"
                   fieldLabel={t('car.fuel')}
-                  value={form.fuelType ? t(fuelTypeKey(form.fuelType as FuelType)) : form.fuelTypeId}
+                  value={catalogFuelName || (form.fuelType ? t(fuelTypeKey(form.fuelType as FuelType)) : form.fuelTypeId)}
                   clearLabel={clearLabel}
                   onClear={() => {
                     onChange({
@@ -893,7 +904,8 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                 <SelectedChip
                   id="transmission"
                   fieldLabel={t('car.transmission')}
-                  value={form.transmission ? t(transmissionTypeKey(form.transmission as Transmission)) : form.transmissionId}
+                  value={catalogTransmissionName
+                    || (form.transmission ? t(transmissionTypeKey(form.transmission as Transmission)) : form.transmissionId)}
                   clearLabel={clearLabel}
                   onClear={() => {
                     onChange({
@@ -1001,7 +1013,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                     transmission: (mod.transmission as Transmission) || form.transmission,
                     engineSize: mod.engineCapacityLiters != null ? String(mod.engineCapacityLiters) : form.engineSize,
                     horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
-                    seats: mod.seats != null ? String(mod.seats) : form.seats,
+                    seats: seatsAfterModificationPick(mod, form.seats),
                     doors: mod.doors != null ? String(mod.doors) : form.doors,
                     color: '',
                   })
@@ -1095,11 +1107,11 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
             />
           )}
 
-          {hasCascade && showColorBlock && (profile?.seats?.length ?? 0) > 0 && (
+          {hasCascade && showColorBlock && seatChoices.length > 0 && (
             <div className="space-y-2.5">
               <h3 className="text-sm font-semibold text-gray-900">{t('listing.create.seats')}</h3>
               <div className="flex flex-wrap gap-2">
-                {(profile?.seats ?? []).map((n) => {
+                {seatChoices.map((n) => {
                   const selected = form.seats === String(n);
                   return (
                     <Button

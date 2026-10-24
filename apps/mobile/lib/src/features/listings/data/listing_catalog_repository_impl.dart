@@ -162,7 +162,14 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
             source.generations,
             (item) => (
               id: item.id,
-              name: item.name,
+              // "2024 – 2026, I Restaylinq 2" — the years and the name, as
+              // web's GenerationPicker and the source's own form show it;
+              // the bare name can't tell two same-named generations apart.
+              name: [
+                if ((item.yearsLabel ?? '').trim().isNotEmpty)
+                  item.yearsLabel!.trim(),
+                if ((item.name ?? '').trim().isNotEmpty) item.name!.trim(),
+              ].join(', '),
               logoUrl: null,
               hex: null,
               iconUrl: null,
@@ -234,6 +241,7 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
                   powerHp: item.powerHp,
                   doors: item.doors,
                   seats: item.seats,
+                  seatsOptions: [...?item.seatsOptions],
                 ),
           ],
           // Valid seat counts for this vehicle — kept as raw ints (same

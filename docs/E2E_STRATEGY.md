@@ -59,6 +59,11 @@
 | `listingFormSchema` — video create sorğusundan çıxarıldı | səyahət testi uğursuz | ✘ "gözlənilən 1 video, alınan 0"; bərpadan sonra ✔ |
 | Magic-bytes yoxlaması | — | müdafiə iki qatlıdır (tip + dekod); tək mutasiya saxta faylı keçirmir — davranış qorunur |
 
+### Kataloq — ekran qatı (`tests/public/catalog/`, 2026-10-24)
+- `form-offers-catalog-options.spec.ts` — elan formasında hər addım (il, ban, nəsil, yanacaq, ötürücü, qutu, modifikasiya) kataloq API-sinin verdiyi seçimlərin **hamısını** göstərir; Palisade 2025 Hibrid → ötürücü Ön və Tam. Mənbə ↔ API tərəfini `scripts/verify-catalog-formdata-full.py` yoxlayır; bu test API ↔ ekran tərəfini bağlayır.
+- Qırmızı → yaşıl: köhnə kataloqlu stenddə ✘ (ötürücü addımında yalnız "Ön"), yeni JSON-la ✔; 5/5 təkrar.
+- Stend qeydi: e2e bazasında kataloq cədvəlləri boş olmalıdır (backend JSON-dan oxuyur). Keş-izləyici testindən qalan 1 sətir ("Watch Test") bütün kataloqu 1 markaya endirmişdi — silindi.
+
 ### Tapılan məhsul məsələsi
 - **Tək seçimli addımda 480 ms yarışı** — ✅ düzəldildi (2026-10-23). Mexanizm: seçim menyusu eyni yerdə "seçilmiş" çiplə əvəz olunur və **bütün çip** seçimi silən düymədir; avtomatik seçim (480 ms) istifadəçinin klikindən bir an əvvəl gəlirsə, klik çipə düşüb seçimi silirdi (e2e kaskadı da elə ilişirdi). **Əvvəl:** ilk anda çipə klik = seçim silinir. **İndi:** `SelectedChip` görünəndən sonra ilk `CHIP_CLEAR_GUARD_MS` (500 ms) ərzində klik nəzərə alınmır; sonrakı qəsdli klik yenə silir. Test: `SelectedChip.clearGuard.test.tsx` — qorumasız ✘, qoruma ilə ✔.
 - **Müşahidə (araşdırılacaq):** video testlərindən dərhal sonra şəkil yükləməsi bir dəfə 30 s-dən çox "Yüklənir…" qaldı; ayrıca 5/5 keçdi. Server yük altında (video emalı) şəkil təsdiqinin yavaşlaması ola bilər — mərhələ 2-də ölçüləcək.

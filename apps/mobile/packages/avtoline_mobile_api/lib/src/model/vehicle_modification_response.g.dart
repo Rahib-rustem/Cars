@@ -43,6 +43,8 @@ abstract class _$VehicleModificationResponseCWProxy {
 
   VehicleModificationResponse seats(int? seats);
 
+  VehicleModificationResponse seatsOptions(List<int>? seatsOptions);
+
   VehicleModificationResponse transmission(String? transmission);
 
   VehicleModificationResponse transmissionId(String? transmissionId);
@@ -73,6 +75,7 @@ abstract class _$VehicleModificationResponseCWProxy {
     String? optionName,
     int? powerHp,
     int? seats,
+    List<int>? seatsOptions,
     String? transmission,
     String? transmissionId,
     String? transmissionName,
@@ -150,6 +153,10 @@ class _$VehicleModificationResponseCWProxyImpl
   VehicleModificationResponse seats(int? seats) => this(seats: seats);
 
   @override
+  VehicleModificationResponse seatsOptions(List<int>? seatsOptions) =>
+      this(seatsOptions: seatsOptions);
+
+  @override
   VehicleModificationResponse transmission(String? transmission) =>
       this(transmission: transmission);
 
@@ -186,6 +193,7 @@ class _$VehicleModificationResponseCWProxyImpl
     Object? optionName = const $CopyWithPlaceholder(),
     Object? powerHp = const $CopyWithPlaceholder(),
     Object? seats = const $CopyWithPlaceholder(),
+    Object? seatsOptions = const $CopyWithPlaceholder(),
     Object? transmission = const $CopyWithPlaceholder(),
     Object? transmissionId = const $CopyWithPlaceholder(),
     Object? transmissionName = const $CopyWithPlaceholder(),
@@ -259,6 +267,10 @@ class _$VehicleModificationResponseCWProxyImpl
           ? _value.seats
           // ignore: cast_nullable_to_non_nullable
           : seats as int?,
+      seatsOptions: seatsOptions == const $CopyWithPlaceholder()
+          ? _value.seatsOptions
+          // ignore: cast_nullable_to_non_nullable
+          : seatsOptions as List<int>?,
       transmission: transmission == const $CopyWithPlaceholder()
           ? _value.transmission
           // ignore: cast_nullable_to_non_nullable
@@ -313,6 +325,10 @@ VehicleModificationResponse _$VehicleModificationResponseFromJson(
     optionName: $checkedConvert('optionName', (v) => v as String?),
     powerHp: $checkedConvert('powerHp', (v) => (v as num?)?.toInt()),
     seats: $checkedConvert('seats', (v) => (v as num?)?.toInt()),
+    seatsOptions: $checkedConvert(
+      'seatsOptions',
+      (v) => (v as List<dynamic>?)?.map((e) => (e as num).toInt()).toList(),
+    ),
     transmission: $checkedConvert('transmission', (v) => v as String?),
     transmissionId: $checkedConvert('transmissionId', (v) => v as String?),
     transmissionName: $checkedConvert('transmissionName', (v) => v as String?),
@@ -340,6 +356,7 @@ Map<String, dynamic> _$VehicleModificationResponseToJson(
   'optionName': ?instance.optionName,
   'powerHp': ?instance.powerHp,
   'seats': ?instance.seats,
+  'seatsOptions': ?instance.seatsOptions,
   'transmission': ?instance.transmission,
   'transmissionId': ?instance.transmissionId,
   'transmissionName': ?instance.transmissionName,

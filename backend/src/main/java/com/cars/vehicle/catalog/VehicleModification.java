@@ -2,12 +2,15 @@ package com.cars.vehicle.catalog;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "vehicle_modifications")
@@ -63,6 +66,16 @@ public class VehicleModification {
     private Integer powerHp;
 
     private Integer seats;
+
+    /** Every seat count the source offers for this modification (V108); null → just {@link #seats}. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "seats_options", columnDefinition = "jsonb")
+    private List<Integer> seatsOptions;
+
+    /** Years the source's posting form offers this modification under (V108); null → every year. */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "offered_years", columnDefinition = "jsonb")
+    private List<Integer> offeredYears;
 
     private Integer doors;
 

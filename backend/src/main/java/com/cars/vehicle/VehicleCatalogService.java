@@ -784,6 +784,7 @@ public class VehicleCatalogService {
         if (f.getYear() != null && !StringUtils.hasText(f.getGenerationId())) {
             afterGeneration = filterModsByGenerations(allMods, generationPool);
         }
+        afterGeneration = filterModsByOfferedYear(afterGeneration, f.getYear());
 
         List<VehicleModificationEntry> afterCategory = filterModsByCategory(
                 afterGeneration,
@@ -809,9 +810,7 @@ public class VehicleCatalogService {
         Set<Integer> seatSet = new LinkedHashSet<>();
         Set<Integer> doorSet = new LinkedHashSet<>();
         for (VehicleModificationEntry mod : afterTransmission) {
-            if (mod.getSeats() != null) {
-                seatSet.add(mod.getSeats());
-            }
+            seatSet.addAll(seatsOptions(mod));
             if (mod.getDoors() != null) {
                 doorSet.add(mod.getDoors());
             }
@@ -944,6 +943,7 @@ public class VehicleCatalogService {
         copy.setYearsLabel(source.getYearsLabel());
         copy.setYearFrom(source.getYearFrom());
         copy.setYearTo(source.getYearTo());
+        copy.setOfferedYears(source.getOfferedYears());
         copy.setPhotoUrl(source.getPhotoUrl());
         copy.setThumbnailUrl(source.getThumbnailUrl());
         if (source.getCategories() == null) {
@@ -1177,6 +1177,7 @@ public class VehicleCatalogService {
         genEntry.setYearsLabel(dbGen.getYearsLabel());
         genEntry.setYearFrom(dbGen.getYearFrom());
         genEntry.setYearTo(dbGen.getYearTo());
+        genEntry.setOfferedYears(dbGen.getOfferedYears());
         genEntry.setPhotoUrl(dbGen.getPhotoUrl());
         genEntry.setThumbnailUrl(dbGen.getThumbnailUrl());
 
@@ -1237,6 +1238,8 @@ public class VehicleCatalogService {
         e.setEngineVolumeCc(mod.getEngineVolumeCc());
         e.setPowerHp(mod.getPowerHp());
         e.setSeats(mod.getSeats());
+        e.setSeatsOptions(mod.getSeatsOptions());
+        e.setOfferedYears(mod.getOfferedYears());
         e.setDoors(mod.getDoors());
         e.setPhotoUrl(mod.getPhotoUrl());
         e.setThumbnailUrl(mod.getThumbnailUrl());
@@ -1435,6 +1438,10 @@ public class VehicleCatalogService {
         int currentYear = java.time.Year.now().getValue();
         Set<Integer> years = new LinkedHashSet<>();
         for (VehicleGenerationEntry generation : generations) {
+            if (hasOfferedYears(generation)) {
+                years.addAll(generation.getOfferedYears());
+                continue;
+            }
             Integer[] range = effectiveYears(generation, currentYear);
             if (range[0] != null && range[1] != null && range[0] <= range[1]) {
                 IntStream.rangeClosed(range[0], range[1]).forEach(years::add);
@@ -1444,7 +1451,29 @@ public class VehicleCatalogService {
     }
 
     /**
-     * Generations produced in {@code year}. A generation without any year used to match EVERY year
+     * Modifications the source's form offers in {@code year}: one with {@code offeredYears} only in
+     * those years (a generation's engines can change from year to year), one without in every year.
+     */
+    static List<VehicleModificationEntry> filterModsByOfferedYear(List<VehicleModificationEntry> mods, Integer year) {
+        if (year == null) {
+            return mods;
+        }
+        return mods.stream()
+                .filter(m -> m.getOfferedYears() == null || m.getOfferedYears().isEmpty()
+                        || m.getOfferedYears().contains(year))
+                .toList();
+    }
+
+    /** The source's posting form lists this generation under exactly these years (V108). */
+    static boolean hasOfferedYears(VehicleGenerationEntry g) {
+        return g.getOfferedYears() != null && !g.getOfferedYears().isEmpty();
+    }
+
+    /**
+     * Generations offered for {@code year}. When the source's form told us the years it lists a
+     * generation under ({@code offeredYears}), exactly those — the source does not follow the
+     * production range (2018 Palisade also lists the 2022 / 2024 restyles), and the catalog must
+     * offer what the source offers. Otherwise: produced in {@code year}. A generation without any year used to match EVERY year
      * (BMW 5-series 2019 offered E12 1976–81 because a group member had no years). Now an undated
      * generation is left out whenever the list has dated ones; only a model with no dates at all
      * keeps everything, because there is nothing to filter by.
@@ -1458,12 +1487,16 @@ public class VehicleCatalogService {
         }
         int currentYear = java.time.Year.now().getValue();
         boolean anyDated = generations.stream()
-                .anyMatch(g -> effectiveYears(g, currentYear)[0] != null || effectiveYears(g, currentYear)[1] != null);
+                .anyMatch(g -> hasOfferedYears(g)
+                        || effectiveYears(g, currentYear)[0] != null || effectiveYears(g, currentYear)[1] != null);
         if (!anyDated) {
             return generations;
         }
         return generations.stream()
                 .filter(g -> {
+                    if (hasOfferedYears(g)) {
+                        return g.getOfferedYears().contains(year);
+                    }
                     Integer[] range = effectiveYears(g, currentYear);
                     return yearInRange(year, range[0], range[1]);
                 })
@@ -1687,7 +1720,11 @@ public class VehicleCatalogService {
                 : null;
         String hp = entry.getPowerHp() != null ? entry.getPowerHp() + " a.g." : null;
         String label;
-        if (liters != null && hp != null) {
+        if (StringUtils.hasText(entry.getOptionName())) {
+            // the source's own text for the option ("2.5 l / 165.0 kWh / 334 a.g.") — the seller must
+            // read what the source's form shows; the composed "2.5 l / 334 a.g." dropped the battery
+            label = entry.getOptionName();
+        } else if (liters != null && hp != null) {
             label = liters + " / " + hp;
         } else if (liters != null) {
             label = liters;
@@ -1721,8 +1758,17 @@ public class VehicleCatalogService {
                 .engineVolumeCc(entry.getEngineVolumeCc())
                 .powerHp(entry.getPowerHp())
                 .seats(entry.getSeats())
+                .seatsOptions(seatsOptions(entry))
                 .doors(entry.getDoors())
                 .build();
+    }
+
+    /** Seat counts a seller can pick for this modification: the source's list, else the one value. */
+    static List<Integer> seatsOptions(VehicleModificationEntry entry) {
+        if (entry.getSeatsOptions() != null && !entry.getSeatsOptions().isEmpty()) {
+            return entry.getSeatsOptions().stream().filter(Objects::nonNull).distinct().sorted().toList();
+        }
+        return entry.getSeats() != null ? List.of(entry.getSeats()) : List.of();
     }
 
     private static String formatLiters(double liters) {

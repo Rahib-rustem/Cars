@@ -91,6 +91,8 @@ export interface VehicleModification {
   engineVolumeCc?: number | null;
   powerHp?: number | null;
   seats?: number | null;
+  /** Every seat count the source offers for this modification (sorted); [seats] when it offers one. */
+  seatsOptions?: number[];
   doors?: number | null;
 }
 

@@ -4747,6 +4747,13 @@
             "type" : "integer",
             "format" : "int32"
           },
+          "seatsOptions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int32"
+            }
+          },
           "transmission" : {
             "type" : "string"
           },

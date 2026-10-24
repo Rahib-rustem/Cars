@@ -52,6 +52,8 @@ class VehicleModificationResponse {
 
     this.seats,
 
+    this.seatsOptions,
+
     this.transmission,
 
     this.transmissionId,
@@ -110,6 +112,9 @@ class VehicleModificationResponse {
   @JsonKey(name: r'seats', required: false, includeIfNull: false)
   final int? seats;
 
+  @JsonKey(name: r'seatsOptions', required: false, includeIfNull: false)
+  final List<int>? seatsOptions;
+
   @JsonKey(name: r'transmission', required: false, includeIfNull: false)
   final String? transmission;
 
@@ -140,6 +145,7 @@ class VehicleModificationResponse {
           other.optionName == optionName &&
           other.powerHp == powerHp &&
           other.seats == seats &&
+          other.seatsOptions == seatsOptions &&
           other.transmission == transmission &&
           other.transmissionId == transmissionId &&
           other.transmissionName == transmissionName;
@@ -163,6 +169,7 @@ class VehicleModificationResponse {
       optionName.hashCode +
       powerHp.hashCode +
       seats.hashCode +
+      seatsOptions.hashCode +
       transmission.hashCode +
       transmissionId.hashCode +
       transmissionName.hashCode;
