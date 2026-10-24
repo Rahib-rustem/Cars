@@ -74,6 +74,8 @@ export 'package:avtoline_mobile_api/src/model/pageable.dart';
 export 'package:avtoline_mobile_api/src/model/pageable_object.dart';
 export 'package:avtoline_mobile_api/src/model/presign_request.dart';
 export 'package:avtoline_mobile_api/src/model/presign_response.dart';
+export 'package:avtoline_mobile_api/src/model/price_assessment_request.dart';
+export 'package:avtoline_mobile_api/src/model/price_outlier_assessment.dart';
 export 'package:avtoline_mobile_api/src/model/register_device_request.dart';
 export 'package:avtoline_mobile_api/src/model/report_listing_request.dart';
 export 'package:avtoline_mobile_api/src/model/salon_profile_data.dart';

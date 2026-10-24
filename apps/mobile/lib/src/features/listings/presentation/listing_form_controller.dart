@@ -16,6 +16,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_pro
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_value_mapper.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repository.dart';
@@ -29,6 +30,7 @@ final class ListingFormController extends ChangeNotifier {
     ListingPolicyRepository? policyRepository,
     int? listingId,
     Duration autoSelectDelay = const Duration(milliseconds: 900),
+    Duration priceAssessmentDelay = const Duration(milliseconds: 450),
   }) : this._(
          ownerId,
          catalog,
@@ -37,6 +39,7 @@ final class ListingFormController extends ChangeNotifier {
          policyRepository,
          listingId,
          autoSelectDelay,
+         priceAssessmentDelay,
        );
 
   ListingFormController._(
@@ -47,6 +50,7 @@ final class ListingFormController extends ChangeNotifier {
     this._policyRepository,
     this._listingId,
     this.autoSelectDelay,
+    this.priceAssessmentDelay,
   );
 
   static const minimumYear = 1900;
@@ -124,6 +128,44 @@ final class ListingFormController extends ChangeNotifier {
   /// choice, normal flow can continue."
   void _notePick(Object? value) {
     cascadePaused = value == null;
+  }
+
+  /// Web's usePriceAssessment debounce (PRICE_ASSESSMENT_DEBOUNCE_MS).
+  final Duration priceAssessmentDelay;
+
+  /// The server's latest answer for the current price inputs, or null while
+  /// unknown / not askable — drives the same outlier warning as web.
+  ListingPriceAssessment? priceAssessment;
+  ListingPriceAssessmentQuery? _priceQuery;
+  Timer? _priceAssessmentTimer;
+
+  /// Every change to the form goes through here, so the price check follows
+  /// exactly web's inputs (make, model, year, price, currency, mileage,
+  /// city, hit/painted/for parts) without each update method knowing about it.
+  @override
+  void notifyListeners() {
+    _schedulePriceAssessment();
+    super.notifyListeners();
+  }
+
+  void _schedulePriceAssessment() {
+    if (_disposed) return;
+    final query = ListingPriceAssessmentQuery.fromDraft(draft);
+    if (query == _priceQuery) return;
+    _priceQuery = query;
+    _priceAssessmentTimer?.cancel();
+    priceAssessment = null;
+    final listings = _listings;
+    if (query == null || listings == null) return;
+    _priceAssessmentTimer = Timer(priceAssessmentDelay, () async {
+      final result = await listings.assessPrice(query);
+      if (_disposed || query != _priceQuery) return; // a newer input won
+      priceAssessment = switch (result) {
+        Success(value: final value) => value,
+        Failure() => null,
+      };
+      super.notifyListeners();
+    });
   }
 
   int _modelRequest = 0;
@@ -967,6 +1009,7 @@ final class ListingFormController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _makeSearchDebounce?.cancel();
+    _priceAssessmentTimer?.cancel();
     super.dispose();
   }
 }

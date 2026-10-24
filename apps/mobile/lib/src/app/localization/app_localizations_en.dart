@@ -1591,6 +1591,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingPrice => 'Price';
 
   @override
+  String listingPriceOutlierWarning(String min, String max) {
+    return 'The price is outside the $min–$max range for similar listings. The listing will be sent for moderation.';
+  }
+
+  @override
   String get listingCurrency => 'Currency';
 
   @override

@@ -3046,6 +3046,12 @@ abstract class AppLocalizations {
   /// **'Qiymət'**
   String get listingPrice;
 
+  /// No description provided for @listingPriceOutlierWarning.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət bənzər elanların {min}–{max} aralığından kənardadır. Elan moderasiyaya göndəriləcək.'**
+  String listingPriceOutlierWarning(String min, String max);
+
   /// No description provided for @listingCurrency.
   ///
   /// In az, this message translates to:

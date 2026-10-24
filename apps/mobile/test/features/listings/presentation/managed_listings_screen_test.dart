@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -214,6 +215,13 @@ final class _StallingListingRepository implements ListingRepository {
     required String submissionKey,
     int? listingId,
   }) => throw UnimplementedError();
+
+  @override
+  Future<Result<ListingPriceAssessment>> assessPrice(
+    ListingPriceAssessmentQuery query,
+  ) async => const Success(
+    ListingPriceAssessment(available: false, outlier: false),
+  );
 }
 
 final class _FakeListingRepository implements ListingRepository {
@@ -237,6 +245,13 @@ final class _FakeListingRepository implements ListingRepository {
     required String submissionKey,
     int? listingId,
   }) => throw UnimplementedError();
+
+  @override
+  Future<Result<ListingPriceAssessment>> assessPrice(
+    ListingPriceAssessmentQuery query,
+  ) async => const Success(
+    ListingPriceAssessment(available: false, outlier: false),
+  );
 }
 
 final class _FakeManagementRepository implements ListingManagementRepository {

@@ -6,6 +6,11 @@ void main() {
   final instance = AvtolineMobileApi().getMobileListingsApi();
 
   group(MobileListingsApi, () {
+    //Future<PriceOutlierAssessment> assessPrice(PriceAssessmentRequest priceAssessmentRequest) async
+    test('test assessPrice', () async {
+      // TODO
+    });
+
     //Future<CarResponse> bump(int id) async
     test('test bump', () async {
       // TODO
