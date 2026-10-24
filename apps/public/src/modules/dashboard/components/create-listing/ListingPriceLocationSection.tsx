@@ -9,6 +9,7 @@ import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListi
 import type { ListingFormState } from './listingFormSchema';
 import { FormGroup, FormSection } from './ListingDetailsForm';
 import { PriceCurrencyField } from './PriceCurrencyField';
+import { PriceOutlierWarning, usePriceAssessment } from './usePriceAssessment';
 import { MileageUnitField } from './MileageUnitField';
 import { CityGridPicker } from './CityGridPicker';
 import { ListingCustomsField } from './ListingCustomsField';
@@ -39,6 +40,8 @@ const ERROR_KEYS: Record<'price' | 'mileage' | 'location', TranslationKey> = {
 export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
   const { t } = useI18n();
   const orderListingEligible = useOrderListingEligible();
+  // same advisory check as the edit form (Step2Specs) — before 2026-10-24 only editing warned
+  const priceAssessment = usePriceAssessment(form);
 
   useEffect(() => {
     if (!orderListingEligible && form.availableByOrder) {
@@ -72,6 +75,11 @@ export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
             onUnitChange={(mileageUnit) => onChange({ mileageUnit })}
           />
         </FormSection>
+        {priceAssessment?.outlier ? (
+          <div className="sm:col-span-2">
+            <PriceOutlierWarning assessment={priceAssessment} />
+          </div>
+        ) : null}
       </div>
 
       <FormSection id="location" label={t('car.location')} error={err('location')} hideErrorMessage>

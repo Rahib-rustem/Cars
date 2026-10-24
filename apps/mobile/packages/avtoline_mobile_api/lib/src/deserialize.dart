@@ -48,6 +48,8 @@ import 'package:avtoline_mobile_api/src/model/pageable.dart';
 import 'package:avtoline_mobile_api/src/model/pageable_object.dart';
 import 'package:avtoline_mobile_api/src/model/presign_request.dart';
 import 'package:avtoline_mobile_api/src/model/presign_response.dart';
+import 'package:avtoline_mobile_api/src/model/price_assessment_request.dart';
+import 'package:avtoline_mobile_api/src/model/price_outlier_assessment.dart';
 import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
 import 'package:avtoline_mobile_api/src/model/report_listing_request.dart';
 import 'package:avtoline_mobile_api/src/model/salon_profile_data.dart';
@@ -247,6 +249,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'PresignResponse':
       return PresignResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PriceAssessmentRequest':
+      return PriceAssessmentRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PriceOutlierAssessment':
+      return PriceOutlierAssessment.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'RegisterDeviceRequest':
       return RegisterDeviceRequest.fromJson(value as Map<String, dynamic>)

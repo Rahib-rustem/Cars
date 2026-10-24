@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_city_picker.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_section_title.dart';
@@ -119,6 +120,11 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
             ),
           ),
         ),
+        if (widget.controller.priceAssessment case final assessment?
+            when assessment.showsWarning) ...[
+          const SizedBox(height: AppSpacing.sm),
+          _PriceOutlierWarning(assessment: assessment),
+        ],
         const SizedBox(height: AppSpacing.md),
         ListingCityPicker(controller: widget.controller),
         const SizedBox(height: AppSpacing.md),
@@ -361,6 +367,49 @@ class _UnitToggle extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Web's PriceOutlierWarning: the comparable range for a price far outside
+/// it — advisory only, the listing can still be published (it goes to
+/// moderation, which the text says).
+class _PriceOutlierWarning extends StatelessWidget {
+  const _PriceOutlierWarning({required this.assessment});
+
+  final ListingPriceAssessment assessment;
+
+  @override
+  Widget build(BuildContext context) {
+    final currency = assessment.currency!;
+    return Container(
+      key: const Key('listingPriceOutlierWarning'),
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        color: AppColors.warning.withValues(alpha: 0.08),
+        border: Border.all(color: AppColors.warning.withValues(alpha: 0.4)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(
+            Icons.warning_amber_rounded,
+            color: AppColors.warning,
+            size: 20,
+          ),
+          const SizedBox(width: AppSpacing.xs),
+          Expanded(
+            child: Text(
+              context.l10n.listingPriceOutlierWarning(
+                formatListingPriceLikeWeb(assessment.lowerBound!, currency),
+                formatListingPriceLikeWeb(assessment.upperBound!, currency),
+              ),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

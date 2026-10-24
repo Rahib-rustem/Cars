@@ -1596,6 +1596,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingPrice => 'Цена';
 
   @override
+  String listingPriceOutlierWarning(String min, String max) {
+    return 'Цена выходит за пределы диапазона $min–$max для похожих объявлений. Объявление будет отправлено на модерацию.';
+  }
+
+  @override
   String get listingCurrency => 'Валюта';
 
   @override

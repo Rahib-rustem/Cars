@@ -172,11 +172,23 @@ sahibin telefonu. `PhoneMask` maskalama məntiqi frontend-in `obfuscatePhone()`-
 
 ## 8. Qiymət qiymətləndirməsi
 
-`POST /api/cars/price-assessment` — açıq, tövsiyə xarakterlidir, elanı bloklamır. Median × 0.35–3.0
-aralığından kənara çıxanda `outlier=true` qaytarır (§4-dəki eyni `PriceOutlierService`).
+`POST /api/cars/price-assessment` (web) və `POST /api/mobile/v1/listings/price-assessment` (mobil) —
+**giriş tələb edir** (web: `SecurityConfig`-də ayrıca icazə yoxdur → `anyRequest().authenticated()`;
+anonim satıcıda sorğu alınmır, xəbərdarlıq görünmür), tövsiyə xarakterlidir, elanı bloklamır. Median ×
+0.35–3.0 aralığından kənara çıxanda `outlier=true` qaytarır (§4-dəki eyni `PriceOutlierService`; iki
+endpoint eyni servisi çağırır).
 
-**Frontend-də UI göstərilmir:** `PUBLIC_AI_FEATURES_ENABLED=false` olduğu üçün
-`Step2Specs.tsx`-dəki AI-təklif paneli gizlədilib (endpoint özü işləkdir, sadəcə UI söndürülüb).
+**Formada xəbərdarlıq** ("Qiymət bənzər elanların {min}–{max} aralığından kənardadır…"):
+- **Əvvəl (2026-10-24-ə qədər):** yalnız web-in **redaktə** formasında (`Step2Specs.tsx`); web-in elan
+  **yaratma** formasında və mobil tətbiqdə yox idi. (Bu bölmə əvvəl "UI göstərilmir" deyirdi — səhv idi:
+  `PUBLIC_AI_FEATURES_ENABLED=false` yalnız AI-təklif panelini gizlədir, qiymət xəbərdarlığını yox.)
+- **İndi:** web yaratma + redaktə forması eyni `usePriceAssessment` hook-u və `PriceOutlierWarning`
+  komponentini işlədir; mobil `ListingFormController` eyni girişlərlə (marka, model, il, qiymət, valyuta,
+  yürüşdən vəziyyət, şəhər, vurulub/rənglənib/ehtiyat hissə üçün), eyni 450 ms gecikmə ilə soruşur və
+  `ListingCommercialSection`-da eyni mətni (az/en/ru) eyni formatda ("60 000 AZN") göstərir. Köhnəlmiş
+  cavab yeni girişin üstünə yazılmır; xəta xəbərdarlıq göstərmir.
+- **Testlər:** `usePriceAssessment.test.tsx` (web), `MobileListingControllerTest`,
+  `listing_price_assessment_test.dart` (mobil — mutasiya ilə yoxlanıb).
 
 **§1-dəki `priceBadge`/`estimatedFairPrice` ilə QARIŞDIRILMASIN** — bu tamam fərqli, canlı işləyən
 bir advisory endpoint-dir; `priceBadge` isə (gecə hesablanmalı olan, amma heç bir scheduled job-u
@@ -262,7 +274,7 @@ daxilində dolayı əhatə var.
 | GET | `/api/cars/{id}` | açıq (+ opsional principal) | ID ilə detal |
 | GET | `/api/cars/{id}/contact-phone` | açıq, IP rate-limit | Telefonu aç |
 | POST | `/api/cars/{id}/view` | açıq | Görüntü sayğacı (beacon) |
-| POST | `/api/cars/price-assessment` | açıq | Qiymət kənarlaşması yoxlaması |
+| POST | `/api/cars/price-assessment` | giriş tələb edir | Qiymət kənarlaşması yoxlaması (mobil: `/api/mobile/v1/listings/price-assessment`) |
 | POST | `/api/cars` | `DEALER`/`BUYER`/`ADMIN` | Elan yarat |
 | PUT | `/api/cars/{id}` | eyni, sahib | Redaktə (→ `PENDING_REVIEW`) |
 | DELETE | `/api/cars/{id}` | eyni, sahib/admin | Hard delete |

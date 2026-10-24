@@ -513,6 +513,8 @@
   "listingCreditAvailable": "В кредит",
   "listingCommercialTitle": "Цена и место",
   "listingPrice": "Цена",
+  "listingPriceOutlierWarning": "Цена выходит за пределы диапазона {min}–{max} для похожих объявлений. Объявление будет отправлено на модерацию.",
+  "@listingPriceOutlierWarning": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
   "listingCurrency": "Валюта",
   "listingMileage": "Пробег",
   "listingMileageUnit": "Единица пробега",

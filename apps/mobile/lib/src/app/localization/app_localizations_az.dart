@@ -1586,6 +1586,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingPrice => 'Qiymət';
 
   @override
+  String listingPriceOutlierWarning(String min, String max) {
+    return 'Qiymət bənzər elanların $min–$max aralığından kənardadır. Elan moderasiyaya göndəriləcək.';
+  }
+
+  @override
   String get listingCurrency => 'Valyuta';
 
   @override

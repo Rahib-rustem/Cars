@@ -513,6 +513,8 @@
   "listingCreditAvailable": "Available on credit",
   "listingCommercialTitle": "Price and location",
   "listingPrice": "Price",
+  "listingPriceOutlierWarning": "The price is outside the {min}–{max} range for similar listings. The listing will be sent for moderation.",
+  "@listingPriceOutlierWarning": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
   "listingCurrency": "Currency",
   "listingMileage": "Mileage",
   "listingMileageUnit": "Mileage unit",

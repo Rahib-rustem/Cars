@@ -516,8 +516,9 @@ flag söndürüldükdə belə nav item-in düzgün deqradasiya etdiyi təsdiqlə
 "Rəsmi" (`OFFICIAL_REPRESENTATIVE`) nişanı bunlardan **tam ayrıdır** — admin-in tək-tək elana
 verdiyi ayrı bir icazədir (`DealerBrandAuthorization`), bu flag-lərə bağlı deyil.
 
-`PUBLIC_AI_FEATURES_ENABLED=false` həm də `LISTINGS.md` §8-dəki qiymət-təklif panelini gizlədir
-— backend endpoint-i (`POST /cars/price-assessment`) özü işləkdir, sadəcə UI söndürülüb.
+`PUBLIC_AI_FEATURES_ENABLED=false` yalnız AI-təklif panelini gizlədir — qiymət kənarlaşması
+xəbərdarlığı (`POST /cars/price-assessment`) web-in yaratma və redaktə formasında və mobil tətbiqdə
+göstərilir (`LISTINGS.md` §8; əvvəl bu sətir onu da "söndürülüb" sayırdı — səhv idi).
 
 ---
 

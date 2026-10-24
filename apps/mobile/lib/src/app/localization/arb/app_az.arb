@@ -513,6 +513,8 @@
   "listingCreditAvailable": "Kreditlə",
   "listingCommercialTitle": "Qiymət və yer",
   "listingPrice": "Qiymət",
+  "listingPriceOutlierWarning": "Qiymət bənzər elanların {min}–{max} aralığından kənardadır. Elan moderasiyaya göndəriləcək.",
+  "@listingPriceOutlierWarning": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
   "listingCurrency": "Valyuta",
   "listingMileage": "Yürüş",
   "listingMileageUnit": "Yürüş vahidi",

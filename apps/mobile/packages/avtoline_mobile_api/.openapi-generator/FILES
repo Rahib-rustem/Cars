@@ -67,6 +67,8 @@ doc/Pageable.md
 doc/PageableObject.md
 doc/PresignRequest.md
 doc/PresignResponse.md
+doc/PriceAssessmentRequest.md
+doc/PriceOutlierAssessment.md
 doc/RegisterDeviceRequest.md
 doc/ReportListingRequest.md
 doc/SalonProfileData.md
@@ -158,6 +160,8 @@ lib/src/model/pageable.dart
 lib/src/model/pageable_object.dart
 lib/src/model/presign_request.dart
 lib/src/model/presign_response.dart
+lib/src/model/price_assessment_request.dart
+lib/src/model/price_outlier_assessment.dart
 lib/src/model/register_device_request.dart
 lib/src/model/report_listing_request.dart
 lib/src/model/salon_profile_data.dart
@@ -242,6 +246,8 @@ test/pageable_object_test.dart
 test/pageable_test.dart
 test/presign_request_test.dart
 test/presign_response_test.dart
+test/price_assessment_request_test.dart
+test/price_outlier_assessment_test.dart
 test/register_device_request_test.dart
 test/report_listing_request_test.dart
 test/salon_profile_data_test.dart

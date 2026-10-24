@@ -483,6 +483,37 @@
         } ]
       }
     },
+    "/api/mobile/v1/listings/price-assessment" : {
+      "post" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "assessPrice",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PriceAssessmentRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PriceOutlierAssessment"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/inquiries/{id}/messages" : {
       "post" : {
         "tags" : [ "mobile-inquiry-controller" ],
@@ -3123,6 +3154,80 @@
           "reason" : {
             "type" : "string",
             "enum" : [ "SPAM", "MISLEADING_PRICE", "ALREADY_SOLD", "FRAUD", "INAPPROPRIATE_CONTENT", "DUPLICATE_LISTING", "WRONG_CATEGORY", "OTHER" ]
+          }
+        }
+      },
+      "PriceAssessmentRequest" : {
+        "required" : [ "condition", "make", "model", "price", "year" ],
+        "type" : "object",
+        "properties" : {
+          "condition" : {
+            "type" : "string",
+            "enum" : [ "NEW", "USED", "CERTIFIED_PRE_OWNED" ]
+          },
+          "forParts" : {
+            "type" : "boolean"
+          },
+          "hasHit" : {
+            "type" : "boolean"
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "make" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "model" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "painted" : {
+            "type" : "boolean"
+          },
+          "price" : {
+            "minimum" : 0.01,
+            "exclusiveMinimum" : false,
+            "type" : "number"
+          },
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PriceOutlierAssessment" : {
+        "type" : "object",
+        "properties" : {
+          "available" : {
+            "type" : "boolean"
+          },
+          "comparableCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "currency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "lowerBound" : {
+            "type" : "number"
+          },
+          "median" : {
+            "type" : "number"
+          },
+          "outlier" : {
+            "type" : "boolean"
+          },
+          "relaxedForCondition" : {
+            "type" : "boolean"
+          },
+          "upperBound" : {
+            "type" : "number"
           }
         }
       },

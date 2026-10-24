@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/config/app_environment.dart';
@@ -790,6 +791,13 @@ final class _Repo implements ListingRepository {
     lastRequest = request;
     return Success(CarResponse(id: 1));
   }
+
+  @override
+  Future<Result<ListingPriceAssessment>> assessPrice(
+    ListingPriceAssessmentQuery query,
+  ) async => const Success(
+    ListingPriceAssessment(available: false, outlier: false),
+  );
 }
 
 final class _FakeAuth implements AuthRepository {
