@@ -12421,7 +12421,7 @@
               "modifications": [
                 {
                   "id": "23035",
-                  "optionName": "",
+                  "optionName": "3.5 l / 249 a.g.",
                   "modelId": "3605",
                   "modelName": "Palisade",
                   "generationId": "32",
@@ -12441,11 +12441,22 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ecd2a576a3977bb4296b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d9df91b66b10672483f2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d9df91b66b10672483f2.jpg",
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
                 },
                 {
                   "id": "31326",
-                  "optionName": "",
+                  "optionName": "2.2 l / 200 a.g.",
                   "modelId": "3605",
                   "modelName": "Palisade",
                   "generationId": "32",
@@ -12465,16 +12476,340 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ecd2a576a3977bb4296b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d9df91b66b10672483f2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d9df91b66b10672483f2.jpg",
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "53040",
+                  "optionName": "2.2 l / 202 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "thumbnailUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 202,
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "53053",
+                  "optionName": "2.2 l / 200 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "thumbnailUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 200,
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "23033",
+                  "optionName": "2.2 l / 202 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "thumbnailUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 202,
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "32607",
+                  "optionName": "3.5 l / 277 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "thumbnailUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 277,
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "53045",
+                  "optionName": "3.8 l / 291 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "thumbnailUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 291,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "53051",
+                  "optionName": "3.8 l / 295 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "thumbnailUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 295,
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "32126",
+                  "optionName": "3.5 l / 277 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "thumbnailUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 277,
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "53043",
+                  "optionName": "3.8 l / 291 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "thumbnailUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 291,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "53052",
+                  "optionName": "3.8 l / 295 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "thumbnailUrl": "catalog/photos/b99690ab56af5d1d4324.jpg",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 295,
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/120e7080d046e84fb9ad.jpg",
@@ -12487,7 +12822,7 @@
               "modifications": [
                 {
                   "id": "80236",
-                  "optionName": "",
+                  "optionName": "3.5 l / 249 a.g.",
                   "modelId": "3605",
                   "modelName": "Palisade",
                   "generationId": "44",
@@ -12507,11 +12842,25 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/120e7080d046e84fb9ad.jpg",
-                  "thumbnailUrl": "catalog/thumbs/92bfca340fd0c7e41ffa.jpg"
+                  "thumbnailUrl": "catalog/thumbs/92bfca340fd0c7e41ffa.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "80239",
-                  "optionName": "",
+                  "optionName": "2.2 l / 200 a.g.",
                   "modelId": "3605",
                   "modelName": "Palisade",
                   "generationId": "44",
@@ -12531,16 +12880,300 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/120e7080d046e84fb9ad.jpg",
-                  "thumbnailUrl": "catalog/thumbs/92bfca340fd0c7e41ffa.jpg"
+                  "thumbnailUrl": "catalog/thumbs/92bfca340fd0c7e41ffa.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80240",
+                  "optionName": "2.2 l / 202 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "thumbnailUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 202,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80241",
+                  "optionName": "2.2 l / 202 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "thumbnailUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 202,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "53048",
+                  "optionName": "3.8 l / 291 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "thumbnailUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 291,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80238",
+                  "optionName": "3.8 l / 295 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "thumbnailUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 295,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80235",
+                  "optionName": "3.5 l / 277 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "thumbnailUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 277,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "53049",
+                  "optionName": "3.8 l / 291 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "thumbnailUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 291,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80237",
+                  "optionName": "3.8 l / 295 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "thumbnailUrl": "catalog/photos/0cb5cba809a784815fa0.jpg",
+                  "engineCapacityLiters": 3.8,
+                  "engineVolumeCc": 3800,
+                  "powerHp": 295,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "241",
           "name": "I Restaylinq 2",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/b17508ff626c808c838b.jpg",
@@ -12553,7 +13186,7 @@
               "modifications": [
                 {
                   "id": "81602",
-                  "optionName": "Palisade AWD",
+                  "optionName": "2.5 l / 165.0 kWh / 334 a.g.",
                   "modelId": "3605",
                   "modelName": "Palisade",
                   "generationId": "241",
@@ -12573,11 +13206,26 @@
                   "seats": 8,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b17508ff626c808c838b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2c0f36f088654664b17e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2c0f36f088654664b17e.jpg",
+                  "seatsOptions": [
+                    8
+                  ],
+                  "batteryCapacity": 165.0,
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "81601",
-                  "optionName": "Palisade AWD",
+                  "optionName": "2.5 l / 165.0 kWh / 334 a.g.",
                   "modelId": "3605",
                   "modelName": "Palisade",
                   "generationId": "241",
@@ -12597,10 +13245,112 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b17508ff626c808c838b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2c0f36f088654664b17e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2c0f36f088654664b17e.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "batteryCapacity": 165.0,
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81603",
+                  "optionName": "2.5 l / 165.0 kWh / 334 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 8,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/cbb5587334fbceb1fc53.jpg",
+                  "thumbnailUrl": "catalog/photos/cbb5587334fbceb1fc53.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "batteryCapacity": 165.0,
+                  "powerHp": 334,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81600",
+                  "optionName": "2.5 l / 165.0 kWh / 334 a.g.",
+                  "modelId": "3605",
+                  "modelName": "Palisade",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/cbb5587334fbceb1fc53.jpg",
+                  "thumbnailUrl": "catalog/photos/cbb5587334fbceb1fc53.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "batteryCapacity": 165.0,
+                  "powerHp": 334,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
