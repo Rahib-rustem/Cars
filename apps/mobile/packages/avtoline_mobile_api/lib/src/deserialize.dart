@@ -12,6 +12,7 @@ import 'package:avtoline_mobile_api/src/model/dealer_salon_response.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 import 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
+import 'package:avtoline_mobile_api/src/model/duty_line_item.dart';
 import 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
 import 'package:avtoline_mobile_api/src/model/has_reported_response.dart';
 import 'package:avtoline_mobile_api/src/model/image_dimension.dart';
@@ -129,6 +130,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'DiscardUploadRequest':
       return DiscardUploadRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'DutyLineItem':
+      return DutyLineItem.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'FavoriteStatusResponse':
       return FavoriteStatusResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;

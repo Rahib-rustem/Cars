@@ -4,7 +4,7 @@
   "makeId": "124",
   "makeName": "JAC",
   "fetchedAt": "2026-07-12T16:27:02.363951+00:00",
-  "modelCount": 38,
+  "modelCount": 44,
   "models": [
     {
       "modelId": "7110",
@@ -734,7 +734,7 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1500,
                   "powerHp": 83,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/48125d8e81ac37f32792.jpg",
                   "thumbnailUrl": "catalog/thumbs/19ed3cf0ead6b5c9bddc.jpg"
@@ -1743,7 +1743,7 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1499,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d30664bd263f8fb12f44.jpg",
                   "thumbnailUrl": "catalog/thumbs/f9e474271ce195dbbb72.jpg"

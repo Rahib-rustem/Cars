@@ -85,8 +85,15 @@ public class CreateCarRequest {
     private Boolean hasShowroom;
     private Boolean vinVerified;
     private Boolean availableByOrder;
-    /** Required when availableByOrder is true. Ignored (cleared) for in-stock listings. */
+    /**
+     * By-order: customs duty is already included in the price (dealer checkbox). Older clients
+     * meant "transport AND customs" by it — then it also sets transportIncluded when absent.
+     */
     private Boolean customsIncluded;
+    /** By-order: where the car is made in / shipped from — the customs estimate's origin; absent → OTHER. */
+    private com.cars.customs.CustomsOrigin customsOrigin;
+    /** By-order: shipping (cargo) cost is included in the price (dealer checkbox). */
+    private Boolean transportIncluded;
     private Boolean creditAvailable;
 
     @DecimalMin(value = "0.0", message = ValidationMessages.MIN)

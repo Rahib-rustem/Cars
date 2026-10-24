@@ -9,7 +9,7 @@
   "scripts": {
     "dev:kill-ports": "bash scripts/kill-dev-ports.sh",
     "dev": "npm run dev:kill-ports && concurrently --kill-others-on-fail -n backend,public,admin,mobile -c blue,cyan,magenta,green \"npm run dev:backend\" \"npm run dev:public\" \"npm run dev:admin\" \"npm run dev:mobile\"",
-    "dev:backend": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && cd backend && mvn spring-boot:run'",
+    "dev:backend": "bash -c 'set -a && [ -f .env.local ] && source .env.local; set +a && cd backend && mvn -Dcars.build.dir=target-dev clean spring-boot:run'",
     "dev:public": "npm run dev --workspace=@cars/public",
     "dev:admin": "npm run dev --workspace=@cars/admin",
     "dev:mobile": "bash scripts/dev-mobile.sh",

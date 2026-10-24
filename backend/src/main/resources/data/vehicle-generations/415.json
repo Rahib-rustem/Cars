@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "415",
   "makeName": "Nio",
-  "fetchedAt": "2026-07-12T16:27:51.027739+00:00",
-  "modelCount": 10,
+  "fetchedAt": "2026-10-16T08:04:36.413378+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 12,
   "models": [
     {
       "modelId": "4723",
@@ -325,7 +327,7 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 544,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a837f4ff4c1ac9213a89.jpg",
                   "thumbnailUrl": "catalog/thumbs/f9f302d5a7e39bc014f3.jpg"
@@ -388,8 +390,8 @@
           "yearsLabel": "2022 – i.z.",
           "yearFrom": 2022,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/00a4624eadb0edd85b53.jpg",
-          "thumbnailUrl": "catalog/thumbs/7468c037aa4f3383e96b.jpg",
+          "photoUrl": "catalog/photos/dc3cfb6640a0f70b77e2.jpg",
+          "thumbnailUrl": "catalog/thumbs/c9e2966a451046418362.jpg",
           "categories": [
             {
               "id": "1",
@@ -417,21 +419,38 @@
                   "powerHp": 136,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/00a4624eadb0edd85b53.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7468c037aa4f3383e96b.jpg"
+                  "photoUrl": "catalog/photos/dc3cfb6640a0f70b77e2.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c9e2966a451046418362.jpg"
                 }
               ]
-            },
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9539",
+      "modelName": "ET5T",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – i.z.",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/5e01c03ffc9de49bee9a.jpg",
+          "thumbnailUrl": "catalog/thumbs/a8ca1847eb2ce6ba1a5b.jpg",
+          "categories": [
             {
               "id": "4",
               "name": "Universal, 5 qapı",
               "icon": "catalog/icons/18640102a8df44ec6dfe.png",
               "modifications": [
                 {
-                  "id": "70797",
-                  "optionName": "Long Range",
-                  "modelId": "4728",
-                  "modelName": "ET5",
+                  "id": "83948",
+                  "optionName": "75 kWh Touring",
+                  "modelId": "9539",
+                  "modelName": "ET5T",
                   "generationId": "32",
                   "generationName": "I",
                   "categoryId": "4",
@@ -467,8 +486,8 @@
           "yearsLabel": "2021 – i.z.",
           "yearFrom": 2021,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/ea58182286b3e8cf0db2.jpg",
-          "thumbnailUrl": "catalog/thumbs/7a85398a63789ba05447.jpg",
+          "photoUrl": "catalog/photos/884d38cd910b877ddc5e.jpg",
+          "thumbnailUrl": "catalog/thumbs/08362b2c53b60182911a.jpg",
           "categories": [
             {
               "id": "1",
@@ -496,8 +515,8 @@
                   "powerHp": 544,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/ea58182286b3e8cf0db2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7a85398a63789ba05447.jpg"
+                  "photoUrl": "catalog/photos/884d38cd910b877ddc5e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/08362b2c53b60182911a.jpg"
                 }
               ]
             }

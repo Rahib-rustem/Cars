@@ -4,7 +4,7 @@
   "makeId": "5",
   "makeName": "LADA (VAZ)",
   "fetchedAt": "2026-07-14T12:53:40.726277+00:00",
-  "modelCount": 47,
+  "modelCount": 53,
   "models": [
     {
       "modelId": "244",
@@ -993,7 +993,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1597,
                   "powerHp": 90,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/0dff1ff94511b2491c4c.jpg",
                   "thumbnailUrl": "catalog/thumbs/dcac0318ceb21a2be8a6.jpg"
@@ -3497,7 +3497,7 @@
       "generations": [
         {
           "id": "32",
-          "name": "I",
+          "name": "I (2181 )",
           "yearsLabel": "2015 – 2022",
           "yearFrom": 2015,
           "yearTo": 2022,
@@ -3749,7 +3749,7 @@
       "generations": [
         {
           "id": "32",
-          "name": "I",
+          "name": "I (2181 )",
           "yearsLabel": "2015 – 2022",
           "yearFrom": 2015,
           "yearTo": 2022,
@@ -3797,7 +3797,7 @@
       "generations": [
         {
           "id": "32",
-          "name": "I",
+          "name": "I (2181 )",
           "yearsLabel": "2015 – 2022",
           "yearFrom": 2015,
           "yearTo": 2022,
@@ -4089,6 +4089,330 @@
                   "doors": null,
                   "photoUrl": "catalog/photos/bbd99a905adac7eb3dac.jpg",
                   "thumbnailUrl": "catalog/photos/bbd99a905adac7eb3dac.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "4691",
+      "modelName": "Vesta Sport",
+      "generations": [
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/bf1578a805756f9b9fc1.jpg",
+          "thumbnailUrl": "catalog/photos/bf1578a805756f9b9fc1.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "modifications": [
+                {
+                  "id": "79819",
+                  "optionName": "1.6 l / 118 a.g.",
+                  "modelId": "4691",
+                  "modelName": "Vesta Sport",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bf1578a805756f9b9fc1.jpg",
+                  "thumbnailUrl": "catalog/photos/bf1578a805756f9b9fc1.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 118
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2015 – 2022",
+          "yearFrom": 2015,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/090e049d24b67b2434a3.jpg",
+          "thumbnailUrl": "catalog/photos/090e049d24b67b2434a3.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "modifications": [
+                {
+                  "id": "79821",
+                  "optionName": "1.8 l / 145 a.g.",
+                  "modelId": "4691",
+                  "modelName": "Vesta Sport",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/090e049d24b67b2434a3.jpg",
+                  "thumbnailUrl": "catalog/photos/090e049d24b67b2434a3.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 145
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3515",
+      "modelName": "Vesta SW Cross",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I (2181 )",
+          "yearsLabel": "2015 – 2022",
+          "yearFrom": 2015,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+          "thumbnailUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+          "categories": [
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "catalog/icons/18640102a8df44ec6dfe.png",
+              "modifications": [
+                {
+                  "id": "82491",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "3515",
+                  "modelName": "Vesta SW Cross",
+                  "generationId": "32",
+                  "generationName": "I (2181 )",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+                  "thumbnailUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
+                },
+                {
+                  "id": "82464",
+                  "optionName": "1.8 l / 122 a.g.",
+                  "modelId": "3515",
+                  "modelName": "Vesta SW Cross",
+                  "generationId": "32",
+                  "generationName": "I (2181 )",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+                  "thumbnailUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 122
+                },
+                {
+                  "id": "82462",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "3515",
+                  "modelName": "Vesta SW Cross",
+                  "generationId": "32",
+                  "generationName": "I (2181 )",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+                  "thumbnailUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
+                },
+                {
+                  "id": "82463",
+                  "optionName": "1.8 l / 122 a.g.",
+                  "modelId": "3515",
+                  "modelName": "Vesta SW Cross",
+                  "generationId": "32",
+                  "generationName": "I (2181 )",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+                  "thumbnailUrl": "catalog/photos/d6cb5ee31288bbccd2bf.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 122
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2022 – 2026",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+          "thumbnailUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+          "categories": [
+            {
+              "id": "4",
+              "name": "Universal, 5 qapı",
+              "icon": "catalog/icons/18640102a8df44ec6dfe.png",
+              "modifications": [
+                {
+                  "id": "82466",
+                  "optionName": "1.6 l / 113 a.g.",
+                  "modelId": "3515",
+                  "modelName": "Vesta SW Cross",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+                  "thumbnailUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 113
+                },
+                {
+                  "id": "82467",
+                  "optionName": "1.8 l / 122 a.g.",
+                  "modelId": "3515",
+                  "modelName": "Vesta SW Cross",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+                  "thumbnailUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 122
+                },
+                {
+                  "id": "82465",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "3515",
+                  "modelName": "Vesta SW Cross",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+                  "thumbnailUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
+                },
+                {
+                  "id": "82468",
+                  "optionName": "1.8 l / 122 a.g.",
+                  "modelId": "3515",
+                  "modelName": "Vesta SW Cross",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "categoryIcon": "catalog/icons/18640102a8df44ec6dfe.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+                  "thumbnailUrl": "catalog/photos/3599d3c7e309c2a76901.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 122
                 }
               ]
             }

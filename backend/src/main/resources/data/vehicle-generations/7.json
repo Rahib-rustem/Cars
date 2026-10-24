@@ -4,7 +4,7 @@
   "makeId": "7",
   "makeName": "Nissan",
   "fetchedAt": "2026-07-15T17:27:57.716888+00:00",
-  "modelCount": 133,
+  "modelCount": 135,
   "models": [
     {
       "modelId": "5724",
@@ -3057,7 +3057,7 @@
                   "engineCapacityLiters": 5.6,
                   "engineVolumeCc": 5552,
                   "powerHp": 390,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e757b032221e84e91ed0.jpg",
                   "thumbnailUrl": "catalog/thumbs/2febe843034fc0c3fc06.jpg"
@@ -16519,6 +16519,37 @@
                   "thumbnailUrl": "catalog/thumbs/94353d696b08265019ed.jpg"
                 }
               ]
+            },
+            {
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
+              "id": "63",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "doors": 3,
+                  "engineCapacityLiters": 1.0,
+                  "engineVolumeCc": 998,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "id": "31089",
+                  "modelId": "1197",
+                  "modelName": "March",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/dbaccdbb84b6c92ca100.jpg",
+                  "powerHp": 65,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/6041872a2ab655d1a510.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Hetçbek, 3 qapı"
             }
           ]
         },
@@ -17489,6 +17520,37 @@
                   "thumbnailUrl": "catalog/thumbs/a685c2d82feae18d13da.jpg"
                 }
               ]
+            },
+            {
+              "icon": "catalog/icons/92dcf5ec383e39f87c84.png",
+              "id": "2",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/92dcf5ec383e39f87c84.png",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.0,
+                  "engineVolumeCc": 998,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "id": "11316",
+                  "modelId": "1176",
+                  "modelName": "Micra",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/1dabda5661607e294724.jpg",
+                  "powerHp": 65,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/e6a865124784c6dcc004.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Hetçbek, 5 qapı"
             }
           ]
         },
@@ -21168,6 +21230,37 @@
                   "thumbnailUrl": "catalog/thumbs/c8139c5fd8d7c6ff5ee6.jpg"
                 }
               ]
+            },
+            {
+              "icon": "catalog/icons/fde0949e2cf6c7965704.png",
+              "id": "68",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/fde0949e2cf6c7965704.png",
+                  "categoryId": "68",
+                  "categoryName": "Offroader / SUV, 3 qapı",
+                  "doors": 3,
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2388,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "38777",
+                  "modelId": "225",
+                  "modelName": "Pathfinder",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/9dc02854c6291aac0b51.jpg",
+                  "powerHp": 103,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/db60def2eb78c68b175b.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Offroader / SUV, 3 qapı"
             }
           ]
         },
@@ -21288,7 +21381,7 @@
                   "engineCapacityLiters": 4.0,
                   "engineVolumeCc": 3954,
                   "powerHp": 269,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e3d3eff50e850ba94ce6.jpg",
                   "thumbnailUrl": "catalog/thumbs/d69b1631d9c5593b3c90.jpg"
@@ -21378,7 +21471,7 @@
                   "engineCapacityLiters": 2.5,
                   "engineVolumeCc": 2488,
                   "powerHp": 190,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8566c2a38783f2375260.jpg",
                   "thumbnailUrl": "catalog/thumbs/9b1bc3cb2c9ef9d95b84.jpg"
@@ -21552,7 +21645,7 @@
                   "engineCapacityLiters": 3.5,
                   "engineVolumeCc": 3498,
                   "powerHp": 288,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e6bfa3e9496286012516.jpg",
                   "thumbnailUrl": "catalog/thumbs/b421ee8da0715b8dfb26.jpg"
@@ -22138,7 +22231,7 @@
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 2962,
                   "powerHp": 137,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/dc1202e6982960f0e10e.jpg",
                   "thumbnailUrl": "catalog/thumbs/a5651f4e1ef3d08aa3ae.jpg"
@@ -22452,7 +22545,7 @@
                   "engineCapacityLiters": 4.5,
                   "engineVolumeCc": 4479,
                   "powerHp": 200,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/80bdb349ae9df35a882e.jpg",
                   "thumbnailUrl": "catalog/thumbs/58bb9129af22684fdd3d.jpg"
@@ -22676,7 +22769,7 @@
                   "engineCapacityLiters": 4.8,
                   "engineVolumeCc": 4759,
                   "powerHp": 245,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f2fb561db9f44a11a80d.jpg",
                   "thumbnailUrl": "catalog/thumbs/ed7febc50ce16f4e9417.jpg"
@@ -26487,6 +26580,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1598,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "id": "11164",
+                  "modelId": "5786",
+                  "modelName": "Qashqai+2",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/8d83f65e1422f508f7c4.jpg",
+                  "powerHp": 114,
+                  "seats": 7,
+                  "thumbnailUrl": "catalog/thumbs/c90eec3aa77b64bccc90.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "44",
+          "name": "I Restaylinq",
+          "photoUrl": "catalog/photos/8d83f65e1422f508f7c4.jpg",
+          "thumbnailUrl": "catalog/thumbs/c90eec3aa77b64bccc90.jpg",
+          "yearFrom": 2010,
+          "yearTo": 2013,
+          "yearsLabel": "2010 – 2013"
         }
       ]
     },
@@ -27077,6 +27212,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/b341a4693168863d4ea2.jpg",
                   "thumbnailUrl": "catalog/thumbs/40152906bc3c60842e20.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1497,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "id": "84002",
+                  "modelId": "1476",
+                  "modelName": "Rogue",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/65a8d214061293aa5437.jpg",
+                  "powerHp": 201,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/3558504cf4132fe818ea.jpg",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)"
                 }
               ]
             }
@@ -29801,7 +29960,7 @@
                   "engineCapacityLiters": 1.9,
                   "engineVolumeCc": 1862,
                   "powerHp": 92,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/4e88bd4e292af91e8bbe.jpg",
                   "thumbnailUrl": "catalog/thumbs/3d336c582a8aa851a6ba.jpg"
@@ -29832,7 +29991,7 @@
                   "engineCapacityLiters": 1.9,
                   "engineVolumeCc": 1862,
                   "powerHp": 92,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/7b2e4f18a038b27e1eed.jpg",
                   "thumbnailUrl": "catalog/thumbs/3d4317a053e20ab52421.jpg"
@@ -34658,7 +34817,7 @@
                   "engineCapacityLiters": 2.5,
                   "engineVolumeCc": 2488,
                   "powerHp": 184,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ac165dead4e106fd4ebb.jpg",
                   "thumbnailUrl": "catalog/thumbs/7a2bc7df3d4a978808e3.jpg"
@@ -34802,6 +34961,37 @@
                   "thumbnailUrl": "catalog/thumbs/0f266d619cc07aca714d.jpg"
                 }
               ]
+            },
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2388,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "40021",
+                  "modelId": "226",
+                  "modelName": "Terrano",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/660f6fb30e4830bef8f7.jpg",
+                  "powerHp": 103,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/c203977dde825de4f316.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
             }
           ]
         },
@@ -36660,7 +36850,7 @@
                   "engineCapacityLiters": 5.6,
                   "engineVolumeCc": 5552,
                   "powerHp": 390,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/82a7efffdb09c8dab080.jpg",
                   "thumbnailUrl": "catalog/thumbs/30f71746f983c02b05a5.jpg"

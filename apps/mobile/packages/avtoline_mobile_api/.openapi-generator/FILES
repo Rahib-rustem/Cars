@@ -17,6 +17,7 @@ doc/DealerSalonResponse.md
 doc/DealerStatsResponse.md
 doc/DeviceRegistrationResponse.md
 doc/DiscardUploadRequest.md
+doc/DutyLineItem.md
 doc/FavoriteStatusResponse.md
 doc/HasReportedResponse.md
 doc/ImageDimension.md
@@ -122,6 +123,7 @@ lib/src/model/dealer_salon_response.dart
 lib/src/model/dealer_stats_response.dart
 lib/src/model/device_registration_response.dart
 lib/src/model/discard_upload_request.dart
+lib/src/model/duty_line_item.dart
 lib/src/model/favorite_status_response.dart
 lib/src/model/has_reported_response.dart
 lib/src/model/image_dimension.dart
@@ -192,6 +194,7 @@ test/dealer_salon_response_test.dart
 test/dealer_stats_response_test.dart
 test/device_registration_response_test.dart
 test/discard_upload_request_test.dart
+test/duty_line_item_test.dart
 test/favorite_status_response_test.dart
 test/has_reported_response_test.dart
 test/image_dimension_test.dart

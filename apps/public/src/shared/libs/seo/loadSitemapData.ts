@@ -1,11 +1,14 @@
 import type { ContentSitemapEntry, SitemapData } from '@cars/types';
 import { SUPPORTED_LOCALES } from '@cars/shared/i18n/runtime';
-import { absoluteUrl, withLocale } from '@cars/shared/seo';
+import { absoluteUrl, PATH_CUSTOMS_CALCULATOR, withLocale } from '@cars/shared/seo';
 import { SITEMAP_INFO_ROUTES } from '@cars/shared/info';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 import type { SitemapUrlEntry } from './sitemapXml';
 import { SITEMAP_URL_LIMIT } from './sitemapXml';
+
+/** Bump when the calculator page's content meaningfully changes. */
+const CUSTOMS_CALCULATOR_LAST_MODIFIED = new Date('2026-10-17T00:00:00Z');
 
 const HIDDEN_INFO_PATHS = new Set(
   PUBLIC_SHOWROOM_PROGRAM_ENABLED
@@ -64,7 +67,10 @@ export async function loadSeoSitemapData(): Promise<SitemapData | null> {
     return await serverApiGet<SitemapData>('/seo/sitemap', {
       tags: [CACHE_TAGS.seoSitemap, CACHE_TAGS.cars],
     });
-  } catch {
+  } catch (err) {
+    // Without this the listings + hubs sitemaps silently went empty for months (a backend 500
+    // from 2026-07-25 to 2026-10-19). Keep serving the static pages, but say why loudly.
+    console.error('[sitemap] /seo/sitemap failed — listing and hub URLs are missing from the sitemap', err);
     return null;
   }
 }
@@ -84,6 +90,13 @@ export function pagesSitemapEntries(
       lastModified: homeLastMod,
       changeFrequency: 'hourly',
       priority: 0.9,
+    }),
+    // Fixed date: the page itself only changes on deploy; a per-request lastmod tells
+    // crawlers it changed every visit and gets ignored.
+    ...expandLocales(PATH_CUSTOMS_CALCULATOR, {
+      lastModified: CUSTOMS_CALCULATOR_LAST_MODIFIED,
+      changeFrequency: 'monthly',
+      priority: 0.6,
     }),
     ...info,
   ];

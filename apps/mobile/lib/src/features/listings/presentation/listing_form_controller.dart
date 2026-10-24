@@ -770,7 +770,7 @@ final class ListingFormController extends ChangeNotifier {
     }
     _scheduleAutoSelect(
       [
-        for (final count in profile.seats)
+        for (final count in seatChoices)
           ListingCatalogOption(id: '$count', name: '$count'),
       ],
       () => draft.vehicle.seats.isEmpty ? null : draft.vehicle.seats,
@@ -778,6 +778,21 @@ final class ListingFormController extends ChangeNotifier {
       requestGuard: () => _profileRequest,
       canSelect: () => _specsCascadeAnswered,
     );
+  }
+
+  /// Seat counts offered right now — web's `seatChoices`: once a
+  /// modification is chosen, exactly the source's counts for it (Palisade
+  /// 3.5: 7 or 8); before that, the step's union [ListingVehicleProfile.seats].
+  List<int> get seatChoices {
+    final modId = draft.vehicle.modificationId;
+    if (modId != null) {
+      for (final mod in profile.modifications) {
+        if (mod.id == modId && mod.seatChoices.isNotEmpty) {
+          return mod.seatChoices;
+        }
+      }
+    }
+    return profile.seats;
   }
 
   /// Every id-cascade field the specs group can show (fuel type, gear,

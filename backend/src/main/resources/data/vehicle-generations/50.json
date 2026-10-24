@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "50",
   "makeName": "GWM (Great Wall Motor)",
-  "fetchedAt": "2026-07-12T16:26:38.706505+00:00",
-  "modelCount": 38,
+  "fetchedAt": "2026-10-16T18:44:38.515213+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 42,
   "models": [
     {
       "modelId": "3140",
@@ -222,8 +224,8 @@
           "yearsLabel": "2008 – 2013",
           "yearFrom": 2008,
           "yearTo": 2013,
-          "photoUrl": "catalog/photos/989bc2c36d516e9f26cf.jpg",
-          "thumbnailUrl": "catalog/thumbs/09709becb44ad781d52f.jpg",
+          "photoUrl": "catalog/photos/551ec3f482a72d3e5cbe.jpg",
+          "thumbnailUrl": "catalog/thumbs/46b37f8a69f340cfd19c.jpg",
           "categories": [
             {
               "id": "2",
@@ -251,8 +253,8 @@
                   "powerHp": 87,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/989bc2c36d516e9f26cf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/09709becb44ad781d52f.jpg"
+                  "photoUrl": "catalog/photos/551ec3f482a72d3e5cbe.jpg",
+                  "thumbnailUrl": "catalog/thumbs/46b37f8a69f340cfd19c.jpg"
                 }
               ]
             }
@@ -270,8 +272,8 @@
           "yearsLabel": "2005 – 2010",
           "yearFrom": 2005,
           "yearTo": 2010,
-          "photoUrl": "catalog/photos/b9e8297d2562dcc392ec.jpg",
-          "thumbnailUrl": "catalog/thumbs/79485b1bc12ec53ae935.jpg",
+          "photoUrl": "catalog/photos/062fa37aad5886d5a284.jpg",
+          "thumbnailUrl": "catalog/thumbs/8048dd234ba62e66a408.jpg",
           "categories": [
             {
               "id": "21",
@@ -299,8 +301,32 @@
                   "powerHp": 122,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/b9e8297d2562dcc392ec.jpg",
-                  "thumbnailUrl": "catalog/thumbs/79485b1bc12ec53ae935.jpg"
+                  "photoUrl": "catalog/photos/062fa37aad5886d5a284.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8048dd234ba62e66a408.jpg"
+                },
+                {
+                  "id": "20947",
+                  "optionName": "",
+                  "modelId": "391",
+                  "modelName": "Hover",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2771,
+                  "powerHp": 95,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/062fa37aad5886d5a284.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8048dd234ba62e66a408.jpg"
                 }
               ]
             }
@@ -408,8 +434,8 @@
           "yearsLabel": "2010 – 2017",
           "yearFrom": 2010,
           "yearTo": 2017,
-          "photoUrl": "catalog/photos/72d93e8e4d7b3db3ece1.jpg",
-          "thumbnailUrl": "catalog/thumbs/f4b21d788e637e096996.jpg",
+          "photoUrl": "catalog/photos/84ad632aa0ff80b90375.jpg",
+          "thumbnailUrl": "catalog/thumbs/9a292eeeb9f9c491ab1b.jpg",
           "categories": [
             {
               "id": "21",
@@ -437,8 +463,56 @@
                   "powerHp": 127,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/72d93e8e4d7b3db3ece1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f4b21d788e637e096996.jpg"
+                  "photoUrl": "catalog/photos/84ad632aa0ff80b90375.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9a292eeeb9f9c491ab1b.jpg"
+                },
+                {
+                  "id": "20954",
+                  "optionName": "",
+                  "modelId": "1250",
+                  "modelName": "Hover H5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 143,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/84ad632aa0ff80b90375.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9a292eeeb9f9c491ab1b.jpg"
+                },
+                {
+                  "id": "20953",
+                  "optionName": "",
+                  "modelId": "1250",
+                  "modelName": "Hover H5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 143,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/84ad632aa0ff80b90375.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9a292eeeb9f9c491ab1b.jpg"
                 }
               ]
             }
@@ -456,8 +530,8 @@
           "yearsLabel": "2011 – 2017",
           "yearFrom": 2011,
           "yearTo": 2017,
-          "photoUrl": "catalog/photos/514503daa3afbf1e7c9c.jpg",
-          "thumbnailUrl": "catalog/thumbs/29def18b09c94babc0c0.jpg",
+          "photoUrl": "catalog/photos/bc698dc38c8121f11131.jpg",
+          "thumbnailUrl": "catalog/thumbs/ddd7b7a76a230bbfb15e.jpg",
           "categories": [
             {
               "id": "21",
@@ -485,8 +559,56 @@
                   "powerHp": 143,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/514503daa3afbf1e7c9c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/29def18b09c94babc0c0.jpg"
+                  "photoUrl": "catalog/photos/bc698dc38c8121f11131.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ddd7b7a76a230bbfb15e.jpg"
+                },
+                {
+                  "id": "20962",
+                  "optionName": "",
+                  "modelId": "1346",
+                  "modelName": "Hover H6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 140,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bc698dc38c8121f11131.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ddd7b7a76a230bbfb15e.jpg"
+                },
+                {
+                  "id": "20964",
+                  "optionName": "",
+                  "modelId": "1346",
+                  "modelName": "Hover H6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bc698dc38c8121f11131.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ddd7b7a76a230bbfb15e.jpg"
                 }
               ]
             }
@@ -504,8 +626,8 @@
           "yearsLabel": "2008 – 2010",
           "yearFrom": 2008,
           "yearTo": 2010,
-          "photoUrl": "catalog/photos/48809fb8de24f061ecb8.jpg",
-          "thumbnailUrl": "catalog/thumbs/ba084634559cd02c4b98.jpg",
+          "photoUrl": "catalog/photos/599184853ece803bd9dc.jpg",
+          "thumbnailUrl": "catalog/thumbs/aefb5021f062843e92ac.jpg",
           "categories": [
             {
               "id": "21",
@@ -533,8 +655,8 @@
                   "powerHp": 88,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/48809fb8de24f061ecb8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ba084634559cd02c4b98.jpg"
+                  "photoUrl": "catalog/photos/599184853ece803bd9dc.jpg",
+                  "thumbnailUrl": "catalog/thumbs/aefb5021f062843e92ac.jpg"
                 }
               ]
             }
@@ -1111,6 +1233,54 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/dacbdefb85f99e16189b.jpg",
                   "thumbnailUrl": "catalog/thumbs/3bdb6111cc2340135e21.jpg"
+                },
+                {
+                  "id": "29094",
+                  "optionName": "Long",
+                  "modelId": "5043",
+                  "modelName": "Poer",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 163,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/dacbdefb85f99e16189b.jpg",
+                  "thumbnailUrl": "catalog/thumbs/3bdb6111cc2340135e21.jpg"
+                },
+                {
+                  "id": "84044",
+                  "optionName": "Long",
+                  "modelId": "5043",
+                  "modelName": "Poer",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 163,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/dacbdefb85f99e16189b.jpg",
+                  "thumbnailUrl": "catalog/thumbs/3bdb6111cc2340135e21.jpg"
                 }
               ]
             }
@@ -1232,6 +1402,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/f7d54c3939d9bcd75ec5.jpg",
                   "thumbnailUrl": "catalog/thumbs/93e426e9d184b4ad77b5.jpg"
+                },
+                {
+                  "id": "72038",
+                  "optionName": "2.0 MT 4WD Comfort",
+                  "modelId": "6725",
+                  "modelName": "Poer KingKong",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 150,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/f7d54c3939d9bcd75ec5.jpg",
+                  "thumbnailUrl": "catalog/thumbs/93e426e9d184b4ad77b5.jpg"
                 }
               ]
             }
@@ -1345,8 +1539,8 @@
           "yearsLabel": "2022 – i.z.",
           "yearFrom": 2022,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/b8d65242e3198db56e9f.jpg",
-          "thumbnailUrl": "catalog/thumbs/3d49319ffe71d6a77431.jpg",
+          "photoUrl": "catalog/photos/7be04fdb1002bf5e5c96.jpg",
+          "thumbnailUrl": "catalog/thumbs/d4c7381c054d9cdaa90c.jpg",
           "categories": [
             {
               "id": "6",
@@ -1374,8 +1568,32 @@
                   "powerHp": 183,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/b8d65242e3198db56e9f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3d49319ffe71d6a77431.jpg"
+                  "photoUrl": "catalog/photos/7be04fdb1002bf5e5c96.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d4c7381c054d9cdaa90c.jpg"
+                },
+                {
+                  "id": "72041",
+                  "optionName": "MHEV 3.0 T AT 4WD Extreme Edition",
+                  "modelId": "6726",
+                  "modelName": "Shanhai Poer",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2993,
+                  "powerHp": 353,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/7be04fdb1002bf5e5c96.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d4c7381c054d9cdaa90c.jpg"
                 }
               ]
             }
@@ -1441,8 +1659,8 @@
           "yearsLabel": "2021 – i.z.",
           "yearFrom": 2021,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/79ce95971a599760511c.jpg",
-          "thumbnailUrl": "catalog/thumbs/a35231fdba80b2c04801.jpg",
+          "photoUrl": "catalog/photos/164bee4c9f1cc58367c8.jpg",
+          "thumbnailUrl": "catalog/thumbs/cf7a26dd167f8902a1a7.jpg",
           "categories": [
             {
               "id": "21",
@@ -1470,8 +1688,32 @@
                   "powerHp": 220,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/79ce95971a599760511c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a35231fdba80b2c04801.jpg"
+                  "photoUrl": "catalog/photos/164bee4c9f1cc58367c8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/cf7a26dd167f8902a1a7.jpg"
+                },
+                {
+                  "id": "83641",
+                  "optionName": "",
+                  "modelId": "5045",
+                  "modelName": "Tank 300",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 252,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/164bee4c9f1cc58367c8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/cf7a26dd167f8902a1a7.jpg"
                 }
               ]
             }
@@ -1489,8 +1731,8 @@
           "yearsLabel": "2023 – i.z.",
           "yearFrom": 2023,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/285159214ea6f48675a2.jpg",
-          "thumbnailUrl": "catalog/thumbs/2f23ac7059f4274954d0.jpg",
+          "photoUrl": "catalog/photos/4703f9c4b8d294bedfb8.jpg",
+          "thumbnailUrl": "catalog/thumbs/5b2e39f3593c70985ff4.jpg",
           "categories": [
             {
               "id": "21",
@@ -1518,8 +1760,56 @@
                   "powerHp": 245,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/285159214ea6f48675a2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2f23ac7059f4274954d0.jpg"
+                  "photoUrl": "catalog/photos/4703f9c4b8d294bedfb8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5b2e39f3593c70985ff4.jpg"
+                },
+                {
+                  "id": "81756",
+                  "optionName": "2.0T AT 4WD Functional Version",
+                  "modelId": "6727",
+                  "modelName": "Tank 400",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 186,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4703f9c4b8d294bedfb8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5b2e39f3593c70985ff4.jpg"
+                },
+                {
+                  "id": "81755",
+                  "optionName": "2.0T AT 4WD Functional Version",
+                  "modelId": "6727",
+                  "modelName": "Tank 400",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 408,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4703f9c4b8d294bedfb8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5b2e39f3593c70985ff4.jpg"
                 }
               ]
             }
@@ -1885,12 +2175,12 @@
                   "categoryId": "5",
                   "categoryName": "Minivan",
                   "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
-                  "fuelTypeId": "5",
-                  "fuelTypeName": "Hibrid",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
                   "gearId": "3",
                   "gearName": "Tam",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1499,
                   "powerHp": 487,
@@ -1915,8 +2205,8 @@
           "yearsLabel": "2006 – 2012",
           "yearFrom": 2006,
           "yearTo": 2012,
-          "photoUrl": "catalog/photos/b6d293c4c1d71acef294.jpg",
-          "thumbnailUrl": "catalog/thumbs/f257a94258b9d6e1cd34.jpg",
+          "photoUrl": "catalog/photos/5673fa61c8894b28bd27.jpg",
+          "thumbnailUrl": "catalog/thumbs/c08fe95fc7fea67dd7ae.jpg",
           "categories": [
             {
               "id": "6",
@@ -1944,8 +2234,32 @@
                   "powerHp": 106,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/b6d293c4c1d71acef294.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f257a94258b9d6e1cd34.jpg"
+                  "photoUrl": "catalog/photos/5673fa61c8894b28bd27.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c08fe95fc7fea67dd7ae.jpg"
+                },
+                {
+                  "id": "29134",
+                  "optionName": "",
+                  "modelId": "1254",
+                  "modelName": "Wingle",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2771,
+                  "powerHp": 95,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/5673fa61c8894b28bd27.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c08fe95fc7fea67dd7ae.jpg"
                 }
               ]
             }
@@ -1988,33 +2302,26 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/69611f194a32e42cd020.jpg",
                   "thumbnailUrl": "catalog/thumbs/6c8fbcb198b4deaf3634.jpg"
-                }
-              ]
-            },
-            {
-              "id": "71",
-              "name": "Pikap, tək kabin",
-              "icon": "catalog/icons/2c813f61bde35b40883a.png",
-              "modifications": [
+                },
                 {
-                  "id": "83059",
+                  "id": "29147",
                   "optionName": "",
                   "modelId": "1254",
                   "modelName": "Wingle",
                   "generationId": "45",
                   "generationName": "II",
-                  "categoryId": "71",
-                  "categoryName": "Pikap, tək kabin",
-                  "categoryIcon": "catalog/icons/2c813f61bde35b40883a.png",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "3",
-                  "gearName": "Tam",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
                   "transmissionId": "1",
                   "transmissionName": "Mexaniki (MT)",
-                  "engineCapacityLiters": 2.2,
-                  "engineVolumeCc": 2237,
-                  "powerHp": 101,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 140,
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/69611f194a32e42cd020.jpg",
@@ -2067,6 +2374,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/40974333fb98123c1859.jpg",
                   "thumbnailUrl": "catalog/thumbs/022a857a13c6a65af75f.jpg"
+                },
+                {
+                  "id": "83595",
+                  "optionName": "Wingle 5 2.0 2WD",
+                  "modelId": "9204",
+                  "modelName": "Wingle 5",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 139,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/40974333fb98123c1859.jpg",
+                  "thumbnailUrl": "catalog/thumbs/022a857a13c6a65af75f.jpg"
                 }
               ]
             }
@@ -2084,8 +2415,8 @@
           "yearsLabel": "2018 – 2023",
           "yearFrom": 2018,
           "yearTo": 2023,
-          "photoUrl": "catalog/photos/3ce81f63416513cbe618.jpg",
-          "thumbnailUrl": "catalog/thumbs/8cb200793bbcc7d9746a.jpg",
+          "photoUrl": "catalog/photos/674eacac1e2c0d69a466.jpg",
+          "thumbnailUrl": "catalog/thumbs/93b36037acfa25f175cc.jpg",
           "categories": [
             {
               "id": "6",
@@ -2113,8 +2444,32 @@
                   "powerHp": 163,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/3ce81f63416513cbe618.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8cb200793bbcc7d9746a.jpg"
+                  "photoUrl": "catalog/photos/674eacac1e2c0d69a466.jpg",
+                  "thumbnailUrl": "catalog/thumbs/93b36037acfa25f175cc.jpg"
+                },
+                {
+                  "id": "29226",
+                  "optionName": "",
+                  "modelId": "6736",
+                  "modelName": "Wingle 7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1996,
+                  "powerHp": 143,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/674eacac1e2c0d69a466.jpg",
+                  "thumbnailUrl": "catalog/thumbs/93b36037acfa25f175cc.jpg"
                 }
               ]
             }

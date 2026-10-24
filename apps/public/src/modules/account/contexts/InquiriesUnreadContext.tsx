@@ -21,7 +21,7 @@ const InquiriesUnreadContext = createContext<InquiriesUnreadContextValue | null>
  * inquiries view can clear the badge the instant a thread is marked read, instead of waiting
  * for AccountTabs' own poll interval to catch up. */
 export function InquiriesUnreadProvider({ children }: { children: ReactNode }) {
-  const { isAuthenticated } = useAuth();
+  const { isSessionReady: isAuthenticated } = useAuth(); // wait for the confirmed session
   const [unreadCount, setUnreadCount] = useState(0);
 
   const refresh = useCallback(() => {
@@ -39,7 +39,7 @@ export function InquiriesUnreadProvider({ children }: { children: ReactNode }) {
       return;
     }
     refresh();
-    const id = window.setInterval(refresh, POLL_MS);
+    const id = window.setInterval(() => { if (!document.hidden) refresh(); }, POLL_MS); // paused in background tabs; focus re-syncs
     window.addEventListener('focus', refresh);
     return () => {
       window.clearInterval(id);

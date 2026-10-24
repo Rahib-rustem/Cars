@@ -330,6 +330,115 @@ public class VehicleCatalogService {
         return StringUtils.hasText(legacySourceId) ? legacySourceId : String.valueOf(dbId);
     }
 
+    /**
+     * A generation's API id: its own public_id when it shares the source id with another
+     * generation of the same model (K2, "32-2024"), otherwise the source id as before.
+     */
+    static String generationPublicId(com.cars.vehicle.catalog.VehicleGeneration generation) {
+        return StringUtils.hasText(generation.getPublicId())
+                ? generation.getPublicId()
+                : publicId(generation.getLegacySourceId(), generation.getId());
+    }
+
+    /**
+     * K2 twins (two generations of a model with the same source id, e.g. Tiida "II (C12)" and
+     * "II (China Market)") share their modifications on the source — it lists the same ones under
+     * both. A modification row can hang under only one generation, so the twin left without any
+     * shows its sibling's, re-pointed at its own id; otherwise it would offer nothing to pick.
+     */
+    static void shareModificationsBetweenSourceTwins(
+            List<com.cars.vehicle.catalog.VehicleGeneration> gens,
+            List<VehicleGenerationEntry> entries
+    ) {
+        Map<String, List<Integer>> bySourceId = new LinkedHashMap<>();
+        for (int i = 0; i < gens.size(); i++) {
+            String source = gens.get(i).getLegacySourceId();
+            if (StringUtils.hasText(source)) {
+                bySourceId.computeIfAbsent(source, k -> new ArrayList<>()).add(i);
+            }
+        }
+        for (List<Integer> twins : bySourceId.values()) {
+            if (twins.size() < 2) {
+                continue;
+            }
+            VehicleGenerationEntry donor = twins.stream().map(entries::get)
+                    .filter(e -> e.getCategories() != null && !e.getCategories().isEmpty())
+                    .findFirst().orElse(null);
+            if (donor == null) {
+                continue;
+            }
+            for (int i : twins) {
+                VehicleGenerationEntry twin = entries.get(i);
+                if (twin == donor || (twin.getCategories() != null && !twin.getCategories().isEmpty())) {
+                    continue;
+                }
+                List<VehicleGenerationCategoryEntry> copies = new ArrayList<>();
+                for (VehicleGenerationCategoryEntry c : donor.getCategories()) {
+                    VehicleGenerationCategoryEntry copy = new VehicleGenerationCategoryEntry();
+                    copy.setId(c.getId());
+                    copy.setName(c.getName());
+                    copy.setIcon(c.getIcon());
+                    List<VehicleModificationEntry> mods = new ArrayList<>();
+                    for (VehicleModificationEntry m : c.getModifications() == null ? List.<VehicleModificationEntry>of() : c.getModifications()) {
+                        VehicleModificationEntry mc = objectMapperCopy(m);
+                        mc.setGenerationId(twin.getId());
+                        mc.setGenerationName(twin.getName());
+                        mods.add(mc);
+                    }
+                    copy.setModifications(mods);
+                    copies.add(copy);
+                }
+                twin.setCategories(copies);
+            }
+        }
+    }
+
+    private static final com.fasterxml.jackson.databind.ObjectMapper COPY_MAPPER = new com.fasterxml.jackson.databind.ObjectMapper();
+
+    private static VehicleModificationEntry objectMapperCopy(VehicleModificationEntry m) {
+        return COPY_MAPPER.convertValue(m, VehicleModificationEntry.class);
+    }
+
+    /**
+     * Same rule for generations read from the classpath JSON (no DB row to carry a public_id):
+     * the first generation with a source id keeps it, a later one in the same model becomes
+     * "<id>-<yearFrom>", and its modifications point at that id. Without this the two shared one
+     * id and the picker mixed their modifications (K50 2020 offered PHEV).
+     */
+    static void disambiguateDuplicateGenerationIds(VehicleModelGenerationsEntry model) {
+        if (model == null || model.getGenerations() == null) {
+            return;
+        }
+        Set<String> taken = new HashSet<>();
+        for (VehicleGenerationEntry g : model.getGenerations()) {
+            if (StringUtils.hasText(g.getId())) {
+                taken.add(g.getId());
+            }
+        }
+        Set<String> seen = new HashSet<>();
+        for (VehicleGenerationEntry g : model.getGenerations()) {
+            String id = g.getId();
+            if (!StringUtils.hasText(id) || seen.add(id)) {
+                continue;
+            }
+            String base = id + "-" + (g.getYearFrom() != null ? g.getYearFrom() : "2");
+            String unique = base;
+            for (int n = 2; taken.contains(unique); n++) {
+                unique = base + "-" + n;
+            }
+            taken.add(unique);
+            g.setId(unique);
+            final String assigned = unique;
+            if (g.getCategories() != null) {
+                for (VehicleGenerationCategoryEntry c : g.getCategories()) {
+                    if (c.getModifications() != null) {
+                        c.getModifications().forEach(m -> m.setGenerationId(assigned));
+                    }
+                }
+            }
+        }
+    }
+
     private void applyCatalogIndexes() {
         makesById = catalog.getMakes().stream()
                 .collect(Collectors.toUnmodifiableMap(VehicleMakeEntry::getId, m -> m));
@@ -675,6 +784,7 @@ public class VehicleCatalogService {
         if (f.getYear() != null && !StringUtils.hasText(f.getGenerationId())) {
             afterGeneration = filterModsByGenerations(allMods, generationPool);
         }
+        afterGeneration = filterModsByOfferedYear(afterGeneration, f.getYear());
 
         List<VehicleModificationEntry> afterCategory = filterModsByCategory(
                 afterGeneration,
@@ -700,9 +810,7 @@ public class VehicleCatalogService {
         Set<Integer> seatSet = new LinkedHashSet<>();
         Set<Integer> doorSet = new LinkedHashSet<>();
         for (VehicleModificationEntry mod : afterTransmission) {
-            if (mod.getSeats() != null) {
-                seatSet.add(mod.getSeats());
-            }
+            seatSet.addAll(seatsOptions(mod));
             if (mod.getDoors() != null) {
                 doorSet.add(mod.getDoors());
             }
@@ -835,6 +943,7 @@ public class VehicleCatalogService {
         copy.setYearsLabel(source.getYearsLabel());
         copy.setYearFrom(source.getYearFrom());
         copy.setYearTo(source.getYearTo());
+        copy.setOfferedYears(source.getOfferedYears());
         copy.setPhotoUrl(source.getPhotoUrl());
         copy.setThumbnailUrl(source.getThumbnailUrl());
         if (source.getCategories() == null) {
@@ -990,7 +1099,11 @@ public class VehicleCatalogService {
             return null;
         }
         try (InputStream in = resource.getInputStream()) {
-            return objectMapper.readValue(in, VehicleGenerationsFile.class);
+            VehicleGenerationsFile file = objectMapper.readValue(in, VehicleGenerationsFile.class);
+            if (file.getModels() != null) {
+                file.getModels().forEach(VehicleCatalogService::disambiguateDuplicateGenerationIds);
+            }
+            return file;
         } catch (IOException ex) {
             log.warn("Failed to load vehicle-generations/{}.json: {}", makeId, ex.getMessage());
             return null;
@@ -1041,9 +1154,11 @@ public class VehicleCatalogService {
             VehicleModelGenerationsEntry modelEntry = new VehicleModelGenerationsEntry();
             modelEntry.setModelId(publicId(dbModel.getLegacySourceId(), dbModel.getId()));
             modelEntry.setModelName(dbModel.getName());
-            modelEntry.setGenerations(gens.stream()
+            List<VehicleGenerationEntry> genEntries = gens.stream()
                     .map(dbGen -> toGenerationEntry(dbGen, dbModel, modsByGenerationId.getOrDefault(dbGen.getId(), List.of())))
-                    .toList());
+                    .toList();
+            shareModificationsBetweenSourceTwins(gens, genEntries);
+            modelEntry.setGenerations(genEntries);
             modelEntries.add(modelEntry);
         }
         file.setModels(modelEntries);
@@ -1057,11 +1172,12 @@ public class VehicleCatalogService {
             List<VehicleModification> mods
     ) {
         VehicleGenerationEntry genEntry = new VehicleGenerationEntry();
-        genEntry.setId(publicId(dbGen.getLegacySourceId(), dbGen.getId()));
+        genEntry.setId(generationPublicId(dbGen));
         genEntry.setName(dbGen.getName());
         genEntry.setYearsLabel(dbGen.getYearsLabel());
         genEntry.setYearFrom(dbGen.getYearFrom());
         genEntry.setYearTo(dbGen.getYearTo());
+        genEntry.setOfferedYears(dbGen.getOfferedYears());
         genEntry.setPhotoUrl(dbGen.getPhotoUrl());
         genEntry.setThumbnailUrl(dbGen.getThumbnailUrl());
 
@@ -1097,7 +1213,7 @@ public class VehicleCatalogService {
         e.setOptionName(mod.getOptionName());
         e.setModelId(publicId(model.getLegacySourceId(), model.getId()));
         e.setModelName(model.getName());
-        e.setGenerationId(publicId(generation.getLegacySourceId(), generation.getId()));
+        e.setGenerationId(generationPublicId(generation));
         e.setGenerationName(StringUtils.hasText(mod.getGenerationNameSnapshot())
                 ? mod.getGenerationNameSnapshot()
                 : generation.getName());
@@ -1122,6 +1238,8 @@ public class VehicleCatalogService {
         e.setEngineVolumeCc(mod.getEngineVolumeCc());
         e.setPowerHp(mod.getPowerHp());
         e.setSeats(mod.getSeats());
+        e.setSeatsOptions(mod.getSeatsOptions());
+        e.setOfferedYears(mod.getOfferedYears());
         e.setDoors(mod.getDoors());
         e.setPhotoUrl(mod.getPhotoUrl());
         e.setThumbnailUrl(mod.getThumbnailUrl());
@@ -1182,6 +1300,13 @@ public class VehicleCatalogService {
         }
 
         for (VehicleGenerationEntry generation : generations) {
+            // Specs are listing-derived and model-wide (no years per variant). Fanning them into a
+            // generation that already has real catalog modifications injected other generations'
+            // engines — e.g. 2020+ Sorento hybrids into the 2012 Sorento (665 generations / 213
+            // models, found 2026-10-18). Only fill a generation the catalog has nothing for.
+            if (hasRealModifications(generation)) {
+                continue;
+            }
             for (VehicleVariantEntry variant : spec.getVariants()) {
                 if (!StringUtils.hasText(variant.getSourceFuelTypeId())
                         || !StringUtils.hasText(variant.getSourceTransmissionId())) {
@@ -1203,6 +1328,14 @@ public class VehicleCatalogService {
             }
         }
         return enriched;
+    }
+
+    private static boolean hasRealModifications(VehicleGenerationEntry generation) {
+        if (generation.getCategories() == null) {
+            return false;
+        }
+        return generation.getCategories().stream()
+                .anyMatch(c -> c.getModifications() != null && !c.getModifications().isEmpty());
     }
 
     private static VehicleGenerationCategoryEntry findTemplateCategory(List<VehicleGenerationEntry> generations) {
@@ -1275,35 +1408,106 @@ public class VehicleCatalogService {
                 + ":" + Objects.toString(mod.getTransmissionId(), "");
     }
 
-    private static List<Integer> computeYears(List<VehicleGenerationEntry> generations) {
+    private static final java.util.regex.Pattern LABEL_YEAR = java.util.regex.Pattern.compile("\\b(19|20)\\d{2}\\b");
+
+    /**
+     * {from, to} production years of a generation; either may be null. The numeric columns win;
+     * when they are empty (158 DB rows came over without them) the label "2011 – 2016" is used.
+     * A label ending in "i.z." (still in production) runs to the current year — the stored yearTo
+     * is the year the data was fetched and would freeze the picker at that year.
+     */
+    static Integer[] effectiveYears(VehicleGenerationEntry g, int currentYear) {
+        Integer from = g.getYearFrom();
+        Integer to = g.getYearTo();
+        String label = g.getYearsLabel();
+        if ((from == null || to == null) && StringUtils.hasText(label)) {
+            List<Integer> nums = LABEL_YEAR.matcher(label).results()
+                    .map(m -> Integer.valueOf(m.group()))
+                    .toList();
+            if (from == null && !nums.isEmpty()) from = nums.get(0);
+            if (to == null && nums.size() >= 2) to = nums.get(1);
+        }
+        boolean inProduction = label != null && label.contains("i.z.");
+        if (from != null && (inProduction || to == null)) {
+            to = Math.max(to != null ? to : from, currentYear);
+        }
+        return new Integer[]{from, to};
+    }
+
+    static List<Integer> computeYears(List<VehicleGenerationEntry> generations) {
+        int currentYear = java.time.Year.now().getValue();
         Set<Integer> years = new LinkedHashSet<>();
         for (VehicleGenerationEntry generation : generations) {
-            Integer from = generation.getYearFrom();
-            Integer to = generation.getYearTo();
-            if (from != null && to != null && from <= to) {
-                IntStream.rangeClosed(from, to).forEach(years::add);
+            if (hasOfferedYears(generation)) {
+                years.addAll(generation.getOfferedYears());
+                continue;
+            }
+            Integer[] range = effectiveYears(generation, currentYear);
+            if (range[0] != null && range[1] != null && range[0] <= range[1]) {
+                IntStream.rangeClosed(range[0], range[1]).forEach(years::add);
             }
         }
         return years.stream().sorted(Comparator.reverseOrder()).toList();
     }
 
-    private static List<VehicleGenerationEntry> filterGenerationsByYear(
+    /**
+     * Modifications the source's form offers in {@code year}: one with {@code offeredYears} only in
+     * those years (a generation's engines can change from year to year), one without in every year.
+     */
+    static List<VehicleModificationEntry> filterModsByOfferedYear(List<VehicleModificationEntry> mods, Integer year) {
+        if (year == null) {
+            return mods;
+        }
+        return mods.stream()
+                .filter(m -> m.getOfferedYears() == null || m.getOfferedYears().isEmpty()
+                        || m.getOfferedYears().contains(year))
+                .toList();
+    }
+
+    /** The source's posting form lists this generation under exactly these years (V108). */
+    static boolean hasOfferedYears(VehicleGenerationEntry g) {
+        return g.getOfferedYears() != null && !g.getOfferedYears().isEmpty();
+    }
+
+    /**
+     * Generations offered for {@code year}. When the source's form told us the years it lists a
+     * generation under ({@code offeredYears}), exactly those — the source does not follow the
+     * production range (2018 Palisade also lists the 2022 / 2024 restyles), and the catalog must
+     * offer what the source offers. Otherwise: produced in {@code year}. A generation without any year used to match EVERY year
+     * (BMW 5-series 2019 offered E12 1976–81 because a group member had no years). Now an undated
+     * generation is left out whenever the list has dated ones; only a model with no dates at all
+     * keeps everything, because there is nothing to filter by.
+     */
+    static List<VehicleGenerationEntry> filterGenerationsByYear(
             List<VehicleGenerationEntry> generations,
             Integer year
     ) {
         if (year == null) {
             return generations;
         }
+        int currentYear = java.time.Year.now().getValue();
+        boolean anyDated = generations.stream()
+                .anyMatch(g -> hasOfferedYears(g)
+                        || effectiveYears(g, currentYear)[0] != null || effectiveYears(g, currentYear)[1] != null);
+        if (!anyDated) {
+            return generations;
+        }
         return generations.stream()
-                .filter(g -> yearInRange(year, g.getYearFrom(), g.getYearTo()))
+                .filter(g -> {
+                    if (hasOfferedYears(g)) {
+                        return g.getOfferedYears().contains(year);
+                    }
+                    Integer[] range = effectiveYears(g, currentYear);
+                    return yearInRange(year, range[0], range[1]);
+                })
                 .toList();
     }
 
-    private static boolean yearInRange(int year, Integer from, Integer to) {
-        if (from == null || to == null) {
-            return true;
+    static boolean yearInRange(int year, Integer from, Integer to) {
+        if (from == null && to == null) {
+            return false;
         }
-        return year >= from && year <= to;
+        return (from == null || year >= from) && (to == null || year <= to);
     }
 
     private static List<VehicleModificationEntry> filterModsByGenerations(
@@ -1516,7 +1720,11 @@ public class VehicleCatalogService {
                 : null;
         String hp = entry.getPowerHp() != null ? entry.getPowerHp() + " a.g." : null;
         String label;
-        if (liters != null && hp != null) {
+        if (StringUtils.hasText(entry.getOptionName())) {
+            // the source's own text for the option ("2.5 l / 165.0 kWh / 334 a.g.") — the seller must
+            // read what the source's form shows; the composed "2.5 l / 334 a.g." dropped the battery
+            label = entry.getOptionName();
+        } else if (liters != null && hp != null) {
             label = liters + " / " + hp;
         } else if (liters != null) {
             label = liters;
@@ -1550,8 +1758,17 @@ public class VehicleCatalogService {
                 .engineVolumeCc(entry.getEngineVolumeCc())
                 .powerHp(entry.getPowerHp())
                 .seats(entry.getSeats())
+                .seatsOptions(seatsOptions(entry))
                 .doors(entry.getDoors())
                 .build();
+    }
+
+    /** Seat counts a seller can pick for this modification: the source's list, else the one value. */
+    static List<Integer> seatsOptions(VehicleModificationEntry entry) {
+        if (entry.getSeatsOptions() != null && !entry.getSeatsOptions().isEmpty()) {
+            return entry.getSeatsOptions().stream().filter(Objects::nonNull).distinct().sorted().toList();
+        }
+        return entry.getSeats() != null ? List.of(entry.getSeats()) : List.of();
     }
 
     private static String formatLiters(double liters) {

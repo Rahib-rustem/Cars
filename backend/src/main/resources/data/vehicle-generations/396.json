@@ -43,7 +43,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1969,
                   "powerHp": 305,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/5cb453904629c1dae639.jpg",
                   "thumbnailUrl": "catalog/thumbs/b0fb852cd86a92715cee.jpg"
@@ -95,6 +95,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/98f5de8f3c038688a2a7.jpg",
                   "thumbnailUrl": "catalog/thumbs/84258c2b9126d486b66e.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "83888",
+                  "modelId": "4385",
+                  "modelName": "2",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/98f5de8f3c038688a2a7.jpg",
+                  "powerHp": 224,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/84258c2b9126d486b66e.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }

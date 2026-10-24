@@ -26,6 +26,24 @@ void main() {
     expect(profile.modifications.single.name, 'xDrive40i');
   });
 
+  test('a generation reads "<years>, <name>" — as web and the source\'s form '
+      'show it, so two same-named generations stay distinguishable', () async {
+    final repository = ListingCatalogRepositoryImpl(
+      _RemoteWithGenerationYears(),
+      const FailureMapper(),
+    );
+
+    final result = await repository.getProfile(
+      const ListingVehicleProfileQuery(makeId: '1', modelId: '3605'),
+    );
+
+    final profile = (result as Success<ListingVehicleProfile>).value;
+    expect(profile.generations.map((g) => g.name), [
+      '2024 – 2026, I Restaylinq 2',
+      '2022 – 2026, I Restaylinq',
+    ]);
+  });
+
   test('prefers the generation thumbnail over the full photo', () async {
     final repository = ListingCatalogRepositoryImpl(
       _Remote(),
@@ -112,6 +130,8 @@ void main() {
     expect(modification.powerHp, 340);
     expect(modification.doors, 4);
     expect(modification.seats, 5);
+    // every seat count the source offers for this trim, not only the first
+    expect(modification.seatsOptions, [5, 7]);
     // The profile's own valid seat counts (a plain option list, no
     // modification data attached) feed the manual seats picker.
     expect(profile.seats, [5, 7]);
@@ -319,6 +339,7 @@ final class _RemoteWithModificationSpecs
         powerHp: 340,
         doors: 4,
         seats: 5,
+        seatsOptions: const [5, 7],
       ),
     ],
     seats: const [5, 7],
@@ -353,6 +374,26 @@ final class _RemoteWithIncompleteModification
       // chip by, so it must be dropped rather than surfaced as a blank
       // option.
       VehicleModificationResponse(engineCapacityLiters: 2.0, powerHp: 150),
+    ],
+  );
+}
+
+final class _RemoteWithGenerationYears extends _Remote {
+  @override
+  Future<VehicleModelProfileResponse> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => VehicleModelProfileResponse(
+    generations: [
+      VehicleGenerationResponse(
+        id: '241',
+        name: 'I Restaylinq 2',
+        yearsLabel: '2024 – 2026',
+      ),
+      VehicleGenerationResponse(
+        id: '44',
+        name: 'I Restaylinq',
+        yearsLabel: '2022 – 2026',
+      ),
     ],
   );
 }

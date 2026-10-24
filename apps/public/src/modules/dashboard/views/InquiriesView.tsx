@@ -83,7 +83,9 @@ export function InquiriesView() {
   }, [load]);
 
   useEffect(() => {
-    const poll = window.setInterval(() => load(true), 12_000);
+    // background tabs kept polling (~600 requests/hour per open tab, 2026-10-23 audit); the focus
+    // listener below re-syncs the moment the tab is back
+    const poll = window.setInterval(() => { if (!document.hidden) load(true); }, 12_000);
     const onFocus = () => load(true);
     window.addEventListener('focus', onFocus);
     return () => {
@@ -136,7 +138,7 @@ export function InquiriesView() {
     };
 
     fetchThread(false);
-    const poll = window.setInterval(() => fetchThread(true), 12_000);
+    const poll = window.setInterval(() => { if (!document.hidden) fetchThread(true); }, 12_000); // paused in background tabs
     return () => {
       cancelled = true;
       window.clearInterval(poll);

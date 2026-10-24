@@ -56,6 +56,11 @@ void main() {
       // TODO
     });
 
+    //Future recordView(int id) async
+    test('test recordView', () async {
+      // TODO
+    });
+
     //Future<MobileContactPhoneResponse> revealContactPhone(int id) async
     test('test revealContactPhone', () async {
       // TODO

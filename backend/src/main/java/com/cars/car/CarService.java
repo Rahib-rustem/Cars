@@ -48,6 +48,7 @@ public class CarService {
     private final FrontendRevalidateService frontendRevalidateService;
     private final ListingAbuseGuard listingAbuseGuard;
     private final VehicleCatalogService vehicleCatalogService;
+    private final com.cars.customs.CustomsDutyRecalculator customsDutyRecalculator;
 
     /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
     @Value("${app.product.order-listings-enabled:false}")
@@ -332,7 +333,6 @@ public class CarService {
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
                 .availableByOrder(byOrder)
-                .customsIncluded(byOrder ? request.getCustomsIncluded() : null)
                 .creditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()))
                 .creditRate(request.getCreditRate())
                 .barterPossible(Boolean.TRUE.equals(request.getBarterPossible()))
@@ -343,6 +343,7 @@ public class CarService {
                 .owner(owner)
                 .status(status)
                 .build();
+        applyOrderExtraCosts(car, request, byOrder);
 
         // Save first to get the ID, then generate the slug with it
         // Flush the mobile idempotency constraint before media/storage side effects.
@@ -353,6 +354,9 @@ public class CarService {
         car = carRepository.save(car);
         attachMedia(car, request.getImageUrls(), request.getVideoUrl(), request.getImageDimensions());
         car = carRepository.findById(car.getId()).orElse(car);
+        if (byOrder) {
+            scheduleCustomsDutyRecalculation(car.getId());
+        }
         // Only for a private seller — a dealer's own User.firstName/lastName must never be
         // overwritten with fragments of its company name.
         if (dealer == null) {
@@ -456,7 +460,13 @@ public class CarService {
         car.setHasShowroom(salonShowroomFlag(dealer, byOrder));
         // Ignore client vinVerified — sellers cannot self-assert; keep existing admin/system flag.
         car.setAvailableByOrder(byOrder);
-        car.setCustomsIncluded(byOrder ? request.getCustomsIncluded() : null);
+        applyOrderExtraCosts(car, request, byOrder);
+        // Price/engine/fuel/year may have changed — drop the old snapshot so a stale figure is
+        // never shown; by-order listings get a fresh one after commit.
+        car.setCustomsDutyEstimate(null);
+        car.setCustomsDutyBreakdown(null);
+        car.setCustomsDutyUsdCourse(null);
+        car.setCustomsDutyCalculatedAt(null);
         car.setCreditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()));
         // Public clients omit creditRate; only overwrite when a value is sent (admin).
         if (request.getCreditRate() != null) {
@@ -475,6 +485,9 @@ public class CarService {
         car = carRepository.save(car);
         replaceMedia(car, request.getImageUrls(), request.getVideoUrl(), request.getImageDimensions());
         car = carRepository.findById(car.getId()).orElse(car);
+        if (byOrder) {
+            scheduleCustomsDutyRecalculation(car.getId());
+        }
         notificationService.listingSubmittedForSeller(car);
         scheduleAsyncModeration(car.getId());
         // Was possibly ACTIVE — clear public caches while pending review
@@ -524,9 +537,30 @@ public class CarService {
         if (request.getImageUrls() == null || request.getImageUrls().size() < 7) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_MIN_PHOTOS);
         }
-        if (request.getCustomsIncluded() == null) {
-            throw ApiErrors.badRequest(ErrorCode.LISTING_CUSTOMS_REQUIRED);
+        // The costs block is optional ("add customs and shipping to the price?"), so nothing
+        // customs-related is required here.
+    }
+
+    /**
+     * By-order: what the price already includes — two independent dealer checkboxes, customs
+     * (customsIncluded) and shipping/cargo (transportIncluded). The customs estimate is computed
+     * either way (for customsOrigin, default OTHER) so buyers see it: as "included ≈ X" or as
+     * "+ ≈ X on top". Older clients send only customsIncluded, which then meant "transport AND
+     * customs" — so it also fills transportIncluded when that is absent. In-stock: nothing.
+     */
+    static void applyOrderExtraCosts(Car car, CreateCarRequest request, boolean byOrder) {
+        if (!byOrder) {
+            car.setCustomsIncluded(null);
+            car.setCustomsOrigin(null);
+            car.setTransportIncluded(null);
+            return;
         }
+        boolean customsIncluded = Boolean.TRUE.equals(request.getCustomsIncluded());
+        car.setCustomsIncluded(customsIncluded);
+        car.setTransportIncluded(request.getTransportIncluded() != null
+                ? request.getTransportIncluded()
+                : customsIncluded);
+        car.setCustomsOrigin(com.cars.customs.CustomsOrigin.orDefault(request.getCustomsOrigin()));
     }
 
     /** dealers.phone (business contact) when set, else the dealer's own login phone. */
@@ -543,6 +577,20 @@ public class CarService {
     }
 
     /** Ensure the listing row + media are committed before background AI runs. */
+    /** Runs after commit so the background thread sees the saved row (same shape as moderation). */
+    private void scheduleCustomsDutyRecalculation(Long carId) {
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    customsDutyRecalculator.recalculateAsync(carId);
+                }
+            });
+        } else {
+            customsDutyRecalculator.recalculateAsync(carId);
+        }
+    }
+
     private void scheduleAsyncModeration(Long carId) {
         if (TransactionSynchronizationManager.isSynchronizationActive()) {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {

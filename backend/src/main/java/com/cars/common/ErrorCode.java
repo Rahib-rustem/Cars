@@ -96,6 +96,12 @@ public enum ErrorCode {
     /** Too many listing creates in the hourly/daily window */
     LISTING_CREATE_RATE_LIMIT("listing.create_rate_limit"),
     CONTACT_REVEAL_RATE_LIMIT("car.contact_reveal_rate_limit"),
+    /** Too many public customs-calculator requests from one IP */
+    CUSTOMS_CALCULATOR_RATE_LIMIT("customs.calculator_rate_limit"),
+    /** Customs estimates are switched off (app.customs.enabled=false) */
+    CUSTOMS_CALCULATOR_DISABLED("customs.calculator_disabled"),
+    /** Government calculator unreachable, rate-limited, or rejected the inputs */
+    CUSTOMS_CALCULATOR_UNAVAILABLE("customs.calculator_unavailable"),
     /** Too many listings still pending moderation */
     LISTING_PENDING_LIMIT("listing.pending_limit"),
     /** Same seller already has a near-duplicate listing (make/model/year/mileage or VIN) */

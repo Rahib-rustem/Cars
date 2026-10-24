@@ -4,7 +4,7 @@
   "makeId": "218",
   "makeName": "Baic",
   "fetchedAt": "2026-07-16T15:03:37.208396+00:00",
-  "modelCount": 55,
+  "modelCount": 57,
   "models": [
     {
       "modelId": "7221",
@@ -43,7 +43,7 @@
                   "engineCapacityLiters": 1.0,
                   "engineVolumeCc": 998,
                   "powerHp": 61,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/da3d9842ce4eab73fb1b.jpg",
                   "thumbnailUrl": "catalog/thumbs/948caee269e7c6da67f2.jpg"
@@ -91,7 +91,7 @@
                   "engineCapacityLiters": 1.0,
                   "engineVolumeCc": 998,
                   "powerHp": 61,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/3d88ca77db022f957407.jpg",
                   "thumbnailUrl": "catalog/thumbs/bec61197594da717349f.jpg"
@@ -482,7 +482,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1977,
                   "powerHp": 110,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/379a2c651f49d2130348.jpg",
                   "thumbnailUrl": "catalog/thumbs/dcd6f6b4b8e99d987e92.jpg"
@@ -1814,6 +1814,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/b0129e99ea75611b257f.jpg",
                   "thumbnailUrl": "catalog/thumbs/299b2edf1aa82dbbbb8c.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "id": "74686",
+                  "modelId": "7240",
+                  "modelName": "EU5",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/b0129e99ea75611b257f.jpg",
+                  "powerHp": 163,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/299b2edf1aa82dbbbb8c.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -2194,7 +2218,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2351,
                   "powerHp": 130,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4f6633468f4d545d64ca.jpg",
                   "thumbnailUrl": "catalog/thumbs/4afe6ed3d54816aebe06.jpg"
@@ -2242,7 +2266,7 @@
                   "engineCapacityLiters": 1.2,
                   "engineVolumeCc": 1199,
                   "powerHp": 86,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f11941495ad436c44389.jpg",
                   "thumbnailUrl": "catalog/thumbs/8f943c2aa4d30ffe13b7.jpg"
@@ -2290,7 +2314,7 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1498,
                   "powerHp": 106,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/74b860456eb583748ce3.jpg",
                   "thumbnailUrl": "catalog/thumbs/a619320f3b31b7e7b5ba.jpg"
@@ -2725,6 +2749,48 @@
       "modelId": "7256",
       "modelName": "Senova X55",
       "generations": [
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "71073",
+                  "modelId": "7256",
+                  "modelName": "Senova X55",
+                  "optionName": "1.5 MT Comfort",
+                  "photoUrl": "catalog/photos/574c5ff727bd63d5910d.jpg",
+                  "powerHp": 116,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/2069166140d51e9342c2.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "32",
+          "name": "I",
+          "photoUrl": "catalog/photos/574c5ff727bd63d5910d.jpg",
+          "thumbnailUrl": "catalog/thumbs/2069166140d51e9342c2.jpg",
+          "yearFrom": 2015,
+          "yearTo": 2018,
+          "yearsLabel": "2015 – 2018"
+        },
         {
           "id": "45",
           "name": "II",

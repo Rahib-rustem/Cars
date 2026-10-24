@@ -283,6 +283,7 @@ istifadəsi (real: bütün `@SpringBootTest` suite-ləri real lokal Postgres-ə 
 | `ai` (moderasiya) | `AI.md` + `LISTINGS.md` §4 |
 | `telegram` | `TELEGRAM.md` |
 | `email` | `NOTIFICATIONS.md` §6 |
+| `customs` (gömrük rüsumu kalkulyatoru, DGK API) | [`CUSTOMS.md`](./CUSTOMS.md) |
 | `location` (City) | ayrıca sənədi yoxdur — kiçik reference-data modulu, `LISTINGS.md`-in filtr sahələrində istifadə olunur |
 | `dashboard` (dealer statistikası) | ayrıca sənədi yoxdur — `DEALERS.md`-in dealer-özü-üçün statistika API-si, kiçik modul |
 | `common`, `config` | **flow sənədi deyil** — xəta idarəetməsi/security config kimi cross-cutting infrastruktur, `BACKEND.md`-nin yenilənməsinə aiddir (§16 TODO-12) |

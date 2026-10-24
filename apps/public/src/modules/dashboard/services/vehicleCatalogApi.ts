@@ -1,6 +1,8 @@
 import type { VehicleMake, VehicleMakesGrouped, VehicleMeta, VehicleModel, VehicleModelGroup, VehicleModelProfile, VehicleOption, VehiclePickerModel, VehicleProfileParams, VehicleVariant } from '@cars/types';
 import { apiClient } from '@/shared/libs/api';
 
+let metaRequest: ReturnType<typeof apiClient.get<VehicleMeta>> | null = null;
+
 export const vehicleCatalogApi = {
   searchMakes(q?: string, limit = 24) {
     const params = new URLSearchParams();
@@ -75,7 +77,18 @@ export const vehicleCatalogApi = {
     );
   },
 
+  /**
+   * Static reference lists (years, fuels, colours…). The create/edit view and its form each
+   * loaded them — two requests per open (2026-10-23 audit). One shared request per page
+   * session; a failed one is dropped so the next caller retries.
+   */
   meta() {
-    return apiClient.get<VehicleMeta>('/vehicle/meta');
+    if (!metaRequest) {
+      metaRequest = apiClient.get<VehicleMeta>('/vehicle/meta');
+      metaRequest.catch(() => {
+        metaRequest = null;
+      });
+    }
+    return metaRequest;
   },
 };

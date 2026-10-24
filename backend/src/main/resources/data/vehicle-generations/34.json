@@ -7245,7 +7245,7 @@
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 2999,
                   "powerHp": 245,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7dab85553fdf1bf70e4e.jpg",
                   "thumbnailUrl": "catalog/thumbs/4e95ac9e5bcd28e67214.jpg"
@@ -7287,7 +7287,7 @@
                   "engineCapacityLiters": 3.6,
                   "engineVolumeCc": 3630,
                   "powerHp": 258,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d51f43670e7eed5eef45.jpg",
                   "thumbnailUrl": "catalog/thumbs/f570c87d09a4dbc217fe.jpg"

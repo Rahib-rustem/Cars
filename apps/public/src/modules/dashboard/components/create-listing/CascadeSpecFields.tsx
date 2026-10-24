@@ -7,6 +7,7 @@ import { ChipPicker } from './ChipPicker';
 import { ExtrasPicker } from './ExtrasPicker';
 import { ModificationPicker } from './ModificationPicker';
 import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
+import { modificationSeatChoices, seatsAfterModificationPick } from './modificationSeats';
 import type { ListingFormState } from './listingFormSchema';
 
 interface Props {
@@ -20,7 +21,10 @@ interface Props {
 /** Same catalog-backed pickers used during create (year/generation scoped). */
 export function CascadeSpecFields({ form, profile, meta, errors, onChange }: Props) {
   const { t } = useI18n();
-  const seats = profile.seats?.length ? profile.seats : [2, 4, 5, 6, 7, 8];
+  const selectedMod = profile.modifications?.find((m) => m.id === form.modificationId);
+  const modSeats = modificationSeatChoices(selectedMod);
+  // a chosen modification offers exactly the source's seat counts for it
+  const seats = modSeats.length ? modSeats : profile.seats?.length ? profile.seats : [2, 4, 5, 6, 7, 8];
   const extras = meta?.extras ?? [];
 
   return (
@@ -118,7 +122,7 @@ export function CascadeSpecFields({ form, profile, meta, errors, onChange }: Pro
                     ? String(mod.engineCapacityLiters)
                     : form.engineSize,
                 horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
-                seats: mod.seats != null ? String(mod.seats) : form.seats,
+                seats: seatsAfterModificationPick(mod, form.seats),
                 doors: mod.doors != null ? String(mod.doors) : form.doors,
               });
             }}

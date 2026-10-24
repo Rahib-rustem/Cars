@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -15,8 +17,15 @@ final class CatalogDetailController extends ChangeNotifier {
   AppFailure? failure;
   bool loading = true;
   bool _disposed = false;
+  bool _viewRecorded = false;
 
   Future<void> load() async {
+    // Counted once per opened screen, like web's ViewCountBeacon on mount —
+    // a retry after a failed load is not a second visit. Fire-and-forget.
+    if (!_viewRecorded) {
+      _viewRecorded = true;
+      unawaited(_repository.recordView(listingId));
+    }
     loading = true;
     failure = null;
     _notify();

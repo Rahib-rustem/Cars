@@ -132,4 +132,7 @@ final class _QueuedCatalogRepository
     filters.add(filter);
     return _results[_index++];
   }
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }

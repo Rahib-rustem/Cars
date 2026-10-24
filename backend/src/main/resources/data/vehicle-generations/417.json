@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "417",
   "makeName": "Voyah",
-  "fetchedAt": "2026-07-12T16:29:06.168886+00:00",
-  "modelCount": 5,
+  "fetchedAt": "2026-10-16T07:43:02.366192+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 6,
   "models": [
     {
       "modelId": "8260",
@@ -64,8 +66,8 @@
           "yearsLabel": "2022 – i.z.",
           "yearFrom": 2022,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/6d2afb60949d7f5c8b76.jpg",
-          "thumbnailUrl": "catalog/thumbs/d277cd663db927bf4f42.jpg",
+          "photoUrl": "catalog/photos/a57f3be0222519e300ef.jpg",
+          "thumbnailUrl": "catalog/thumbs/6db7450171eb764b133e.jpg",
           "categories": [
             {
               "id": "5",
@@ -73,7 +75,7 @@
               "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
               "modifications": [
                 {
-                  "id": "81136",
+                  "id": "81137",
                   "optionName": "",
                   "modelId": "4761",
                   "modelName": "Dream",
@@ -93,8 +95,32 @@
                   "powerHp": 435,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/6d2afb60949d7f5c8b76.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d277cd663db927bf4f42.jpg"
+                  "photoUrl": "catalog/photos/a57f3be0222519e300ef.jpg",
+                  "thumbnailUrl": "catalog/thumbs/6db7450171eb764b133e.jpg"
+                },
+                {
+                  "id": "81138",
+                  "optionName": "",
+                  "modelId": "4761",
+                  "modelName": "Dream",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1476,
+                  "powerHp": 394,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a57f3be0222519e300ef.jpg",
+                  "thumbnailUrl": "catalog/thumbs/6db7450171eb764b133e.jpg"
                 }
               ]
             }
@@ -143,6 +169,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/fc46226aad976c34c667.jpg",
                   "thumbnailUrl": "catalog/thumbs/1afeea577c6a03464fb2.jpg"
+                },
+                {
+                  "id": "80942",
+                  "optionName": "PHEV",
+                  "modelId": "4760",
+                  "modelName": "Free",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1476,
+                  "powerHp": 489,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/fc46226aad976c34c667.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1afeea577c6a03464fb2.jpg"
                 }
               ]
             }
@@ -181,6 +231,30 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 490,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/24fef36e302cc30f3f12.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e1bffd1edee6c30f0abd.jpg"
+                },
+                {
+                  "id": "74446",
+                  "optionName": "1.5 Extended Range DNA",
+                  "modelId": "4760",
+                  "modelName": "Free",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 150,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/24fef36e302cc30f3f12.jpg",
@@ -233,6 +307,78 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/481df475938ec8e698e1.jpg",
                   "thumbnailUrl": "catalog/thumbs/fdd68d6172077e59b5af.jpg"
+                },
+                {
+                  "id": "81023",
+                  "optionName": "",
+                  "modelId": "4762",
+                  "modelName": "Passion",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1476,
+                  "powerHp": 530,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/481df475938ec8e698e1.jpg",
+                  "thumbnailUrl": "catalog/thumbs/fdd68d6172077e59b5af.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9542",
+      "modelName": "Passion S",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2026 – i.z.",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/6197c6566adeeae48737.jpg",
+          "thumbnailUrl": "catalog/thumbs/1c0d3be62a10f31a226c.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "83956",
+                  "optionName": "98 kWh 4WD Ultra+",
+                  "modelId": "9542",
+                  "modelName": "Passion S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 646,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6197c6566adeeae48737.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1c0d3be62a10f31a226c.jpg"
                 }
               ]
             }
@@ -250,8 +396,8 @@
           "yearsLabel": "2025 – i.z.",
           "yearFrom": 2025,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/2839b26b08ac58a85757.jpg",
-          "thumbnailUrl": "catalog/thumbs/0b08a788a46c9dae1ac6.jpg",
+          "photoUrl": "catalog/photos/cb8dfa8309b72548aa6f.jpg",
+          "thumbnailUrl": "catalog/thumbs/fc2871fd5ef554f4a32f.jpg",
           "categories": [
             {
               "id": "21",
@@ -279,8 +425,8 @@
                   "powerHp": 517,
                   "seats": 6,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/2839b26b08ac58a85757.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0b08a788a46c9dae1ac6.jpg"
+                  "photoUrl": "catalog/photos/cb8dfa8309b72548aa6f.jpg",
+                  "thumbnailUrl": "catalog/thumbs/fc2871fd5ef554f4a32f.jpg"
                 }
               ]
             }

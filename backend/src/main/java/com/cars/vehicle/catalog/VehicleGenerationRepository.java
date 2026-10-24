@@ -10,8 +10,11 @@ import java.util.Optional;
 
 public interface VehicleGenerationRepository extends JpaRepository<VehicleGeneration, Long> {
 
-    /** legacy_source_id is only unique within a model — see V53's composite constraint. */
-    Optional<VehicleGeneration> findByModelIdAndLegacySourceId(Long modelId, String legacySourceId);
+    /**
+     * legacy_source_id can repeat within a model (K2, V105) — the oldest row is the one that owns
+     * the plain source id; a later one carries its own public_id.
+     */
+    Optional<VehicleGeneration> findFirstByModelIdAndLegacySourceIdOrderByIdAsc(Long modelId, String legacySourceId);
 
     Page<VehicleGeneration> findByModelId(Long modelId, Pageable pageable);
 
@@ -21,6 +24,10 @@ public interface VehicleGenerationRepository extends JpaRepository<VehicleGenera
 
     long countByModelId(Long modelId);
 
-    @Query("select g.model.id, g.legacySourceId from VehicleGeneration g where g.legacySourceId is not null")
-    List<Object[]> findAllModelIdAndLegacySourceIdPairs();
+    Optional<VehicleGeneration> findFirstByModelIdAndLegacySourceIdAndNameAndYearsLabelOrderByIdAsc(
+            Long modelId, String legacySourceId, String name, String yearsLabel);
+
+    /** (modelId, legacySourceId, name, yearsLabel) of every source-backed generation — the K2-safe identity (V106). */
+    @Query("select g.model.id, g.legacySourceId, g.name, g.yearsLabel from VehicleGeneration g where g.legacySourceId is not null")
+    List<Object[]> findAllModelIdLegacySourceIdNamesAndYears();
 }

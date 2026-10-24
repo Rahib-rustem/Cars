@@ -4,7 +4,7 @@
   "makeId": "460",
   "makeName": "Seres Aito",
   "fetchedAt": "2026-07-12T16:28:30.119287+00:00",
-  "modelCount": 3,
+  "modelCount": 5,
   "models": [
     {
       "modelId": "4905",
@@ -189,6 +189,302 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "modelId": "9350",
+      "modelName": "M6",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2021 – i.z.",
+          "photoUrl": "catalog/photos/e6ee1f098ba4f0a3690b.jpg",
+          "thumbnailUrl": "catalog/photos/e6ee1f098ba4f0a3690b.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "22416",
+                  "optionName": "1.5 l / 37.0 kWh / 469 a.g.",
+                  "modelId": "9350",
+                  "modelName": "M6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e6ee1f098ba4f0a3690b.jpg",
+                  "thumbnailUrl": "catalog/photos/e6ee1f098ba4f0a3690b.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1498,
+                  "batteryCapacity": 37.0,
+                  "powerHp": 469
+                },
+                {
+                  "id": "22417",
+                  "optionName": "1.5 l / 53.4 kWh / 469 a.g.",
+                  "modelId": "9350",
+                  "modelName": "M6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e6ee1f098ba4f0a3690b.jpg",
+                  "thumbnailUrl": "catalog/photos/e6ee1f098ba4f0a3690b.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 53.4,
+                  "powerHp": 469
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2021,
+          "yearTo": 2026
+        }
+      ]
+    },
+    {
+      "modelId": "4906",
+      "modelName": "M7",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2022 – 2026",
+          "photoUrl": "catalog/photos/7027a2aeec0f2b96679d.jpg",
+          "thumbnailUrl": "catalog/photos/7027a2aeec0f2b96679d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "70856",
+                  "optionName": "1.5 l / 40.0 kWh / 272 a.g.",
+                  "modelId": "4906",
+                  "modelName": "M7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7027a2aeec0f2b96679d.jpg",
+                  "thumbnailUrl": "catalog/photos/7027a2aeec0f2b96679d.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 40.0,
+                  "powerHp": 272
+                },
+                {
+                  "id": "75949",
+                  "optionName": "1.5 l / 40.0 kWh / 439 a.g.",
+                  "modelId": "4906",
+                  "modelName": "M7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7027a2aeec0f2b96679d.jpg",
+                  "thumbnailUrl": "catalog/photos/7027a2aeec0f2b96679d.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 40.0,
+                  "powerHp": 439
+                },
+                {
+                  "id": "70857",
+                  "optionName": "1.5 l / 40.0 kWh / 449 a.g.",
+                  "modelId": "4906",
+                  "modelName": "M7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7027a2aeec0f2b96679d.jpg",
+                  "thumbnailUrl": "catalog/photos/7027a2aeec0f2b96679d.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 40.0,
+                  "powerHp": 449
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2022,
+          "yearTo": 2026
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2024 – 2026",
+          "photoUrl": "catalog/photos/63b22b2d8c1561c555d4.jpg",
+          "thumbnailUrl": "catalog/photos/63b22b2d8c1561c555d4.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "78378",
+                  "optionName": "1.5 l / 42.0 kWh / 272 a.g.",
+                  "modelId": "4906",
+                  "modelName": "M7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/63b22b2d8c1561c555d4.jpg",
+                  "thumbnailUrl": "catalog/photos/63b22b2d8c1561c555d4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 42.0,
+                  "powerHp": 272
+                },
+                {
+                  "id": "78379",
+                  "optionName": "1.5 l / 42.0 kWh / 449 a.g.",
+                  "modelId": "4906",
+                  "modelName": "M7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 6,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/63b22b2d8c1561c555d4.jpg",
+                  "thumbnailUrl": "catalog/photos/63b22b2d8c1561c555d4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 42.0,
+                  "powerHp": 449
+                },
+                {
+                  "id": "83978",
+                  "optionName": "1.5 l / 53.4 kWh / 533 a.g.",
+                  "modelId": "4906",
+                  "modelName": "M7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/63b22b2d8c1561c555d4.jpg",
+                  "thumbnailUrl": "catalog/photos/63b22b2d8c1561c555d4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 53.4,
+                  "powerHp": 533
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2024,
+          "yearTo": 2026
+        },
+        {
+          "id": "45",
+          "name": "II",
+          "yearsLabel": "2026 – i.z.",
+          "photoUrl": "catalog/photos/2f91f0c97f85554f0f1d.jpg",
+          "thumbnailUrl": "catalog/photos/2f91f0c97f85554f0f1d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "84008",
+                  "optionName": "1.5 l / 53.4 kWh / 309 a.g.",
+                  "modelId": "4906",
+                  "modelName": "M7",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2f91f0c97f85554f0f1d.jpg",
+                  "thumbnailUrl": "catalog/photos/2f91f0c97f85554f0f1d.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "batteryCapacity": 53.4,
+                  "powerHp": 309
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2026,
+          "yearTo": 2026
         }
       ]
     }

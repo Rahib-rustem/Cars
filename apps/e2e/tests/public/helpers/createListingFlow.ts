@@ -34,11 +34,23 @@ async function pickFirstOption(page: Page, sectionId: string) {
   await section.first().waitFor({ state: 'visible', timeout: 15000 });
 
   const alreadySelected = section.getByRole('button', { name: CLEAR_SELECTION_LABEL });
+  const options = section.locator('button').filter({ hasNotText: CLEAR_SELECTION_LABEL });
+  // wait until the step shows either its options or the chip of an earlier/auto selection
+  await expect(alreadySelected.or(options.first())).toBeVisible({ timeout: 15000 });
   if (await alreadySelected.count()) return;
 
-  const option = section.locator('button').first();
-  await option.waitFor({ state: 'visible' });
-  await option.click();
+  // Exactly one option → useAutoSelectSingleOption picks it after AUTO_SELECT_DELAY_MS (480 ms).
+  // Clicking inside that window toggled it back off when the timer fired (2026-10-23: 11 e2e
+  // failures, the cascade stuck at "body"). Let the auto-select land; click only if it doesn't.
+  if ((await options.count()) === 1) {
+    try {
+      await expect(alreadySelected).toBeVisible({ timeout: 3000 });
+      return;
+    } catch {
+      /* no auto-select for this step — pick it ourselves */
+    }
+  }
+  await options.first().click();
 }
 
 /** Modification step only renders when the chosen generation has modification-level data. */

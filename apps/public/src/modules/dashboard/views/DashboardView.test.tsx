@@ -28,6 +28,7 @@ const getStats = vi.fn();
 const getMyListings = vi.fn();
 const getSalon = vi.fn();
 vi.mock('../services/dashboardApi', () => ({
+  invalidateSalonCache: vi.fn(),
   dashboardApi: {
     getStats: (...args: unknown[]) => getStats(...args),
     getMyListings: (...args: unknown[]) => getMyListings(...args),
@@ -73,6 +74,9 @@ function makeCar(overrides: Partial<Car> = {}): Car {
     vinVerified: false,
     availableByOrder: false,
     customsIncluded: null,
+    customsDutyEstimate: null,
+    customsDutyBreakdown: null,
+    customsDutyCalculatedAt: null,
     creditAvailable: false,
     creditRate: null,
     barterPossible: false,

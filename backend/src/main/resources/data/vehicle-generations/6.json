@@ -4,7 +4,7 @@
   "makeId": "6",
   "makeName": "Mitsubishi",
   "fetchedAt": "2026-07-12T16:27:46.369715+00:00",
-  "modelCount": 93,
+  "modelCount": 94,
   "models": [
     {
       "modelId": "5667",
@@ -2454,7 +2454,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1997,
                   "powerHp": 91,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/07dcb1d76f19d8049f0a.jpg",
                   "thumbnailUrl": "catalog/thumbs/532bc7f1559221f8afdd.jpg"
@@ -2569,7 +2569,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1789,
                   "powerHp": 86,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/abcce8ab12e5bea2068c.jpg",
                   "thumbnailUrl": "catalog/thumbs/ab61bea937a39ec65301.jpg"
@@ -2695,7 +2695,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 109,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b16f213ac0ca2ee6a189.jpg",
                   "thumbnailUrl": "catalog/thumbs/cab7c2fba7dec6193f0a.jpg"
@@ -2959,7 +2959,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1597,
                   "powerHp": 109,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0813410963d2ec2c0604.jpg",
                   "thumbnailUrl": "catalog/thumbs/ca25870c7e4de34e930c.jpg"
@@ -3007,7 +3007,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e03f611e16bac32940ea.jpg",
                   "thumbnailUrl": "catalog/thumbs/9e58050dbefd29736a81.jpg"
@@ -7431,7 +7431,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2346,
                   "powerHp": 75,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/b3f2de77903d335b8323.jpg",
                   "thumbnailUrl": "catalog/thumbs/286fd7d9d1fd6a397b03.jpg"
@@ -7504,7 +7504,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1997,
                   "powerHp": 91,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/e2b5d10912d1f758d926.jpg",
                   "thumbnailUrl": "catalog/thumbs/a988a5bd86f8d33dc512.jpg"
@@ -10027,7 +10027,7 @@
                   "engineCapacityLiters": 0.4,
                   "engineVolumeCc": 359,
                   "powerHp": 18,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/c6b7083e1cb794d8a078.jpg",
                   "thumbnailUrl": "catalog/thumbs/be0fb00c58f4380dc6d1.jpg"
@@ -10215,7 +10215,7 @@
                   "engineCapacityLiters": 0.5,
                   "engineVolumeCc": 546,
                   "powerHp": 31,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/3cf5599b17c510fd4f9a.jpg",
                   "thumbnailUrl": "catalog/thumbs/b617feb4fff286ecae51.jpg"
@@ -10257,7 +10257,7 @@
                   "engineCapacityLiters": 0.7,
                   "engineVolumeCc": 660,
                   "powerHp": 48,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/31a678b09e91fa6ac8cf.jpg",
                   "thumbnailUrl": "catalog/thumbs/72c84eb2c667db96144c.jpg"
@@ -13597,6 +13597,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2998,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "id": "36832",
+                  "modelId": "3420",
+                  "modelName": "Pajero Sport",
+                  "optionName": "MIVEC",
+                  "photoUrl": "catalog/photos/4306ff5dab5cef7e24e9.jpg",
+                  "powerHp": 209,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/597c8e6c2e9dd2adbc7a.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "281",
+          "name": "III Restaylinq",
+          "photoUrl": "catalog/photos/4306ff5dab5cef7e24e9.jpg",
+          "thumbnailUrl": "catalog/thumbs/597c8e6c2e9dd2adbc7a.jpg",
+          "yearFrom": 2019,
+          "yearTo": 2026,
+          "yearsLabel": "2019 – i.z."
         }
       ]
     },
@@ -14736,7 +14778,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1789,
                   "powerHp": 84,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fb81efc1c454679eae31.jpg",
                   "thumbnailUrl": "catalog/thumbs/a8efeb5493332f5da879.jpg"
@@ -14778,7 +14820,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1834,
                   "powerHp": 122,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0f37c46421e77d148ff1.jpg",
                   "thumbnailUrl": "catalog/thumbs/1a246d0642ded9e00c45.jpg"
@@ -14820,7 +14862,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1997,
                   "powerHp": 133,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/3f0a0cf891fa6f8762d4.jpg",
                   "thumbnailUrl": "catalog/thumbs/c355f28b6f572736bcd5.jpg"

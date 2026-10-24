@@ -248,4 +248,7 @@ final class _FakeRepository implements CatalogRepository {
   @override
   Future<Result<CatalogDetail>> getListing(int id) =>
       throw UnimplementedError();
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }

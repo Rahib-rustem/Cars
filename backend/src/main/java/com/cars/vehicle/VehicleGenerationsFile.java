@@ -33,6 +33,8 @@ class VehicleGenerationEntry {
     private String yearsLabel;
     private Integer yearFrom;
     private Integer yearTo;
+    /** Years the source's posting form lists this generation under; null → the production range. */
+    private List<Integer> offeredYears;
     private String photoUrl;
     private String thumbnailUrl;
     private List<VehicleGenerationCategoryEntry> categories;
@@ -69,6 +71,10 @@ class VehicleModificationEntry {
     private Integer engineVolumeCc;
     private Integer powerHp;
     private Integer seats;
+    /** Every seat count the source offers for this modification; null → just {@link #seats}. */
+    private List<Integer> seatsOptions;
+    /** Years the source's posting form offers this modification under; null → every year. */
+    private List<Integer> offeredYears;
     private Integer doors;
     private String photoUrl;
     private String thumbnailUrl;

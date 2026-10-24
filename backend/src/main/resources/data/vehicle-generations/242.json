@@ -4,7 +4,7 @@
   "makeId": "242",
   "makeName": "Haval",
   "fetchedAt": "2026-07-12T16:26:41.565034+00:00",
-  "modelCount": 24,
+  "modelCount": 31,
   "models": [
     {
       "modelId": "7293",
@@ -1455,6 +1455,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "id": "84082",
+                  "modelId": "2510",
+                  "modelName": "H7",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/5421f0d4e05f5e34bc01.jpg",
+                  "powerHp": 238,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/a5b91b730af56e569788.jpg",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "45",
+          "name": "II",
+          "photoUrl": "catalog/photos/5421f0d4e05f5e34bc01.jpg",
+          "thumbnailUrl": "catalog/thumbs/a5b91b730af56e569788.jpg",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "yearsLabel": "2023 – i.z."
         }
       ]
     },
@@ -1938,7 +1980,7 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1998,
-                  "powerHp": 384,
+                  "powerHp": 238,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f7a2ba23153cc209b02f.jpg",
@@ -2075,7 +2117,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – 2026",
+          "yearsLabel": "2021 – i.z.",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/198fba99113c0dd55a38.jpg",
@@ -2102,10 +2144,10 @@
                   "transmissionId": "3",
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 1.5,
-                  "engineVolumeCc": 1500,
+                  "engineVolumeCc": 1497,
                   "powerHp": 150,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/198fba99113c0dd55a38.jpg",
                   "thumbnailUrl": "catalog/photos/198fba99113c0dd55a38.jpg"
                 },

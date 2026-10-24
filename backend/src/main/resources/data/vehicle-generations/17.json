@@ -4,7 +4,7 @@
   "makeId": "17",
   "makeName": "Renault",
   "fetchedAt": "2026-07-12T16:28:16.639609+00:00",
-  "modelCount": 78,
+  "modelCount": 82,
   "models": [
     {
       "modelId": "747",
@@ -5165,7 +5165,7 @@
                   "engineCapacityLiters": 1.2,
                   "engineVolumeCc": 1149,
                   "powerHp": 58,
-                  "seats": null,
+                  "seats": 5,
                   "doors": null,
                   "photoUrl": "catalog/photos/103abfcfc8ad9c3c8b14.jpg",
                   "thumbnailUrl": "catalog/thumbs/bb6bca49216f3d588377.jpg"
@@ -6610,7 +6610,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 85,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/3f09415a08056664f775.jpg",
                   "thumbnailUrl": "catalog/thumbs/81ca3f76a32af6802b0c.jpg"
@@ -8837,6 +8837,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/92dcf5ec383e39f87c84.png",
+              "id": "2",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/92dcf5ec383e39f87c84.png",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1598,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "id": "12523",
+                  "modelId": "1203",
+                  "modelName": "Sandero",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/1f2730be87cdf486b648.jpg",
+                  "powerHp": 82,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/f253cda8a985f1d539d9.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Hetçbek, 5 qapı"
+            }
+          ],
+          "id": "46",
+          "name": "II Restaylinq",
+          "photoUrl": "catalog/photos/1f2730be87cdf486b648.jpg",
+          "thumbnailUrl": "catalog/thumbs/f253cda8a985f1d539d9.jpg",
+          "yearFrom": 2018,
+          "yearTo": 2022,
+          "yearsLabel": "2018 – 2022"
         }
       ]
     },
@@ -10937,10 +10979,10 @@
                   "transmissionId": "1",
                   "transmissionName": "Mexaniki (MT)",
                   "engineCapacityLiters": 1.1,
-                  "engineVolumeCc": 1100,
+                  "engineVolumeCc": 1108,
                   "powerHp": 43,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 4,
                   "photoUrl": "catalog/photos/a637a9919ac942fe7cfd.jpg",
                   "thumbnailUrl": "catalog/photos/a637a9919ac942fe7cfd.jpg"
                 },

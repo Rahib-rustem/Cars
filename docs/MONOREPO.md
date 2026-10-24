@@ -611,6 +611,17 @@ npm run dev:public
 npm run dev:admin
 ```
 
+### Backend build qovluqları (2026-10-18)
+
+| | Əvvəl | Sonra |
+|---|---|---|
+| `npm run dev:backend` | `mvn spring-boot:run` → `backend/target/classes` | `mvn -Dcars.build.dir=target-dev clean spring-boot:run` → **`backend/target-dev/`**, hər açılışda təmiz kompilyasiya |
+| pre-push backend testləri | `mvn test` → `backend/target/` | `mvn -Dcars.build.dir=target-verify clean test` → **`backend/target-verify/`** |
+| VS Code Java (jdt.ls) | fonda `target/classes`-ə yazırdı | `.vscode/settings.json`: `java.autobuild.enabled: false` |
+| IDE / CI / Docker / `scripts/generate-mobile-api.sh` | `target/` | dəyişməyib (`cars.build.dir` defoltu `target`) |
+
+**Niyə:** VS Code-un Java serveri və Maven eyni `target/classes`-ə yazırdı. Nəticədə class faylları kəsik yazılırdı (`ClassFormatError: Invalid method Code length 0`, backend açılmırdı), işləyən backend isə köhnə və yeni class-ları qarışıq yükləyirdi (`NoSuchMethodError` → bütün elan API-ləri 500). İndi dev server və testlər heç bir IDE-nin toxunmadığı öz qovluğundan işləyir və hər dəfə sıfırdan kompilyasiya olunur.
+
 ### Working on a Shared Package
 
 ```bash

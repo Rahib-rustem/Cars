@@ -3,6 +3,7 @@ import {
   classifyCascadePatch,
   EMPTY_FORM,
   formToRequest,
+  orderListingMissingFields,
   resetVehicleCascadeFields,
   validateStep2,
   type ListingFormState,
@@ -20,58 +21,96 @@ function readyPriceForm(overrides: Partial<ListingFormState> = {}): ListingFormS
   };
 }
 
-describe('validateStep2 customs', () => {
-  it('does not require customs for an in-stock listing', () => {
-    expect(validateStep2(readyPriceForm())).not.toContain('customs');
+const orderSpecs: Partial<ListingFormState> = {
+  year: '2020',
+  fuelType: 'GASOLINE',
+  engineSize: '2.0',
+};
+
+describe('orderListingMissingFields', () => {
+  it('needs year, fuel type, engine size and price for the customs calculator', () => {
+    expect(orderListingMissingFields({ year: '', fuelType: '', engineSize: '', price: '' })).toEqual([
+      'year',
+      'fuelType',
+      'engineSize',
+      'price',
+    ]);
   });
 
-  it('requires a customs answer when Sifarişlə is ticked', () => {
-    expect(
-      validateStep2(readyPriceForm({ availableByOrder: true, customsIncluded: null })),
-    ).toContain('customs');
+  it('lets an electric car skip the engine size', () => {
+    expect(orderListingMissingFields({ year: '2022', fuelType: 'ELECTRIC', engineSize: '', price: '30000' })).toEqual([]);
   });
 
-  it('accepts both included and not-included answers', () => {
-    expect(
-      validateStep2(readyPriceForm({ availableByOrder: true, customsIncluded: true })),
-    ).not.toContain('customs');
-    expect(
-      validateStep2(readyPriceForm({ availableByOrder: true, customsIncluded: false })),
-    ).not.toContain('customs');
+  it('rejects zero / non-numeric values', () => {
+    expect(orderListingMissingFields({ year: 'abc', fuelType: 'DIESEL', engineSize: '0', price: '0' })).toEqual([
+      'year',
+      'engineSize',
+      'price',
+    ]);
+  });
+
+  it('is empty once everything is filled', () => {
+    expect(orderListingMissingFields({ year: '2020', fuelType: 'GASOLINE', engineSize: '1.6', price: '20000' })).toEqual([]);
   });
 });
 
-describe('formToRequest customs', () => {
-  it('sends the chosen customs flag on a by-order listing', () => {
-    const request = formToRequest(
-      readyPriceForm({
-        make: 'Hyundai',
-        model: 'Tucson',
-        year: '2024',
-        fuelType: 'GASOLINE',
-        transmission: 'AUTOMATIC',
-        availableByOrder: true,
-        customsIncluded: false,
-      }),
-    );
-    expect(request.availableByOrder).toBe(true);
-    expect(request.customsIncluded).toBe(false);
+describe('validateStep2 by-order costs', () => {
+  it('asks nothing extra of an in-stock listing', () => {
+    const errors = validateStep2(readyPriceForm());
+    expect(errors).not.toContain('orderSpecs');
   });
 
-  it('clears customs for an in-stock listing even if a leftover answer is present', () => {
+  it('blocks a by-order listing the customs calculator cannot estimate', () => {
+    expect(validateStep2(readyPriceForm({ availableByOrder: true }))).toContain('orderSpecs');
+    expect(validateStep2(readyPriceForm({ availableByOrder: true, ...orderSpecs }))).not.toContain('orderSpecs');
+  });
+
+  it('origin defaults to "other countries" for a new listing', () => {
+    expect(EMPTY_FORM.customsOrigin).toBe('OTHER');
+  });
+
+  it('requires an origin only when customs is ticked', () => {
+    const base = readyPriceForm({ availableByOrder: true, ...orderSpecs });
+    expect(validateStep2({ ...base, customsIncluded: false, customsOrigin: '' })).not.toContain('customsOrigin');
+    expect(validateStep2({ ...base, customsIncluded: true, customsOrigin: '' })).toContain('customsOrigin');
+    expect(validateStep2({ ...base, customsIncluded: true, customsOrigin: 'OTHER' })).not.toContain('customsOrigin');
+  });
+
+});
+
+describe('formToRequest by-order costs', () => {
+  const vehicle: Partial<ListingFormState> = {
+    make: 'Hyundai',
+    model: 'Tucson',
+    transmission: 'AUTOMATIC',
+    ...orderSpecs,
+  };
+
+  it('sends both included flags and the origin on a by-order listing', () => {
     const request = formToRequest(
-      readyPriceForm({
-        make: 'Hyundai',
-        model: 'Tucson',
-        year: '2024',
-        fuelType: 'GASOLINE',
-        transmission: 'AUTOMATIC',
-        availableByOrder: false,
-        customsIncluded: true,
-      }),
+      readyPriceForm({ ...vehicle, availableByOrder: true, customsIncluded: true, customsOrigin: 'FREE_TRADE', transportIncluded: true }),
+    );
+    expect(request.availableByOrder).toBe(true);
+    expect(request.customsIncluded).toBe(true);
+    expect(request.customsOrigin).toBe('FREE_TRADE');
+    expect(request.transportIncluded).toBe(true);
+  });
+
+  it('nothing ticked: both false, origin still sent (the estimate is shown to buyers anyway)', () => {
+    const request = formToRequest(readyPriceForm({ ...vehicle, availableByOrder: true }));
+    expect(request.customsIncluded).toBe(false);
+    expect(request.transportIncluded).toBe(false);
+    expect(request.customsOrigin).toBe('OTHER');
+  });
+
+  it('clears everything on an in-stock listing even with leftover answers', () => {
+    const request = formToRequest(
+      readyPriceForm({ ...vehicle, availableByOrder: false, customsIncluded: true, customsOrigin: 'FREE_TRADE', transportIncluded: true }),
     );
     expect(request.availableByOrder).toBe(false);
     expect(request.customsIncluded).toBeNull();
+    expect(request.customsOrigin).toBeNull();
+    expect(request.transportIncluded).toBeNull();
   });
 });
 

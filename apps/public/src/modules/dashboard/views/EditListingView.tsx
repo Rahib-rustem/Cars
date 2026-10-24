@@ -78,7 +78,10 @@ function carToForm(car: Car): ListingFormState {
     hasShowroom: car.hasShowroom,
     vinVerified: car.vinVerified,
     availableByOrder: car.availableByOrder,
-    customsIncluded: car.customsIncluded ?? null,
+    customsIncluded: Boolean(car.customsIncluded),
+    // No origin stored (pre-V101) → OTHER, which is also how those rows were computed.
+    customsOrigin: car.customsOrigin ?? 'OTHER',
+    transportIncluded: Boolean(car.transportIncluded),
     creditAvailable: car.creditAvailable,
     barterPossible: car.barterPossible,
     imageUrls: car.media.filter((m) => m.mediaType === 'IMAGE').map((m) => m.url),

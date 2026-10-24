@@ -119,6 +119,30 @@ class VehicleCatalogServiceTest {
         );
     }
 
+    /**
+     * Regression (2026-10-18): model-wide listing specs were fanned into every generation, so the
+     * 2012 Sorento offered the 2020+ generation's Hybrid / Plug-in Hybrid. A generation with real
+     * catalog modifications must offer exactly its own fuel types (here: Benzin, Dizel, Qaz).
+     */
+    @Test
+    void modelProfile_generationWithRealMods_offersOnlyItsOwnFuelTypes() {
+        var gen2012 = vehicleCatalogService.modelProfile("8", "122",
+                VehicleProfileFilter.builder().year(2012).generationId("45").build());
+        var fuels = gen2012.getFuelTypes().stream().map(f -> f.getName()).toList();
+        assertEquals(java.util.Set.of("Benzin", "Dizel", "Qaz"), java.util.Set.copyOf(fuels), fuels.toString());
+
+        var restyle = vehicleCatalogService.modelProfile("8", "122",
+                VehicleProfileFilter.builder().year(2012).generationId("46").build());
+        assertTrue(restyle.getFuelTypes().stream().noneMatch(f -> f.getName().contains("Hibrid")),
+                restyle.getFuelTypes().toString());
+
+        // The newest generation still has its hybrids — they are its own real modifications.
+        var gen2023 = vehicleCatalogService.modelProfile("8", "122",
+                VehicleProfileFilter.builder().year(2023).generationId("232").build());
+        assertTrue(gen2023.getFuelTypes().stream().anyMatch(f -> f.getName().equals("Hibrid")),
+                gen2023.getFuelTypes().toString());
+    }
+
     @Test
     void modelProfile_returnsBmw116CascadeData() {
         var profile = vehicleCatalogService.modelProfile("3", "23", "116");

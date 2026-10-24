@@ -140,19 +140,6 @@ class CarServiceOrderListingIntegrationTest {
     }
 
     @Test
-    void byOrder_withoutCustoms_rejected() {
-        User user = newDealerUser();
-        newDealer(user, SalonStatus.ACTIVE);
-
-        CreateCarRequest request = orderRequest("Hyundai");
-        request.setCustomsIncluded(null);
-
-        ApiException ex = assertThrows(ApiException.class,
-                () -> carService.createCar(request, user.getId()));
-        assertEquals(ErrorCode.LISTING_CUSTOMS_REQUIRED, ex.getErrorCode());
-    }
-
-    @Test
     void byOrder_persistsCustomsNotIncluded() {
         User user = newDealerUser();
         newDealer(user, SalonStatus.ACTIVE);
@@ -179,6 +166,96 @@ class CarServiceOrderListingIntegrationTest {
 
         assertFalse(Boolean.TRUE.equals(saved.getAvailableByOrder()));
         assertEquals(null, saved.getCustomsIncluded());
+    }
+
+    @Test
+    void byOrder_twoIndependentIncludedCheckboxes_persistAsSent() {
+        User user = newDealerUser();
+        newDealer(user, SalonStatus.ACTIVE);
+
+        for (boolean customs : new boolean[] {true, false}) {
+            for (boolean transport : new boolean[] {true, false}) {
+                CreateCarRequest request = orderRequest("Hyundai");
+                request.setCustomsIncluded(customs);
+                request.setTransportIncluded(transport);
+                CarResponse created = carService.createCar(request, user.getId());
+                assertEquals(customs, created.getCustomsIncluded(), "customs " + customs + "/" + transport);
+                assertEquals(transport, created.getTransportIncluded(), "transport " + customs + "/" + transport);
+            }
+        }
+    }
+
+    @Test
+    void byOrder_nothingTicked_isValid_andStoredAsNotIncluded() {
+        User user = newDealerUser();
+        newDealer(user, SalonStatus.ACTIVE);
+
+        CreateCarRequest request = orderRequest("Hyundai");
+        request.setCustomsIncluded(null);
+        request.setTransportIncluded(false);
+        CarResponse created = carService.createCar(request, user.getId());
+
+        assertEquals(Boolean.FALSE, created.getCustomsIncluded());
+        assertEquals(Boolean.FALSE, created.getTransportIncluded());
+        assertEquals(com.cars.customs.CustomsOrigin.OTHER, created.getCustomsOrigin());
+    }
+
+    @Test
+    void byOrder_persistsDealerChosenOrigin_defaultOther() {
+        User user = newDealerUser();
+        newDealer(user, SalonStatus.ACTIVE);
+
+        CreateCarRequest freeTrade = orderRequest("Hyundai");
+        freeTrade.setCustomsOrigin(com.cars.customs.CustomsOrigin.FREE_TRADE);
+        assertEquals(com.cars.customs.CustomsOrigin.FREE_TRADE,
+                carService.createCar(freeTrade, user.getId()).getCustomsOrigin());
+
+        CreateCarRequest unspecified = orderRequest("Hyundai");
+        unspecified.setCustomsOrigin(null);
+        assertEquals(com.cars.customs.CustomsOrigin.OTHER,
+                carService.createCar(unspecified, user.getId()).getCustomsOrigin());
+    }
+
+    @Test
+    void byOrder_legacyClient_singleAnswerMeantTransportAndCustoms() {
+        User user = newDealerUser();
+        newDealer(user, SalonStatus.ACTIVE);
+
+        CreateCarRequest included = orderRequest("Hyundai");
+        included.setCustomsIncluded(true);
+        included.setTransportIncluded(null); // older client: no separate shipping answer
+        CarResponse a = carService.createCar(included, user.getId());
+        assertEquals(Boolean.TRUE, a.getCustomsIncluded());
+        assertEquals(Boolean.TRUE, a.getTransportIncluded());
+
+        CreateCarRequest notIncluded = orderRequest("Hyundai");
+        notIncluded.setCustomsIncluded(false);
+        notIncluded.setTransportIncluded(null);
+        CarResponse b = carService.createCar(notIncluded, user.getId());
+        assertEquals(Boolean.FALSE, b.getCustomsIncluded());
+        assertEquals(Boolean.FALSE, b.getTransportIncluded());
+    }
+
+    @Test
+    void turningOffByOrder_clearsAllOrderFields() {
+        User user = newDealerUser();
+        newDealer(user, SalonStatus.ACTIVE);
+
+        CreateCarRequest request = orderRequest("Hyundai");
+        request.setCustomsIncluded(true);
+        request.setTransportIncluded(true);
+        request.setCustomsOrigin(com.cars.customs.CustomsOrigin.FREE_TRADE);
+        CarResponse created = carService.createCar(request, user.getId());
+
+        CreateCarRequest update = orderRequest("Hyundai");
+        update.setAvailableByOrder(false);
+        update.setCustomsIncluded(true);
+        update.setTransportIncluded(true);
+        CarResponse saved = carService.updateCar(created.getId(), update, user.getId());
+
+        assertEquals(null, saved.getCustomsIncluded());
+        assertEquals(null, saved.getTransportIncluded());
+        assertEquals(null, saved.getCustomsOrigin());
     }
 
     @Test

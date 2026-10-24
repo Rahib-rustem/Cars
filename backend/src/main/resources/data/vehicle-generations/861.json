@@ -3,9 +3,9 @@
   "source": "external-catalog",
   "makeId": "861",
   "makeName": "Shandong",
-  "fetchedAt": "2026-07-20T08:47:52.941806+00:00",
+  "fetchedAt": "2026-10-16T07:32:22.321859+00:00",
   "fetchStatus": "empty_on_source",
   "modelCount": 0,
   "models": [],
-  "note": "Source autocatalog returned catalogGenerations=[]; no tree to fetch."
+  "note": "Autocatalog returned catalogGenerations=[]; no tree to fetch."
 }

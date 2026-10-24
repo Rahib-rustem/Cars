@@ -6,6 +6,7 @@ import type { ListingFormState } from './listingFormSchema';
 import { resetVehicleCascadeFields } from './listingFormSchema';
 import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers';
 import { isVehicleFieldComplete } from './vehicleSelectionFlow';
+import { modificationSeatChoices, seatsAfterModificationPick } from './modificationSeats';
 
 /** Pause so the user sees the section / scroll before the chip selects. */
 const AUTO_SELECT_DELAY_MS = 480;
@@ -212,7 +213,7 @@ function nextSingleAutoSelect({
         transmission: (mod.transmission as Transmission) || form.transmission,
         engineSize: mod.engineCapacityLiters != null ? String(mod.engineCapacityLiters) : form.engineSize,
         horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
-        seats: mod.seats != null ? String(mod.seats) : form.seats,
+        seats: seatsAfterModificationPick(mod, form.seats),
         doors: mod.doors != null ? String(mod.doors) : form.doors,
       };
     }
@@ -231,7 +232,10 @@ function nextSingleAutoSelect({
   // the same "never auto-pick from a guess" treatment.
   if (!form.color.trim()) return null;
 
-  const seatOptions = hasCascade && profile?.seats?.length ? profile.seats : [];
+  // with a modification chosen: its own seat counts (the source's), else the step's union
+  const chosenMod = (profile?.modifications ?? []).find((m) => m.id === form.modificationId);
+  const modSeats = modificationSeatChoices(chosenMod);
+  const seatOptions = hasCascade ? (modSeats.length ? modSeats : profile?.seats ?? []) : [];
   if (seatOptions.length === 1 && !isVehicleFieldComplete('seats', form)) {
     return { seats: String(seatOptions[0]) };
   }

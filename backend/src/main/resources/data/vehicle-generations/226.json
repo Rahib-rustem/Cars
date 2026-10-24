@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "226",
   "makeName": "BAW",
-  "fetchedAt": "2026-07-17T11:18:28.873517+00:00",
-  "modelCount": 5,
+  "fetchedAt": "2026-10-13T07:11:49.654215+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 6,
   "models": [
     {
       "modelId": "8269",
@@ -113,6 +115,54 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/ab2af5cb9da4125b4b09.jpg",
                   "thumbnailUrl": "catalog/thumbs/796ff3377a79c5abae9f.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9550",
+      "modelName": "212 P01",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – i.z.",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/6ebe4557f6346f099e5b.jpg",
+          "thumbnailUrl": "catalog/thumbs/65588306961b1a256d6e.jpg",
+          "categories": [
+            {
+              "id": "6",
+              "name": "Pikap, ikiqat kabin",
+              "icon": "catalog/icons/b651205e15ffa7f7de31.png",
+              "modifications": [
+                {
+                  "id": "84007",
+                  "optionName": "",
+                  "modelId": "9550",
+                  "modelName": "212 P01",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "categoryIcon": "catalog/icons/b651205e15ffa7f7de31.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 190,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6ebe4557f6346f099e5b.jpg",
+                  "thumbnailUrl": "catalog/thumbs/65588306961b1a256d6e.jpg"
                 }
               ]
             }

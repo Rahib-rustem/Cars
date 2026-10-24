@@ -14,6 +14,8 @@ abstract interface class CatalogRemoteDataSource {
 
   Future<MobileContactPhoneResponse> revealContactPhone(int id);
 
+  Future<void> recordView(int id);
+
   Future<void> reportListing(int id, ListingReportReason reason, String? message);
 
   Future<bool> hasReportedListing(int id);
@@ -104,6 +106,11 @@ final class ApiCatalogRemoteDataSource implements CatalogRemoteDataSource {
     final data = response.data;
     if (data == null) throw const FormatException('Empty listing response');
     return data;
+  }
+
+  @override
+  Future<void> recordView(int id) async {
+    await _api.recordView(id: id);
   }
 
   @override

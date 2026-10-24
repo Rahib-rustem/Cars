@@ -736,6 +736,26 @@
         } ]
       }
     },
+    "/api/mobile/v1/catalog/listings/{id}/view" : {
+      "post" : {
+        "tags" : [ "mobile-catalog-controller" ],
+        "operationId" : "recordView",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
+      }
+    },
     "/api/mobile/v1/auth/refresh" : {
       "post" : {
         "tags" : [ "Mobile auth" ],
@@ -2277,6 +2297,10 @@
           "customsIncluded" : {
             "type" : "boolean"
           },
+          "customsOrigin" : {
+            "type" : "string",
+            "enum" : [ "OTHER", "FREE_TRADE" ]
+          },
           "description" : {
             "maxLength" : 4000,
             "minLength" : 0,
@@ -2383,6 +2407,9 @@
             "type" : "string",
             "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
           },
+          "transportIncluded" : {
+            "type" : "boolean"
+          },
           "videoUrl" : {
             "type" : "string"
           },
@@ -2467,8 +2494,25 @@
           "creditRate" : {
             "type" : "number"
           },
+          "customsDutyBreakdown" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DutyLineItem"
+            }
+          },
+          "customsDutyCalculatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customsDutyEstimate" : {
+            "type" : "number"
+          },
           "customsIncluded" : {
             "type" : "boolean"
+          },
+          "customsOrigin" : {
+            "type" : "string",
+            "enum" : [ "OTHER", "FREE_TRADE" ]
           },
           "dealerAddress" : {
             "type" : "string"
@@ -2648,6 +2692,9 @@
             "type" : "string",
             "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
           },
+          "transportIncluded" : {
+            "type" : "boolean"
+          },
           "viewCount" : {
             "type" : "integer",
             "format" : "int32"
@@ -2661,6 +2708,20 @@
           "year" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "DutyLineItem" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "number"
           }
         }
       },
@@ -4705,6 +4766,13 @@
           "seats" : {
             "type" : "integer",
             "format" : "int32"
+          },
+          "seatsOptions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int32"
+            }
           },
           "transmission" : {
             "type" : "string"

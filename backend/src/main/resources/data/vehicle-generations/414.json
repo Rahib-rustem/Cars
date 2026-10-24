@@ -4,7 +4,7 @@
   "makeId": "414",
   "makeName": "Lynk & Co",
   "fetchedAt": "2026-07-12T16:27:30.419143+00:00",
-  "modelCount": 9,
+  "modelCount": 12,
   "models": [
     {
       "modelId": "4713",
@@ -478,10 +478,10 @@
                   "gearId": "2",
                   "gearName": "Ön",
                   "transmissionId": "6",
-                  "transmissionName": "Avtomat (Reduktor)",
+                  "transmissionName": "Avtomat (DHT)",
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1499,
-                  "powerHp": 381,
+                  "powerHp": 350,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e8fece115639cea4df2e.jpg",
@@ -574,11 +574,11 @@
                   "gearId": "3",
                   "gearName": "Tam",
                   "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
+                  "transmissionName": "Avtomat (DHT)",
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1499,
                   "powerHp": 721,
-                  "seats": 6,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c4e04a6c7f0242480def.jpg",
                   "thumbnailUrl": "catalog/thumbs/8584af6ee35624472172.jpg"
@@ -630,6 +630,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/270a33c0131a20085fd3.jpg",
                   "thumbnailUrl": "catalog/thumbs/2e12f66eea8660dfc08b.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "79846",
+                  "modelId": "8290",
+                  "modelName": "Z10",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/270a33c0131a20085fd3.jpg",
+                  "powerHp": 272,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/2e12f66eea8660dfc08b.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -728,6 +752,77 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "modelId": "9463",
+      "modelName": "10 EM-P",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – i.z.",
+          "photoUrl": "catalog/photos/c10a81eaf84e705789f4.jpg",
+          "thumbnailUrl": "catalog/photos/c10a81eaf84e705789f4.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "modifications": [
+                {
+                  "id": "83817",
+                  "optionName": "1.5 l / 18.4 kWh / 381 a.g.",
+                  "modelId": "9463",
+                  "modelName": "10 EM-P",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/c10a81eaf84e705789f4.jpg",
+                  "thumbnailUrl": "catalog/photos/c10a81eaf84e705789f4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "batteryCapacity": 18.4,
+                  "powerHp": 523
+                },
+                {
+                  "id": "83818",
+                  "optionName": "1.5 l / 38.2 kWh / 523 a.g.",
+                  "modelId": "9463",
+                  "modelName": "10 EM-P",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c10a81eaf84e705789f4.jpg",
+                  "thumbnailUrl": "catalog/photos/c10a81eaf84e705789f4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 38.2,
+                  "powerHp": 523
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2025,
+          "yearTo": 2026
         }
       ]
     }

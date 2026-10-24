@@ -431,7 +431,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1988,
                   "powerHp": 126,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/924699034a9d6bcdbb62.jpg",
                   "thumbnailUrl": "catalog/thumbs/c4b92cc2cabd37793128.jpg"

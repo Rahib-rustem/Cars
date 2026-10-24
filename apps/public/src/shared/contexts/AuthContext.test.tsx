@@ -34,9 +34,11 @@ const CACHED_AUTH_USER = {
 };
 
 function Probe() {
-  const { user, isLoading, authHint } = useAuth();
+  const { user, isLoading, authHint, isAuthenticated, isSessionReady } = useAuth();
   return (
     <div>
+      <span data-testid="isAuthenticated">{String(isAuthenticated)}</span>
+      <span data-testid="isSessionReady">{String(isSessionReady)}</span>
       <span data-testid="isLoading">{String(isLoading)}</span>
       <span data-testid="authHint">{String(authHint)}</span>
       <span data-testid="user">{user ? user.email : 'none'}</span>
@@ -129,5 +131,36 @@ describe('AuthProvider', () => {
 
     expect(apiClient.get).toHaveBeenCalledWith('/auth/me');
     expect(screen.getByTestId('user').textContent).toBe('buyer@example.com');
+  });
+
+  /** 2026-10-23 audit: providers fetched on the cached user before the session was confirmed —
+   * with an expired access token every first request was a 401 + retry. */
+  it('isSessionReady stays false until /auth/me (incl. a silent refresh) confirms the cached session', async () => {
+    localStorage.setItem('auth_user', JSON.stringify(CACHED_AUTH_USER));
+    let resolveMe: (v: unknown) => void = () => {};
+    vi.mocked(apiClient.get).mockReturnValue(new Promise((r) => { resolveMe = r; }) as never);
+
+    renderProvider();
+
+    expect(screen.getByTestId('isAuthenticated').textContent).toBe('true'); // UI may show the cached user
+    expect(screen.getByTestId('isSessionReady').textContent).toBe('false'); // but nobody fetches yet
+    resolveMe({ data: AUTH_ME_RESPONSE });
+    await waitFor(() => expect(screen.getByTestId('isSessionReady').textContent).toBe('true'));
+  });
+
+  it('a session that turns out gone never becomes ready', async () => {
+    localStorage.setItem('auth_user', JSON.stringify(CACHED_AUTH_USER));
+    vi.mocked(apiClient.get).mockRejectedValue(Object.assign(new Error('401'), { isAxiosError: true, response: { status: 401 } }));
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('isLoading').textContent).toBe('false'));
+    expect(screen.getByTestId('isSessionReady').textContent).toBe('false');
+  });
+
+  it('bootstrap does not fetch a CSRF token for its GET /auth/me', async () => {
+    localStorage.setItem('auth_user', JSON.stringify(CACHED_AUTH_USER));
+    vi.mocked(apiClient.get).mockResolvedValue({ data: AUTH_ME_RESPONSE } as never);
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('isLoading').textContent).toBe('false'));
+    expect(vi.mocked(apiClient.get).mock.calls.map((c) => c[0])).toEqual(['/auth/me']);
   });
 });

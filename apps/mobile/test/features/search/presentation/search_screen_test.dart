@@ -258,6 +258,9 @@ final class _RecordingCatalogRepository implements CatalogRepository {
   @override
   Future<Result<CatalogConfig>> getConfig() async =>
       const Success(CatalogConfig.fallback());
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }
 
 final class _FakeFavoritesRepository implements FavoritesRepository {

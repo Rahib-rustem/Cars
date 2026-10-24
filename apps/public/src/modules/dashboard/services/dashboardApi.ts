@@ -9,6 +9,26 @@ import type {
 import type { DealerStats } from '@cars/types';
 
 let salonRequest: Promise<DealerSalon> | null = null;
+/**
+ * The navbar (salon name) and the dashboard sidebar both read the salon a moment apart — the
+ * in-flight dedupe above missed it, so every dashboard page asked twice (2026-10-23 audit).
+ * A just-fetched salon is reused for SALON_FRESH_MS; any salon write clears it.
+ */
+const SALON_FRESH_MS = 15_000;
+let salonCache: { at: number; value: DealerSalon } | null = null;
+
+/** Forget the cached salon (after a salon write, or when the session changes). */
+export function invalidateSalonCache(): void {
+  salonCache = null;
+  salonRequest = null;
+}
+
+function salonWrite<T extends DealerSalon>(p: Promise<T>): Promise<T> {
+  return p.then((v) => {
+    invalidateSalonCache();
+    return v;
+  });
+}
 
 export const dashboardApi = {
   // ── Stats ────────────────────────────────────────────────────
@@ -73,7 +93,10 @@ export const dashboardApi = {
   requestVerification(data: DealerVerificationRequest): Promise<DealerVerificationStatus> {
     return apiClient
       .post<DealerVerificationStatus>('/dealers/me/verify', data)
-      .then((r) => r.data);
+      .then((r) => {
+        invalidateSalonCache(); // the salon carries the verification state
+        return r.data;
+      });
   },
 
   getVerificationStatus(): Promise<DealerVerificationStatus | null> {
@@ -85,13 +108,20 @@ export const dashboardApi = {
   },
 
   getSalon(): Promise<DealerSalon> {
+    if (salonCache && Date.now() - salonCache.at < SALON_FRESH_MS) {
+      return Promise.resolve(salonCache.value);
+    }
     if (!salonRequest) {
-      salonRequest = apiClient
+      const request = apiClient
         .get<DealerSalon>('/dealers/me/salon')
-        .then((r) => r.data)
+        .then((r) => {
+          if (salonRequest === request) salonCache = { at: Date.now(), value: r.data };
+          return r.data;
+        })
         .finally(() => {
-          salonRequest = null;
+          if (salonRequest === request) salonRequest = null;
         });
+      salonRequest = request;
     }
     return salonRequest;
   },
@@ -139,18 +169,18 @@ export const dashboardApi = {
   },
 
   saveSalonDraft(data: SalonProfileData): Promise<DealerSalon> {
-    return apiClient.put<DealerSalon>('/dealers/me/salon', data).then((r) => r.data);
+    return salonWrite(apiClient.put<DealerSalon>('/dealers/me/salon', data).then((r) => r.data));
   },
 
   submitSalon(data: SalonProfileData): Promise<DealerSalon> {
-    return apiClient.post<DealerSalon>('/dealers/me/salon/submit', data).then((r) => r.data);
+    return salonWrite(apiClient.post<DealerSalon>('/dealers/me/salon/submit', data).then((r) => r.data));
   },
 
   activateSalon(): Promise<DealerSalon> {
-    return apiClient.post<DealerSalon>('/dealers/me/salon/activate').then((r) => r.data);
+    return salonWrite(apiClient.post<DealerSalon>('/dealers/me/salon/activate').then((r) => r.data));
   },
 
   deactivateSalon(): Promise<DealerSalon> {
-    return apiClient.post<DealerSalon>('/dealers/me/salon/deactivate').then((r) => r.data);
+    return salonWrite(apiClient.post<DealerSalon>('/dealers/me/salon/deactivate').then((r) => r.data));
   },
 };

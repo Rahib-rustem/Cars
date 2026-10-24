@@ -4,7 +4,7 @@
   "makeId": "606",
   "makeName": "Shanghai Maple",
   "fetchedAt": "2026-07-12T16:28:31.367361+00:00",
-  "modelCount": 7,
+  "modelCount": 9,
   "models": [
     {
       "modelId": "7820",
@@ -235,8 +235,8 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 134,
-                  "seats": null,
-                  "doors": null,
+                  "seats": 6,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/9124a39d622269befc23.jpg",
                   "thumbnailUrl": "catalog/thumbs/28396bbcf836a3d5737d.jpg"
                 }

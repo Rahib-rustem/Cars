@@ -190,6 +190,9 @@ final class _FakeCatalogRepository
       ),
     );
   }
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }
 
 final class _FakeFavoritesRepository implements FavoritesRepository {

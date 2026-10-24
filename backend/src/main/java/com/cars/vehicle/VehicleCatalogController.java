@@ -10,6 +10,7 @@ import com.cars.vehicle.dto.VehiclePickerModelResponse;
 import com.cars.vehicle.dto.VehicleOptionResponse;
 import com.cars.vehicle.dto.VehicleVariantResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.Duration;
 import java.util.List;
 
 @RestController
@@ -35,14 +37,21 @@ public class VehicleCatalogController {
         return ResponseEntity.ok(vehicleCatalogService.searchMakes(q, limit, popularOnly));
     }
 
+    /**
+     * Reference data every catalog / create page asks for on each load. It was served
+     * no-store, so each page refetched it (2026-10-23 audit); 5 minutes in the browser is
+     * well within how fast the catalog changes (admin edits show up after at most that).
+     */
+    static final CacheControl REFERENCE_DATA_CACHE = CacheControl.maxAge(Duration.ofMinutes(5)).cachePublic();
+
     @GetMapping("/makes/popular")
     public ResponseEntity<List<VehicleMakeResponse>> popularMakes() {
-        return ResponseEntity.ok(vehicleCatalogService.popularMakes());
+        return ResponseEntity.ok().cacheControl(REFERENCE_DATA_CACHE).body(vehicleCatalogService.popularMakes());
     }
 
     @GetMapping("/makes/grouped")
     public ResponseEntity<VehicleMakesGroupedResponse> groupedMakes() {
-        return ResponseEntity.ok(vehicleCatalogService.groupedMakes());
+        return ResponseEntity.ok().cacheControl(REFERENCE_DATA_CACHE).body(vehicleCatalogService.groupedMakes());
     }
 
     @GetMapping("/makes/{makeId}/models")
@@ -115,6 +124,6 @@ public class VehicleCatalogController {
 
     @GetMapping("/meta")
     public ResponseEntity<VehicleMetaResponse> meta() {
-        return ResponseEntity.ok(vehicleCatalogService.meta());
+        return ResponseEntity.ok().cacheControl(REFERENCE_DATA_CACHE).body(vehicleCatalogService.meta());
     }
 }

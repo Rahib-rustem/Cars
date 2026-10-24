@@ -47,6 +47,7 @@ import { VinLookupRow } from '../components/VinLookupRow';
 import { SalonInfoCard } from '../components/SalonInfoCard';
 import { carsApi } from '../services/carsApi';
 import { getDealer } from '@/modules/dealers/views/DealerDetailView';
+import { OrderIncludedNote, OrderPriceInfoButton } from '@/modules/customs/components/OrderPriceInfo';
 
 
 export async function getCar(slug: string): Promise<Car | null> {
@@ -185,6 +186,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   // nothing on the detail page except a VIN-verified badge (every other
   // flag it's given is forced off — see that component) — vinVerified is
   // the one real signal from it worth checking here.
+  // By-order listings: what the price includes (customs / shipping) — one line under the price,
+  // figures behind the info icon next to it. A sold car no longer needs it.
+  const showOrderPriceInfo = car.availableByOrder && !isSold;
   const hasMobileCardContent =
     isSold || Boolean(car.vinVerified) || car.forParts || sideHighlights.length > 0;
 
@@ -402,6 +406,14 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   className="shrink-0"
                 />
               </div>
+              {/* The tag bleeds to the screen edge, so on mobile the info icon (and the
+                  "Qiymətə … daxildir" line) sit right under it, right-aligned. */}
+              {showOrderPriceInfo ? (
+                <div className="-mt-1 flex items-center justify-end gap-1">
+                  <OrderIncludedNote car={car} className="text-right" />
+                  <OrderPriceInfoButton car={car} className="shrink-0" />
+                </div>
+              ) : null}
               {/* View count + posted date + report, all on one line, right under
                   the title — as high on the page as it can go, not buried in the
                   price card below (which pushed it down under badges/highlights
@@ -445,15 +457,18 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               {/* Desktop: price + secondary actions ride the top of the card. On mobile the
                   price is on the title row above and "report" drops to the card footer. */}
               <div className="hidden items-center justify-between gap-3 lg:flex">
-                <ListingPriceDisplay
-                  priceRow={priceRow}
-                  isApprox={isApprox}
-                  isSold={isSold}
-                  t={t}
-                  className="self-start"
-                />
+                <div className="flex min-w-0 items-center gap-1.5 self-start">
+                  <ListingPriceDisplay
+                    priceRow={priceRow}
+                    isApprox={isApprox}
+                    isSold={isSold}
+                    t={t}
+                  />
+                  {showOrderPriceInfo ? <OrderPriceInfoButton car={car} className="shrink-0" /> : null}
+                </div>
                 <ListingDetailActions carId={car.id} />
               </div>
+              {showOrderPriceInfo ? <OrderIncludedNote car={car} className="mt-1 hidden lg:block" /> : null}
               {isSold ? (
                 <p className="mt-1 text-sm font-semibold text-slate-700 lg:mt-1">{t('car.sold.banner')}</p>
               ) : null}

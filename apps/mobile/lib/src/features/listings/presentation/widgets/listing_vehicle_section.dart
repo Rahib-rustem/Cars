@@ -382,13 +382,13 @@ class _VehicleDetailFields extends StatelessWidget {
       // out of order.
       if (groupTitle == context.l10n.listingVehicleGroupSpecs &&
           unlocked &&
-          controller.profile.seats.isNotEmpty) {
+          controller.seatChoices.isNotEmpty) {
         chips.add(
           ListingOptionGrid(
             key: const ValueKey('vehicle-field-seats'),
             label: context.l10n.listingSeats,
             values: [
-              for (final count in controller.profile.seats)
+              for (final count in controller.seatChoices)
                 ListingCatalogOption(id: '$count', name: '$count'),
             ],
             selectedId: selected.seats.isEmpty ? null : selected.seats,

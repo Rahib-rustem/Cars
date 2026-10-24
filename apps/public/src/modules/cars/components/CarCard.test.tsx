@@ -63,6 +63,9 @@ function makeCar(overrides: Partial<Car> = {}): Car {
     vinVerified: false,
     availableByOrder: false,
     customsIncluded: null,
+    customsDutyEstimate: null,
+    customsDutyBreakdown: null,
+    customsDutyCalculatedAt: null,
     creditAvailable: false,
     creditRate: null,
     barterPossible: false,
@@ -182,6 +185,34 @@ describe('CarCard identity chips and place line', () => {
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
     expect(text).toContain('≈ 80.800 ₼');
+  });
+});
+
+describe('CarCard "included" line under the price', () => {
+  it.each([
+    [true, true, 'customs.card.included.both'],
+    [true, false, 'customs.card.included.customs'],
+    [false, true, 'customs.card.included.transport'],
+  ] as const)('customs=%s transport=%s → short green text', (customsIncluded, transportIncluded, key) => {
+    renderCard(makeCar({ availableByOrder: true, customsIncluded, transportIncluded }));
+    const note = screen.getByTestId('card-included-note');
+    expect(note).toHaveTextContent(az[key]);
+    expect(note.className).toContain('text-emerald-700');
+  });
+
+  it('nothing included: nothing written', () => {
+    renderCard(makeCar({ availableByOrder: true, customsIncluded: false, transportIncluded: false, customsDutyEstimate: 5000 }));
+    expect(screen.queryByTestId('card-included-note')).not.toBeInTheDocument();
+  });
+
+  it('never on an in-stock listing, even with stale data', () => {
+    renderCard(makeCar({ availableByOrder: false, customsIncluded: true, transportIncluded: true }));
+    expect(screen.queryByTestId('card-included-note')).not.toBeInTheDocument();
+  });
+
+  it('no icon buttons on the card any more', () => {
+    renderCard(makeCar({ availableByOrder: true, customsIncluded: true, customsDutyEstimate: 5000 }));
+    expect(screen.queryByRole('button', { name: /gömrük|nəqliyyat/i })).not.toBeInTheDocument();
   });
 });
 

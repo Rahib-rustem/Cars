@@ -934,6 +934,48 @@
       "modelName": "MDX",
       "generations": [
         {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3471,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "83872",
+                  "modelId": "317",
+                  "modelName": "MDX",
+                  "optionName": "3.5 AWD AT",
+                  "photoUrl": "catalog/photos/758f136041f8ff33e46e.jpg",
+                  "powerHp": 240,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/b45e37f80a9160b49d2c.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "32",
+          "name": "I",
+          "photoUrl": "catalog/photos/758f136041f8ff33e46e.jpg",
+          "thumbnailUrl": "catalog/thumbs/b45e37f80a9160b49d2c.jpg",
+          "yearFrom": 2000,
+          "yearTo": 2003,
+          "yearsLabel": "2000 – 2003"
+        },
+        {
           "id": "32",
           "name": "I (YD1)",
           "yearsLabel": "2000 – 2006",
@@ -2538,7 +2580,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2354,
                   "powerHp": 201,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/195a99b3b4c6257e47d2.jpg",
                   "thumbnailUrl": "catalog/thumbs/686dba8b513bcdf4f5c1.jpg"

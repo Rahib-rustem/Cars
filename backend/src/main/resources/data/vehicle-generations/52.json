@@ -4,7 +4,7 @@
   "makeId": "52",
   "makeName": "Chery",
   "fetchedAt": "2026-07-17T19:41:28.312000+00:00",
-  "modelCount": 60,
+  "modelCount": 76,
   "models": [
     {
       "modelId": "893",
@@ -1157,6 +1157,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/fdc92d0c684cdfb7dbc8.jpg",
                   "thumbnailUrl": "catalog/thumbs/7e6b7b6533a8f8eb0fa1.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "81682",
+                  "modelId": "8884",
+                  "modelName": "Fengyun X3",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/fdc92d0c684cdfb7dbc8.jpg",
+                  "powerHp": 252,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/7e6b7b6533a8f8eb0fa1.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -3784,6 +3808,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1598,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "10730",
+                  "generationName": "I (China Market)",
+                  "id": "75041",
+                  "modelId": "4316",
+                  "modelName": "Tiggo 8 Pro",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/cf4b37153717b9a98463.jpg",
+                  "powerHp": 197,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/8b793ab78e35b2134c69.jpg",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "10730",
+          "name": "I (China Market)",
+          "photoUrl": "catalog/photos/cf4b37153717b9a98463.jpg",
+          "thumbnailUrl": "catalog/thumbs/8b793ab78e35b2134c69.jpg",
+          "yearFrom": 2022,
+          "yearTo": 2026,
+          "yearsLabel": "2022 – i.z."
         }
       ]
     },
@@ -3794,8 +3860,8 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – 2025",
-          "yearFrom": 2023,
+          "yearsLabel": "2022 – 2025",
+          "yearFrom": 2022,
           "yearTo": 2025,
           "photoUrl": "catalog/photos/c98e45d3568b4f732fc2.jpg",
           "thumbnailUrl": "catalog/thumbs/de159335b547896b9a5b.jpg",
@@ -3990,6 +4056,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/8dcacc1c436beb703402.jpg",
                   "thumbnailUrl": "catalog/thumbs/c274a43f225889a64f9f.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "10731",
+                  "generationName": "I Restaylinq (China Market)",
+                  "id": "83876",
+                  "modelId": "4840",
+                  "modelName": "Tiggo 9",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/8dcacc1c436beb703402.jpg",
+                  "powerHp": 254,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/c274a43f225889a64f9f.jpg",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)"
                 }
               ]
             }
@@ -5092,6 +5182,121 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "modelId": "1150",
+      "modelName": "Oriental Son",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2003 – 2012",
+          "photoUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+          "thumbnailUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "modifications": [
+                {
+                  "id": "16475",
+                  "optionName": "2.0 l / 125 a.g.",
+                  "modelId": "1150",
+                  "modelName": "Oriental Son",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+                  "thumbnailUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1997,
+                  "powerHp": 125
+                },
+                {
+                  "id": "4998",
+                  "optionName": "2.4 l / 129 a.g.",
+                  "modelId": "1150",
+                  "modelName": "Oriental Son",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+                  "thumbnailUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 129
+                },
+                {
+                  "id": "16474",
+                  "optionName": "2.0 l / 125 a.g.",
+                  "modelId": "1150",
+                  "modelName": "Oriental Son",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+                  "thumbnailUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 125
+                },
+                {
+                  "id": "4999",
+                  "optionName": "2.4 l / 129 a.g.",
+                  "modelId": "1150",
+                  "modelName": "Oriental Son",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+                  "thumbnailUrl": "catalog/photos/c729a727d873d2eb28c1.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 129
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2003,
+          "yearTo": 2012
         }
       ]
     }

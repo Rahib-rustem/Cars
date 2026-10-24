@@ -132,8 +132,27 @@ public class Car {
     private Boolean hasShowroom      = false;
     private Boolean vinVerified      = false;
     private Boolean availableByOrder = false;
-    /** True when a by-order price includes customs; false when the buyer pays extra. Null if not by-order or unknown. */
+    /** By-order: customs duty is included in the price (dealer checkbox). */
     private Boolean customsIncluded;
+    /** By-order: made in / shipped from (government commerceType); null = legacy row → OTHER. */
+    @Enumerated(EnumType.STRING)
+    @Column(length = 16)
+    private com.cars.customs.CustomsOrigin customsOrigin;
+    /** By-order: shipping (cargo) cost is included in the price (dealer checkbox). */
+    private Boolean transportIncluded;
+    /**
+     * Server-computed snapshot of the State Customs Committee calculator for by-order listings
+     * (see CarService#applyCustomsDutyEstimate) — never accepted from client input. AZN.
+     * Null when not by-order, or when the government API was unavailable at save time.
+     */
+    private BigDecimal customsDutyEstimate;
+    /** Line-by-line breakdown ([{code,name,value}], AZN) returned alongside the estimate. */
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
+    @Column(name = "customs_duty_breakdown", columnDefinition = "jsonb")
+    private com.fasterxml.jackson.databind.JsonNode customsDutyBreakdown;
+    /** AZN-per-USD rate the government applied for this estimate. */
+    private BigDecimal customsDutyUsdCourse;
+    private LocalDateTime customsDutyCalculatedAt;
     private Boolean creditAvailable  = false;
     private BigDecimal creditRate;
     private Boolean barterPossible   = false;

@@ -25,5 +25,7 @@ public class VehicleModificationResponse {
     private Integer engineVolumeCc;
     private Integer powerHp;
     private Integer seats;
+    /** Every seat count the source offers for this modification (sorted); [seats] when it offers one. */
+    private java.util.List<Integer> seatsOptions;
     private Integer doors;
 }

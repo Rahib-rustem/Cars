@@ -95,6 +95,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/b61349a06fe743d2bf85.jpg",
                   "thumbnailUrl": "catalog/thumbs/ecc48ec2e0d2aabd239e.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "2100",
+                  "modelId": "3371",
+                  "modelName": "Model 3",
+                  "optionName": "50 kWh Standart Range",
+                  "photoUrl": "catalog/photos/b61349a06fe743d2bf85.jpg",
+                  "powerHp": 241,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/ecc48ec2e0d2aabd239e.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -185,6 +209,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/320ca1be267e274f5c4f.jpg",
                   "thumbnailUrl": "catalog/thumbs/eb17ff9dab27f329d002.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "47468",
+                  "modelId": "2534",
+                  "modelName": "Model S",
+                  "optionName": "70 kWh Standart",
+                  "photoUrl": "catalog/photos/320ca1be267e274f5c4f.jpg",
+                  "powerHp": 306,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/eb17ff9dab27f329d002.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -273,6 +321,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/b04bc2ac97bbc2175aff.png",
+              "id": "28",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/b04bc2ac97bbc2175aff.png",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "id": "83929",
+                  "modelId": "2534",
+                  "modelName": "Model S",
+                  "optionName": "S Long Range AWD",
+                  "photoUrl": "catalog/photos/ee3cac33212a1b2b6d62.jpg",
+                  "powerHp": 670,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/e4dbf230ac94bc9d88bc.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
+                }
+              ],
+              "name": "Liftbek"
+            }
+          ],
+          "id": "17",
+          "name": "III",
+          "photoUrl": "catalog/photos/ee3cac33212a1b2b6d62.jpg",
+          "thumbnailUrl": "catalog/thumbs/e4dbf230ac94bc9d88bc.jpg",
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "yearsLabel": "2021 – i.z."
         }
       ]
     },
@@ -355,7 +445,7 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 670,
-                  "seats": 7,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6386a6c6627c22fd00df.jpg",
                   "thumbnailUrl": "catalog/thumbs/5a183bb8adf7a69cf106.jpg"
@@ -403,7 +493,7 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 451,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/95e73d7ac593792e59f5.jpg",
                   "thumbnailUrl": "catalog/thumbs/0c589a7f6c7fe8dfd7ca.jpg"

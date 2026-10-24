@@ -4,7 +4,7 @@
   "makeId": "480",
   "makeName": "Adler",
   "fetchedAt": "2026-07-15T18:33:19.812776+00:00",
-  "modelCount": 11,
+  "modelCount": 12,
   "models": [
     {
       "modelId": "7404",
@@ -91,7 +91,7 @@
                   "engineCapacityLiters": 2.5,
                   "engineVolumeCc": 2494,
                   "powerHp": 57,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/bcbb1237eb677b6ecc31.jpg",
                   "thumbnailUrl": "catalog/thumbs/e3aaf724b667ec646c25.jpg"
@@ -314,7 +314,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1768,
                   "powerHp": 17,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/c1e3c244431835d3776e.jpg",
                   "thumbnailUrl": "catalog/thumbs/2ac604d849b10b401596.jpg"
@@ -362,7 +362,7 @@
                   "engineCapacityLiters": 2.3,
                   "engineVolumeCc": 2313,
                   "powerHp": 24,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/881aa8e3312f0ed30c21.jpg",
                   "thumbnailUrl": "catalog/thumbs/bf90c7fe03dcfb76ca71.jpg"
@@ -542,7 +542,7 @@
                   "engineCapacityLiters": 1.9,
                   "engineVolumeCc": 1943,
                   "powerHp": 35,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/0a7dbba62f8016d2c801.jpg",
                   "thumbnailUrl": "catalog/thumbs/930caee57cb6e6d671ce.jpg"
