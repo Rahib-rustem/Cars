@@ -41,4 +41,7 @@ mixin CatalogRepositoryVehicleSearchStubs implements CatalogRepository {
 
   @override
   Future<Result<bool>> hasReportedListing(int id) async => const Success(false);
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }

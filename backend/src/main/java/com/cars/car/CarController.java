@@ -27,7 +27,7 @@ public class CarController {
     private final CarService carService;
     private final PriceOutlierService priceOutlierService;
     private final ContactPhoneRevealService contactPhoneRevealService;
-    private final ViewCountRateLimiter viewCountRateLimiter;
+    private final ListingViewRecorder listingViewRecorder;
 
     @GetMapping
     public ResponseEntity<Page<CarResponse>> getCars(
@@ -116,14 +116,11 @@ public class CarController {
     /** Fire-and-forget — called client-side on mount so the view counter isn't tied to the
      * (cached) detail-page fetch. Public, best-effort; no response body. Deduped per (IP,
      * listing) via {@link ViewCountRateLimiter} so a looped call can't inflate one listing's
-     * count — always 204 either way, since the beacon caller never inspects the response. */
+     * count — always 204 either way, since the beacon caller never inspects the response.
+     * Same rule as the mobile app's call: {@link ListingViewRecorder}. */
     @PostMapping("/{id}/view")
     public ResponseEntity<Void> recordView(@PathVariable Long id, HttpServletRequest request) {
-        String clientIp = com.cars.common.ClientIp.from(request);
-        if (!viewCountRateLimiter.isDuplicate(id, clientIp)) {
-            carService.recordView(id);
-            viewCountRateLimiter.recordViewed(id, clientIp);
-        }
+        listingViewRecorder.record(id, request);
         return ResponseEntity.noContent().build();
     }
 

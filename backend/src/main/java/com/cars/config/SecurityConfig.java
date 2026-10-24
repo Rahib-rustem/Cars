@@ -129,6 +129,8 @@ public class SecurityConfig {
                                 "/api/mobile/v1/app-config")
                         .permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/catalog/**").permitAll();
+                // view beacon — public like the web's POST /api/cars/*/view
+                auth.requestMatchers(HttpMethod.POST, "/api/mobile/v1/catalog/listings/*/view").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/search/**").permitAll();
                 auth.requestMatchers("/api/mobile/v1/auth/me", "/api/mobile/v1/auth/logout-all")
                         .authenticated();

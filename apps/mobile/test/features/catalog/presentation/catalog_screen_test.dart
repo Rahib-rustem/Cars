@@ -504,6 +504,9 @@ final class _StallingFirstPageCatalogRepository
     int page = 0,
     int size = 20,
   }) => _pending.future;
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }
 
 final class _StallingSecondPageCatalogRepository
@@ -549,6 +552,9 @@ final class _StallingSecondPageCatalogRepository
     callCount += 1;
     return callCount == 1 ? Future.value(firstPage) : secondPage.future;
   }
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }
 
 final class _FakeCatalogRepository
@@ -593,4 +599,7 @@ final class _FakeCatalogRepository
     callCount += 1;
     return _results[index];
   }
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }

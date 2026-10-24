@@ -482,6 +482,9 @@ final class _FakeCatalog
   }) {
     throw UnimplementedError();
   }
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }
 
 final class _StallingCatalog
@@ -519,6 +522,9 @@ final class _StallingCatalog
     int page = 0,
     int size = 20,
   }) => throw UnimplementedError();
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }
 
 final class _StallingRepository implements BusinessApplicationRepository {

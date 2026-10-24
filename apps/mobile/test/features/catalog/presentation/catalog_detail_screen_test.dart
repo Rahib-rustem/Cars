@@ -1195,6 +1195,9 @@ final class _PendingDetailRepository
       hasNextPage: false,
     ),
   );
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }
 
 final class _DetailRepository
@@ -1267,4 +1270,7 @@ final class _DetailRepository
       hasNextPage: false,
     ),
   );
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }

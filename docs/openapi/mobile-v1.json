@@ -736,6 +736,26 @@
         } ]
       }
     },
+    "/api/mobile/v1/catalog/listings/{id}/view" : {
+      "post" : {
+        "tags" : [ "mobile-catalog-controller" ],
+        "operationId" : "recordView",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
+      }
+    },
     "/api/mobile/v1/auth/refresh" : {
       "post" : {
         "tags" : [ "Mobile auth" ],

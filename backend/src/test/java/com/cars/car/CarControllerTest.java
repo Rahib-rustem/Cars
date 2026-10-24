@@ -40,7 +40,8 @@ class CarControllerTest {
     void setUp() {
         carService = mock(CarService.class);
         viewCountRateLimiter = mock(ViewCountRateLimiter.class);
-        controller = new CarController(carService, mock(PriceOutlierService.class), mock(ContactPhoneRevealService.class), viewCountRateLimiter);
+        controller = new CarController(carService, mock(PriceOutlierService.class), mock(ContactPhoneRevealService.class),
+                new ListingViewRecorder(carService, viewCountRateLimiter));
     }
 
     /** getCars() takes 32 filter params ahead of Pageable — stub/verify with a matching
