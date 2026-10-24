@@ -139,10 +139,78 @@ def merge_model(ours: dict[str, Any], src: dict[str, Any], *, additions_only: bo
     return changes, later
 
 
+# ── form parity (2026-10-24): snapshots of verify-catalog-formdata-full.py v3 carry the source's
+# posting form walked for EVERY year (model.yearTrees). The seller must get exactly what the
+# source's form offers, so these values are taken over — not only additions.
+def offered_years_by_gen(year_trees: dict[str, Any]) -> dict[str, list[int]]:
+    """gen_key → every year the source's form lists that generation under (any body)."""
+    out: dict[str, set[int]] = {}
+    for y, cats in (year_trees or {}).items():
+        for c in cats.values():
+            for gid, g in (c.get("gens") or {}).items():
+                out.setdefault(gen_key({"id": gid, "name": g.get("name")}), set()).add(int(y))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+FORM_MOD_FIELDS = [
+    ("optionName", "ad"), ("fuelTypeId", "yanacaq id"), ("fuelTypeName", "yanacaq"), ("gearId", "ötürücü id"),
+    ("gearName", "ötürücü"), ("transmissionId", "qutu id"), ("transmissionName", "qutu"), ("powerHp", "at gücü"),
+    ("seatsOptions", "yer variantları"), ("seats", "yer"), ("doors", "qapı"), ("batteryCapacity", "batareya"),
+    ("offeredYears", "formada göstərildiyi illər"),
+]
+
+
+def merge_form_parity(ours: dict[str, Any], snap: dict[str, Any]) -> tuple[list[str], list[str]]:
+    src = snap["model"]
+    changes, later = merge_model(ours, src, additions_only=True)  # what is missing → added
+    offered = offered_years_by_gen(src.get("yearTrees") or {})
+    o_by = {gen_key(g): g for g in ours.get("generations") or []}
+    for sg in src.get("generations") or []:
+        og = o_by.get(gen_key(sg))
+        if og is None:
+            continue
+        for f in ("yearsLabel", "yearFrom", "yearTo"):
+            if sg.get(f) is not None and og.get(f) != sg.get(f):
+                changes.append(f"{og.get('name')}: {f} '{og.get(f)}' → '{sg.get(f)}'")
+                og[f] = sg.get(f)
+        years = offered.get(gen_key(sg))
+        if years and og.get("offeredYears") != years:
+            changes.append(f"{og.get('name')}: formada göstərildiyi illər → {years[0]}–{years[-1]} ({len(years)} il)")
+            og["offeredYears"] = years
+        o_mods = mods_of(og)
+        for mid, (_sc, sm) in mods_of(sg).items():
+            if mid not in o_mods:
+                continue
+            om = o_mods[mid][1]
+            for f, label in FORM_MOD_FIELDS:
+                if sm.get(f) is not None and om.get(f) != sm.get(f):
+                    changes.append(f"{og.get('name')}: modifikasiya {mid} {label} '{om.get(f)}' → '{sm.get(f)}'")
+                    om[f] = sm.get(f)
+            # volume: the form shows litres with one decimal — keep our exact cc unless it reads differently
+            s_cc, o_cc = sm.get("engineVolumeCc"), om.get("engineVolumeCc")
+            if s_cc and (not o_cc or round(o_cc / 100) != round(s_cc / 100)):
+                changes.append(f"{og.get('name')}: modifikasiya {mid} həcm '{o_cc}' → '{s_cc}'")
+                om["engineVolumeCc"] = s_cc
+                om["engineCapacityLiters"] = sm.get("engineCapacityLiters")
+        s_ids = set(mods_of(sg))
+        for mid in o_mods:
+            if mid not in s_ids:
+                later.append(f"{og.get('name')}: modifikasiya yalnız bizdə — id {mid} — silmək üçün 2-ci təsdiq")
+    for g in ours.get("generations") or []:  # crawl-only detail, not catalog data
+        for m in mods_of(g).values():
+            m[1].pop("seatsByYear", None)
+    s_keys = {gen_key(g) for g in src.get("generations") or []}
+    for k, g in o_by.items():
+        if k not in s_keys:
+            later.append(f"nəsil yalnız bizdə: {g.get('name')} ({g.get('yearsLabel')}) — silmək üçün 2-ci təsdiq")
+    return changes, later
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true", help="Write the shards (default: plan only)")
     ap.add_argument("--make-id", action="append", dest="make_ids")
+    ap.add_argument("--model", action="append", dest="models", help="make:model (repeatable)")
     args = ap.parse_args()
 
     entries = load(STATE)["entries"]
@@ -153,6 +221,8 @@ def main() -> int:
     for key, entry in sorted(entries.items(), key=lambda kv: (kv[1].get("makeName") or "", kv[1].get("modelName") or "")):
         make_id, model_id = key.split(":")
         if entry.get("status") != "mismatch" or (args.make_ids and make_id not in args.make_ids):
+            continue
+        if args.models and key not in args.models:
             continue
         snap_path = SNAPSHOTS / make_id / f"{model_id}.json"
         if not snap_path.exists():
@@ -170,7 +240,10 @@ def main() -> int:
         if ours is None:
             ours = {"modelId": model_id, "modelName": entry.get("modelName"), "generations": []}
             models.append(ours)
-        changes, later = merge_model(ours, snap["model"], additions_only=bool(snap.get("partial")))
+        if snap["model"].get("yearTrees"):
+            changes, later = merge_form_parity(ours, snap)
+        else:
+            changes, later = merge_model(ours, snap["model"], additions_only=bool(snap.get("partial")))
         if changes or later:
             totals["models"] += 1
             totals["changes"] += len(changes)

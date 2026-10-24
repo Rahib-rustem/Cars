@@ -37,7 +37,9 @@ else. Reply in Azerbaijani. Other makes belong to other agents (`catalog-make-*`
 ## Start every session here — your memory lives in files
 
 - **`docs/catalog-parity/bmw/NOTES.md`** — open differences vs the source, found by the nightly checker
-  (`scripts/catalog-verify-nightly.sh` → `scripts/verify-catalog-vs-external.py`), oldest first,
+  (`scripts/catalog-verify.sh`; its full per-step check `scripts/verify-catalog-formdata-full.py` writes
+  differences to `scripts/catalog-verify/full-state.json` → `siteDiffs`; this NOTES file came from the
+  older `scripts/verify-catalog-vs-external.py`), oldest first,
   with first-seen dates; plus recently resolved ones. Regenerated automatically — don't edit it.
   Lines starting `SAYT` are what our running API *offers* differing from the source (service-layer
   bugs, like the 2012 Sorento hybrids); the rest are JSON-vs-source data differences.

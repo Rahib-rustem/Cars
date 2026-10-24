@@ -724,6 +724,12 @@ def main() -> int:
     # every 10 min) picks up where this one stopped.
     MAX_NETWORK_FAILURES = 3
     network_failures = [0]
+    # Soft block (2026-10-23): for ~2 h the source answered 200 with EMPTY catalog pages instead
+    # of 403 — the breaker never tripped, ~670 models were wrongly marked unverified and the run
+    # kept sending. A page that had generations last time and is empty now, several times in a
+    # row, is a block: record nothing, open the shared breaker, stop.
+    SOFT_BLOCK_STREAK = 5
+    empty_where_data_was = [0]
 
     def check(item: tuple[str, str, str, str]) -> None:
         make_id, model_id, make_name, model_name = item
@@ -768,6 +774,21 @@ def main() -> int:
             return
         if fresh is None:
             network_failures[0] = 0
+            prev_seen = entries.get(key) or {}
+            had_data_before = prev_seen.get("status") in ("ok", "mismatch") and prev_seen.get("depth") != "formdata-years" \
+                and bool(stored.get("generations"))
+            if had_data_before:
+                with lock:
+                    empty_where_data_was[0] += 1
+                    streak = empty_where_data_was[0]
+                print(f"  empty catalog page where there was data before (#{streak} in a row) — not recorded", flush=True)
+                if streak >= SOFT_BLOCK_STREAK:
+                    try:
+                        fetcher.report_source_block(299)  # pseudo-status: soft block (empty 200 pages)
+                    except fetcher.SourceBlockedError as exc:
+                        print(f"STOP: soft block — {streak} empty pages in a row: {exc}", flush=True)
+                    stop_event.set()
+                return
             # Fetch errors now raise (status=error above), so None means the source page loaded
             # and lists no generations for this model. Removing anything on that basis still
             # needs a second confirmation on another day.
@@ -791,6 +812,7 @@ def main() -> int:
             time.sleep(args.delay)
             return
         network_failures[0] = 0
+        empty_where_data_was[0] = 0
         snap = SNAPSHOT_DIR / make_id / f"{model_id}.json"
         snap.parent.mkdir(parents=True, exist_ok=True)
         save_json(snap, {"makeId": make_id, "modelId": model_id, "makeName": make_name, "depth": args.depth,

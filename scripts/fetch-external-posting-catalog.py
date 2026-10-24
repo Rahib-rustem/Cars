@@ -166,6 +166,15 @@ def parse_generation_label(raw: str) -> tuple[str, str]:
     return name, years_label
 
 
+_DOORS_RE = re.compile(r"(\d+)\s*qap[ıi]", re.IGNORECASE)
+
+
+def doors_from_body(category_name: str) -> int | None:
+    """'Offroader / SUV, 5 qapı' -> 5; a body name without a door count -> None."""
+    m = _DOORS_RE.search(category_name or "")
+    return int(m.group(1)) if m else None
+
+
 _MOD_SEGMENT_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(l|kwh)\b", re.IGNORECASE)
 _MOD_POWER_RE = re.compile(r"(\d+)\s*a\.g\.?", re.IGNORECASE)
 
@@ -218,6 +227,13 @@ def crawl_model(
     # sold 1976-2026) re-walks the same handful of generations once per
     # covered year, multiplying request count ~10x for no new data.
     expanded_generations: set[tuple[str, str]] = set()
+    # The skip above rests on "the sub-tree does not depend on the year". It is re-proven for every
+    # model instead of trusted: for each (body, generation) the source lists under more than one
+    # year, the fuel list — and each fuel's drivetrain list — is asked again for another year and
+    # compared (2026-10-24, full verification). A difference lands in yearProbeDiffs.
+    expanded_year: dict[tuple[str, str], int] = {}
+    later_years: dict[tuple[str, str], list[int]] = {}
+    expanded_fuels: dict[tuple[str, str], dict[str, list[str]]] = {}
 
     for year in years:
         time.sleep(delay)
@@ -254,14 +270,17 @@ def crawl_model(
                 )
 
                 if (cat_id, gen_id) in expanded_generations:
+                    later_years.setdefault((cat_id, gen_id), []).append(year)
                     continue
                 expanded_generations.add((cat_id, gen_id))
+                expanded_year[(cat_id, gen_id)] = year
 
                 time.sleep(delay)
                 gen_q = {**cat_q, "generation_id_eq": gen_id}
                 fuel_resp = fetch_form_data(gen_q)
                 fuel_types = fuel_resp.get("fuel_type_id") or []
                 log(f"      gen {gen_id} ({gen_name}, {years_label}) / {cat_name}: {len(fuel_types)} fuel types")
+                gears_by_fuel = expanded_fuels.setdefault((cat_id, gen_id), {})
 
                 for fuel in fuel_types:
                     fuel_id = str(fuel.get("id"))
@@ -270,6 +289,7 @@ def crawl_model(
                     fuel_q = {**gen_q, "fuel_type_id_eq": fuel_id}
                     gear_resp = fetch_form_data(fuel_q)
                     gears = gear_resp.get("gear_id") or []
+                    gears_by_fuel[fuel_id] = sorted(str(g.get("id")) for g in gears)
 
                     for gear in gears:
                         gear_id = str(gear.get("id"))
@@ -293,7 +313,9 @@ def crawl_model(
                                 time.sleep(delay)
                                 seats_resp = fetch_form_data(trans_q, catalog_item_id=mod_id)
                                 seats_list = seats_resp.get("seats_count") or []
-                                seats = int(seats_list[0]["id"]) if seats_list else None
+                                # every seat count the source offers for this modification (not only the first)
+                                seats_options = sorted(int(x["id"]) for x in seats_list if str(x.get("id")).isdigit())
+                                seats = seats_options[0] if seats_options else None
 
                                 entry = {
                                     "id": mod_id,
@@ -311,12 +333,34 @@ def crawl_model(
                                     "transmissionId": trans_id,
                                     "transmissionName": trans_name,
                                     "seats": seats,
-                                    "doors": None,
+                                    "seatsOptions": seats_options,
+                                    # the source has no door step: the count is part of the body name ("…, 5 qapı")
+                                    "doors": doors_from_body(cat_name),
                                     "photoUrl": photo_url,
                                     "thumbnailUrl": photo_url,
                                 }
                                 entry.update(parse_modification_name(mod_raw_name))
                                 category["modifications"][mod_id] = entry
+
+    year_probe_diffs: list[str] = []
+    for (cat_id, gen_id), years_seen in later_years.items():
+        probe_year = min(years_seen)  # the furthest year from the one expanded
+        if probe_year == expanded_year[(cat_id, gen_id)]:
+            continue
+        time.sleep(delay)
+        probe_q = {**base_q, "generation_years": [probe_year], "category_id_eq": cat_id, "generation_id_eq": gen_id}
+        fuels_now = sorted(str(f.get("id")) for f in fetch_form_data(probe_q).get("fuel_type_id") or [])
+        before = expanded_fuels.get((cat_id, gen_id), {})
+        if fuels_now != sorted(before):
+            year_probe_diffs.append(f"cat {cat_id} gen {gen_id}: fuels {expanded_year[(cat_id, gen_id)]} {sorted(before)} vs {probe_year} {fuels_now}")
+            continue
+        for fuel_id, gears_before in before.items():
+            time.sleep(delay)
+            gears_now = sorted(str(g.get("id")) for g in
+                               fetch_form_data({**probe_q, "fuel_type_id_eq": fuel_id}).get("gear_id") or [])
+            if gears_now != gears_before:
+                year_probe_diffs.append(f"cat {cat_id} gen {gen_id} fuel {fuel_id}: gears "
+                                        f"{expanded_year[(cat_id, gen_id)]} {gears_before} vs {probe_year} {gears_now}")
 
     generations = []
     for gen in generations_by_id.values():
@@ -330,7 +374,139 @@ def crawl_model(
         "modelId": model_id,
         "modelName": resolved_model_name,
         "generations": generations,
+        "yearProbeDiffs": year_probe_diffs,
     }
+
+
+class EmptyStepError(RuntimeError):
+    """A step the source's form had just offered came back with no options — twice. Either the
+    source starts blocking mid-model (it answers 200 with empty lists, 2026-10-23) or the branch is
+    truly empty; either way the model's tree is incomplete and must not be recorded as a result."""
+
+
+EMPTY_STEP_RETRY_WAIT_S = 30.0
+
+
+def crawl_model_every_year(
+    make_id: str,
+    model_id: str,
+    make_name: str = "",
+    model_name: str = "",
+    delay: float = DEFAULT_DELAY,
+) -> dict[str, Any]:
+    """The seller's whole chain for EVERY year, nothing assumed (2026-10-24, user: "tam yol
+    keçirilsin"). crawl_model() opens each (body, generation) sub-tree for one year only, on the
+    assumption that it does not depend on the year — this walks it again for every year the source
+    lists the generation under and records each year's own option lists.
+
+    Returns crawl_model's shard-compatible shape plus:
+      yearTrees: {year: {bodyId: {"name", "gens": {genId: {"name", "yearsLabel", "photo",
+                 "fuels": {fuelId: {"name", "gears": {gearId: {"name", "trans": {transId:
+                 {"name", "mods": [modId, ...]}}}}}}}}}}} — exactly what the form offered, per year
+      each modification: offeredYears (years it was offered under its path) and seatsByYear
+      sourceConflicts: a modification id seen under two different paths/names (never merged silently)
+    """
+    base_q = {"make_id_eq": make_id, "model_id_eq": model_id}
+    years_resp = fetch_form_data(base_q)
+    years = years_resp.get("generation_years") or []
+    resolved_model_name = (years_resp.get("title") or {}).get("model") or model_name
+
+    def step(q: dict[str, Any], key: str, where: str) -> list[Any]:
+        """The options of the next step. Every step below the year list was reached through an
+        option the source itself offered, so an empty answer is suspicious: asked once more after a
+        pause, and still empty → EmptyStepError (the caller does not record the model)."""
+        resp = fetch_form_data(q).get(key) or []
+        if resp:
+            return resp
+        time.sleep(max(delay, EMPTY_STEP_RETRY_WAIT_S))
+        resp = fetch_form_data(q).get(key) or []
+        if not resp:
+            raise EmptyStepError(f"{where} → {key}: empty twice")
+        return resp
+
+    generations_by_id: dict[str, dict[str, Any]] = {}
+    year_trees: dict[str, dict[str, Any]] = {}
+    conflicts: list[str] = []
+
+    for year in years:
+        time.sleep(delay)
+        year_q = {**base_q, "generation_years": [year]}
+        ytree = year_trees.setdefault(str(year), {})
+        for cat in step(year_q, "category_id", f"{year}"):
+            cat_id, cat_name = str(cat.get("id")), cat.get("name") or ""
+            time.sleep(delay)
+            cat_q = {**year_q, "category_id_eq": cat_id}
+            ctree = ytree.setdefault(cat_id, {"name": cat_name, "gens": {}})
+            for gen in step(cat_q, "generation_id", f"{year} › {cat_name}"):
+                gen_id = str(gen.get("id"))
+                gen_name, years_label = parse_generation_label(gen.get("name") or "")
+                photo_url = gen.get("photo_url")
+                generation = generations_by_id.setdefault(gen_id, {
+                    "id": gen_id, "name": gen_name, "yearsLabel": years_label,
+                    "photoUrl": photo_url, "thumbnailUrl": photo_url, "categories": {}})
+                category = generation["categories"].setdefault(cat_id, {"id": cat_id, "name": cat_name, "modifications": {}})
+                gtree = ctree["gens"].setdefault(gen_id, {"name": gen_name, "yearsLabel": years_label,
+                                                           "photo": bool(photo_url), "fuels": {}})
+                time.sleep(delay)
+                gen_q = {**cat_q, "generation_id_eq": gen_id}
+                for fuel in step(gen_q, "fuel_type_id", f"{year} › {cat_name} › {gen_name}"):
+                    fuel_id, fuel_name = str(fuel.get("id")), fuel.get("name") or ""
+                    ftree = gtree["fuels"].setdefault(fuel_id, {"name": fuel_name, "gears": {}})
+                    time.sleep(delay)
+                    fuel_q = {**gen_q, "fuel_type_id_eq": fuel_id}
+                    for gear in step(fuel_q, "gear_id", f"{year} › {cat_name} › {gen_name} › {fuel_name}"):
+                        gear_id, gear_name = str(gear.get("id")), gear.get("name") or ""
+                        geartree = ftree["gears"].setdefault(gear_id, {"name": gear_name, "trans": {}})
+                        time.sleep(delay)
+                        gear_q = {**fuel_q, "gear_id_eq": gear_id}
+                        for trans in step(gear_q, "transmission_id",
+                                          f"{year} › {cat_name} › {gen_name} › {fuel_name} › {gear_name}"):
+                            trans_id, trans_name = str(trans.get("id")), trans.get("name") or ""
+                            ttree = geartree["trans"].setdefault(trans_id, {"name": trans_name, "mods": []})
+                            time.sleep(delay)
+                            trans_q = {**gear_q, "transmission_id_eq": trans_id}
+                            for mod in step(trans_q, "modification",
+                                            f"{year} › {cat_name} › {gen_name} › {fuel_name} › {gear_name} › {trans_name}"):
+                                mod_id = str(mod.get("catalog_item_id"))
+                                mod_raw_name = mod.get("name") or ""
+                                ttree["mods"].append(mod_id)
+                                time.sleep(delay)
+                                seats_list = fetch_form_data(trans_q, catalog_item_id=mod_id).get("seats_count") or []
+                                seats_options = sorted(int(x["id"]) for x in seats_list if str(x.get("id")).isdigit())
+                                path = (fuel_id, gear_id, trans_id, mod_raw_name)
+                                entry = category["modifications"].get(mod_id)
+                                if entry is None:
+                                    entry = {
+                                        "id": mod_id, "optionName": mod_raw_name, "modelId": model_id,
+                                        "modelName": resolved_model_name, "generationId": gen_id,
+                                        "generationName": gen_name, "categoryId": cat_id, "categoryName": cat_name,
+                                        "fuelTypeId": fuel_id, "fuelTypeName": fuel_name, "gearId": gear_id,
+                                        "gearName": gear_name, "transmissionId": trans_id, "transmissionName": trans_name,
+                                        "seats": None, "seatsOptions": [], "seatsByYear": {}, "offeredYears": [],
+                                        "doors": doors_from_body(cat_name),
+                                        "photoUrl": photo_url, "thumbnailUrl": photo_url,
+                                    }
+                                    entry.update(parse_modification_name(mod_raw_name))
+                                    category["modifications"][mod_id] = entry
+                                elif (entry["fuelTypeId"], entry["gearId"], entry["transmissionId"], entry["optionName"]) != path:
+                                    conflicts.append(f"{year} body {cat_id} gen {gen_id}: mod {mod_id} under "
+                                                     f"{path} but earlier under {(entry['fuelTypeId'], entry['gearId'], entry['transmissionId'], entry['optionName'])}")
+                                if year not in entry["offeredYears"]:
+                                    entry["offeredYears"].append(year)
+                                entry["seatsByYear"][str(year)] = seats_options
+                                entry["seatsOptions"] = sorted(set(entry["seatsOptions"]) | set(seats_options))
+                                entry["seats"] = entry["seatsOptions"][0] if entry["seatsOptions"] else None
+
+    generations = []
+    for gen in generations_by_id.values():
+        for cat in gen["categories"].values():
+            for m in cat["modifications"].values():
+                m["offeredYears"] = sorted(m["offeredYears"])
+        gen["categories"] = [{**cat, "modifications": list(cat["modifications"].values())}
+                             for cat in gen["categories"].values()]
+        generations.append(gen)
+    return {"modelId": model_id, "modelName": resolved_model_name, "generations": generations,
+            "yearTrees": year_trees, "sourceConflicts": conflicts}
 
 
 def main() -> int:

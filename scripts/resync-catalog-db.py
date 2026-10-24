@@ -56,7 +56,8 @@ FIELD_AZ = {"name": "ad", "years_label": "illər", "year_from": "ilk il", "year_
             "thumbnail_url": "kiçik şəkil", "generation_id": "nəsil", "category_id": "ban", "option_name": "variant adı",
             "generation_name_snapshot": "nəsil adı (mod)", "fuel_type_option_id": "yanacaq",
             "gear_option_id": "ötürücü", "transmission_option_id": "qutu", "engine_capacity_liters": "litr",
-            "engine_volume_cc": "cc", "power_hp": "at gücü", "seats": "yer", "doors": "qapı"}
+            "engine_volume_cc": "cc", "power_hp": "at gücü", "seats": "yer", "doors": "qapı",
+            "offered_years": "formada göstərildiyi illər", "seats_options": "yer variantları"}
 
 
 # ── DB access ────────────────────────────────────────────────────────────────────────────────
@@ -87,9 +88,16 @@ def execute_file(sql: str) -> None:
         raise RuntimeError(f"apply failed — transaction rolled back, nothing written:\n{res.stderr.strip()}")
 
 
+def jsonb_text(v: list[Any]) -> str:
+    """The text Postgres prints for a jsonb array ("[7, 8]") — so DB and JSON values compare equal."""
+    return json.dumps(v, ensure_ascii=False, separators=(", ", ": "))
+
+
 def q(v: Any) -> str:
     if v is None:
         return "NULL"
+    if isinstance(v, list):
+        return "'" + jsonb_text(v).replace("'", "''") + "'::jsonb"
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         return str(v)
     return "'" + str(v).replace("'", "''") + "'"
@@ -99,6 +107,8 @@ def norm(v: Any) -> str | None:
     """Compare DB text with JSON values: numbers as canonical strings, '' as NULL."""
     if v is None or v == "":
         return None
+    if isinstance(v, list):
+        return jsonb_text(v)
     if isinstance(v, float):
         return f"{v:g}"
     s = str(v)
@@ -129,6 +139,16 @@ def main() -> int:
         print("note: V104 not applied yet — dry run treats every row as never synced (created_at is the baseline)")
     synced = "source_synced_at" if has_synced else "NULL AS source_synced_at"
     has_public = "public_id" in cols
+    # V108 (source form parity): generation offered_years, modification seats_options
+    if "offered_years" in cols:
+        GEN_FIELDS.append("offered_years")
+        MOD_FIELDS.append("seats_options")
+        MOD_FIELDS.append("offered_years")
+    elif args.apply:
+        print("DB has no offered_years column yet — start the backend once so Flyway applies V108.", file=sys.stderr)
+        return 2
+    else:
+        print("note: V108 not applied yet — offered years / seat options are not compared")
 
     catalog = load_json(CATALOG)
     makes_db = {r["legacy_source_id"]: r for r in query("select id, legacy_source_id, name from vehicle_makes")}
@@ -136,6 +156,7 @@ def main() -> int:
         "select id, legacy_source_id, make_id, name, created_at, updated_at, " + synced + " from vehicle_models")}
     gens_db_rows = query("select g.id, g.model_id, g.legacy_source_id, g.name, g.years_label, g.year_from, g.year_to, "
                          "g.photo_url, g.thumbnail_url, g.created_at, g.updated_at, " + synced + ", "
+                         + ("g.offered_years, " if "offered_years" in GEN_FIELDS else "")
                          + ("g.public_id" if has_public else "NULL AS public_id") + " from vehicle_generations g")
     gens_db_by_key: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for r in sorted(gens_db_rows, key=lambda r: int(r["id"])):
@@ -272,7 +293,8 @@ def main() -> int:
                     note(make_name, f"🗑 {name} {g.get('name')}: adminkada silinib, ixrac gözləyir — əlavə edilmədi", later)
                     continue
                 want = {"name": g.get("name"), "years_label": g.get("yearsLabel"), "year_from": g.get("yearFrom"),
-                        "year_to": g.get("yearTo"), "photo_url": g.get("photoUrl"), "thumbnail_url": g.get("thumbnailUrl")}
+                        "year_to": g.get("yearTo"), "photo_url": g.get("photoUrl"), "thumbnail_url": g.get("thumbnailUrl"),
+                        "offered_years": g.get("offeredYears") or None}
                 if grow is not None:
                     matched_gen_ids.add(grow["id"])
                 if grow is None:
@@ -336,7 +358,9 @@ def main() -> int:
                                   "engine_capacity_liters": mod.get("engineCapacityLiters"),
                                   "engine_volume_cc": mod.get("engineVolumeCc"), "power_hp": mod.get("powerHp"),
                                   "seats": mod.get("seats"), "doors": mod.get("doors"),
-                                  "photo_url": mod.get("photoUrl"), "thumbnail_url": mod.get("thumbnailUrl")}
+                                  "photo_url": mod.get("photoUrl"), "thumbnail_url": mod.get("thumbnailUrl"),
+                                  "seats_options": mod.get("seatsOptions") or None,
+                                  "offered_years": mod.get("offeredYears") or None}
                         label = f"{mod.get('categoryName')}/{mod.get('fuelTypeName')}/{mod.get('engineVolumeCc')}cc/{mod.get('powerHp')}hp"
                         mrow_m = mods_db.get(mod_id)
                         if mrow_m is None:

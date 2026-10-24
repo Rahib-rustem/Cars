@@ -154,9 +154,12 @@ THROTTLE_FILE = Path(os.environ.get("SOURCE_THROTTLE_FILE", str(Path.home() / ".
 MIN_INTERVAL_S = float(os.environ.get("SOURCE_MIN_INTERVAL_S", "6.0"))
 JITTER_S = float(os.environ.get("SOURCE_JITTER_S", "4.0"))
 HOURLY_CAP = int(os.environ.get("SOURCE_HOURLY_CAP", "450"))
-# No fixed daily stop (user, 2026-10-20: "blokda deyilsə davam et, blokladısa gözləyək") — the
-# pace + the 403 breaker decide. SOURCE_DAILY_CAP can still set one.
-DAILY_CAP = int(os.environ.get("SOURCE_DAILY_CAP", "1000000"))
+# Daily ceiling back (2026-10-23): with none, the source soft-blocked us (2 h of empty 200 pages)
+# after ~3–4k requests in a morning (with the same 6–10 s spacing as now). 3000/day stayed under
+# that. 2026-10-24 (user decision): no daily ceiling — the every-year full check needs ~665k
+# requests; the pace (spacing + hourly cap) and the breakers (403/429/503, soft-block streak) are
+# the protection. SOURCE_DAILY_CAP=<n> sets one again; 0 = none.
+DAILY_CAP = int(os.environ.get("SOURCE_DAILY_CAP", "0"))
 # Circuit breaker: the FIRST 403/429/503 stops all traffic — no retries, retrying is what turns a
 # warning into a ban. Cool-down: 1 h for the first block in 24 h, 12 h for any further one.
 FIRST_BLOCK_COOLDOWN_S = float(os.environ.get("SOURCE_FIRST_BLOCK_COOLDOWN_S", str(3600)))
@@ -203,7 +206,7 @@ def wait_for_source_slot() -> None:
         day = time.strftime("%Y-%m-%d", time.localtime(start))
         if state.get("day") != day:
             state["day"], state["dayCount"] = day, 0
-        if state["dayCount"] >= DAILY_CAP:
+        if DAILY_CAP and state["dayCount"] >= DAILY_CAP:
             raise SourceBlockedError(f"daily request budget spent ({DAILY_CAP} on {day}) — continue tomorrow")
         hour_start = state.get("hourStart", 0.0)
         if start - hour_start >= 3600:
@@ -249,7 +252,7 @@ def source_blocked_now() -> bool:
     def check(state, now):
         if state.get("cooldownUntil", 0.0) > now:
             return True
-        return state.get("day") == time.strftime("%Y-%m-%d") and state.get("dayCount", 0) >= DAILY_CAP
+        return state.get("day") == time.strftime("%Y-%m-%d") and DAILY_CAP > 0 and state.get("dayCount", 0) >= DAILY_CAP
     return _throttle_update(check)
 
 

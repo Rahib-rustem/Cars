@@ -1,5 +1,5 @@
 #!/bin/bash
-# Continuous catalog parity check (launchd: ~/Library/LaunchAgents/az.avtoline.catalog-verify.plist,
+# Continuous catalog parity check — runs around the clock, not only at night (launchd: ~/Library/LaunchAgents/az.avtoline.catalog-verify.plist,
 # every 10 minutes). A run that finds another run in progress exits at once (run lock), so a new
 # round starts as soon as the previous one ends — no waiting for a fixed hour. The request PACE is
 # what keeps the source from blocking us (fetch-external-autocatalog.py: ~8 s between requests,
@@ -30,20 +30,16 @@ if [ "${WAIT_S:-0}" -gt 0 ]; then
   echo "source cool-down: waiting ${WAIT_S}s (kept awake)"
   sleep "$WAIT_S"
 fi
-# 1) Quick: 1 request per model (generations, years, body types). Whole catalog ≈ 13 h; each
-#    model again after 3 days.
-/usr/bin/python3 scripts/verify-catalog-vs-external.py --depth quick \
-  --limit "${CATALOG_VERIFY_LIMIT:-6000}" \
-  --workers 1 \
-  --recheck-after-days "${CATALOG_VERIFY_RECHECK_DAYS:-3}"
-echo "=== $(date) quick done (exit $?) ==="
-# 1b) Models the catalog page shows nothing for: years via the source's ad-posting form.
-/usr/bin/python3 scripts/verify-unpaged-models-formdata.py --recheck-after-days "${CATALOG_VERIFY_RECHECK_DAYS:-3}"
-echo "=== $(date) posting-form years done (exit $?) ==="
-# 2) Deep: engine/transmission level, ~100–150 requests per model — popular makes and models the
-#    quick pass flagged, each again after 30 days. Runs whenever no quick check is due.
-/usr/bin/python3 scripts/verify-catalog-vs-external.py --depth deep \
-  --limit "${CATALOG_VERIFY_DEEP_LIMIT:-20}" \
-  --workers 1 \
-  --recheck-after-days "${CATALOG_VERIFY_DEEP_RECHECK_DAYS:-30}"
-echo "=== $(date) deep done (exit $?) ==="
+# 1) FULL (first — it gets the daily budget): every level via the source's posting form (year → body → generation → fuel →
+#    drivetrain → transmission → modification). Replaced the catalog-page "deep" pass, which
+#    discovered modifications per fuel × transmission only and so never saw drivetrain/engine
+#    variants (2026-10-23: Palisade restyle — ours 2, source 9). No daily budget since
+#    2026-10-24 (pace + hourly cap + breakers protect the source).
+# 2026-10-24: the ONLY step, no per-round model limit — it walks every model and also compares
+# each step with OUR form (site API). The former quick (catalog page) and unpaged-years steps
+# are subsets of this one and only spent the daily budget, so they were removed.
+# 2026-10-24 (user): every make — no restriction, only the order: the 12 popular makes, then the
+# other makes; in each group the make that can be finished soonest first, its quickest models first. CATALOG_VERIFY_SCOPE=popular limits it if ever needed.
+/usr/bin/python3 scripts/verify-catalog-formdata-full.py --scope "${CATALOG_VERIFY_SCOPE:-all}" --limit "${CATALOG_VERIFY_FULL_LIMIT:-100000}"
+echo "=== $(date) full done (exit $?) ==="
+/usr/bin/python3 scripts/verify-catalog-formdata-full.py --status --scope "${CATALOG_VERIFY_SCOPE:-all}"
