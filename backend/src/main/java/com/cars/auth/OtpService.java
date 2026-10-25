@@ -3,6 +3,7 @@ package com.cars.auth;
 import com.cars.auth.dto.AuthResponse;
 import com.cars.auth.dto.OtpSendResponse;
 import com.cars.common.ApiErrors;
+import com.cars.common.AzPhone;
 import com.cars.common.ErrorCode;
 import com.cars.telegram.TelegramService;
 import com.cars.user.Role;
@@ -85,7 +86,8 @@ public class OtpService {
     // ─────────────────────────────────────────────
 
     @Transactional
-    public OtpSendResponse sendOtp(String phone, String clientIp) {
+    public OtpSendResponse sendOtp(String rawPhone, String clientIp) {
+        String phone = AzPhone.normalize(rawPhone);
         if (otpIpRateLimiter.isBlocked(clientIp)) {
             throw ApiErrors.conflict(ErrorCode.AUTH_OTP_RATE_LIMIT);
         }
@@ -136,7 +138,8 @@ public class OtpService {
     }
 
     @Transactional
-    public AuthSession verifyOtp(String phone, String code, RefreshTokenContext tokenContext) {
+    public AuthSession verifyOtp(String rawPhone, String code, RefreshTokenContext tokenContext) {
+        String phone = AzPhone.normalize(rawPhone);
         consumeOtp(phone, code);
 
         // Create buyer account on first login
@@ -196,18 +199,23 @@ public class OtpService {
                 .findFirstByPhoneAndUsedFalseAndExpiresAtAfterOrderByCreatedAtDesc(phone, LocalDateTime.now())
                 .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_OTP_EXPIRED));
 
-        // Failed attempts commit independently because the caller transaction rolls back when
-        // the unauthorized exception is raised.
-        if (otp.getAttempts() >= maxAttempts) {
+        // Every comparison first claims an attempt slot atomically, in its own committed
+        // transaction — read-then-check let parallel guesses all pass the limit check
+        // (AUTH-CONC-001). The slot stays spent even though the caller rolls back on failure.
+        Long otpId = otp.getId();
+        Integer claimed = requiresNewTx.execute(status -> otpRepository.claimAttempt(otpId, maxAttempts));
+        if (claimed == null || claimed == 0) {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_LIMIT_EXCEEDED);
         }
         if (!constantTimeEquals(otp.getCode(), RefreshTokenService.hash(code))) {
-            Long otpId = otp.getId();
-            requiresNewTx.executeWithoutResult(status -> otpRepository.incrementAttempts(otpId));
             throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_INVALID);
         }
-        otp.setUsed(true);
-        otpRepository.save(otp);
+        // One winner per code: parallel verifies of the same right code all passed the compare
+        // and each opened a session (AUTH-CONC-002). The conditional update row-locks; the rest
+        // see used=true once the winner commits and get 0 rows.
+        if (otpRepository.markUsed(otpId) == 0) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_OTP_EXPIRED);
+        }
     }
 
     // ─────────────────────────────────────────────

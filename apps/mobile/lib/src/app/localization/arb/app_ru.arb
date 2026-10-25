@@ -261,6 +261,8 @@
   "authOtpLimit": "Лимит попыток исчерпан. Запросите новый код.",
   "authOtpRateLimit": "Слишком много запросов. Подождите немного.",
   "authUnexpectedError": "Не удалось войти. Повторите попытку.",
+  "authAccountDisabled": "Аккаунт отключён",
+  "authSmsUnavailable": "SMS не отправлено. Попробуйте позже.",
   "authDismiss": "Закрыть",
   "authLogout": "Выйти",
   "authSignedInAs": "Вы вошли как {phone}",

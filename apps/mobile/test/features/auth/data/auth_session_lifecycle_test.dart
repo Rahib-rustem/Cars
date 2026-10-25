@@ -25,8 +25,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// separate Dio for /refresh) — against a fake backend
 /// (docs/flows/auth/CASES.md AUTH-MOB-*).
 ///
-/// Tests with `skip: '🐞 …'` assert the expected behaviour of an open bug; they
-/// were run with the skip removed and seen failing (FLOW-HEALTH.md, auth).
+/// AUTH-MOB-020/021/022 were open bugs (skipped tests, seen failing); fixed on
+/// fix/auth-bugs and now run as ordinary tests.
 void main() {
   test('cold start: stored refresh token → rotated pair saved → /me with '
       'the new Bearer → signed in', () async {
@@ -83,55 +83,36 @@ void main() {
     expect(stack.backend.lastAuthorization, isNull);
   });
 
-  test(
-    'app resumed after >15 min in the background: /me answers 401 for the '
-    'expired access token → the app refreshes and stays signed in',
-    () async {
-      final stack = _Stack(refreshToken: 'refresh-1', accessToken: 'expired');
+  test('app resumed after >15 min in the background: /me answers 401 for the '
+      'expired access token → the app refreshes and stays signed in', () async {
+    final stack = _Stack(refreshToken: 'refresh-1', accessToken: 'expired');
 
-      final result = await stack.repository.validateSession();
+    final result = await stack.repository.validateSession();
 
-      expect(result, isA<Success<AuthUser>>());
-      expect(stack.refresh.token, 'refresh-2');
-    },
-    skip:
-        '🐞 AUTH-MOB-020 — SessionRefreshInterceptor skips every '
-        '/api/mobile/v1/auth/ path, so the resume check /auth/me is never '
-        'refreshed and the user is signed out; see FLOW-HEALTH.md',
-  );
+    expect(result, isA<Success<AuthUser>>());
+    expect(stack.refresh.token, 'refresh-2');
+  });
 
-  test(
-    'cold start while offline: the refresh token is kept, so the user is '
-    'still signed in once the network is back',
-    () async {
-      final stack = _Stack(refreshToken: 'refresh-1')
-        ..backend.refreshReply = _Reply.offline();
+  test('cold start while offline: the refresh token is kept, so the user is '
+      'still signed in once the network is back', () async {
+    final stack = _Stack(refreshToken: 'refresh-1')
+      ..backend.refreshReply = _Reply.offline();
 
-      await stack.repository.restoreSession();
+    await stack.repository.restoreSession();
 
-      expect(stack.refresh.token, 'refresh-1');
-    },
-    skip:
-        '🐞 AUTH-MOB-021 — SessionRefreshCoordinator clears the session on any '
-        'error, including no network; see FLOW-HEALTH.md',
-  );
+    expect(stack.refresh.token, 'refresh-1');
+  });
 
-  test(
-    'app resumed while offline: the session is kept',
-    () async {
-      final stack = _Stack(refreshToken: 'refresh-1', accessToken: 'live')
-        ..backend.meReply = _Reply.offline();
+  test('app resumed while offline: the session is kept', () async {
+    final stack = _Stack(refreshToken: 'refresh-1', accessToken: 'live')
+      ..backend.meReply = _Reply.offline();
 
-      final result = await stack.repository.validateSession();
+    final result = await stack.repository.validateSession();
 
-      expect(stack.refresh.token, 'refresh-1');
-      expect(result, isA<Failure<AuthUser>>());
-      expect((result as Failure<AuthUser>).failure, isA<NetworkFailure>());
-    },
-    skip:
-        '🐞 AUTH-MOB-022 — validateSession clears the session on any failure, '
-        'including no network; see FLOW-HEALTH.md',
-  );
+    expect(stack.refresh.token, 'refresh-1');
+    expect(result, isA<Failure<AuthUser>>());
+    expect((result as Failure<AuthUser>).failure, isA<NetworkFailure>());
+  });
 
   test('app resumed with a live access token: /me confirms, nothing is '
       'refreshed', () async {

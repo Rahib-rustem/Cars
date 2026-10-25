@@ -119,28 +119,31 @@ void main() {
   });
 
   for (final code in ['auth.account_disabled', 'service.sms_unavailable']) {
-    testWidgets(
-      '$code shows its real reason, not the generic sign-in error',
-      (tester) async {
-        final repo = _Repo()
-          ..sendResult = Future.value(
-            Failure(ServerFailure(code: code, statusCode: 503)),
-          )
-          ..verifyResult = Failure(UnauthorizedFailure(code: code));
-        await tester.pumpWidget(_app(repo));
-        await tester.enterText(find.byType(TextFormField), '0501234567');
-        await tester.tap(find.text('Kodu göndər'));
-        await tester.pumpAndSettle();
-        expect(
-          find.text('Giriş zamanı xəta baş verdi. Yenidən yoxlayın.'),
-          findsNothing,
-        );
-      },
-      // 🐞 AUTH-MOB-030 — OtpFlowBody maps account_disabled / sms_unavailable
-      // to the generic authUnexpectedError (web shows the real reason); see
-      // FLOW-HEALTH.md. testWidgets takes only a bool skip.
-      skip: true,
-    );
+    testWidgets('$code shows its real reason, not the generic sign-in error', (
+      tester,
+    ) async {
+      final repo = _Repo()
+        ..sendResult = Future.value(
+          Failure(ServerFailure(code: code, statusCode: 503)),
+        )
+        ..verifyResult = Failure(UnauthorizedFailure(code: code));
+      await tester.pumpWidget(_app(repo));
+      await tester.enterText(find.byType(TextFormField), '0501234567');
+      await tester.tap(find.text('Kodu göndər'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Giriş zamanı xəta baş verdi. Yenidən yoxlayın.'),
+        findsNothing,
+      );
+      expect(
+        find.text(
+          code == 'auth.account_disabled'
+              ? 'Hesab deaktiv edilib'
+              : 'SMS göndərilmədi. Bir az sonra cəhd edin.',
+        ),
+        findsOneWidget,
+      );
+    });
   }
 
   for (final locale in ['en', 'ru']) {

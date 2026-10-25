@@ -76,17 +76,19 @@ final class AuthRepositoryImpl implements AuthRepository {
       if (accessToken == null) return const Success(null);
       return Success(_mapUser(await _remote.me()));
     } on Object catch (error) {
-      await _sessionStore.clear();
+      if (sessionRejectedByServer(error)) await _sessionStore.clear();
       return Failure(_failureMapper.from(error));
     }
   }
 
+  /// Offline or a 5xx on resume keeps the session — only a server refusal
+  /// (after the interceptor's one refresh) signs the user out (AUTH-MOB-022).
   @override
   Future<Result<AuthUser>> validateSession() async {
     try {
       return Success(_mapUser(await _remote.me()));
     } on Object catch (error) {
-      await _sessionStore.clear();
+      if (sessionRejectedByServer(error)) await _sessionStore.clear();
       return Failure(_failureMapper.from(error));
     }
   }

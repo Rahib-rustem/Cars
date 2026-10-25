@@ -5,7 +5,7 @@
 ## Xülasə
 
 - **Son yoxlama:** 2026-10-24, budaq `docs/auth-flow-and-cases`.
-- **Cəmi hal:** 251 — ✅ 168 · 🧪 41 · ⚠️ 1 · ❌ 25 · 🚫 3 · 🐞 13
+- **Cəmi hal:** 251 — ✅ 175 · 🧪 45 · ⚠️ 1 · ❌ 25 · 🚫 3 · 🐞 2 (2026-10-25: 11 🐞 `fix/auth-bugs`-da düzəldildi; qalan 2 — AUTH-OTP-031 admin OTP, AUTH-OTP-032 təkrar nömrələr — sahibin qərarını gözləyir)
 - **İşə salınan dəstlər (hamısı yaşıl):**
   - BE: `mvn -q -f backend/pom.xml test -Dtest='AuthHttpIntegrationTest,AuthConcurrencyIntegrationTest,JwtUtilTest,AuthCookieServiceTest,OtpServiceDeliveryTest,AuthRateLimiterTest,ClientIpTest,AuthFlowIntegrationTest,SessionRevocationIntegrationTest,SecurityConfigIntegrationTest,MobileAuthControllerTest,AuthControllerValidationTest,AuthServicePasswordResetTest,TelegramServiceTest,TelegramWebhookControllerTest,MobileAccountControllerTest'` → 146 test, 0 uğursuz, 5 deaktiv (🐞 `_BUG` testləri).
   - 🐞 testləri `-Djunit.jupiter.conditions.deactivate='org.junit.*DisabledCondition'` ilə ayrıca işə salındı → 5/5 uğursuz (gözlənilən). İlk variantda paralel verify yeni nömrə üçün keçdi — o hal ayrıca ✅ sətrinə (AUTH-CONC-003) çevrildi, mövcud hesab halı 🐞 qaldı.
@@ -64,7 +64,7 @@
 | AUTH-OTP-022 | Mobil send CSRF-siz → 200 | uyğunluq | BE | inteqrasiya | `HTTP#mobileOtp_noCsrfNeeded_tokensInBody_noCookies_thenBearerWorks` | ✅ |
 | AUTH-OTP-023 | Real SMS (SNS) +994 nömrəyə çatır | müsbət | BE | e2e | — (stenddə AWS yoxdur; prod-da əl ilə yoxlanmalıdır) | ❌ |
 | AUTH-OTP-024 | WhatsApp freeform OTP 24 saat pəncərəsindən kənar — "qəbul" edilib çatmır, SMS-ə düşmür | şəbəkə | BE | e2e | — (Meta hesabı lazımdır) | ❌ |
-| AUTH-OTP-030 | Eyni nömrə `0XXXXXXXXX` yazılışında → eyni limitə düşməlidir | təhlükəsizlik | BE | inteqrasiya | `HTTP#otpSend_sameNumberInAnotherFormat_sharesTheLimit_BUG` (@Disabled, açanda 200 qaytarır) | 🐞 |
+| AUTH-OTP-030 | Eyni nömrə `0XXXXXXXXX` yazılışında → eyni limitə düşməlidir | təhlükəsizlik | BE | inteqrasiya | `HTTP#otpSend_sameNumberInAnotherFormat_sharesTheLimit_BUG`  — düzəldildi `769192d7` | ✅ |
 | AUTH-OTP-032 | Bir nömrədə iki hesab → send 5xx olmamalıdır | kənar | BE | inteqrasiya | `HTTP#otpSend_phoneSharedByTwoAccounts_doesNotCrash_BUG` (açanda 500) | 🐞 |
 
 ## OTP — təsdiq
@@ -92,8 +92,8 @@
 
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
-| AUTH-CONC-001 | 10 paralel səhv təxmin → ən çox 3-ü müqayisə olunmalıdır | paralellik | BE | inteqrasiya | `CONC#parallelWrongGuesses_atMostThreeAreCompared_BUG` (açanda 10/10 müqayisə) | 🐞 |
-| AUTH-CONC-002 | Mövcud hesab, bir kod, 10 paralel verify → 1 sessiya olmalıdır | paralellik | BE | inteqrasiya | `CONC#parallelVerifiesOfOneCode_existingAccount_exactlyOneSession_BUG` (açanda 10 sessiya) | 🐞 |
+| AUTH-CONC-001 | 10 paralel səhv təxmin → ən çox 3-ü müqayisə olunmalıdır | paralellik | BE | inteqrasiya | `CONC#parallelWrongGuesses_atMostThreeAreCompared_BUG` — düzəldildi `769192d7` | 🧪 |
+| AUTH-CONC-002 | Mövcud hesab, bir kod, 10 paralel verify → 1 sessiya olmalıdır | paralellik | BE | inteqrasiya | `CONC#parallelVerifiesOfOneCode_existingAccount_exactlyOneSession_BUG` — düzəldildi `769192d7` | 🧪 |
 | AUTH-CONC-003 | Yeni nömrə, bir kod, 10 paralel verify → 1 hesab, 1 sessiya | paralellik | BE | inteqrasiya | `CONC#parallelVerifiesOfOneCode_newPhone_oneAccountOneSession` | ✅ |
 | AUTH-CONC-004 | Bir refresh token 10 paralel rotasiya → 1 uğur, 9 `refresh_reused`, sessiya bitir (bilinən güzəşt) | paralellik | BE | inteqrasiya | `CONC#parallelRefreshOfOneToken_oneRotates_theRestCountAsReuse_andTheSessionEnds` | 🧪 |
 | AUTH-CONC-005 | İki brauzer tabı eyni anda 401 alıb refresh edir → istifadəçi çıxır | paralellik | E2E | e2e | — (BE səviyyəsi CONC-004) | ❌ |
@@ -295,19 +295,19 @@
 | AUTH-WEB-020 | Uğurdan sonra `?redirect=` ünvanına tam naviqasiya | müsbət | E2E | e2e | `E2E#phone → code (dev code pre-filled) → signed in and sent to ?redirect=` | ✅ |
 | AUTH-WEB-021 | `?redirect=` xarici sayt → `/` | təhlükəsizlik | WEB + E2E | unit + e2e | `REDIR#rejects an unsafe redirect: %s`, `REDIR#keeps a valid internal destination`, `E2E#?redirect= to another site is ignored — after sign-in the user stays on Avtoline` | ✅ |
 | AUTH-WEB-022 | Login formasında "ləğv" düyməsi yoxdur ("Ana səhifə" keçidi) | ləğv | WEB | — | — | 🚫 |
-| AUTH-WEB-040 | Verify-də şəbəkə xətası → bağlantı problemi deyilməli, "Kod yanlışdır" yox | şəbəkə | WEB | komponent | `OAFS#a network failure on verify says it is a connection problem, not a wrong code (🐞 AUTH-WEB-040)` (`it.fails`) | 🐞 |
+| AUTH-WEB-040 | Verify-də şəbəkə xətası → bağlantı problemi deyilməli, "Kod yanlışdır" yox | şəbəkə | WEB | komponent | `OAFS#a network failure on verify says it is a connection problem, not a wrong code (🐞 AUTH-WEB-040)` — düzəldildi `e0c2467b` | ✅ |
 | AUTH-WEB-050 | OTP xanaları: rəqəm → növbəti xana, hərf atılır | UI-vəziyyət | WEB | komponent | `OTPIN#typing a digit fills the box and moves focus to the next one; letters are dropped` | ✅ |
 | AUTH-WEB-051 | Backspace boş xanada əvvəlkini silir; oxlar fokus dəyişir | a11y | WEB | komponent | `OTPIN#backspace on an empty box clears the previous one and moves back; arrows move` | ✅ |
 | AUTH-WEB-052 | `disabled` bütün xanaları deaktiv edir | UI-vəziyyət | WEB | komponent | `OTPIN#disabled disables every box`, `OTPIN#six numeric boxes` | ✅ |
-| AUTH-WEB-053 | Hər xananın accessible name-i olmalıdır | a11y | WEB | komponent | `OTPIN#every box has an accessible name (🐞 AUTH-WEB-053)` (`it.fails`) | 🐞 |
-| AUTH-WEB-054 | `autocomplete="one-time-code"` (SMS-dən avto-doldurma, mobil ilə paritet) | uyğunluq | WEB | komponent | `OTPIN#suggests the SMS one-time code to the browser (🐞 AUTH-WEB-054)` (`it.fails`) | 🐞 |
+| AUTH-WEB-053 | Hər xananın accessible name-i olmalıdır | a11y | WEB | komponent | `OTPIN#every box has an accessible name (🐞 AUTH-WEB-053)` — düzəldildi `e0c2467b` | ✅ |
+| AUTH-WEB-054 | `autocomplete="one-time-code"` (SMS-dən avto-doldurma, mobil ilə paritet) | uyğunluq | WEB | komponent | `OTPIN#suggests the SMS one-time code to the browser (🐞 AUTH-WEB-054)` — düzəldildi `e0c2467b` | ✅ |
 
 ## Web — AuthContext və 401 davranışı
 
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
 | AUTH-WEB-060 | Qonaq (cache və ipucu yox) → `/me` çağırılmır | müsbət | WEB | komponent | `CTX#a true guest (no cached profile, no hint cookie) settles to logged-out fast, without ever calling /auth/me` | ✅ |
-| AUTH-WEB-061 | Sessiyası başqa yerdə bitmiş ziyarətçi public səhifədə qalmalıdır (indi `/login`-ə atılır) | UI-vəziyyət | WEB + E2E | unit + e2e | `UNAUTH#on a public page the bootstrap /auth/me 401 does not force /login (🐞 AUTH-WEB-061)` (`it.fails`), `E2E#a session that ended elsewhere does not throw the visitor off a public page (🐞 AUTH-WEB-061)` (`test.fail`) | 🐞 |
+| AUTH-WEB-061 | Sessiyası başqa yerdə bitmiş ziyarətçi public səhifədə qalmalıdır | UI-vəziyyət | WEB + E2E | unit + e2e | `UNAUTH#on a public page the bootstrap /auth/me 401 does not force /login (🐞 AUTH-WEB-061)`, `E2E#a session that ended elsewhere does not throw the visitor off a public page (🐞 AUTH-WEB-061)` — düzəldildi `e0c2467b` | ✅ |
 | AUTH-WEB-062 | Cache-dən dərhal bərpa, sonra `/me` təsdiqi | müsbət | WEB | komponent | `CTX#a returning visitor with a cached profile in localStorage is restored synchronously (useLayoutEffect, before the network call resolves) and then confirmed via /auth/me — this is what replaces the old server-cookie hint that used to force dynamic rendering` | ✅ |
 | AUTH-WEB-063 | `/me` 401 → cache silinir | müsbət | WEB | komponent | `CTX#a stale cached profile is cleared when /auth/me confirms the session is actually gone (401)` | ✅ |
 | AUTH-WEB-064 | `/me` 403 → cache silinir | mənfi | WEB | komponent | `CTXS#a 403 from /auth/me also counts as signed out` | ✅ |
@@ -335,15 +335,15 @@
 | AUTH-MOB-008 | Refresh yazıla bilməsə hər iki token silinir; access yalnız refresh yazılandan sonra | kənar | MOB | unit | `STORE#activates access token only after refresh token is persisted`, `STORE#clears both stores when refresh persistence fails` | ✅ |
 | AUTH-MOB-009 | Resume validasiyası 401 → anonim | UI-vəziyyət | MOB | unit | `SESS#failed foreground validation closes the local session`, `SESS#cold start restores an authenticated session` | ✅ |
 | AUTH-MOB-010 | Refresh token Keychain/Keystore-da (`first_unlock_this_device`) | təhlükəsizlik | MOB | — | — (platforma; konfiqurasiya `network_providers.dart:22-29` oxunub, test yoxdur) | ❌ |
-| AUTH-MOB-020 | 15 dəq+ arxa fondan qayıdış (access bitib) → refresh edib daxil qalmalıdır | UI-vəziyyət | MOB | inteqrasiya | `LIFE#app resumed after >15 min in the background: …` (skip; `--run-skipped` ilə uğursuz) | 🐞 |
-| AUTH-MOB-021 | Offline soyuq start → refresh token qalmalıdır | şəbəkə | MOB | inteqrasiya | `LIFE#cold start while offline: the refresh token is kept, …` (skip) | 🐞 |
-| AUTH-MOB-022 | Offline resume → sessiya qalmalıdır | şəbəkə | MOB | inteqrasiya | `LIFE#app resumed while offline: the session is kept` (skip) | 🐞 |
+| AUTH-MOB-020 | 15 dəq+ arxa fondan qayıdış (access bitib) → refresh edib daxil qalmalıdır | UI-vəziyyət | MOB | inteqrasiya | `LIFE#app resumed after >15 min in the background: …` — düzəldildi `6f7a32f2` | 🧪 |
+| AUTH-MOB-021 | Offline soyuq start → refresh token qalmalıdır | şəbəkə | MOB | inteqrasiya | `LIFE#cold start while offline: the refresh token is kept, …` — düzəldildi `6f7a32f2` | 🧪 |
+| AUTH-MOB-022 | Offline resume → sessiya qalmalıdır | şəbəkə | MOB | inteqrasiya | `LIFE#app resumed while offline: the session is kept` — düzəldildi `6f7a32f2` | ✅ |
 
 ## Mobil — OTP UI
 
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
-| AUTH-MOB-030 | `account_disabled`, `sms_unavailable` → real səbəb, generic yox | UI-vəziyyət | MOB | widget | `OTPB#$code shows its real reason, not the generic sign-in error` (skip; `--run-skipped` ilə 2 uğursuz) | 🐞 |
+| AUTH-MOB-030 | `account_disabled`, `sms_unavailable` → real səbəb, generic yox | UI-vəziyyət | MOB | widget | `OTPB#$code shows its real reason, not the generic sign-in error` — düzəldildi `6f7a32f2` | ✅ |
 | AUTH-MOB-031 | Telefon → kod → `onAuthenticated`, normallaşdırılmış nömrə | müsbət | MOB | widget | `OTPB#phone → code → onAuthenticated with the normalised number`, `OTPC#normalizes phone and completes the OTP state machine` | ✅ |
 | AUTH-MOB-032 | Göndərilərkən forma kilidli, ikinci tap sorğu yaratmır | təkrar klik | MOB | widget | `OTPB#while the code is being sent the form is locked` | ✅ |
 | AUTH-MOB-033 | `otp_invalid` / `otp_expired` / `otp_limit_exceeded` → öz mətni, kod addımında qalır | UI-vəziyyət | MOB | widget | `OTPB#verify rejected with ${entry.key} shows its own message and stays on the code step`, `OTPC#keeps code step and exposes typed failure on invalid code` | 🧪 |

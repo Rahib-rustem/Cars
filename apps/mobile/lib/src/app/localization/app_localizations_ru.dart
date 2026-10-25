@@ -792,6 +792,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authUnexpectedError => 'Не удалось войти. Повторите попытку.';
 
   @override
+  String get authAccountDisabled => 'Аккаунт отключён';
+
+  @override
+  String get authSmsUnavailable => 'SMS не отправлено. Попробуйте позже.';
+
+  @override
   String get authDismiss => 'Закрыть';
 
   @override

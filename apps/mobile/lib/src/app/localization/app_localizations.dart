@@ -1576,6 +1576,18 @@ abstract class AppLocalizations {
   /// **'Giriş zamanı xəta baş verdi. Yenidən yoxlayın.'**
   String get authUnexpectedError;
 
+  /// No description provided for @authAccountDisabled.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab deaktiv edilib'**
+  String get authAccountDisabled;
+
+  /// No description provided for @authSmsUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'SMS göndərilmədi. Bir az sonra cəhd edin.'**
+  String get authSmsUnavailable;
+
   /// No description provided for @authDismiss.
   ///
   /// In az, this message translates to:

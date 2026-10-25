@@ -108,6 +108,7 @@ const ru: TranslationDictionary = {
   'auth.quickLogin.title':  'Войдите, чтобы продолжить',
   'auth.quickLogin.hint':   'Введите номер телефона — мы отправим SMS-код.',
   'auth.otp.send':          'Получить код',
+  'auth.otp.digitLabel': 'Цифра кода {{n}} из {{total}}',
   'auth.otp.confirm':       'Подтвердить',
   'auth.otp.verify':        'Подтвердить код',
   'auth.otp.enter':         'Введите 6-значный код',

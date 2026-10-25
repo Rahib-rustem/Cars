@@ -1,16 +1,23 @@
 import { fireEvent, render } from '@testing-library/react';
 import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import az from '@cars/shared/i18n/translations/az';
+import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { OtpInput } from './OtpInput';
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() }),
+  usePathname: () => '/login',
+}));
 
 /** The six-box code field (CASES.md AUTH-WEB-05x): paste, typing, backspace, arrows, a11y. */
 function Harness({ initial = '' }: { initial?: string }) {
   const [value, setValue] = useState(initial);
   return (
-    <>
+    <I18nProvider initialDictionary={az}>
       <OtpInput value={value} onChange={setValue} />
       <output data-testid="value">{value}</output>
-    </>
+    </I18nProvider>
   );
 }
 
@@ -55,24 +62,29 @@ describe('OtpInput', () => {
   });
 
   it('disabled disables every box', () => {
-    render(<OtpInput value="" onChange={() => {}} disabled />);
+    render(
+      <I18nProvider initialDictionary={az}>
+        <OtpInput value="" onChange={() => {}} disabled />
+      </I18nProvider>,
+    );
     boxes().forEach((b) => expect(b).toBeDisabled());
   });
 
   /** 🐞 AUTH-WEB-054 (parity): the app's code field has AutofillHints.oneTimeCode, the web boxes
    * have no autocomplete="one-time-code", so phone browsers never offer the code from the SMS. */
-  it.fails('suggests the SMS one-time code to the browser (🐞 AUTH-WEB-054)', () => {
+  it('suggests the SMS one-time code to the browser (🐞 AUTH-WEB-054)', () => {
     render(<Harness />);
     expect(boxes()[0]).toHaveAttribute('autocomplete', 'one-time-code');
   });
 
   /** 🐞 AUTH-WEB-053: the boxes have no label / aria-label — a screen reader announces six
    * unnamed "edit text" fields. */
-  it.fails('every box has an accessible name (🐞 AUTH-WEB-053)', () => {
+  it('every box has an accessible name (🐞 AUTH-WEB-053)', () => {
     render(<Harness />);
     boxes().forEach((b) => {
       const named = b.getAttribute('aria-label') || b.getAttribute('aria-labelledby') || b.labels?.length;
       expect(named).toBeTruthy();
     });
+    expect(boxes()[0]).toHaveAttribute('aria-label', 'Kod rəqəmi 1 / 6');
   });
 });
