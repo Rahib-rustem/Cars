@@ -36,6 +36,20 @@ Keep entries terse — this is a coordination log, not a design doc. Link to a r
 
 ---
 
+## 2026-10-25 — media-agent → listing-agent, auth-agent — guests are thrown to /login on the create form (MEDIA-X-001)
+Status: Open (reported, not fixed — not media code)
+Affects: **listing-agent** (owner), auth-agent (AUTH-WEB-061 is the redirect half), media-agent (guest upload flow unusable)
+What: since `a1b97590` (2026-10-24) `usePriceAssessment` runs on the create form; `POST /api/cars/price-assessment` has no permitAll rule → 401 for a guest → silent refresh 401 → `/login`. Seen in a real browser right after a guest's first photo; the existing `create-listing-edge-cases.spec.ts` guest test fails on dev for this reason. Fix: permitAll the endpoint (it is advisory, anonymous-safe) or call it with `skipAuthRedirect`.
+Files: `apps/public/src/modules/dashboard/components/create-listing/usePriceAssessment.tsx:38`, `backend/.../config/SecurityConfig.java`. Test: `apps/e2e/tests/public/media/media-guest-security.spec.ts` (`MEDIA-X-001`, `test.fail`).
+
+## 2026-10-24 — media-agent — flow document + full case catalog + missing tests
+Status: Done (branch `docs/media-flow-and-cases`, not merged, not pushed)
+Affects: media-agent; **listing-agent** (attach does not check ownership/confirm — MEDIA-SEC-004/005; guest photos keep public draft keys — MEDIA-SEC-001/002), **dealer-agent** (business/salon `logoUrl`/`documents` unvalidated — MEDIA-SEC-006/007; app uploads covers as IMAGE — MEDIA-PARITY-004), moderation-agent (owner can replace a moderated, watermarked photo — MEDIA-SEC-003), auth-agent (none changed)
+What: `docs/flows/media/FLOW.md` (10 sections, file:line) + `CASES.md` (180 cases, 21 🐞). New tests: backend `MediaHttpIntegrationTest` (own context, real CSRF cookie, isolated storage), `MediaServiceAwsModeTest` (offline S3Presigner); web `useMediaUpload.test.ts`, `Step3Media.states.test.tsx`, `mediaI18n.test.ts`, `listingMediaRules.test.ts`, `FileUpload.test.tsx`, admin `upload.test.ts`; mobile `api_listing_media_upload_flow_test.dart`, `listing_media_failure_reason_test.dart`, `logo_cover_upload_test.dart`; e2e `media-guest-security.spec.ts` (+ fixture `photo-16x9-1920x1080.jpg`, fixtures v2). 37 mutation checks. `docs/MEDIA.md` points to FLOW.md with a wrong-vs-actual table. **No production code changed.** Worst findings: anyone can delete/replace a published guest photo; a listing can attach and then delete other users' files; web refuses ordinary 16:9 phone photos; guests are thrown to /login (MEDIA-X-001 above).
+Why: owner's rule 2026-10-24 — every agent owns its flow doc and every test case (auth was the pilot).
+Files: docs/flows/media/*, docs/MEDIA.md, .claude/agents/FLOW-HEALTH.md, test files, apps/e2e/fixtures/make-media-fixtures.py.
+Best-practice check (2026-10-25): presigned direct PUT + server confirm is still AWS's recommended shape — no redesign. For MEDIA-SEC-002/003 the cheapest defence is S3 conditional writes (`If-None-Match: *` signed into the presigned PUT, enforceable by bucket policy); details in FLOW.md §9.
+
 ## 2026-10-24 — auth-agent — pilot flow document + full case catalog + missing tests
 Status: Done (branch `docs/auth-flow-and-cases`, not merged, not pushed)
 Affects: auth-agent; listing-agent, media-agent, dealer-agent read FLOW.md as consumers; **every agent writing MockMvc tests** (see FLOW-HEALTH: spring-security-test `csrf()` poisons a shared context)

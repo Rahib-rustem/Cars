@@ -1,0 +1,358 @@
+# Media — test halları kataloqu (CASES)
+
+> Axın: [`FLOW.md`](FLOW.md). Format: `docs/flows/README.md`. Sahib: `media-agent`.
+
+## Xülasə
+
+- **Son yoxlama:** 2026-10-25, budaq `docs/media-flow-and-cases`.
+- **Cəmi hal:** 180 — ✅ 91 · 🧪 38 · ⚠️ 10 · ❌ 19 · 🚫 1 · 🐞 21
+- **İşə salınan dəstlər:** — sonda "Komandalar və nəticələr" bölməsinə bax.
+
+**Test faylı qısaltmaları** (backend `backend/src/test/java/com/cars/…`):
+`HTTP` = `media/MediaHttpIntegrationTest.java` (real filter zənciri, real CSRF cookie, Testcontainers, ayrıca saxlanc qovluğu) ·
+`AWS` = `media/MediaServiceAwsModeTest.java` · `VAL` = `media/MediaServiceValidationTest.java` · `DRU` = `media/MediaDraftUploadTest.java` ·
+`DRH` = `media/MediaDraftHttpTest.java` · `DRL` = `media/MediaDraftRateLimiterTest.java` · `PRL` = `media/MediaPresignRateLimiterTest.java` ·
+`REF` = `media/MediaReferenceCheckerTest.java` · `ORPH` = `media/OrphanedMediaCleanupJobTest.java` · `VCI` = `media/VideoCompressionIntegrationTest.java` ·
+`VC` = `media/VideoCompressorTest.java` · `VP` = `media/MediaVideoProbeTest.java` · `IPR` = `media/MediaImageProbeTest.java` ·
+`QP` = `media/MediaImageQualityProbeTest.java` · `MB` = `media/MediaMagicBytesTest.java` · `EXIF` = `media/ExifOrientationTest.java` ·
+`CIVT` = `media/CoverImageValidatorTest.java` · `CUH` = `media/CoverUploadHttpTest.java` · `CDN` = `media/MediaServiceCdnUrlTest.java` ·
+`MMCT` = `media/MobileMediaControllerTest.java` · `SEC` = `config/SecurityConfigIntegrationTest.java` · `CSM` = `car/CarServiceMediaTest.java` ·
+`LMP` = `ai/ListingModerationPipelineTest.java`.
+Web: `UMUT` = `apps/public/src/shared/hooks/useMediaUpload.test.ts` · `S3S` = `apps/public/src/modules/dashboard/components/create-listing/Step3Media.states.test.tsx` ·
+`S3T` = `…/create-listing/Step3Media.test.tsx` · `VTM` = `…/create-listing/VideoTrimModal.test.tsx` · `MI18N` = `…/create-listing/mediaI18n.test.ts` ·
+`LMR` = `packages/shared/src/media/listingMediaRules.test.ts` · `VMFT` = `packages/shared/src/media/validateMediaFile.test.ts` ·
+`VCF` = `packages/shared/src/media/validateCoverFile.test.ts` · `FUT` = `packages/ui/src/components/file-upload/FileUpload.test.tsx` ·
+`MPL` = `packages/ui/src/components/listing-media/MediaPreviewLightbox.test.tsx` · `ADM` = `apps/admin/src/shared/media/upload.test.ts`.
+Mobil (`apps/mobile/test/features/…`): `AMF` = `listings/data/api_listing_media_upload_flow_test.dart` · `AMU` = `listings/data/api_listing_media_uploader_test.dart` ·
+`LMCT` = `listings/presentation/listing_media_controller_test.dart` · `LMCO` = `listings/presentation/listing_media_coordinator_test.dart` ·
+`LMA` = `listings/domain/listing_media_asset_test.dart` · `PFS` = `listings/data/private_listing_media_file_store_test.dart` ·
+`LMFR` = `listings/presentation/listing_media_failure_reason_test.dart` · `LCU` = `business/data/logo_cover_upload_test.dart`.
+E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts` · `E2EL` = `media/listing-media.spec.ts` ·
+`E2ET` = `media/media-api-trust-boundary.spec.ts` · `E2EC` = `create-listing-edge-cases.spec.ts`.
+
+🐞 testləri: backend `@Disabled("BUG …")` (`*_BUG`), web `it.fails`, mobil `skip:` (`--run-skipped` ilə uğursuz), e2e `test.fail`
+(`E2E_EXPECT_BUGS=0` ilə adi test kimi işləyir). Hər biri xətanın real səbəbi ilə uğursuz olduğu görülüb.
+
+## Draft (qonaq) — `/api/media/draft`
+
+| ID | Hal (verilib → edilir → gözlənilir) | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-DRAFT-001 | Qonaq + CSRF → draft → 200, UUID; hər çağırış yeni UUID | müsbət | BE | inteqrasiya | `HTTP#draft_anonymousWithCsrf_mintsAUuid_withoutCsrf403`, `DRU#mintDraft_returnsDistinctUuidsEachCall` | ✅ |
+| MEDIA-DRAFT-002 | CSRF-siz draft → 403 `auth.forbidden` | təhlükəsizlik | BE | inteqrasiya | `HTTP#draft_anonymousWithCsrf_mintsAUuid_withoutCsrf403`, `SEC#mediaDraft_anonymousWithoutCsrfToken_isForbidden` | ✅ |
+| MEDIA-DRAFT-003 | Bir IP: mint + qonaq presign ortaq sayğac; limitdə 429 `media.draft_rate_limit` hər ikisində; başqa IP azad | limit | BE | inteqrasiya | `HTTP#draft_perIpLimit_isShared_byMintPresign_butNotConfirm`, `DRU#draftMint_exceedsIpQuota_rejectedWithRateLimitCode`, `DRL#afterMaxActivity_sameIpIsBlocked`, `DRL#differentIps_haveIndependentBudgets` | 🧪 |
+| MEDIA-DRAFT-004 | Confirm limitə düşmür (javadoc əksini deyir) | kənar | BE | inteqrasiya | `HTTP#draft_perIpLimit_isShared_byMintPresign_butNotConfirm` | ✅ |
+| MEDIA-DRAFT-005 | Web: ilk seçimdə bir dəfə `ensureCsrf` + draft; paralel seçimlər bir draft paylaşır; xətada yenidən cəhd mümkündür | paralellik | WEB | komponent | `S3T#handleUploadImages clears every blob tile from this batch and surfaces an error` (xəta), `E2EG#… all as a guest` (bir draft) | ⚠️ paralel dedupe yalnız e2e-də (bir draft), unit yoxdur |
+| MEDIA-DRAFT-006 | Real brauzer: qonaq yükləməsi — bir draft, hər presign/confirm eyni draftId, `X-XSRF-TOKEN`, `Authorization` yox, PUT `draft-{id}/photos/` | uyğunluq | E2E | e2e | `E2EG#1280px: …`, `E2EG#390px: …` | ✅ |
+| MEDIA-DRAFT-007 | Qonaq IP-si ofisdə/NAT-da paylaşılır — 60/saat bir neçə real istifadəçiyə yetirmi | limit | BE | — | — (prod trafiki yoxdur; stenddə bütün testlər bir IP-dən limitə çatdı) | ❌ |
+
+## Presign
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-PRESIGN-001 | Daxil olmuş → `{userId}/photos/{uuid}.png`, lokal `uploadUrl`; video `.mov` `videos/` | müsbət | BE | inteqrasiya | `HTTP#presign_signedIn_userScopedKey_trustedExtension_localUploadUrl`, `VAL#presign_validImage_returnsUserScopedUrls` | ✅ |
+| MEDIA-PRESIGN-002 | Qonaq + draftId → `draft-{id}/…` | müsbət | BE | inteqrasiya | `DRU#draftPresign_returnsDraftScopedUrl_notUserScoped`, `DRH#fullAnonymousFlow_draftThenPresignThenPutThenConfirm_succeeds` | ✅ |
+| MEDIA-PRESIGN-003 | CSRF-siz (daxil olmuş da) → 403 | təhlükəsizlik | BE | inteqrasiya | `HTTP#presign_withoutCsrf_isForbidden_evenSignedIn` | ✅ |
+| MEDIA-PRESIGN-004 | Qonaq draftId-siz → 400 `media.draft_required` (auth xətası yox) | mənfi | BE | inteqrasiya | `HTTP#presign_anonymousWithoutDraft_is400DraftRequired`, `DRH#presign_anonymousWithoutDraftId_rejectedAsDraftRequired`, `SEC#mediaPresign_anonymousWithCsrfToken_withoutDraftId_rejectedAsBusinessError_notAuth` | 🧪 |
+| MEDIA-PRESIGN-005 | `fileSize` yox/0, naməlum `mediaType`, `uploadKey` 3 simvol, draftId `../../1` → 400 `validation.failed` | mənfi | BE | inteqrasiya | `HTTP#presign_validation_requiredFields_typeSizeAndDraftFormat` | ✅ |
+| MEDIA-PRESIGN-006 | gif/svg → `unsupported_type`; 10 MB+1 → `image_too_large`; 200 MB+1 → `video_too_large`; PDF 3 MB+1 → `document_too_large`; tam limit hər formatda keçir | mənfi | BE | inteqrasiya | `HTTP#presign_validation_requiredFields_typeSizeAndDraftFormat`, `VAL#presign_unsupportedContentType_rejected`, `VAL#presign_oversizedImage_rejected`, `VAL#presign_oversizedVideo_rejected`, `VAL#presign_exactImageLimit_acceptsAllSupportedFormats`, `VAL#presign_document_acceptsOnlyPdfWithinLimit` | 🧪 |
+| MEDIA-PRESIGN-007 | Daxil olmuşun göndərdiyi draftId nəzərə alınmır | kənar | BE | inteqrasiya | `HTTP#presign_signedIn_ignoresDraftId_keyStaysUserScoped` | ✅ |
+| MEDIA-PRESIGN-008 | İstifadəçi limiti: N+1 → 429 `media.presign_rate_limit`; rədd olunan sorğular sayılmır; başqa istifadəçi azad | limit | BE | inteqrasiya | `HTTP#presign_perUserLimit_ninthIs429_rejectedRequestsDoNotCount_otherUserFree`, `VAL#presign_exceedsHourlyQuota_rejectedWithRateLimitCode`, `VAL#presign_rejectedAttempts_doNotCountAgainstQuota`, `PRL#*` | 🧪 |
+| MEDIA-PRESIGN-009 | Genişlənmə fayl adından yox, `contentType`-dan | təhlükəsizlik | BE | unit | `CIVT#presignUsesTrustedExtensionAndRejectsOversize` | ✅ |
+| MEDIA-PRESIGN-010 | Eyni `uploadKey` → eyni açar (mobil təkrar) | kənar | BE | inteqrasiya | `VAL#presign_sameMobileUploadKey_isDeterministicAndUserScoped` | ✅ |
+| MEDIA-PRESIGN-011 | S3 rejimi: `uploads/{id}/photos/…`, 15 dəq, `Content-Type`+`Content-Length` imzada; CDN konfiqurasiyasında CDN URL | müsbət | BE | unit | `AWS#presign_s3_signsAPutUnderUploads_withSignedTypeAndLength_15Minutes`, `AWS#presign_s3_cdnConfigured_publicUrlUsesTheCdn`, `CDN#publicUrlForKey_usesCdnHost_whenConfigured` | ✅ |
+| MEDIA-PRESIGN-012 | Ümumi yaddaş/Redis limit store çox instansiyada | limit | BE | inteqrasiya | — (testlər in-memory store ilə) | ❌ |
+
+## Birbaşa PUT (lokal rejim, `/api/media/local/**`)
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-LOCAL-001 | CSRF-siz PUT → 403 | təhlükəsizlik | BE | inteqrasiya | `HTTP#localPut_ownership_csrf_magicBytes_andEmptyBody` | ✅ |
+| MEDIA-LOCAL-002 | Anonim → istifadəçi yolu, və ya başqa istifadəçi → 403 `media.path_forbidden` | təhlükəsizlik | BE | inteqrasiya | `HTTP#localPut_ownership_csrf_magicBytes_andEmptyBody` | 🧪 |
+| MEDIA-LOCAL-003 | `.gif` açar → 400 `path_invalid`; mətn baytları → `unsupported_type`; boş gövdə → `validation.required`; heç biri yazılmır | mənfi | BE | inteqrasiya | `HTTP#localPut_ownership_csrf_magicBytes_andEmptyBody` | 🧪 |
+| MEDIA-LOCAL-004 | Gövdə 10 MB-dan böyük → `image_too_large`, fayl yazılmır | təhlükəsizlik | BE | inteqrasiya | `HTTP#localPut_bodyOverTheImageLimit_isRefused_evenWithAWrongContentLength`, `E2ET#lying about the size: …` | ✅ |
+| MEDIA-LOCAL-005 | Sahibin düzgün PUT-u → baytlar eynilə saxlanır | müsbət | BE | inteqrasiya | `HTTP#localPut_ownership_csrf_magicBytes_andEmptyBody` | ✅ |
+| MEDIA-LOCAL-006 | Real S3-ə brauzerdən presigned PUT (CORS, imza) | şəbəkə | E2E | e2e | — (stend AWS-siz işləyir) | ❌ |
+
+## Confirm
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-CONFIRM-001 | Düzgün foto → 200, 1600×1200 → 1024×768, saxlanan fayl ≤ 250 KB JPEG; `mediaType` böyük-kiçik hərfə həssas deyil | müsbət | BE | inteqrasiya + e2e | `HTTP#confirm_signedIn_normalisesToDisplayJpeg_andReturnsItsSize`, `E2ET#a valid photo goes presign → PUT → confirm …` | 🧪 |
+| MEDIA-CONFIRM-002 | Kənar host → 400 `url_invalid` | təhlükəsizlik | BE | inteqrasiya | `HTTP#confirm_errors_foreignHost_traversal_otherUser_notUploaded_noCsrf`, `VAL#confirm_foreignHostUrl_rejected` | ✅ |
+| MEDIA-CONFIRM-003 | `..` → 400 `path_invalid` | təhlükəsizlik | BE | inteqrasiya | `HTTP#confirm_errors_…`, `VAL#confirm_pathTraversal_rejected` | ✅ |
+| MEDIA-CONFIRM-004 | Başqa istifadəçinin qovluğu → 403 `not_authorized` | başqasının resursu | BE | inteqrasiya | `HTTP#confirm_errors_…`, `VAL#confirm_anotherUsersFolder_forbidden` | 🧪 |
+| MEDIA-CONFIRM-005 | Yüklənməmiş obyekt → 404 `media.not_found` | tapılmadı | BE | inteqrasiya | `HTTP#confirm_errors_…` | ✅ |
+| MEDIA-CONFIRM-006 | Qonaq: öz draftı OK; başqa draftId → 403; istifadəçi açarı → `path_invalid`; draftId-siz → `draft_required`; rədd olunan confirm faylı silmir | başqasının resursu | BE | inteqrasiya | `HTTP#confirm_guest_ownDraftOk_otherDraftForbidden_userKeyPathInvalid`, `DRU#draftConfirm_mismatchedDraftId_forbidden`, `DRU#draftConfirm_nonDraftShapedUrl_rejectedAsPathInvalid`, `DRH#confirm_anonymousWithoutDraftId_rejectedAsDraftRequired` | 🧪 |
+| MEDIA-CONFIRM-007 | Saxta MIME (mətn baytları `image/jpeg`) → rədd | təhlükəsizlik | BE + E2E | inteqrasiya + e2e | `VAL#confirm_realStoredImage_passes_thenContentSniffCatchesFakes`, `E2ET#spoofed type: …` | 🧪 |
+| MEDIA-CONFIRM-008 | Qısa kənar 600 → 400 `image_dimensions` + `params{width,height,min,max}`; fayl silinir | mənfi | BE + E2E | inteqrasiya + e2e | `HTTP#confirm_rejectedUpload_isDeleted_andTheReasonIsReturned`, `VAL#confirm_tooSmallImage_rejectedByDimensionGate`, `E2ET#a photo below 640 px …` | 🧪 |
+| MEDIA-CONFIRM-009 | Kənarlar limitdə, amma > 40 MP → rədd | təhlükəsizlik | BE | inteqrasiya | `VAL#confirm_imageUnderEdgeCapsButOverPixelCap_rejected` | ✅ |
+| MEDIA-CONFIRM-010 | Zədəli şəkil → `decode_failed` (unsupported yox) | kənar | BE | inteqrasiya | `VAL#confirm_corruptImageBytes_reportedAsDecodeFailure_notUnsupportedType` | ✅ |
+| MEDIA-CONFIRM-011 | EXIF 6 → saxlanan piksel portret (web və birbaşa yükləmə) | müsbət | BE + E2E | inteqrasiya + e2e | `VAL#confirm_exifRotatedPortraitPhoto_isStoredUpright`, `E2ET#an EXIF-rotated photo uploaded directly …`, `E2EL#an EXIF-rotated photo (orientation 6) …`, `EXIF#*` | ✅ |
+| MEDIA-CONFIRM-012 | Bulanıq/çərçivəli/skrinşot → öz kodu | mənfi | BE | unit | `QP#rejectsHeavyBlackFrame`, `QP#rejectsScreenshotLetterbox`, `QP#blurryFlatImageFailsSharpness`, `QP#sharpDetailedPhotoPassesHeuristics` | ✅ |
+| MEDIA-CONFIRM-013 | S3: HEAD ölçüsü yalan olsa da yükləmə limitdə kəsilir | təhlükəsizlik | BE | unit | `CIVT#s3DownloadIsBoundedEvenIfHeadSizeIsWrong` | ✅ |
+| MEDIA-CONFIRM-014 | CSRF-siz confirm → 403; naməlum `mediaType` → `validation.failed` | təhlükəsizlik | BE | inteqrasiya | `HTTP#confirm_errors_…` | ✅ |
+| MEDIA-CONFIRM-015 | Təkrar confirm eyni fayla (normallaşdırılmış JPEG yenidən normallaşdırılır) | kənar | BE | inteqrasiya | — | ❌ |
+
+## Video və kəsmə
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-VIDEO-001 | ≤ 90 s video: confirm dərhal qayıdır, sonra kiçik nüsxə ilə əvəzlənir | müsbət | BE | inteqrasiya | `VCI#confirmUpload_returnsImmediately_thenReplacesVideoWithSmallerCompressedCopy` | ✅ |
+| MEDIA-VIDEO-002 | Sıxmanın planlanması uğursuz → yükləmə uğurlu, fayl qalır | şəbəkə | BE | inteqrasiya | `VCI#confirmUpload_compressionSchedulingFails_uploadStillSucceeds_fileKept` | ✅ |
+| MEDIA-VIDEO-003 | Sıxma söndürülü → orijinal bayt-bayt eyni | kənar | BE | inteqrasiya | `VCI#confirmUpload_videoCompressDisabled_leavesOriginalByteForByteUntouched` | ✅ |
+| MEDIA-VIDEO-004 | > 90 s, trim yox → `video_trim_required` | mənfi | BE | inteqrasiya | `VCI#confirmUpload_videoOver90s_withoutTrim_rejectedAsTrimRequired` | 🧪 |
+| MEDIA-VIDEO-005 | > 90 s, düzgün trim → kəsilmiş + sıxılmış video | müsbət | BE + E2E | inteqrasiya + e2e | `VCI#confirmUpload_videoOver90s_withValidTrim_succeedsAndProducesTrimmedCompressedVideo`, `E2EL#a 120 s video is trimmed to the 90 s maximum by the server` | ✅ |
+| MEDIA-VIDEO-006 | Trim aralığı hələ > 90 s, və ya mənbədən kənar → `video_trim_invalid` | mənfi | BE | inteqrasiya | `VCI#confirmUpload_videoOver90s_trimRangeStillOver90s_rejectedAsTrimInvalid`, `VCI#confirmUpload_videoOver90s_trimEndBeyondSourceDuration_rejectedAsTrimInvalid` | ✅ |
+| MEDIA-VIDEO-007 | Trim sıxması uğursuz → `video_trim_failed`, fayl silinir | şəbəkə | BE | inteqrasiya | `VCI#confirmUpload_videoOver90s_trimCompressionFails_rejectedAsTrimFailed_uploadDeleted` | ✅ |
+| MEDIA-VIDEO-008 | > 600 s → `video_duration` (trim olsa da); < 5 s → rədd | mənfi | BE + E2E | inteqrasiya + e2e | `VCI#confirmUpload_videoBeyondRawCeiling_rejectedAsDuration_evenWithTrimProvided`, `E2ET#a 4 s video uploaded directly is refused by confirm` | ✅ |
+| MEDIA-VIDEO-009 | ≤ 90 s video-ya trim göndərilsə nəzərə alınmır | kənar | BE | inteqrasiya | `VCI#confirmUpload_videoWithinRange_trimParamsIgnored_fullVideoKept` | ✅ |
+| MEDIA-VIDEO-010 | ffmpeg: 1280×720-ə endirir (eni/hündürlüyü), böyütmür, kiçildir, xətada `false`, trim bir keçiddə | müsbət | BE | unit | `VC#compress_*` (7 test) | ✅ |
+| MEDIA-VIDEO-011 | Müddət `mvhd`-dən; `moov` yox → xəta; MP4/QuickTime brendləri, HEIC/M4A rədd | kənar | BE | unit | `VP#readsDurationFromMvhd`, `VP#rejectsMissingMoov`, `MB#acceptsMp4AndQuickTimeBrands`, `MB#rejectsHeicAndM4aAsVideo` | ✅ |
+| MEDIA-VIDEO-012 | Web: ≤ 90 s video da modal açır; dəyişmədən təsdiq → trim yoxdur; > 90 s → `[0,90]` göndərilir; imtina → heç nə; sərt rədd → modal yox | UI-vəziyyət | WEB | komponent | `S3T#a video already within the limit still opens the trim modal …`, `S3T#confirming without touching the handles …`, `S3T#over the limit: …`, `S3T#cancelling the trim modal …`, `S3T#a hard rejection …` | 🧪 |
+| MEDIA-VIDEO-013 | Modal: seçim [min,max] içində, sürüşdürmə qaydaları, emal/yenidən cəhd vəziyyəti, döngü | UI-vəziyyət | WEB | komponent | `VTM#*` (14 test) | ✅ |
+| MEDIA-VIDEO-014 | Real brauzer: mp4/mov/səssiz → modal → yüklənir → tam müddət oynayır | müsbət | E2E | e2e | `E2EL#${name}: trim modal → upload → served video plays …` | ✅ |
+| MEDIA-VIDEO-015 | Önizləmə lightbox-u trim aralığında oynayır | UI-vəziyyət | WEB | komponent | `MPL#*` (6 test) | ✅ |
+| MEDIA-VIDEO-016 | 200 MB video ilə real stenddə vaxt/yaddaş | limit | E2E | e2e | — | ❌ |
+
+## Elana qoşma, təhvil, silmə, su nişanı
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-ATTACH-001 | Qonaq URL-ləri dərcdə dəyişmədən qoşulur; ilk şəkil `is_primary`; sıra saxlanır | müsbət | BE | inteqrasiya | `HTTP#guestPhotos_handedOverAtPublish_keepTheirDraftKey_andSurviveTheOrphanSweep`, `DRU#draftOriginUrl_acceptedByAssertOwnedStorageUrl_sameGateCarCreationUses` | ✅ |
+| MEDIA-ATTACH-002 | Kənar host → `url_invalid`; bizim host, səhv forma (`catalog/…`) → `path_invalid` | təhlükəsizlik | BE | inteqrasiya + unit | `HTTP#attach_urlOfAnotherHostOrShape_isRefused`, `AWS#assertOwnedStorageUrl_acceptsOurThreeKeyShapes_refusesEverythingElse` | 🧪 |
+| MEDIA-ATTACH-003 | `imageDimensions` verilibsə probe yoxdur; dəyişməyən URL damğa izini saxlayır; yeni URL orijinal qalır | kənar | BE | unit | `CSM#attachMedia_usesProvidedDimensionsInsteadOfProbing`, `CSM#attachMedia_carriesSystemWatermarkProvenanceForUnchangedUrlOnly`, `CSM#attachMedia_keepsEveryFreshUrlOriginalForModeration` | ✅ |
+| MEDIA-ATTACH-004 | Elan silinir → onun faylları saxlancdan silinir | müsbət | BE | inteqrasiya | `HTTP#deletingAListing_purgesItsStoredFiles` | ✅ |
+| MEDIA-ATTACH-005 | Dərcdə su nişanı: hər şəkil bir dəfə, `system_watermarked=true`, ikinci çağırış heç nəyi dəyişmir | müsbət | BE | inteqrasiya | `HTTP#publicationWatermark_stampsEachPhotoOnce_marksProvenance_andIsIdempotent`, `VAL#watermark_downscalesListingPhotoAndReducesStoredBytes` | 🧪 |
+| MEDIA-ATTACH-006 | Su nişanı uğursuz (fayl yoxdur) → dərc bloklanır | şəbəkə | BE | inteqrasiya + unit | `HTTP#publicationWatermark_missingFile_blocksPublication`, `LMP#aiApprove_trustedSeller_watermarkFailureBlocksPublication` | ✅ |
+| MEDIA-ATTACH-007 | Real brauzer: yarat → moderasiya → ictimai səhifədə bütün şəkillər + oynayan video; rədd → gizli | müsbət | E2E | e2e | `E2EL#approved: …`, `E2EL#rejected: …` | ✅ |
+| MEDIA-ATTACH-008 | Redaktədə çıxarılan şəklin faylı (sətir silinir, fayl təmizləmə işinə qalır) | kənar | BE | inteqrasiya | — | ❌ |
+| MEDIA-ATTACH-009 | Köhnə multipart: BUYER 403, anonim 401 | səhv rol | BE | inteqrasiya | `HTTP#legacyMultipart_buyer403_anonymous401` | ✅ |
+| MEDIA-ATTACH-010 | Köhnə delete: sahib silir, yad 403, yox 404 | başqasının resursu | BE | unit | `AWS#legacyDeleteMedia_owner_deletes_stranger403_unknown404` | 🧪 |
+| MEDIA-ATTACH-011 | Köhnə delete ADMIN rolu ilə (endpoint icazə verir, servis rədd edir) | səhv rol | BE | — | — (MEDIA-ADMIN-002, FLOW §9; istifadə edən klient tapılmadı) | ❌ |
+
+## Təhlükəsizlik (audit halları — hamısı koddan və testlə təsdiqləndi)
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-SEC-001 | Dərc olunmuş qonaq şəkli; yad şəxs URL-dəki draftId ilə `confirm(mediaType=VIDEO)` → şəkil **qalmalıdır** (indi silinir, ictimai URL 404) | təhlükəsizlik | BE + E2E | inteqrasiya + e2e | `HTTP#guestPhotoOnALiveListing_strangerConfirmAsVideo_mustNotDeleteIt_BUG` (@Disabled; açanda fayl silinir), `E2EG#MEDIA-SEC-001: …` (`test.fail`; 200 → 404) | 🐞 |
+| MEDIA-SEC-002 | Dərc olunmuş qonaq şəkli; yad şəxs draftId + `uploadKey`=fayl ID ilə presign + PUT → bayt **dəyişməməlidir** (indi dəyişir) | təhlükəsizlik | BE + E2E | inteqrasiya + e2e | `HTTP#guestPhotoOnALiveListing_strangerPresignWithItsKey_mustNotOverwriteIt_BUG`, `E2EG#MEDIA-SEC-002: …` | 🐞 |
+| MEDIA-SEC-003 | Sahib eyni `uploadKey` ilə moderasiyadan keçmiş, damğalı canlı şəkli əvəzləyə **bilməməlidir** (indi bilir; `system_watermarked` true qalır) | təhlükəsizlik | BE | inteqrasiya | `HTTP#ownerReusesUploadKey_mustNotReplaceAModeratedWatermarkedPhoto_BUG` | 🐞 |
+| MEDIA-SEC-004 | A istifadəçisi B-nin URL-lərini qoşa **bilməməlidir**; A elanı silir → B-nin faylları **qalmalıdır** (indi 200 + silinir) | başqasının resursu | BE + E2E | inteqrasiya + e2e | `HTTP#attachingSomeoneElsesUploads_mustBeRefused_soDeletingTheListingCannotDeleteThem_BUG`, `E2EG#MEDIA-SEC-004: …` | 🐞 |
+| MEDIA-SEC-005 | Presign + PUT olunub, confirm olunmayıb (600 px) URL qoşula **bilməməlidir** (indi qəbul) | təhlükəsizlik | BE | inteqrasiya | `HTTP#attachingANeverConfirmedUpload_mustBeRefused_BUG` | 🐞 |
+| MEDIA-SEC-006 | Biznes müraciətində kənar `logoUrl` və başqasının sənəd URL-i → 400 olmalıdır (indi 200) | təhlükəsizlik | BE | inteqrasiya | `HTTP#businessApplication_foreignLogoAndDocuments_mustBeRefused_BUG` | 🐞 |
+| MEDIA-SEC-007 | Salon qaralamasında kənar `logoUrl` → 400 olmalıdır (indi 200) | təhlükəsizlik | BE | inteqrasiya | `HTTP#salonDraft_foreignLogo_mustBeRefused_BUG` | 🐞 |
+| MEDIA-SEC-008 | `toReadableUrl` ixtiyari açar (`uploads/42/documents/secret.pdf`, `backups/db.sql`) üçün imzalı GET verməməlidir | təhlükəsizlik | BE | unit | `AWS#readableUrl_mustNotSignArbitraryKeys_BUG` | 🐞 |
+| MEDIA-SEC-009 | `https://evil-<bucket>.s3…/uploads/5/photos/a.jpg` bizim saxlanc sayılmamalıdır | təhlükəsizlik | BE | unit | `AWS#lookAlikeBucketUrl_mustBeRefused_BUG` | 🐞 |
+| MEDIA-SEC-010 | Sənəd üçün imzalı GET: 30 dəq, yalnız S3 rejimində; lokal URL dəyişmir | müsbət | BE | unit | `AWS#readableUrl_signsAPresignFlowDocument_30Minutes_andLeavesOtherUrlsAlone` | ✅ |
+| MEDIA-SEC-011 | Mobil endpoint-lər: Bearer-siz 401, cookie qəbul edilmir, CSRF lazım deyil | təhlükəsizlik | BE | inteqrasiya | `HTTP#mobile_bearerOnly_noCsrf_noDraftPath_discardScoped`, `MMCT#*` | ✅ |
+| MEDIA-SEC-012 | Mobil `discard`: başqasının URL-i → 403; öz URL-i → 204 + fayl silinir | başqasının resursu | BE | inteqrasiya | `HTTP#mobile_bearerOnly_…`, `VAL#discard_ownedPendingUpload_deletesStoredObject`, `VAL#discard_anotherUsersUpload_isForbidden` | ✅ |
+
+## URL-dən idxal
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-IMPORT-001 | Anonim → 401 | auth yoxdur | BE | inteqrasiya | `HTTP#importUrl_anonymous401_ssrfHostsRefused` | ✅ |
+| MEDIA-IMPORT-002 | 127.0.0.1, 169.254.169.254, 10.x, localhost, metadata.google.internal → `url_forbidden_host` | təhlükəsizlik | BE | inteqrasiya | `HTTP#importUrl_anonymous401_ssrfHostsRefused` | 🧪 |
+| MEDIA-IMPORT-003 | ftp://, file://, URL olmayan → `url_invalid` | mənfi | BE | inteqrasiya | `HTTP#importUrl_anonymous401_ssrfHostsRefused` | ✅ |
+| MEDIA-IMPORT-004 | Real kənar şəkil idxalı (turbo.az) | müsbət | BE | inteqrasiya | `CIVT#realTurboImport` — şərtlə **skip** olunur (şəbəkə/fixture), bu sessiyada işləməyib | ❌ |
+| MEDIA-IMPORT-005 | Yönləndirmə daxili hosta, 10 MB+ gövdə, 25 s timeout | təhlükəsizlik | BE | inteqrasiya | — (yerli HTTP server lazımdır) | ❌ |
+
+## Sahibsiz faylların təmizlənməsi
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-ORPHAN-001 | Söndürülü → heç nəyə toxunmur; dry-run → tapır, silmir | müsbət | BE | inteqrasiya | `ORPH#disabled_touchesNothing_evenForOldUnreferencedFiles`, `ORPH#enabledDryRun_findsButNeverDeletes_oldUnreferencedFile` | ✅ |
+| MEDIA-ORPHAN-002 | Köhnə, istinadsız → silinir; təzə → qalır; istinadlı → qalır; `cars/…` heç vaxt | müsbət | BE | inteqrasiya | `ORPH#enabledLive_*` (5 test) | 🧪 |
+| MEDIA-ORPHAN-003 | Qonaq draft faylı: dərc olunub → qalır; atılıb → silinir | müsbət | BE | inteqrasiya | `HTTP#guestPhotos_handedOverAtPublish_keepTheirDraftKey_andSurviveTheOrphanSweep` | 🧪 |
+| MEDIA-ORPHAN-004 | İstinad yoxlaması bütün cədvəllərdə (car_media, dealers, business_applications, verification, brand authorization; jsonb və mətn) | müsbət | BE | inteqrasiya | `REF#*` (15 test) | ✅ |
+| MEDIA-ORPHAN-005 | S3 rejimində siyahı/sil (paginator) | şəbəkə | BE | inteqrasiya | — (S3 mock yoxdur) | ❌ |
+
+## Qaydalar (dəyişməz — yalnız test olunur)
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-RULE-001 | Web `LISTING_MEDIA` = backend `ListingMediaLimits` (3–25, 1 video, 10/200 MB, 640…10 000, 5…90/600, tiplər) | uyğunluq | WEB | unit | `LMR#3–25 photos, 1 video, …` | ✅ |
+| MEDIA-RULE-002 | Klient şəkil: jpeg/png/webp, düz 640 px qəbul; boş; 10 MB qəbul, +1 rədd (decode-dan əvvəl) | kənar | WEB | unit | `LMR#accepts jpeg, png and webp at exactly 640 px …`, `LMR#empty file → empty; 10 MB is ok, …` | 🧪 |
+| MEDIA-RULE-003 | Klient: MIME səhv, baytlar səhv, MIME↔bayt uyğunsuz → type; MIME yoxdursa baytlar qərar verir | mənfi | WEB | unit | `LMR#wrong declared type, wrong bytes, …` | 🧪 |
+| MEDIA-RULE-004 | Klient: 639 qısa və ya 10 001 uzun kənar → dimensions; 10 000×640 qəbul | kənar | WEB | unit | `LMR#short edge 639 or long edge 10001 → dimensions` | 🧪 |
+| MEDIA-RULE-005 | Klient keyfiyyət: blur/framed/screenshot; decode xətası → type | mənfi | WEB | unit | `LMR#quality heuristic %s → that error`, `LMR#a decoder failure is reported as type, …` | ✅ |
+| MEDIA-RULE-006 | 40 MP yalnız serverdə (klientdə 8000×6000 keçir) | uyğunluq | WEB | unit | `LMR#known parity gap: …` | ⚠️ boşluq qeyd olunub, qərar lazımdır (MEDIA-PARITY-003) |
+| MEDIA-RULE-007 | Magic bytes (klient = `MediaMagicBytes`): jpeg/png/webp; gif/svg/pdf/mətn yox; mp4 brendləri, qt, HEIC/M4A (major və uyğun brend) rədd | təhlükəsizlik | WEB + BE | unit | `LMR#jpeg, png, webp are recognised; …`, `LMR#mp4 brands → video/mp4, …`, `MB#*` | 🧪 |
+| MEDIA-RULE-008 | Klient video: mp4/mov; boş; 200 MB+1; webm, HEIC baytları, mətn → type | mənfi | WEB | unit | `LMR#mp4 and mov with matching bytes pass; …`, `LMR#webm/avi declared, …` | ✅ |
+| MEDIA-RULE-009 | Video müddət təsnifatı: 5 / 90 / 90+ / 600 / 600+ | kənar | WEB | unit | `VMFT#classifyVideoDuration *` (8 test) | ✅ |
+| MEDIA-RULE-010 | Hər xəta öz `listing.media.*` mətninə | i18n | WEB | unit | `LMR#every image/video error maps to …` | ✅ |
+| MEDIA-RULE-011 | Örtük (klient və server): ≥ 1010×323, ≤ 10 000, ≤ 40 MP, 10 MB, saxta/kəsilmiş fayl | mənfi | WEB + BE | unit + inteqrasiya | `VCF#*`, `CIVT#*`, `CUH#putAndConfirmEnforceBackendRulesWithoutFrontend`, `VAL#confirm_coverPhoto_*` | ✅ |
+| MEDIA-RULE-012 | Logo qısa kənar ≥ 120, keyfiyyət yoxlaması yox; LOGO/COVER presign qəbul | müsbət | BE | inteqrasiya | `VAL#presign_logoAndCoverMediaTypes_accepted` | ⚠️ logo confirm ölçü həddinin öz testi yoxdur |
+| MEDIA-RULE-013 | Real brauzer: JPG/PNG/WebP/640 qəbul; 600×450 və 45 MP rədd; 12 MB brauzerdə kiçildilib qəbul; .jpg adlı mətn və PDF rədd; dublikat rədd | müsbət | E2E | e2e | `E2EL#JPG, PNG, WebP and an exactly-640px photo …`, `E2EL#rejects ${name} …`, `E2EL#a 12 MB photo is re-encoded …`, `E2EL#a text file named .jpg and a PDF …`, `E2EL#the same photo twice …` | ✅ |
+
+## Web — yükləmə klienti (`useMediaUpload`)
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-WEB-001 | Daxil olmuş: presign gövdəsində draftId yoxdur; S3 PUT yalnız `Content-Type`, cookie/CSRF yox; confirm; ölçülər keşə | müsbət | WEB | unit | `UMUT#signed-in: presign body has no draftId; …` | 🧪 |
+| MEDIA-WEB-002 | Qonaq: eyni draftId presign və confirm-də | uyğunluq | WEB | unit | `UMUT#guest: the same draftId goes into presign AND confirm` | 🧪 |
+| MEDIA-WEB-003 | Lokal saxlanc: PUT cookie + `X-XSRF-TOKEN` | müsbət | WEB | unit | `UMUT#local storage (no AWS): …` | ✅ |
+| MEDIA-WEB-004 | Video trim → confirm-də trim sahələri; trimsiz → yox | müsbət | WEB | unit | `UMUT#video with a trim range: …` | ✅ |
+| MEDIA-WEB-005 | COVER brauzerdə yoxlanır, rədd → heç bir sorğu | mənfi | WEB | unit | `UMUT#COVER is validated in the browser before any request; …` | ✅ |
+| MEDIA-WEB-006 | PUT 5xx/şəbəkə → 2 təkrar; davamlı → `MediaPutError(network)`, confirm yox | şəbəkə | WEB | unit | `UMUT#PUT 5xx and network failures are retried twice …`, `UMUT#PUT keeps failing → MediaPutError …` | 🧪 |
+| MEDIA-WEB-007 | `createMediaDraft`, `importMediaFromUrl` sorğu formaları | müsbət | WEB | unit | `UMUT#createMediaDraft posts /media/draft …` | ✅ |
+| MEDIA-WEB-008 | Xəta səbəbi: şəbəkə vs saxlanc; backend kodu ölçü ilə ("600×450") | UI-vəziyyət | WEB | unit | `UMUT#dropped connection vs storage refusal are told apart`, `UMUT#a backend media code becomes its own text, …` | ✅ |
+| MEDIA-WEB-009 | Mətni olan kodlar fallback-a düşmür | i18n | WEB | unit | `UMUT#%s has a specific message (not the fallback)` | ✅ |
+| MEDIA-WEB-012 | PUT 4xx təkrarlanmamalıdır (indi 3 dəfə) | şəbəkə | WEB | unit | `UMUT#PUT 4xx (expired/invalid signature) is not retried — BUG MEDIA-WEB-012` (`it.fails`) | 🐞 |
+
+## Web — media addımı ekranı (`Step3Media`)
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-WEB-013 | İlk vəziyyət: 3 bucaq slotu, 0/3, min-şəkil xəbərdarlığı, "Şəkil əlavə et", xəta yox | UI-vəziyyət | WEB | komponent | `S3S#first render: …` | ✅ |
+| MEDIA-WEB-014 | Yüklənir: blob dərhal, "Yüklənir…", sonra real URL, blob sərbəst | UI-vəziyyət | WEB | komponent | `S3S#in flight: …` | ✅ |
+| MEDIA-WEB-015 | 3 şəkil: 3/3, xəbərdarlıq yox, bir "Əsas şəkil" | UI-vəziyyət | WEB | komponent | `S3S#three photos: …` | ✅ |
+| MEDIA-WEB-016 | Klient rəddi: real səbəb, plitə silinir, yükləmə yox | UI-vəziyyət | WEB | komponent | `S3S#a photo the rules refuse: …` | ✅ |
+| MEDIA-WEB-017 | Dublikat → mətn, yükləmə yox | mənfi | WEB | komponent | `S3S#the same photo twice: …` | 🧪 |
+| MEDIA-WEB-018 | Cəmi > 25 → mətn, heç nə əlavə olunmur | limit | WEB | komponent | `S3S#more than 25 in total: …` | 🧪 |
+| MEDIA-WEB-019 | Server rəddi → server səbəbi, plitə gedir; partiyada bir xəta qalanları dayandırmır | şəbəkə | WEB | komponent | `S3S#server refuses (e.g. 400 media.image_blurry): …`, `S3S#one failure in a batch does not stop the rest` | 🧪 |
+| MEDIA-WEB-021 | Sil və "Əsas şəkil et" formadakı sıranı dəyişir | müsbət | WEB | komponent + e2e | `S3S#remove and set-primary change the form order …`, `E2EG#… several + primary …` | ✅ |
+| MEDIA-WEB-022 | Qonaq/daxil olmuş eyni çağırış, yalnız draftId fərqli | uyğunluq | WEB | komponent | `S3S#auth state %s: …`, `S3T#an image upload threads the same draftId …` | 🧪 |
+| MEDIA-WEB-023 | Draft mint uğursuz → partiyanın plitələri silinir, xəta | şəbəkə | WEB | komponent | `S3T#handleUploadImages clears every blob tile …`, `S3T#a rejected draftId mint on confirm throws …` | ✅ |
+| MEDIA-WEB-024 | en dili | i18n | WEB | komponent | `S3S#en: the step speaks English` | ✅ |
+| MEDIA-WEB-025 | ru dili ekranda | i18n | WEB | komponent | — (açar pariteti MEDIA-I18N-001 ilə) | ⚠️ yalnız açar səviyyəsində |
+| MEDIA-WEB-026 | a11y: plitə düymələrinin adı var | a11y | WEB | komponent | `S3S#a11y: every tile action has an accessible name` | ✅ |
+| MEDIA-WEB-027 | a11y: klaviatura ilə sıra dəyişmə (dnd-kit `KeyboardSensor` yoxdur) | a11y | WEB | komponent | — (funksiya yoxdur; FLOW §9) | ❌ |
+| MEDIA-WEB-028 | Yüklənmə zamanı ikinci seçim / təkrar klik | təkrar klik | WEB | komponent | — | ❌ |
+| MEDIA-WEB-030 | Adi 16:9 telefon şəkli (1920×1080, 4000×2250) qəbul olunmalıdır (indi brauzer 1024×576-ya kiçildib "çox kiçik" deyir) | mənfi | E2E | e2e | `E2EG#MEDIA-WEB-030: …` (`test.fail`), əl ilə 4000×2250 da yoxlandı | 🐞 |
+| MEDIA-X-001 | Qonaq qiyməti yazandan sonra yaradılış formasında **qalmalıdır** (indi `price-assessment` 401 → refresh 401 → `/login`) — sahibi listing-agent | uyğunluq | E2E | e2e | `E2EG#MEDIA-X-001: …` (`test.fail`); mövcud `E2EC#guest fills the whole form …` də bu səbəbdən düşür | 🐞 |
+
+## Web — logo/örtük (`FileUpload`)
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-FU-001 | Dərhal rejim: seçim yüklənir, URL commit olunur | müsbət | WEB | komponent | `FUT#immediate mode: …` | ✅ |
+| MEDIA-FU-002 | `deferUpload`: seçim yalnız önizləmə; `flush()` yükləyir və URL qaytarır | müsbət | WEB | komponent | `FUT#deferUpload: a pick only previews; …` | 🧪 |
+| MEDIA-FU-003 | `validateFile` rəddi və yükləmə xətası real mətnlə | UI-vəziyyət | WEB | komponent | `FUT#validateFile rejection …`, `FUT#an upload failure surfaces the thrown reason, …` | ✅ |
+| MEDIA-FU-004 | http olmayan link lokalda rədd | təhlükəsizlik | WEB | komponent | `FUT#a pasted non-http link is refused locally …` | 🧪 |
+| MEDIA-FU-005 | Link: brauzer fetch → yükləmə; CORS xətası → `import-url` | müsbət | WEB | komponent | `FUT#a pasted link: …`, `FUT#CORS failure on a pasted link → server-side import-url` | ✅ |
+| MEDIA-FU-006 | maxFiles dolanda əlavə zonası gizlənir | limit | WEB | komponent | `FUT#maxFiles reached: …` | ⚠️ `maxReached` mətni yoxlanmır |
+| MEDIA-WEB-020 | Qonaq `/avtosalonlar/qosul`-da logo linki yapışdırır → səhifədə **qalmalıdır** (indi `import-url` 401 → `/login`, forma itir) | UI-vəziyyət | WEB + E2E | komponent + e2e | `FUT#deferUpload: a pasted link is also deferred until flush() — BUG MEDIA-WEB-020` (`it.fails`), `E2EG#MEDIA-WEB-020: …` (`test.fail`) | 🐞 |
+| MEDIA-FU-007 | Link sahəsinin label-i (yalnız placeholder) | a11y | WEB | komponent | — | ❌ |
+| MEDIA-FU-008 | Biznes müraciəti tam axını (fayl seç → OTP → flush → submit) | müsbət | E2E | e2e | — (mövcud `business-*` spec-lər dealer-agent-indir; media addımı ayrıca yoxlanmayıb) | ❌ |
+
+## Admin
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-ADMIN-003 | presign (CSRF, cookie) → S3 PUT (cookie/CSRF yox) → confirm | müsbət | ADMIN | unit | `ADM#presign (CSRF, cookies) → S3 PUT …` | 🧪 |
+| MEDIA-ADMIN-004 | Lokal PUT cookie + CSRF; uğursuz PUT-dan sonra confirm yox | müsbət | ADMIN | unit | `ADM#local storage: …`, `ADM#a failing step stops the chain …` | ✅ |
+| MEDIA-ADMIN-005 | `import-url` sorğusu | müsbət | ADMIN | unit | `ADM#importMediaFromUrl posts url + mediaType …` | ✅ |
+| MEDIA-ADMIN-001 | Rədd olunan confirm-də server kodu xətada qalmalıdır (indi "confirm failed") | UI-vəziyyət | ADMIN | unit | `ADM#a refused confirm keeps the server reason … — BUG MEDIA-ADMIN-001` (`it.fails`) | 🐞 |
+| MEDIA-ADMIN-006 | Admin `CarFormModal`/`DealerFormModal` media UI (1280) | vizual | ADMIN | vizual | — | ❌ |
+
+## Mobil
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-MOB-001 | Foto: presign gövdəsi (`uploadKey`=sha256), PUT bayt+başlıqlar, confirm gövdəsi, ölçülər | müsbət | MOB | inteqrasiya (real Dio) | `AMF#photo: presign body, PUT bytes + headers, …` | 🧪 |
+| MEDIA-MOB-002 | Video: `VIDEO`, trim sahəsi heç vaxt | uyğunluq | MOB | inteqrasiya | `AMF#video: mediaType VIDEO, …` | 🧪 |
+| MEDIA-MOB-003 | Eyni fayl təkrarı → eyni `uploadKey`; açar 64 hex | kənar | MOB | unit + inteqrasiya | `AMF#a retry of the same picked file …`, `AMU#upload retry key is stable, opaque, and API-valid` | 🧪 |
+| MEDIA-MOB-004 | Confirm rədd → xəta kodu ilə çağırana; `discard` çağırılır | şəbəkə | MOB | inteqrasiya | `AMF#confirm refused (400 media.image_blurry): …` | 🧪 |
+| MEDIA-MOB-005 | PUT uğursuz → confirm yox, `discard`; `discard` də uğursuz olsa əsl xəta qalır | şəbəkə | MOB | inteqrasiya | `AMF#PUT fails (storage 403 / offline): …`, `AMF#discard failing too …` | ✅ |
+| MEDIA-MOB-006 | Natamam presign → FormatException, PUT yox | kənar | MOB | inteqrasiya | `AMF#an incomplete presign answer …` | ✅ |
+| MEDIA-MOB-007 | Ləğv → sorğu ləğv, confirm yox | təkrar klik | MOB | inteqrasiya | `AMF#cancelled before the PUT: …`, `LMCT#cancelled upload cannot transition to uploaded` | 🧪 |
+| MEDIA-MOB-008 | Klient limitləri (MIME, 10/200 MB), dublikat (eyni yol/məzmun), bərpa | mənfi | MOB | unit | `LMA#*`, `LMCT#rejects duplicate, invalid MIME, and oversized assets`, `LMCT#rejects a re-picked photo …`, `LMCT#restores confirmed uploads …` | ✅ |
+| MEDIA-MOB-009 | Daxil olmuş seçim dərhal yüklənir; qonaq 550 ms simulyasiya, `queued` | müsbət | MOB | unit | `LMCO#an authenticated author auto-uploads …`, `LMCO#a guest author (no session yet) …` | ✅ |
+| MEDIA-MOB-010 | Media bölməsi 320 px overflow-suz, bucaq siyahısı, ilk şəkil əsas | vizual | MOB | widget | `LMCO#media controls and queue render without overflow at 320px`, `LMCO#the required-angle checklist advances …`, `LMCO#only the first photo gets the primary-photo badge` | ✅ |
+| MEDIA-MOB-011 | Şəxsi qovluq: yalnız sahib/elan qovluğu, yaratma/redaktə ayrı | təhlükəsizlik | MOB | unit | `PFS#*` | ✅ |
+| MEDIA-MOB-012 | Rədd olunan yükləmə `failed` (qırmızı + ikon), göndərmə bloklanır | UI-vəziyyət | MOB | widget | `LMFR#a refused upload is marked failed …` | ✅ |
+| MEDIA-MOB-020 | Server səbəbi (bulanıq və s.) istifadəçiyə **göstərilməlidir** (indi itir) | UI-vəziyyət | MOB | widget | `LMFR#the server reason (media.image_blurry) is shown … — BUG MEDIA-MOB-020` (skip; `--run-skipped` uğursuz) | 🐞 |
+| MEDIA-MOB-021 | Qonaq OTP-dən sonra `uploadPending` → hamısı yüklənir → göndərmə | müsbət | MOB | widget | — (`listing_form_screen_test.dart` bu yolu yükləmə ilə birlikdə yoxlamır) | ❌ |
+| MEDIA-MOB-022 | Video > 90 s qalereyadan (trim yoxdur) | uyğunluq | MOB | — | — (paritet budağı birləşdirilməyib) | 🚫 bu budaqda funksiya yoxdur |
+| MEDIA-MOB-023 | Mobil qaranlıq tema / böyük şrift media bölməsində | vizual | MOB | widget | — | ❌ |
+| MEDIA-MOB-024 | Real cihazda kamera/qalereya seçimi | vizual | MOB | vizual | — (tap avtomatlaşdırması yoxdur) | ❌ |
+| MEDIA-MOB-030 | Biznes/salon logosu `LOGO` kimi presign → PUT → confirm, təsdiqlənmiş URL | müsbət | MOB | inteqrasiya | `LCU#business application: logo goes …`, `LCU#salon profile: logo goes …` | ✅ |
+| MEDIA-MOB-031 | Logo confirm rəddi → `Failure` | şəbəkə | MOB | inteqrasiya | `LCU#…: a refused confirm comes back as a Failure, …` (2) | ✅ |
+| MEDIA-PARITY-004 | Mobil örtük `COVER` qaydası ilə yüklənməlidir (indi `IMAGE`) | uyğunluq | MOB | inteqrasiya | `LCU#…: a cover is uploaded under the cover rules … — BUG MEDIA-PARITY-004` (skip ×2) | 🐞 |
+
+## i18n
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-I18N-001 | `listing.media.*`/`media.*` açarları az/en/ru-da eyni | i18n | WEB | unit | `MI18N#the same listing.media.* / media.* keys …` | ✅ |
+| MEDIA-I18N-002 | Boş mətn yox; en/ru-da tərcüməsiz az mətni yox; placeholder-lər saxlanır | i18n | WEB | unit | `MI18N#%s: no media text is blank`, `MI18N#%s: no media text left identical …`, `MI18N#%s: every placeholder …` | ✅ |
+| MEDIA-I18N-003 | 21 media xəta kodunun hər dildə mətni; `image_dimensions`-da {width,height,min,max} | i18n | WEB | unit | `MI18N#%s: every media error code with a message has it`, `MI18N#%s: image_dimensions text …` | ✅ |
+| MEDIA-I18N-004 | `video_trim_required/invalid/failed`, `draft_required`, `draft_rate_limit` mətni olmalıdır (indi generic) | i18n | WEB | unit | `MI18N#%s: trim and guest-draft codes have a message too — BUG MEDIA-I18N-004` (`it.fails` ×3), `UMUT#… — BUG MEDIA-I18N-004` (×5) | 🐞 |
+| MEDIA-I18N-005 | `document_too_large` real 3 MB limitini deməlidir (indi 10 MB) | i18n | WEB | unit | `MI18N#%s: document_too_large states the real 3 MB limit — BUG MEDIA-I18N-005` (×3) | 🐞 |
+| MEDIA-I18N-006 | Mobil ARB media açarları az/en/ru | i18n | MOB | unit | — | ❌ |
+
+## Vizual (real brauzer, stend, 1280 + 390)
+
+Ekran görüntüləri: `/private/tmp/claude-501/-Users-rahib-Desktop-generals-cars/f2dc5586-51a9-48b1-9a7b-b24034f91654/scratchpad/media-visual/` (`E2E_SHOT_DIR` ilə `E2EG`), qonaq olaraq.
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-VIS-001 | Boş: məlumat banneri (SMS kodu), 0/3 çipləri, 3 bucaq illüstrasiyası + "Şəkil əlavə et", video bloku, sarı xəbərdarlıq; 390-da 2 sütun | vizual | E2E | vizual (1280 + 390) | `E2EG` → `empty-*.png` | ✅ |
+| MEDIA-VIS-002 | Yüklənir: ilk slotda tutqun önizləmə + spinner + "Yüklənir…", video düyməsi solğun (deaktiv) | vizual | E2E | vizual (1280 + 390) | `E2EG` → `uploading-*.png` | ⚠️ bucaq siyahısı yükləmə bitmədən "1/3" göstərir |
+| MEDIA-VIS-003 | Xəta (600×450): qırmızı alert real mətnlə | vizual | E2E | vizual (1280 + 390) | `E2EG` → `error-too-small-*.png` | ⚠️ MEDIA-VIS-010 |
+| MEDIA-VIS-004 | Çox böyük (45 MP): eyni "çox kiçik və ya çox böyük" mətni (səbəb resize, MEDIA-WEB-030) | vizual | E2E | vizual (1280 + 390) | `E2EG` → `error-too-large-*.png` | ⚠️ mətn real səbəbi demir |
+| MEDIA-VIS-005 | Bir neçə şəkil: "Sıranı dəyişmək üçün…" ipucu, "Əsas şəkil" nişanı; 390-da ulduz/zibil ikonları həmişə görünür, 1280-də hover | vizual | E2E | vizual (1280 + 390) | `E2EG` → `several-photos-*.png`, `reordered-primary-*.png` | ✅ |
+| MEDIA-VIS-006 | Kəsmə modalı: başlıq, izah, önizləmə + play, "Seçilib: 10s / 90s maks.", filmstrip, İmtina / "Təsdiqlə və yüklə"; 390-da ekrana sığır | vizual | E2E | vizual (1280 + 390) | `E2EG` → `trim-modal-*.png` | ✅ |
+| MEDIA-VIS-007 | Qonaq qiymət yazdıqdan sonra `/login` ekranı (MEDIA-X-001) | vizual | E2E | vizual (1280) | `E2EG` → `guest-after-price-entered-1280.png` | 🐞 |
+| MEDIA-VIS-008 | 16:9 şəkil rəddi | vizual | E2E | vizual (1280) | `E2EG` → `wide-16x9-photo-1280.png` | 🐞 |
+| MEDIA-VIS-009 | Biznes müraciəti, qonaq link yapışdırandan sonra `/login` | vizual | E2E | vizual (1280) | `E2EG` → `business-guest-paste-url-1280.png` | 🐞 |
+| MEDIA-VIS-010 | Xəta alert-i şəkil slotlarına yaxın olmalıdır (indi ~445 px aşağıda, video blokundan sonra; 1280×900-də slotlara baxan istifadəçi görmür) | vizual | E2E | vizual | `E2EG` log: `1280: add-photo y=1164, alert y=1608`; `390: 1665 / 2149` | ⚠️ ölçülüb, qərar lazımdır |
+| MEDIA-VIS-011 | 390-da `scrollIntoView` başlığı yapışqan irəliləyiş paneli altında qalır (`scroll-margin` yoxdur) | vizual | E2E | vizual (390) | `E2EG` → `empty-390.png` | ⚠️ |
+
+## Mutasiya yoxlamaları (🧪)
+
+Hər biri: qoruyucu söndürüldü → göstərilən test(lər) uğursuz oldu → `git checkout` ilə bərpa, `git diff` təmiz.
+Skriptlər: `scratchpad/media_mutate.py` (BE), `media_mutate_web.py` (WEB/shared/ui); mobil və admin eyni üsulla.
+
+| Mutasiya | Söndürülən qoruyucu | Öldürən test |
+|---|---|---|
+| B01 | confirm: istifadəçi prefiksi | `HTTP#confirm_errors_…` |
+| B02 | confirm: draft prefiksi | `HTTP#confirm_guest_ownDraftOk_…` |
+| B03 | draft IP limiti | `HTTP#draft_perIpLimit_…`, `DRL` |
+| B04 | presign istifadəçi limiti | `HTTP#presign_perUserLimit_…` |
+| B05 | lokal PUT sahib prefiksi | `HTTP#localPut_ownership_…` |
+| B06 | lokal PUT magic bytes | `HTTP#localPut_ownership_…` |
+| B07 | min kənar 640 (müvəqqəti, dəyişməz qayda) | `HTTP#confirm_rejectedUpload_…`, `VAL#confirm_tooSmallImage_…` |
+| B08 | rədd olunan yükləmənin silinməsi | `HTTP#confirm_rejectedUpload_…` |
+| B09 | qoşmada açar forması | `HTTP#attach_urlOfAnotherHostOrShape_…`, `AWS` |
+| B10 | SSRF host/DNS | `HTTP#importUrl_…` |
+| B11 | presign şəkil ölçüsü (müvəqqəti) | `HTTP#presign_validation_…` |
+| B12 | təmizləmədə istinad yoxlaması | `HTTP#guestPhotos_…`, `ORPH` |
+| B13 | confirm-də normallaşdırma | `HTTP#confirm_signedIn_normalises…` |
+| B14 | köhnə delete sahiblik | `AWS#legacyDeleteMedia_…` |
+| B15 | confirm magic bytes | `VAL#confirm_realStoredImage_…` |
+| B16 | > 90 s trim tələbi (müvəqqəti) | `VCI` |
+| B17 | anonim presign draftId tələbi | `HTTP#presign_anonymousWithoutDraft_…`, `DRH` |
+| B18 | su nişanının təkrarlanmaması | `HTTP#publicationWatermark_stampsEachPhotoOnce_…` |
+| W01 | şəkil yükləməsinə draftId | `S3T`, `S3S#auth state %s` |
+| W02 | tam aralıqda trim göndərməmək | `S3T#confirming without touching …` |
+| W03 | dublikat yoxlaması | `S3S#the same photo twice` |
+| W04 | 25 şəkil ön yoxlaması | `S3S#more than 25 …` |
+| W05 | uğursuz yükləmədə plitənin silinməsi | `S3S#server refuses …`, `S3S#one failure …` |
+| W06 | confirm-də draftId | `UMUT#guest: …` |
+| W07 | S3 PUT cookie-siz | `UMUT#signed-in: …` |
+| W08 | PUT təkrarı | `UMUT#PUT 5xx …`, `UMUT#PUT keeps failing …` |
+| W09 | klient min kənar (müvəqqəti) | `LMR#short edge 639 …`, `LMR#accepts jpeg, png and webp …` |
+| W10 | MIME ↔ bayt uyğunluğu | `LMR#wrong declared type, …` |
+| W11 | HEIC brendlərinin rəddi | `LMR#mp4 brands → …` (ilk cəhddə **sağ qaldı** → `ftyp('heic','isom')` halı əlavə edildi → öldürüldü) |
+| W12 | klient 10 MB (müvəqqəti) | `LMR#empty file → empty; 10 MB …` |
+| W13 | `FileUpload` deferUpload | `FUT#deferUpload: a pick only previews …` |
+| W14 | `FileUpload` http olmayan link | `FUT#a pasted non-http link …` |
+| A01 | mobil `uploadKey` | `AMF` |
+| A02 | mobil xətada `discard` | `AMF` |
+| A03 | mobil IMAGE/VIDEO | `AMF` |
+| A04 | mobil ləğvin bağlanması | `AMF` |
+| X01 | admin CSRF başlığı | `ADM` |
+
+## Komandalar və nəticələr (2026-10-25)
+
+- BE (yeni): `mvn -q -f backend/pom.xml test -Dtest='MediaHttpIntegrationTest,MediaServiceAwsModeTest'` → 36 test, 0 uğursuz, 9 deaktiv (🐞).
+- BE (bütün media + əlaqəli): `mvn -q -f backend/pom.xml test -Dtest='com.cars.media.*Test,SecurityConfigIntegrationTest,CarServiceOrderListingIntegrationTest'` → 224 test, 0 uğursuz, 11 skip (9 🐞 `_BUG` + `CIVT#realCoverFixturesThroughUploadConfirmation`, `CIVT#realTurboImport` — şərtli skip).
+- BE 🐞: `… -Dtest='MediaHttpIntegrationTest#*_BUG,MediaServiceAwsModeTest#*_BUG' -Djunit.jupiter.conditions.deactivate='org.junit.*DisabledCondition'` → 9/9 uğursuz (gözlənilən; səbəblər: fayl silindi, bayt dəyişdi, 200 əvəzinə 400, imza verildi, istisna atılmadı).
+- WEB: `cd apps/public && npx vitest run src/modules/dashboard/components/create-listing src/shared/hooks/useMediaUpload.test.ts` → 15 fayl, 141 test keçir;
+  `cd packages/shared && npx vitest run src/media` → 3 fayl, 38; `cd packages/ui && npx vitest run src/components/listing-media src/components/file-upload` → 2 fayl, 15;
+  `cd apps/admin && npx vitest run src/shared/media` → 1 fayl, 5. Cəmi 14 `it.fails` (🐞) — keçməsi xətanın hələ olduğunu təsdiq edir.
+- MOB: `cd apps/mobile && flutter test test/features/listings test/features/business test/features/salon` → 323 keçdi, 3 skip (🐞); `--run-skipped` ilə 🐞 faylları uğursuz (gözlənilən). Qeyd: `pubspec.yaml`-da `assets/qa/` qovluğu bu worktree-də yoxdur (xəbərdarlıq, testlərə təsir etmir).
+- E2E (stend 13000/18080, bu budaqdan qaldırılıb): `E2E_PUBLIC_URL=http://localhost:13000 E2E_ADMIN_URL=http://localhost:13001 npx playwright test tests/public/media/ --project=public` → 30/30 (22 mövcud + 8 yeni; 6-sı `test.fail` 🐞). Mövcud `E2EC#guest fills the whole form …` isə MEDIA-X-001 üzündən **düşür** (bu budaqda dəyişdirilmədi). `E2E_EXPECT_BUGS=0` ilə 6 🐞 testi adi test kimi uğursuz oldu, hər biri real səbəblə.
+- Mutasiya: BE 18/18, WEB 14/14 (W11 testi gücləndirildikdən sonra), MOB 4/4, ADMIN 1/1 öldürüldü; hər mutasiyadan sonra `git diff` təmiz.
