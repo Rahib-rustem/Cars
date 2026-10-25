@@ -78,6 +78,12 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
 - **Əvvəl:** bağlantı kəsiləndə hər model ~1 dəq təkrar cəhddən sonra `error` yazılırdı və dövrə davam edirdi — uzun kəsintidə yüzlərlə model səhvən "xəta" olur, əvvəlki nəticələri silinir, 3 gün yenidən yoxlanmırdı.
 - **Sonra:** şəbəkə xətası model haqqında nəticə sayılmır — heç nə yazılmır (əvvəlki nəticə qalır), ardıcıl 3 belə xətada dövrə dayanır; 10 dəqiqədən bir yeni dövrə qaldığı yerdən davam edir. `error` statuslu modellər növbəti dövrədə dərhal yenidən yoxlanır.
 
+## Kəsilən model qaldığı yerdən davam edir (2026-10-25)
+- **Nə oldu:** 25 oktyabr 17:01 — DNS kəsintisi, 3 şəbəkə xətası → dövrə dayandı (düzgün). Amma yoxlanan Land Rover modelinin artıq alınmış **857 cavabı** atıldı: 17:11-də yeni dövrə həmin modeli sıfırdan başladı (~2 saat iş və 857 təkrar sorğu itdi).
+- **Əvvəl:** "qaldığı yerdən" yalnız **model** səviyyəsində idi — yarımçıq model həmişə başdan.
+- **İndi:** `verify-catalog-formdata-full.py` hər boş olmayan cavabı `scripts/catalog-verify/source-cache/<marka>-<model>.jsonl`-a yazır (`SourceReplayCache`); kəsilmədən sonra yeni dövrə həmin cavabları mənbəyə sorğu və gözləmə olmadan götürür, yalnız qalanını soruşur. Model yazılan kimi fayl silinir (növbəti yoxlama həmişə təzə). 24 saatdan köhnə cavab istifadə olunmur; boş cavab saxlanmır (boş addım qəsdən təkrar soruşulur). Nəticədə `sourceRequestsSent` / `sourceAnswersReplayed` sayları yazılır.
+- **Testlər:** `scripts/test_verify_catalog_formdata_full.py` `SourceReplayAfterInterruption` — 7 cavabdan sonra şəbəkə kəsilir → ikinci dövrə 7-ni yaddaşdan, qalanını mənbədən alır, nəticə kəsilməmiş yoxlama ilə eynidir; boş/köhnə/yarımçıq sətir halları; mutasiya ilə yoxlanıb (yaddaş söndürüləndə 3 test qırılır).
+
 ## Gizli blok (2026-10-23)
 - **Nə oldu:** UTC 10–12 arası mənbə 403 əvəzinə **boş səhifə (HTTP 200)** qaytardı. Qoruyucu yalnız 403/429/503-ə baxdığı üçün dayanmadı; ~670 model səhvən "unverified" yazıldı. Gün ərzində 5027 sorğu (gündəlik limit istifadəçi qərarı ilə götürülmüşdü).
 - **Əvvəl:** boş səhifə = "bu model üçün səhifə yoxdur". **İndi:** əvvəl datası olan modelin səhifəsi ardıcıl 5 dəfə boş gəlirsə — gizli blok: heç nə yazılmır, ortaq qoruyucu açılır (1 s / 12 s fasilə), dövrə dayanır. Səhv yazılmış 672 model `error` edildi → növbəti dövrədə yenidən yoxlanır.

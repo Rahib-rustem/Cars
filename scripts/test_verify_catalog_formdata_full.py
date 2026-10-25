@@ -396,3 +396,82 @@ class ListsCheck(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SourceReplayAfterInterruption(EveryYearCrawl):
+    """A model stopped mid-way (network drop, block, sleeping Mac) continues from the answers it
+    already got instead of asking the source everything again (2026-10-25: an 857-request model was
+    restarted from zero after a DNS failure)."""
+
+    def setUp(self):
+        super().setUp()
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self.tmp.name) / "1-2.jsonl"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+        super().tearDown()
+
+    def crawl_through(self, fetch):
+        posting.fetch_form_data = fetch
+        try:
+            return posting.crawl_model_every_year("1", "2", delay=0)
+        finally:
+            posting.fetch_form_data = self.fake_source
+
+    def test_a_stopped_model_continues_where_it_stopped_and_ends_the_same(self):
+        whole = self.crawl_through(self.fake_source)
+        total = len(self.calls)
+
+        # run 1: the network drops after 7 answers
+        self.calls = []
+        budget = [7]
+
+        def flaky(q, **kw):
+            if budget[0] == 0:
+                raise OSError("nodename nor servname provided")
+            budget[0] -= 1
+            return self.fake_source(q, **kw)
+
+        counts1 = {"sent": 0, "replayed": 0}
+        with self.assertRaises(OSError):
+            self.crawl_through(vff.replaying(flaky, vff.SourceReplayCache(self.path), counts1))
+        self.assertEqual(counts1["sent"], 7)
+
+        # run 2 (a new process): those 7 come from the file, only the rest goes to the source
+        self.calls = []
+        counts2 = {"sent": 0, "replayed": 0}
+        resumed = self.crawl_through(vff.replaying(self.fake_source, vff.SourceReplayCache(self.path), counts2))
+        self.assertEqual(counts2["replayed"], 7)
+        self.assertEqual(counts2["sent"], total - 7)
+        self.assertEqual(len(self.calls), total - 7)
+        self.assertEqual(resumed, whole)
+
+    def test_empty_answers_are_not_kept_so_the_retry_reaches_the_source(self):
+        cache = vff.SourceReplayCache(self.path)
+        cache.put({"a": 1}, {}, {"gear_id": []})
+        cache.put({"a": 2}, {}, {"gear_id": [{"id": 2}]})
+        reloaded = vff.SourceReplayCache(self.path)
+        self.assertIsNone(reloaded.get({"a": 1}, {}))
+        self.assertEqual(reloaded.get({"a": 2}, {}), {"gear_id": [{"id": 2}]})
+
+    def test_old_answers_are_never_replayed(self):
+        import json
+        self.path.write_text(json.dumps({"key": vff.SourceReplayCache.key({"a": 1}, {}),
+                                         "at": "2020-01-01T00:00:00+00:00", "body": {"gear_id": [{"id": 2}]}}) + "\n")
+        self.assertIsNone(vff.SourceReplayCache(self.path).get({"a": 1}, {}))
+
+    def test_a_line_cut_by_a_crash_is_skipped(self):
+        cache = vff.SourceReplayCache(self.path)
+        cache.put({"a": 2}, {}, {"gear_id": [{"id": 2}]})
+        with self.path.open("a") as f:
+            f.write('{"key": "x", "at": "2026-')
+        self.assertEqual(vff.SourceReplayCache(self.path).get({"a": 2}, {}), {"gear_id": [{"id": 2}]})
+
+    def test_discard_after_recording_means_the_next_check_asks_afresh(self):
+        cache = vff.SourceReplayCache(self.path)
+        cache.put({"a": 2}, {}, {"gear_id": [{"id": 2}]})
+        cache.discard()
+        self.assertFalse(self.path.exists())
+        self.assertIsNone(vff.SourceReplayCache(self.path).get({"a": 2}, {}))
