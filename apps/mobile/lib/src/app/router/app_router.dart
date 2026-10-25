@@ -15,6 +15,7 @@ import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiry_deta
 import 'package:avtoline_mobile/src/features/profile/presentation/profile_screen.dart';
 import 'package:avtoline_mobile/src/features/profile/presentation/personal_profile_screen.dart';
 import 'package:avtoline_mobile/src/features/settings/presentation/settings_screen.dart';
+import 'package:avtoline_mobile/src/features/help/presentation/help_screen.dart';
 import 'package:avtoline_mobile/src/features/legal/presentation/legal_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_screen.dart';
@@ -270,6 +271,15 @@ class LegalRoute extends GoRouteData with $LegalRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const LegalScreen();
+}
+
+@TypedGoRoute<HelpRoute>(path: '/help')
+class HelpRoute extends GoRouteData with $HelpRoute {
+  const HelpRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const HelpScreen();
 }
 
 @TypedGoRoute<NotificationsRoute>(path: '/notifications')

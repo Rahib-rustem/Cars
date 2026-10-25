@@ -16,6 +16,7 @@ List<RouteBase> get $appRoutes => [
   $personalProfileRoute,
   $settingsRoute,
   $legalRoute,
+  $helpRoute,
   $notificationsRoute,
   $favoritesRoute,
   $managedListingsRoute,
@@ -436,6 +437,32 @@ mixin $LegalRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/legal');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $helpRoute => GoRouteData.$route(
+  path: '/help',
+  hasOverriddenOnExit: false,
+  factory: $HelpRoute._fromState,
+);
+
+mixin $HelpRoute on GoRouteData {
+  static HelpRoute _fromState(GoRouterState state) => const HelpRoute();
+
+  @override
+  String get location => GoRouteData.$location('/help');
 
   @override
   void go(BuildContext context) => context.go(location);

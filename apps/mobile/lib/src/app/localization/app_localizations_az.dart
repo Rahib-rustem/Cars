@@ -1328,6 +1328,52 @@ class AppLocalizationsAz extends AppLocalizations {
   String get legalCookies => 'Kuki siyasəti';
 
   @override
+  String get legalLaw => 'Faydalı qanunlar';
+
+  @override
+  String get helpTitle => 'Kömək';
+
+  @override
+  String get helpGroupHelp => 'Kömək';
+
+  @override
+  String get helpGroupCompany => 'Şirkət';
+
+  @override
+  String get helpGroupShowroom => 'Avtosalon';
+
+  @override
+  String get helpAbout => 'Haqqımızda';
+
+  @override
+  String get helpContact => 'Əlaqə';
+
+  @override
+  String get helpBlog => 'Bloq';
+
+  @override
+  String get helpResources => 'Xarici resurslar';
+
+  @override
+  String get helpFaq => 'Tez-tez verilən suallar';
+
+  @override
+  String get helpSafety => 'Alıcı təhlükəsizliyi';
+
+  @override
+  String get helpPostingRules => 'Qaydalar';
+
+  @override
+  String get helpCustomsCalculator => 'Gömrük kalkulyatoru';
+
+  @override
+  String get helpDealersHelp => 'Avtosalonlar üçün';
+
+  @override
+  String get helpCanonicalNotice =>
+      'Bu səhifələr Avtoline saytında yayımlanır və həmişə ən son versiyası brauzerdə açılır.';
+
+  @override
   String get legalOpenError => 'Sənədi brauzerdə açmaq mümkün olmadı.';
 
   @override

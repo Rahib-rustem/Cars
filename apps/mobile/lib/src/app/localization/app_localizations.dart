@@ -2572,6 +2572,96 @@ abstract class AppLocalizations {
   /// **'Kuki siyasəti'**
   String get legalCookies;
 
+  /// No description provided for @legalLaw.
+  ///
+  /// In az, this message translates to:
+  /// **'Faydalı qanunlar'**
+  String get legalLaw;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Kömək'**
+  String get helpTitle;
+
+  /// No description provided for @helpGroupHelp.
+  ///
+  /// In az, this message translates to:
+  /// **'Kömək'**
+  String get helpGroupHelp;
+
+  /// No description provided for @helpGroupCompany.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət'**
+  String get helpGroupCompany;
+
+  /// No description provided for @helpGroupShowroom.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalon'**
+  String get helpGroupShowroom;
+
+  /// No description provided for @helpAbout.
+  ///
+  /// In az, this message translates to:
+  /// **'Haqqımızda'**
+  String get helpAbout;
+
+  /// No description provided for @helpContact.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqə'**
+  String get helpContact;
+
+  /// No description provided for @helpBlog.
+  ///
+  /// In az, this message translates to:
+  /// **'Bloq'**
+  String get helpBlog;
+
+  /// No description provided for @helpResources.
+  ///
+  /// In az, this message translates to:
+  /// **'Xarici resurslar'**
+  String get helpResources;
+
+  /// No description provided for @helpFaq.
+  ///
+  /// In az, this message translates to:
+  /// **'Tez-tez verilən suallar'**
+  String get helpFaq;
+
+  /// No description provided for @helpSafety.
+  ///
+  /// In az, this message translates to:
+  /// **'Alıcı təhlükəsizliyi'**
+  String get helpSafety;
+
+  /// No description provided for @helpPostingRules.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaydalar'**
+  String get helpPostingRules;
+
+  /// No description provided for @helpCustomsCalculator.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük kalkulyatoru'**
+  String get helpCustomsCalculator;
+
+  /// No description provided for @helpDealersHelp.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalonlar üçün'**
+  String get helpDealersHelp;
+
+  /// No description provided for @helpCanonicalNotice.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu səhifələr Avtoline saytında yayımlanır və həmişə ən son versiyası brauzerdə açılır.'**
+  String get helpCanonicalNotice;
+
   /// No description provided for @legalOpenError.
   ///
   /// In az, this message translates to:
