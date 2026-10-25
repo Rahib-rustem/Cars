@@ -32,6 +32,29 @@ class TelegramWebhookControllerTest {
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+        org.mockito.Mockito.lenient().when(telegramService.isEnabled()).thenReturn(true);
+    }
+
+    @Test
+    void switchedOff_aForgedContactShareLinksNothing() throws Exception {
+        when(telegramService.isEnabled()).thenReturn(false);
+        String body = """
+                {
+                  "update_id": 9,
+                  "message": {
+                    "chat": {"id": 999},
+                    "from": {"id": 555},
+                    "contact": {"phone_number": "994501234567", "user_id": 555}
+                  }
+                }
+                """;
+
+        mockMvc.perform(post("/api/telegram/webhook").contentType(APPLICATION_JSON).content(body))
+                .andExpect(status().isNotFound());
+
+        verify(telegramService, never()).linkChatToPhone(org.mockito.ArgumentMatchers.anyLong(), anyString());
+        verify(telegramService, never()).sendMessage(anyString(), anyString());
+        verify(telegramService, never()).sendContactRequest(anyString(), anyString());
     }
 
     @Test
