@@ -21,7 +21,9 @@ Telegram-ı bağlamış istifadəçilərə OTP-ni pulsuz və sürətli Telegram 
 via a Telegram Bot instead SMS OTP").
 
 Hazırkı vəziyyət üçün bax `docs/AUTH.md` bölmə 8 — yeganə real çatdırılma kanalı AWS SNS SMS-dir,
-hazırda lokal mühitdə də deaktivdir (`SMS_ENABLED=false`). Kodda WhatsApp inteqrasiyası
+hazırda lokal mühitdə də deaktivdir (`SMS_ENABLED=false`). *(Köhnəlib, 2026-10-24: artıq
+`WhatsAppService` var və konfiqurasiya olunarsa SMS-dən əvvəl OTP göndərir — bax
+`docs/flows/auth/FLOW.md` §3.11.)* Əvvəlki qeyd: kodda WhatsApp inteqrasiyası
 **yoxdur** — `Dealer`/`SalonProfile` modellərində olan "whatsapp" sahələri sadəcə dilerin əlaqə
 məlumatı kimi WhatsApp nömrəsidir, OTP çatdırılması ilə əlaqəsi yoxdur.
 
