@@ -11,15 +11,30 @@ Elan yarat / redaktə / sil / satıldı / irəli çək · axtarış (backend fil
 |---|---|---|---|---|
 | 1 | Elan baxışlarının sayılması | ✅ | ✅ | **Düzəldildi (2026-10-24)** — aşağıda |
 | 2 | Gömrük rüsumu (detalda məbləğ + detallar, ictimai kalkulyator, sifarişlə elanda canlı hesablama) | ✅ | ❌ | növbədə |
-| 3 | Dilerin etibarlılıq yoxlaması (sorğu + status) | ✅ | ❌ (yalnız nişan) | növbədə |
+| 3 | Dilerin etibarlılıq yoxlaması | yalnız nişan | yalnız nişan | **Eynidir — fərq deyil (düzəliş 2026-10-24)** — aşağıda |
 | 4 | Kömək səhifələri (FAQ, elan qaydaları, təhlükəsizlik, diler yardımı, blog, haqqımızda, əlaqə) | ✅ | ❌ (yalnız şərtlər/məxfilik/cookie) | növbədə |
 | 5 | E-poçt təsdiqi | ✅ | ❌ | növbədə |
 | 6 | Telegram bildiriş bağlantısı | ✅ | ❌ | qərar gözləyir (Telegram inteqrasiyasında açıq təhlükəsizlik qeydi var) |
-| 7 | Şifrə ilə giriş / bərpa / dəyişmə | ✅ | ❌ (yalnız OTP) | qərar gözləyir |
-| 8 | Qiymət qiymətləndirməsi | ⚠️ yalnız redaktədə | ❌ | növbədə — əvvəl web-in öz daxilində |
-| 9 | Bütün cihazlardan çıxış | ❌ | ✅ | növbədə |
+| 7 | Giriş | yalnız OTP (+ qalıq şifrə səhifələri) | yalnız OTP | **Giriş eynidir (düzəliş 2026-10-24)**; web-dəki qalıqlar üçün qərar gözləyir — aşağıda |
+| 8 | Qiymət qiymətləndirməsi | ✅ | ✅ | **Düzəldildi (2026-10-24)** — `docs/LISTINGS.md` §8 |
+| 9 | Bütün cihazlardan çıxış | ❌ | ❌ (yalnız API, düymə yoxdur) | **Düzəliş 2026-10-24:** iki platformada da düymə yoxdur; backend hər ikisi üçün hazırdır (`fix/auth-session-revocation`) — düymə qərarı gözləyir |
 
 ### 1. Elan baxışlarının sayılması
 - **Əvvəl:** yalnız web sayırdı (`ViewCountBeacon` → `POST /api/cars/{id}/view`). Tətbiqdə açılan elan dilerin baxış statistikasına düşmürdü.
 - **İndi:** bir qayda, iki giriş — `ListingViewRecorder` (eyni IP + elan üçün 15 dəq pəncərədə bir dəfə, yalnız ictimai elan). Web: `POST /api/cars/{id}/view`; mobil: `POST /api/mobile/v1/catalog/listings/{id}/view` (anonim, 204). Pəncərə ortaqdır — eyni ziyarətçi web-də və tətbiqdə iki dəfə sayılmır. Tətbiq: `CatalogDetailController` ekran açılanda bir dəfə göndərir (web-də səhifə açılanda olduğu kimi), "yenidən yüklə" təkrar saymır, xəta ekrana təsir etmir.
 - **Testlər:** `MobileCatalogControllerTest` (mobil sayır; eyni IP təkrar → yox; eyni IP web-də → yox; başqa IP → bəli; ictimai olmayan elan → yox), `CarControllerTest`, mobil `catalog_detail_controller_test.dart` (bir dəfə; təkrar yükləmədə yox; xəta ekranı pozmur — çağırış silinəndə test qırılır).
+
+### 3. Dilerin etibarlılıq yoxlaması — fərq deyil
+- **Əvvəl (bu sənəddə):** "web-də sorğu + status var, mobildə yox" yazılmışdı. Bu, endpoint siyahısından çıxarılmışdı, ekranlar yoxlanmamışdı.
+- **Əslində:** web-də dilerin etibarlılıq sorğusu göndərdiyi və ya statusunu gördüyü ekran heç vaxt olmayıb. `dashboardApi.requestVerification` / `getVerificationStatus` ilk commit-dən (`81a1a122`) bəri var, heç bir səhifə çağırmır. `/dashboard/verification` marşrutu adına baxmayaraq **salon profili** səhifəsidir (`SalonVerificationView`) — o, mobildə də var. "Təsdiqlənmiş" nişanını yalnız admin verir (admin paneldə diler kartında "Doğrula"). İki platforma eyni işləyir: yalnız nişan göstərilir.
+- **Qalıq kod (istifadə olunmur):** web `dashboardApi.requestVerification` / `getVerificationStatus`; backend `POST /api/dashboard/verification-request`, `POST /api/dealers/me/verify`, `GET /api/dealers/me/verify/status`. Dilerin özünün sorğu göndərməsi lazımdırsa — bu yeni məhsul qərarıdır, fərq düzəlişi deyil.
+
+### 7. Giriş — eynidir, web-də qalıqlar var
+- **Əvvəl (bu sənəddə):** "web-də şifrə ilə giriş / bərpa / dəyişmə var" yazılmışdı.
+- **Əslində:** web-in giriş səhifəsi (`LoginView`) yalnız OTP ilə işləyir. Diler üçün şifrə ilə giriş forması (`DealerLoginForm`) 2026-07-25-də (`6595a18c` "temporarily hide Diller") gizlədilib, heç yerdə istifadə olunmur. Mobil də yalnız OTP. Giriş baxımından fərq yoxdur.
+- **Qalıqlar (qərar gözləyir):** web-də `/forgot-password` və `/reset-password` səhifələri birbaşa URL ilə açılır, diler hesabında (`DealerAccountView`) "şifrəni dəyiş" forması var — amma bu şifrə ilə web-də giriş etmək mümkün deyil. Backend-də `POST /api/auth/login` (şifrə) açıqdır (admin paneli də onu istifadə edir). Seçim: ya diler şifrə girişini geri qaytarmaq (onda mobilə də əlavə olunmalıdır), ya da web-dəki qalıq şifrə səhifələrini və formasını silmək.
+
+### 9. Bütün cihazlardan çıxış — iki platformada da düymə yoxdur
+- **Əvvəl (bu sənəddə):** "mobildə var, web-də yox" yazılmışdı.
+- **Əslində:** mobildə `SessionController.logout(allDevices: true)` → `POST /api/mobile/v1/auth/logout-all` məlumat qatında var, amma heç bir ekran onu çağırmır. Web-də isə endpoint də yox idi.
+- **Yoxlayarkən tapılan təhlükəsizlik xətası** (`fix/auth-session-revocation`, `docs/AUTH.md` "Ending sessions"): web `/me` tək access cookie-dən yeni access cookie verirdi — oğurlanmış cookie çıxışdan sonra da sonsuz yaşayırdı; "hamısından çıx" artıq verilmiş access token-ləri 15 dəq işlək saxlayırdı. Düzəldildi; web üçün `POST /api/auth/logout-all` əlavə olundu. Düymənin hər iki platformada əlavə olunması qərar gözləyir.
