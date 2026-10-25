@@ -43,6 +43,7 @@ public class AuthService {
     private final JwtUtil jwtUtil;
     private final LoginRateLimiter loginRateLimiter;
     private final RefreshTokenService refreshTokenService;
+    private final com.cars.notification.PushSubscriptionService pushSubscriptionService;
     private final Environment environment;
     private final TelegramService telegramService;
     private final WhatsAppService whatsAppService;
@@ -184,6 +185,11 @@ public class AuthService {
     @Transactional
     public void logoutAll(Long userId) {
         refreshTokenService.revokeAllForUser(userId);
+        pushSubscriptionService.revokeAllForUser(userId);
+        userRepository.findById(userId).ifPresent(user -> {
+            user.setSessionsRevokedAt(LocalDateTime.now());
+            userRepository.save(user);
+        });
     }
 
     @Transactional

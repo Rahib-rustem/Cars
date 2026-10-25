@@ -22,7 +22,7 @@ export function BuyerProfileView() {
   const router = useRouter();
   const confirm = useConfirm();
   const toast = useToast();
-  const { patchUser, logout } = useAuth();
+  const { patchUser, logout, logoutAll } = useAuth();
   const [summary, setSummary] = useState<AccountSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -34,6 +34,8 @@ export function BuyerProfileView() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [deleteStatus, setDeleteStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [deleteError, setDeleteError] = useState('');
+  const [logoutAllStatus, setLogoutAllStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
+  const [logoutAllError, setLogoutAllError] = useState('');
   const [telegram, setTelegram] = useState<TelegramStatus | null>(null);
   const [codeSent, setCodeSent] = useState(false);
   const [verifyCodeInput, setVerifyCodeInput] = useState('');
@@ -124,6 +126,29 @@ export function BuyerProfileView() {
   const hasChanges = Object.keys(profileUpdate).length > 0;
   const displayPhone = summary?.phone ? formatAzPhoneDisplay(summary.phone) : '';
   const hasBlockingProcesses = summary?.canDeleteAccount === false;
+
+  async function handleLogoutAll() {
+    setLogoutAllError('');
+    const ok = await confirm({
+      title: t('account.security.logoutAll.confirmTitle'),
+      message: t('account.security.logoutAll.confirmMessage'),
+      confirmLabel: t('account.security.logoutAll.button'),
+      cancelLabel: t('action.cancel'),
+      variant: 'danger',
+    });
+    if (!ok) return;
+
+    setLogoutAllStatus(AsyncStatus.LOADING);
+    try {
+      await logoutAll();
+      toast.success(t('account.security.logoutAll.success'));
+      router.push('/login');
+    } catch (err: unknown) {
+      // still signed in everywhere — say why, so the user can retry
+      setLogoutAllError(getApiErrorMessage(err, t('common.error'), t));
+      setLogoutAllStatus(AsyncStatus.ERROR);
+    }
+  }
 
   async function handleDeleteAccount() {
     setDeleteError('');
@@ -406,6 +431,27 @@ export function BuyerProfileView() {
             </div>
           </section>
         ) : null}
+
+        <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+          <div className="border-b border-gray-100 px-5 py-4 sm:px-6">
+            <h2 className="text-sm font-semibold text-gray-900">{t('account.security.title')}</h2>
+            <p className="mt-1 text-sm text-gray-600">{t('account.security.logoutAll.description')}</p>
+          </div>
+          <div className="space-y-4 p-5 sm:p-6">
+            {logoutAllError ? <Alert variant="error">{logoutAllError}</Alert> : null}
+            <div className="flex justify-end">
+              <Button
+                type="button"
+                variant="secondary"
+                isLoading={logoutAllStatus === AsyncStatus.LOADING}
+                disabled={logoutAllStatus === AsyncStatus.LOADING}
+                onClick={handleLogoutAll}
+              >
+                {t('account.security.logoutAll.button')}
+              </Button>
+            </div>
+          </div>
+        </section>
 
         <section className="overflow-hidden rounded-2xl border border-red-200 bg-white shadow-sm">
           <div className="border-b border-red-100 px-5 py-4 sm:px-6">

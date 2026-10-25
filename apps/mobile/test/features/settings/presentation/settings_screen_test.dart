@@ -4,11 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/core/settings/app_settings_store.dart';
 import 'package:avtoline_mobile/src/core/settings/settings_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_repository.dart';
 import 'package:avtoline_mobile/src/features/auth/domain/auth_user.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/notifications/application/push_lifecycle_coordinator.dart';
 import 'package:avtoline_mobile/src/features/notifications/data/app_settings_launcher.dart';
@@ -29,13 +31,15 @@ void main() {
   );
 
   late SessionController session;
+  late _Auth auth;
   late PushLifecycleCoordinator coordinator;
   late _Devices devices;
   late _SettingsLauncher settingsLauncher;
   late _FakeAppSettingsStore store;
 
   setUp(() {
-    session = SessionController(_Auth())
+    auth = _Auth();
+    session = SessionController(auth)
       ..authenticated(const AuthUser(id: 1, phone: '+994501234567'));
     devices = _Devices();
     settingsLauncher = _SettingsLauncher();
@@ -51,6 +55,7 @@ void main() {
   Widget app() => ProviderScope(
     overrides: [
       pushLifecycleCoordinatorProvider.overrideWith((ref) => coordinator),
+      sessionControllerProvider.overrideWith((ref) => session),
       appSettingsLauncherProvider.overrideWith((ref) => settingsLauncher),
       appSettingsStoreProvider.overrideWithValue(store),
     ],
@@ -147,6 +152,78 @@ void main() {
     });
   });
 
+  group('security — sign out of all devices (same as the web profile)', () {
+    Future<void> tapAndConfirm(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('settings-logout-all')));
+      await tester.pumpAndSettle();
+      expect(find.text('Bütün cihazlardan çıxılsın?'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('settings-logout-all-confirm')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('asks first, then signs this phone out too', (tester) async {
+      await pumpApp(tester);
+      expect(find.text('Təhlükəsizlik'), findsOneWidget);
+
+      await tapAndConfirm(tester);
+
+      expect(auth.logoutAllCalls, 1);
+      expect(session.status, SessionStatus.anonymous);
+      expect(find.text('Bütün cihazlardan çıxış edildi'), findsOneWidget);
+    });
+
+    testWidgets('cancelling signs out nowhere', (tester) async {
+      await pumpApp(tester);
+      await tester.tap(find.byKey(const Key('settings-logout-all')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Bağla'));
+      await tester.pumpAndSettle();
+
+      expect(auth.logoutAllCalls, 0);
+      expect(session.status, SessionStatus.authenticated);
+    });
+
+    testWidgets('offline: says no device was signed out and stays signed in', (
+      tester,
+    ) async {
+      auth.logoutAllResult = const Failure(NetworkFailure());
+      await pumpApp(tester);
+
+      await tapAndConfirm(tester);
+
+      expect(session.status, SessionStatus.authenticated);
+      expect(
+        find.text(
+          'Şəbəkə yoxdur — heç bir cihazdan çıxış edilmədi. Bağlantını yoxlayıb yenidən cəhd edin.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a server error keeps its code on screen', (tester) async {
+      auth.logoutAllResult = const Failure(
+        ServerFailure(code: 'common.service_unavailable', statusCode: 503),
+      );
+      await pumpApp(tester);
+
+      await tapAndConfirm(tester);
+
+      expect(session.status, SessionStatus.authenticated);
+      expect(
+        find.textContaining('common.service_unavailable'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a guest sees no security section', (tester) async {
+      await session.logout();
+      await pumpApp(tester);
+
+      expect(find.text('Təhlükəsizlik'), findsNothing);
+      expect(find.byKey(const Key('settings-logout-all')), findsNothing);
+    });
+  });
+
   testWidgets('shows the app version and build number', (tester) async {
     await pumpApp(tester);
 
@@ -217,8 +294,14 @@ final class _Auth implements AuthRepository {
   Future<void> clearLocalSession() async {}
   @override
   Future<Result<void>> logout() async => const Success(null);
+  int logoutAllCalls = 0;
+  Result<void> logoutAllResult = const Success(null);
   @override
-  Future<Result<void>> logoutAll() async => const Success(null);
+  Future<Result<void>> logoutAll() async {
+    logoutAllCalls++;
+    return logoutAllResult;
+  }
+
   @override
   Future<Result<String?>> sendOtp(String phone) async => const Success(null);
   @override

@@ -1086,6 +1086,12 @@ const ru: TranslationDictionary = {
   'account.delete.confirmMessage':
     'Ваш аккаунт и персональные данные будут удалены. Это действие нельзя отменить.',
   'account.delete.success': 'Аккаунт удалён',
+  'account.security.title': 'Безопасность',
+  'account.security.logoutAll.description': 'Выйти на всех устройствах, где открыт ваш аккаунт, включая это. Используйте, если телефон или компьютер потерян или оказался у другого человека.',
+  'account.security.logoutAll.button': 'Выйти на всех устройствах',
+  'account.security.logoutAll.confirmTitle': 'Выйти на всех устройствах?',
+  'account.security.logoutAll.confirmMessage': 'Телефон, планшет, компьютер — выход будет выполнен везде, где открыт аккаунт. Для повторного входа понадобится SMS-код.',
+  'account.security.logoutAll.success': 'Выход выполнен на всех устройствах',
   'account.changePassword': 'Сменить пароль',
   'account.currentPassword':'Текущий пароль',
   'account.passwordSaved':  'Пароль изменён',

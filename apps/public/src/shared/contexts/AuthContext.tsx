@@ -42,6 +42,11 @@ interface AuthContextValue {
   authHint: boolean;
   login: (response: AuthResponse) => void;
   logout: () => void;
+  /**
+   * Ends every session of this account on every device (web and app), this browser included.
+   * Rejects when the server did not confirm — the caller shows why and the user stays signed in.
+   */
+  logoutAll: () => Promise<void>;
   /** Merge fields into the stored session user (e.g. after profile update). */
   patchUser: (partial: Partial<Pick<AuthUser, 'email' | 'firstName' | 'lastName' | 'phone'>>) => void;
 }
@@ -205,6 +210,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(false);
   }, []);
 
+  const clearLocalSession = useCallback(() => {
+    storage.remove(AUTH_USER_KEY);
+    try {
+      localStorage.removeItem('auth_token');
+    } catch {
+      /* noop */
+    }
+    setAuthHintCookie(false);
+    setAuthHint(false);
+    setUser(null);
+    setIsLoading(false);
+  }, []);
+
   const logout = useCallback(() => {
     void (async () => {
       try {
@@ -213,19 +231,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } catch {
         /* clear local state anyway */
       } finally {
-        storage.remove(AUTH_USER_KEY);
-        try {
-          localStorage.removeItem('auth_token');
-        } catch {
-          /* noop */
-        }
-        setAuthHintCookie(false);
-        setAuthHint(false);
-        setUser(null);
-        setIsLoading(false);
+        clearLocalSession();
       }
     })();
-  }, []);
+  }, [clearLocalSession]);
+
+  const logoutAll = useCallback(async () => {
+    await ensureCsrf();
+    await apiClient.post('/auth/logout-all');
+    clearLocalSession();
+  }, [clearLocalSession]);
 
   const patchUser = useCallback(
     (partial: Partial<Pick<AuthUser, 'email' | 'firstName' | 'lastName' | 'phone'>>) => {
@@ -251,9 +266,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       authHint: authHint || !!user,
       login,
       logout,
+      logoutAll,
       patchUser,
     }),
-    [user, isLoading, authHint, login, logout, patchUser],
+    [user, isLoading, authHint, login, logout, logoutAll, patchUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

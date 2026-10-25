@@ -59,10 +59,8 @@ final class SessionController extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> logout({bool allDevices = false}) async {
-    final result = allDevices
-        ? await _repository.logoutAll()
-        : await _repository.logout();
+  Future<void> logout() async {
+    final result = await _repository.logout();
     if (_disposed) return;
     user = null;
     status = SessionStatus.anonymous;
@@ -71,6 +69,24 @@ final class SessionController extends ChangeNotifier {
       Failure(failure: final nextFailure) => nextFailure,
     };
     _notify();
+  }
+
+  /// Every session of this account on every device ends, this one included.
+  /// Returns the failure when the server did not confirm — the user then stays
+  /// signed in here, since the other devices are still signed in too.
+  Future<AppFailure?> logoutAll() async {
+    final result = await _repository.logoutAll();
+    if (_disposed) return null;
+    switch (result) {
+      case Success():
+        user = null;
+        failure = null;
+        status = SessionStatus.anonymous;
+        _notify();
+        return null;
+      case Failure(failure: final nextFailure):
+        return nextFailure;
+    }
   }
 
   Future<void> accountDeleted() async {

@@ -1121,6 +1121,12 @@ const en: TranslationDictionary = {
   'account.delete.confirmMessage':
     'Your account and personal data will be deleted. This cannot be undone.',
   'account.delete.success': 'Your account has been deleted',
+  'account.security.title': 'Security',
+  'account.security.logoutAll.description': 'Sign out of every device signed in to your account, this one included. Use it if your phone or computer was lost or someone else has it.',
+  'account.security.logoutAll.button': 'Sign out of all devices',
+  'account.security.logoutAll.confirmTitle': 'Sign out of all devices?',
+  'account.security.logoutAll.confirmMessage': 'Phone, tablet, computer — you will be signed out everywhere your account is open. Signing in again needs an SMS code.',
+  'account.security.logoutAll.success': 'Signed out of all devices',
   'account.changePassword': 'Change password',
   'account.currentPassword':'Current password',
   'account.passwordSaved':  'Password changed',

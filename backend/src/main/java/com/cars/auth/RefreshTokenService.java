@@ -125,6 +125,17 @@ public class RefreshTokenService {
         return new AuthSession(body, accessToken, newRefresh);
     }
 
+    /** True when the raw token belongs to {@code userId} and is neither revoked nor expired. */
+    @Transactional(readOnly = true)
+    public boolean isActiveForUser(String rawRefreshToken, Long userId) {
+        if (rawRefreshToken == null || rawRefreshToken.isBlank() || userId == null) return false;
+        return refreshTokenRepository.findByTokenHash(hash(rawRefreshToken))
+                .filter(token -> token.getRevokedAt() == null)
+                .filter(token -> token.getExpiresAt().isAfter(LocalDateTime.now()))
+                .filter(token -> userId.equals(token.getUser().getId()))
+                .isPresent();
+    }
+
     @Transactional
     public void revoke(String rawRefreshToken) {
         if (rawRefreshToken == null || rawRefreshToken.isBlank()) return;

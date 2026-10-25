@@ -1139,6 +1139,12 @@ const az = {
   'account.delete.confirmMessage':
     'Hesabınız və şəxsi məlumatlarınız silinəcək. Bu əməliyyat geri qaytarıla bilməz.',
   'account.delete.success': 'Hesabınız silindi',
+  'account.security.title': 'Təhlükəsizlik',
+  'account.security.logoutAll.description': 'Hesabınıza daxil olunmuş bütün cihazlardan — bu cihaz da daxil — çıxış edin. Telefonunuz və ya kompüteriniz itibsə, ya başqasının əlinə keçibsə, bundan istifadə edin.',
+  'account.security.logoutAll.button': 'Bütün cihazlardan çıx',
+  'account.security.logoutAll.confirmTitle': 'Bütün cihazlardan çıxılsın?',
+  'account.security.logoutAll.confirmMessage': 'Telefon, planşet, kompüter — hesabınız açıq olan hər yerdə çıxış ediləcək. Yenidən daxil olmaq üçün SMS kodu lazım olacaq.',
+  'account.security.logoutAll.success': 'Bütün cihazlardan çıxış edildi',
   'account.changePassword': 'Şifrəni dəyiş',
   'account.currentPassword':'Cari şifrə',
   'account.passwordSaved':  'Şifrə dəyişdirildi',

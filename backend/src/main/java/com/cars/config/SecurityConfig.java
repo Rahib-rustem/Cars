@@ -121,7 +121,7 @@ public class SecurityConfig {
                                 "/api/auth/admin/setup-status", "/api/auth/admin/register")
                         .permitAll();
                 auth.requestMatchers("/api/auth/logout", "/api/auth/refresh").permitAll();
-                auth.requestMatchers("/api/auth/me", "/api/auth/ws-ticket").authenticated();
+                auth.requestMatchers("/api/auth/me", "/api/auth/ws-ticket", "/api/auth/logout-all").authenticated();
                 // Fail closed: adding a new auth endpoint must include an explicit access rule.
                 auth.requestMatchers("/api/auth/**").denyAll();
                 auth.requestMatchers("/api/mobile/v1/auth/otp/send", "/api/mobile/v1/auth/otp/verify",

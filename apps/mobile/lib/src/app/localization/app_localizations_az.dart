@@ -1396,6 +1396,35 @@ class AppLocalizationsAz extends AppLocalizations {
   String get settingsAppVersion => 'Versiya';
 
   @override
+  String get settingsSecuritySection => 'Təhlükəsizlik';
+
+  @override
+  String get settingsLogoutAll => 'Bütün cihazlardan çıx';
+
+  @override
+  String get settingsLogoutAllDescription =>
+      'Hesabınıza daxil olunmuş bütün cihazlardan — bu cihaz da daxil — çıxış edin. Telefonunuz və ya kompüteriniz itibsə, ya başqasının əlinə keçibsə, bundan istifadə edin.';
+
+  @override
+  String get settingsLogoutAllConfirmTitle => 'Bütün cihazlardan çıxılsın?';
+
+  @override
+  String get settingsLogoutAllConfirmMessage =>
+      'Telefon, planşet, kompüter — hesabınız açıq olan hər yerdə çıxış ediləcək. Yenidən daxil olmaq üçün SMS kodu lazım olacaq.';
+
+  @override
+  String get settingsLogoutAllDone => 'Bütün cihazlardan çıxış edildi';
+
+  @override
+  String get settingsLogoutAllNetworkError =>
+      'Şəbəkə yoxdur — heç bir cihazdan çıxış edilmədi. Bağlantını yoxlayıb yenidən cəhd edin.';
+
+  @override
+  String settingsLogoutAllError(String code) {
+    return 'Çıxış alınmadı, hələ daxil olmusunuz. Yenidən cəhd edin. (xəta: $code)';
+  }
+
+  @override
   String get telemetryConsentTitle => 'Diaqnostika məlumatlarını paylaş';
 
   @override
