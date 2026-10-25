@@ -17,3 +17,10 @@ export const PUBLIC_ORDER_LISTINGS_ENABLED = true;
  * Keep false until product wants to surface AI to users. Backend moderation may still run.
  */
 export const PUBLIC_AI_FEATURES_ENABLED = false;
+
+/**
+ * Telegram (OTP delivery + account linking). Off since 2026-10-24 — the webhook does not
+ * authenticate Telegram's calls. Needs the backend `app.telegram.enabled` (TELEGRAM_ENABLED)
+ * too; the backend answers the webhook with 404 and never sends to Telegram while it is off.
+ */
+export const PUBLIC_TELEGRAM_ENABLED = false;
