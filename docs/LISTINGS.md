@@ -189,6 +189,11 @@ endpoint eyni servisi çağırır).
   yürüşdən vəziyyət, şəhər, vurulub/rənglənib/ehtiyat hissə üçün), eyni 450 ms gecikmə ilə soruşur və
   `ListingCommercialSection`-da eyni mətni (az/en/ru) eyni formatda ("60 000 AZN") göstərir. Köhnəlmiş
   cavab yeni girişin üstünə yazılmır; xəta xəbərdarlıq göstərmir.
+- **Düzəliş (2026-10-25, MEDIA-X-001):** web yaratma formasına qoşulduqdan sonra hook **qonaq** üçün də
+  sorğu göndərirdi → 401 → refresh 401 → `/login`-ə yönləndirmə, doldurulmuş forma itirdi (qonaq axını
+  dev-də işləmirdi). **İndi:** sorğu yalnız `isSessionReady` olanda gedir; qonaq xəbərdarlıq görmür
+  (endpoint giriş tələb edir; mobil yaratma onsuz da giriş tələb edir). Real brauzerdə yoxlanıb:
+  `create-listing-edge-cases.spec.ts` qonaq testi yenidən keçir.
 - **Testlər:** `usePriceAssessment.test.tsx` (web), `MobileListingControllerTest`,
   `listing_price_assessment_test.dart` (mobil — mutasiya ilə yoxlanıb).
 
