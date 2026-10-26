@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent / "media"
-VERSION = 1  # bump when a fixture definition changes → regenerated
+VERSION = 2  # bump when a fixture definition changes → regenerated
 
 # ListingMediaLimits (keep in sync; a test asserts them against the backend's own errors)
 MIN_IMAGE_EDGE_PX = 640
@@ -125,6 +125,9 @@ def main() -> int:
     image(OUT / "photo-too-small-600x450.jpg", 600, 450, "SMALL")
     add("photo-too-small-600x450.jpg", kind="image", mime="image/jpeg", width=600, height=450, valid=False,
         reason="min edge < 640")
+    image(OUT / "photo-16x9-1920x1080.jpg", 1920, 1080, "WIDE")
+    add("photo-16x9-1920x1080.jpg", kind="image", mime="image/jpeg", width=1920, height=1080, valid=True,
+        note="ordinary 16:9 phone photo (short edge 1080 >= 640) — must be accepted")
     image(OUT / "photo-too-many-pixels-9000x5000.jpg", 9000, 5000, "HUGE", q=10)
     add("photo-too-many-pixels-9000x5000.jpg", kind="image", mime="image/jpeg", width=9000, height=5000, valid=False,
         reason="45 MP > 40 MP")

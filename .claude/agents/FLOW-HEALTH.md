@@ -64,9 +64,86 @@ Detail: after running `catalog:sync` (2026-10-16, added 41 new models from turbo
 Evidence: `mvn test` run 2026-10-16, `com.cars.vehicle.VehicleCatalogServiceTest` — 3/29 tests failing, full backend suite otherwise green (754 run, 3 failures, 2 skipped).
 
 ## media
-### Positive — mobile now has full web parity for guest-upload + video-trim
+All entries below dated 2026-10-25 were found while writing `docs/flows/media/FLOW.md` + `CASES.md`. Each 🐞 has an
+expected-behaviour test that is disabled/skipped/`it.fails`/`test.fail` and was seen failing for the real reason;
+remove the marker together with the fix. One-line fixes: FLOW.md §9. **No production code was changed.**
+
+### Weakness — published guest photos can be deleted or replaced by anyone (MEDIA-SEC-001/002)
+Domain: media-agent (listing-agent consumes)
+Status: Open — security, high
+Flow: guest upload → publish
+Detail: guest photos stay at `draft-{uuid}/photos/{id}` after publish and the draftId is in the public URL. A stranger calls `/api/media/confirm {publicUrl, draftId, mediaType:VIDEO}` → validation fails → `confirmUploadAt` deletes the object (live photo 404). Or presigns with the draftId + `uploadKey`=photo id → gets the same key → PUT replaces the live photo.
+Evidence: `MediaHttpIntegrationTest#guestPhotoOnALiveListing_*_BUG`, real stand `media-guest-security.spec.ts` (`test.fail`; 200→404, hash changed).
+
+### Weakness — a listing can attach anyone's uploads, and deleting it deletes them (MEDIA-SEC-004/005)
+Domain: media-agent / listing-agent
+Status: Open — security, high
+Flow: create listing → delete listing
+Detail: `assertOwnedStorageUrl` checks only the URL shape. User A posts B's URLs → 200; A deletes the listing → `purgeStoredMedia` deletes B's files. A URL that was PUT but never confirmed (no validation/normalisation) is also accepted. `CarServiceOrderListingIntegrationTest` itself attaches `999999/photos/...` of a non-existent user.
+Evidence: `MediaHttpIntegrationTest#attachingSomeoneElsesUploads_*_BUG`, `#attachingANeverConfirmedUpload_*_BUG`; stand e2e MEDIA-SEC-004.
+
+### Weakness — owner can overwrite a moderated, watermarked photo via uploadKey (MEDIA-SEC-003)
+Domain: media-agent
+Status: Open — security (moderation bypass)
+Flow: presign with `uploadKey`
+Detail: deterministic key → same object; the listing keeps `system_watermarked=true` and is not re-moderated. The comment at `MediaService.assertOwnedStorageUrl` ("nothing allows overwriting") is wrong. Cheapest defence: S3 conditional write `If-None-Match: *` on the presigned PUT (+ bucket policy), refuse presign for keys already in `car_media`.
+Evidence: `MediaHttpIntegrationTest#ownerReusesUploadKey_*_BUG`.
+
+### Weakness — logo/document URLs unvalidated; signed read link for any key; look-alike bucket (MEDIA-SEC-006..009)
+Domain: media-agent / dealer-agent
+Status: Open — security
+Flow: business application, salon profile, document read
+Detail: `logoUrl` and `documents` are stored as free strings (covers are confirmed); `toReadableUrl` signs a 30-min GET for whatever key a string maps to; `isOurStorageUrl` accepts `*.amazonaws.com/` URLs merely containing our bucket name.
+Evidence: `MediaHttpIntegrationTest#businessApplication_*_BUG`, `#salonDraft_*_BUG`; `MediaServiceAwsModeTest#*_BUG`.
+
+### Weakness — guests are thrown to /login on the create form (MEDIA-X-001)
+Domain: listing-agent (+ auth-agent AUTH-WEB-061) — breaks media-agent's guest flow
+Status: Open — high user impact, regression from `a1b97590` (2026-10-24)
+Flow: guest create listing
+Detail: `usePriceAssessment` now runs on the create form; `POST /api/cars/price-assessment` is not public → 401 → silent refresh 401 → `onUnauthorized` → `/login`, form lost. Seen in a real browser right after a guest's first photo; the existing `create-listing-edge-cases.spec.ts` guest test now fails for this reason.
+Evidence: `media-guest-security.spec.ts#MEDIA-X-001` (`test.fail`), screenshot `guest-after-price-entered-1280.png`.
+
+### Weakness — ordinary 16:9 phone photos are refused on web (MEDIA-WEB-030)
+Domain: media-agent
+Status: Open — high user impact
+Flow: web photo pick
+Detail: `resizeImageIfNeeded` shrinks every photo to a 1024 px long edge **before** `validateListingImageFile` checks the 640 px short edge: 1920×1080 → 1024×576 → "too small or too big". Any aspect wider than 1.6:1 fails. The rules themselves are fine; the order is the bug. The same path makes the 45 MP error say "too small".
+Evidence: real browser (1920×1080 and 4000×2250 refused), `media-guest-security.spec.ts#MEDIA-WEB-030` (`test.fail`).
+
+### Weakness — guest pasting a logo link on /avtosalonlar/qosul is thrown to /login (MEDIA-WEB-020)
+Domain: media-agent
+Status: Open
+Flow: business application, FileUpload link paste
+Detail: `deferUpload` covers picked files only; a pasted link uploads at once → CORS fetch fails → `import-url` 401 for a guest → `/login`.
+Evidence: `FileUpload.test.tsx` (`it.fails`), stand e2e (`401 /api/media/import-url → /login`).
+
+### Weakness — real cause lost: mobile upload failures, admin uploads, 5 media codes (MEDIA-MOB-020, MEDIA-ADMIN-001, MEDIA-I18N-004/005)
+Domain: media-agent
+Status: Open
+Detail: app marks a refused upload red with an icon, no text; admin `upload.ts` throws "confirm failed"; `video_trim_*`, `draft_required`, `draft_rate_limit` have no text (generic "upload failed"); `document_too_large` says 10 MB, limit is 3 MB. Also: web PUT retries 4xx (MEDIA-WEB-012); app uploads covers as IMAGE not COVER (MEDIA-PARITY-004).
+Evidence: `listing_media_failure_reason_test.dart` (skip), `upload.test.ts` / `useMediaUpload.test.ts` / `mediaI18n.test.ts` (`it.fails`), `logo_cover_upload_test.dart` (skip).
+
+### Weakness — upload error shows ~445 px below the photo slots (MEDIA-VIS-010)
+Domain: media-agent
+Status: Open — owner decision
+Detail: the alert renders after the video block; at 1280×900 a user looking at the slots does not see why the photo vanished. Measured in the stand (1280: slot y=1164, alert y=1608; 390: 1665/2149).
+Evidence: `media-guest-security.spec.ts` log + screenshots.
+
+### Weakness — e2e stand: every request is one IP, so the guest draft limit (60/h) is hit by test volume
+Domain: media-agent (test infra)
+Status: Open
+Detail: after a few full media runs `/api/media/draft` answers 429; `stack.sh restart-backend` resets the in-memory counter. Consider `MEDIA_DRAFT_IP_MAX=1000` in `stack.sh` like `OTP_IP_MAX_SENDS`. Also seen: the stand's public app opens `ws://localhost:8080/ws/notifications` — the real dev port (403s in the console).
+Evidence: draft 429 during this session; console log of the stand.
+
+### Positive — media guards are mutation-checked
 Domain: media-agent
 Status: Confirmed-good
+Detail: 37 guards switched off one by one (18 backend, 14 web/shared/ui, 4 mobile, 1 admin), each broke at least one test (CASES.md "Mutasiya yoxlamaları"). Ownership prefixes, IP/user limits, local PUT gate, magic bytes, size/edge rules, rejected-upload deletion, attach key shape, SSRF, orphan reference check, normalisation, watermark idempotency, client draftId threading, PUT retry, duplicate/25-limit checks.
+Evidence: `scratchpad/media_mutate.py`, `media_mutate_web.py`; `git diff` clean after each.
+
+### Positive — mobile now has full web parity for guest-upload + video-trim
+Domain: media-agent
+Status: Confirmed-good **on `feature/mobile-media-parity` only — not merged into dev (checked 2026-10-25); dev's app has no draft endpoint and no trim**
 Flow: mobile create-listing media pick/upload (`feature/mobile-media-parity` branch)
 Detail: `MobileMediaController`/`SecurityConfig` now mirror web's draft/presign/confirm parity (anonymous draftId-scoped uploads, CSRF-exempt since `/api/mobile/**` is exempt entirely — unlike web, which needs the `/auth/csrf` cookie dance first). On the Flutter side, `ListingMediaCoordinator` no longer has an `isAnonymous` simulated-upload branch — every pick (guest or signed-in) calls the same real `upload()`. A picked video always surfaces as `trimCandidate` first (never uploads straight away), mirroring web's VideoTrimModal always opening; `ListingVideoTrimScreen` lets the user narrow a sub-range, with the same "confirmed full range uploads the untouched source, no trim params sent" safety guard as web. `ApiListingMediaUploader` mints+caches an anonymous draftId (dedup'd against concurrent first uploads), threading it and any `trimStartSeconds`/`trimEndSeconds` into presign/confirm.
 Evidence: 12 new/rewritten backend unit tests (`MobileMediaControllerTest`) + 3 new `SecurityConfigIntegrationTest` real-filter-chain tests, all passing; Flutter: `flutter analyze` clean, full `test/features/listings/` suite green (208 tests) including new coverage in `listing_media_asset_test.dart`, `listing_media_controller_test.dart`, `listing_media_coordinator_test.dart` (trim-candidate surfacing, full-range skip, failed-confirm retry, cancel), and `api_listing_media_uploader_test.dart` (draft mint/cache/dedupe, draftId + trim threading, via a fake `HttpClientAdapter`).

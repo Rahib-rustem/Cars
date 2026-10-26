@@ -1,0 +1,394 @@
+# Media axını (FLOW)
+
+> Sahib: `media-agent` (`.claude/agents/media-agent.md`). Format: `docs/flows/README.md`.
+> Bütün hallar və testlər: [`CASES.md`](CASES.md). Son yoxlama: **2026-10-25**, budaq
+> `docs/media-flow-and-cases` (= `dev` + auth pilot sənədləri). Köhnə `docs/MEDIA.md` — dizayn qeydi
+> (TUS/HLS/Lambda kimi heç vaxt qurulmamış şeyləri təsvir edir); ziddiyyət olarsa bu fayl düzdür.
+> Sətir nömrələri bu commit-dəki kod üçündür.
+
+Qısaltmalar: `MS` = `backend/src/main/java/com/cars/media/MediaService.java`,
+`MPC` = `…/media/MediaPresignController.java`, `MMC` = `…/media/MobileMediaController.java`,
+`LMC` = `…/media/LocalMediaController.java`, `MC` = `…/media/MediaController.java` (köhnə multipart),
+`OJ` = `…/media/OrphanedMediaCleanupJob.java`, `MRC` = `…/media/MediaReferenceChecker.java`,
+`LML` = `…/media/ListingMediaLimits.java`, `CIV` = `…/media/CoverImageValidator.java`,
+`CS` = `backend/src/main/java/com/cars/car/CarService.java`, `SC` = `…/config/SecurityConfig.java`,
+`BAS` = `…/dealer/BusinessApplicationService.java`, `DSS` = `…/dealer/DealerSalonService.java`,
+`S3M` = `apps/public/src/modules/dashboard/components/create-listing/Step3Media.tsx`,
+`UMU` = `apps/public/src/shared/hooks/useMediaUpload.ts`, `CLV` = `apps/public/src/modules/dashboard/views/CreateListingView.tsx`,
+`VMF` = `packages/shared/src/media/validateMediaFile.ts`, `RSZ` = `packages/shared/src/media/resizeImage.ts`,
+`FU` = `packages/ui/src/components/file-upload/FileUpload.tsx`,
+`ALMU` = `apps/mobile/lib/src/features/listings/data/api_listing_media_uploader.dart`.
+
+---
+
+## 1. Məqsəd və sərhədlər
+
+Media domeni **faylın** brauzerdən/tətbiqdən saxlanca qədər yolu və orada qalmasına cavabdehdir:
+presign → birbaşa PUT (S3 və ya lokal) → confirm (yenidən yoxlama, normallaşdırma, video sıxma/kəsmə),
+qonaq `draft-{uuid}` yükləmələri, IP/istifadəçi limitləri, idxal (`import-url`), logo/örtük/sənəd
+yükləmələri, dərc anında su nişanı (`watermarkApprovedListing`), sahibsiz faylların təmizlənməsi,
+oxuma üçün imzalı link (`toReadableUrl`), web `Step3Media`/`VideoTrimModal`/`FileUpload`, admin
+`upload.ts`, mobil `ApiListingMediaUploader` və logo/örtük yükləmələri.
+
+**Media-ya aid deyil (sahibi):**
+
+| Mövzu | Sahib | Media-nın payı |
+|---|---|---|
+| Elanın yaradılması/redaktəsi/silinməsi (`CarService`) | `listing-agent` | `assertOwnedStorageUrl`, `extractS3Key`, `probeDimensions` (`CS:801,821,814,834`), silmədə `deleteStoredObject` (`CS:609-615`) |
+| Moderasiya, video kadr çıxarma (`ModerationVideoFrameExtractor`) | `moderation-agent` | təsdiqdə `watermarkApprovedListing` (`ai/ListingModerationService.java:248`, `admin/AdminService.java:163`, `CS:372`) |
+| Biznes müraciəti / salon profili | `dealer-agent` | örtüklər `confirmUpload(...,"COVER")` ilə yoxlanır (`BAS:79-84`, `DSS:427-431`); logo və sənədlər **yoxlanmır** (🐞 MEDIA-SEC-006/007) |
+| CSRF cookie, sessiya | `auth-agent` | qonaq üçün `ensureCsrf()` → `GET /api/auth/csrf` (`CLV:197-214`) |
+| Yaradılış formasında qiymət yoxlaması (`usePriceAssessment`) | `listing-agent` | qonağı `/login`-ə atır → media axını qırılır (🐞 MEDIA-X-001, §9) |
+
+## 2. Giriş nöqtələri
+
+### 2.1 Backend endpoint-ləri
+
+| Metod | Yol | Kod | Auth (`SC`) | CSRF | Limit |
+|---|---|---|---|---|---|
+| POST | `/api/media/draft` | `MPC:34` | permitAll (`SC:193`) | **tələb** | IP: `app.media.draft.ip-max`/`ip-window-minutes` (`MS:153-159`) |
+| POST | `/api/media/presign` | `MPC:40` | permitAll (`SC:193`) | tələb | daxil olmuş: istifadəçi `app.media.presign.user-max`; qonaq: draft IP limiti (mint ilə **ortaq** sayğac) |
+| POST | `/api/media/confirm` | `MPC:58` | permitAll (`SC:193`) | tələb | **limit yoxdur** (`MediaDraftRateLimiter` javadoc-u əksini deyir, §9) |
+| POST | `/api/media/import-url` | `MPC:80` | authenticated (`SC:214` anyRequest) + `@PreAuthorize DEALER/BUYER/ADMIN` | tələb | yoxdur |
+| PUT | `/api/media/local/{key}` | `LMC:30` | permitAll (`SC:194`); yalnız `app.aws.enabled=false` olanda mövcuddur | tələb | ölçü limiti gövdədə (`LMC:57-63`) |
+| GET/HEAD | `/media/files/**` | `config/LocalMediaConfig.java` | permitAll (`SC:185-186`) | — | — |
+| POST | `/api/cars/{carId}/media` (köhnə multipart) | `MC:22` | `DEALER` | tələb | 25 fayl (`MS:1030`) |
+| DELETE | `/api/cars/{carId}/media/{mediaId}` (köhnə) | `MC:32` | `DEALER/ADMIN` (servis yalnız sahibə icazə verir) | tələb | — |
+| POST | `/api/mobile/v1/media/presign` | `MMC:31` | authenticated (`SC:139`) | yox | istifadəçi limiti |
+| POST | `/api/mobile/v1/media/confirm` | `MMC:39` | authenticated | yox | — (trim sahələri **ötürülmür**, `MMC:44-45`) |
+| POST | `/api/mobile/v1/media/discard` | `MMC:48` | authenticated | yox | — |
+| POST | `/api/mobile/v1/media/draft` | — | **yoxdur** (mobil qonaq yolu bu budaqda yoxdur; `feature/mobile-media-parity` birləşdirilməyib) | — | — |
+
+Media-nı **saxlayan** (domenin istehlakçısı olan) endpoint-lər: `POST/PUT /api/cars` (`imageUrls`, `videoUrl`,
+`imageDimensions`), `POST /api/dealers/me/business-application` (`logoUrl`, `coverPhotoUrls`, `documents`),
+`PUT /api/dealers/me/salon` və `/submit` (`logoUrl`, `coverPhotoUrls`, `documents`), mobil ekvivalentləri.
+
+### 2.2 Web (apps/public)
+
+| Yer | Fayl | Qeyd |
+|---|---|---|
+| `/elanlar/yarat` media addımı | `S3M` (+ `ListingMediaGallery`, `PhotoUploadSlots`, `VideoUploadSlot`, `MediaPreviewLightbox` — `packages/ui/src/components/listing-media/`) | qonaq və daxil olmuş eyni kod; fərq yalnız `ensureDraftId` |
+| Video kəsmə | `create-listing/VideoTrimModal.tsx` | hər etibarlı seçimdə açılır |
+| Draft | `CLV:197-214` `ensureDraftId` → `ensureCsrf()` → `POST /media/draft`; paralel çağırışlar bir draft paylaşır; xətada promise sıfırlanır | daxil olmuşda `undefined` |
+| HTTP | `UMU` (`uploadFileViaPresign`, `createMediaDraft`, `importMediaFromUrl`, `resolveMediaUploadErrorMessage`) | |
+| Elan redaktəsi | `EditListingView` → eyni `Step3Media` | |
+| Logo/örtük | `FileUpload` (`FU`) → `BusinessApplicationView` (`/avtosalonlar/qosul`), `SalonVerificationView` (kabinet) | `deferUpload`: fayllar submit-ə qədər yüklənmir; **link yapışdırmaq gecikdirilmir** (🐞 MEDIA-WEB-020) |
+
+### 2.3 Mobil (apps/mobile)
+
+| Ekran / sinif | Fayl |
+|---|---|
+| Elan forması media bölməsi | `features/listings/presentation/widgets/listing_media_section.dart` |
+| Koordinator | `presentation/listing_media_coordinator.dart` (qonaqda 550 ms "simulyasiya" yükləmə, real yükləmə yox) |
+| Yükləmə vəziyyəti | `presentation/listing_media_controller.dart` (`queued/uploading/uploaded/failed/cancelled`) |
+| HTTP | `ALMU` (presign `uploadKey = sha256(localId)` → PUT → confirm; xətada `discard`) |
+| Seçici | `data/image_picker_listing_media_picker.dart` (kamera videosu 90 s; qalereya videosuna müddət yoxlaması yoxdur) |
+| Lokal saxlama | `data/private_listing_media_file_store.dart` (sahib/elan qovluğu) |
+| Göndərmə | `listing_form_screen.dart:395-404`: qonaq → `InlineOtpSheet` → `uploadPending()` → `readyForSubmit` |
+| Logo/örtük | `features/business/data/business_application_repository_impl.dart:81-125`, `features/salon/data/salon_repository_impl.dart:46-…` |
+
+### 2.4 Admin panel (apps/admin)
+
+`src/shared/media/upload.ts` — eyni presign/PUT/confirm (fetch ilə); `CarFormModal.tsx:247` (elan şəkilləri,
+admin-in öz `{adminId}/photos/...` qovluğunda), `DealerFormModal.tsx:284-288` (logo/örtük + `import-url`).
+Xəta mətni real səbəbi itirir: `'presign failed'`, `'upload failed'`, `'confirm failed'` (🐞 MEDIA-ADMIN-001).
+
+## 3. Axınlar addım-addım
+
+### 3.1 Elan şəkli — web (qonaq və daxil olmuş eynidir)
+
+1. `S3M.handleUploadImages` (`S3M:164-237`): ümumi say `> 25` → `listing.media.maxPhotos`, heç nə yüklənmir.
+   Hər fayl üçün blob önizləmə dərhal göstərilir, plitədə "Yüklənir…".
+2. `ensureDraftId()` (bir dəfə): qonaqda `GET /api/auth/csrf` + `POST /api/media/draft` → `{draftId}`; daxil
+   olmuşda `undefined`. Xəta → bütün bu partiyanın plitələri silinir, real səbəb göstərilir.
+3. Hər fayl ardıcıl: `resizeImageIfNeeded` (`RSZ:37-83`) — uzun kənar > 1024 və ya ölçü > 5 MB olarsa
+   **1024 px uzun kənara** JPEG kimi kiçildir; **sonra** `validateListingImageFile` (`VMF:69-115`: boş, 10 MB,
+   MIME, magic bytes, MIME↔bytes uyğunluğu, qısa kənar ≥ 640, uzun kənar ≤ 10 000, bulanıq/çərçivə/skrinşot).
+   Ardıcıllıq səbəbindən 16:9 telefon şəkli (1920×1080 → 1024×576) "çox kiçik" kimi rədd edilir (🐞 MEDIA-WEB-030).
+4. SHA-256 məzmun hash-i ilə dublikat yoxlaması (`S3M:210-216`) → `listing.media.imageDuplicate`.
+5. `uploadFileViaPresign(file,'IMAGE',undefined,draftId)` (`UMU:133-167`):
+   1. `POST /media/presign {filename, contentType, mediaType, fileSize, draftId?}` →
+      `MS.createPresignedUpload` (`MS:162-170`) və ya `createPresignedDraftUpload` (`MS:177-185`):
+      limit → `validatePresignRequest` (`MS:189-230`: tip IMAGE/VIDEO/DOCUMENT/LOGO/COVER, MIME siyahısı, elan
+      edilən ölçü) → limit sayğacı yalnız keçən sorğuda artır → açar `{userId}|draft-{draftId}/{photos|videos|documents}/{uploadKey|uuid}{.ext}`
+      (genişlənmə `contentType`-dan, fayl adından yox, `MS:224`).
+      S3: `uploads/<açar>` üçün 15 dəq imzalı PUT, `Content-Type` və `Content-Length` imzaya daxildir (`MS:242-255`).
+      Lokal: `uploadUrl = {backend}/api/media/local/<açar>`, `publicUrl = {local-public-url}/<açar>` (`MS:233-240`).
+   2. `PUT uploadUrl` (`UMU:51-93`): S3-ə cookie-siz (`credentials:'omit'`), lokala cookie + `X-XSRF-TOKEN` ilə.
+      Şəbəkə xətası və 5xx 500 ms, 1500 ms sonra təkrarlanır; 4xx-in də təkrarlanması səhvdir (🐞 MEDIA-WEB-012).
+   3. `POST /media/confirm {publicUrl, mediaType, draftId?}` → `MS.confirmUploadAt` (`MS:289-314`):
+      sahiblik (`MS:1277-1311`: URL bizim saxlancdır, `..` yoxdur, açar forması, prefiks = istifadəçi/draft) →
+      `validateStoredObject` (`MS:1370-1474`: S3-də HEAD ölçü + məhdud yükləmə; magic bytes; şəkildə ölçü
+      (`MS:1503-1520`: qısa kənar ≥ 640, uzun ≤ 10 000, piksel ≤ 40 M; xəta `params` ilə width/height/min/max) və
+      keyfiyyət (`MediaImageQualityProbe`)) → **normallaşdırma** (`MS:644-661`): EXIF düzəlişi, 1024 px uzun kənar,
+      ≤ 250 KB JPEG, eyni açara yazılır, su nişanı **yoxdur** → cavab `{publicUrl, width, height}`.
+      İstənilən rədd → fayl saxlancdan silinir (`MS:300-306`). Gözlənilməz istisna → `media.decode_failed`.
+6. Uğurda plitə blob-dan real URL-ə keçir (`S3M:218-231`), ölçülər modul keşinə yazılır (`UMU:28,163-165`) və
+   elan göndərilərkən `imageDimensions` kimi ötürülür. Xəta → plitə silinir, `resolveMediaUploadErrorMessage`
+   real səbəbi göstərir (şəbəkə / saxlanc / backend kodu); xəbərdarlıq bölmənin **altında** (video blokundan sonra)
+   çıxır (⚠️ MEDIA-VIS-010).
+7. Sıra/əsas şəkil: `ListingMediaGallery` yalnız formadakı `imageUrls` sırasını dəyişir; ilk URL dərcdə `is_primary`.
+
+### 3.2 Video — web (kəsmə ilə)
+
+1. `S3M.handleUploadVideo` (`S3M:244-252`): `validateListingVideoFile` (`VMF:149-186`: 200 MB, MIME, ftyp brendi —
+   HEIC/M4A rədd, `<video>` ilə müddət); 5 s-dən qısa və ya 600 s-dən uzun → xəta, modal açılmır.
+2. Hər etibarlı seçimdə `VideoTrimModal` açılır (≤ 90 s olsa da). Defolt seçim `[0, min(müddət, 90)]`.
+3. `handleTrimConfirm` (`S3M:258-277`): seçim tam mənbədirsə (±0,05 s) **trim parametri göndərilmir**; əks halda
+   `trimStartSeconds/trimEndSeconds` confirm-ə əlavə olunur. Draft eyni.
+4. Backend `resolveVideoTrim` (`MS:1579-1616`): mənbə 5…90 s → trim nəzərə alınmır; 90…600 s → trim **tələb**
+   (`media.video_trim_required`), aralıq 5…90 s və mənbə daxilində (+0,5 s tolerans) olmalıdır
+   (`media.video_trim_invalid`); trim varsa sıxma+kəsmə **sinxron** (`MS:436-443`), uğursuzsa
+   `media.video_trim_failed` və fayl silinir; trim yoxdursa sıxma asinxron (`videoCompressionExecutor`, 1–2 axın,
+   növbə 50), uğursuzluq yükləməni pozmur (`MS:444-449`).
+5. `VideoCompressor`: H.264/AAC, ≤ 1280×720 (böyütmür), CRF 23, 180 s timeout, 80 MB tavan; eyni açara
+   `Cache-Control: no-cache` ilə yazılır (`MS:513-535`).
+6. Modal yükləmə bitənə qədər "emal olunur" vəziyyətində qalır; xətada "yenidən cəhd" (VideoTrimModal testləri).
+
+### 3.3 Qonaq → dərc (təhvil)
+
+1. Qonağın bütün faylları `draft-{draftId}/…` altında real yüklənir (3.1/3.2).
+2. "Elan yayımla" → `PublishOtpModal` (OTP) → sessiya → `POST /api/cars` `imageUrls` = draft URL-ləri (`CLV:265-268`
+   blob qalıqlarını süzür).
+3. `CS.attachMedia` (`CS:781-845`): hər URL üçün **yalnız** `assertOwnedStorageUrl` (`MS:326-328` → forma
+   yoxlaması: `{rəqəm}/…`, `draft-{uuid}/…`, `cars/{id}/…`) — **sahiblik və confirm yoxlanmır**
+   (🐞 MEDIA-SEC-004/005); ölçülər `imageDimensions`-dan, yoxdursa `probeDimensions`; `car_media` sətri.
+4. Fayllar **köçürülmür** — dərcdən sonra da `draft-{uuid}/photos/{id}.jpg` qalır və draftId URL-in içindədir.
+   Bu ID ilə istənilən ziyarətçi confirm/presign çağıra bilər (🐞 MEDIA-SEC-001/002, §8).
+5. **Bu an qonaq axını işləmir:** yaradılış formasındakı qiymət yoxlaması (`usePriceAssessment.tsx:37-53`,
+   2026-10-24 dev-ə birləşdi) qonaq üçün `POST /api/cars/price-assessment` → 401 → səssiz refresh 401 →
+   `/login`; qonaq formanı itirir (🐞 MEDIA-X-001; real brauzerdə görüldü, mövcud
+   `create-listing-edge-cases.spec.ts` guest testi də indi düşür).
+
+### 3.4 Dərc anında su nişanı
+
+`watermarkApprovedListing` (`MS:560-580`) — təsdiqdə (`CS:372`, `AdminService:163`, `ListingModerationService:248`):
+hər hələ damğalanmamış şəkil üçün saxlancdan oxu → 1024 px → diaqonal "Avtoline.az" → ≤ 250 KB JPEG eyni açara;
+`system_watermarked=true`, ölçülər yenilənir. Bir şəkil uğursuz olsa `false` qaytarır və dərc **bloklanır**.
+Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən URL-lər `systemWatermarked`-i saxlayır (`CS:827`).
+
+### 3.5 Elan silinməsi və sahibsiz fayllar
+
+- `deleteCar`/`deleteCarAsAdmin`/`purgeListing` → `purgeStoredMedia` (`CS:609-615`) hər `car_media.s3_key`-i
+  saxlancdan silir (başqasının faylı olsa belə — 🐞 MEDIA-SEC-004).
+- Redaktədə çıxarılan şəkillərin sətri silinir (`CS:860`), faylı qalır → təmizləmə işinə qalır.
+- `OJ` (`OJ:77-119`, cron `app.media.orphan-cleanup-cron`, defolt **söndürülü** və **dry-run**): `uploads/` (və ya lokal
+  qovluq) altında `{userId|draft-uuid}/{photos|videos|documents}/…` formalı, `grace-hours`-dan köhnə və `MRC`-ə görə heç
+  bir cədvəldə (car_media, dealers logo/cover/pending_profile, business_applications, verification, brand
+  authorization) olmayan obyektləri silir; `cars/{id}/…` heç vaxt silinmir.
+
+### 3.6 Logo / örtük / sənəd
+
+- Web `FileUpload` (`FU`): `deferUpload` ilə fayllar submit-də `flush()` ilə yüklənir (qonaq OTP-dən sonra);
+  örtük əvvəl brauzerdə `validateCoverFile` (≥ 1010×323, ≤ 10 MB, magic bytes), sonra `COVER` presign/confirm
+  (`CIV`: eyni hədlər + 40 MP + kəsilmiş JPEG-in rəddi). Logo `LOGO` (qısa kənar ≥ 120, keyfiyyət yoxlaması yox).
+- Link yapışdırma (`FU:217-255`): brauzer `fetch` → uğurda `onUploadFile`, CORS xətasında `import-url`.
+  `deferUpload`-a baxmır → qonaqda `import-url` 401 → `/login`, forma itir (🐞 MEDIA-WEB-020, real brauzerdə görüldü).
+- Backend: müraciətdə yeni örtüklər yenidən `confirmUpload(userId, url, "COVER")` (`BAS:79-84`), salonda da
+  (`DSS:427-431`). **Logo URL-i və `documents` heç yoxlanmır** — istənilən sətir saxlanır (🐞 MEDIA-SEC-006/007).
+- Sənəd oxuma: `BAS:240-243` → `toReadableUrls` → `MS.toReadableUrl` (`MS:1223-1245`) URL-dən açarı çıxarır və
+  **istənilən** açar üçün 30 dəqiqəlik imzalı GET verir (🐞 MEDIA-SEC-008, yalnız S3 rejimində).
+- Mobil: logo `LOGO`, örtük **`IMAGE`** kimi yüklənir (elan şəkli qaydaları) — web ilə fərq (🐞 MEDIA-PARITY-004).
+- Web-də yeni müraciət `documents` göndərmir; `validateBusinessDocumentFile`/`BUSINESS_DOCUMENT_MEDIA` (10 MB, şəkil+PDF)
+  heç yerdə istifadə olunmur və backend `DOCUMENT` (yalnız PDF, 3 MB) ilə uyğun deyil.
+
+### 3.7 URL-dən idxal
+
+`MS.importFromUrl` (`MS:808-875`): http/https, host qadağan siyahısı (localhost, 10/8, 172.16/12, 192.168/16,
+169.254/16, `.internal`, metadata) + DNS həllindən sonra loopback/link-local/site-local/multicast/CGNAT (`MS:967-1016`);
+yönləndirmələr əl ilə, hər addım yoxlanır, ≤ 4 addım; 10 s bağlantı, 25 s cavab; gövdə 10 MB-da kəsilir; MIME
+magic bytes ilə; `COVER` → `CIV`, qalanı ölçü (LOGO 120, IMAGE 640); `{userId}/photos/{uuid}` altında saxlanır.
+Keyfiyyət yoxlaması və normallaşdırma **yoxdur** (confirm-dən fərqli). Mənbə URL heç vaxt saxlanmır.
+
+### 3.8 Mobil yükləmə (bu budaq)
+
+1. Seçim → `ListingMediaAsset` (MIME + ölçü yoxlaması: 10 MB / 200 MB, şəkil üçün MD5 dublikat), şəxsi qovluğa kopya.
+2. Daxil olmuş: dərhal `upload()`; qonaq: 550 ms simulyasiya, status `queued` (heç nə göndərilmir).
+3. Göndərmədə qonaq OTP keçir → `uploadPending()` → hər element `ALMU.upload`:
+   presign (`uploadKey = sha256(localId)`, təkrarda eyni açar) → `PUT` (`Content-Type`, `Content-Length`, axın) →
+   confirm (`publicUrl`, `mediaType`) → `{publicUrl,width,height}`. İstənilən xətada `discard` (ən yaxşı cəhd), xəta qalır.
+4. Uğursuz element qırmızı çərçivə + ikon; **səbəb göstərilmir** (🐞 MEDIA-MOB-020). Trim yoxdur: qalereyadan
+   > 90 s video `media.video_trim_required` ilə rədd olunur (web-də kəsmə modalı var).
+
+## 4. Məlumat və vəziyyət modeli
+
+**`car_media`** (`CarMedia.java`; V1 + `V58__car_media_dimensions.sql` + `V70__car_media_system_watermark_provenance.sql`):
+`id`, `url` (tam ictimai URL), `s3_key` (`extractS3Key(url)`), `media_type` IMAGE|VIDEO, `is_primary`, `display_order`,
+`file_size_bytes`, `content_type` (presign axınında boş), `width`, `height`, `system_watermarked` (default false),
+`car_id` FK → cars ON DELETE CASCADE, `created_at`. Faylın DB-yə **yeganə** daimi bağlantısı budur; presign/confirm heç
+bir sətir yazmır.
+
+Digər URL saxlayan sütunlar (`MRC:45-64`): `dealers.logo_url/cover_photo_url/cover_photo_urls/pending_profile`,
+`business_applications.logo_url/cover_photo_urls/documents`, `dealer_verification_requests.documents`,
+`dealer_brand_authorizations.documents`.
+
+**Saxlanc açarları:** `uploads/{userId}/{photos|videos|documents}/{id}{ext}`, `uploads/draft-{uuid}/…`,
+köhnə `cars/{carId}/{uuid}{ext}`. Lokal rejimdə `uploads/` prefiksi yoxdur (`{storage-path}/{açar}`).
+`{id}` = `uploadKey` (32–64 `[A-Za-z0-9_-]`) və ya təsadüfi UUID. Normallaşdırılmış şəkil `.png`/`.webp` açarında da JPEG-dir.
+
+**Limit sayğacları** (`RateLimitStore`: yaddaş və ya Redis): `rl:media-presign-user:{userId}`, `rl:media-draft-ip:{ip}`.
+
+**Web:** `uploadedImageDimensions` modul keşi (URL → ölçü, səhifə ömrü); draftId `CLV`-də ref-də (səhifə ömrü, yenidən
+yükləmədə yeni draft). **Mobil:** media faylları sahib/elan qovluğunda, layihə qaralaması `SecureListingDraftStore`-da.
+
+## 5. Qaydalar və limitlər (konfiqurasiya)
+
+| Xassə | Env | Defolt | Təsir |
+|---|---|---|---|
+| `app.aws.enabled` | `AWS_ENABLED` | false (prod: true) | S3 presign vs lokal PUT (`LMC` yalnız false-da) |
+| `app.aws.region` / `app.aws.s3.bucket-name` | `AWS_REGION` / `AWS_S3_BUCKET` | eu-central-1 / cars-media-dev | açar və URL |
+| `app.aws.access-key` / `secret-key` | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | boş | |
+| `app.media.cdn-base-url` | `MEDIA_CDN_BASE_URL` | boş | ictimai URL CDN ilə; köhnə S3 URL-ləri də tanınır |
+| `app.media.local.storage-path` | `MEDIA_LOCAL_PATH` | `./data/uploads` | lokal saxlanc (stend: `.e2e-stack/uploads`) |
+| `app.media.local.public-url` | `MEDIA_LOCAL_PUBLIC_URL` | `http://localhost:8080/media/files` | lokal ictimai URL və "bizim URL" yoxlaması |
+| `app.backend.public-url` | `BACKEND_PUBLIC_URL` | `http://localhost:8080` | lokal `uploadUrl` |
+| `app.media.video-compress-enabled` | `MEDIA_VIDEO_COMPRESS_ENABLED` | true | false-da trim tələb olunan video **həmişə** `trim_failed` |
+| `app.media.ffmpeg-path` | `MEDIA_FFMPEG_PATH` | `ffmpeg` | |
+| `app.media.presign.user-max` / `user-window-minutes` | `MEDIA_PRESIGN_USER_MAX` / `…_WINDOW_MINUTES` | 30 / 60 | istifadəçi başına presign |
+| `app.media.draft.ip-max` / `ip-window-minutes` | `MEDIA_DRAFT_IP_MAX` / `…_WINDOW_MINUTES` | 60 / 60 | IP başına draft + qonaq presign (ortaq); stenddə hamı bir IP-dir |
+| `app.media.orphan-cleanup-enabled` | `MEDIA_ORPHAN_CLEANUP_ENABLED` | false | təmizləmə işi |
+| `app.media.orphan-cleanup-dry-run` | `MEDIA_ORPHAN_CLEANUP_DRY_RUN` | true | yalnız log |
+| `app.media.orphan-cleanup-grace-hours` | `MEDIA_ORPHAN_CLEANUP_GRACE_HOURS` | 48 | |
+| `app.media.orphan-cleanup-cron` | `MEDIA_ORPHAN_CLEANUP_CRON` | `0 0 4 * * *` | |
+| `spring.servlet.multipart.max-file-size` / `max-request-size` | — | 25MB / 30MB | yalnız köhnə multipart |
+| Elan qaydaları (`LML`, web `LISTING_MEDIA`) | kod | 3–25 şəkil, 1 video; 10 MB / 200 MB; 640…10 000 px; ≤ 40 MP (yalnız backend); video 5…90 s, kəsmə ilə 600 s-ə qədər; jpeg/png/webp, mp4/mov | **dəyişməz (owner)** |
+| Logo / örtük | kod | logo qısa kənar ≥ 120; örtük ≥ 1010×323, ≤ 10 000, ≤ 40 MP | |
+| Sənəd | kod | yalnız PDF, 3 MB | |
+| Normallaşdırma / su nişanı | kod | 1024 px, ≤ 250 KB, JPEG 0.76→0.60 | |
+| Presign ömrü / oxuma linki | kod | PUT 15 dəq, GET 30 dəq | |
+| Web PUT təkrarı | kod | 500 ms, 1500 ms | |
+| Mobil Dio | kod | connect 15 s, send/receive 30 s | böyük videoda send timeout riski — yoxlanmayıb |
+
+## 6. Xətalar
+
+Cavab `{status, code, params?, timestamp}`; ölçü xətalarında `params` (məs. `width,height,min,max`). Web mətni:
+`resolveMediaUploadErrorMessage` (`UMU:99-111`) → şəbəkə/saxlanc → `getApiErrorMessage` (`ERROR_I18N_KEYS[code] ?? error.<code>`),
+tapılmasa fallback "Yükləmə uğursuz oldu. Yenidən cəhd edin.". Mobil: elan mediasında **heç bir mətn** (qırmızı plitə, 🐞 MEDIA-MOB-020);
+logo/örtükdə `FailureMapper`.
+
+| `ErrorCode` (kod) | HTTP | Nə vaxt | Web-də (az) | Mobildə |
+|---|---|---|---|---|
+| `MEDIA_DRAFT_REQUIRED` (`media.draft_required`) | 400 | anonim presign/confirm draftId-siz | **generic "Yükləmə uğursuz oldu"** (mətn yoxdur, 🐞 MEDIA-I18N-004) | — |
+| `MEDIA_DRAFT_RATE_LIMIT` | 429 | IP limiti | **generic** (🐞 MEDIA-I18N-004) | — |
+| `MEDIA_PRESIGN_RATE_LIMIT` | 429 | istifadəçi limiti | mətn var | qırmızı plitə |
+| `MEDIA_UNSUPPORTED_TYPE` | 400 | MIME/magic bytes/ölçü 0 | "Dəstəklənməyən fayl formatı" | qırmızı plitə |
+| `MEDIA_IMAGE_TOO_LARGE` / `MEDIA_VIDEO_TOO_LARGE` | 400 | 10 MB / 200 MB | "Şəkil çox böyükdür (maks. 10 MB)" / "Video … 200 MB" | qırmızı plitə |
+| `MEDIA_DOCUMENT_TOO_LARGE` | 400 | > 3 MB PDF | "Sənəd çox böyükdür (**maks. 10 MB**)" — yanlış rəqəm (🐞 MEDIA-I18N-005) | — |
+| `MEDIA_IMAGE_DIMENSIONS` | 400 | kənar/piksel | "Şəklin ölçüsü {w}×{h}px — tələb olunan aralıq …" | qırmızı plitə |
+| `MEDIA_COVER_DIMENSIONS` | 400 | örtük | mətn var | `FailureMapper` |
+| `MEDIA_IMAGE_BLURRY` / `_FRAMED` / `_SCREENSHOT` | 400 | keyfiyyət | öz mətnləri | qırmızı plitə |
+| `MEDIA_VIDEO_DURATION` | 400 | < 5 s və ya > 600 s | "Video 5–90 saniyə arasında olmalıdır" | qırmızı plitə |
+| `MEDIA_VIDEO_TRIM_REQUIRED` / `_INVALID` / `_FAILED` | 400 | 3.2 | **generic** (🐞 MEDIA-I18N-004); trim modalında "yenidən cəhd" | qırmızı plitə (trim UI yoxdur) |
+| `MEDIA_DECODE_FAILED` / `MEDIA_PROBE_FAILED` / `MEDIA_STORAGE_READ_FAILED` | 400 | zədəli fayl / probe / saxlanc oxunmadı | öz mətnləri | qırmızı plitə |
+| `MEDIA_NOT_FOUND` | 404 | confirm, amma obyekt yoxdur | "Media tapılmadı" | qırmızı plitə |
+| `MEDIA_NOT_AUTHORIZED` | 403 | başqasının qovluğu/draftı; köhnə delete | "Media əməliyyatına icazə yoxdur" | — |
+| `MEDIA_PATH_FORBIDDEN` | 403 | lokal PUT başqa prefiksə | mətn var | — |
+| `MEDIA_PATH_INVALID` | 400 | açar forması / `..` | mətn var | — |
+| `MEDIA_URL_INVALID` | 400 | bizim saxlanc deyil / idxalda səhv URL | "Keçərsiz şəkil linki" | — |
+| `MEDIA_URL_FETCH_FAILED` / `MEDIA_URL_FORBIDDEN_HOST` | 400 | idxal | mətnlər var | — |
+| `VALIDATION_FAILED` | 400 | DTO (`@NotBlank`, `@Pattern`, `@Positive`, `uploadKey` 32–64) | fallback | — |
+| `VALIDATION_REQUIRED` | 400 | lokal PUT boş gövdə | fallback | — |
+| `AUTH_FORBIDDEN` | 403 | CSRF yoxdur | klient tokeni yeniləyib bir dəfə təkrarlayır | — |
+| `AUTH_UNAUTHORIZED` | 401 | `import-url` qonaq, mobil Bearer-siz | **`/login`-ə yönləndirmə** (🐞 MEDIA-WEB-020) | — |
+| (cavab yoxdur) | — | PUT şəbəkə | "…internet bağlantısı" (`listing.media.uploadFailedNetwork`) | qırmızı plitə |
+
+## 7. Web ↔ mobil uyğunluğu
+
+| Funksiya | Web | Mobil | Fərq / səbəb |
+|---|---|---|---|
+| Qonaq yükləməsi | real, `draft-{uuid}` | göndərmədə OTP-dən sonra real (öncə simulyasiya) | mobil paritet `feature/mobile-media-parity`-dədir, birləşdirilməyib |
+| Video kəsmə | modal, 600 s-ə qədər | **yoxdur**; > 90 s qalereya videosu server tərəfindən rədd | eyni budaq |
+| Brauzer/klient yoxlaması | magic bytes, ölçü, keyfiyyət, dublikat | MIME + ölçü + dublikat (MD5); ölçü/keyfiyyət yalnız serverdə | |
+| 40 MP limiti | klientdə yoxdur (amma resize "çox kiçik" edir) | yoxdur | server həmişə yoxlayır |
+| Geniş (16:9) şəkil | **rədd** (🐞 MEDIA-WEB-030) | qəbul (server orijinalı yoxlayır) | web resize ardıcıllığı |
+| Təkrar cəhd | PUT 2 dəfə; yeni presign yeni açar | eyni `uploadKey` → eyni açar | |
+| Xətada server faylı | confirm rədd edəndə server silir; PUT xətasında heç nə | `discard` çağırır | web-də `discard` endpoint-i yoxdur |
+| Xəta səbəbi | göstərilir (5 kod istisna) | **göstərilmir** (🐞 MEDIA-MOB-020) | |
+| Örtük qaydası | `COVER` | **`IMAGE`** (🐞 MEDIA-PARITY-004) | |
+| Logo | `LOGO` | `LOGO` | |
+| Link ilə idxal | var (FileUpload) | yoxdur | |
+| Auth | cookie + CSRF | Bearer, CSRF yox | |
+| az/en/ru | ✅ (`mediaI18n.test.ts`) | ARB (yoxlanmayıb, ❌) | |
+
+## 8. Təhlükəsizlik
+
+| Təhdid | Müdafiə (kod) | Test |
+|---|---|---|
+| Saxta `Content-Type` | confirm-də magic bytes (`MS:1442-1445`), lokal PUT-da da (`LMC:68`) | MEDIA-CONFIRM-007 🧪 |
+| Ölçü yalanı | S3 imzasında `Content-Length`; confirm-də HEAD + məhdud yükləmə (`MS:1388-1406,1618-1636`); lokalda gövdə kəsilir | MEDIA-LOCAL-004 🧪, MEDIA-CONFIRM-010 |
+| Dekompressiya bombası | 40 MP + kənar limiti decode-dan əvvəl | MEDIA-RULE-006 |
+| Başqasının yüklənməsini təsdiq/silmə (müəllif kimi) | prefiks yoxlaması (`MS:1288,1307`) | MEDIA-CONFIRM-004/006 🧪 |
+| Yol keçidi (`..`) | `MS:1285`, `LMC:54` | MEDIA-CONFIRM-003 |
+| CSRF | permitAll olsa da CSRF tələb olunur | MEDIA-DRAFT-002, MEDIA-PRESIGN-003, MEDIA-LOCAL-001 |
+| Qonaq spam | IP limiti (mint + presign ortaq) | MEDIA-DRAFT-003 🧪 |
+| Saxlanc doldurma | istifadəçi limiti + təmizləmə işi | MEDIA-PRESIGN-008 🧪, MEDIA-ORPHAN-* |
+| SSRF (`import-url`) | host siyahısı + DNS + əl ilə yönləndirmə + ölçü | MEDIA-IMPORT-002 🧪 |
+| **Dərc olunmuş qonaq şəklinin silinməsi** | **yoxdur** — draftId URL-dədir; `confirm(mediaType=VIDEO)` validasiyanı uğursuz edir və `MS:300-302` faylı silir | 🐞 MEDIA-SEC-001 |
+| **Dərc olunmuş qonaq şəklinin dəyişdirilməsi** | **yoxdur** — draftId + `uploadKey`=fayl ID → presign eyni açarı verir, PUT üzərinə yazır | 🐞 MEDIA-SEC-002 |
+| **Moderasiyadan keçmiş, damğalı şəklin dəyişdirilməsi (sahib)** | **yoxdur** — `uploadKey` deterministikdir; `MS:322-325` şərhi ("heç nə üzərinə yazmağa imkan vermir") yanlışdır | 🐞 MEDIA-SEC-003 |
+| **Başqasının fayllarını elana qoşmaq / sildirmək** | **yoxdur** — `assertOwnedStorageUrl` yalnız forma | 🐞 MEDIA-SEC-004 |
+| **Təsdiqlənməmiş faylın qoşulması** | **yoxdur** — validasiyasız, normallaşdırılmamış fayl elana düşür | 🐞 MEDIA-SEC-005 |
+| **Logo/sənəd URL-i yoxlanmır** | **yoxdur** (`BAS:103,117-119`, `DSS:447,474-482`) | 🐞 MEDIA-SEC-006/007 |
+| **İxtiyari açar üçün imzalı oxuma linki** | **yoxdur** (`MS:1223-1245`) | 🐞 MEDIA-SEC-008 |
+| **Oxşar adlı kənar bucket** | `isOurStorageUrl` son şərti `contains(".amazonaws.com/") && contains(bucket)` (`MS:1345`) | 🐞 MEDIA-SEC-009 |
+
+**Açıq risklər:** yuxarıdakı 🐞; prod-da S3 bucket/CloudFront siyasəti (ictimai oxuma, CORS) koddan görünmür — **yoxlanmayıb**;
+təmizləmə işi prod-da açıq olub-olmadığı — yoxlanmayıb.
+
+## 9. Məlum boşluqlar və qərarlar
+
+**Qərarlar (owner):** elan media qaydaları dəyişməzdir; qonaq və daxil olmuş eyni mexanizm (`c443d606`); trim modalı
+həmişə açılır; S3 açar sahibliyi "struktur" sayılırdı (agent təsvirində "qəbul edilmiş güzəşt") — **MEDIA-SEC-001/002/004
+bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
+
+**Açıq (🐞 — CASES.md, FLOW-HEALTH.md), təhlükəsizlik birinci:**
+
+| ID | Problem | Yer | Bir sətirlik təklif |
+|---|---|---|---|
+| MEDIA-SEC-001 | draftId ilə yad şəxs canlı qonaq şəklini `confirm(VIDEO)` ilə silir | `MS:283-307`, `MS:300-302` | confirm-də `car_media`-da artıq istinad olunan açarı rədd et (və ya dərcdə faylları `{userId}/`-ə köçür) |
+| MEDIA-SEC-002 | draftId + `uploadKey` ilə yad şəxs canlı şəkli üzərinə yazır | `MS:177-185,226-228` | draft presign-də `uploadKey`-i qəbul etmə / mövcud açar üçün presign vermə; S3 PUT-a `If-None-Match: *` |
+| MEDIA-SEC-003 | sahib eyni `uploadKey` ilə moderasiyadan keçmiş, damğalı şəkli dəyişir | `MS:226-228`, şərh `MS:322-325` | `car_media`-da olan açar üçün presign-i rədd et; S3-də `If-None-Match: *` (bucket siyasəti ilə məcburi) |
+| MEDIA-SEC-004 | başqasının URL-lərini qoşmaq; elan silinəndə onun faylları silinir | `MS:326-328`, `CS:801,834,609-615` | `assertOwnedStorageUrl(userId, url)`: prefiks = istifadəçi və ya bu istifadəçinin OTP ilə bağlı draftı |
+| MEDIA-SEC-005 | confirm olunmamış fayl qoşulur | `CS:801` | confirm-də "təsdiqləndi" işarəsi (DB/Redis) saxla, qoşmada tələb et |
+| MEDIA-SEC-006 | müraciətdə `logoUrl`/`documents` yoxlanmır | `BAS:103,117-119` | logo üçün `confirmUpload(...,"LOGO")`, sənəd üçün `"DOCUMENT"` (yalnız öz qovluğu) |
+| MEDIA-SEC-007 | salonda `logoUrl` (və `documents`) yoxlanmır | `DSS:447,474-482` | eyni |
+| MEDIA-SEC-008 | `toReadableUrl` istənilən açarı imzalayır | `MS:1223-1245`, `BAS:242` | yalnız `uploads/{müraciətçi}/documents/` açarlarını imzala |
+| MEDIA-SEC-009 | oxşar adlı kənar bucket URL-i "bizim" sayılır | `MS:1345` | son `contains` şərtini sil (yalnız kanonik host və CDN) |
+| MEDIA-X-001 | qonaq qiymət yazan kimi `/login`-ə atılır (media axını qırılır) | `usePriceAssessment.tsx:38`, `SC` (qayda yoxdur) — **listing-agent / auth-agent** | `POST /api/cars/price-assessment`-i permitAll et və ya çağırışı `skipAuthRedirect` ilə et |
+| MEDIA-WEB-030 | 16:9 telefon şəkli brauzerdə "çox kiçik" | `S3M:196-197`, `RSZ:44-57` | ölçü yoxlamasını resize-dan **əvvəl** orijinal fayla et (və ya qısa kənarı 640-dan aşağı salma) |
+| MEDIA-WEB-020 | qonaq logo linki yapışdıranda `/login`-ə atılır | `FU:217-255` | `deferUpload`-da linki pending kimi saxla, `flush()`-da yüklə |
+| MEDIA-WEB-012 | PUT 4xx də təkrarlanır | `UMU:71-93` | 4xx-i `catch`-dan kənarda at (və ya `catch`-da `MediaPutError(server,<500)`-ü yenidən at) |
+| MEDIA-I18N-004 | 5 media kodunun mətni yoxdur | `errorMessages.ts`, `mapApiError.ts` | az/en/ru `error.media.video_trim_*`, `draft_required`, `draft_rate_limit` əlavə et |
+| MEDIA-I18N-005 | sənəd limiti mətndə 10 MB, kodda 3 MB | `errorMessages.ts` | mətni 3 MB et |
+| MEDIA-MOB-020 | mobil uğursuz yükləmədə səbəb göstərilmir | `listing_media_controller.dart:212-222` | xəta kodunu elementdə saxla, plitə altında ARB mətni göstər |
+| MEDIA-PARITY-004 | mobil örtüyü `IMAGE` kimi yükləyir | `business_application_repository_impl.dart:89`, `salon_repository_impl.dart:53` | `isLogo ? 'LOGO' : 'COVER'` |
+| MEDIA-ADMIN-001 | admin yükləmə xətası səbəbi itirir | `apps/admin/src/shared/media/upload.ts:41,57,68` | cavab gövdəsindəki `code`-u xətaya qoy, `getApiErrorMessage` ilə göstər |
+| MEDIA-ADMIN-002 | köhnə `DELETE /api/cars/{id}/media/{mediaId}` ADMIN-ə icazə verir, servis rədd edir | `MC:33`, `MS:1072` | admin üçün sahiblik yoxlamasını keç və ya endpoint-i sil |
+
+**Zəif yerlər (qərar lazımdır):** `MediaDraftRateLimiter` javadoc-u confirm-in də sayıldığını deyir, sayılmır; xəta mesajı
+şəkil slotlarından ~450 px aşağıda (video blokundan sonra) çıxır — 1280-də ekrandan kənarda qala bilər (MEDIA-VIS-010);
+yükləmə gedərkən bucaq siyahısı artıq "1/3" göstərir; `PhotoUploadSlots`-da klaviatura ilə sıra dəyişmə yoxdur (yalnız
+"Əsas şəkil et"); `FileUpload` link sahəsinin label-i yoxdur (yalnız placeholder); web-də yarımçıq yüklənmiş faylı silmək
+üçün `discard` çağırılmır (təmizləmə işinə qalır); redaktədə çıxarılan şəkillərin faylı dərhal silinmir; stend public
+tətbiqi WebSocket-i `ws://localhost:8080`-ə (real dev portu) açır (e2e infrastruktur, media yox); `validateBusinessDocumentFile`
+ölü kod.
+
+**Yoxlanmayıb:** prod S3/CloudFront siyasətləri və CORS; Redis limit store; real S3-də presign PUT-un brauzerdən işləməsi
+(stend lokal saxlancdadır); ffmpeg-in prod konteynerdə mövcudluğu; mobil ekranların real cihazda görünüşü (tap avtomatlaşdırması
+yoxdur — yalnız widget testləri); mobil ARB media açarlarının az/en/ru pariteti; 200 MB videonun mobil Dio timeout-larına sığması.
+
+**Ən yaxşı təcrübə yoxlaması (2026-10-25):** birbaşa presigned PUT + server tərəfində confirm AWS-in tövsiyə etdiyi modeldir —
+dəyişməyə ehtiyac yoxdur. Üzərinə yazmanın qarşısı üçün S3 **conditional writes** (`If-None-Match: *`, 2024-08-dən) presigned
+URL-lə işləyir (başlıq imzaya daxil edilməlidir, SigV4) və bucket siyasəti ilə məcburi edilə bilər
+([AWS: conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.md),
+[enforce](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes-enforce.html),
+[elan](https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-s3-conditional-writes)) — MEDIA-SEC-002/003 üçün ən ucuz
+müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
+
+## 10. Dəyişiklik tarixçəsi
+
+| Tarix | Əvvəl → indi | Commit |
+|---|---|---|
+| 2026-10-24 | Yaradılış formasında qiymət yoxlaması yox idi → var; qonaq üçün 401 → `/login` (media axınını qırır, MEDIA-X-001) | `a1b97590` (listing-agent) |
+| 2026-10-12 | Qonaq yükləmələri təxirə salınırdı → `draft-{uuid}` ilə dərhal real; video kəsmə | `c443d606` |
+| 2026-10-25 | Media üçün yalnız köhnəlmiş `docs/MEDIA.md` var idi → bu FLOW.md + CASES.md; **kodda davranış dəyişikliyi yoxdur**; yeni testlər, 🐞 qeydləri | bu budaq |
