@@ -143,6 +143,7 @@ const en: TranslationDictionary = {
   'auth.quickLogin.title':  'Log in to continue',
   'auth.quickLogin.hint':   'Enter your mobile number — we will send an SMS code.',
   'auth.otp.send':          'Get code',
+  'auth.otp.digitLabel': 'Code digit {{n}} of {{total}}',
   'auth.otp.confirm':       'Verify',
   'auth.otp.verify':        'Verify code',
   'auth.otp.enter':         'Enter 6-digit code',

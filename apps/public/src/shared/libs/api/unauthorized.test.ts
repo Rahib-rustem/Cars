@@ -114,7 +114,7 @@ describe('public app onUnauthorized', () => {
    * elsewhere) but whose browser still has the cached user is thrown off a PUBLIC page to /login by
    * the bootstrap GET /auth/me → failed refresh → onUnauthorized. Expected: stay on the page as a
    * guest. Verified in a real browser too: e2e auth-session-ui.spec.ts. */
-  it.fails('on a public page the bootstrap /auth/me 401 does not force /login (🐞 AUTH-WEB-061)', async () => {
+  it('on a public page the bootstrap /auth/me 401 does not force /login (🐞 AUTH-WEB-061)', async () => {
     stubLocation('/elanlar');
     const apiClient = await publicClientAllUnauthorized();
     await expect(apiClient.get('/auth/me')).rejects.toBeTruthy();

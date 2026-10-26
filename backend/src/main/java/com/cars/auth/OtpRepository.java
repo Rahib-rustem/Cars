@@ -25,6 +25,20 @@ public interface OtpRepository extends JpaRepository<OtpCode, Long> {
     @Query("UPDATE OtpCode o SET o.attempts = o.attempts + 1 WHERE o.id = :id")
     void incrementAttempts(@Param("id") Long id);
 
+    /**
+     * Claims one comparison slot atomically — the row lock makes parallel verifies queue, so at
+     * most {@code max} comparisons ever happen per code. Runs in REQUIRES_NEW so a claimed slot
+     * stays spent when the verify then fails. @return 1 if claimed, 0 if the limit is reached.
+     */
+    @Modifying
+    @Query("UPDATE OtpCode o SET o.attempts = o.attempts + 1 WHERE o.id = :id AND o.attempts < :max")
+    int claimAttempt(@Param("id") Long id, @Param("max") int max);
+
+    /** Marks the code used only if nobody did first. @return 1 for the one winner, 0 otherwise. */
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("UPDATE OtpCode o SET o.used = true WHERE o.id = :id AND o.used = false")
+    int markUsed(@Param("id") Long id);
+
     // Cleanup expired/used codes
     @Modifying
     @Query("DELETE FROM OtpCode o WHERE o.expiresAt < :now OR o.used = true")

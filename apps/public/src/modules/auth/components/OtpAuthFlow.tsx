@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button, Alert, Input } from '@/design-system';
-import { getApiErrorMessage } from '@cars/shared/errors';
+import { getApiErrorMessage, isNetworkOrTimeoutError } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import {
   formatAzPhoneDisplay,
@@ -74,8 +74,13 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
       const res = await authApi.verifyOtp({ phone, code: otp });
       await onSuccess(res.data);
     } catch (err: unknown) {
-      setError(getApiErrorMessage(err, t('auth.error.otp.invalid'), t));
-      setOtp('');
+      if (isNetworkOrTimeoutError(err)) {
+        // the code may well be right — say it's the connection and keep it for a retry (AUTH-WEB-040)
+        setError(t('common.error.network'));
+      } else {
+        setError(getApiErrorMessage(err, t('auth.error.otp.invalid'), t));
+        setOtp('');
+      }
     } finally {
       setLoading(false);
     }

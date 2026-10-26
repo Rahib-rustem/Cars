@@ -357,7 +357,6 @@ class AuthHttpIntegrationTest {
      * The pattern accepts 0501234567 / 501234567 / 994501234567 / +994501234567 for one number,
      * so a direct API caller gets 3 sends per format (12 instead of 3) per 10 minutes. */
     @Test
-    @Disabled("🐞 AUTH-OTP-030 — phone not normalised server-side; see FLOW-HEALTH.md (auth)")
     void otpSend_sameNumberInAnotherFormat_sharesTheLimit_BUG() throws Exception {
         String e164 = newPhone();
         String local = "0" + e164.substring(4);

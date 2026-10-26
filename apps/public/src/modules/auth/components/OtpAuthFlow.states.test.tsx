@@ -223,7 +223,7 @@ describe('OtpAuthFlow — code step', () => {
 
   /** 🐞 AUTH-WEB-040: a network failure / timeout on verify falls back to "Kod yanlışdır" — the user
    * is told the code is wrong when it never reached the server, and the boxes are cleared. */
-  it.fails('a network failure on verify says it is a connection problem, not a wrong code (🐞 AUTH-WEB-040)', async () => {
+  it('a network failure on verify says it is a connection problem, not a wrong code (🐞 AUTH-WEB-040)', async () => {
     await goToCodeStep();
     verifyOtp.mockRejectedValueOnce(networkError());
     typeCode('123456');

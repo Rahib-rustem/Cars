@@ -791,6 +791,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authUnexpectedError => 'Sign-in failed. Please try again.';
 
   @override
+  String get authAccountDisabled => 'Account is disabled';
+
+  @override
+  String get authSmsUnavailable => 'SMS could not be sent. Try again later.';
+
+  @override
   String get authDismiss => 'Dismiss';
 
   @override

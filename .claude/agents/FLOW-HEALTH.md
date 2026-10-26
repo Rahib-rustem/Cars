@@ -86,14 +86,14 @@ All found 2026-10-24 while writing `docs/flows/auth/FLOW.md` + `CASES.md`. Each 
 expected-behaviour test that is disabled/skipped/`it.fails` and was seen failing; remove the marker
 together with the fix. Proposed fixes: FLOW.md §9.
 
-### Weakness — parallel OTP guesses bypass the 3-attempt limit (AUTH-CONC-001)
+### Fixed (2026-10-25, `769192d7`, branch fix/auth-bugs) — was weakness — parallel OTP guesses bypass the 3-attempt limit (AUTH-CONC-001)
 Domain: auth-agent
 Status: Open
 Flow: OTP verify (web + mobile)
 Detail: `OtpService.consumeOtp` reads `attempts` without a row lock; 10 parallel wrong guesses were all compared against one code (limit is 3). Brute force scales with parallelism.
 Evidence: `AuthConcurrencyIntegrationTest#parallelWrongGuesses_atMostThreeAreCompared_BUG` (run with @Disabled deactivated: 10/10 compared).
 
-### Weakness — one OTP code yields several sessions in parallel (AUTH-CONC-002)
+### Fixed (2026-10-25, `769192d7`, branch fix/auth-bugs) — was weakness — one OTP code yields several sessions in parallel (AUTH-CONC-002)
 Domain: auth-agent
 Status: Open
 Flow: OTP verify, existing account
@@ -107,7 +107,7 @@ Flow: OTP verify
 Detail: `OtpService.verifyOtp` never checks the role; an ADMIN user whose `users.phone` matches gets a full ADMIN session (cookie usable on `/api/admin/**` through the public origin). Admin staff are created with a phone (`AdminStaffService.createStaff`).
 Evidence: `AuthHttpIntegrationTest#otpVerify_adminPhone_mustNotIssueAnAdminSession_BUG` (200, `role:ADMIN`).
 
-### Weakness — phone not normalised server-side (AUTH-OTP-030)
+### Fixed (2026-10-25, `769192d7`, branch fix/auth-bugs) — was weakness — phone not normalised server-side (AUTH-OTP-030)
 Domain: auth-agent
 Status: Open
 Flow: OTP send/verify
@@ -121,42 +121,42 @@ Flow: OTP send/verify
 Detail: `users.phone` has no unique constraint; `findByPhone` throws on duplicates → 500 on send and verify, that number can never sign in.
 Evidence: `AuthHttpIntegrationTest#otpSend_phoneSharedByTwoAccounts_doesNotCrash_BUG`.
 
-### Weakness — web: a network failure on verify says "Kod yanlışdır" (AUTH-WEB-040)
+### Fixed (2026-10-25, `e0c2467b`, branch fix/auth-bugs) — was weakness — web: a network failure on verify says "Kod yanlışdır" (AUTH-WEB-040)
 Domain: auth-agent
 Status: Open
 Flow: web /login code step
 Detail: `OtpAuthFlow.handleVerifyOtp` falls back to `auth.error.otp.invalid` for any error without a body (timeout, offline, 502) and clears the boxes — the user is told the code is wrong when it never reached the server.
 Evidence: `OtpAuthFlow.states.test.tsx` (`it.fails` … AUTH-WEB-040), probe confirmed the text.
 
-### Weakness — web: a session that ended elsewhere throws the visitor off a public page (AUTH-WEB-061)
+### Fixed (2026-10-25, `e0c2467b`, branch fix/auth-bugs) — was weakness — web: a session that ended elsewhere throws the visitor off a public page (AUTH-WEB-061)
 Domain: auth-agent
 Status: Open
 Flow: AuthContext bootstrap
 Detail: with a cached `auth_user`, the bootstrap `GET /auth/me` goes through api-client → 401 → silent refresh 401 → `onUnauthorized` → `window.location.href='/login'`, on ANY page (e.g. `/elanlar`). Seen in a real browser after "sign out of all devices" from the app: three `/me`+`/refresh` 401 rounds, then `/login`.
 Evidence: `unauthorized.test.ts` (`it.fails`), `apps/e2e/tests/public/auth-otp-ui.spec.ts` (`test.fail`).
 
-### Weakness — web OTP boxes: no accessible names, no SMS autofill (AUTH-WEB-053/054)
+### Fixed (2026-10-25, `e0c2467b`, branch fix/auth-bugs) — was weakness — web OTP boxes: no accessible names, no SMS autofill (AUTH-WEB-053/054)
 Domain: auth-agent
 Status: Open
 Flow: web /login code step
 Detail: the six inputs have no label/aria-label; no `autocomplete="one-time-code"` (the app has `AutofillHints.oneTimeCode`).
 Evidence: `OtpInput.test.tsx` (`it.fails` ×2).
 
-### Weakness — app signs the user out after >15 min in the background (AUTH-MOB-020)
+### Fixed (2026-10-25, `6f7a32f2`, branch fix/auth-bugs) — was weakness — app signs the user out after >15 min in the background (AUTH-MOB-020)
 Domain: auth-agent
 Status: Open — high user impact
 Flow: mobile resume
 Detail: `resume()` → `/api/mobile/v1/auth/me`; `SessionRefreshInterceptor` skips every `/api/mobile/v1/auth/` path, so the expired access token is never refreshed, `validateSession` fails and clears the session.
 Evidence: `apps/mobile/test/features/auth/data/auth_session_lifecycle_test.dart` (skip; `--run-skipped` fails) — through the real interceptor stack.
 
-### Weakness — app deletes the session when offline (AUTH-MOB-021/022)
+### Fixed (2026-10-25, `6f7a32f2`, branch fix/auth-bugs) — was weakness — app deletes the session when offline (AUTH-MOB-021/022)
 Domain: auth-agent
 Status: Open
 Flow: mobile cold start / resume
 Detail: `SessionRefreshCoordinator._run` clears tokens on any error (network included); `validateSession` clears on any failure. Opening the app without network = signed out for good.
 Evidence: same lifecycle test file (2 skipped, fail with `--run-skipped`).
 
-### Weakness — app OTP hides the real reason for disabled account / SMS down (AUTH-MOB-030)
+### Fixed (2026-10-25, `6f7a32f2`, branch fix/auth-bugs) — was weakness — app OTP hides the real reason for disabled account / SMS down (AUTH-MOB-030)
 Domain: auth-agent
 Status: Open
 Flow: mobile OTP

@@ -261,6 +261,8 @@
   "authOtpLimit": "The attempt limit was reached. Request a new code.",
   "authOtpRateLimit": "Too many requests. Please wait before trying again.",
   "authUnexpectedError": "Sign-in failed. Please try again.",
+  "authAccountDisabled": "Account is disabled",
+  "authSmsUnavailable": "SMS could not be sent. Try again later.",
   "authDismiss": "Dismiss",
   "authLogout": "Sign out",
   "authSignedInAs": "Signed in as {phone}",

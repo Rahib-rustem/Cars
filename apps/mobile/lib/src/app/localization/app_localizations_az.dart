@@ -792,6 +792,12 @@ class AppLocalizationsAz extends AppLocalizations {
       'Giriş zamanı xəta baş verdi. Yenidən yoxlayın.';
 
   @override
+  String get authAccountDisabled => 'Hesab deaktiv edilib';
+
+  @override
+  String get authSmsUnavailable => 'SMS göndərilmədi. Bir az sonra cəhd edin.';
+
+  @override
   String get authDismiss => 'Bağla';
 
   @override

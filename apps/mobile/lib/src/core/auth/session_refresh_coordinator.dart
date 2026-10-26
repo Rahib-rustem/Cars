@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
+
 import 'package:avtoline_mobile/src/core/auth/session_store.dart';
 import 'package:avtoline_mobile/src/core/auth/token_store.dart';
 
@@ -41,9 +43,23 @@ final class SessionRefreshCoordinator {
         refreshToken: next.refreshToken,
       );
       return next.accessToken;
-    } on Object {
-      await _sessions.clear();
+    } on Object catch (error) {
+      // Only the server saying "this token is dead" ends the session. No
+      // network, a timeout or a 5xx keep it, so the user is still signed in
+      // once the connection is back (AUTH-MOB-021).
+      if (sessionRejectedByServer(error)) await _sessions.clear();
       return null;
     }
   }
+}
+
+/// True when the server answered and refused the credentials (400/401/403),
+/// or answered with something unusable — not when it couldn't be reached.
+bool sessionRejectedByServer(Object error) {
+  if (error is FormatException) return true;
+  if (error is DioException) {
+    final status = error.response?.statusCode;
+    return status == 400 || status == 401 || status == 403;
+  }
+  return false;
 }

@@ -107,7 +107,6 @@ class AuthConcurrencyIntegrationTest {
      * guesses are all compared before any increment lands — more than app.otp.max-attempts (3)
      * guesses get checked against one code. */
     @Test
-    @Disabled("🐞 AUTH-CONC-001 — parallel guesses bypass the 3-attempt limit; see FLOW-HEALTH.md")
     void parallelWrongGuesses_atMostThreeAreCompared_BUG() throws Exception {
         String phone = newPhone();
         seedOtp(phone, "424242");
@@ -134,7 +133,6 @@ class AuthConcurrencyIntegrationTest {
     /** 🐞 AUTH-CONC-002: one code, parallel verifies, EXISTING account — `used` is read and set
      * without a row lock, so several requests can each receive a session from one SMS code. */
     @Test
-    @Disabled("🐞 AUTH-CONC-002 — one OTP code can be redeemed more than once in parallel; see FLOW-HEALTH.md")
     void parallelVerifiesOfOneCode_existingAccount_exactlyOneSession_BUG() throws Exception {
         String phone = newPhone();
         userRepository.save(User.builder()

@@ -261,6 +261,8 @@
   "authOtpLimit": "Kod cəhdlərinin limiti bitib. Yeni kod tələb edin.",
   "authOtpRateLimit": "Çox sayda sorğu göndərildi. Bir qədər gözləyin.",
   "authUnexpectedError": "Giriş zamanı xəta baş verdi. Yenidən yoxlayın.",
+  "authAccountDisabled": "Hesab deaktiv edilib",
+  "authSmsUnavailable": "SMS göndərilmədi. Bir az sonra cəhd edin.",
   "authDismiss": "Bağla",
   "authLogout": "Çıxış et",
   "authSignedInAs": "{phone} nömrəsi ilə daxil olmusunuz",

@@ -2,6 +2,7 @@
 
 import { useRef, useCallback, KeyboardEvent, ClipboardEvent } from 'react';
 import { Input, cn } from '@/design-system';
+import { useI18n } from '@/shared/contexts/I18nContext';
 
 interface OtpInputProps {
   length?: number;
@@ -12,6 +13,7 @@ interface OtpInputProps {
 }
 
 export function OtpInput({ length = 6, value, onChange, disabled, error }: OtpInputProps) {
+  const { t } = useI18n();
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const digits = value.padEnd(length, '').split('').slice(0, length);
 
@@ -58,6 +60,9 @@ export function OtpInput({ length = 6, value, onChange, disabled, error }: OtpIn
           ref={(el) => { inputRefs.current[i] = el; }}
           type="text"
           inputMode="numeric"
+          // the phone offers the SMS code on the first box; paste spreads it over all six
+          autoComplete={i === 0 ? 'one-time-code' : 'off'}
+          aria-label={t('auth.otp.digitLabel', { n: String(i + 1), total: String(length) })}
           value={digits[i] ?? ''}
           disabled={disabled}
           onChange={(e) => update(i, e.target.value.replace(/\D/g, ''))}

@@ -151,6 +151,7 @@ const az = {
   'auth.quickLogin.title':  'Davam etmək üçün daxil olun',
   'auth.quickLogin.hint':   'Mobil nömrənizi daxil edin — SMS kodu göndərəcəyik.',
   'auth.otp.send':          'Kod al',
+  'auth.otp.digitLabel': 'Kod rəqəmi {{n}} / {{total}}',
   'auth.otp.confirm':       'Təsdiq et',
   'auth.otp.verify':        'Kodu təsdiq et',
   'auth.otp.enter':         '6 rəqəmli kodu daxil edin',

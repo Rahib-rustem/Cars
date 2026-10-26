@@ -168,7 +168,6 @@ test.describe('session', () => {
    * bootstrap GET /auth/me 401 → silent refresh 401 → onUnauthorized → /login.
    * Expected: the visitor stays on the page as a guest. */
   test('a session that ended elsewhere does not throw the visitor off a public page (🐞 AUTH-WEB-061)', async ({ page, playwright, baseURL }) => {
-    test.fail(true, '🐞 AUTH-WEB-061 — bootstrap /auth/me 401 → failed refresh → onUnauthorized → /login');
     const { phone } = await authenticateBuyer(page);
     await page.goto('/elanlar');
     await page.waitForLoadState('networkidle');
