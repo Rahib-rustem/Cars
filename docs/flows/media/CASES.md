@@ -5,7 +5,7 @@
 ## Xülasə
 
 - **Son yoxlama:** 2026-10-25, budaq `docs/media-flow-and-cases`.
-- **Cəmi hal:** 180 — ✅ 91 · 🧪 38 · ⚠️ 10 · ❌ 19 · 🚫 1 · 🐞 21
+- **Cəmi hal:** 188 — ✅ 91 · 🧪 55 · ⚠️ 10 · ❌ 19 · 🚫 1 · 🐞 12 (2026-10-26: 9 təhlükəsizlik 🐞 `fix/media-security`-də düzəldildi + 8 yeni qeydiyyat halı MEDIA-REG-001…008; qalan 12 🐞 — WEB/MOB/ADMIN/I18N, növbəti hissə)
 - **İşə salınan dəstlər:** — sonda "Komandalar və nəticələr" bölməsinə bax.
 
 **Test faylı qısaltmaları** (backend `backend/src/test/java/com/cars/…`):
@@ -134,15 +134,30 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
-| MEDIA-SEC-001 | Dərc olunmuş qonaq şəkli; yad şəxs URL-dəki draftId ilə `confirm(mediaType=VIDEO)` → şəkil **qalmalıdır** (indi silinir, ictimai URL 404) | təhlükəsizlik | BE + E2E | inteqrasiya + e2e | `HTTP#guestPhotoOnALiveListing_strangerConfirmAsVideo_mustNotDeleteIt_BUG` (@Disabled; açanda fayl silinir), `E2EG#MEDIA-SEC-001: …` (`test.fail`; 200 → 404) | 🐞 |
-| MEDIA-SEC-002 | Dərc olunmuş qonaq şəkli; yad şəxs draftId + `uploadKey`=fayl ID ilə presign + PUT → bayt **dəyişməməlidir** (indi dəyişir) | təhlükəsizlik | BE + E2E | inteqrasiya + e2e | `HTTP#guestPhotoOnALiveListing_strangerPresignWithItsKey_mustNotOverwriteIt_BUG`, `E2EG#MEDIA-SEC-002: …` | 🐞 |
-| MEDIA-SEC-003 | Sahib eyni `uploadKey` ilə moderasiyadan keçmiş, damğalı canlı şəkli əvəzləyə **bilməməlidir** (indi bilir; `system_watermarked` true qalır) | təhlükəsizlik | BE | inteqrasiya | `HTTP#ownerReusesUploadKey_mustNotReplaceAModeratedWatermarkedPhoto_BUG` | 🐞 |
-| MEDIA-SEC-004 | A istifadəçisi B-nin URL-lərini qoşa **bilməməlidir**; A elanı silir → B-nin faylları **qalmalıdır** (indi 200 + silinir) | başqasının resursu | BE + E2E | inteqrasiya + e2e | `HTTP#attachingSomeoneElsesUploads_mustBeRefused_soDeletingTheListingCannotDeleteThem_BUG`, `E2EG#MEDIA-SEC-004: …` | 🐞 |
-| MEDIA-SEC-005 | Presign + PUT olunub, confirm olunmayıb (600 px) URL qoşula **bilməməlidir** (indi qəbul) | təhlükəsizlik | BE | inteqrasiya | `HTTP#attachingANeverConfirmedUpload_mustBeRefused_BUG` | 🐞 |
-| MEDIA-SEC-006 | Biznes müraciətində kənar `logoUrl` və başqasının sənəd URL-i → 400 olmalıdır (indi 200) | təhlükəsizlik | BE | inteqrasiya | `HTTP#businessApplication_foreignLogoAndDocuments_mustBeRefused_BUG` | 🐞 |
-| MEDIA-SEC-007 | Salon qaralamasında kənar `logoUrl` → 400 olmalıdır (indi 200) | təhlükəsizlik | BE | inteqrasiya | `HTTP#salonDraft_foreignLogo_mustBeRefused_BUG` | 🐞 |
-| MEDIA-SEC-008 | `toReadableUrl` ixtiyari açar (`uploads/42/documents/secret.pdf`, `backups/db.sql`) üçün imzalı GET verməməlidir | təhlükəsizlik | BE | unit | `AWS#readableUrl_mustNotSignArbitraryKeys_BUG` | 🐞 |
-| MEDIA-SEC-009 | `https://evil-<bucket>.s3…/uploads/5/photos/a.jpg` bizim saxlanc sayılmamalıdır | təhlükəsizlik | BE | unit | `AWS#lookAlikeBucketUrl_mustBeRefused_BUG` | 🐞 |
+| MEDIA-SEC-001 | Dərc olunmuş qonaq şəkli; yad şəxs URL-dəki draftId ilə `confirm(mediaType=VIDEO)` → şəkil **qalmalıdır** | təhlükəsizlik | BE + E2E | inteqrasiya + e2e | `HTTP#guestPhotoOnALiveListing_strangerConfirmAsVideo_mustNotDeleteIt`, `E2EG#MEDIA-SEC-001: …` — düzəldildi (fix/media-security) | 🧪 |
+| MEDIA-SEC-002 | Dərc olunmuş qonaq şəkli; yad şəxs draftId + `uploadKey`=fayl ID ilə presign + PUT → bayt **dəyişməməlidir** | təhlükəsizlik | BE + E2E | inteqrasiya + e2e | `HTTP#guestPhotoOnALiveListing_strangerPresignWithItsKey_mustNotOverwriteIt`, `E2EG#MEDIA-SEC-002: …` — düzəldildi (fix/media-security) | 🧪 |
+| MEDIA-SEC-003 | Sahib eyni `uploadKey` ilə moderasiyadan keçmiş, damğalı canlı şəkli əvəzləyə **bilməməlidir** | təhlükəsizlik | BE | inteqrasiya | `HTTP#ownerReusesUploadKey_mustNotReplaceAModeratedWatermarkedPhoto` — düzəldildi (fix/media-security) | 🧪 |
+| MEDIA-SEC-004 | A istifadəçisi B-nin URL-lərini qoşa **bilməməlidir**; A elanı silir → B-nin faylları **qalmalıdır** | başqasının resursu | BE + E2E | inteqrasiya + e2e | `HTTP#attachingSomeoneElsesUploads_mustBeRefused_soDeletingTheListingCannotDeleteThem`, `E2EG#MEDIA-SEC-004: …` — düzəldildi (fix/media-security) | 🧪 |
+| MEDIA-SEC-005 | Presign + PUT olunub, confirm olunmayıb (600 px) URL qoşula **bilməməlidir** | təhlükəsizlik | BE | inteqrasiya | `HTTP#attachingANeverConfirmedUpload_mustBeRefused` — düzəldildi (fix/media-security) | 🧪 |
+| MEDIA-SEC-006 | Biznes müraciətində kənar `logoUrl` və başqasının sənəd URL-i → 400 olmalıdır | təhlükəsizlik | BE | inteqrasiya | `HTTP#businessApplication_foreignLogoAndDocuments_mustBeRefused` — düzəldildi (fix/media-security) | 🧪 |
+| MEDIA-SEC-007 | Salon qaralamasında kənar `logoUrl` → 400 olmalıdır | təhlükəsizlik | BE | inteqrasiya | `HTTP#salonDraft_foreignLogo_mustBeRefused` — düzəldildi (fix/media-security) | 🧪 |
+| MEDIA-SEC-008 | `toReadableUrl` ixtiyari açar (`uploads/42/documents/secret.pdf`, `backups/db.sql`) üçün imzalı GET verməməlidir | təhlükəsizlik | BE | unit | `AWS#readableUrl_signsOnlyTheOwnersOwnDocuments` — düzəldildi (fix/media-security) | 🧪 |
+| MEDIA-SEC-009 | `https://evil-<bucket>.s3…/uploads/5/photos/a.jpg` bizim saxlanc sayılmamalıdır | təhlükəsizlik | BE | unit | `AWS#lookAlikeBucketUrl_mustBeRefused` — düzəldildi (fix/media-security) | 🧪 |
+
+### Yükləmə qeydiyyatı (`media_uploads`, V110 — 2026-10-26)
+
+`REG` = `media/MediaUploadRegistryTest.java`.
+
+| ID | Hal (verilib → edilir → gözlənilir) | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-REG-001 | Öz PENDING açarının təkrar presign-i icazəlidir; başqasının və ya təsdiqlənmiş açar heç vaxt yenidən verilmir | təhlükəsizlik | BE | inteqrasiya | `REG#presign_retryOfOwnPendingIsAllowed_anythingElseIsNeverHandedOutAgain` | ✅ |
+| MEDIA-REG-002 | Yükləmə (lokal PUT) yalnız presign olunmuş PENDING açara | təhlükəsizlik | BE | inteqrasiya | `REG#upload_onlyAPresignedPendingKey`, `HTTP#localPut_ownership_csrf_magicBytes_andEmptyBody` | 🧪 |
+| MEDIA-REG-003 | Təsdiq: yalnız sahib; elana bağlı fayl heç vaxt; presign olunmamış açar → 404 | təhlükəsizlik | BE | inteqrasiya | `REG#confirm_ownerOnly_neverAnAttachedUpload_neverOneThatWasNeverPresigned` | ✅ |
+| MEDIA-REG-004 | Qonaq qaralaması yalnız öz draftId-si ilə təsdiqlənir, dərc edən hesab onu götürür; sonra URL-dəki draftId heç nə açmır | təhlükəsizlik | BE | inteqrasiya | `REG#draft_confirmByItsDraftOnly_thenClaimedByThePublishingAccount` | ✅ |
+| MEDIA-REG-005 | Elana bağlama: elan sahibi və ya saxlayan istifadəçi (admin) — yalnız təsdiqlənmiş, yalnız bir elana | başqasının resursu | BE | inteqrasiya | `REG#attach_ownerOrActingUserOnly_confirmedOnly_oneListingOnly` | ✅ |
+| MEDIA-REG-006 | Elan silinəndə yalnız onun öz faylları (köhnə elanlar: sahibin prefiksi və ya `cars/{id}/`) | başqasının resursu | BE | inteqrasiya | `REG#delete_onlyTheListingsOwnFiles` | ✅ |
+| MEDIA-REG-007 | Loqo/sənəd: sahibin öz təsdiqlənmiş, düzgün növdə yükləməsi | təhlükəsizlik | BE | inteqrasiya | `REG#logoAndDocuments_ownConfirmedUploadOfTheRightKind` | ✅ |
+| MEDIA-REG-008 | Rədd olunmuş yükləmə qeyddən silinir, elana bağlı olan heç vaxt | kənar | BE | inteqrasiya | `REG#aRefusedUploadIsForgotten_anAttachedOneNever` | ✅ |
 | MEDIA-SEC-010 | Sənəd üçün imzalı GET: 30 dəq, yalnız S3 rejimində; lokal URL dəyişmir | müsbət | BE | unit | `AWS#readableUrl_signsAPresignFlowDocument_30Minutes_andLeavesOtherUrlsAlone` | ✅ |
 | MEDIA-SEC-011 | Mobil endpoint-lər: Bearer-siz 401, cookie qəbul edilmir, CSRF lazım deyil | təhlükəsizlik | BE | inteqrasiya | `HTTP#mobile_bearerOnly_noCsrf_noDraftPath_discardScoped`, `MMCT#*` | ✅ |
 | MEDIA-SEC-012 | Mobil `discard`: başqasının URL-i → 403; öz URL-i → 204 + fayl silinir | başqasının resursu | BE | inteqrasiya | `HTTP#mobile_bearerOnly_…`, `VAL#discard_ownedPendingUpload_deletesStoredObject`, `VAL#discard_anotherUsersUpload_isForbidden` | ✅ |

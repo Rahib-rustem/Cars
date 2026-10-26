@@ -131,9 +131,14 @@ test.describe('create-listing — edge cases beyond the happy path', () => {
     // Sequential, not Promise.all — concurrent requests race the shared cookie jar's
     // XSRF-TOKEN (each csrfHeaders() call rotates it), so parallel uploads can present a
     // stale/mismatched token and 403, or momentarily confuse the local media store.
-    const mediaUrls: string[] = [];
-    for (const photo of CREATE_LISTING_PHOTOS) {
-      mediaUrls.push(await uploadOnePhoto(photo));
+    // Each listing uploads its own photos, as the web and the app do — a photo belongs to one
+    // listing only (MEDIA-SEC-004: before, deleting one listing deleted files another still showed).
+    async function uploadListingPhotos(): Promise<string[]> {
+      const urls: string[] = [];
+      for (const photo of CREATE_LISTING_PHOTOS) {
+        urls.push(await uploadOnePhoto(photo));
+      }
+      return urls;
     }
 
     const basePayload = {
@@ -149,7 +154,6 @@ test.describe('create-listing — edge cases beyond the happy path', () => {
       contactName: 'Test Buyer Abuse Guard',
       contactPhone: `+99450${String(userId).padStart(7, '0')}`,
       location: 'Bakı',
-      imageUrls: mediaUrls,
     };
 
     // Near-duplicate detection matches same make/model/year + mileage within ±5% (min
@@ -169,9 +173,11 @@ test.describe('create-listing — edge cases beyond the happy path', () => {
     let successCount = 0;
     let blockedBody: { code?: string } | undefined;
     for (let i = 0; i < 6; i++) {
+      // photos first: each upload call rotates the CSRF token the create call then reads
+      const imageUrls = await uploadListingPhotos();
       const res = await page.request.post('/api/cars', {
         headers: { ...(await csrfHeaders()), 'Content-Type': 'application/json' },
-        data: { ...basePayload, mileage: basePayload.mileage + i * 8000 },
+        data: { ...basePayload, mileage: basePayload.mileage + i * 8000, imageUrls },
       });
       if (res.status() === 200) {
         successCount++;

@@ -36,7 +36,7 @@ oxuma üçün imzalı link (`toReadableUrl`), web `Step3Media`/`VideoTrimModal`/
 |---|---|---|
 | Elanın yaradılması/redaktəsi/silinməsi (`CarService`) | `listing-agent` | `assertOwnedStorageUrl`, `extractS3Key`, `probeDimensions` (`CS:801,821,814,834`), silmədə `deleteStoredObject` (`CS:609-615`) |
 | Moderasiya, video kadr çıxarma (`ModerationVideoFrameExtractor`) | `moderation-agent` | təsdiqdə `watermarkApprovedListing` (`ai/ListingModerationService.java:248`, `admin/AdminService.java:163`, `CS:372`) |
-| Biznes müraciəti / salon profili | `dealer-agent` | örtüklər `confirmUpload(...,"COVER")` ilə yoxlanır (`BAS:79-84`, `DSS:427-431`); logo və sənədlər **yoxlanmır** (🐞 MEDIA-SEC-006/007) |
+| Biznes müraciəti / salon profili | `dealer-agent` | örtüklər `confirmUpload(...,"COVER")` ilə yoxlanır (`BAS:79-84`, `DSS:427-431`); yeni logo / sənəd sahibin öz təsdiqlənmiş LOGO / DOCUMENT yükləməsi olmalıdır (MEDIA-SEC-006/007, 2026-10-26) |
 | CSRF cookie, sessiya | `auth-agent` | qonaq üçün `ensureCsrf()` → `GET /api/auth/csrf` (`CLV:197-214`) |
 | Yaradılış formasında qiymət yoxlaması (`usePriceAssessment`) | `listing-agent` | qonağı `/login`-ə atır → media axını qırılır (🐞 MEDIA-X-001, §9) |
 
@@ -150,11 +150,14 @@ Xəta mətni real səbəbi itirir: `'presign failed'`, `'upload failed'`, `'conf
 1. Qonağın bütün faylları `draft-{draftId}/…` altında real yüklənir (3.1/3.2).
 2. "Elan yayımla" → `PublishOtpModal` (OTP) → sessiya → `POST /api/cars` `imageUrls` = draft URL-ləri (`CLV:265-268`
    blob qalıqlarını süzür).
-3. `CS.attachMedia` (`CS:781-845`): hər URL üçün **yalnız** `assertOwnedStorageUrl` (`MS:326-328` → forma
-   yoxlaması: `{rəqəm}/…`, `draft-{uuid}/…`, `cars/{id}/…`) — **sahiblik və confirm yoxlanmır**
-   (🐞 MEDIA-SEC-004/005); ölçülər `imageDimensions`-dan, yoxdursa `probeDimensions`; `car_media` sətri.
-4. Fayllar **köçürülmür** — dərcdən sonra da `draft-{uuid}/photos/{id}.jpg` qalır və draftId URL-in içindədir.
-   Bu ID ilə istənilən ziyarətçi confirm/presign çağıra bilər (🐞 MEDIA-SEC-001/002, §8).
+3. `CS.attachMedia`: bu elanın artıq olan şəkli (redaktə) olduğu kimi qalır; yeni URL üçün
+   `MediaService.claimForListing` → `MediaUploadRegistry.claimForListing`: yükləmə CONFIRMED olmalı və elan sahibinə,
+   saxlayan istifadəçiyə (admin) və ya qonaq qaralamasına aid olmalıdır; ATTACHED olur (`car_id`), sahib = elan sahibi.
+   Əvvəl yalnız URL forması yoxlanırdı (MEDIA-SEC-004/005, 2026-10-26 düzəldildi). Ölçülər `imageDimensions`-dan, yoxdursa
+   `probeDimensions`; `car_media` sətri.
+4. Fayllar köçürülmür — `draft-{uuid}/photos/{id}.jpg` qalır, amma draftId artıq heç nə açmır: qaralama yükləməsi dərc
+   edən hesaba keçib, təsdiq ATTACHED-i rədd edir, qonaq presign-i açarı özü seçir, PUT yalnız PENDING açara
+   (MEDIA-SEC-001/002 düzəldildi, §8).
 5. **Bu an qonaq axını işləmir:** yaradılış formasındakı qiymət yoxlaması (`usePriceAssessment.tsx:37-53`,
    2026-10-24 dev-ə birləşdi) qonaq üçün `POST /api/cars/price-assessment` → 401 → səssiz refresh 401 →
    `/login`; qonaq formanı itirir (🐞 MEDIA-X-001; real brauzerdə görüldü, mövcud
@@ -170,7 +173,8 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
 ### 3.5 Elan silinməsi və sahibsiz fayllar
 
 - `deleteCar`/`deleteCarAsAdmin`/`purgeListing` → `purgeStoredMedia` (`CS:609-615`) hər `car_media.s3_key`-i
-  saxlancdan silir (başqasının faylı olsa belə — 🐞 MEDIA-SEC-004).
+  saxlancdan silir — yalnız elanın öz fayllarını (`MediaUploadRegistry.belongsToListing`: qeyd bu elana bağlıdır;
+  qeydiyyatdan əvvəlki elanlar üçün sahibin prefiksi və ya `cars/{id}/`); başqasının faylı silinmir (MEDIA-SEC-004).
 - Redaktədə çıxarılan şəkillərin sətri silinir (`CS:860`), faylı qalır → təmizləmə işinə qalır.
 - `OJ` (`OJ:77-119`, cron `app.media.orphan-cleanup-cron`, defolt **söndürülü** və **dry-run**): `uploads/` (və ya lokal
   qovluq) altında `{userId|draft-uuid}/{photos|videos|documents}/…` formalı, `grace-hours`-dan köhnə və `MRC`-ə görə heç
@@ -185,9 +189,11 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
 - Link yapışdırma (`FU:217-255`): brauzer `fetch` → uğurda `onUploadFile`, CORS xətasında `import-url`.
   `deferUpload`-a baxmır → qonaqda `import-url` 401 → `/login`, forma itir (🐞 MEDIA-WEB-020, real brauzerdə görüldü).
 - Backend: müraciətdə yeni örtüklər yenidən `confirmUpload(userId, url, "COVER")` (`BAS:79-84`), salonda da
-  (`DSS:427-431`). **Logo URL-i və `documents` heç yoxlanmır** — istənilən sətir saxlanır (🐞 MEDIA-SEC-006/007).
+  (`DSS:427-431`). Yeni logo / sənəd URL-i sahibin öz təsdiqlənmiş LOGO / DOCUMENT yükləməsi olmalıdır
+  (`requireOwnConfirmedUpload`; əvvəl istənilən sətir saxlanırdı — MEDIA-SEC-006/007).
 - Sənəd oxuma: `BAS:240-243` → `toReadableUrls` → `MS.toReadableUrl` (`MS:1223-1245`) URL-dən açarı çıxarır və
-  **istənilən** açar üçün 30 dəqiqəlik imzalı GET verir (🐞 MEDIA-SEC-008, yalnız S3 rejimində).
+  — indi `toReadableOwnDocumentUrls(..., müraciətçi)`: yalnız `{müraciətçi}/documents/` açarları imzalanır, qalanı
+  qaytarılmır (əvvəl istənilən açar — MEDIA-SEC-008, yalnız S3 rejimində).
 - Mobil: logo `LOGO`, örtük **`IMAGE`** kimi yüklənir (elan şəkli qaydaları) — web ilə fərq (🐞 MEDIA-PARITY-004).
 - Web-də yeni müraciət `documents` göndərmir; `validateBusinessDocumentFile`/`BUSINESS_DOCUMENT_MEDIA` (10 MB, şəkil+PDF)
   heç yerdə istifadə olunmur və backend `DOCUMENT` (yalnız PDF, 3 MB) ilə uyğun deyil.
@@ -215,8 +221,13 @@ Keyfiyyət yoxlaması və normallaşdırma **yoxdur** (confirm-dən fərqli). M�
 **`car_media`** (`CarMedia.java`; V1 + `V58__car_media_dimensions.sql` + `V70__car_media_system_watermark_provenance.sql`):
 `id`, `url` (tam ictimai URL), `s3_key` (`extractS3Key(url)`), `media_type` IMAGE|VIDEO, `is_primary`, `display_order`,
 `file_size_bytes`, `content_type` (presign axınında boş), `width`, `height`, `system_watermarked` (default false),
-`car_id` FK → cars ON DELETE CASCADE, `created_at`. Faylın DB-yə **yeganə** daimi bağlantısı budur; presign/confirm heç
-bir sətir yazmır.
+`car_id` FK → cars ON DELETE CASCADE, `created_at`.
+
+**`media_uploads`** (`MediaUpload.java`, `V110__media_uploads.sql`, 2026-10-26): hər yüklənmiş obyektin qeydi —
+`storage_key` (unikal, `uploads/`-suz), `owner_user_id` və ya `draft_id`, `media_type`, `status` PENDING → CONFIRMED →
+ATTACHED, `car_id`, `width`/`height`, vaxtlar. Presign PENDING yazır, confirm CONFIRMED edir (rədd olunanda sətir silinir),
+elana bağlama ATTACHED edir; URL-dən idxal birbaşa CONFIRMED. FK yoxdur (id-lər təkrar istifadə olunmur; yetim sətir zərərsizdir).
+Qaydalar: `MediaUploadRegistry` (§8).
 
 Digər URL saxlayan sütunlar (`MRC:45-64`): `dealers.logo_url/cover_photo_url/cover_photo_urls/pending_profile`,
 `business_applications.logo_url/cover_photo_urls/documents`, `dealer_verification_requests.documents`,
@@ -323,16 +334,16 @@ logo/örtükdə `FailureMapper`.
 | Qonaq spam | IP limiti (mint + presign ortaq) | MEDIA-DRAFT-003 🧪 |
 | Saxlanc doldurma | istifadəçi limiti + təmizləmə işi | MEDIA-PRESIGN-008 🧪, MEDIA-ORPHAN-* |
 | SSRF (`import-url`) | host siyahısı + DNS + əl ilə yönləndirmə + ölçü | MEDIA-IMPORT-002 🧪 |
-| **Dərc olunmuş qonaq şəklinin silinməsi** | **yoxdur** — draftId URL-dədir; `confirm(mediaType=VIDEO)` validasiyanı uğursuz edir və `MS:300-302` faylı silir | 🐞 MEDIA-SEC-001 |
-| **Dərc olunmuş qonaq şəklinin dəyişdirilməsi** | **yoxdur** — draftId + `uploadKey`=fayl ID → presign eyni açarı verir, PUT üzərinə yazır | 🐞 MEDIA-SEC-002 |
-| **Moderasiyadan keçmiş, damğalı şəklin dəyişdirilməsi (sahib)** | **yoxdur** — `uploadKey` deterministikdir; `MS:322-325` şərhi ("heç nə üzərinə yazmağa imkan vermir") yanlışdır | 🐞 MEDIA-SEC-003 |
-| **Başqasının fayllarını elana qoşmaq / sildirmək** | **yoxdur** — `assertOwnedStorageUrl` yalnız forma | 🐞 MEDIA-SEC-004 |
-| **Təsdiqlənməmiş faylın qoşulması** | **yoxdur** — validasiyasız, normallaşdırılmamış fayl elana düşür | 🐞 MEDIA-SEC-005 |
-| **Logo/sənəd URL-i yoxlanmır** | **yoxdur** (`BAS:103,117-119`, `DSS:447,474-482`) | 🐞 MEDIA-SEC-006/007 |
-| **İxtiyari açar üçün imzalı oxuma linki** | **yoxdur** (`MS:1223-1245`) | 🐞 MEDIA-SEC-008 |
-| **Oxşar adlı kənar bucket** | `isOurStorageUrl` son şərti `contains(".amazonaws.com/") && contains(bucket)` (`MS:1345`) | 🐞 MEDIA-SEC-009 |
+| Dərc olunmuş qonaq şəklinin silinməsi | `media_uploads` qeydiyyatı (V110, `MediaUploadRegistry`): təsdiq yalnız sahibin PENDING/CONFIRMED yükləməsinə; ATTACHED (elanda) heç vaxt; dərc edəndə qaralama yükləməsi hesaba keçir, URL-dəki draftId daha heç nə açmır | MEDIA-SEC-001 🧪, MEDIA-REG-003/004 |
+| Dərc olunmuş qonaq şəklinin dəyişdirilməsi | qonaq presign-ində açarı həmişə server təyin edir (`uploadKey` nəzərə alınmır); lokal PUT yalnız presign olunmuş PENDING açara; S3-də yalnız yeni açara presign | MEDIA-SEC-002 🧪, MEDIA-REG-002 |
+| Moderasiyadan keçmiş, damğalı şəklin dəyişdirilməsi (sahib) | `uploadKey` yalnız öz PENDING (tamamlanmamış) yükləməsinin təkrarı üçün; təsdiqlənmiş və ya elandakı açar üçün yeni təsadüfi açar verilir, qeydiyyat da onu yenidən PENDING etmir | MEDIA-SEC-003 🧪, MEDIA-REG-001 |
+| Başqasının fayllarını elana qoşmaq / sildirmək | elana yalnız elan sahibinin və ya saxlayan istifadəçinin (admin) təsdiqlənmiş yükləməsi, yalnız bir elana; silmədə yalnız elanın öz faylları | MEDIA-SEC-004 🧪, MEDIA-REG-005/006 |
+| Təsdiqlənməmiş faylın qoşulması | qoşmada CONFIRMED tələb olunur | MEDIA-SEC-005 🧪 |
+| Logo/sənəd URL-i | yeni dəyər sahibin öz təsdiqlənmiş LOGO / DOCUMENT yükləməsi olmalıdır (`BAS`, `DSS`) | MEDIA-SEC-006/007 🧪, MEDIA-REG-007 |
+| İxtiyari açar üçün imzalı oxuma linki | yalnız `toReadableOwnDocumentUrl(url, sahib)` — `{sahib}/documents/` açarı; imzasız `toReadableUrl` artıq private | MEDIA-SEC-008 🧪 |
+| Oxşar adlı kənar bucket | yalnız kanonik host və CDN; `contains` şərti silindi | MEDIA-SEC-009 🧪 |
 
-**Açıq risklər:** yuxarıdakı 🐞; prod-da S3 bucket/CloudFront siyasəti (ictimai oxuma, CORS) koddan görünmür — **yoxlanmayıb**;
+**Açıq risklər:** prod-da S3 bucket/CloudFront siyasəti (ictimai oxuma, CORS) koddan görünmür — **yoxlanmayıb**;
 təmizləmə işi prod-da açıq olub-olmadığı — yoxlanmayıb.
 
 ## 9. Məlum boşluqlar və qərarlar
@@ -341,19 +352,10 @@ təmizləmə işi prod-da açıq olub-olmadığı — yoxlanmayıb.
 həmişə açılır; S3 açar sahibliyi "struktur" sayılırdı (agent təsvirində "qəbul edilmiş güzəşt") — **MEDIA-SEC-001/002/004
 bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 
-**Açıq (🐞 — CASES.md, FLOW-HEALTH.md), təhlükəsizlik birinci:**
+**Açıq (🐞 — CASES.md, FLOW-HEALTH.md).** MEDIA-SEC-001…009 2026-10-26-da düzəldildi (§8, §10):
 
 | ID | Problem | Yer | Bir sətirlik təklif |
 |---|---|---|---|
-| MEDIA-SEC-001 | draftId ilə yad şəxs canlı qonaq şəklini `confirm(VIDEO)` ilə silir | `MS:283-307`, `MS:300-302` | confirm-də `car_media`-da artıq istinad olunan açarı rədd et (və ya dərcdə faylları `{userId}/`-ə köçür) |
-| MEDIA-SEC-002 | draftId + `uploadKey` ilə yad şəxs canlı şəkli üzərinə yazır | `MS:177-185,226-228` | draft presign-də `uploadKey`-i qəbul etmə / mövcud açar üçün presign vermə; S3 PUT-a `If-None-Match: *` |
-| MEDIA-SEC-003 | sahib eyni `uploadKey` ilə moderasiyadan keçmiş, damğalı şəkli dəyişir | `MS:226-228`, şərh `MS:322-325` | `car_media`-da olan açar üçün presign-i rədd et; S3-də `If-None-Match: *` (bucket siyasəti ilə məcburi) |
-| MEDIA-SEC-004 | başqasının URL-lərini qoşmaq; elan silinəndə onun faylları silinir | `MS:326-328`, `CS:801,834,609-615` | `assertOwnedStorageUrl(userId, url)`: prefiks = istifadəçi və ya bu istifadəçinin OTP ilə bağlı draftı |
-| MEDIA-SEC-005 | confirm olunmamış fayl qoşulur | `CS:801` | confirm-də "təsdiqləndi" işarəsi (DB/Redis) saxla, qoşmada tələb et |
-| MEDIA-SEC-006 | müraciətdə `logoUrl`/`documents` yoxlanmır | `BAS:103,117-119` | logo üçün `confirmUpload(...,"LOGO")`, sənəd üçün `"DOCUMENT"` (yalnız öz qovluğu) |
-| MEDIA-SEC-007 | salonda `logoUrl` (və `documents`) yoxlanmır | `DSS:447,474-482` | eyni |
-| MEDIA-SEC-008 | `toReadableUrl` istənilən açarı imzalayır | `MS:1223-1245`, `BAS:242` | yalnız `uploads/{müraciətçi}/documents/` açarlarını imzala |
-| MEDIA-SEC-009 | oxşar adlı kənar bucket URL-i "bizim" sayılır | `MS:1345` | son `contains` şərtini sil (yalnız kanonik host və CDN) |
 | MEDIA-X-001 | qonaq qiymət yazan kimi `/login`-ə atılır (media axını qırılır) | `usePriceAssessment.tsx:38`, `SC` (qayda yoxdur) — **listing-agent / auth-agent** | `POST /api/cars/price-assessment`-i permitAll et və ya çağırışı `skipAuthRedirect` ilə et |
 | MEDIA-WEB-030 | 16:9 telefon şəkli brauzerdə "çox kiçik" | `S3M:196-197`, `RSZ:44-57` | ölçü yoxlamasını resize-dan **əvvəl** orijinal fayla et (və ya qısa kənarı 640-dan aşağı salma) |
 | MEDIA-WEB-020 | qonaq logo linki yapışdıranda `/login`-ə atılır | `FU:217-255` | `deferUpload`-da linki pending kimi saxla, `flush()`-da yüklə |
@@ -392,3 +394,4 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-24 | Yaradılış formasında qiymət yoxlaması yox idi → var; qonaq üçün 401 → `/login` (media axınını qırır, MEDIA-X-001) | `a1b97590` (listing-agent) |
 | 2026-10-12 | Qonaq yükləmələri təxirə salınırdı → `draft-{uuid}` ilə dərhal real; video kəsmə | `c443d606` |
 | 2026-10-25 | Media üçün yalnız köhnəlmiş `docs/MEDIA.md` var idi → bu FLOW.md + CASES.md; **kodda davranış dəyişikliyi yoxdur**; yeni testlər, 🐞 qeydləri | bu budaq |
+| 2026-10-26 | Server yükləməni yalnız URL ilə tanıyırdı — qonaq şəklini yad şəxs silə/dəyişə, sahib damğalı şəkli dəyişə, başqasının və ya təsdiqlənməmiş faylı elana qoşmaq, logo/sənəd kimi istənilən URL yazmaq, istənilən açara imzalı link almaq, oxşar bucket host-u keçirmək olurdu (MEDIA-SEC-001…009) → `media_uploads` qeydiyyatı (V110): presign PENDING, confirm CONFIRMED, elana bağlama ATTACHED; hər addımda sahib və vəziyyət yoxlanır. Köhnə dərc olunmuş qonaq şəkilləri də qorunur (qeydi yoxdur → təsdiq 404, yeni yükləmə yalnız yeni açara) — məlumat köçürməsi lazım deyil. Qonaq fayllarının dərcdə köçürülməsi planlaşdırılmışdı, lazım olmadı (yuxarıdakı qatlar kifayətdir). S3 `If-None-Match` əlavə edilmədi: təsdiqlənmiş/elandakı açara heç vaxt presign verilmir, köhnə 15 dəq-lik link moderasiyaya qədər bitir. | fix/media-security |

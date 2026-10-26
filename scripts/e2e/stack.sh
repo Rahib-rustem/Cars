@@ -80,7 +80,7 @@ up() {
   done
   mkdir -p "$LOGS" "$STATE/uploads"
   # catalog photos/icons are read-only reference media — share them instead of copying 200 MB
-  [[ -e "$STATE/uploads/catalog" ]] || ln -s "$ROOT/backend/data/uploads/catalog" "$STATE/uploads/catalog"
+  [[ -e "$STATE/uploads/catalog" || -L "$STATE/uploads/catalog" ]] || ln -s "$ROOT/backend/data/uploads/catalog" "$STATE/uploads/catalog"
 
   docker rm -f "$PG_CONTAINER" >/dev/null 2>&1 || true
   docker run -d --name "$PG_CONTAINER" -p "$PG_PORT:5432" --tmpfs /var/lib/postgresql/data \

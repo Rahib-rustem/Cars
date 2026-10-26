@@ -45,12 +45,12 @@ class MediaDraftHttpTest {
         ReflectionTestUtils.setField(draftLimiter, "max", 1000);
         ReflectionTestUtils.setField(draftLimiter, "windowMinutes", 60);
 
-        var service = new MediaService(null, null, null, null, null, rateLimiter, draftLimiter, null);
+        var service = new MediaService(null, null, null, null, null, rateLimiter, draftLimiter, null, org.mockito.Mockito.mock(MediaUploadRegistry.class));
         ReflectionTestUtils.setField(service, "localStoragePath", storage.toString());
         ReflectionTestUtils.setField(service, "localPublicUrl", "http://localhost:8080/media/files");
         ReflectionTestUtils.setField(service, "backendPublicUrl", "http://localhost:8080");
 
-        var local = new LocalMediaController();
+        var local = new LocalMediaController(org.mockito.Mockito.mock(MediaUploadRegistry.class));
         ReflectionTestUtils.setField(local, "storagePath", storage.toString());
 
         return MockMvcBuilders.standaloneSetup(local, new MediaPresignController(service))

@@ -82,6 +82,21 @@ public class BusinessApplicationService {
                 if (!previous.contains(cover.trim())) mediaService.confirmUpload(userId, cover.trim(), "COVER");
             }
         }
+        // logo and documents were stored as free strings — any URL, another user's file
+        // (MEDIA-SEC-006). A new value must be this applicant's own confirmed upload.
+        String logo = trimToNull(request.logoUrl());
+        if (logo != null && !logo.equals(application.getLogoUrl())) {
+            mediaService.requireOwnConfirmedUpload(userId, logo, java.util.Set.of("LOGO"));
+        }
+        if (request.documents() != null) {
+            List<String> previousDocs = application.getDocuments() == null ? List.of() : application.getDocuments();
+            for (String doc : request.documents()) {
+                String d = doc.trim();
+                if (!d.isEmpty() && !previousDocs.contains(d)) {
+                    mediaService.requireOwnConfirmedUpload(userId, d, java.util.Set.of("DOCUMENT"));
+                }
+            }
+        }
         application.setUser(user);
         // Every application is an Avtosalon; the Diler/Distributor distinction is officialRequested.
         application.setBusinessType(DealerBusinessType.SHOWROOM);
@@ -239,7 +254,9 @@ public class BusinessApplicationService {
 
     private BusinessApplicationResponse toResponse(BusinessApplication application) {
         BusinessApplicationResponse base = BusinessApplicationResponse.from(application);
-        return base.withDocuments(mediaService.toReadableUrls(base.documents()));
+        // a signed read link only for the applicant's own documents (MEDIA-SEC-008)
+        Long applicantId = application.getUser() != null ? application.getUser().getId() : null;
+        return base.withDocuments(mediaService.toReadableOwnDocumentUrls(base.documents(), applicantId));
     }
 
     /**

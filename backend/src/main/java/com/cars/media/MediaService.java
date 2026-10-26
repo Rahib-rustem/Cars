@@ -99,6 +99,8 @@ public class MediaService {
     private final VideoCompressor videoCompressor;
     private final MediaPresignRateLimiter presignRateLimiter;
     private final MediaDraftRateLimiter draftRateLimiter;
+    /** Who owns each upload and how far it got — see {@link MediaUploadRegistry}. */
+    private final MediaUploadRegistry uploads;
     /** Self-reference through the Spring proxy — calling an {@code @Async} method via {@code
      * this} from inside the same bean bypasses the proxy and runs synchronously, silently
      * defeating the whole point (confirmUpload would block for the length of the ffmpeg
@@ -137,7 +139,8 @@ public class MediaService {
             VideoCompressor videoCompressor,
             MediaPresignRateLimiter presignRateLimiter,
             MediaDraftRateLimiter draftRateLimiter,
-            @org.springframework.context.annotation.Lazy MediaService self
+            @org.springframework.context.annotation.Lazy MediaService self,
+            MediaUploadRegistry uploads
     ) {
         this.carRepository = carRepository;
         this.carMediaRepository = carMediaRepository;
@@ -147,6 +150,7 @@ public class MediaService {
         this.presignRateLimiter = presignRateLimiter;
         this.draftRateLimiter = draftRateLimiter;
         this.self = self;
+        this.uploads = uploads;
     }
 
     /** Mints a new anonymous upload draft for a not-yet-signed-in guest — see /media/draft. */
@@ -166,6 +170,13 @@ public class MediaService {
         ValidatedPresign v = validatePresignRequest(request);
         presignRateLimiter.recordPresign(userId);
         String storageKey = String.format("%d/%s/%s%s", userId, v.folder(), v.objectId(), v.ext());
+        // uploadKey lets a client retry its own unfinished upload under the same key; a key that
+        // was already confirmed or is on a listing is never handed out again (MEDIA-SEC-003) —
+        // a fresh random key is used instead
+        if (v.clientChosenId() && !canReuse(storageKey, userId, null)) {
+            storageKey = String.format("%d/%s/%s%s", userId, v.folder(), UUID.randomUUID(), v.ext());
+        }
+        uploads.registerPending(storageKey, userId, null, v.mediaType());
         return presignFor(storageKey, v.contentType(), request.getFileSize());
     }
 
@@ -180,11 +191,27 @@ public class MediaService {
         }
         ValidatedPresign v = validatePresignRequest(request);
         draftRateLimiter.recordActivity(clientIp);
-        String storageKey = String.format("draft-%s/%s/%s%s", draftId, v.folder(), v.objectId(), v.ext());
+        // A guest's key is always the server's: the draft id is visible in every published guest
+        // photo URL, so a client-chosen uploadKey let anyone presign a live photo's key and
+        // replace it (MEDIA-SEC-002).
+        String storageKey = String.format("draft-%s/%s/%s%s", draftId, v.folder(), UUID.randomUUID(), v.ext());
+        uploads.registerPending(storageKey, null, draftId, v.mediaType());
         return presignFor(storageKey, v.contentType(), request.getFileSize());
     }
 
-    private record ValidatedPresign(String contentType, String folder, String objectId, String ext) {}
+    private record ValidatedPresign(
+            String contentType, String folder, String objectId, String ext, String mediaType, boolean clientChosenId) {}
+
+    /** The owner's own key that is still PENDING (a retry) or not used at all. */
+    private boolean canReuse(String storageKey, Long userId, String draftId) {
+        if (uploads.isUnused(storageKey)) return true;
+        try {
+            uploads.requireConfirmable(storageKey, userId, draftId);
+            return uploads.isPending(storageKey);
+        } catch (ApiException notOurs) {
+            return false;
+        }
+    }
 
     private ValidatedPresign validatePresignRequest(PresignRequest request) {
         String contentType = request.getContentType() != null ? request.getContentType() : "image/jpeg";
@@ -226,7 +253,8 @@ public class MediaService {
         String objectId = StringUtils.hasText(request.getUploadKey())
                 ? request.getUploadKey().trim()
                 : UUID.randomUUID().toString();
-        return new ValidatedPresign(contentType, folder, objectId, ext);
+        return new ValidatedPresign(contentType, folder, objectId, ext, mediaType,
+                StringUtils.hasText(request.getUploadKey()));
     }
 
     private PresignResponse presignFor(String storageKey, String contentType, Long fileSize) {
@@ -276,18 +304,36 @@ public class MediaService {
     public PresignResponse confirmUpload(
             Long userId, String publicUrl, String mediaType, Double trimStartSeconds, Double trimEndSeconds) {
         String relativeKey = requireOwnedRelativeKey(userId, publicUrl);
-        return confirmUploadAt(relativeKey, publicUrl, mediaType, trimStartSeconds, trimEndSeconds);
+        MediaUpload upload = uploads.requireConfirmable(relativeKey, userId, null);
+        return confirmUploadAt(upload, relativeKey, publicUrl, mediaType, trimStartSeconds, trimEndSeconds);
     }
 
     /** Same as {@link #confirmUpload}, for a not-yet-signed-in guest — see /media/draft. */
     public PresignResponse confirmDraftUpload(
             String draftId, String publicUrl, String mediaType, Double trimStartSeconds, Double trimEndSeconds) {
         String relativeKey = requireOwnedDraftRelativeKey(draftId, publicUrl);
-        return confirmUploadAt(relativeKey, publicUrl, mediaType, trimStartSeconds, trimEndSeconds);
+        MediaUpload upload = uploads.requireConfirmable(relativeKey, null, draftId);
+        return confirmUploadAt(upload, relativeKey, publicUrl, mediaType, trimStartSeconds, trimEndSeconds);
     }
 
+    /**
+     * Validates and normalises a PENDING upload. Called only after the registry confirmed the
+     * caller owns it and it is not on a listing — before that, a stranger holding a guest photo's
+     * URL could "confirm" it as a video so validation failed and the live photo was deleted
+     * (MEDIA-SEC-001). An already CONFIRMED upload is answered from the record, never re-read or
+     * deleted.
+     */
     private PresignResponse confirmUploadAt(
-            String relativeKey, String publicUrl, String mediaType, Double trimStartSeconds, Double trimEndSeconds) {
+            MediaUpload upload, String relativeKey, String publicUrl, String mediaType,
+            Double trimStartSeconds, Double trimEndSeconds) {
+        if (upload != null && upload.getStatus() == MediaUpload.Status.CONFIRMED) {
+            return PresignResponse.builder()
+                    .uploadUrl(publicUrl)
+                    .publicUrl(publicUrl)
+                    .width(upload.getWidth())
+                    .height(upload.getHeight())
+                    .build();
+        }
         MediaImageProbe.Dimensions dim;
         try {
             MediaValidationResult validated = validateStoredObject(relativeKey, mediaType, trimStartSeconds, trimEndSeconds);
@@ -299,12 +345,16 @@ public class MediaService {
             }
         } catch (ApiException ex) {
             deleteStoredObjectQuietly(toObjectKey(relativeKey));
+            uploads.forget(relativeKey);
             throw ex;
         } catch (Exception ex) {
             deleteStoredObjectQuietly(toObjectKey(relativeKey));
+            uploads.forget(relativeKey);
             log.warn("Uploaded image normalization failed for {}: {}", relativeKey, ex.getMessage());
             throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
         }
+        uploads.markConfirmed(relativeKey, mediaType,
+                dim != null ? dim.width() : null, dim != null ? dim.height() : null);
         return PresignResponse.builder()
                 .uploadUrl(publicUrl)
                 .publicUrl(publicUrl)
@@ -316,15 +366,37 @@ public class MediaService {
     /** Removes a pre-listing upload that the authenticated owner abandoned. */
     public void discardPendingUpload(Long userId, String publicUrl) {
         String relativeKey = requireOwnedRelativeKey(userId, publicUrl);
+        uploads.requireConfirmable(relativeKey, userId, null); // never a photo already on a listing
         deleteStoredObject(toObjectKey(relativeKey));
+        uploads.forget(relativeKey);
     }
 
-    /** Cheap ownership/path check only — ensures a URL is genuinely one of our storage objects
-     * before attaching it to a listing, without re-downloading + re-analyzing content that
-     * /media/confirm already validated at upload time (that content can't have changed since —
-     * nothing in this app allows overwriting an existing object's key). */
+    /** Path-shape check only — that the URL is one of our storage objects. */
     public void assertOwnedStorageUrl(String publicUrl) {
         requireOurRelativeKey(publicUrl);
+    }
+
+    /**
+     * A listing attaches this upload: our storage, confirmed, and the listing owner's own (or the
+     * guest draft its owner published) — MEDIA-SEC-004/005. Not re-downloaded: /media/confirm
+     * validated it and a confirmed or attached key is never presigned or PUT again.
+     */
+    public void claimForListing(String publicUrl, Long carOwnerId, Long actingUserId, Long carId) {
+        uploads.claimForListing(requireOurRelativeKey(publicUrl), carOwnerId, actingUserId, carId);
+    }
+
+    /** Whether deleting this listing may delete the stored object (never another user's file). */
+    public boolean belongsToListing(String s3Key, Long carOwnerId, Long carId) {
+        return uploads.belongsToListing(stripUploadsPrefix(s3Key), carOwnerId, carId);
+    }
+
+    /**
+     * A logo / cover / document URL saved on a business application or salon profile: our storage,
+     * this user's own confirmed upload of one of the given kinds (MEDIA-SEC-006/007).
+     */
+    public void requireOwnConfirmedUpload(Long userId, String publicUrl, java.util.Set<String> mediaTypes) {
+        String relative = requireOwnedRelativeKey(userId, publicUrl);
+        uploads.requireOwnConfirmed(relative, userId, mediaTypes);
     }
 
     private static final String WATERMARK_TEXT = "Avtoline.az";
@@ -843,6 +915,8 @@ public class MediaService {
 
         String ext = extensionFromFilename(null, contentType);
         String storageKey = String.format("%d/photos/%s%s", userId, UUID.randomUUID(), ext);
+        // validated right here — registered as this user's confirmed upload
+        uploads.registerConfirmed(storageKey, userId, mediaType, null, null);
 
         try {
             if (!awsEnabled) {
@@ -1217,10 +1291,11 @@ public class MediaService {
     }
 
     /**
-     * Readable URL for private S3 objects (short-lived GET presign).
+     * Readable URL for private S3 objects (short-lived GET presign). Private: only
+     * {@link #toReadableOwnDocumentUrl} may sign, and only the owner's own documents.
      * Local/dev URLs are returned unchanged.
      */
-    public String toReadableUrl(String storedUrl) {
+    private String toReadableUrl(String storedUrl) {
         if (storedUrl == null || storedUrl.isBlank() || !awsEnabled || s3Presigner == null) {
             return storedUrl;
         }
@@ -1244,11 +1319,30 @@ public class MediaService {
         }
     }
 
-    public List<String> toReadableUrls(List<String> storedUrls) {
-        if (storedUrls == null || storedUrls.isEmpty()) {
-            return storedUrls == null ? List.of() : storedUrls;
+    /**
+     * Signed read link for a document of {@code ownerUserId} only — before, any stored string that
+     * looked like a key got a 30-minute signed GET (MEDIA-SEC-008).
+     */
+    public String toReadableOwnDocumentUrl(String storedUrl, Long ownerUserId) {
+        if (storedUrl == null || storedUrl.isBlank() || !awsEnabled || s3Presigner == null) {
+            return storedUrl;
         }
-        return storedUrls.stream().map(this::toReadableUrl).toList();
+        String relative = stripUploadsPrefix(extractS3Key(storedUrl));
+        if (ownerUserId == null || relative.contains("..")
+                || !relative.startsWith(ownerUserId + "/documents/")) {
+            return null;
+        }
+        return toReadableUrl(storedUrl);
+    }
+
+    public List<String> toReadableOwnDocumentUrls(List<String> storedUrls, Long ownerUserId) {
+        if (storedUrls == null || storedUrls.isEmpty()) {
+            return List.of();
+        }
+        return storedUrls.stream()
+                .map(url -> toReadableOwnDocumentUrl(url, ownerUserId))
+                .filter(java.util.Objects::nonNull)
+                .toList();
     }
 
     /** Extract storage key from a full public URL, or return the URL itself as fallback */
@@ -1338,11 +1432,9 @@ public class MediaService {
         if (bucketName == null || bucketName.isBlank() || region == null || region.isBlank()) {
             return false;
         }
+        // exact host only — "contains the bucket name" accepted evil-<bucket>.s3… (MEDIA-SEC-009)
         String canonical = String.format("https://%s.s3.%s.amazonaws.com/", bucketName, region);
-        if (url.startsWith(canonical)) {
-            return true;
-        }
-        return url.contains(".amazonaws.com/") && url.contains(bucketName);
+        return url.startsWith(canonical);
     }
 
     private static String stripUploadsPrefix(String key) {

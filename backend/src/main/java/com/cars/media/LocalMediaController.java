@@ -24,6 +24,8 @@ import java.nio.file.Paths;
 @ConditionalOnProperty(name = "app.aws.enabled", havingValue = "false")
 public class LocalMediaController {
 
+    private final MediaUploadRegistry uploads;
+
     @Value("${app.media.local.storage-path:./data/uploads}")
     private String storagePath;
 
@@ -68,6 +70,9 @@ public class LocalMediaController {
         if (!looksLikeAllowedMedia(body)) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
+        // only a key presigned and still PENDING — before, any existing file under a draft
+        // folder (draft ids are visible in published guest photo URLs) could be overwritten
+        uploads.requirePendingForUpload(key);
         Files.createDirectories(target.getParent());
         Files.write(target, body);
         log.debug("[DEV] Saved local media: {}", target);

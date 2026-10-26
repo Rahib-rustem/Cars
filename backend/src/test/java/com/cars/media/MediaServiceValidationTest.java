@@ -18,6 +18,7 @@ import java.nio.file.Paths;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -33,6 +34,10 @@ class MediaServiceValidationTest {
     private static final long TEST_USER_ID = 424242L;
 
     @Autowired private MediaService mediaService;
+
+    @Autowired
+
+    private MediaUploadRegistry uploadRegistry;
 
     @Value("${app.media.local.public-url:http://localhost:8080/media/files}")
     private String localPublicUrl;
@@ -246,6 +251,7 @@ class MediaServiceValidationTest {
         String relative = TEST_USER_ID + "/photos/orphan-" + ThreadLocalRandom.current().nextInt() + ".jpg";
         Path file = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(file.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         Files.write(file, new byte[]{1, 2, 3});
 
         mediaService.discardPendingUpload(TEST_USER_ID, localPublicUrl + "/" + relative);
@@ -269,6 +275,7 @@ class MediaServiceValidationTest {
         String relative = TEST_USER_ID + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
             // Valid: ≥640px short edge, high-frequency content so the blur probe passes.
             writeNoisyJpeg(stored.toFile(), 800, 700);
@@ -277,11 +284,16 @@ class MediaServiceValidationTest {
             assertEquals(localPublicUrl + "/" + relative, ok.getPublicUrl());
 
             // Content sniffing: a .jpg name holding non-image bytes must not confirm.
-            // (confirmUpload deletes the failed object itself as a spam guard.)
-            Files.write(stored, "#!/bin/sh\necho pwned".getBytes());
+            // (confirmUpload deletes the failed object itself as a spam guard.) A confirmed key
+            // can no longer be written again (MEDIA-SEC-003), so the fake goes under a new one.
+            String fakeRelative = TEST_USER_ID + "/photos/fake-" + fileName;
+            Path fake = Paths.get(localStoragePath).resolve(fakeRelative).normalize();
+            uploadRegistry.registerPending(fakeRelative, TEST_USER_ID, null, "IMAGE");
+            Files.write(fake, "#!/bin/sh\necho pwned".getBytes());
             ApiException ex = assertThrows(ApiException.class,
-                    () -> mediaService.confirmUpload(TEST_USER_ID, localPublicUrl + "/" + relative, "IMAGE"));
+                    () -> mediaService.confirmUpload(TEST_USER_ID, localPublicUrl + "/" + fakeRelative, "IMAGE"));
             assertEquals(ErrorCode.MEDIA_UNSUPPORTED_TYPE, ex.getErrorCode());
+            assertFalse(Files.exists(fake), "a refused upload is deleted");
         } finally {
             Files.deleteIfExists(stored);
         }
@@ -303,6 +315,7 @@ class MediaServiceValidationTest {
         String relative = TEST_USER_ID + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
             writeSolidColorJpeg(stored.toFile(), 9000, 5000); // 45,000,000 px > MAX_IMAGE_PIXELS (40M)
             ApiException ex = assertThrows(ApiException.class,
@@ -331,6 +344,7 @@ class MediaServiceValidationTest {
         String relative = TEST_USER_ID + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
             writeNoisyJpeg(stored.toFile(), 320, 240);
             ApiException ex = assertThrows(ApiException.class,
@@ -354,6 +368,7 @@ class MediaServiceValidationTest {
         String relative = TEST_USER_ID + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
             writeNoisyJpeg(stored.toFile(), 1500, 615);
 
@@ -368,6 +383,7 @@ class MediaServiceValidationTest {
         String relative2 = TEST_USER_ID + "/photos/" + fileName2;
         Path stored2 = Paths.get(localStoragePath).resolve(relative2).normalize();
         Files.createDirectories(stored2.getParent());
+        uploadRegistry.registerPending(relative2, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
             writeNoisyJpeg(stored2.toFile(), 1500, 615);
 
@@ -385,6 +401,7 @@ class MediaServiceValidationTest {
         String relative = TEST_USER_ID + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
             writeNoisyJpeg(stored.toFile(), 200, 150);
 
@@ -402,6 +419,7 @@ class MediaServiceValidationTest {
         String relative = TEST_USER_ID + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
             writeNoisyJpeg(stored.toFile(), 2400, 1600);
             long originalBytes = Files.size(stored);
@@ -434,6 +452,7 @@ class MediaServiceValidationTest {
         String relative = TEST_USER_ID + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
             // Real JPEG magic bytes (FF D8 FF) so content-sniffing/type-matching passes, but no
             // valid JPEG stream behind them — any decoder must fail to read pixel dimensions.
@@ -467,6 +486,7 @@ class MediaServiceValidationTest {
         String relative = TEST_USER_ID + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
             // Pixel buffer is landscape (1600x1200); orientation=6 says "rotate 90 CW to view".
             writeNoisyJpegWithOrientation(stored.toFile(), 1600, 1200, 6);

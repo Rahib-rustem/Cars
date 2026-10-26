@@ -40,6 +40,7 @@ class CarServiceOrderListingIntegrationTest {
     @Autowired private UserRepository userRepository;
     @Autowired private DealerRepository dealerRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
+    @Autowired private com.cars.media.MediaUploadRegistry uploadRegistry;
     @Autowired private MobileListingPolicyService mobileListingPolicyService;
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean
@@ -121,8 +122,13 @@ class CarServiceOrderListingIntegrationTest {
         // attachMedia's ownership/path check passes — the actual bytes don't need to exist on
         // disk, dimension probing is best-effort and silently no-ops on a missing file.
         List<String> imageUrls = new ArrayList<>();
+        String draft = java.util.UUID.randomUUID().toString();
         for (int i = 1; i <= 7; i++) {
-            imageUrls.add("http://localhost:8080/media/files/999999/photos/order-test-" + i + ".jpg");
+            // a guest's confirmed draft upload, claimed by the account that publishes (MEDIA-SEC-004/005)
+            String key = "draft-" + draft + "/photos/order-test-" + i + ".jpg";
+            uploadRegistry.registerPending(key, null, draft, "IMAGE");
+            uploadRegistry.markConfirmed(key, "IMAGE", 1024, 768);
+            imageUrls.add("http://localhost:8080/media/files/" + key);
         }
         request.setImageUrls(imageUrls);
         return request;

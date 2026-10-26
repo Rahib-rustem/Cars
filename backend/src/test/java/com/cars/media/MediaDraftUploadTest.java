@@ -35,6 +35,10 @@ class MediaDraftUploadTest {
 
     @Autowired private MediaService mediaService;
 
+    @Autowired
+
+    private MediaUploadRegistry uploadRegistry;
+
     @Value("${app.media.local.public-url:http://localhost:8080/media/files}")
     private String localPublicUrl;
 
@@ -101,6 +105,7 @@ class MediaDraftUploadTest {
         String relative = "draft-" + draftId + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, null, draftId, "IMAGE"); // as presign does
         try {
             writeNoisyJpeg(stored.toFile(), 800, 700);
             PresignResponse ok = mediaService.confirmDraftUpload(
@@ -119,6 +124,7 @@ class MediaDraftUploadTest {
         String relative = "draft-" + ownerDraftId + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, null, ownerDraftId, "IMAGE"); // as presign does
         try {
             writeNoisyJpeg(stored.toFile(), 800, 700);
             ApiException ex = assertThrows(ApiException.class, () -> mediaService.confirmDraftUpload(
@@ -150,6 +156,7 @@ class MediaDraftUploadTest {
         String relative = "draft-" + draftId + "/photos/" + fileName;
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, null, draftId, "IMAGE"); // as presign does
         try {
             writeNoisyJpeg(stored.toFile(), 800, 700);
             String publicUrl = localPublicUrl + "/" + relative;
