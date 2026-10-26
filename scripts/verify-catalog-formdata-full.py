@@ -49,8 +49,75 @@ STATE = ROOT / "scripts/catalog-verify/state.json"
 FULL_STATE = ROOT / "scripts/catalog-verify/full-state.json"
 SNAPSHOTS = ROOT / "scripts/catalog-verify/snapshots"
 LOCK = ROOT / "scripts/catalog-verify/.run.lock"
+SOURCE_CACHE = ROOT / "scripts/catalog-verify/source-cache"
+SOURCE_CACHE_MAX_AGE_H = 24
 SOFT_BLOCK_STREAK = 5
 EMPTY_STEP_STREAK = 2  # models in a row whose crawl hit an empty step → treated as a block, run stops
+
+
+_OPTION_KEYS = ("generation_years", "category_id", "generation_id", "fuel_type_id", "gear_id",
+                "transmission_id", "modification", "seats_count")
+
+
+class SourceReplayCache:
+    """The source's answers for ONE model, kept until that model is recorded (2026-10-25).
+
+    A big model is 1000+ requests (2–3 h at the allowed pace); a run stopped by a network drop,
+    a block or a sleeping Mac used to start that model over and ask the source everything again.
+    Now every non-empty answer is appended here as it arrives; the next run replays them without
+    asking the source (no request, no wait) and continues where it stopped. The file is deleted
+    once the model is recorded, so a later re-check always asks the source afresh; answers older
+    than SOURCE_CACHE_MAX_AGE_H are never replayed. Empty answers are not kept — the crawl asks an
+    empty step again on purpose (EMPTY_STEP_RETRY_WAIT_S) and must reach the source for that.
+    """
+
+    def __init__(self, path: Path, max_age_h: float = SOURCE_CACHE_MAX_AGE_H):
+        self.path = path
+        self.answers: dict[str, Any] = {}
+        if path.exists():
+            cutoff = datetime.now(timezone.utc).timestamp() - max_age_h * 3600
+            for line in path.read_text(encoding="utf-8").splitlines():
+                try:
+                    row = json.loads(line)
+                    if datetime.fromisoformat(row["at"]).timestamp() >= cutoff:
+                        self.answers[row["key"]] = row["body"]
+                except (ValueError, KeyError, TypeError):
+                    continue  # a line cut by a crash mid-write is simply not replayed
+
+    @staticmethod
+    def key(q: dict[str, Any], kw: dict[str, Any]) -> str:
+        return json.dumps({"q": q, "kw": kw}, sort_keys=True, default=str)
+
+    def get(self, q: dict[str, Any], kw: dict[str, Any]) -> Any:
+        return self.answers.get(self.key(q, kw))
+
+    def put(self, q: dict[str, Any], kw: dict[str, Any], body: Any) -> None:
+        if not isinstance(body, dict) or not any(body.get(k) for k in _OPTION_KEYS):
+            return
+        k = self.key(q, kw)
+        self.answers[k] = body
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"key": k, "at": datetime.now(timezone.utc).isoformat(), "body": body},
+                               ensure_ascii=False) + "\n")
+
+    def discard(self) -> None:
+        self.answers.clear()
+        self.path.unlink(missing_ok=True)
+
+
+def replaying(real_fetch, cache: SourceReplayCache, counts: dict[str, int]):
+    """fetch_form_data that answers from the cache first; a real answer is kept for the next run."""
+    def fetch(q, **kw):
+        hit = cache.get(q, kw)
+        if hit is not None:
+            counts["replayed"] += 1
+            return hit
+        resp = real_fetch(q, **kw)
+        counts["sent"] += 1
+        cache.put(q, kw, resp)
+        return resp
+    return fetch
 
 
 def load_module(name: str, file: str):
@@ -514,9 +581,14 @@ def main() -> int:
         real_fetch = posting.fetch_form_data
         names: dict[tuple[str, str], str] = {}
         sent = [0]
+        cache = SourceReplayCache(SOURCE_CACHE / f"{make_id}-{model_id}.jsonl")
+        counts = {"sent": 0, "replayed": 0}
+        if cache.answers:
+            print(f"  kəsilmiş yoxlama davam edir: {len(cache.answers)} cavab yaddaşdan (mənbəyə sorğu getmir)", flush=True)
+        fetch = replaying(real_fetch, cache, counts)
 
         def recording(q, **kw):
-            resp = real_fetch(q, **kw)
+            resp = fetch(q, **kw)
             sent[0] += 1
             # live trace: the path the seller has picked so far → what the source offers next
             for k in ("category_id", "generation_id", "fuel_type_id", "gear_id", "transmission_id"):
@@ -575,6 +647,8 @@ def main() -> int:
             posting.fetch_form_data = real_fetch
         network_failures = 0
         empty_step_streak = 0
+        if counts["replayed"]:
+            print(f"  {counts['replayed']} cavab yaddaşdan, {counts['sent']} yeni sorğu", flush=True)
 
         gens = src.get("generations") or []
         if not gens:
@@ -613,6 +687,7 @@ def main() -> int:
         site_diffs = with_source_probe(src, site_diffs)
         status = "mismatch" if site_diffs else "ok"
         full[key] = {"status": status, "v": CHECK_VERSION, "checkedAt": fetched_at, "sourceRequests": sent[0],
+                     "sourceRequestsSent": counts["sent"], "sourceAnswersReplayed": counts["replayed"],
                      "noCatalog": no_catalog,
                      "sourceMods": len(s_mods), "ourMods": len(o_mods), "missingCount": len(missing),
                      "siteDiffCount": len(site_diffs), "siteDiffs": site_diffs}
@@ -632,6 +707,7 @@ def main() -> int:
                             "openSince": prev.get("openSince") or full[key]["checkedAt"]}
         FULL_STATE.write_text(json.dumps(full, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        cache.discard()  # recorded — the next check of this model asks the source afresh
 
     FULL_STATE.write_text(json.dumps(full, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0
