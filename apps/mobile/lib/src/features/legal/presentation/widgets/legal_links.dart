@@ -18,11 +18,14 @@ class LegalLinks extends ConsumerWidget {
         document: LegalDocument.privacy,
         label: context.l10n.legalPrivacy,
       ),
-      if (!compact)
+      if (!compact) ...[
         _LegalLink(
           document: LegalDocument.cookies,
           label: context.l10n.legalCookies,
         ),
+        // the web footer's legal group carries it too
+        _LegalLink(document: LegalDocument.law, label: context.l10n.legalLaw),
+      ],
     ];
     return Wrap(
       alignment: compact ? WrapAlignment.center : WrapAlignment.start,

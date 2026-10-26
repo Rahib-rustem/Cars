@@ -1333,6 +1333,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalCookies => 'Cookie policy';
 
   @override
+  String get legalLaw => 'Useful legislation';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get helpGroupHelp => 'Help';
+
+  @override
+  String get helpGroupCompany => 'Company';
+
+  @override
+  String get helpGroupShowroom => 'Showroom';
+
+  @override
+  String get helpAbout => 'About';
+
+  @override
+  String get helpContact => 'Contact';
+
+  @override
+  String get helpBlog => 'Blog';
+
+  @override
+  String get helpResources => 'External resources';
+
+  @override
+  String get helpFaq => 'FAQ';
+
+  @override
+  String get helpSafety => 'Buyer safety';
+
+  @override
+  String get helpPostingRules => 'Rules';
+
+  @override
+  String get helpCustomsCalculator => 'Customs calculator';
+
+  @override
+  String get helpDealersHelp => 'For showrooms';
+
+  @override
+  String get helpCanonicalNotice =>
+      'These pages are published on the Avtoline website and always open in their latest version in the browser.';
+
+  @override
   String get legalOpenError =>
       'The document could not be opened in your browser.';
 

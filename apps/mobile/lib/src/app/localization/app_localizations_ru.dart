@@ -1339,6 +1339,52 @@ class AppLocalizationsRu extends AppLocalizations {
   String get legalCookies => 'Политика cookie';
 
   @override
+  String get legalLaw => 'Полезные законы';
+
+  @override
+  String get helpTitle => 'Помощь';
+
+  @override
+  String get helpGroupHelp => 'Помощь';
+
+  @override
+  String get helpGroupCompany => 'Компания';
+
+  @override
+  String get helpGroupShowroom => 'Автосалон';
+
+  @override
+  String get helpAbout => 'О нас';
+
+  @override
+  String get helpContact => 'Контакты';
+
+  @override
+  String get helpBlog => 'Блог';
+
+  @override
+  String get helpResources => 'Внешние ресурсы';
+
+  @override
+  String get helpFaq => 'FAQ';
+
+  @override
+  String get helpSafety => 'Безопасность покупателя';
+
+  @override
+  String get helpPostingRules => 'Правила';
+
+  @override
+  String get helpCustomsCalculator => 'Таможенный калькулятор';
+
+  @override
+  String get helpDealersHelp => 'Для автосалонов';
+
+  @override
+  String get helpCanonicalNotice =>
+      'Эти страницы публикуются на сайте Avtoline и всегда открываются в браузере в актуальной версии.';
+
+  @override
   String get legalOpenError => 'Не удалось открыть документ в браузере.';
 
   @override

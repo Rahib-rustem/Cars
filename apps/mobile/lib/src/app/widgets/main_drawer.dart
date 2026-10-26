@@ -118,6 +118,12 @@ class MainDrawer extends ConsumerWidget {
             const Spacer(),
             const Divider(height: 1),
             ListTile(
+              key: const Key('drawer-help'),
+              leading: const Icon(Icons.help_outline),
+              title: Text(context.l10n.helpTitle),
+              onTap: () => go(() => const HelpRoute().push<void>(context)),
+            ),
+            ListTile(
               leading: const Icon(Icons.privacy_tip_outlined),
               title: Text(context.l10n.legalTitle),
               onTap: () => go(() => const LegalRoute().push<void>(context)),
