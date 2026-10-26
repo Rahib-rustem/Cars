@@ -82,7 +82,105 @@ Evidence: searched `test/` for any `video_player`/`VideoPlayerPlatform` usage �
 (no entries yet — add as found)
 
 ## auth
-(no entries yet — add as found)
+All found 2026-10-24 while writing `docs/flows/auth/FLOW.md` + `CASES.md`. Each 🐞 has an
+expected-behaviour test that is disabled/skipped/`it.fails` and was seen failing; remove the marker
+together with the fix. Proposed fixes: FLOW.md §9.
+
+### Weakness — parallel OTP guesses bypass the 3-attempt limit (AUTH-CONC-001)
+Domain: auth-agent
+Status: Open
+Flow: OTP verify (web + mobile)
+Detail: `OtpService.consumeOtp` reads `attempts` without a row lock; 10 parallel wrong guesses were all compared against one code (limit is 3). Brute force scales with parallelism.
+Evidence: `AuthConcurrencyIntegrationTest#parallelWrongGuesses_atMostThreeAreCompared_BUG` (run with @Disabled deactivated: 10/10 compared).
+
+### Weakness — one OTP code yields several sessions in parallel (AUTH-CONC-002)
+Domain: auth-agent
+Status: Open
+Flow: OTP verify, existing account
+Detail: `used` is checked/set without a lock — 10 parallel verifies of one code for an existing account produced 10 sessions. (New phone is safe: the unique placeholder email makes the losers roll back — `parallelVerifiesOfOneCode_newPhone_oneAccountOneSession` ✅.)
+Evidence: `AuthConcurrencyIntegrationTest#parallelVerifiesOfOneCode_existingAccount_exactlyOneSession_BUG`.
+
+### Weakness — ADMIN accounts sign in by SMS code, bypassing the password (AUTH-OTP-031)
+Domain: auth-agent
+Status: Open — owner decision
+Flow: OTP verify
+Detail: `OtpService.verifyOtp` never checks the role; an ADMIN user whose `users.phone` matches gets a full ADMIN session (cookie usable on `/api/admin/**` through the public origin). Admin staff are created with a phone (`AdminStaffService.createStaff`).
+Evidence: `AuthHttpIntegrationTest#otpVerify_adminPhone_mustNotIssueAnAdminSession_BUG` (200, `role:ADMIN`).
+
+### Weakness — phone not normalised server-side (AUTH-OTP-030)
+Domain: auth-agent
+Status: Open
+Flow: OTP send/verify
+Detail: The DTO accepts `0501234567`, `501234567`, `994501234567`, `+994501234567`; rows and users are keyed by the exact string → per-phone limit is per spelling (up to 12 sends / 10 min instead of 3), and a direct API caller can create a second account for the same number. Both clients normalise to E.164, so normal UI use is fine.
+Evidence: `AuthHttpIntegrationTest#otpSend_sameNumberInAnotherFormat_sharesTheLimit_BUG`.
+
+### Weakness — two accounts on one phone make OTP answer 500 (AUTH-OTP-032)
+Domain: auth-agent
+Status: Open
+Flow: OTP send/verify
+Detail: `users.phone` has no unique constraint; `findByPhone` throws on duplicates → 500 on send and verify, that number can never sign in.
+Evidence: `AuthHttpIntegrationTest#otpSend_phoneSharedByTwoAccounts_doesNotCrash_BUG`.
+
+### Weakness — web: a network failure on verify says "Kod yanlışdır" (AUTH-WEB-040)
+Domain: auth-agent
+Status: Open
+Flow: web /login code step
+Detail: `OtpAuthFlow.handleVerifyOtp` falls back to `auth.error.otp.invalid` for any error without a body (timeout, offline, 502) and clears the boxes — the user is told the code is wrong when it never reached the server.
+Evidence: `OtpAuthFlow.states.test.tsx` (`it.fails` … AUTH-WEB-040), probe confirmed the text.
+
+### Weakness — web: a session that ended elsewhere throws the visitor off a public page (AUTH-WEB-061)
+Domain: auth-agent
+Status: Open
+Flow: AuthContext bootstrap
+Detail: with a cached `auth_user`, the bootstrap `GET /auth/me` goes through api-client → 401 → silent refresh 401 → `onUnauthorized` → `window.location.href='/login'`, on ANY page (e.g. `/elanlar`). Seen in a real browser after "sign out of all devices" from the app: three `/me`+`/refresh` 401 rounds, then `/login`.
+Evidence: `unauthorized.test.ts` (`it.fails`), `apps/e2e/tests/public/auth-otp-ui.spec.ts` (`test.fail`).
+
+### Weakness — web OTP boxes: no accessible names, no SMS autofill (AUTH-WEB-053/054)
+Domain: auth-agent
+Status: Open
+Flow: web /login code step
+Detail: the six inputs have no label/aria-label; no `autocomplete="one-time-code"` (the app has `AutofillHints.oneTimeCode`).
+Evidence: `OtpInput.test.tsx` (`it.fails` ×2).
+
+### Weakness — app signs the user out after >15 min in the background (AUTH-MOB-020)
+Domain: auth-agent
+Status: Open — high user impact
+Flow: mobile resume
+Detail: `resume()` → `/api/mobile/v1/auth/me`; `SessionRefreshInterceptor` skips every `/api/mobile/v1/auth/` path, so the expired access token is never refreshed, `validateSession` fails and clears the session.
+Evidence: `apps/mobile/test/features/auth/data/auth_session_lifecycle_test.dart` (skip; `--run-skipped` fails) — through the real interceptor stack.
+
+### Weakness — app deletes the session when offline (AUTH-MOB-021/022)
+Domain: auth-agent
+Status: Open
+Flow: mobile cold start / resume
+Detail: `SessionRefreshCoordinator._run` clears tokens on any error (network included); `validateSession` clears on any failure. Opening the app without network = signed out for good.
+Evidence: same lifecycle test file (2 skipped, fail with `--run-skipped`).
+
+### Weakness — app OTP hides the real reason for disabled account / SMS down (AUTH-MOB-030)
+Domain: auth-agent
+Status: Open
+Flow: mobile OTP
+Detail: `otp_flow_body.dart` maps `auth.account_disabled` and `service.sms_unavailable` to the generic "Giriş zamanı xəta baş verdi"; web shows the real text.
+Evidence: `otp_flow_body_test.dart` (skip ×2, fail with `--run-skipped`).
+
+### Weakness — design trade-offs to decide (not bugs)
+Domain: auth-agent
+Status: Open — owner decision
+Detail: (1) two tabs refreshing with the same cookie at once end the session (strict reuse detection; `AuthConcurrencyIntegrationTest#parallelRefreshOfOneToken_…` pins it); (2) `otp_codes` and `refresh_tokens` are never cleaned — `deleteExpiredAndUsed` / `deleteExpiredOrRevokedBefore` have no caller; (3) `/forgot-password` has no IP limit; reset/change-password don't stamp `sessions_revoked_at`; (4) OTP rate limit answers 409, login 429; (5) admin panel rejects a non-ADMIN login on the client but the backend already wrote session cookies; (6) web account deletion needs no OTP, mobile does; account deletion has no owning agent; (7) profile "Təhlükəsizlik" card at 1280 is a full-width card holding one button (form-density rule).
+Evidence: code read, FLOW.md §9; screenshots `profile-security-1280.png`.
+
+### Weakness — test infra: spring-security-test `csrf()` poisons a shared Spring context
+Domain: auth-agent (affects every agent writing MockMvc tests)
+Status: Open
+Flow: backend tests
+Detail: `SecurityMockMvcRequestPostProcessors.csrf()` permanently swaps the context's CSRF repository for a session-based test one; afterwards no request in that cached context gets an `XSRF-TOKEN` cookie. `SecurityConfigIntegrationTest`'s real-cookie tests share a context with `SessionRevocationIntegrationTest` (which uses `csrf()`) and only pass because of class order. `AuthHttpIntegrationTest` therefore has its own context and a real-cookie `csrf()` helper.
+Evidence: reproduced 2026-10-24 (`GET /api/auth/csrf` answered header `X-CSRF-TOKEN`, no cookie, after a `csrf()` test ran first).
+
+### Positive — auth guards are mutation-checked
+Domain: auth-agent
+Status: Confirmed-good
+Detail: 29 guards (17 backend, 7 web, 5 mobile) were switched off one by one and each broke at least one test (CASES.md "Mutasiya yoxlamaları"): disabled-account checks, cookie/Bearer separation, refresh reuse family kill, OTP attempt/single-use/hash/limits, CSRF, login limiter, ClientIp, logout-all cut-off, `/me` renewal, SameSite, client refresh/redirect rules.
+Evidence: `scratchpad/mutate.py` runs, all KILLED, `git diff` clean after each.
 
 ## dealer
 (no entries yet — add as found)

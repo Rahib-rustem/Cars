@@ -36,6 +36,14 @@ Keep entries terse — this is a coordination log, not a design doc. Link to a r
 
 ---
 
+## 2026-10-24 — auth-agent — pilot flow document + full case catalog + missing tests
+Status: Done (branch `docs/auth-flow-and-cases`, not merged, not pushed)
+Affects: auth-agent; listing-agent, media-agent, dealer-agent read FLOW.md as consumers; **every agent writing MockMvc tests** (see FLOW-HEALTH: spring-security-test `csrf()` poisons a shared context)
+What: `docs/flows/auth/FLOW.md` (10 sections, file:line evidence) + `docs/flows/auth/CASES.md` (all cases, 13 🐞). New tests: backend `AuthHttpIntegrationTest` (own context, real CSRF cookies), `AuthConcurrencyIntegrationTest` (own pool of 24), `JwtUtilTest`, `AuthCookieServiceTest`, `OtpServiceDeliveryTest`, `AuthRateLimiterTest`, `ClientIpTest`; web `OtpAuthFlow.states`, `OtpInput`, `authI18n`, `AuthContext.session`, `unauthorized`; mobile `auth_session_lifecycle_test` (real Dio stack), `otp_flow_body_test`; e2e `auth-otp-ui.spec.ts` (+ screenshots). 29 mutation checks. `docs/AUTH.md` points to FLOW.md, wrong parts corrected. **No production code changed** — 13 bugs logged in FLOW-HEALTH for the owner (worst: app signs users out after 15 min in background; admin OTP bypasses password; parallel OTP guessing).
+Why: owner's rule 2026-10-24 — every agent owns its flow doc and every test case; auth is the pilot.
+Files: docs/flows/auth/*, docs/AUTH.md, .claude/agents/FLOW-HEALTH.md, test files only.
+Best-practice check: not redone — no design change in this task; the 🐞 fixes proposed in FLOW.md §9 (row-locked/conditional OTP consumption, narrower mobile refresh exclusion, keep tokens on network errors) are standard patterns, re-check when implementing.
+
 ## 2026-10-16 — catalog-agent — self-healing stall recovery in catalog-safe-refetch.py
 Status: Done
 Affects: catalog-agent

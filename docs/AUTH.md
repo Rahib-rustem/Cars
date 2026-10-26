@@ -1,5 +1,23 @@
 # Authentication Guide
 
+> **Aktual həqiqət: [`docs/flows/auth/FLOW.md`](flows/auth/FLOW.md)** (koddan yoxlanmış, 2026-10-24) və
+> bütün test halları: [`docs/flows/auth/CASES.md`](flows/auth/CASES.md). Bu fayl **dizayn tarixçəsidir**;
+> ziddiyyət olarsa FLOW.md düzdür. Aşağıdakı ilkin dizayn qeydləri kodla üst-üstə düşmür:
+>
+> | Bu faylda (əvvəl) | Kodda (indi) |
+> |---|---|
+> | Dilerlər email + parolla qeydiyyat/giriş | Web-də **hamı** (alıcı, diler) yalnız telefon OTP ilə girir; diler alıcı hesabından biznes müraciəti ilə olur. Parol səhifələri köhnə qalıqdır, qərar gözləyir (FLOW §3.10) |
+> | NextAuth.js, `getToken` middleware | NextAuth yoxdur: backend-in HttpOnly `ACCESS_TOKEN`/`REFRESH_TOKEN` cookie-ləri + `AuthContext` + `src/middleware.ts` yumşaq qapısı (FLOW §2.2, §3.5) |
+> | Token ömrü 7 gün / 24 saat / 8 saat, admin refreshsiz | Access JWT hamı üçün 15 dəq, refresh 30 gün, admin də refresh alır (FLOW §5) |
+> | OTP 2 dəq, gündə 10 sorğu | OTP 5 dəq, 3 cəhd, nömrə 3/10 dəq, IP 10/10 dəq (FLOW §5) |
+> | `POST /api/auth/otp/request`, `/register`, `/verify-email`, `/verify-phone` | `/api/auth/otp/send`, `/otp/verify`; qalanları yoxdur (FLOW §2.1) |
+> | JWT RS256, tokendə rol/icazələr/tokenVersion | HMAC (HS256/384), tokendə yalnız `sub`, `uid`, `iat`, `iat_ms`, `exp`; rol DB-dən oxunur (FLOW §4) |
+> | Admin token `localStorage`-da, 8 saat | Admin də HttpOnly cookie istifadə edir (FLOW §2.4) |
+> | Üç ayrı Spring filter chain | Bir `SecurityFilterChain`, yol qaydaları + fail-closed `/api/auth/**`, `/api/mobile/**` (FLOW §2.1) |
+> | Login 10/saat/IP + 5/saat/email, 30 dəq kilid | 10 uğursuzluq / 15 dəq, email və ya IP üzrə; 429 (FLOW §5) |
+> | `auth_audit_log` cədvəli | Belə cədvəl yoxdur |
+> | BCrypt strength 12 | `BCryptPasswordEncoder()` defolt (10) |
+
 Three user types, three different login flows. Buyers use phone OTP, dealers use email + password, admins use email + password on a separate login page.
 
 ---
