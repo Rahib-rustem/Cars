@@ -25,6 +25,10 @@ public class TelegramService {
 
     private final UserRepository userRepository;
 
+    /** Master switch, off by default — see application.properties (unauthenticated webhook). */
+    @Value("${app.telegram.enabled:false}")
+    private boolean enabled;
+
     @Value("${app.telegram.bot-token:}")
     private String botToken;
 
@@ -32,7 +36,7 @@ public class TelegramService {
     private String botUsername;
 
     public boolean isEnabled() {
-        return !botToken.isBlank();
+        return enabled && !botToken.isBlank();
     }
 
     public String botUsername() {

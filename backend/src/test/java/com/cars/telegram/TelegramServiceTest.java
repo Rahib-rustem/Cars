@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -46,6 +47,21 @@ class TelegramServiceTest {
                 .build());
         createdUserIds.add(user.getId());
         return user;
+    }
+
+    @Test
+    void offByDefault_evenWithABotToken() {
+        // No TELEGRAM_ENABLED in the test environment → the default must be off.
+        assertFalse(telegramService.isEnabled());
+
+        TelegramService service = new TelegramService(userRepository);
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "botToken", "123:abc");
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "botUsername", "avtoline_bot");
+        assertFalse(service.isEnabled(), "a token alone must not switch Telegram on");
+        assertFalse(service.sendMessage("1", "code"), "nothing is sent while off");
+
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "enabled", true);
+        assertTrue(service.isEnabled());
     }
 
     @Test
