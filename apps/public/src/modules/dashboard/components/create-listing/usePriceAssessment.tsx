@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Alert } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { apiClient } from '@/shared/libs/api';
+import { useAuth } from '@/shared/contexts/AuthContext';
 import { formatPrice } from '@cars/shared';
 import { deriveConditionFromMileage } from './listingFormSchema';
 import type { ListingFormState } from './listingFormSchema';
@@ -22,11 +23,18 @@ export const PRICE_ASSESSMENT_DEBOUNCE_MS = 450;
  * Advisory price check against comparable listings (POST /cars/price-assessment) — the same
  * request, debounce and inputs for the create and the edit form, so both warn alike (before
  * 2026-10-24 only the edit form did). Never blocks: on any error there is simply no warning.
+ * Signed-in only: the endpoint needs a session, and a guest filling the create form must never
+ * be sent to /login by it (MEDIA-X-001 — the 401 → failed refresh → redirect lost the form).
  */
 export function usePriceAssessment(form: ListingFormState): PriceAssessment | null {
   const [assessment, setAssessment] = useState<PriceAssessment | null>(null);
+  const { isSessionReady } = useAuth();
 
   useEffect(() => {
+    if (!isSessionReady) {
+      setAssessment(null);
+      return;
+    }
     const price = Number(form.price);
     const year = Number(form.year);
     if (!form.make || !form.model || !Number.isFinite(price) || price <= 0 || !Number.isInteger(year)) {
@@ -63,6 +71,7 @@ export function usePriceAssessment(form: ListingFormState): PriceAssessment | nu
     form.priceCurrency,
     form.location,
     form.year,
+    isSessionReady,
   ]);
 
   return assessment;

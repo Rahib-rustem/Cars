@@ -16,6 +16,11 @@ vi.mock('next/navigation', () => ({
   usePathname: () => '/',
 }));
 
+let sessionReady = true;
+vi.mock('@/shared/contexts/AuthContext', () => ({
+  useAuth: () => ({ isSessionReady: sessionReady }),
+}));
+
 vi.mock('@/shared/libs/api', () => ({
   apiClient: { get: vi.fn(), post: vi.fn() },
 }));
@@ -43,6 +48,7 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 describe('usePriceAssessment', () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    sessionReady = true;
     vi.mocked(apiClient.post).mockReset().mockResolvedValue({ data: outlier } as never);
   });
   afterEach(() => vi.useRealTimers());
@@ -58,6 +64,16 @@ describe('usePriceAssessment', () => {
       condition: 'USED', location: 'Bakı',
     }));
     expect(result.current).toEqual(outlier);
+  });
+
+  it('a guest filling the create form sends nothing — the endpoint needs a session and a 401 must not throw them to /login (MEDIA-X-001)', async () => {
+    sessionReady = false;
+    const { result } = renderHook(() => usePriceAssessment(filled));
+    await act(async () => {
+      vi.advanceTimersByTime(PRICE_ASSESSMENT_DEBOUNCE_MS * 2);
+    });
+    expect(apiClient.post).not.toHaveBeenCalled();
+    expect(result.current).toBeNull();
   });
 
   it('does not ask without a price', async () => {
