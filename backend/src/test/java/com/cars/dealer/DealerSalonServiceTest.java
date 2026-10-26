@@ -36,6 +36,16 @@ class DealerSalonServiceTest {
     @Autowired private UserRepository userRepository;
     @Autowired private DealerRepository dealerRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
+    @Autowired private com.cars.media.MediaUploadRegistry uploadRegistry;
+    @org.springframework.beans.factory.annotation.Value("${app.media.local.public-url:http://localhost:8080/media/files}") private String mediaUrl;
+
+    /** The salon's logo is the dealer's own confirmed upload (MEDIA-SEC-007), as the upload flow leaves it. */
+    private String ownLogo(User user) {
+        String key = user.getId() + "/photos/logo-" + java.util.UUID.randomUUID() + ".png";
+        uploadRegistry.registerPending(key, user.getId(), null, "LOGO");
+        uploadRegistry.markConfirmed(key, "LOGO", 300, 300);
+        return mediaUrl + "/" + key;
+    }
 
     private final List<Long> createdUserIds = new ArrayList<>();
 
@@ -69,7 +79,7 @@ class DealerSalonServiceTest {
     @Test
     void newExternalCoverCannotBypassUploadValidation() {
         User user = newDealerUser("external-cover");
-        SalonProfileRequest request = completeRequest();
+        SalonProfileRequest request = completeRequest(user);
         request.setCoverPhotoUrls(List.of("https://example.com/unvalidated.png"));
         assertThrows(ApiException.class, () -> dealerSalonService.saveDraft(user.getId(), request));
         assertThrows(ApiException.class, () -> dealerSalonService.submit(user.getId(), request));
@@ -83,17 +93,17 @@ class DealerSalonServiceTest {
         dealer.setCoverPhotoUrl(legacy);
         dealer.setCoverPhotoUrls(List.of(legacy));
         dealerRepository.save(dealer);
-        SalonProfileRequest request = completeRequest();
+        SalonProfileRequest request = completeRequest(user);
         request.setCoverPhotoUrls(List.of(legacy));
         dealerSalonService.saveDraft(user.getId(), request);
         assertEquals(List.of(legacy), dealerRepository.findByUserId(user.getId()).orElseThrow().getPendingProfile().getCoverPhotoUrls());
     }
 
-    private SalonProfileRequest completeRequest() {
+    private SalonProfileRequest completeRequest(User user) {
         SalonProfileRequest request = new SalonProfileRequest();
         request.setCompanyName("Complete Salon");
         request.setDescription("A fully described salon.");
-        request.setLogoUrl("https://example.com/logo.png");
+        request.setLogoUrl(ownLogo(user));
         request.setCoverPhotoUrls(List.of());
         request.setAddresses(List.of("Nizami 1"));
         request.setCity("Baku");
@@ -102,7 +112,7 @@ class DealerSalonServiceTest {
     }
 
     private void submitAndExpect(User user, Consumer<SalonProfileRequest> mutate, ErrorCode expected) {
-        SalonProfileRequest request = completeRequest();
+        SalonProfileRequest request = completeRequest(user);
         mutate.accept(request);
         ApiException ex = assertThrows(ApiException.class, () -> dealerSalonService.submit(user.getId(), request));
         assertEquals(expected, ex.getErrorCode());
@@ -112,7 +122,7 @@ class DealerSalonServiceTest {
     void submit_allRequiredFieldsPresent_succeeds() {
         User user = newDealerUser("complete");
 
-        DealerSalonResponse response = dealerSalonService.submit(user.getId(), completeRequest());
+        DealerSalonResponse response = dealerSalonService.submit(user.getId(), completeRequest(user));
 
         assertEquals(SalonStatus.PENDING_REVIEW, response.getSalonStatus());
     }
@@ -126,7 +136,7 @@ class DealerSalonServiceTest {
     @Test
     void submit_missingOptionalFields_stillSucceeds() {
         User user = newDealerUser("optional");
-        SalonProfileRequest request = completeRequest();
+        SalonProfileRequest request = completeRequest(user);
         request.setAddresses(List.of());
         request.setAddress(null);
         request.setCity(null);
@@ -144,7 +154,7 @@ class DealerSalonServiceTest {
         // name text everywhere (product decision, 2026-09-04). Only company name + a phone
         // (here, the account's own — newDealerUser always sets one) are required.
         User user = newDealerUser("nologocover");
-        SalonProfileRequest request = completeRequest();
+        SalonProfileRequest request = completeRequest(user);
         request.setLogoUrl(null);
         request.setCoverPhotoUrl(null);
         request.setCoverPhotoUrls(List.of());
@@ -164,7 +174,7 @@ class DealerSalonServiceTest {
     @Test
     void submit_withoutPhoneWhatsappOrEmail_stillSucceeds() {
         User user = newDealerUser("nocontact");
-        SalonProfileRequest request = completeRequest();
+        SalonProfileRequest request = completeRequest(user);
         // Deliberately leave phone/whatsapp/email unset.
 
         DealerSalonResponse response = dealerSalonService.submit(user.getId(), request);
@@ -175,7 +185,7 @@ class DealerSalonServiceTest {
     @Test
     void submit_emailPersistsIntoPendingProfile() {
         User user = newDealerUser("emailpersist");
-        SalonProfileRequest request = completeRequest();
+        SalonProfileRequest request = completeRequest(user);
         request.setEmail("info@salontest.az");
 
         DealerSalonResponse response = dealerSalonService.submit(user.getId(), request);

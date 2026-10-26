@@ -39,6 +39,10 @@ class VideoCompressionIntegrationTest {
 
     @Autowired private MediaService mediaService;
 
+    @Autowired
+
+    private MediaUploadRegistry uploadRegistry;
+
     @Value("${app.media.local.public-url:http://localhost:8080/media/files}")
     private String localPublicUrl;
 
@@ -68,6 +72,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             // 6s, comfortably above the 5s floor so duration-probe rounding can't flake this.
             synthesizeVideo(stored, 1920, 1080, 6);
@@ -117,6 +122,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             synthesizeVideo(stored, 640, 480, 6);
             long originalBytes = Files.size(stored);
@@ -139,6 +145,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             synthesizeVideo(stored, 1920, 1080, 6);
             long originalBytes = Files.size(stored);
@@ -175,6 +182,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             synthesizeVideo(stored, 320, 240, 100); // over the 90s cap, under the 600s raw ceiling
             ApiException ex = assertThrows(ApiException.class, () -> mediaService.confirmUpload(
@@ -192,6 +200,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             synthesizeVideo(stored, 640, 480, 100);
             long originalBytes = Files.size(stored);
@@ -235,6 +244,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             synthesizeVideo(stored, 320, 240, 100);
 
@@ -256,6 +266,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             synthesizeVideo(stored, 320, 240, 100);
             ApiException ex = assertThrows(ApiException.class, () -> mediaService.confirmUpload(
@@ -272,6 +283,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             synthesizeVideo(stored, 320, 240, 100);
             ApiException ex = assertThrows(ApiException.class, () -> mediaService.confirmUpload(
@@ -288,6 +300,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             // Looping a short clip is far faster than synthesizing 601s directly.
             Path seed = Paths.get(localStoragePath).resolve(relative + "-seed.mp4").normalize();
@@ -312,6 +325,7 @@ class VideoCompressionIntegrationTest {
                 + ThreadLocalRandom.current().nextInt(1_000_000) + ".mp4";
         Path stored = Paths.get(localStoragePath).resolve(relative).normalize();
         Files.createDirectories(stored.getParent());
+        uploadRegistry.registerPending(relative, TEST_USER_ID, null, "VIDEO"); // as presign does
         try {
             synthesizeVideo(stored, 320, 240, 6); // already within [5,90]s
             long originalBytes = Files.size(stored);

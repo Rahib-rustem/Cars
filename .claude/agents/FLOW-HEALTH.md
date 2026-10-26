@@ -68,28 +68,28 @@ All entries below dated 2026-10-25 were found while writing `docs/flows/media/FL
 expected-behaviour test that is disabled/skipped/`it.fails`/`test.fail` and was seen failing for the real reason;
 remove the marker together with the fix. One-line fixes: FLOW.md §9. **No production code was changed.**
 
-### Weakness — published guest photos can be deleted or replaced by anyone (MEDIA-SEC-001/002)
+### Fixed (2026-10-26, branch fix/media-security, media_uploads registry V110) — was — published guest photos can be deleted or replaced by anyone (MEDIA-SEC-001/002)
 Domain: media-agent (listing-agent consumes)
 Status: Open — security, high
 Flow: guest upload → publish
 Detail: guest photos stay at `draft-{uuid}/photos/{id}` after publish and the draftId is in the public URL. A stranger calls `/api/media/confirm {publicUrl, draftId, mediaType:VIDEO}` → validation fails → `confirmUploadAt` deletes the object (live photo 404). Or presigns with the draftId + `uploadKey`=photo id → gets the same key → PUT replaces the live photo.
 Evidence: `MediaHttpIntegrationTest#guestPhotoOnALiveListing_*_BUG`, real stand `media-guest-security.spec.ts` (`test.fail`; 200→404, hash changed).
 
-### Weakness — a listing can attach anyone's uploads, and deleting it deletes them (MEDIA-SEC-004/005)
+### Fixed (2026-10-26, branch fix/media-security, media_uploads registry V110) — was — a listing can attach anyone's uploads, and deleting it deletes them (MEDIA-SEC-004/005)
 Domain: media-agent / listing-agent
 Status: Open — security, high
 Flow: create listing → delete listing
 Detail: `assertOwnedStorageUrl` checks only the URL shape. User A posts B's URLs → 200; A deletes the listing → `purgeStoredMedia` deletes B's files. A URL that was PUT but never confirmed (no validation/normalisation) is also accepted. `CarServiceOrderListingIntegrationTest` itself attaches `999999/photos/...` of a non-existent user.
 Evidence: `MediaHttpIntegrationTest#attachingSomeoneElsesUploads_*_BUG`, `#attachingANeverConfirmedUpload_*_BUG`; stand e2e MEDIA-SEC-004.
 
-### Weakness — owner can overwrite a moderated, watermarked photo via uploadKey (MEDIA-SEC-003)
+### Fixed (2026-10-26, branch fix/media-security, media_uploads registry V110) — was — owner can overwrite a moderated, watermarked photo via uploadKey (MEDIA-SEC-003)
 Domain: media-agent
 Status: Open — security (moderation bypass)
 Flow: presign with `uploadKey`
 Detail: deterministic key → same object; the listing keeps `system_watermarked=true` and is not re-moderated. The comment at `MediaService.assertOwnedStorageUrl` ("nothing allows overwriting") is wrong. Cheapest defence: S3 conditional write `If-None-Match: *` on the presigned PUT (+ bucket policy), refuse presign for keys already in `car_media`.
 Evidence: `MediaHttpIntegrationTest#ownerReusesUploadKey_*_BUG`.
 
-### Weakness — logo/document URLs unvalidated; signed read link for any key; look-alike bucket (MEDIA-SEC-006..009)
+### Fixed (2026-10-26, branch fix/media-security, media_uploads registry V110) — was — logo/document URLs unvalidated; signed read link for any key; look-alike bucket (MEDIA-SEC-006..009)
 Domain: media-agent / dealer-agent
 Status: Open — security
 Flow: business application, salon profile, document read

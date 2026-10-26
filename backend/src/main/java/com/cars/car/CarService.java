@@ -607,8 +607,13 @@ public class CarService {
     /** Deletes every stored (S3/local) media object for a listing — best-effort, called by
      * every path that permanently removes a car row, so none of them orphan storage. */
     private void purgeStoredMedia(Long carId) {
+        Long ownerId = carRepository.findById(carId)
+                .map(Car::getSellerUser).map(com.cars.user.User::getId).orElse(null);
         for (CarMedia media : carMediaRepository.findByCarIdOrderByDisplayOrderAsc(carId)) {
-            if (media.getS3Key() != null && !media.getS3Key().isBlank()) {
+            // only this listing's own files — a URL of someone else's must never take their file
+            // with it (MEDIA-SEC-004)
+            if (media.getS3Key() != null && !media.getS3Key().isBlank()
+                    && mediaService.belongsToListing(media.getS3Key(), ownerId, carId)) {
                 mediaService.deleteStoredObject(media.getS3Key());
             }
         }
@@ -795,11 +800,13 @@ public class CarService {
             imageUrls = imageUrls.stream().distinct().toList();
             for (int i = 0; i < imageUrls.size(); i++) {
                 String url = imageUrls.get(i);
-                // Cheap path/ownership check only — /media/confirm already fully validated this
-                // exact object moments ago; re-downloading + re-analyzing it here was the real
-                // cause of a reported publish timeout (nothing about it can have changed since).
-                mediaService.assertOwnedStorageUrl(url);
                 CarMedia previous = previousMediaByUrl.get(url);
+                // already this listing's photo (an edit re-sending it), or a confirmed upload of
+                // the listing's owner — never someone else's or an unvalidated one (MEDIA-SEC-004/005).
+                // Not re-downloaded: re-analysing here caused a publish timeout before.
+                if (previous == null) {
+                    mediaService.claimForListing(url, ownerIdOf(car), actingUserId(), car.getId());
+                }
                 Integer width;
                 Integer height;
                 if (previous != null) {
@@ -831,7 +838,9 @@ public class CarService {
             }
         }
         if (videoUrl != null && !videoUrl.isBlank()) {
-            mediaService.assertOwnedStorageUrl(videoUrl);
+            if (!previousMediaByUrl.containsKey(videoUrl)) {
+                mediaService.claimForListing(videoUrl, ownerIdOf(car), actingUserId(), car.getId());
+            }
             CarMedia video = CarMedia.builder()
                     .url(videoUrl)
                     .s3Key(mediaService.extractS3Key(videoUrl))
@@ -844,6 +853,19 @@ public class CarService {
         }
     }
 
+    /** The account that publishes the listing (a dealer's user, or the private seller); null for
+     * an admin-created listing with neither. */
+    private static Long ownerIdOf(Car car) {
+        com.cars.user.User seller = car.getSellerUser();
+        return seller != null ? seller.getId() : null;
+    }
+
+    /** The signed-in user saving the listing (owner, or an admin acting for someone); null off-request. */
+    private static Long actingUserId() {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        return auth != null && auth.getPrincipal() instanceof User user ? user.getId() : null;
+    }
+
     private void replaceMedia(
             Car car,
             java.util.List<String> imageUrls,
@@ -853,8 +875,8 @@ public class CarService {
         if (imageUrls == null && (videoUrl == null || videoUrl.isBlank())) {
             return;
         }
+        // images AND the video: re-sending this listing's own video on an edit is not a new claim
         java.util.Map<String, CarMedia> previousMediaByUrl = car.getMedia().stream()
-                .filter(m -> m.getMediaType() == MediaType.IMAGE)
                 .collect(java.util.stream.Collectors.toMap(
                         CarMedia::getUrl, java.util.function.Function.identity(), (a, b) -> a));
         carMediaRepository.deleteByCarId(car.getId());

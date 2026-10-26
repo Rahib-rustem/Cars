@@ -450,9 +450,16 @@ class MediaHttpIntegrationTest {
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("validation.required"));
         assertFalse(Files.exists(STORAGE.resolve(key)));
 
+        // a well-formed key that was never presigned is refused too (MEDIA-SEC-002) …
         mockMvc.perform(put("/api/media/local/" + key).contentType("image/jpeg").content(jpeg).cookie(session(owner)).with(csrf()))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("media.not_authorized"));
+        assertFalse(Files.exists(STORAGE.resolve(key)));
+        // … a presigned one is written
+        String presignedKey = relativeKey(body(mockMvc.perform(json(post("/api/media/presign"), presignBody("image/jpeg", "IMAGE", jpeg.length))
+                .cookie(session(owner)).with(csrf())).andExpect(status().isOk()).andReturn()).get("publicUrl").asText());
+        mockMvc.perform(put("/api/media/local/" + presignedKey).contentType("image/jpeg").content(jpeg).cookie(session(owner)).with(csrf()))
                 .andExpect(status().isOk());
-        assertArrayEquals(jpeg, Files.readAllBytes(STORAGE.resolve(key)));
+        assertArrayEquals(jpeg, Files.readAllBytes(STORAGE.resolve(presignedKey)));
     }
 
     @Test
@@ -692,7 +699,6 @@ class MediaHttpIntegrationTest {
     /** MEDIA-SEC-001. The draftId is part of every published guest photo URL; with it anyone may
      * call confirm with mediaType=VIDEO — validation fails and confirmUploadAt deletes the object. */
     @Test
-    @Disabled("BUG MEDIA-SEC-001: confirm with the public draftId + mediaType=VIDEO deletes a live guest photo")
     void guestPhotoOnALiveListing_strangerConfirmAsVideo_mustNotDeleteIt_BUG() throws Exception {
         String ip = newIp();
         String draftId = mintDraft(ip);
@@ -710,7 +716,6 @@ class MediaHttpIntegrationTest {
     /** MEDIA-SEC-002. Same leak: presign with the draftId and uploadKey = the photo's file name
      * returns the live photo's own key, so a PUT replaces the published image. */
     @Test
-    @Disabled("BUG MEDIA-SEC-002: presign with the public draftId + uploadKey hands out a live guest photo's key")
     void guestPhotoOnALiveListing_strangerPresignWithItsKey_mustNotOverwriteIt_BUG() throws Exception {
         String ip = newIp();
         String draftId = mintDraft(ip);
@@ -738,7 +743,6 @@ class MediaHttpIntegrationTest {
      * that already passed moderation and was watermarked, and replaces it in place — the listing
      * keeps systemWatermarked=true and is not re-moderated. */
     @Test
-    @Disabled("BUG MEDIA-SEC-003: presign with a reused uploadKey overwrites a moderated, watermarked live photo")
     void ownerReusesUploadKey_mustNotReplaceAModeratedWatermarkedPhoto_BUG() throws Exception {
         User owner = newUser(Role.BUYER);
         String key = "0123456789abcdef0123456789abcdef" + Long.toHexString(System.nanoTime());
@@ -776,7 +780,6 @@ class MediaHttpIntegrationTest {
     /** MEDIA-SEC-004. attachMedia only checks the URL shape: user A attaches user B's photos,
      * then deletes the listing — purgeStoredMedia deletes B's files. */
     @Test
-    @Disabled("BUG MEDIA-SEC-004: a listing can attach another user's uploads; deleting it deletes their files")
     void attachingSomeoneElsesUploads_mustBeRefused_soDeletingTheListingCannotDeleteThem_BUG() throws Exception {
         User victim = newUser(Role.BUYER);
         List<String> victimPhotos = threeUserPhotos(victim);
@@ -793,7 +796,6 @@ class MediaHttpIntegrationTest {
     /** MEDIA-SEC-005. A URL that was presigned and PUT but never confirmed (so never validated or
      * normalised — here a 600 px photo the rules refuse) is accepted by createCar. */
     @Test
-    @Disabled("BUG MEDIA-SEC-005: createCar attaches an upload that never passed /media/confirm")
     void attachingANeverConfirmedUpload_mustBeRefused_BUG() throws Exception {
         User user = newUser(Role.BUYER);
         List<String> urls = new ArrayList<>(threeUserPhotos(user));
@@ -811,7 +813,6 @@ class MediaHttpIntegrationTest {
     /** MEDIA-SEC-006. Business application logoUrl/documents are stored as free strings — no
      * storage-URL, ownership or confirm check (coverPhotoUrls are confirmed, logo is not). */
     @Test
-    @Disabled("BUG MEDIA-SEC-006: business application accepts any logoUrl / document string")
     void businessApplication_foreignLogoAndDocuments_mustBeRefused_BUG() throws Exception {
         User applicant = newUser(Role.BUYER);
         User victim = newUser(Role.BUYER);
@@ -826,7 +827,6 @@ class MediaHttpIntegrationTest {
 
     /** MEDIA-SEC-007. Salon profile draft logoUrl is stored without any check either. */
     @Test
-    @Disabled("BUG MEDIA-SEC-007: salon profile accepts any logoUrl string")
     void salonDraft_foreignLogo_mustBeRefused_BUG() throws Exception {
         User owner = newUser(Role.DEALER);
         Dealer dealer = new Dealer();

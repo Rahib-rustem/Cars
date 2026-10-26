@@ -15,6 +15,7 @@ import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -54,7 +55,7 @@ class MediaServiceAwsModeTest {
         var draftLimiter = new MediaDraftRateLimiter(new InMemoryRateLimitStore());
         ReflectionTestUtils.setField(draftLimiter, "max", 100);
         ReflectionTestUtils.setField(draftLimiter, "windowMinutes", 60);
-        service = new MediaService(null, carMediaRepository, null, presigner, null, presignLimiter, draftLimiter, null);
+        service = new MediaService(null, carMediaRepository, null, presigner, null, presignLimiter, draftLimiter, null, org.mockito.Mockito.mock(MediaUploadRegistry.class));
         ReflectionTestUtils.setField(service, "awsEnabled", true);
         ReflectionTestUtils.setField(service, "bucketName", BUCKET);
         ReflectionTestUtils.setField(service, "region", "eu-central-1");
@@ -96,13 +97,13 @@ class MediaServiceAwsModeTest {
     @Test
     void readableUrl_signsAPresignFlowDocument_30Minutes_andLeavesOtherUrlsAlone() {
         String doc = CANONICAL + "uploads/77/documents/" + java.util.UUID.randomUUID() + ".pdf";
-        String signed = service.toReadableUrl(doc);
+        String signed = service.toReadableOwnDocumentUrl(doc, 77L);
         assertTrue(signed.contains("X-Amz-Signature=") && signed.contains("X-Amz-Expires=1800"), signed);
-        assertEquals("", service.toReadableUrl(""));
-        assertEquals(null, service.toReadableUrl(null));
-        assertEquals(java.util.List.of(), service.toReadableUrls(null));
+        assertEquals("", service.toReadableOwnDocumentUrl("", 77L));
+        assertEquals(null, service.toReadableOwnDocumentUrl(null, 77L));
+        assertEquals(java.util.List.of(), service.toReadableOwnDocumentUrls(null, 77L));
         ReflectionTestUtils.setField(service, "awsEnabled", false);
-        assertEquals(doc, service.toReadableUrl(doc), "local/dev URLs are returned unchanged");
+        assertEquals(doc, service.toReadableOwnDocumentUrl(doc, 77L), "local/dev URLs are returned unchanged");
     }
 
     @Test
@@ -125,20 +126,22 @@ class MediaServiceAwsModeTest {
      * business application's `documents` are free strings (MEDIA-SEC-006), so an applicant who
      * writes "uploads/<other user>/documents/<file>.pdf" (or any key) gets a working 30-min link. */
     @Test
-    @Disabled("BUG MEDIA-SEC-008: toReadableUrl signs a read link for any key, not only the owner's documents")
-    void readableUrl_mustNotSignArbitraryKeys_BUG() {
-        for (String raw : new String[]{"uploads/42/documents/secret.pdf", "backups/db.sql", "uploads/42/photos/a.jpg"}) {
-            String out = service.toReadableUrl(raw);
-            assertFalse(out.contains("X-Amz-Signature="), "signed a read link for an arbitrary key: " + raw);
+    void readableUrl_signsOnlyTheOwnersOwnDocuments() {
+        // fixed: the only signer left is scoped to {owner}/documents/ (the unscoped one is private)
+        for (String raw : new String[]{"uploads/7/documents/secret.pdf", "backups/db.sql", "uploads/42/photos/a.jpg"}) {
+            String out = service.toReadableOwnDocumentUrl(raw, 42L);
+            assertTrue(out == null || !out.contains("X-Amz-Signature="), "signed a read link for an arbitrary key: " + raw);
         }
+        assertTrue(service.toReadableOwnDocumentUrl("uploads/42/documents/own.pdf", 42L).contains("X-Amz-Signature="),
+                "the owner still gets a link to their own document");
+        assertEquals(List.of(), service.toReadableOwnDocumentUrls(List.of("backups/db.sql"), 42L));
     }
 
     /** MEDIA-SEC-009. isOurStorageUrl falls back to `contains(".amazonaws.com/") && contains(bucket)`
      * — a URL on an attacker-owned bucket whose name merely contains ours passes, and its key
      * shape is ours, so createCar would store and display a file we never validated. */
     @Test
-    @Disabled("BUG MEDIA-SEC-009: a look-alike S3 bucket URL is accepted as our storage")
-    void lookAlikeBucketUrl_mustBeRefused_BUG() {
+    void lookAlikeBucketUrl_mustBeRefused() {
         String foreign = "https://evil-" + BUCKET + ".s3.eu-central-1.amazonaws.com/uploads/5/photos/a.jpg";
         assertThrows(ApiException.class, () -> service.assertOwnedStorageUrl(foreign));
     }

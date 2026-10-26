@@ -53,7 +53,7 @@ class CoverImageValidatorTest {
         var rateLimiter = new MediaPresignRateLimiter(new com.cars.common.ratelimit.InMemoryRateLimitStore());
         ReflectionTestUtils.setField(rateLimiter,"max",1000);
         ReflectionTestUtils.setField(rateLimiter,"windowMinutes",60);
-        var service = new MediaService(null,null,null,null,null,rateLimiter,null,null);
+        var service = new MediaService(null,null,null,null,null,rateLimiter,null,null, org.mockito.Mockito.mock(MediaUploadRegistry.class));
         ReflectionTestUtils.setField(service,"localStoragePath",storage.toString());
         ReflectionTestUtils.setField(service,"localPublicUrl","http://localhost:8080/media/files");
         ReflectionTestUtils.setField(service,"backendPublicUrl","http://localhost:8080");
@@ -80,7 +80,7 @@ class CoverImageValidatorTest {
     }
     @Test void s3DownloadIsBoundedEvenIfHeadSizeIsWrong() {
         var s3 = org.mockito.Mockito.mock(software.amazon.awssdk.services.s3.S3Client.class);
-        var service = new MediaService(null,null,s3,null,null,null,null,null);
+        var service = new MediaService(null,null,s3,null,null,null,null,null, org.mockito.Mockito.mock(MediaUploadRegistry.class));
         ReflectionTestUtils.setField(service,"awsEnabled",true);
         ReflectionTestUtils.setField(service,"cdnBaseUrl","https://media.example");
         ReflectionTestUtils.setField(service,"bucketName","test");

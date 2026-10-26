@@ -198,9 +198,8 @@ test('MEDIA-WEB-030: an ordinary 16:9 phone photo (1920×1080) is accepted', asy
   await expect(photoTiles(page)).toHaveCount(1);
 });
 
-test.describe('security (🐞 = test.fail)', () => {
+test.describe('security', () => {
   test('MEDIA-SEC-001: a stranger with the draftId from a published guest photo URL must not delete it (confirm as VIDEO)', async ({ page }) => {
-    test.fail(process.env.E2E_EXPECT_BUGS !== '0', 'BUG MEDIA-SEC-001 — confirm with the leaked draftId + mediaType=VIDEO deletes the live photo');
     const guest = await stranger();
     const draftId = await mintDraft(guest);
     const urls = [];
@@ -217,7 +216,6 @@ test.describe('security (🐞 = test.fail)', () => {
   });
 
   test('MEDIA-SEC-002: a stranger must not overwrite a published guest photo (presign with draftId + uploadKey)', async ({ page }) => {
-    test.fail(process.env.E2E_EXPECT_BUGS !== '0', 'BUG MEDIA-SEC-002 — presign hands out the live photo key, PUT replaces it');
     const guest = await stranger();
     const draftId = await mintDraft(guest);
     const urls = [];
@@ -239,7 +237,6 @@ test.describe('security (🐞 = test.fail)', () => {
   });
 
   test('MEDIA-SEC-004: user A must not attach user B\'s photos (and so must not be able to delete them)', async ({ browser }) => {
-    test.fail(process.env.E2E_EXPECT_BUGS !== '0', 'BUG MEDIA-SEC-004 — createCar only checks the URL shape; deleting the listing deletes B\'s files');
     const bPage = await (await browser.newContext({ baseURL: PUBLIC })).newPage();
     await authenticateBuyer(bPage);
     const bPhotos = [];
