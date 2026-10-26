@@ -109,19 +109,17 @@ final class AuthRepositoryImpl implements AuthRepository {
         : Failure(_failureMapper.from(error));
   }
 
+  /// Unlike [logout], a failure keeps this device signed in: the other devices were not
+  /// signed out, so the user must see that and be able to retry.
   @override
   Future<Result<void>> logoutAll() async {
-    Object? error;
     try {
       await _remote.logoutAll();
     } on Object catch (caught) {
-      error = caught;
-    } finally {
-      await _sessionStore.clear();
+      return Failure(_failureMapper.from(caught));
     }
-    return error == null
-        ? const Success(null)
-        : Failure(_failureMapper.from(error));
+    await _sessionStore.clear();
+    return const Success(null);
   }
 
   @override

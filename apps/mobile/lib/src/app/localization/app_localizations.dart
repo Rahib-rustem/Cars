@@ -2698,6 +2698,54 @@ abstract class AppLocalizations {
   /// **'Versiya'**
   String get settingsAppVersion;
 
+  /// No description provided for @settingsSecuritySection.
+  ///
+  /// In az, this message translates to:
+  /// **'Təhlükəsizlik'**
+  String get settingsSecuritySection;
+
+  /// No description provided for @settingsLogoutAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün cihazlardan çıx'**
+  String get settingsLogoutAll;
+
+  /// No description provided for @settingsLogoutAllDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabınıza daxil olunmuş bütün cihazlardan — bu cihaz da daxil — çıxış edin. Telefonunuz və ya kompüteriniz itibsə, ya başqasının əlinə keçibsə, bundan istifadə edin.'**
+  String get settingsLogoutAllDescription;
+
+  /// No description provided for @settingsLogoutAllConfirmTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün cihazlardan çıxılsın?'**
+  String get settingsLogoutAllConfirmTitle;
+
+  /// No description provided for @settingsLogoutAllConfirmMessage.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon, planşet, kompüter — hesabınız açıq olan hər yerdə çıxış ediləcək. Yenidən daxil olmaq üçün SMS kodu lazım olacaq.'**
+  String get settingsLogoutAllConfirmMessage;
+
+  /// No description provided for @settingsLogoutAllDone.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün cihazlardan çıxış edildi'**
+  String get settingsLogoutAllDone;
+
+  /// No description provided for @settingsLogoutAllNetworkError.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəbəkə yoxdur — heç bir cihazdan çıxış edilmədi. Bağlantını yoxlayıb yenidən cəhd edin.'**
+  String get settingsLogoutAllNetworkError;
+
+  /// No description provided for @settingsLogoutAllError.
+  ///
+  /// In az, this message translates to:
+  /// **'Çıxış alınmadı, hələ daxil olmusunuz. Yenidən cəhd edin. (xəta: {code})'**
+  String settingsLogoutAllError(String code);
+
   /// No description provided for @telemetryConsentTitle.
   ///
   /// In az, this message translates to:

@@ -35,6 +35,11 @@ public interface PushSubscriptionRepository extends JpaRepository<PushSubscripti
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("update PushSubscription p set p.revokedAt = :now, p.updatedAt = :now " +
+            "where p.user.id = :userId and p.revokedAt is null")
+    int revokeAllForUser(@Param("userId") Long userId, @Param("now") LocalDateTime now);
+
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query("update PushSubscription p set p.revokedAt = :now, p.updatedAt = :now " +
             "where p.user.id = :userId and p.deviceId = :deviceId and p.revokedAt is null")
     int revokeOwnedDevice(
             @Param("userId") Long userId,

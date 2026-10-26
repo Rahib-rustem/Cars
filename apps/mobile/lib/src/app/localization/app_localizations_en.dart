@@ -1402,6 +1402,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppVersion => 'Version';
 
   @override
+  String get settingsSecuritySection => 'Security';
+
+  @override
+  String get settingsLogoutAll => 'Sign out of all devices';
+
+  @override
+  String get settingsLogoutAllDescription =>
+      'Sign out of every device signed in to your account, this one included. Use it if your phone or computer was lost or someone else has it.';
+
+  @override
+  String get settingsLogoutAllConfirmTitle => 'Sign out of all devices?';
+
+  @override
+  String get settingsLogoutAllConfirmMessage =>
+      'Phone, tablet, computer — you will be signed out everywhere your account is open. Signing in again needs an SMS code.';
+
+  @override
+  String get settingsLogoutAllDone => 'Signed out of all devices';
+
+  @override
+  String get settingsLogoutAllNetworkError =>
+      'No connection — no device was signed out. Check the connection and try again.';
+
+  @override
+  String settingsLogoutAllError(String code) {
+    return 'Signing out failed; you are still signed in. Try again. (error: $code)';
+  }
+
+  @override
   String get telemetryConsentTitle => 'Share diagnostics';
 
   @override

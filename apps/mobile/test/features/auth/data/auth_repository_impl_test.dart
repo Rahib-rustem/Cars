@@ -86,6 +86,40 @@ void main() {
     expect(access.token, isNull);
     expect(refresh.token, isNull);
   });
+
+  test(
+    'logout-all keeps this device signed in when the server did not confirm',
+    () async {
+      final access = AccessTokenStore()..set('access-secret');
+      final refresh = _MemoryRefreshTokenStore()..token = 'refresh-secret';
+      final repository = _repository(
+        _FakeAuthRemote(throwOnLogout: true),
+        access,
+        refresh,
+      );
+
+      final result = await repository.logoutAll();
+
+      // the other devices are still signed in — so is this one, to retry
+      expect(result, isA<Failure<void>>());
+      expect(access.token, 'access-secret');
+      expect(refresh.token, 'refresh-secret');
+    },
+  );
+
+  test('logout-all clears this device once the server confirmed', () async {
+    final access = AccessTokenStore()..set('access-secret');
+    final refresh = _MemoryRefreshTokenStore()..token = 'refresh-secret';
+    final remote = _FakeAuthRemote();
+    final repository = _repository(remote, access, refresh);
+
+    final result = await repository.logoutAll();
+
+    expect(result, isA<Success<void>>());
+    expect(remote.logoutAllCalls, 1);
+    expect(access.token, isNull);
+    expect(refresh.token, isNull);
+  });
 }
 
 AuthRepositoryImpl _repository(
@@ -126,8 +160,13 @@ final class _FakeAuthRemote implements AuthRemoteDataSource {
     if (throwOnLogout) throw StateError('server unavailable');
   }
 
+  int logoutAllCalls = 0;
+
   @override
-  Future<void> logoutAll() async {}
+  Future<void> logoutAll() async {
+    logoutAllCalls++;
+    if (throwOnLogout) throw StateError('server unavailable');
+  }
   @override
   Future<MobileTokenResponse> verifyOtp({
     required String phone,

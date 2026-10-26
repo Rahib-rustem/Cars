@@ -49,6 +49,12 @@ public class PushSubscriptionService {
                 subscription.getAppVersion(), subscription.getCreatedAt());
     }
 
+    /** "Log out of all devices": no phone keeps receiving this account's notifications. */
+    @Transactional
+    public void revokeAllForUser(Long userId) {
+        repository.revokeAllForUser(userId, LocalDateTime.now());
+    }
+
     @Transactional
     public void revoke(Long userId, String deviceId) {
         repository.revokeOwnedDevice(userId, deviceId, LocalDateTime.now());

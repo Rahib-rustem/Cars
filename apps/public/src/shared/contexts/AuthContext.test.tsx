@@ -164,3 +164,50 @@ describe('AuthProvider', () => {
     expect(vi.mocked(apiClient.get).mock.calls.map((c) => c[0])).toEqual(['/auth/me']);
   });
 });
+
+describe('AuthProvider.logoutAll', () => {
+  function LogoutAllProbe({ onError }: { onError: (e: unknown) => void }) {
+    const { user, logoutAll } = useAuth();
+    return (
+      <div>
+        <span data-testid="user">{user ? user.email : 'none'}</span>
+        <button type="button" onClick={() => logoutAll().catch(onError)}>all</button>
+      </div>
+    );
+  }
+
+  beforeEach(() => {
+    localStorage.clear();
+    localStorage.setItem('auth_user', JSON.stringify(CACHED_AUTH_USER));
+    vi.mocked(apiClient.get).mockReset().mockResolvedValue({ data: AUTH_ME_RESPONSE } as never);
+    vi.mocked(apiClient.post).mockReset();
+  });
+
+  it('asks the server to end every session, then signs this browser out', async () => {
+    vi.mocked(apiClient.post).mockResolvedValue({ data: {} } as never);
+    const onError = vi.fn();
+    render(<AuthProvider><LogoutAllProbe onError={onError} /></AuthProvider>);
+    await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('buyer@example.com'));
+
+    screen.getByRole('button', { name: 'all' }).click();
+
+    await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('none'));
+    expect(apiClient.post).toHaveBeenCalledWith('/auth/logout-all');
+    expect(localStorage.getItem('auth_user')).toBeNull();
+    expect(onError).not.toHaveBeenCalled();
+  });
+
+  it('when the server does not confirm, the user stays signed in and the caller gets the error', async () => {
+    const failure = new Error('503');
+    vi.mocked(apiClient.post).mockRejectedValue(failure);
+    const onError = vi.fn();
+    render(<AuthProvider><LogoutAllProbe onError={onError} /></AuthProvider>);
+    await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('buyer@example.com'));
+
+    screen.getByRole('button', { name: 'all' }).click();
+
+    await waitFor(() => expect(onError).toHaveBeenCalledWith(failure));
+    expect(screen.getByTestId('user').textContent).toBe('buyer@example.com');
+    expect(localStorage.getItem('auth_user')).not.toBeNull();
+  });
+});

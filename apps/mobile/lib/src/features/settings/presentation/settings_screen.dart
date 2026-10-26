@@ -5,7 +5,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/settings/app_settings_controller.dart';
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/settings/settings_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
+import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/push_permission.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 
@@ -15,6 +18,9 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(appSettingsControllerProvider);
+    final authed =
+        ref.watch(sessionControllerProvider).status ==
+        SessionStatus.authenticated;
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.settingsTitle)),
       body: SafeArea(
@@ -33,6 +39,12 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.xs),
             const _NotificationsCard(),
             const SizedBox(height: AppSpacing.lg),
+            if (authed) ...[
+              _SectionLabel(context.l10n.settingsSecuritySection),
+              const SizedBox(height: AppSpacing.xs),
+              const _SecurityCard(),
+              const SizedBox(height: AppSpacing.lg),
+            ],
             const _AppVersionFooter(),
           ],
         ),
@@ -150,6 +162,101 @@ class _NotificationsCard extends ConsumerWidget {
         },
       ),
     );
+  }
+}
+
+/// Same action as the web profile's Security section: every session of the
+/// account ends, on every device, this phone included.
+class _SecurityCard extends ConsumerStatefulWidget {
+  const _SecurityCard();
+
+  @override
+  ConsumerState<_SecurityCard> createState() => _SecurityCardState();
+}
+
+class _SecurityCardState extends ConsumerState<_SecurityCard> {
+  bool _busy = false;
+  AppFailure? _failure;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.settingsLogoutAllDescription),
+            if (_failure case final failure?) ...[
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                failure is NetworkFailure
+                    ? l10n.settingsLogoutAllNetworkError
+                    : l10n.settingsLogoutAllError(failure.code),
+                key: const Key('settings-logout-all-error'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ],
+            const SizedBox(height: AppSpacing.sm),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: OutlinedButton.icon(
+                key: const Key('settings-logout-all'),
+                onPressed: _busy ? null : _logoutAll,
+                icon: _busy
+                    ? const SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.devices_other_outlined),
+                label: Text(l10n.settingsLogoutAll),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _logoutAll() async {
+    final l10n = context.l10n;
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.settingsLogoutAllConfirmTitle),
+        content: Text(l10n.settingsLogoutAllConfirmMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.authDismiss),
+          ),
+          FilledButton(
+            key: const Key('settings-logout-all-confirm'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.settingsLogoutAll),
+          ),
+        ],
+      ),
+    );
+    if (accepted != true || !mounted) return;
+    setState(() {
+      _busy = true;
+      _failure = null;
+    });
+    final failure = await ref.read(sessionControllerProvider).logoutAll();
+    if (!mounted) return;
+    if (failure != null) {
+      // still signed in everywhere — say why so the user can retry
+      setState(() {
+        _busy = false;
+        _failure = failure;
+      });
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    Navigator.of(context).maybePop();
+    messenger.showSnackBar(SnackBar(content: Text(l10n.settingsLogoutAllDone)));
   }
 }
 

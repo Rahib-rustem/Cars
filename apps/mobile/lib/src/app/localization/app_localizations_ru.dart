@@ -1407,6 +1407,35 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsAppVersion => 'Версия';
 
   @override
+  String get settingsSecuritySection => 'Безопасность';
+
+  @override
+  String get settingsLogoutAll => 'Выйти на всех устройствах';
+
+  @override
+  String get settingsLogoutAllDescription =>
+      'Выйти на всех устройствах, где открыт ваш аккаунт, включая это. Используйте, если телефон или компьютер потерян или оказался у другого человека.';
+
+  @override
+  String get settingsLogoutAllConfirmTitle => 'Выйти на всех устройствах?';
+
+  @override
+  String get settingsLogoutAllConfirmMessage =>
+      'Телефон, планшет, компьютер — выход будет выполнен везде, где открыт аккаунт. Для повторного входа понадобится SMS-код.';
+
+  @override
+  String get settingsLogoutAllDone => 'Выход выполнен на всех устройствах';
+
+  @override
+  String get settingsLogoutAllNetworkError =>
+      'Нет соединения — выход не выполнен ни на одном устройстве. Проверьте подключение и попробуйте снова.';
+
+  @override
+  String settingsLogoutAllError(String code) {
+    return 'Выйти не удалось, вы по-прежнему в аккаунте. Попробуйте снова. (ошибка: $code)';
+  }
+
+  @override
   String get telemetryConsentTitle => 'Отправлять диагностику';
 
   @override
