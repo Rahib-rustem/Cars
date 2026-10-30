@@ -153,4 +153,28 @@ class VehicleGenerationYearsTest {
         var g = gen("g", 2014, 2018, "2014 – 2018");
         assertArrayEquals(new Integer[]{2014, 2018}, VehicleCatalogService.effectiveYears(g, NOW));
     }
+
+    private static VehicleModificationEntry mod(String gen, String body, Integer... years) {
+        VehicleModificationEntry m = new VehicleModificationEntry();
+        m.setId(gen + "-" + body);
+        m.setGenerationId(gen);
+        m.setCategoryId(body);
+        m.setOfferedYears(years.length == 0 ? null : List.of(years));
+        return m;
+    }
+
+    @Test
+    void generationStep_listsOnlyGenerationsWithTheChosenBody_inThatYear() {
+        // Range Rover 1972 + 3 qapı: the source offers only I (LH); II has no 3-door body that year.
+        var i = gen("I", 1970, 1996, "1970 – 1996");
+        var ii = gen("II", 1994, 2002, "1994 – 2002");
+        var bare = gen("bare", 1970, 1996, "1970 – 1996"); // no modifications at all — kept
+        var mods = List.of(mod("I", "3d", 1972), mod("I", "5d", 1972), mod("II", "5d", 1972), mod("II", "3d", 1995));
+        var gens = List.of(i, ii, bare);
+        assertEquals(List.of("I", "bare"), ids(VehicleCatalogService.filterGenerationsByCategory(gens, mods, 1972, "3d", null)));
+        assertEquals(List.of("I", "II", "bare"), ids(VehicleCatalogService.filterGenerationsByCategory(gens, mods, 1972, "5d", null)));
+        assertEquals(List.of("II", "bare"), ids(VehicleCatalogService.filterGenerationsByCategory(gens, mods, 1995, "3d", null)));
+        // no body chosen yet → unchanged
+        assertEquals(List.of("I", "II", "bare"), ids(VehicleCatalogService.filterGenerationsByCategory(gens, mods, 1972, null, null)));
+    }
 }

@@ -776,7 +776,8 @@ public class VehicleCatalogService {
                 f.getYear()
         );
 
-        List<VehicleGenerationResponse> generationResponses = generationPool.stream()
+        List<VehicleGenerationResponse> generationResponses = filterGenerationsByCategory(
+                generationPool, allMods, f.getYear(), f.getCategoryId(), f.getCategoryName()).stream()
                 .map(this::toGenerationResponse)
                 .toList();
 
@@ -1532,6 +1533,37 @@ public class VehicleCatalogService {
         }
         return mods.stream()
                 .filter(m -> generationId.equals(m.getGenerationId()))
+                .toList();
+    }
+
+    /**
+     * The generation step comes after the body step on the source's form (year → body → generation),
+     * and it lists only the generations that have that body in that year. Before, the body was
+     * ignored here: Range Rover 1972 + "3 qapı" offered every generation of 1972 (II … IV) although
+     * the source offers only I (LH). A generation with no modifications at all is kept — there is
+     * nothing to tell its bodies by.
+     */
+    static List<VehicleGenerationEntry> filterGenerationsByCategory(
+            List<VehicleGenerationEntry> generations,
+            List<VehicleModificationEntry> allMods,
+            Integer year,
+            String categoryId,
+            String categoryName
+    ) {
+        if (!StringUtils.hasText(categoryId) && !StringUtils.hasText(categoryName)) {
+            return generations;
+        }
+        Set<String> withAnyMod = allMods.stream()
+                .map(VehicleModificationEntry::getGenerationId)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        Set<String> withBody = filterModsByCategory(filterModsByOfferedYear(allMods, year), categoryId, categoryName)
+                .stream()
+                .map(VehicleModificationEntry::getGenerationId)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        return generations.stream()
+                .filter(g -> g.getId() == null || withBody.contains(g.getId()) || !withAnyMod.contains(g.getId()))
                 .toList();
     }
 
