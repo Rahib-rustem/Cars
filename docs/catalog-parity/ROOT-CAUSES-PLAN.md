@@ -149,3 +149,4 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
    - Yalnız başlanğıc ili olan nəsil: əvvəl il siyahısına düşmürdü → indi başlanğıcdan cari ilə qədər.
 5. **K3 — importer**: ötürücü + mühərrik kəşfi, timeout-u udmamaq; mənbə blokdan çıxandan sonra populyar markalar üçün yavaş tam refetch (qlobal limit, açar).
 6. Mənbə açılanda `LIVE-RECHECK-QUEUE.md`-ni ardıcıl işlət, agentlər açıq maddələri bağlasın.
+7. **Nəsil addımı banı nəzərə alır (2026-10-30)**: mənbənin formasında sıra il → ban → nəsildir və nəsil siyahısı yalnız həmin ildə seçilmiş banı olan nəsilləri göstərir. Əvvəl bizim forma banı nəzərə almırdı → Range Rover 1972 + "3 qapı" seçiləndə həmin ilin bütün nəsilləri (II … IV) çıxırdı, mənbədə isə yalnız I (LH) var (Land Rover-də 5 modeldə 122 fərq). İndi `VehicleCatalogService.filterGenerationsByCategory` nəsli yalnız həmin ildə həmin banda modifikasiyası varsa göstərir; heç modifikasiyası olmayan nəsil əvvəlki kimi qalır.
