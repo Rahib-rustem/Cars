@@ -235,7 +235,7 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-WEB-027 | a11y: klaviatura ilə sıra dəyişmə (dnd-kit `KeyboardSensor` yoxdur) | a11y | WEB | komponent | — (funksiya yoxdur; FLOW §9) | ❌ |
 | MEDIA-WEB-028 | Yüklənmə zamanı ikinci seçim / təkrar klik | təkrar klik | WEB | komponent | — | ❌ |
 | MEDIA-WEB-030 | Adi 16:9 telefon şəkli (1920×1080, 4000×2250) qəbul olunmalıdır (indi brauzer 1024×576-ya kiçildib "çox kiçik" deyir) | mənfi | E2E | e2e | `E2EG#MEDIA-WEB-030: …` (`test.fail`), əl ilə 4000×2250 da yoxlandı | 🐞 |
-| MEDIA-X-001 | Qonaq qiyməti yazandan sonra yaradılış formasında **qalmalıdır** (indi `price-assessment` 401 → refresh 401 → `/login`) — sahibi listing-agent | uyğunluq | E2E | e2e | `E2EG#MEDIA-X-001: …` (`test.fail`); mövcud `E2EC#guest fills the whole form …` də bu səbəbdən düşür | 🐞 |
+| MEDIA-X-001 | Qonaq qiyməti yazandan sonra yaradılış formasında **qalmalıdır** (indi `price-assessment` 401 → refresh 401 → `/login`) — sahibi listing-agent | uyğunluq | E2E | e2e | `E2EG#MEDIA-X-001: …`; mövcud `E2EC#guest fills the whole form …` də bu səbəbdən düşür — düzəldildi (fix/price-assessment-guest: qiymət yoxlaması yalnız daxil olmuş istifadəçidə); real brauzerdə keçir | ✅ |
 
 ## Web — logo/örtük (`FileUpload`)
 
@@ -247,7 +247,7 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-FU-004 | http olmayan link lokalda rədd | təhlükəsizlik | WEB | komponent | `FUT#a pasted non-http link is refused locally …` | 🧪 |
 | MEDIA-FU-005 | Link: brauzer fetch → yükləmə; CORS xətası → `import-url` | müsbət | WEB | komponent | `FUT#a pasted link: …`, `FUT#CORS failure on a pasted link → server-side import-url` | ✅ |
 | MEDIA-FU-006 | maxFiles dolanda əlavə zonası gizlənir | limit | WEB | komponent | `FUT#maxFiles reached: …` | ⚠️ `maxReached` mətni yoxlanmır |
-| MEDIA-WEB-020 | Qonaq `/avtosalonlar/qosul`-da logo linki yapışdırır → səhifədə **qalmalıdır** (indi `import-url` 401 → `/login`, forma itir) | UI-vəziyyət | WEB + E2E | komponent + e2e | `FUT#deferUpload: a pasted link is also deferred until flush() — BUG MEDIA-WEB-020` (`it.fails`), `E2EG#MEDIA-WEB-020: …` (`test.fail`) | 🐞 |
+| MEDIA-WEB-020 | Qonaq `/avtosalonlar/qosul`-da logo linki yapışdırır → səhifədə **qalmalıdır** (indi `import-url` 401 → `/login`, forma itir) | UI-vəziyyət | WEB + E2E | komponent + e2e | `FUT#deferUpload: a pasted link is also deferred until flush() — BUG MEDIA-WEB-020` (`it.fails`), `E2EG#MEDIA-WEB-020: …` — **qismən**: AUTH-WEB-061-dən sonra qonaq səhifədə qalır, forma itmir (e2e keçir); amma yapışdırılmış link hələ də gecikdirilmir — qonaq üçün `import-url` 401, loqo idxal olunmur (`FUT` testi hələ 🐞) | ⚠️ |
 | MEDIA-FU-007 | Link sahəsinin label-i (yalnız placeholder) | a11y | WEB | komponent | — | ❌ |
 | MEDIA-FU-008 | Biznes müraciəti tam axını (fayl seç → OTP → flush → submit) | müsbət | E2E | e2e | — (mövcud `business-*` spec-lər dealer-agent-indir; media addımı ayrıca yoxlanmayıb) | ❌ |
 
