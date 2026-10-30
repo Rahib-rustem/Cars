@@ -35,6 +35,8 @@ class VehicleGenerationEntry {
     private Integer yearTo;
     /** Years the source's posting form lists this generation under; null → the production range. */
     private List<Integer> offeredYears;
+    /** Label the source's form shows under a body when it differs from yearsLabel (V111). */
+    private java.util.Map<String, String> yearsLabelByCategory;
     private String photoUrl;
     private String thumbnailUrl;
     private List<VehicleGenerationCategoryEntry> categories;
