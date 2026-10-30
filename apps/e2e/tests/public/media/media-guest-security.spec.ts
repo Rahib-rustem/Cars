@@ -169,8 +169,6 @@ test.describe('guest upload in a real browser — network proof and screen state
 });
 
 test('MEDIA-X-001: a guest who has entered the price stays on the create form while photos upload', async ({ page }) => {
-  test.fail(process.env.E2E_EXPECT_BUGS !== '0',
-    'BUG MEDIA-X-001 (listing-agent/auth-agent) — POST /api/cars/price-assessment is 401 for a guest → refresh 401 → /login');
   test.setTimeout(120_000);
   const statuses: string[] = [];
   page.on('response', (r) => { if (/price-assessment|auth\/refresh/.test(r.url())) statuses.push(`${r.status()} ${new URL(r.url()).pathname}`); });
@@ -254,7 +252,6 @@ test.describe('security', () => {
   });
 
   test('MEDIA-WEB-020: a guest pasting a logo link on the business application stays on the page', async ({ page }) => {
-    test.fail(process.env.E2E_EXPECT_BUGS !== '0', 'BUG MEDIA-WEB-020 — pasted link ignores deferUpload: browser fetch (CORS) fails → import-url 401 for a guest → /login, form lost');
     const calls: string[] = [];
     page.on('response', (r) => { if (r.url().includes('/api/media/')) calls.push(`${r.status()} ${new URL(r.url()).pathname}`); });
     await page.goto('/avtosalonlar/qosul');

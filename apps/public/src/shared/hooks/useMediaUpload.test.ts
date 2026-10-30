@@ -9,7 +9,7 @@ import az from '@cars/shared/i18n/translations/az';
 const post = vi.fn();
 vi.mock('@/shared/libs/api', () => ({ apiClient: { post: (...a: unknown[]) => post(...a) } }));
 
-const validateCoverFile = vi.fn(async () => undefined);
+const validateCoverFile = vi.fn(async (_file: File) => undefined);
 vi.mock('@cars/shared/media', async () => {
   const actual = await vi.importActual<typeof import('@cars/shared/media')>('@cars/shared/media');
   return { ...actual, validateCoverFile: (f: File) => validateCoverFile(f) };
