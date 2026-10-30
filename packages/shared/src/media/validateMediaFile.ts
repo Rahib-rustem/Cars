@@ -65,6 +65,27 @@ export function validateBusinessDocumentFile(file: File): MediaValidationResult 
   return { ok: true };
 }
 
+/**
+ * The ORIGINAL listing photo, before the browser shrinks it: over the pixel cap is refused as
+ * "too small or too big" (the same message as before). Without this, shrinking would let a 45 MP
+ * original through once the short edge is kept at 640 px (MEDIA-WEB-030 fix).
+ */
+export async function checkOriginalListingImagePixels(file: File): Promise<MediaValidationResult> {
+  if (typeof createImageBitmap !== 'function') return { ok: true };
+  try {
+    const bitmap = await createImageBitmap(file);
+    try {
+      return bitmap.width * bitmap.height > LISTING_MEDIA.maxImagePixels
+        ? { ok: false, error: 'dimensions' }
+        : { ok: true };
+    } finally {
+      bitmap.close();
+    }
+  } catch {
+    return { ok: true }; // not decodable here — validateListingImageFile reports it after the resize step
+  }
+}
+
 /** Listing photos: size + magic bytes + dimensions + blur/frame/screenshot heuristics. */
 export async function validateListingImageFile(file: File): Promise<MediaValidationResult> {
   if (!file || file.size <= 0) {

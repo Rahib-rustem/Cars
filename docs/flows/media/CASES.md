@@ -234,7 +234,8 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-WEB-026 | a11y: plitə düymələrinin adı var | a11y | WEB | komponent | `S3S#a11y: every tile action has an accessible name` | ✅ |
 | MEDIA-WEB-027 | a11y: klaviatura ilə sıra dəyişmə (dnd-kit `KeyboardSensor` yoxdur) | a11y | WEB | komponent | — (funksiya yoxdur; FLOW §9) | ❌ |
 | MEDIA-WEB-028 | Yüklənmə zamanı ikinci seçim / təkrar klik | təkrar klik | WEB | komponent | — | ❌ |
-| MEDIA-WEB-030 | Adi 16:9 telefon şəkli (1920×1080, 4000×2250) qəbul olunmalıdır (indi brauzer 1024×576-ya kiçildib "çox kiçik" deyir) | mənfi | E2E | e2e | `E2EG#MEDIA-WEB-030: …` (`test.fail`), əl ilə 4000×2250 da yoxlandı | 🐞 |
+| MEDIA-WEB-030 | Adi 16:9 telefon şəkli (1920×1080, 4000×2250, portret, panorama) qəbul olunur: kiçiltmə qısa kənarı 640-da saxlayır | mənfi | WEB + E2E | unit + e2e | `packages/shared/src/media/resizeImage.test.ts` (16:9, 4000×2250, portret, 4:1, 4:3, 640-dan kiçik, seçimsiz), `E2EG#MEDIA-WEB-030: …` — düzəldildi (fix/photo-16x9) | 🧪 |
+| MEDIA-WEB-031 | 40 MP-dan böyük orijinal (9000×5000) kiçiltmədən əvvəl rədd edilir (serverlə eyni limit), "çox kiçik və ya çox böyük" | təhlükəsizlik | WEB + E2E | unit + e2e | `resizeImage.test.ts#checkOriginalListingImagePixels`, `listing-media.spec.ts` (photo-too-many-pixels) | ✅ |
 | MEDIA-X-001 | Qonaq qiyməti yazandan sonra yaradılış formasında **qalmalıdır** (indi `price-assessment` 401 → refresh 401 → `/login`) — sahibi listing-agent | uyğunluq | E2E | e2e | `E2EG#MEDIA-X-001: …` (`test.fail`); mövcud `E2EC#guest fills the whole form …` də bu səbəbdən düşür | 🐞 |
 
 ## Web — logo/örtük (`FileUpload`)
