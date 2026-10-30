@@ -776,9 +776,10 @@ public class VehicleCatalogService {
                 f.getYear()
         );
 
+        String chosenCategoryId = resolveCategoryId(allMods, f.getCategoryId(), f.getCategoryName());
         List<VehicleGenerationResponse> generationResponses = filterGenerationsByCategory(
                 generationPool, allMods, f.getYear(), f.getCategoryId(), f.getCategoryName()).stream()
-                .map(this::toGenerationResponse)
+                .map(g -> toGenerationResponse(g, chosenCategoryId))
                 .toList();
 
         List<VehicleModificationEntry> afterGeneration = filterModsByGeneration(allMods, f.getGenerationId());
@@ -945,6 +946,7 @@ public class VehicleCatalogService {
         copy.setYearFrom(source.getYearFrom());
         copy.setYearTo(source.getYearTo());
         copy.setOfferedYears(source.getOfferedYears());
+        copy.setYearsLabelByCategory(source.getYearsLabelByCategory());
         copy.setPhotoUrl(source.getPhotoUrl());
         copy.setThumbnailUrl(source.getThumbnailUrl());
         if (source.getCategories() == null) {
@@ -1179,6 +1181,7 @@ public class VehicleCatalogService {
         genEntry.setYearFrom(dbGen.getYearFrom());
         genEntry.setYearTo(dbGen.getYearTo());
         genEntry.setOfferedYears(dbGen.getOfferedYears());
+        genEntry.setYearsLabelByCategory(dbGen.getYearsLabelByCategory());
         genEntry.setPhotoUrl(dbGen.getPhotoUrl());
         genEntry.setThumbnailUrl(dbGen.getThumbnailUrl());
 
@@ -1693,11 +1696,43 @@ public class VehicleCatalogService {
         return new ArrayList<>(byId.values());
     }
 
-    private VehicleGenerationResponse toGenerationResponse(VehicleGenerationEntry entry) {
+    /** The chosen body's id — given directly, or found by name among the model's modifications. */
+    private static String resolveCategoryId(List<VehicleModificationEntry> mods, String categoryId, String categoryName) {
+        if (StringUtils.hasText(categoryId)) {
+            return categoryId;
+        }
+        if (!StringUtils.hasText(categoryName)) {
+            return null;
+        }
+        String normalized = categoryName.trim().toLowerCase(Locale.ROOT);
+        return mods.stream()
+                .filter(m -> m.getCategoryName() != null
+                        && m.getCategoryName().trim().toLowerCase(Locale.ROOT).equals(normalized))
+                .map(VehicleModificationEntry::getCategoryId)
+                .filter(Objects::nonNull)
+                .findFirst()
+                .orElse(null);
+    }
+
+    /**
+     * The years label the source's form shows for this generation under the chosen body: one
+     * generation can read "1995 – 2019" as a 3-door and "1991 – 2019" as a 5-door (V111).
+     */
+    static String yearsLabelFor(VehicleGenerationEntry entry, String categoryId) {
+        if (categoryId != null && entry.getYearsLabelByCategory() != null) {
+            String byBody = entry.getYearsLabelByCategory().get(categoryId);
+            if (StringUtils.hasText(byBody)) {
+                return byBody;
+            }
+        }
+        return entry.getYearsLabel();
+    }
+
+    private VehicleGenerationResponse toGenerationResponse(VehicleGenerationEntry entry, String categoryId) {
         return VehicleGenerationResponse.builder()
                 .id(entry.getId())
                 .name(entry.getName())
-                .yearsLabel(entry.getYearsLabel())
+                .yearsLabel(yearsLabelFor(entry, categoryId))
                 .yearFrom(entry.getYearFrom())
                 .yearTo(entry.getYearTo())
                 .photoUrl(resolveCatalogMediaUrl(entry.getPhotoUrl()))

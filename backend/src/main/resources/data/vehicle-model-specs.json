@@ -52816,34 +52816,6 @@
         }
       ]
     },
-    "5:1824": {
-      "makeId": "5",
-      "makeName": "LADA (VAZ)",
-      "modelId": "1824",
-      "modelName": "21103",
-      "years": [
-        2004
-      ],
-      "variants": [
-        {
-          "sourceFuelTypeId": "1",
-          "sourceFuelTypeName": "Benzin",
-          "fuelType": "GASOLINE",
-          "engineVolume": 1500,
-          "power": 81,
-          "batteryCapacity": null,
-          "sourceTransmissionId": "1",
-          "sourceTransmissionName": "Mexaniki (MT)",
-          "transmission": "MANUAL"
-        }
-      ],
-      "categories": [
-        {
-          "id": "1",
-          "name": "Sedan"
-        }
-      ]
-    },
     "4:5375": {
       "makeId": "4",
       "makeName": "Mercedes",

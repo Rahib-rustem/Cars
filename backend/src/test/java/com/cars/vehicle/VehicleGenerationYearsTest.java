@@ -177,4 +177,15 @@ class VehicleGenerationYearsTest {
         // no body chosen yet → unchanged
         assertEquals(List.of("I", "II", "bare"), ids(VehicleCatalogService.filterGenerationsByCategory(gens, mods, 1972, null, null)));
     }
+
+    @Test
+    void generationLabel_followsTheChosenBody_whenTheSourceLabelsItDifferently() {
+        // LADA 4x4 I Restaylinq: 3-door (68) "1995 – 2019", 5-door (21) "1991 – 2019".
+        var g = gen("44", 1995, 2019, "1995 – 2019");
+        g.setYearsLabelByCategory(java.util.Map.of("21", "1991 – 2019"));
+        assertEquals("1991 – 2019", VehicleCatalogService.yearsLabelFor(g, "21"));
+        assertEquals("1995 – 2019", VehicleCatalogService.yearsLabelFor(g, "68"));
+        assertEquals("1995 – 2019", VehicleCatalogService.yearsLabelFor(g, null)); // no body chosen yet
+        assertEquals("1995 – 2019", VehicleCatalogService.yearsLabelFor(gen("x", 1995, 2019, "1995 – 2019"), "21"));
+    }
 }

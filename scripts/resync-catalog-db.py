@@ -57,7 +57,8 @@ FIELD_AZ = {"name": "ad", "years_label": "illər", "year_from": "ilk il", "year_
             "generation_name_snapshot": "nəsil adı (mod)", "fuel_type_option_id": "yanacaq",
             "gear_option_id": "ötürücü", "transmission_option_id": "qutu", "engine_capacity_liters": "litr",
             "engine_volume_cc": "cc", "power_hp": "at gücü", "seats": "yer", "doors": "qapı",
-            "offered_years": "formada göstərildiyi illər", "seats_options": "yer variantları"}
+            "offered_years": "formada göstərildiyi illər", "seats_options": "yer variantları",
+            "years_label_by_category": "bana görə illər"}
 
 
 # ── DB access ────────────────────────────────────────────────────────────────────────────────
@@ -88,15 +89,18 @@ def execute_file(sql: str) -> None:
         raise RuntimeError(f"apply failed — transaction rolled back, nothing written:\n{res.stderr.strip()}")
 
 
-def jsonb_text(v: list[Any]) -> str:
-    """The text Postgres prints for a jsonb array ("[7, 8]") — so DB and JSON values compare equal."""
+def jsonb_text(v: list[Any] | dict[str, Any]) -> str:
+    """The text Postgres prints for a jsonb array ("[7, 8]") or object (keys shortest first, then
+    bytewise — jsonb's own order) — so DB and JSON values compare equal."""
+    if isinstance(v, dict):
+        v = {k: v[k] for k in sorted(v, key=lambda k: (len(k.encode()), k.encode()))}
     return json.dumps(v, ensure_ascii=False, separators=(", ", ": "))
 
 
 def q(v: Any) -> str:
     if v is None:
         return "NULL"
-    if isinstance(v, list):
+    if isinstance(v, (list, dict)):
         return "'" + jsonb_text(v).replace("'", "''") + "'::jsonb"
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         return str(v)
@@ -107,7 +111,7 @@ def norm(v: Any) -> str | None:
     """Compare DB text with JSON values: numbers as canonical strings, '' as NULL."""
     if v is None or v == "":
         return None
-    if isinstance(v, list):
+    if isinstance(v, (list, dict)):
         return jsonb_text(v)
     if isinstance(v, float):
         return f"{v:g}"
@@ -149,6 +153,12 @@ def main() -> int:
         return 2
     else:
         print("note: V108 not applied yet — offered years / seat options are not compared")
+    # V111: a generation's years label per body, where the source's form shows another one
+    if "years_label_by_category" in cols:
+        GEN_FIELDS.append("years_label_by_category")
+    elif args.apply:
+        print("DB has no years_label_by_category column yet — start the backend once so Flyway applies V111.", file=sys.stderr)
+        return 2
 
     catalog = load_json(CATALOG)
     makes_db = {r["legacy_source_id"]: r for r in query("select id, legacy_source_id, name from vehicle_makes")}
@@ -157,6 +167,7 @@ def main() -> int:
     gens_db_rows = query("select g.id, g.model_id, g.legacy_source_id, g.name, g.years_label, g.year_from, g.year_to, "
                          "g.photo_url, g.thumbnail_url, g.created_at, g.updated_at, " + synced + ", "
                          + ("g.offered_years, " if "offered_years" in GEN_FIELDS else "")
+                         + ("g.years_label_by_category, " if "years_label_by_category" in GEN_FIELDS else "")
                          + ("g.public_id" if has_public else "NULL AS public_id") + " from vehicle_generations g")
     gens_db_by_key: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for r in sorted(gens_db_rows, key=lambda r: int(r["id"])):
@@ -294,7 +305,8 @@ def main() -> int:
                     continue
                 want = {"name": g.get("name"), "years_label": g.get("yearsLabel"), "year_from": g.get("yearFrom"),
                         "year_to": g.get("yearTo"), "photo_url": g.get("photoUrl"), "thumbnail_url": g.get("thumbnailUrl"),
-                        "offered_years": g.get("offeredYears") or None}
+                        "offered_years": g.get("offeredYears") or None,
+                        "years_label_by_category": g.get("yearsLabelByCategory") or None}
                 if grow is not None:
                     matched_gen_ids.add(grow["id"])
                 if grow is None:

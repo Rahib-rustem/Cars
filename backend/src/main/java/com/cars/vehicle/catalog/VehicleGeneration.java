@@ -62,6 +62,14 @@ public class VehicleGeneration {
     @Column(name = "offered_years", columnDefinition = "jsonb")
     private List<Integer> offeredYears;
 
+    /**
+     * The source's form labels this generation with other years under some bodies (V111):
+     * {categoryId: label}. Null → yearsLabel for every body.
+     */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "years_label_by_category", columnDefinition = "jsonb")
+    private java.util.Map<String, String> yearsLabelByCategory;
+
     @Column(name = "photo_url")
     private String photoUrl;
 
