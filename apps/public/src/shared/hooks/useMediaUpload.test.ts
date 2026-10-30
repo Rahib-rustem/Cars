@@ -17,7 +17,7 @@ vi.mock('@cars/shared/media', async () => {
 
 const {
   MediaPutError, createMediaDraft, getUploadedImageDimensions, importMediaFromUrl,
-  resolveMediaUploadErrorMessage, uploadFileViaPresign,
+  resolveMediaUploadErrorMessage, uploadFileViaPresign, uploadListingPhoto,
 } = await import('./useMediaUpload');
 
 const S3_PUT = 'https://cars-media-prod.s3.eu-central-1.amazonaws.com/uploads/7/photos/a.jpg?X-Amz-Signature=x';
@@ -56,6 +56,41 @@ const t = (key: string, params?: Record<string, string>) => {
   for (const [k, v] of Object.entries(params ?? {})) text = text.replace(`{{${k}}}`, v);
   return text;
 };
+
+describe('uploadListingPhoto', () => {
+  it('signed-in: the raw file is the body of one POST /media/photos — no presign, no PUT, no confirm', async () => {
+    post.mockResolvedValue({ data: { uploadUrl: PUBLIC, publicUrl: PUBLIC, width: 1024, height: 576 } });
+    const f = file();
+    const url = await uploadListingPhoto(f);
+    expect(url).toBe(PUBLIC);
+    expect(post).toHaveBeenCalledTimes(1);
+    expect(post).toHaveBeenCalledWith('/media/photos', f, {
+      params: undefined,
+      headers: { 'Content-Type': 'image/jpeg' },
+      timeout: 120_000,
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(getUploadedImageDimensions(PUBLIC)).toEqual({ width: 1024, height: 576 });
+  });
+
+  it('guest: the draftId goes as a query parameter', async () => {
+    post.mockResolvedValue({ data: { uploadUrl: PUBLIC, publicUrl: PUBLIC } });
+    await uploadListingPhoto(file(), 'd-1');
+    expect(post.mock.calls[0][2].params).toEqual({ draftId: 'd-1' });
+  });
+
+  it('a file without a type is sent as application/octet-stream (the server decides by its bytes)', async () => {
+    post.mockResolvedValue({ data: { uploadUrl: PUBLIC, publicUrl: PUBLIC } });
+    await uploadListingPhoto(file(''));
+    expect(post.mock.calls[0][2].headers).toEqual({ 'Content-Type': 'application/octet-stream' });
+  });
+
+  it('a refusal reaches the caller unchanged (its code carries the reason)', async () => {
+    const refusal = Object.assign(new Error('400'), { response: { status: 400, data: { code: 'media.image_blurry' } } });
+    post.mockRejectedValue(refusal);
+    await expect(uploadListingPhoto(file())).rejects.toBe(refusal);
+  });
+});
 
 describe('uploadFileViaPresign', () => {
   it('signed-in: presign body has no draftId; S3 PUT carries only Content-Type, no cookies, no CSRF', async () => {

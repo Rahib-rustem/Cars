@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { expect, request, test, type APIRequestContext, type Page, type Request } from '@playwright/test';
 import { authenticateBuyer } from '../helpers/auth';
 import { fillVehicleDetailsUpToMedia } from '../helpers/createListingFlow';
-import { MEDIA_ERROR_TEXT, fixture, photoInput, photoTiles, uploadPhotos, videoInput } from '../../support/media';
+import { MEDIA_ERROR_TEXT, fixture, photoInput, photoTiles, servedImageSize, uploadPhotos, videoInput } from '../../support/media';
 
 /**
  * Media — guest flow in a real browser (network proof + screenshots at 1280 and 390) and the
@@ -102,15 +102,16 @@ test.describe('guest upload in a real browser — network proof and screen state
       await expect(page.getByText('Mütləq bucaqlar: 0/3')).toBeVisible();
       await shot(page, 'empty', width);
 
-      // in flight: hold confirm so the tile's "Yüklənir…" state is visible
+      // in flight: hold the upload so the tile's "Yüklənir…" state is visible — and no local image
       let release!: () => void;
       const held = new Promise<void>((r) => { release = r; });
-      await page.route('**/api/media/confirm', async (route) => { await held; await route.continue(); });
+      await page.route('**/api/media/photos**', async (route) => { await held; await route.continue(); });
       await photoInput(page).setInputFiles(fixture('photo-1-1600x1200.jpg').path);
       await expect(page.getByText('Yüklənir…').first()).toBeVisible({ timeout: 30_000 });
+      expect(await section.locator('img[src^="blob:"]').count(), 'no local preview while uploading').toBe(0);
       await shot(page, 'uploading', width);
       release();
-      await page.unroute('**/api/media/confirm');
+      await page.unroute('**/api/media/photos**');
       await expect(page.getByText('Yüklənir…')).toHaveCount(0, { timeout: 30_000 });
 
       // client refusal with the real reason
@@ -124,12 +125,12 @@ test.describe('guest upload in a real browser — network proof and screen state
       await shot(page, 'error-too-small', width);
 
       // 45 MP (too large): refused in the browser on the ORIGINAL's pixel count (same 40 MP cap as the
-      // server, checked before shrinking — MEDIA-WEB-030 fix); no request reaches the server.
+      // server); no request reaches the server.
       const before45 = media.length;
       await photoInput(page).setInputFiles(fixture('photo-too-many-pixels-9000x5000.jpg').path);
       await expect(page.getByText(MEDIA_ERROR_TEXT.imageDimensions)).toBeVisible({ timeout: 30_000 });
       await page.waitForTimeout(1500);
-      expect(media.slice(before45).filter((r) => r.url().includes('/presign'))).toHaveLength(0);
+      expect(media.slice(before45).filter((r) => /\/api\/media\/(photos|presign)/.test(r.url()))).toHaveLength(0);
       await page.getByText(MEDIA_ERROR_TEXT.imageDimensions).scrollIntoViewIfNeeded();
       await shot(page, 'error-too-large', width);
 
@@ -151,19 +152,27 @@ test.describe('guest upload in a real browser — network proof and screen state
       await modal.getByRole('button', { name: 'İmtina' }).click();
       await expect(modal).toBeHidden();
 
-      // network proof: one draft, every presign/confirm carries the same draftId, no Authorization
+      // network proof: one draft; every photo is ONE POST /api/media/photos?draftId=… carrying the
+      // same draftId, the CSRF header and no Authorization; photos never use presign/PUT/confirm
       const drafts = media.filter((r) => r.url().endsWith('/api/media/draft'));
       expect(drafts).toHaveLength(1);
       const draftId = (await (await drafts[0].response())!.json()).draftId;
-      const scoped = media.filter((r) => /\/api\/media\/(presign|confirm)$/.test(r.url()));
-      expect(scoped.length).toBeGreaterThanOrEqual(8);
-      for (const r of scoped) {
-        expect(r.postDataJSON().draftId, r.url()).toBe(draftId);
+      const photoPosts = media.filter((r) => new URL(r.url()).pathname === '/api/media/photos');
+      expect(photoPosts).toHaveLength(4);
+      for (const r of photoPosts) {
+        expect(r.method()).toBe('POST');
+        expect(new URL(r.url()).searchParams.get('draftId'), r.url()).toBe(draftId);
         expect(r.headers()['authorization']).toBeUndefined();
         expect(r.headers()['x-xsrf-token'], 'CSRF header on every guest mutation').toBeTruthy();
       }
-      const puts = media.filter((r) => r.method() === 'PUT');
-      for (const r of puts) expect(r.url()).toContain(`/api/media/local/draft-${draftId}/photos/`);
+      // every tile is the server's stored copy, in the listing photo standard (1600×1200 → 1024×768)
+      const tileSrcs = await photoTiles(page).evaluateAll((i) => (i as HTMLImageElement[]).map((x) => x.src));
+      expect(tileSrcs).toHaveLength(4);
+      for (const src of tileSrcs) {
+        expect(src).toContain(`/draft-${draftId}/photos/`);
+        expect(await servedImageSize(page, src)).toEqual({ w: 1024, h: 768 });
+      }
+      expect(media.filter((r) => /\/api\/media\/(presign|confirm)$/.test(r.url()) || r.method() === 'PUT')).toHaveLength(0);
     });
   }
 });

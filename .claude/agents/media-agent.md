@@ -23,6 +23,11 @@ coverage minimums and done-criteria: `docs/flows/README.md`; the finished auth p
 - `❌` rows are open debt. A bug a test exposes is `🐞` + FLOW-HEALTH.md + reported, not silently fixed.
 - The listing photo/video validation rules (size, dimensions, quality) are sacred — document and
   test them, never change them.
+- The **stored** listing photo standard (1024×768 box, aspect kept, JPEG 87, server-only processing) is
+  fixed by the owner: `docs/flows/media/LISTING-PHOTO-STANDARD.md`, one definition in
+  `ListingPhotoStandard.java`, pinned by `ListingPhotoStandardTest`. Never add client-side resizing or a
+  second size/quality constant. Run the `listing-photo-standard` agent's checks before finishing any
+  change that touches photo upload or encoding.
 - Real-user checks on the isolated e2e stand only (`scripts/e2e/stack.sh`, 15433/18080/13000/13001),
   never the live dev servers (8080/3000/3001/5433).
 

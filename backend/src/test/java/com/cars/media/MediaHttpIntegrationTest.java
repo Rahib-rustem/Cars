@@ -289,6 +289,114 @@ class MediaHttpIntegrationTest {
         return urls;
     }
 
+    // ─── /api/media/photos — the raw photo in one request ──────────────────
+
+    private static Path userPhotos(User user) {
+        return STORAGE.resolve(user.getId() + "/photos");
+    }
+
+    private static long filesIn(Path dir) throws Exception {
+        if (!Files.isDirectory(dir)) return 0;
+        try (var files = Files.list(dir)) {
+            return files.count();
+        }
+    }
+
+    @Test
+    void photos_signedIn_rawSixteenByNine_isStoredInTheListingPhotoStandard_andAnswersItsSize() throws Exception {
+        User user = newUser(Role.BUYER);
+        JsonNode answer = body(mockMvc.perform(post("/api/media/photos").contentType("image/jpeg")
+                        .content(photo(1920, 1080)).cookie(session(user)).with(csrf()))
+                .andExpect(status().isOk()).andReturn());
+        String url = answer.get("publicUrl").asText();
+        assertTrue(url.startsWith(PUBLIC_PREFIX + user.getId() + "/photos/"), url);
+        assertEquals(1024, answer.get("width").asInt());
+        assertEquals(576, answer.get("height").asInt());
+        BufferedImage storedImage = ImageIO.read(stored(url).toFile());
+        assertEquals(1024, storedImage.getWidth());
+        assertEquals(576, storedImage.getHeight());
+        assertEquals("CONFIRMED", jdbcTemplate.queryForObject(
+                "SELECT status FROM media_uploads WHERE storage_key = ?", String.class, relativeKey(url)));
+    }
+
+    @Test
+    void photos_signedIn_threeUploads_attachToAListing() throws Exception {
+        User user = newUser(Role.BUYER);
+        List<String> urls = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            urls.add(body(mockMvc.perform(post("/api/media/photos").contentType("image/jpeg")
+                            .content(photo(900, 700)).cookie(session(user)).with(csrf()))
+                    .andExpect(status().isOk()).andReturn()).get("publicUrl").asText());
+        }
+        CarResponse car = carService.createCar(listing(urls), user.getId());
+        assertEquals(urls, jdbcTemplate.queryForList(
+                "SELECT url FROM car_media WHERE car_id = ? ORDER BY display_order", String.class, car.getId()));
+    }
+
+    @Test
+    void photos_guest_draftScopedKey_withoutOrWithABadDraftId400() throws Exception {
+        String ip = newIp();
+        String draftId = mintDraft(ip);
+        String url = body(mockMvc.perform(post("/api/media/photos").param("draftId", draftId)
+                        .contentType("image/jpeg").content(photo(900, 700)).with(csrf()).with(ip(ip)))
+                .andExpect(status().isOk()).andReturn()).get("publicUrl").asText();
+        assertTrue(url.startsWith(PUBLIC_PREFIX + "draft-" + draftId + "/photos/"), url);
+        assertTrue(Files.exists(stored(url)));
+
+        mockMvc.perform(post("/api/media/photos").contentType("image/jpeg").content(photo(900, 700))
+                        .with(csrf()).with(ip(ip)))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.draft_required"));
+        mockMvc.perform(post("/api/media/photos").param("draftId", "../../1/photos")
+                        .contentType("image/jpeg").content(photo(900, 700)).with(csrf()).with(ip(ip)))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.draft_required"));
+    }
+
+    @Test
+    void photos_withoutCsrf_isForbidden() throws Exception {
+        User user = newUser(Role.BUYER);
+        mockMvc.perform(post("/api/media/photos").contentType("image/jpeg").content(photo(900, 700))
+                        .cookie(session(user)))
+                .andExpect(status().isForbidden());
+        assertEquals(0, filesIn(userPhotos(user)));
+    }
+
+    @Test
+    void photos_overTenMegabytes_isRefused_andNothingIsStored() throws Exception {
+        User user = newUser(Role.BUYER);
+        byte[] big = new byte[(int) ListingMediaLimits.MAX_IMAGE_BYTES + 1];
+        byte[] jpeg = photo(900, 700);
+        System.arraycopy(jpeg, 0, big, 0, jpeg.length);
+        mockMvc.perform(post("/api/media/photos").contentType("image/jpeg").content(big)
+                        .cookie(session(user)).with(csrf()))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.image_too_large"));
+        assertEquals(0, filesIn(userPhotos(user)));
+    }
+
+    @Test
+    void photos_notAPhoto_orTooSmall_isRefused_andNothingIsKept() throws Exception {
+        User user = newUser(Role.BUYER);
+        mockMvc.perform(post("/api/media/photos").contentType("image/jpeg").content("not a photo".getBytes())
+                        .cookie(session(user)).with(csrf()))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.unsupported_type"));
+        mockMvc.perform(post("/api/media/photos").contentType("image/jpeg").content(photo(600, 400))
+                        .cookie(session(user)).with(csrf()))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.image_dimensions"));
+        assertEquals(0, filesIn(userPhotos(user)), "a refused photo is deleted from storage");
+        assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT count(*) FROM media_uploads WHERE owner_user_id = ?", Integer.class, user.getId()));
+    }
+
+    @Test
+    void photos_mobile_bearerOnly_anonymous401() throws Exception {
+        User user = newUser(Role.BUYER);
+        JsonNode answer = body(mockMvc.perform(post("/api/mobile/v1/media/photos").contentType("image/jpeg")
+                        .content(photo(1920, 1080)).header("Authorization", bearer(user)))
+                .andExpect(status().isOk()).andReturn());
+        assertEquals(576, answer.get("height").asInt());
+        mockMvc.perform(post("/api/mobile/v1/media/photos").contentType("image/jpeg").content(photo(900, 700)))
+                .andExpect(status().isUnauthorized());
+    }
+
     // ─── /api/media/draft ───────────────────────────────────────────────────
 
     @Test
@@ -477,7 +585,7 @@ class MediaHttpIntegrationTest {
     // ─── /api/media/confirm ─────────────────────────────────────────────────
 
     @Test
-    void confirm_signedIn_normalisesToDisplayJpeg_andReturnsItsSize() throws Exception {
+    void confirm_signedIn_normalisesToTheListingPhotoStandard_andReturnsItsSize() throws Exception {
         User user = newUser(Role.BUYER);
         byte[] bytes = photo(1600, 1200);
         JsonNode presigned = body(mockMvc.perform(json(post("/api/media/presign"), presignBody("image/jpeg", "IMAGE", bytes.length))
@@ -493,7 +601,7 @@ class MediaHttpIntegrationTest {
         assertEquals(url, confirmed.get("publicUrl").asText());
         BufferedImage storedImage = ImageIO.read(stored(url).toFile());
         assertEquals(1024, storedImage.getWidth());
-        assertTrue(Files.size(stored(url)) <= 250 * 1024, "display copy is capped at 250 KB");
+        assertEquals(768, storedImage.getHeight());
     }
 
     @Test

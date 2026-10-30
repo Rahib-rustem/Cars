@@ -12,6 +12,17 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-10-30 — media: listing photo standard fixed + guardian agent — Done (branch feature/server-side-photo-upload, not committed)
+- Stored listing photo = 1024×768 box, aspect kept, never enlarged, JPEG quality 87, no EXIF — measured
+  on the market's leading classifieds site (30+ photos). Was: 1024 px long edge (portrait 768×1024),
+  quality ladder 0.76→0.60, ≤ 250 KB. Gallery 660 / card 460×343 variants and dealer logo 352×352 are next steps.
+- One definition: `media/ListingPhotoStandard.java`; pinned by `ListingPhotoStandardTest`; document
+  `docs/flows/media/LISTING-PHOTO-STANDARD.md` (change only by owner decision, same-commit rules there).
+- Photos go raw in one `POST /api/media/photos` (mobile `/api/mobile/v1/media/photos`); browser resize
+  (`resizeImage.ts`) deleted, mobile picker `maxWidth/maxHeight` removed.
+- New agent `listing-photo-standard` (read-only guardian). Affects: media-agent, listing-agent,
+  moderation-agent.
+
 ## 2026-10-18 — catalog: one owner agent per popular make + one for the rest — Done
 - Added `catalog-make-<slug>` for the 12 popular makes (Mercedes, Hyundai, LADA, Kia, Toyota, BMW,
   Chevrolet, Ford, Changan, Opel, Nissan, Land Rover) and `catalog-make-others` for the remaining

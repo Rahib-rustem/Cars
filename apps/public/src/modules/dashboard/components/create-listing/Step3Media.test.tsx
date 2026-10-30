@@ -13,10 +13,10 @@ vi.mock('next/navigation', () => ({
 }));
 
 const uploadVideo = vi.fn();
-const uploadFileViaPresign = vi.fn();
+const uploadListingPhoto = vi.fn();
 vi.mock('@/shared/hooks/useMediaUpload', () => ({
   resolveMediaUploadErrorMessage: () => 'listing.media.uploadFailed',
-  uploadFileViaPresign: (...args: unknown[]) => uploadFileViaPresign(...args),
+  uploadListingPhoto: (...args: unknown[]) => uploadListingPhoto(...args),
   // Real React state for `error` (via useState) so Step3Media's own setError calls (e.g. a hard
   // video rejection) actually re-render the error alert — a static stub would silently swallow
   // every setError call, since the stubbed `error` field would never change.
@@ -118,7 +118,7 @@ async function confirmTrim() {
 describe('Step3Media — video trim flow', () => {
   beforeEach(() => {
     uploadVideo.mockReset();
-    uploadFileViaPresign.mockReset();
+    uploadListingPhoto.mockReset();
     validateListingImageFile.mockReset();
     validateListingImageFile.mockResolvedValue({ ok: true });
     validateListingVideoFile.mockReset();
@@ -206,8 +206,8 @@ describe('Step3Media — video trim flow', () => {
       expect(uploadVideo).not.toHaveBeenCalled();
     });
 
-    it('an image upload threads the same draftId into uploadFileViaPresign', async () => {
-      uploadFileViaPresign.mockResolvedValue('https://cdn.example.com/photo.jpg');
+    it('an image upload threads the same draftId into uploadListingPhoto', async () => {
+      uploadListingPhoto.mockResolvedValue('https://cdn.example.com/photo.jpg');
       const { onChange } = renderStep3(makeEnsureDraftId(draftId));
 
       await userEvent.upload(imageInput(), makeImageFile());
@@ -217,12 +217,7 @@ describe('Step3Media — video trim flow', () => {
           imageUrls: ['https://cdn.example.com/photo.jpg'],
         }),
       );
-      expect(uploadFileViaPresign).toHaveBeenCalledWith(
-        expect.any(File),
-        'IMAGE',
-        undefined,
-        draftId,
-      );
+      expect(uploadListingPhoto).toHaveBeenCalledWith(expect.any(File), draftId);
     });
   });
 
@@ -240,7 +235,7 @@ describe('Step3Media — video trim flow', () => {
         expect(onChange).toHaveBeenLastCalledWith({ imageUrls: [] }),
       );
       expect(await screen.findByText(az['listing.media.uploadFailed'])).toBeInTheDocument();
-      expect(uploadFileViaPresign).not.toHaveBeenCalled();
+      expect(uploadListingPhoto).not.toHaveBeenCalled();
     });
 
     /**

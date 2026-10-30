@@ -8,14 +8,14 @@ final class ImagePickerListingMediaPicker implements ListingMediaPicker {
   ImagePickerListingMediaPicker(this._picker);
 
   final ImagePicker _picker;
-  static const _listingImageMaxEdge = 1024.0;
-  static const _listingImageQuality = 76;
+  // No size cap on the phone: the photo goes to the server as it is and the server normalises it
+  // (a 1024 px cap made a 16:9 photo 1024×576 — under the 640 px minimum, refused). The quality
+  // setting stays only because it makes the picker hand over a JPEG (an iPhone's HEIC otherwise).
+  static const _listingImageQuality = 85;
 
   @override
   Future<List<ListingMediaAsset>> pickGalleryImages() async {
     final files = await _picker.pickMultiImage(
-      maxWidth: _listingImageMaxEdge,
-      maxHeight: _listingImageMaxEdge,
       imageQuality: _listingImageQuality,
     );
     return Future.wait(files.map((file) => _map(file, ListingMediaType.image)));
@@ -25,8 +25,6 @@ final class ImagePickerListingMediaPicker implements ListingMediaPicker {
   Future<ListingMediaAsset?> takePhoto() async {
     final file = await _picker.pickImage(
       source: ImageSource.camera,
-      maxWidth: _listingImageMaxEdge,
-      maxHeight: _listingImageMaxEdge,
       imageQuality: _listingImageQuality,
     );
     return file == null ? null : _map(file, ListingMediaType.image);

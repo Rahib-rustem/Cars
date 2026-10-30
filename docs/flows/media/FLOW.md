@@ -15,7 +15,7 @@ Qısaltmalar: `MS` = `backend/src/main/java/com/cars/media/MediaService.java`,
 `BAS` = `…/dealer/BusinessApplicationService.java`, `DSS` = `…/dealer/DealerSalonService.java`,
 `S3M` = `apps/public/src/modules/dashboard/components/create-listing/Step3Media.tsx`,
 `UMU` = `apps/public/src/shared/hooks/useMediaUpload.ts`, `CLV` = `apps/public/src/modules/dashboard/views/CreateListingView.tsx`,
-`VMF` = `packages/shared/src/media/validateMediaFile.ts`, `RSZ` = `packages/shared/src/media/resizeImage.ts`,
+`VMF` = `packages/shared/src/media/validateMediaFile.ts`,
 `FU` = `packages/ui/src/components/file-upload/FileUpload.tsx`,
 `ALMU` = `apps/mobile/lib/src/features/listings/data/api_listing_media_uploader.dart`.
 
@@ -24,7 +24,8 @@ Qısaltmalar: `MS` = `backend/src/main/java/com/cars/media/MediaService.java`,
 ## 1. Məqsəd və sərhədlər
 
 Media domeni **faylın** brauzerdən/tətbiqdən saxlanca qədər yolu və orada qalmasına cavabdehdir:
-presign → birbaşa PUT (S3 və ya lokal) → confirm (yenidən yoxlama, normallaşdırma, video sıxma/kəsmə),
+elan şəkli: xam faylın **tək** `POST /photos` sorğusu (server saxlayır, yoxlayır, normallaşdırır);
+video/logo/örtük/sənəd: presign → birbaşa PUT (S3 və ya lokal) → confirm (yenidən yoxlama, normallaşdırma, video sıxma/kəsmə),
 qonaq `draft-{uuid}` yükləmələri, IP/istifadəçi limitləri, idxal (`import-url`), logo/örtük/sənəd
 yükləmələri, dərc anında su nişanı (`watermarkApprovedListing`), sahibsiz faylların təmizlənməsi,
 oxuma üçün imzalı link (`toReadableUrl`), web `Step3Media`/`VideoTrimModal`/`FileUpload`, admin
@@ -47,6 +48,7 @@ oxuma üçün imzalı link (`toReadableUrl`), web `Step3Media`/`VideoTrimModal`/
 | Metod | Yol | Kod | Auth (`SC`) | CSRF | Limit |
 |---|---|---|---|---|---|
 | POST | `/api/media/draft` | `MPC:34` | permitAll (`SC:193`) | **tələb** | IP: `app.media.draft.ip-max`/`ip-window-minutes` (`MS:153-159`) |
+| POST | `/api/media/photos?draftId=` | `MPC.uploadPhoto` | permitAll (`SC:193`) | tələb | presign ilə **eyni** sayğaclar (istifadəçi / draft IP); gövdə = xam fayl, `Content-Length` > 10 MB → dərhal `media.image_too_large`, oxuma 10 MB-da kəsilir |
 | POST | `/api/media/presign` | `MPC:40` | permitAll (`SC:193`) | tələb | daxil olmuş: istifadəçi `app.media.presign.user-max`; qonaq: draft IP limiti (mint ilə **ortaq** sayğac) |
 | POST | `/api/media/confirm` | `MPC:58` | permitAll (`SC:193`) | tələb | **limit yoxdur** (`MediaDraftRateLimiter` javadoc-u əksini deyir, §9) |
 | POST | `/api/media/import-url` | `MPC:80` | authenticated (`SC:214` anyRequest) + `@PreAuthorize DEALER/BUYER/ADMIN` | tələb | yoxdur |
@@ -54,6 +56,7 @@ oxuma üçün imzalı link (`toReadableUrl`), web `Step3Media`/`VideoTrimModal`/
 | GET/HEAD | `/media/files/**` | `config/LocalMediaConfig.java` | permitAll (`SC:185-186`) | — | — |
 | POST | `/api/cars/{carId}/media` (köhnə multipart) | `MC:22` | `DEALER` | tələb | 25 fayl (`MS:1030`) |
 | DELETE | `/api/cars/{carId}/media/{mediaId}` (köhnə) | `MC:32` | `DEALER/ADMIN` (servis yalnız sahibə icazə verir) | tələb | — |
+| POST | `/api/mobile/v1/media/photos` | `MMC.uploadPhoto` | authenticated (`SC:139`) | yox | istifadəçi limiti; web `/photos` ilə eyni |
 | POST | `/api/mobile/v1/media/presign` | `MMC:31` | authenticated (`SC:139`) | yox | istifadəçi limiti |
 | POST | `/api/mobile/v1/media/confirm` | `MMC:39` | authenticated | yox | — (trim sahələri **ötürülmür**, `MMC:44-45`) |
 | POST | `/api/mobile/v1/media/discard` | `MMC:48` | authenticated | yox | — |
@@ -97,38 +100,30 @@ Xəta mətni real səbəbi itirir: `'presign failed'`, `'upload failed'`, `'conf
 
 ### 3.1 Elan şəkli — web (qonaq və daxil olmuş eynidir)
 
-1. `S3M.handleUploadImages` (`S3M:164-237`): ümumi say `> 25` → `listing.media.maxPhotos`, heç nə yüklənmir.
-   Hər fayl üçün blob önizləmə dərhal göstərilir, plitədə "Yüklənir…".
+1. `S3M.handleUploadImages`: ümumi say `> 25` → `listing.media.maxPhotos`, heç nə yüklənmir.
+   Hər fayl üçün plitə dərhal yaranır, amma **lokal şəkil göstərilmir** — boz plitədə yalnız "Yüklənir…"
+   (`PhotoUploadSlots`: `isUploading` olanda `<img>` çəkilmir).
 2. `ensureDraftId()` (bir dəfə): qonaqda `GET /api/auth/csrf` + `POST /api/media/draft` → `{draftId}`; daxil
    olmuşda `undefined`. Xəta → bütün bu partiyanın plitələri silinir, real səbəb göstərilir.
-3. Hər fayl ardıcıl: `resizeImageIfNeeded` (`RSZ:37-83`) — uzun kənar > 1024 və ya ölçü > 5 MB olarsa
-   **1024 px uzun kənara** JPEG kimi kiçildir; **sonra** `validateListingImageFile` (`VMF:69-115`: boş, 10 MB,
-   MIME, magic bytes, MIME↔bytes uyğunluğu, qısa kənar ≥ 640, uzun kənar ≤ 10 000, bulanıq/çərçivə/skrinşot).
-   Kiçiltmədən əvvəl orijinalın piksel sayı yoxlanır (`checkOriginalListingImagePixels`, `LISTING_MEDIA.maxImagePixels`
-   = 40 MP, serverlə eyni); kiçiltmə qısa kənarı 640-dan aşağı salmır (`minShortEdgePx`): 1920×1080 → 1138×640.
-   Əvvəl 16:9 telefon şəkli 1024×576-ya kiçilib "çox kiçik" kimi rədd edilirdi (MEDIA-WEB-030, 2026-10-26 düzəldildi).
-4. SHA-256 məzmun hash-i ilə dublikat yoxlaması (`S3M:210-216`) → `listing.media.imageDuplicate`.
-5. `uploadFileViaPresign(file,'IMAGE',undefined,draftId)` (`UMU:133-167`):
-   1. `POST /media/presign {filename, contentType, mediaType, fileSize, draftId?}` →
-      `MS.createPresignedUpload` (`MS:162-170`) və ya `createPresignedDraftUpload` (`MS:177-185`):
-      limit → `validatePresignRequest` (`MS:189-230`: tip IMAGE/VIDEO/DOCUMENT/LOGO/COVER, MIME siyahısı, elan
-      edilən ölçü) → limit sayğacı yalnız keçən sorğuda artır → açar `{userId}|draft-{draftId}/{photos|videos|documents}/{uploadKey|uuid}{.ext}`
-      (genişlənmə `contentType`-dan, fayl adından yox, `MS:224`).
-      S3: `uploads/<açar>` üçün 15 dəq imzalı PUT, `Content-Type` və `Content-Length` imzaya daxildir (`MS:242-255`).
-      Lokal: `uploadUrl = {backend}/api/media/local/<açar>`, `publicUrl = {local-public-url}/<açar>` (`MS:233-240`).
-   2. `PUT uploadUrl` (`UMU:51-93`): S3-ə cookie-siz (`credentials:'omit'`), lokala cookie + `X-XSRF-TOKEN` ilə.
-      Şəbəkə xətası və 5xx 500 ms, 1500 ms sonra təkrarlanır; 4xx-in də təkrarlanması səhvdir (🐞 MEDIA-WEB-012).
-   3. `POST /media/confirm {publicUrl, mediaType, draftId?}` → `MS.confirmUploadAt` (`MS:289-314`):
-      sahiblik (`MS:1277-1311`: URL bizim saxlancdır, `..` yoxdur, açar forması, prefiks = istifadəçi/draft) →
-      `validateStoredObject` (`MS:1370-1474`: S3-də HEAD ölçü + məhdud yükləmə; magic bytes; şəkildə ölçü
-      (`MS:1503-1520`: qısa kənar ≥ 640, uzun ≤ 10 000, piksel ≤ 40 M; xəta `params` ilə width/height/min/max) və
-      keyfiyyət (`MediaImageQualityProbe`)) → **normallaşdırma** (`MS:644-661`): EXIF düzəlişi, 1024 px uzun kənar,
-      ≤ 250 KB JPEG, eyni açara yazılır, su nişanı **yoxdur** → cavab `{publicUrl, width, height}`.
-      İstənilən rədd → fayl saxlancdan silinir (`MS:300-306`). Gözlənilməz istisna → `media.decode_failed`.
-6. Uğurda plitə blob-dan real URL-ə keçir (`S3M:218-231`), ölçülər modul keşinə yazılır (`UMU:28,163-165`) və
-   elan göndərilərkən `imageDimensions` kimi ötürülür. Xəta → plitə silinir, `resolveMediaUploadErrorMessage`
-   real səbəbi göstərir (şəbəkə / saxlanc / backend kodu); xəbərdarlıq bölmənin **altında** (video blokundan sonra)
-   çıxır (⚠️ MEDIA-VIS-010).
+3. Hər fayl ardıcıl, **brauzerdə heç bir kiçiltmə yoxdur**: `checkOriginalListingImagePixels` (40 MP) və
+   `validateListingImageFile` (`VMF`: boş, 10 MB, MIME, magic bytes, qısa kənar ≥ 640, uzun ≤ 10 000) yalnız
+   dərhal cavab vermək üçündür — server eynisini yoxlayır. 10 MB-dan böyük foto burada rədd olunur, heç nə göndərilmir.
+4. SHA-256 məzmun hash-i ilə dublikat yoxlaması → `listing.media.imageDuplicate`.
+5. `uploadListingPhoto(file, draftId)` (`UMU`): **bir** `POST /media/photos?draftId=` sorğusu, gövdə = xam fayl,
+   `Content-Type` = faylın tipi (yoxdursa `application/octet-stream`), 120 s timeout →
+   `MS.uploadListingPhoto`:
+   1. limit (istifadəçi və ya draft IP, presign ilə eyni sayğac); `Content-Length` > 10 MB → `media.image_too_large`
+      (gövdə oxunmur); oxuma 10 MB-da kəsilir (`readLimited`).
+   2. tip baytlara görə (`MediaMagicBytes`), JPEG/PNG/WebP deyilsə `media.unsupported_type`; sayğac yalnız keçəndə artır.
+   3. açarı **server** seçir: `{userId}/photos/{uuid}.ext` və ya `draft-{draftId}/photos/{uuid}.ext` (draftId yalnız UUID),
+      `media_uploads`-da PENDING, xam fayl saxlanca (S3 `uploads/<açar>` və ya lokal) yazılır.
+   4. presign axınının **eyni** `confirmUploadAt` yolu: `validateStoredObject` (ölçü, magic bytes, qısa kənar ≥ 640,
+      uzun ≤ 10 000, ≤ 40 MP, keyfiyyət) → **normallaşdırma** ([elan şəkli standartı](LISTING-PHOTO-STANDARD.md)): EXIF düzəlişi, 1024×768 çərçivəyə sığdırma (nisbət saxlanır), JPEG 87 sabit,
+      eyni açara yazılır (orijinal saxlanmır), su nişanı **yoxdur** → CONFIRMED → cavab `{publicUrl, width, height}`.
+      İstənilən rədd → fayl saxlancdan silinir, qeyd unudulur, səbəb kodu ilə qayıdır.
+6. Uğurda plitə serverin saxladığı nüsxəni göstərir (önizləmə = elanda görünən şəkil), ölçülər modul keşinə
+   yazılır və elan göndərilərkən `imageDimensions` kimi ötürülür. Xəta → plitə silinir, `resolveMediaUploadErrorMessage`
+   real səbəbi göstərir (şəbəkə / backend kodu); xəbərdarlıq bölmənin **altında** çıxır (⚠️ MEDIA-VIS-010).
 7. Sıra/əsas şəkil: `ListingMediaGallery` yalnız formadakı `imageUrls` sırasını dəyişir; ilk URL dərcdə `is_primary`.
 
 ### 3.2 Video — web (kəsmə ilə)
@@ -168,7 +163,7 @@ Xəta mətni real səbəbi itirir: `'presign failed'`, `'upload failed'`, `'conf
 ### 3.4 Dərc anında su nişanı
 
 `watermarkApprovedListing` (`MS:560-580`) — təsdiqdə (`CS:372`, `AdminService:163`, `ListingModerationService:248`):
-hər hələ damğalanmamış şəkil üçün saxlancdan oxu → 1024 px → diaqonal "Avtoline.az" → ≤ 250 KB JPEG eyni açara;
+hər hələ damğalanmamış şəkil üçün saxlancdan oxu → `ListingPhotoStandard` (1024×768 çərçivə, ölçü dəyişmir) → diaqonal "Avtoline.az" → JPEG 87 eyni açara;
 `system_watermarked=true`, ölçülər yenilənir. Bir şəkil uğursuz olsa `false` qaytarır və dərc **bloklanır**.
 Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən URL-lər `systemWatermarked`-i saxlayır (`CS:827`).
 
@@ -213,8 +208,10 @@ Keyfiyyət yoxlaması və normallaşdırma **yoxdur** (confirm-dən fərqli). M�
 1. Seçim → `ListingMediaAsset` (MIME + ölçü yoxlaması: 10 MB / 200 MB, şəkil üçün MD5 dublikat), şəxsi qovluğa kopya.
 2. Daxil olmuş: dərhal `upload()`; qonaq: 550 ms simulyasiya, status `queued` (heç nə göndərilmir).
 3. Göndərmədə qonaq OTP keçir → `uploadPending()` → hər element `ALMU.upload`:
-   presign (`uploadKey = sha256(localId)`, təkrarda eyni açar) → `PUT` (`Content-Type`, `Content-Length`, axın) →
-   confirm (`publicUrl`, `mediaType`) → `{publicUrl,width,height}`. İstənilən xətada `discard` (ən yaxşı cəhd), xəta qalır.
+   **şəkil:** bir `POST /api/mobile/v1/media/photos` (gövdə = fayl axını, `Content-Type`, `Content-Length`, 2 dəq
+   göndərmə limiti) → `{publicUrl,width,height}`; telefonda ölçü kiçiltməsi yoxdur (seçicidə yalnız `imageQuality: 85`
+   qalır ki, iPhone HEIC əvəzinə JPEG versin). **video:** presign (`uploadKey = sha256(localId)`, təkrarda eyni açar) →
+   `PUT` → confirm → `{publicUrl,width,height}`; istənilən xətada `discard` (ən yaxşı cəhd), xəta qalır.
 4. Uğursuz element qırmızı çərçivə + ikon; **səbəb göstərilmir** (🐞 MEDIA-MOB-020). Trim yoxdur: qalereyadan
    > 90 s video `media.video_trim_required` ilə rədd olunur (web-də kəsmə modalı var).
 
@@ -267,7 +264,7 @@ yükləmədə yeni draft). **Mobil:** media faylları sahib/elan qovluğunda, la
 | Elan qaydaları (`LML`, web `LISTING_MEDIA`) | kod | 3–25 şəkil, 1 video; 10 MB / 200 MB; 640…10 000 px; ≤ 40 MP (yalnız backend); video 5…90 s, kəsmə ilə 600 s-ə qədər; jpeg/png/webp, mp4/mov | **dəyişməz (owner)** |
 | Logo / örtük | kod | logo qısa kənar ≥ 120; örtük ≥ 1010×323, ≤ 10 000, ≤ 40 MP | |
 | Sənəd | kod | yalnız PDF, 3 MB | |
-| Normallaşdırma / su nişanı | kod | 1024 px, ≤ 250 KB, JPEG 0.76→0.60 | |
+| Normallaşdırma / su nişanı | kod (`ListingPhotoStandard`) | 1024×768 çərçivə, nisbət saxlanır, JPEG 87 sabit, EXIF yox | [LISTING-PHOTO-STANDARD.md](LISTING-PHOTO-STANDARD.md); dəyişmək yalnız sahibin qərarı ilə |
 | Presign ömrü / oxuma linki | kod | PUT 15 dəq, GET 30 dəq | |
 | Web PUT təkrarı | kod | 500 ms, 1500 ms | |
 | Mobil Dio | kod | connect 15 s, send/receive 30 s | böyük videoda send timeout riski — yoxlanmayıb |
@@ -312,9 +309,10 @@ logo/örtükdə `FailureMapper`.
 | Qonaq yükləməsi | real, `draft-{uuid}` | göndərmədə OTP-dən sonra real (öncə simulyasiya) | mobil paritet `feature/mobile-media-parity`-dədir, birləşdirilməyib |
 | Video kəsmə | modal, 600 s-ə qədər | **yoxdur**; > 90 s qalereya videosu server tərəfindən rədd | eyni budaq |
 | Brauzer/klient yoxlaması | magic bytes, ölçü, keyfiyyət, dublikat | MIME + ölçü + dublikat (MD5); ölçü/keyfiyyət yalnız serverdə | |
-| 40 MP limiti | klientdə yoxdur (amma resize "çox kiçik" edir) | yoxdur | server həmişə yoxlayır |
-| Geniş (16:9) şəkil | qəbul (qısa kənar 640-da saxlanır, 2026-10-26) | qəbul (server orijinalı yoxlayır) | — |
-| Təkrar cəhd | PUT 2 dəfə; yeni presign yeni açar | eyni `uploadKey` → eyni açar | |
+| 40 MP limiti | brauzerdə dərhal (`checkOriginalListingImagePixels`) | yoxdur | server həmişə yoxlayır |
+| Geniş (16:9) şəkil | qəbul — orijinal serverə gedir | qəbul — orijinal serverə gedir (əvvəl seçici 1024 px-ə kiçildib 1024×576 edirdi → rədd) | — |
+| Şəkil yükləmə yolu | `POST /api/media/photos` (tək sorğu) | `POST /api/mobile/v1/media/photos` (tək sorğu) | eyni server kodu |
+| Təkrar cəhd | şəkil: yox (xəta göstərilir, istifadəçi yenidən seçir); video: PUT 2 dəfə | şəkil: yeni açar; video: eyni `uploadKey` | |
 | Xətada server faylı | confirm rədd edəndə server silir; PUT xətasında heç nə | `discard` çağırır | web-də `discard` endpoint-i yoxdur |
 | Xəta səbəbi | göstərilir (5 kod istisna) | **göstərilmir** (🐞 MEDIA-MOB-020) | |
 | Örtük qaydası | `COVER` | **`IMAGE`** (🐞 MEDIA-PARITY-004) | |
@@ -397,3 +395,5 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-25 | Media üçün yalnız köhnəlmiş `docs/MEDIA.md` var idi → bu FLOW.md + CASES.md; **kodda davranış dəyişikliyi yoxdur**; yeni testlər, 🐞 qeydləri | bu budaq |
 | 2026-10-26 | Server yükləməni yalnız URL ilə tanıyırdı — qonaq şəklini yad şəxs silə/dəyişə, sahib damğalı şəkli dəyişə, başqasının və ya təsdiqlənməmiş faylı elana qoşmaq, logo/sənəd kimi istənilən URL yazmaq, istənilən açara imzalı link almaq, oxşar bucket host-u keçirmək olurdu (MEDIA-SEC-001…009) → `media_uploads` qeydiyyatı (V110): presign PENDING, confirm CONFIRMED, elana bağlama ATTACHED; hər addımda sahib və vəziyyət yoxlanır. Köhnə dərc olunmuş qonaq şəkilləri də qorunur (qeydi yoxdur → təsdiq 404, yeni yükləmə yalnız yeni açara) — məlumat köçürməsi lazım deyil. Qonaq fayllarının dərcdə köçürülməsi planlaşdırılmışdı, lazım olmadı (yuxarıdakı qatlar kifayətdir). S3 `If-None-Match` əlavə edilmədi: təsdiqlənmiş/elandakı açara heç vaxt presign verilmir, köhnə 15 dəq-lik link moderasiyaya qədər bitir. | fix/media-security |
 | 2026-10-26 | Web 16:9 telefon şəklini (1920×1080) 1024×576-ya kiçildib "çox kiçik" deyə rədd edirdi (server də kiçildilmiş faylı yoxlayır) → kiçiltmə qısa kənarı 640-da saxlayır (1138×640); 40 MP limiti orijinalda, kiçiltmədən əvvəl yoxlanır (əvvəl 45 MP şəkil təsadüfən, "çox kiçik" kimi rədd olunurdu). Qaydalar (640 px, 10 000 px, 40 MP, 10 MB, keyfiyyət) dəyişməyib (MEDIA-WEB-030) | fix/photo-16x9 |
+| 2026-10-30 | Elan şəkli brauzerdə (və mobil seçicidə) 1024 px-ə kiçildilir, sonra presign → PUT → confirm ilə gedirdi: iki yerdə emal, 3 sorğu, önizləmə lokal fayl idi; 16:9 xətası (MEDIA-WEB-030) buradan çıxırdı, mobil seçici də 16:9-u 1024×576 edib rədd etdirirdi → **xam fayl tək `POST /api/media/photos` (mobil `/api/mobile/v1/media/photos`)**: server saxlayır, yoxlayır, normallaşdırır, cavabda saxlanan nüsxə; plitə cavaba qədər yalnız "Yüklənir…" göstərir. `resizeImage.ts` silindi. 10 MB-dan böyük foto artıq kiçildilmir — dərhal rədd. Qaydalar (640 px, 10 000 px, 40 MP, 10 MB, keyfiyyət, 1024/250 KB nüsxə) dəyişməyib; video/logo/örtük/sənəd presign ilə qalır, köhnə mobil versiyalar üçün foto presign-i də işləyir | feature/server-side-photo-upload |
+| 2026-10-30 | Saxlanan elan şəkli: uzun tərəf 1024 px, JPEG 0.76→0.60 pilləli, ≤ 250 KB (lazım olsa ölçü də kiçilirdi) — ölçülməmiş təxmin idi (portret 768×1024, keyfiyyət dəyişkən) → **1024×768 çərçivə, nisbət saxlanır, böyütmə yox, JPEG 87 sabit, EXIF yox** — bazarın aparıcı elan saytında ölçülüb (30+ şəkil: 1024×768, 16:9 1024×576, portret 576×768, q≈87, orta 153 KB). Qalereya 660 / kart 460×343 versiyaları və diler loqosu növbəti mərhələdir. Tək mənbə `ListingPhotoStandard`, `ListingPhotoStandardTest` sabitləyir, `listing-photo-standard` agenti qoruyur; sənəd [LISTING-PHOTO-STANDARD.md](LISTING-PHOTO-STANDARD.md). Yükləmə qaydaları (640/10 000/40 MP/10 MB) dəyişməyib; köhnə şəkillər yenidən emal edilməyib | feature/server-side-photo-upload |

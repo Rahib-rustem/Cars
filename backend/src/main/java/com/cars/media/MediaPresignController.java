@@ -9,6 +9,8 @@ import com.cars.media.dto.MediaDraftResponse;
 import com.cars.media.dto.PresignRequest;
 import com.cars.media.dto.PresignResponse;
 import jakarta.servlet.http.HttpServletRequest;
+import java.io.IOException;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -69,11 +71,42 @@ public class MediaPresignController {
                 request.getTrimStartSeconds(), request.getTrimEndSeconds()));
     }
 
+    /**
+     * A listing photo sent as the raw request body (no multipart, nothing resized in the browser):
+     * the server stores, validates and normalises it in this one call and answers with the stored
+     * copy — the create-listing preview shows that, not the local file. A guest passes draftId.
+     * Body over 10 MB is refused by its Content-Length before any byte is read.
+     */
+    @PostMapping("/photos")
+    public ResponseEntity<PresignResponse> uploadPhoto(
+            @RequestParam(required = false) String draftId,
+            @AuthenticationPrincipal User user,
+            HttpServletRequest httpRequest
+    ) throws IOException {
+        if (user != null) {
+            return ResponseEntity.ok(mediaService.uploadListingPhoto(
+                    user.getId(), null, null, httpRequest.getInputStream(), httpRequest.getContentLengthLong()));
+        }
+        String draft = requireDraftUuid(draftId);
+        return ResponseEntity.ok(mediaService.uploadListingPhoto(
+                null, draft, ClientIp.from(httpRequest), httpRequest.getInputStream(), httpRequest.getContentLengthLong()));
+    }
+
     private static String requireDraftId(String draftId) {
         if (!StringUtils.hasText(draftId)) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_DRAFT_REQUIRED);
         }
         return draftId.trim();
+    }
+
+    /** The draft id becomes part of a storage key here — only a real UUID is accepted. */
+    private static String requireDraftUuid(String draftId) {
+        String draft = requireDraftId(draftId);
+        try {
+            return UUID.fromString(draft).toString();
+        } catch (IllegalArgumentException e) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_DRAFT_REQUIRED);
+        }
     }
 
     /** Fetch remote image bytes and store in our storage (never save the source URL). */

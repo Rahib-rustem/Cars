@@ -166,6 +166,26 @@ export async function uploadFileViaPresign(
   return data.publicUrl;
 }
 
+/** Upper bound for one photo request — a full 10 MB original on a slow mobile connection. */
+const PHOTO_UPLOAD_TIMEOUT_MS = 120_000;
+
+/**
+ * A listing photo goes to the server as it is — nothing is resized in the browser. The server
+ * stores, validates and normalises it in this one call (POST /media/photos) and answers with the
+ * stored copy's URL and size; that copy is what the form previews and the listing shows.
+ */
+export async function uploadListingPhoto(file: File, draftId?: string): Promise<string> {
+  const { data } = await apiClient.post<PresignedResponse>('/media/photos', file, {
+    params: draftId ? { draftId } : undefined,
+    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+    timeout: PHOTO_UPLOAD_TIMEOUT_MS,
+  });
+  if (data.width != null && data.height != null) {
+    uploadedImageDimensions.set(data.publicUrl, { width: data.width, height: data.height });
+  }
+  return data.publicUrl;
+}
+
 /** Backend downloads the remote file and stores it in our S3/local storage. */
 export async function importMediaFromUrl(
   sourceUrl: string,
@@ -203,7 +223,7 @@ export function useMediaUpload(resolveError?: (err: unknown) => string) {
           break;
         }
         setProgress(`${i + 1}/${list.length}`);
-        uploaded.push(await uploadFileViaPresign(file, 'IMAGE'));
+        uploaded.push(await uploadListingPhoto(file));
       }
       return uploaded;
     } catch (err: unknown) {

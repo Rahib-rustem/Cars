@@ -19,12 +19,12 @@ vi.mock('next/navigation', () => ({
   usePathname: () => '/',
 }));
 
-const uploadFileViaPresign = vi.fn();
+const uploadListingPhoto = vi.fn();
 vi.mock('@/shared/hooks/useMediaUpload', async () => {
   const actual = await vi.importActual<typeof import('@/shared/hooks/useMediaUpload')>('@/shared/hooks/useMediaUpload');
   return {
     ...actual,
-    uploadFileViaPresign: (...args: unknown[]) => uploadFileViaPresign(...args),
+    uploadListingPhoto: (...args: unknown[]) => uploadListingPhoto(...args),
   };
 });
 
@@ -33,7 +33,6 @@ vi.mock('@cars/shared/media', async () => {
   const actual = await vi.importActual<typeof import('@cars/shared/media')>('@cars/shared/media');
   return {
     ...actual,
-    resizeImageIfNeeded: async (f: File) => f,
     validateListingImageFile: (f: File) => validateListingImageFile(f),
   };
 });
@@ -73,7 +72,7 @@ const photo = (content = `p-${n++}`) => new File([content], `${content}.jpg`, { 
 const tiles = () => Array.from(document.querySelectorAll('img')).map((i) => i.getAttribute('src'));
 
 beforeEach(() => {
-  uploadFileViaPresign.mockReset();
+  uploadListingPhoto.mockReset();
   validateListingImageFile.mockReset();
   validateListingImageFile.mockResolvedValue({ ok: true });
   let blob = 0;
@@ -91,22 +90,23 @@ describe('Step3Media — photo step states', () => {
     expect(tiles()).toEqual([]);
   });
 
-  it('in flight: the picked photo shows at once with "Yüklənir…", then turns into the stored URL', async () => {
+  it('in flight: the tile shows only "Yüklənir…" (no local image), then the server\'s stored copy', async () => {
     let finish!: (url: string) => void;
-    uploadFileViaPresign.mockImplementation(() => new Promise<string>((r) => { finish = r; }));
+    uploadListingPhoto.mockImplementation(() => new Promise<string>((r) => { finish = r; }));
     const { form } = renderStep3();
     await userEvent.upload(imageInput(), photo());
     expect(await screen.findByText(az['listing.media.uploading'])).toBeInTheDocument();
-    expect(tiles()[0]).toMatch(/^blob:/);
+    expect(tiles()).toEqual([]); // the preview is never the local file
     finish('http://s/1/photos/a.jpg');
     await waitFor(() => expect(form().imageUrls).toEqual(['http://s/1/photos/a.jpg']));
     await waitFor(() => expect(screen.queryByText(az['listing.media.uploading'])).toBeNull(), { timeout: 2000 });
     expect(screen.getByText('Mütləq bucaqlar: 1/3')).toBeInTheDocument();
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:t-0');
+    expect(tiles()).toEqual(['http://s/1/photos/a.jpg']);
   });
 
   it('three photos: checklist 3/3, warning gone, first is the primary', async () => {
-    uploadFileViaPresign.mockImplementation(async (f: File) => `http://s/1/photos/${f.name}`);
+    uploadListingPhoto.mockImplementation(async (f: File) => `http://s/1/photos/${f.name}`);
     const { form } = renderStep3();
     await userEvent.upload(imageInput(), [photo('a'), photo('b'), photo('c')]);
     await waitFor(() => expect(form().imageUrls).toEqual(['http://s/1/photos/a.jpg', 'http://s/1/photos/b.jpg', 'http://s/1/photos/c.jpg']), { timeout: 4000 });
@@ -121,18 +121,18 @@ describe('Step3Media — photo step states', () => {
     await userEvent.upload(imageInput(), photo());
     expect(await screen.findByText(az['listing.media.imageDimensions'])).toBeInTheDocument();
     expect(form().imageUrls).toEqual([]);
-    expect(uploadFileViaPresign).not.toHaveBeenCalled();
+    expect(uploadListingPhoto).not.toHaveBeenCalled();
   });
 
   it('the same photo twice: the second is refused as a duplicate before upload', async () => {
-    uploadFileViaPresign.mockImplementation(async (f: File) => `http://s/1/photos/${f.name}-${Math.random()}`);
+    uploadListingPhoto.mockImplementation(async (f: File) => `http://s/1/photos/${f.name}-${Math.random()}`);
     const { form } = renderStep3();
     await userEvent.upload(imageInput(), photo('same'));
     await waitFor(() => expect(form().imageUrls).toHaveLength(1));
     await userEvent.upload(imageInput(), photo('same'));
     expect(await screen.findByText(az['listing.media.imageDuplicate'])).toBeInTheDocument();
     expect(form().imageUrls).toHaveLength(1);
-    expect(uploadFileViaPresign).toHaveBeenCalledTimes(1);
+    expect(uploadListingPhoto).toHaveBeenCalledTimes(1);
   });
 
   it('more than 25 in total: refused up front, nothing added', async () => {
@@ -140,11 +140,11 @@ describe('Step3Media — photo step states', () => {
     renderStep3({ initial: { imageUrls: existing } });
     await userEvent.upload(imageInput(), [photo(), photo()]);
     expect(await screen.findByText(az['listing.media.maxPhotos'])).toBeInTheDocument();
-    expect(uploadFileViaPresign).not.toHaveBeenCalled();
+    expect(uploadListingPhoto).not.toHaveBeenCalled();
   });
 
   it('server refuses (e.g. 400 media.image_blurry): the server reason is shown, the tile goes', async () => {
-    uploadFileViaPresign.mockRejectedValue({ isAxiosError: true, response: { status: 400, data: { status: 400, code: 'media.image_blurry' } } });
+    uploadListingPhoto.mockRejectedValue({ isAxiosError: true, response: { status: 400, data: { status: 400, code: 'media.image_blurry' } } });
     const { form } = renderStep3();
     await userEvent.upload(imageInput(), photo());
     expect(await screen.findByText(az['error.media.image_blurry' as keyof typeof az] as string)).toBeInTheDocument();
@@ -152,7 +152,7 @@ describe('Step3Media — photo step states', () => {
   });
 
   it('one failure in a batch does not stop the rest', async () => {
-    uploadFileViaPresign
+    uploadListingPhoto
       .mockResolvedValueOnce('http://s/1/photos/ok1.jpg')
       .mockRejectedValueOnce(new Error('boom'))
       .mockResolvedValueOnce('http://s/1/photos/ok3.jpg');
@@ -173,10 +173,10 @@ describe('Step3Media — photo step states', () => {
   });
 
   it.each([undefined, 'd2222222-2222-2222-2222-222222222222'])('auth state %s: identical calls, only the draftId differs', async (draftId) => {
-    uploadFileViaPresign.mockResolvedValue('http://s/x.jpg');
+    uploadListingPhoto.mockResolvedValue('http://s/x.jpg');
     const { ensureDraftId } = renderStep3({ draftId });
     await userEvent.upload(imageInput(), photo());
-    await waitFor(() => expect(uploadFileViaPresign).toHaveBeenCalledWith(expect.any(File), 'IMAGE', undefined, draftId));
+    await waitFor(() => expect(uploadListingPhoto).toHaveBeenCalledWith(expect.any(File), draftId));
     expect(ensureDraftId).toHaveBeenCalledTimes(1);
   });
 
