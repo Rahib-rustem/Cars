@@ -108,13 +108,17 @@ function PhotoTileFace({
         overlay && 'scale-[1.04] shadow-2xl ring-2 ring-primary-500/50',
       )}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={url}
-        alt=""
-        draggable={false}
-        className="pointer-events-none h-full w-full select-none object-cover"
-      />
+      {/* Nothing local is shown while the photo uploads — the tile shows the server's stored copy
+          once it answers, so the preview is exactly what the listing will show. */}
+      {!isUploading && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={url}
+          alt=""
+          draggable={false}
+          className="pointer-events-none h-full w-full select-none object-cover"
+        />
+      )}
       {isPrimary && (
         <span className="pointer-events-none absolute left-1.5 top-1.5 z-[1] rounded bg-primary-600 px-1.5 py-0.5 text-[9px] font-bold text-white">
           {labels.primaryBadge}

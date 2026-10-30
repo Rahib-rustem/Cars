@@ -9,10 +9,16 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
 
 final class ApiListingMediaUploader implements ListingMediaUploader {
-  const ApiListingMediaUploader(this._api, this._uploadDio);
+  const ApiListingMediaUploader(this._api, this._uploadDio, this._apiDio);
 
   final MobileMediaApi _api;
   final Dio _uploadDio;
+
+  /// The signed-in API client — a photo goes to the backend itself, not to storage.
+  final Dio _apiDio;
+
+  /// A full 10 MB original over a slow mobile connection.
+  static const _photoSendTimeout = Duration(minutes: 2);
 
   @override
   Future<UploadedListingMedia> upload(
@@ -20,6 +26,9 @@ final class ApiListingMediaUploader implements ListingMediaUploader {
     required void Function(double progress) onProgress,
     required ListingUploadCancellation cancellation,
   }) async {
+    if (asset.type == ListingMediaType.image) {
+      return _uploadPhoto(asset, onProgress: onProgress, cancellation: cancellation);
+    }
     final presigned = (await _api.presign(
       presignRequest: PresignRequest(
         filename: asset.filename,
@@ -75,6 +84,43 @@ final class ApiListingMediaUploader implements ListingMediaUploader {
       }
       rethrow;
     }
+  }
+
+  /// The photo as it is, in one request (same as web POST /api/media/photos): the server
+  /// stores, validates and normalises it and answers with the stored copy — nothing is resized
+  /// on the phone. Over 10 MB is refused by the server from its Content-Length alone.
+  Future<UploadedListingMedia> _uploadPhoto(
+    ListingMediaAsset asset, {
+    required void Function(double progress) onProgress,
+    required ListingUploadCancellation cancellation,
+  }) async {
+    final cancelToken = CancelToken();
+    cancellation.attach(() => cancelToken.cancel('user_cancelled'));
+    final response = await _apiDio.post<Map<String, dynamic>>(
+      '/api/mobile/v1/media/photos',
+      data: File(asset.path).openRead(),
+      options: Options(
+        headers: {
+          Headers.contentTypeHeader: asset.contentType,
+          Headers.contentLengthHeader: asset.sizeBytes,
+        },
+        sendTimeout: _photoSendTimeout,
+      ),
+      cancelToken: cancelToken,
+      onSendProgress: (sent, total) {
+        if (total > 0) onProgress(sent / total);
+      },
+    );
+    final body = response.data;
+    final publicUrl = body?['publicUrl'] as String?;
+    if (publicUrl == null) {
+      throw const FormatException('Incomplete photo upload response');
+    }
+    return UploadedListingMedia(
+      publicUrl: publicUrl,
+      width: (body?['width'] as num?)?.toInt(),
+      height: (body?['height'] as num?)?.toInt(),
+    );
   }
 
   @override

@@ -11,9 +11,10 @@ import 'package:avtoline_mobile/src/features/listings/data/api_listing_media_upl
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
 
-/// The app's presign → PUT → confirm through a real Dio and the generated MobileMediaApi, with a
-/// fake HTTP backend (docs/flows/media/CASES.md MEDIA-MOB-0xx): exact request bodies, the stable
-/// uploadKey, PUT headers, discard on every failure, cancellation.
+/// The app's uploads through a real Dio and the generated MobileMediaApi, with a fake HTTP backend
+/// (docs/flows/media/CASES.md MEDIA-MOB-0xx). A photo: one POST of the raw file to /photos. A
+/// video: presign → PUT → confirm — exact request bodies, the stable uploadKey, PUT headers,
+/// discard on every failure, cancellation.
 void main() {
   late Directory dir;
   late File photo;
@@ -42,18 +43,88 @@ void main() {
       ..httpClientAdapter = backend;
     final upload = Dio()..httpClientAdapter = backend;
     return (
-      uploader: ApiListingMediaUploader(MobileMediaApi(api), upload),
+      uploader: ApiListingMediaUploader(MobileMediaApi(api), upload, api),
       backend: backend,
     );
   }
 
   test(
-    'photo: presign body, PUT bytes + headers, confirm body, dimensions returned',
+    'photo: one POST of the raw file to /photos, its headers, the stored copy returned',
     () async {
       final s = stack();
       final progress = <double>[];
       final result = await s.uploader.upload(
         asset(),
+        onProgress: progress.add,
+        cancellation: ListingUploadCancellation(),
+      );
+
+      expect(s.backend.calls, ['POST /api/mobile/v1/media/photos']);
+      expect(s.backend.photoHeaders[Headers.contentTypeHeader], 'image/jpeg');
+      expect(s.backend.photoHeaders[Headers.contentLengthHeader], '2048');
+      expect(s.backend.photoBytes, 2048);
+      expect(result.publicUrl, 'https://cdn.test/uploads/7/photos/key.jpg');
+      expect(result.width, 1024);
+      expect(result.height, 576);
+      expect(progress, isNotEmpty);
+    },
+  );
+
+  test(
+    'photo refused (400 media.image_blurry): the error reaches the caller, nothing to discard',
+    () async {
+      final s = stack();
+      s.backend.photoStatus = 400;
+      s.backend.photoBody = {'status': 400, 'code': 'media.image_blurry'};
+      await expectLater(
+        s.uploader.upload(
+          asset(),
+          onProgress: (_) {},
+          cancellation: ListingUploadCancellation(),
+        ),
+        throwsA(
+          isA<DioException>().having(
+            (e) => (e.response?.data as Map)['code'],
+            'code',
+            'media.image_blurry',
+          ),
+        ),
+      );
+      expect(s.backend.calls, ['POST /api/mobile/v1/media/photos']);
+    },
+  );
+
+  test('an incomplete photo answer is a FormatException', () async {
+    final s = stack();
+    s.backend.photoBody = {'width': 1024};
+    await expectLater(
+      s.uploader.upload(
+        asset(),
+        onProgress: (_) {},
+        cancellation: ListingUploadCancellation(),
+      ),
+      throwsA(isA<FormatException>()),
+    );
+  });
+
+  test('photo cancelled before sending: the request is cancelled', () async {
+    final s = stack();
+    final cancellation = ListingUploadCancellation()..cancel();
+    await expectLater(
+      s.uploader.upload(asset(), onProgress: (_) {}, cancellation: cancellation),
+      throwsA(
+        isA<DioException>().having((e) => e.type, 'type', DioExceptionType.cancel),
+      ),
+    );
+  });
+
+  test(
+    'video: presign body, PUT bytes + headers, confirm body',
+    () async {
+      final s = stack();
+      final progress = <double>[];
+      await s.uploader.upload(
+        asset(type: ListingMediaType.video),
         onProgress: progress.add,
         cancellation: ListingUploadCancellation(),
       );
@@ -64,22 +135,15 @@ void main() {
         'POST /api/mobile/v1/media/confirm',
       ]);
       expect(s.backend.bodies['presign'], {
-        'filename': 'car.jpg',
-        'contentType': 'image/jpeg',
-        'mediaType': 'IMAGE',
+        'filename': 'car.mp4',
+        'contentType': 'video/mp4',
+        'mediaType': 'VIDEO',
         'fileSize': 2048,
         'uploadKey': listingUploadKey('owner:7:car.jpg:2048'),
       });
-      expect(s.backend.putHeaders[Headers.contentTypeHeader], 'image/jpeg');
+      expect(s.backend.putHeaders[Headers.contentTypeHeader], 'video/mp4');
       expect(s.backend.putHeaders[Headers.contentLengthHeader], '2048');
       expect(s.backend.putBytes, 2048);
-      expect(s.backend.bodies['confirm'], {
-        'publicUrl': 'https://cdn.test/uploads/7/photos/key.jpg',
-        'mediaType': 'IMAGE',
-      });
-      expect(result.publicUrl, 'https://cdn.test/uploads/7/photos/key.jpg');
-      expect(result.width, 1024);
-      expect(result.height, 768);
       expect(progress, isNotEmpty);
     },
   );
@@ -105,7 +169,7 @@ void main() {
     final s = stack();
     for (var i = 0; i < 2; i++) {
       await s.uploader.upload(
-        asset(),
+        asset(type: ListingMediaType.video),
         onProgress: (_) {},
         cancellation: ListingUploadCancellation(),
       );
@@ -114,14 +178,14 @@ void main() {
   });
 
   test(
-    'confirm refused (400 media.image_blurry): the error reaches the caller and the upload is discarded',
+    'video confirm refused (400 media.image_blurry): the error reaches the caller and the upload is discarded',
     () async {
       final s = stack();
       s.backend.confirmStatus = 400;
       s.backend.confirmBody = {'status': 400, 'code': 'media.image_blurry'};
       await expectLater(
         s.uploader.upload(
-          asset(),
+          asset(type: ListingMediaType.video),
           onProgress: (_) {},
           cancellation: ListingUploadCancellation(),
         ),
@@ -147,7 +211,7 @@ void main() {
       s.backend.putStatus = 403;
       await expectLater(
         s.uploader.upload(
-          asset(),
+          asset(type: ListingMediaType.video),
           onProgress: (_) {},
           cancellation: ListingUploadCancellation(),
         ),
@@ -168,7 +232,7 @@ void main() {
     s.backend.discardStatus = 500;
     await expectLater(
       s.uploader.upload(
-        asset(),
+        asset(type: ListingMediaType.video),
         onProgress: (_) {},
         cancellation: ListingUploadCancellation(),
       ),
@@ -189,7 +253,7 @@ void main() {
       s.backend.presignBody = {'publicUrl': 'https://cdn.test/x.jpg'};
       await expectLater(
         s.uploader.upload(
-          asset(),
+          asset(type: ListingMediaType.video),
           onProgress: (_) {},
           cancellation: ListingUploadCancellation(),
         ),
@@ -206,7 +270,7 @@ void main() {
       final cancellation = ListingUploadCancellation()..cancel();
       await expectLater(
         s.uploader.upload(
-          asset(),
+          asset(type: ListingMediaType.video),
           onProgress: (_) {},
           cancellation: cancellation,
         ),
@@ -237,6 +301,10 @@ final class _FakeBackend implements HttpClientAdapter {
   int discardStatus = 204;
   Map<String, Object?>? confirmBody;
   Map<String, Object?>? presignBody;
+  final photoHeaders = <String, String>{};
+  int photoBytes = 0;
+  int photoStatus = 200;
+  Map<String, Object?>? photoBody;
 
   @override
   Future<ResponseBody> fetch(
@@ -255,6 +323,24 @@ final class _FakeBackend implements HttpClientAdapter {
       return ResponseBody.fromString('', putStatus);
     }
     calls.add('${options.method} ${options.path}');
+    if (options.path.endsWith('/photos')) {
+      options.headers.forEach((k, v) => photoHeaders[k.toLowerCase()] = '$v');
+      if (requestStream != null) {
+        await for (final chunk in requestStream) {
+          photoBytes += chunk.length;
+        }
+      }
+      return _json(
+        photoStatus,
+        photoBody ??
+            {
+              'uploadUrl': 'https://cdn.test/uploads/7/photos/key.jpg',
+              'publicUrl': 'https://cdn.test/uploads/7/photos/key.jpg',
+              'width': 1024,
+              'height': 576,
+            },
+      );
+    }
     final data = options.data is String
         ? jsonDecode(options.data as String)
         : options.data;

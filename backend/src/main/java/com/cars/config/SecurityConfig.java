@@ -190,7 +190,7 @@ public class SecurityConfig {
                 // before the publish-time OTP step — MediaService itself enforces the real
                 // scoping (userId- or draftId-prefixed storage keys, IP rate limiting on draft
                 // minting) rather than a role check here. See MediaPresignController.
-                auth.requestMatchers("/api/media/draft", "/api/media/presign", "/api/media/confirm").permitAll();
+                auth.requestMatchers("/api/media/draft", "/api/media/presign", "/api/media/confirm", "/api/media/photos").permitAll();
                 auth.requestMatchers(HttpMethod.PUT, "/api/media/local/**").permitAll();
                 if (prod) {
                     auth.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").denyAll();

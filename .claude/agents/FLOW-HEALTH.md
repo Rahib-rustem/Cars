@@ -109,6 +109,7 @@ Status: Open — high user impact
 Flow: web photo pick
 Detail: `resizeImageIfNeeded` shrinks every photo to a 1024 px long edge **before** `validateListingImageFile` checks the 640 px short edge: 1920×1080 → 1024×576 → "too small or too big". Any aspect wider than 1.6:1 fails. The rules themselves are fine; the order is the bug. The same path makes the 45 MP error say "too small".
 Evidence: real browser (1920×1080 and 4000×2250 refused), `media-guest-security.spec.ts#MEDIA-WEB-030` (`test.fail`).
+Root cause removed (2026-10-30, branch feature/server-side-photo-upload; stored standard 1024×768 box, JPEG 87 — docs/flows/media/LISTING-PHOTO-STANDARD.md): the photo was shaped in two places (browser resize, then the server's normalisation), and the mobile picker also capped photos at 1024 px — the same 16:9 → 1024×576 refusal on the app. Now web and mobile send the raw photo in one `POST …/media/photos`; only the server validates and normalises it, and the preview is the server's stored copy. `resizeImage.ts` deleted. Tests written (`MediaHttpIntegrationTest#photos_*`, `useMediaUpload.test.ts`, mobile `api_listing_media_upload_flow_test.dart`) — all passing 2026-10-31 (backend media 217, web 146+38+6, mobile listings 218, real-browser media e2e 23).
 
 ### Weakness — guest pasting a logo link on /avtosalonlar/qosul is thrown to /login (MEDIA-WEB-020)
 Domain: media-agent

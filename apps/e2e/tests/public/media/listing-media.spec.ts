@@ -82,19 +82,18 @@ test.describe('listing photos', () => {
     });
   }
 
-  test('a 12 MB photo is re-encoded in the browser, accepted and stored under the 10 MB limit', async ({ page }) => {
-    // Step3Media runs resizeImageIfNeeded before validating: a big phone photo is not refused, it
-    // is re-encoded. The 10 MB rule itself is enforced by the server — see media-api-trust-boundary.
+  test('a 12 MB photo is refused at once — nothing is resized in the browser, nothing is sent', async ({ page }) => {
+    // The photo goes to the server as it is (POST /media/photos); over the 10 MB rule it is refused
+    // before a byte is sent. The server refuses it too, by its Content-Length — media-api-trust-boundary.
     await openCreateForm(page);
     const big = fixture('photo-too-big-bytes.jpg');
     expect(big.bytes).toBeGreaterThan(10 * 1024 * 1024);
-    await uploadPhotos(page, [big]);
-    const [url] = await tileUrls(page);
-    const stored = await page.request.get(url);
-    expect(stored.ok()).toBeTruthy();
-    expect((await stored.body()).length).toBeLessThanOrEqual(10 * 1024 * 1024);
-    const { w, h } = await servedImageSize(page, url);
-    expect(Math.min(w, h)).toBeGreaterThanOrEqual(640);
+    const sent: string[] = [];
+    page.on('request', (r) => { if (r.url().includes('/media/photos')) sent.push(r.url()); });
+    await photoInput(page).setInputFiles(big.path);
+    await expect(page.getByText(MEDIA_ERROR_TEXT.imageSize)).toBeVisible({ timeout: 30_000 });
+    await expect(photoTiles(page)).toHaveCount(0);
+    expect(sent).toEqual([]);
   });
 
   test('a text file named .jpg and a PDF are rejected by content, not by name', async ({ page }) => {

@@ -10,7 +10,9 @@ import com.cars.media.dto.PresignResponse;
 import com.cars.user.User;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import java.io.IOException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -43,6 +45,17 @@ public class MobileMediaController {
     ) {
         return ResponseEntity.ok(mediaService.confirmUpload(
                 requireUser(user).getId(), request.getPublicUrl(), request.getMediaType()));
+    }
+
+    /** A listing photo as the raw request body — stored, validated and normalised in one call
+     * (same as web POST /api/media/photos). Over 10 MB is refused by its Content-Length. */
+    @PostMapping("/photos")
+    public ResponseEntity<PresignResponse> uploadPhoto(
+            @AuthenticationPrincipal User user,
+            HttpServletRequest httpRequest
+    ) throws IOException {
+        return ResponseEntity.ok(mediaService.uploadListingPhoto(
+                requireUser(user).getId(), null, null, httpRequest.getInputStream(), httpRequest.getContentLengthLong()));
     }
 
     @PostMapping("/discard")

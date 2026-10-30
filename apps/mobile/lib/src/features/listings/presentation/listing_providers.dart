@@ -105,6 +105,7 @@ final listingMediaCoordinatorProvider = ChangeNotifierProvider.autoDispose
           ApiListingMediaUploader(
             MobileMediaApi(ref.watch(dioProvider)),
             ref.watch(listingUploadDioProvider),
+            ref.watch(dioProvider),
           ),
         ),
         picker: ImagePickerListingMediaPicker(ImagePicker()),

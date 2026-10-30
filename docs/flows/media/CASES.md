@@ -17,7 +17,7 @@
 `QP` = `media/MediaImageQualityProbeTest.java` · `MB` = `media/MediaMagicBytesTest.java` · `EXIF` = `media/ExifOrientationTest.java` ·
 `CIVT` = `media/CoverImageValidatorTest.java` · `CUH` = `media/CoverUploadHttpTest.java` · `CDN` = `media/MediaServiceCdnUrlTest.java` ·
 `MMCT` = `media/MobileMediaControllerTest.java` · `SEC` = `config/SecurityConfigIntegrationTest.java` · `CSM` = `car/CarServiceMediaTest.java` ·
-`LMP` = `ai/ListingModerationPipelineTest.java`.
+`LMP` = `ai/ListingModerationPipelineTest.java` · `PSTD` = `media/ListingPhotoStandardTest.java`.
 Web: `UMUT` = `apps/public/src/shared/hooks/useMediaUpload.test.ts` · `S3S` = `apps/public/src/modules/dashboard/components/create-listing/Step3Media.states.test.tsx` ·
 `S3T` = `…/create-listing/Step3Media.test.tsx` · `VTM` = `…/create-listing/VideoTrimModal.test.tsx` · `MI18N` = `…/create-listing/mediaI18n.test.ts` ·
 `LMR` = `packages/shared/src/media/listingMediaRules.test.ts` · `VMFT` = `packages/shared/src/media/validateMediaFile.test.ts` ·
@@ -44,6 +44,24 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-DRAFT-005 | Web: ilk seçimdə bir dəfə `ensureCsrf` + draft; paralel seçimlər bir draft paylaşır; xətada yenidən cəhd mümkündür | paralellik | WEB | komponent | `S3T#handleUploadImages clears every blob tile from this batch and surfaces an error` (xəta), `E2EG#… all as a guest` (bir draft) | ⚠️ paralel dedupe yalnız e2e-də (bir draft), unit yoxdur |
 | MEDIA-DRAFT-006 | Real brauzer: qonaq yükləməsi — bir draft, hər presign/confirm eyni draftId, `X-XSRF-TOKEN`, `Authorization` yox, PUT `draft-{id}/photos/` | uyğunluq | E2E | e2e | `E2EG#1280px: …`, `E2EG#390px: …` | ✅ |
 | MEDIA-DRAFT-007 | Qonaq IP-si ofisdə/NAT-da paylaşılır — 60/saat bir neçə real istifadəçiyə yetirmi | limit | BE | — | — (prod trafiki yoxdur; stenddə bütün testlər bir IP-dən limitə çatdı) | ❌ |
+
+## Foto — `/api/media/photos` (xam fayl, tək sorğu; 2026-10-30)
+
+| ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
+|---|---|---|---|---|---|---|
+| MEDIA-PHOTO-001 | Daxil olmuş: xam 1920×1080 → `{userId}/photos/…`, saxlanan nüsxə 1024×576 JPEG (standart), cavabda eyni ölçü, `media_uploads` CONFIRMED | müsbət | BE | inteqrasiya | `HTTP#photos_signedIn_rawSixteenByNine_isStoredAsTheDisplayCopy_andAnswersItsSize` | ✅ |
+| MEDIA-PHOTO-002 | `/photos` ilə yüklənən 3 şəkil elana qoşulur | müsbət | BE | inteqrasiya | `HTTP#photos_signedIn_threeUploads_attachToAListing` | ✅ |
+| MEDIA-PHOTO-003 | Qonaq: açar `draft-{draftId}/photos/…`; draftId yox və ya UUID deyil (`../../1/photos`) → `media.draft_required` | təhlükəsizlik | BE | inteqrasiya | `HTTP#photos_guest_draftScopedKey_withoutOrWithABadDraftId400` | ✅ |
+| MEDIA-PHOTO-004 | CSRF-siz → 403, heç nə saxlanmır | təhlükəsizlik | BE | inteqrasiya | `HTTP#photos_withoutCsrf_isForbidden` | ✅ |
+| MEDIA-PHOTO-005 | 10 MB + 1 bayt → `media.image_too_large`, heç nə saxlanmır | mənfi | BE | inteqrasiya | `HTTP#photos_overTenMegabytes_isRefused_andNothingIsStored` | ✅ |
+| MEDIA-PHOTO-006 | Şəkil olmayan gövdə → `media.unsupported_type`; 600×400 → `media.image_dimensions`; fayl da, qeyd də qalmır | mənfi | BE | inteqrasiya | `HTTP#photos_notAPhoto_orTooSmall_isRefused_andNothingIsKept` | ✅ |
+| MEDIA-PHOTO-007 | Mobil `/api/mobile/v1/media/photos`: Bearer ilə 200 (1024×576), anonim 401 | təhlükəsizlik | BE | inteqrasiya | `HTTP#photos_mobile_bearerOnly_anonymous401` | ✅ |
+| MEDIA-PHOTO-008 | Web: bir `POST /media/photos`, gövdə = fayl, presign/PUT/confirm yox; qonaqda `draftId` query; tipsiz fayl `application/octet-stream`; rədd çağırana olduğu kimi; ölçülər keşə | müsbət | WEB | unit | `UMUT#uploadListingPhoto …` (4 test) | ✅ |
+| MEDIA-PHOTO-009 | Mobil: şəkil bir `POST …/photos` (başlıqlar, bayt sayı, irəliləyiş), rədd çağırana, natamam cavab FormatException, ləğv | müsbət | MOB | inteqrasiya (real Dio) | `AMF#photo: one POST of the raw file …`, `AMF#photo refused …`, `AMF#an incomplete photo answer …`, `AMF#photo cancelled before sending …` | ✅ |
+| MEDIA-PHOTO-010 | Yükləmə bitənə qədər plitədə lokal şəkil yoxdur (yalnız "Yüklənir…"), sonra serverin nüsxəsi | uyğunluq | WEB | e2e | `E2EG#…network proof and screen states` (yükləmə zamanı `blob:` şəkil yoxdur; 4 foto = 4 `POST /photos`, presign/PUT/confirm yox; plitələr 1024×768 server nüsxəsi) | ✅ |
+| MEDIA-PHOTO-011 | Standart sabitlənib: 1024 / 768 / 0.87 — dəyişiklik testi sındırır | uyğunluq | BE | unit | `PSTD#theStandardValues_areExactlyTheMeasuredReference` | ✅ |
+| MEDIA-PHOTO-012 | Sığdırma cədvəli: 4:3→1024×768, portret→576×768, 16:9→1024×576, 9:16→432×768, 4:1→1024×256, 640×480 dəyişmir (böyütmə yox) | kənar | BE | unit | `PSTD#fit_keepsTheAspect_insideTheBox_neverEnlarges` (8 hal), `PSTD#resize_returnsTheSameImage_whenItAlreadyFits` | ✅ |
+| MEDIA-PHOTO-013 | JPEG: baseline, EXIF yoxdur, keyfiyyət 87 (kvantlama cədvəlindən); eyni giriş → eyni baytlar | uyğunluq | BE | unit | `PSTD#writeJpeg_isBaseline_quality87_noExif`, `PSTD#writeJpeg_sameInput_sameBytes` | ✅ |
 
 ## Presign
 
@@ -77,7 +95,7 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
-| MEDIA-CONFIRM-001 | Düzgün foto → 200, 1600×1200 → 1024×768, saxlanan fayl ≤ 250 KB JPEG; `mediaType` böyük-kiçik hərfə həssas deyil | müsbət | BE | inteqrasiya + e2e | `HTTP#confirm_signedIn_normalisesToDisplayJpeg_andReturnsItsSize`, `E2ET#a valid photo goes presign → PUT → confirm …` | 🧪 |
+| MEDIA-CONFIRM-001 | Düzgün foto → 200, 1600×1200 → 1024×768 JPEG 87 (standart, 2026-10-30-dan; əvvəl keyfiyyət 0.76→0.60, ≤ 250 KB); `mediaType` böyük-kiçik hərfə həssas deyil | müsbət | BE | inteqrasiya + e2e | `HTTP#confirm_signedIn_normalisesToDisplayJpeg_andReturnsItsSize`, `E2ET#a valid photo goes presign → PUT → confirm …` | 🧪 |
 | MEDIA-CONFIRM-002 | Kənar host → 400 `url_invalid` | təhlükəsizlik | BE | inteqrasiya | `HTTP#confirm_errors_foreignHost_traversal_otherUser_notUploaded_noCsrf`, `VAL#confirm_foreignHostUrl_rejected` | ✅ |
 | MEDIA-CONFIRM-003 | `..` → 400 `path_invalid` | təhlükəsizlik | BE | inteqrasiya | `HTTP#confirm_errors_…`, `VAL#confirm_pathTraversal_rejected` | ✅ |
 | MEDIA-CONFIRM-004 | Başqa istifadəçinin qovluğu → 403 `not_authorized` | başqasının resursu | BE | inteqrasiya | `HTTP#confirm_errors_…`, `VAL#confirm_anotherUsersFolder_forbidden` | 🧪 |
@@ -198,7 +216,7 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-RULE-010 | Hər xəta öz `listing.media.*` mətninə | i18n | WEB | unit | `LMR#every image/video error maps to …` | ✅ |
 | MEDIA-RULE-011 | Örtük (klient və server): ≥ 1010×323, ≤ 10 000, ≤ 40 MP, 10 MB, saxta/kəsilmiş fayl | mənfi | WEB + BE | unit + inteqrasiya | `VCF#*`, `CIVT#*`, `CUH#putAndConfirmEnforceBackendRulesWithoutFrontend`, `VAL#confirm_coverPhoto_*` | ✅ |
 | MEDIA-RULE-012 | Logo qısa kənar ≥ 120, keyfiyyət yoxlaması yox; LOGO/COVER presign qəbul | müsbət | BE | inteqrasiya | `VAL#presign_logoAndCoverMediaTypes_accepted` | ⚠️ logo confirm ölçü həddinin öz testi yoxdur |
-| MEDIA-RULE-013 | Real brauzer: JPG/PNG/WebP/640 qəbul; 600×450 və 45 MP rədd; 12 MB brauzerdə kiçildilib qəbul; .jpg adlı mətn və PDF rədd; dublikat rədd | müsbət | E2E | e2e | `E2EL#JPG, PNG, WebP and an exactly-640px photo …`, `E2EL#rejects ${name} …`, `E2EL#a 12 MB photo is re-encoded …`, `E2EL#a text file named .jpg and a PDF …`, `E2EL#the same photo twice …` | ✅ |
+| MEDIA-RULE-013 | Real brauzer: JPG/PNG/WebP/640 qəbul; 600×450 və 45 MP rədd; 12 MB dərhal rədd (heç nə göndərilmir, 2026-10-30-dan); .jpg adlı mətn və PDF rədd; dublikat rədd | müsbət | E2E | e2e | `E2EL#JPG, PNG, WebP and an exactly-640px photo …`, `E2EL#rejects ${name} …`, `E2EL#a 12 MB photo is refused at once …`, `E2EL#a text file named .jpg and a PDF …`, `E2EL#the same photo twice …` | ✅ |
 
 ## Web — yükləmə klienti (`useMediaUpload`)
 
@@ -234,8 +252,8 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-WEB-026 | a11y: plitə düymələrinin adı var | a11y | WEB | komponent | `S3S#a11y: every tile action has an accessible name` | ✅ |
 | MEDIA-WEB-027 | a11y: klaviatura ilə sıra dəyişmə (dnd-kit `KeyboardSensor` yoxdur) | a11y | WEB | komponent | — (funksiya yoxdur; FLOW §9) | ❌ |
 | MEDIA-WEB-028 | Yüklənmə zamanı ikinci seçim / təkrar klik | təkrar klik | WEB | komponent | — | ❌ |
-| MEDIA-WEB-030 | Adi 16:9 telefon şəkli (1920×1080, 4000×2250, portret, panorama) qəbul olunur: kiçiltmə qısa kənarı 640-da saxlayır | mənfi | WEB + E2E | unit + e2e | `packages/shared/src/media/resizeImage.test.ts` (16:9, 4000×2250, portret, 4:1, 4:3, 640-dan kiçik, seçimsiz), `E2EG#MEDIA-WEB-030: …` — düzəldildi (fix/photo-16x9) | 🧪 |
-| MEDIA-WEB-031 | 40 MP-dan böyük orijinal (9000×5000) kiçiltmədən əvvəl rədd edilir (serverlə eyni limit), "çox kiçik və ya çox böyük" | təhlükəsizlik | WEB + E2E | unit + e2e | `resizeImage.test.ts#checkOriginalListingImagePixels`, `listing-media.spec.ts` (photo-too-many-pixels) | ✅ |
+| MEDIA-WEB-030 | Adi 16:9 telefon şəkli (1920×1080) qəbul olunur — 2026-10-30-dan orijinal serverə gedir, brauzerdə kiçiltmə yoxdur (`resizeImage.ts` silindi) | mənfi | WEB + BE + E2E | inteqrasiya + e2e | `HTTP#photos_signedIn_rawSixteenByNine_…`, `E2EG#MEDIA-WEB-030: …` | ✅ |
+| MEDIA-WEB-031 | 40 MP-dan böyük orijinal (9000×5000) kiçiltmədən əvvəl rədd edilir (serverlə eyni limit), "çox kiçik və ya çox böyük" | təhlükəsizlik | WEB + E2E | unit + e2e | `listing-media.spec.ts` (photo-too-many-pixels); server də rədd edir (`MEDIA-PHOTO-006` ilə eyni yol) | ✅ |
 | MEDIA-X-001 | Qonaq qiyməti yazandan sonra yaradılış formasında **qalmalıdır** (indi `price-assessment` 401 → refresh 401 → `/login`) — sahibi listing-agent | uyğunluq | E2E | e2e | `E2EG#MEDIA-X-001: …`; mövcud `E2EC#guest fills the whole form …` də bu səbəbdən düşür — düzəldildi (fix/price-assessment-guest: qiymət yoxlaması yalnız daxil olmuş istifadəçidə); real brauzerdə keçir | ✅ |
 
 ## Web — logo/örtük (`FileUpload`)
@@ -266,10 +284,10 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
-| MEDIA-MOB-001 | Foto: presign gövdəsi (`uploadKey`=sha256), PUT bayt+başlıqlar, confirm gövdəsi, ölçülər | müsbət | MOB | inteqrasiya (real Dio) | `AMF#photo: presign body, PUT bytes + headers, …` | 🧪 |
+| MEDIA-MOB-001 | Video: presign gövdəsi (`uploadKey`=sha256), PUT bayt+başlıqlar, confirm gövdəsi (2026-10-30-dan foto `/photos`-a gedir — MEDIA-PHOTO-009) | müsbət | MOB | inteqrasiya (real Dio) | `AMF#video: presign body, PUT bytes + headers, confirm body` | ✅ |
 | MEDIA-MOB-002 | Video: `VIDEO`, trim sahəsi heç vaxt | uyğunluq | MOB | inteqrasiya | `AMF#video: mediaType VIDEO, …` | 🧪 |
 | MEDIA-MOB-003 | Eyni fayl təkrarı → eyni `uploadKey`; açar 64 hex | kənar | MOB | unit + inteqrasiya | `AMF#a retry of the same picked file …`, `AMU#upload retry key is stable, opaque, and API-valid` | 🧪 |
-| MEDIA-MOB-004 | Confirm rədd → xəta kodu ilə çağırana; `discard` çağırılır | şəbəkə | MOB | inteqrasiya | `AMF#confirm refused (400 media.image_blurry): …` | 🧪 |
+| MEDIA-MOB-004 | Confirm rədd → xəta kodu ilə çağırana; `discard` çağırılır | şəbəkə | MOB | inteqrasiya | `AMF#video confirm refused (400 media.image_blurry): …` | 🧪 |
 | MEDIA-MOB-005 | PUT uğursuz → confirm yox, `discard`; `discard` də uğursuz olsa əsl xəta qalır | şəbəkə | MOB | inteqrasiya | `AMF#PUT fails (storage 403 / offline): …`, `AMF#discard failing too …` | ✅ |
 | MEDIA-MOB-006 | Natamam presign → FormatException, PUT yox | kənar | MOB | inteqrasiya | `AMF#an incomplete presign answer …` | ✅ |
 | MEDIA-MOB-007 | Ləğv → sorğu ləğv, confirm yox | təkrar klik | MOB | inteqrasiya | `AMF#cancelled before the PUT: …`, `LMCT#cancelled upload cannot transition to uploaded` | 🧪 |

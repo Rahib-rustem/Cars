@@ -32,11 +32,11 @@ import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.GetObjectPresignRequest;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
 
-import javax.imageio.IIOImage;
+
 import javax.imageio.ImageIO;
-import javax.imageio.ImageWriteParam;
-import javax.imageio.ImageWriter;
-import javax.imageio.stream.ImageOutputStream;
+
+
+
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
@@ -47,7 +47,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
+
 import java.net.InetAddress;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -57,7 +57,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
-import java.util.Iterator;
+
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -197,6 +197,92 @@ public class MediaService {
         String storageKey = String.format("draft-%s/%s/%s%s", draftId, v.folder(), UUID.randomUUID(), v.ext());
         uploads.registerPending(storageKey, null, draftId, v.mediaType());
         return presignFor(storageKey, v.contentType(), request.getFileSize());
+    }
+
+    /**
+     * A listing photo sent straight to the server (POST /api/media/photos): the raw file, nothing
+     * resized in the browser. Read only up to MAX_IMAGE_BYTES — a bigger body is cut off there,
+     * never buffered whole. Stored under a server-chosen key, then validated and normalised by the
+     * very same confirm path the presign flow uses, so the answer carries the stored copy's own
+     * size and the preview shows exactly what the listing will show.
+     *
+     * @param userId the signed-in owner, or null for a guest (then {@code draftId} + {@code clientIp})
+     * @param declaredBytes the request's Content-Length, -1 when unknown
+     */
+    public PresignResponse uploadListingPhoto(
+            Long userId, String draftId, String clientIp, InputStream body, long declaredBytes) {
+        if (userId != null) {
+            if (presignRateLimiter.isBlocked(userId)) {
+                throw ApiErrors.tooManyRequests(ErrorCode.MEDIA_PRESIGN_RATE_LIMIT);
+            }
+        } else if (draftRateLimiter.isBlocked(clientIp)) {
+            throw ApiErrors.tooManyRequests(ErrorCode.MEDIA_DRAFT_RATE_LIMIT);
+        }
+        if (declaredBytes > MAX_IMAGE_BYTES) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
+        }
+        byte[] bytes;
+        try {
+            bytes = readLimited(body, MAX_IMAGE_BYTES);
+        } catch (IOException e) {
+            log.warn("Reading an uploaded photo failed: {}", e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
+        }
+        if (bytes.length == 0) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+        String contentType = MediaMagicBytes.sniffImageContentType(bytes);
+        if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+        // only a photo that passed size and type counts against the quota (same rule as presign)
+        if (userId != null) {
+            presignRateLimiter.recordPresign(userId);
+        } else {
+            draftRateLimiter.recordActivity(clientIp);
+        }
+
+        String ext = extensionFromFilename(null, contentType);
+        String storageKey = userId != null
+                ? String.format("%d/photos/%s%s", userId, UUID.randomUUID(), ext)
+                : String.format("draft-%s/photos/%s%s", draftId, UUID.randomUUID(), ext);
+        uploads.registerPending(storageKey, userId, userId != null ? null : draftId, "IMAGE");
+        String objectKey = toObjectKey(storageKey);
+        try {
+            writeStoredBytes(storageKey, objectKey, bytes, contentType);
+        } catch (IOException | RuntimeException e) {
+            uploads.forget(storageKey);
+            log.warn("Storing an uploaded photo at {} failed: {}", storageKey, e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
+        }
+        String publicUrl = awsEnabled ? publicUrlForKey(objectKey) : localPublicUrl + "/" + storageKey;
+        MediaUpload upload = uploads.requireConfirmable(storageKey, userId, userId != null ? null : draftId);
+        return confirmUploadAt(upload, storageKey, publicUrl, "IMAGE", null, null);
+    }
+
+    private void writeStoredBytes(String relativeKey, String objectKey, byte[] bytes, String contentType)
+            throws IOException {
+        if (awsEnabled) {
+            if (s3Client == null) {
+                throw new IOException("S3 client is unavailable");
+            }
+            s3Client.putObject(
+                    PutObjectRequest.builder()
+                            .bucket(bucketName)
+                            .key(objectKey)
+                            .contentType(contentType)
+                            .contentLength((long) bytes.length)
+                            .build(),
+                    RequestBody.fromBytes(bytes));
+            return;
+        }
+        Path root = Paths.get(localStoragePath).normalize().toAbsolutePath();
+        Path target = root.resolve(relativeKey).normalize();
+        if (!target.startsWith(root)) {
+            throw new IOException("Key escapes the storage root");
+        }
+        Files.createDirectories(target.getParent());
+        Files.write(target, bytes);
     }
 
     private record ValidatedPresign(
@@ -400,9 +486,6 @@ public class MediaService {
     }
 
     private static final String WATERMARK_TEXT = "Avtoline.az";
-    private static final int LISTING_DISPLAY_MAX_EDGE_PX = 1024;
-    private static final int LISTING_DISPLAY_MAX_BYTES = 250 * 1024;
-    private static final float[] LISTING_JPEG_QUALITIES = {0.76f, 0.72f, 0.68f, 0.64f, 0.60f};
 
     /**
      * Stamps the platform mark onto a listing photo already sitting in storage, and returns
@@ -802,76 +885,16 @@ public class MediaService {
         return out;
     }
 
-    private static BufferedImage resizeToMaxEdge(BufferedImage src, int maxEdgePx) {
-        int longEdge = Math.max(src.getWidth(), src.getHeight());
-        if (longEdge <= maxEdgePx) {
-            return src;
-        }
-        double scale = (double) maxEdgePx / longEdge;
-        int width = Math.max(1, (int) Math.round(src.getWidth() * scale));
-        int height = Math.max(1, (int) Math.round(src.getHeight() * scale));
-        BufferedImage resized = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-        Graphics2D graphics = resized.createGraphics();
-        try {
-            graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-            graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-            graphics.drawImage(src, 0, 0, width, height, null);
-        } finally {
-            graphics.dispose();
-        }
-        return resized;
-    }
-
+    /** Sized and encoded by {@link ListingPhotoStandard} only — the watermark is drawn on the
+     * already-standard copy, so publication never changes the size. */
     private static EncodedListingImage encodeListingImage(
             BufferedImage source, boolean applyWatermark) throws IOException {
-        BufferedImage image = resizeToMaxEdge(source, LISTING_DISPLAY_MAX_EDGE_PX);
-        while (true) {
-            BufferedImage outputImage = applyWatermark ? drawTiledWatermark(image) : image;
-            byte[] smallest = null;
-            for (float quality : LISTING_JPEG_QUALITIES) {
-                ByteArrayOutputStream output = new ByteArrayOutputStream();
-                writeJpeg(outputImage, output, quality);
-                byte[] encoded = output.toByteArray();
-                smallest = encoded;
-                if (encoded.length <= LISTING_DISPLAY_MAX_BYTES) {
-                    return new EncodedListingImage(encoded, image.getWidth(), image.getHeight());
-                }
-            }
-            int longEdge = Math.max(image.getWidth(), image.getHeight());
-            if (longEdge <= ListingMediaLimits.MIN_IMAGE_EDGE_PX) {
-                return new EncodedListingImage(smallest, image.getWidth(), image.getHeight());
-            }
-            image = resizeToMaxEdge(image, Math.max(
-                    ListingMediaLimits.MIN_IMAGE_EDGE_PX,
-                    (int) Math.floor(longEdge * 0.9)));
-        }
+        BufferedImage image = ListingPhotoStandard.resize(source);
+        BufferedImage output = applyWatermark ? drawTiledWatermark(image) : image;
+        return new EncodedListingImage(ListingPhotoStandard.writeJpeg(output), image.getWidth(), image.getHeight());
     }
 
     private record EncodedListingImage(byte[] bytes, int width, int height) {}
-
-    private static void writeJpeg(BufferedImage image, OutputStream out) throws IOException {
-        writeJpeg(image, out, 0.76f);
-    }
-
-    private static void writeJpeg(BufferedImage image, OutputStream out, float quality) throws IOException {
-        Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("jpg");
-        if (!writers.hasNext()) {
-            ImageIO.write(image, "jpg", out);
-            return;
-        }
-        ImageWriter writer = writers.next();
-        try {
-            ImageWriteParam param = writer.getDefaultWriteParam();
-            param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
-            param.setCompressionQuality(quality);
-            try (ImageOutputStream ios = ImageIO.createImageOutputStream(out)) {
-                writer.setOutput(ios);
-                writer.write(null, new IIOImage(image, null, null), param);
-            }
-        } finally {
-            writer.dispose();
-        }
-    }
 
     /**
      * Download a remote image and store it in S3 / local storage.

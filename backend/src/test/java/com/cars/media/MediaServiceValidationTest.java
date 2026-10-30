@@ -428,9 +428,9 @@ class MediaServiceValidationTest {
                     localPublicUrl + "/" + relative);
 
             assertNotNull(dimensions);
-            assertTrue(dimensions.width() <= 1024);
-            assertTrue(dimensions.height() <= 1024);
-            assertTrue(Files.size(stored) <= 250 * 1024L);
+            // the listing photo standard: 2400×1600 fitted into 1024×768 (no byte cap — fixed quality)
+            assertEquals(1024, dimensions.width());
+            assertEquals(683, dimensions.height());
             assertTrue(Files.size(stored) < originalBytes);
             byte[] optimized = Files.readAllBytes(stored);
             assertEquals((byte) 0xFF, optimized[0]);

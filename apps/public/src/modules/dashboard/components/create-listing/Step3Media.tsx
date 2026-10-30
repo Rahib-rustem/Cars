@@ -10,7 +10,6 @@ import {
   checkOriginalListingImagePixels,
   listingImageErrorKey,
   listingVideoErrorKey,
-  resizeImageIfNeeded,
   validateListingImageFile,
   validateListingVideoFile,
   type ListingImageErrorKey,
@@ -19,7 +18,7 @@ import {
 import { useI18n } from '@/shared/contexts/I18nContext';
 import {
   resolveMediaUploadErrorMessage,
-  uploadFileViaPresign,
+  uploadListingPhoto,
   useMediaUpload,
 } from '@/shared/hooks/useMediaUpload';
 import { fileContentHash, hasHashCollision } from '@/shared/utils/fileHash';
@@ -189,24 +188,16 @@ export function Step3Media({
       return;
     }
 
-    for (const { file: rawFile, blob } of prepared) {
+    for (const { file, blob } of prepared) {
       const startedAt = Date.now();
-      // A source photo (e.g. saved off an external site, or a modern phone's full-res JPEG)
-      // landing above the size limit is common and otherwise perfectly fine — shrink it to fit instead
-      // of rejecting a normal, in-focus photo outright.
-      // the original's pixel count first — shrinking must never turn a refused original into an
-      // accepted upload (same 40 MP cap as the server)
-      const original = await checkOriginalListingImagePixels(rawFile);
+      // The photo goes to the server as it is — nothing is resized here; the server normalises it.
+      // These checks only answer at once, before a byte is sent (the server checks the same).
+      const original = await checkOriginalListingImagePixels(file);
       if (!original.ok) {
         removeBlobFromForm(blob);
         setError(listingImageErrorKey(original.error ?? 'dimensions'));
         continue;
       }
-      // the short edge never drops under the 640 px minimum (a 16:9 phone photo was refused — MEDIA-WEB-030)
-      const file = await resizeImageIfNeeded(rawFile, {
-        maxBytes: LISTING_MEDIA.maxImageBytes,
-        minShortEdgePx: LISTING_MEDIA.minImageEdgePx,
-      });
       const check = await validateListingImageFile(file);
       if (!check.ok) {
         removeBlobFromForm(blob);
@@ -229,7 +220,7 @@ export function Step3Media({
       imageHashesRef.current.set(blob, hash);
 
       try {
-        const remote = await uploadFileViaPresign(file, 'IMAGE', undefined, draftId);
+        const remote = await uploadListingPhoto(file, draftId);
         const replaced = imageUrlsRef.current.map((u) => (u === blob ? remote : u));
         imageUrlsRef.current = replaced;
         imageHashesRef.current.delete(blob);
