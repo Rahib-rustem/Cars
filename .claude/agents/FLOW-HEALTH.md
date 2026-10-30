@@ -103,7 +103,7 @@ Flow: guest create listing
 Detail: `usePriceAssessment` now runs on the create form; `POST /api/cars/price-assessment` is not public → 401 → silent refresh 401 → `onUnauthorized` → `/login`, form lost. Seen in a real browser right after a guest's first photo; the existing `create-listing-edge-cases.spec.ts` guest test now fails for this reason.
 Evidence: `media-guest-security.spec.ts#MEDIA-X-001` (`test.fail`), screenshot `guest-after-price-entered-1280.png`.
 
-### Weakness — ordinary 16:9 phone photos are refused on web (MEDIA-WEB-030)
+### Fixed (2026-10-26, branch fix/photo-16x9) — was weakness — ordinary 16:9 phone photos are refused on web (MEDIA-WEB-030)
 Domain: media-agent
 Status: Open — high user impact
 Flow: web photo pick

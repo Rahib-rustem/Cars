@@ -7,6 +7,7 @@ import { CheckIcon } from '@cars/ui/icons';
 import { ListingMediaGallery } from '@cars/ui/listing-media';
 import {
   LISTING_MEDIA,
+  checkOriginalListingImagePixels,
   listingImageErrorKey,
   listingVideoErrorKey,
   resizeImageIfNeeded,
@@ -193,7 +194,19 @@ export function Step3Media({
       // A source photo (e.g. saved off an external site, or a modern phone's full-res JPEG)
       // landing above the size limit is common and otherwise perfectly fine — shrink it to fit instead
       // of rejecting a normal, in-focus photo outright.
-      const file = await resizeImageIfNeeded(rawFile, { maxBytes: LISTING_MEDIA.maxImageBytes });
+      // the original's pixel count first — shrinking must never turn a refused original into an
+      // accepted upload (same 40 MP cap as the server)
+      const original = await checkOriginalListingImagePixels(rawFile);
+      if (!original.ok) {
+        removeBlobFromForm(blob);
+        setError(listingImageErrorKey(original.error ?? 'dimensions'));
+        continue;
+      }
+      // the short edge never drops under the 640 px minimum (a 16:9 phone photo was refused — MEDIA-WEB-030)
+      const file = await resizeImageIfNeeded(rawFile, {
+        maxBytes: LISTING_MEDIA.maxImageBytes,
+        minShortEdgePx: LISTING_MEDIA.minImageEdgePx,
+      });
       const check = await validateListingImageFile(file);
       if (!check.ok) {
         removeBlobFromForm(blob);

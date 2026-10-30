@@ -123,8 +123,8 @@ test.describe('guest upload in a real browser — network proof and screen state
       await page.getByText(MEDIA_ERROR_TEXT.imageDimensions).scrollIntoViewIfNeeded();
       await shot(page, 'error-too-small', width);
 
-      // 45 MP (too large): refused in the browser — but only because the pre-upload resize turns it
-      // into 1024×569, which is then "too small" (MEDIA-WEB-030); no request reaches the server.
+      // 45 MP (too large): refused in the browser on the ORIGINAL's pixel count (same 40 MP cap as the
+      // server, checked before shrinking — MEDIA-WEB-030 fix); no request reaches the server.
       const before45 = media.length;
       await photoInput(page).setInputFiles(fixture('photo-too-many-pixels-9000x5000.jpg').path);
       await expect(page.getByText(MEDIA_ERROR_TEXT.imageDimensions)).toBeVisible({ timeout: 30_000 });
@@ -182,8 +182,6 @@ test('MEDIA-X-001: a guest who has entered the price stays on the create form wh
 });
 
 test('MEDIA-WEB-030: an ordinary 16:9 phone photo (1920×1080) is accepted', async ({ page }) => {
-  test.fail(process.env.E2E_EXPECT_BUGS !== '0',
-    'BUG MEDIA-WEB-030 — resizeImageIfNeeded shrinks it to 1024×576 BEFORE the 640 px check → "too small"');
   test.setTimeout(120_000);
   await authenticateBuyer(page);
   await page.goto('/elanlar/yarat');

@@ -104,7 +104,9 @@ Xəta mətni real səbəbi itirir: `'presign failed'`, `'upload failed'`, `'conf
 3. Hər fayl ardıcıl: `resizeImageIfNeeded` (`RSZ:37-83`) — uzun kənar > 1024 və ya ölçü > 5 MB olarsa
    **1024 px uzun kənara** JPEG kimi kiçildir; **sonra** `validateListingImageFile` (`VMF:69-115`: boş, 10 MB,
    MIME, magic bytes, MIME↔bytes uyğunluğu, qısa kənar ≥ 640, uzun kənar ≤ 10 000, bulanıq/çərçivə/skrinşot).
-   Ardıcıllıq səbəbindən 16:9 telefon şəkli (1920×1080 → 1024×576) "çox kiçik" kimi rədd edilir (🐞 MEDIA-WEB-030).
+   Kiçiltmədən əvvəl orijinalın piksel sayı yoxlanır (`checkOriginalListingImagePixels`, `LISTING_MEDIA.maxImagePixels`
+   = 40 MP, serverlə eyni); kiçiltmə qısa kənarı 640-dan aşağı salmır (`minShortEdgePx`): 1920×1080 → 1138×640.
+   Əvvəl 16:9 telefon şəkli 1024×576-ya kiçilib "çox kiçik" kimi rədd edilirdi (MEDIA-WEB-030, 2026-10-26 düzəldildi).
 4. SHA-256 məzmun hash-i ilə dublikat yoxlaması (`S3M:210-216`) → `listing.media.imageDuplicate`.
 5. `uploadFileViaPresign(file,'IMAGE',undefined,draftId)` (`UMU:133-167`):
    1. `POST /media/presign {filename, contentType, mediaType, fileSize, draftId?}` →
@@ -311,7 +313,7 @@ logo/örtükdə `FailureMapper`.
 | Video kəsmə | modal, 600 s-ə qədər | **yoxdur**; > 90 s qalereya videosu server tərəfindən rədd | eyni budaq |
 | Brauzer/klient yoxlaması | magic bytes, ölçü, keyfiyyət, dublikat | MIME + ölçü + dublikat (MD5); ölçü/keyfiyyət yalnız serverdə | |
 | 40 MP limiti | klientdə yoxdur (amma resize "çox kiçik" edir) | yoxdur | server həmişə yoxlayır |
-| Geniş (16:9) şəkil | **rədd** (🐞 MEDIA-WEB-030) | qəbul (server orijinalı yoxlayır) | web resize ardıcıllığı |
+| Geniş (16:9) şəkil | qəbul (qısa kənar 640-da saxlanır, 2026-10-26) | qəbul (server orijinalı yoxlayır) | — |
 | Təkrar cəhd | PUT 2 dəfə; yeni presign yeni açar | eyni `uploadKey` → eyni açar | |
 | Xətada server faylı | confirm rədd edəndə server silir; PUT xətasında heç nə | `discard` çağırır | web-də `discard` endpoint-i yoxdur |
 | Xəta səbəbi | göstərilir (5 kod istisna) | **göstərilmir** (🐞 MEDIA-MOB-020) | |
@@ -357,7 +359,6 @@ bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 | ID | Problem | Yer | Bir sətirlik təklif |
 |---|---|---|---|
 | MEDIA-X-001 | qonaq qiymət yazan kimi `/login`-ə atılır (media axını qırılır) | `usePriceAssessment.tsx:38`, `SC` (qayda yoxdur) — **listing-agent / auth-agent** | `POST /api/cars/price-assessment`-i permitAll et və ya çağırışı `skipAuthRedirect` ilə et |
-| MEDIA-WEB-030 | 16:9 telefon şəkli brauzerdə "çox kiçik" | `S3M:196-197`, `RSZ:44-57` | ölçü yoxlamasını resize-dan **əvvəl** orijinal fayla et (və ya qısa kənarı 640-dan aşağı salma) |
 | MEDIA-WEB-020 | qonaq logo linki yapışdıranda `/login`-ə atılır | `FU:217-255` | `deferUpload`-da linki pending kimi saxla, `flush()`-da yüklə |
 | MEDIA-WEB-012 | PUT 4xx də təkrarlanır | `UMU:71-93` | 4xx-i `catch`-dan kənarda at (və ya `catch`-da `MediaPutError(server,<500)`-ü yenidən at) |
 | MEDIA-I18N-004 | 5 media kodunun mətni yoxdur | `errorMessages.ts`, `mapApiError.ts` | az/en/ru `error.media.video_trim_*`, `draft_required`, `draft_rate_limit` əlavə et |
@@ -395,3 +396,4 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-12 | Qonaq yükləmələri təxirə salınırdı → `draft-{uuid}` ilə dərhal real; video kəsmə | `c443d606` |
 | 2026-10-25 | Media üçün yalnız köhnəlmiş `docs/MEDIA.md` var idi → bu FLOW.md + CASES.md; **kodda davranış dəyişikliyi yoxdur**; yeni testlər, 🐞 qeydləri | bu budaq |
 | 2026-10-26 | Server yükləməni yalnız URL ilə tanıyırdı — qonaq şəklini yad şəxs silə/dəyişə, sahib damğalı şəkli dəyişə, başqasının və ya təsdiqlənməmiş faylı elana qoşmaq, logo/sənəd kimi istənilən URL yazmaq, istənilən açara imzalı link almaq, oxşar bucket host-u keçirmək olurdu (MEDIA-SEC-001…009) → `media_uploads` qeydiyyatı (V110): presign PENDING, confirm CONFIRMED, elana bağlama ATTACHED; hər addımda sahib və vəziyyət yoxlanır. Köhnə dərc olunmuş qonaq şəkilləri də qorunur (qeydi yoxdur → təsdiq 404, yeni yükləmə yalnız yeni açara) — məlumat köçürməsi lazım deyil. Qonaq fayllarının dərcdə köçürülməsi planlaşdırılmışdı, lazım olmadı (yuxarıdakı qatlar kifayətdir). S3 `If-None-Match` əlavə edilmədi: təsdiqlənmiş/elandakı açara heç vaxt presign verilmir, köhnə 15 dəq-lik link moderasiyaya qədər bitir. | fix/media-security |
+| 2026-10-26 | Web 16:9 telefon şəklini (1920×1080) 1024×576-ya kiçildib "çox kiçik" deyə rədd edirdi (server də kiçildilmiş faylı yoxlayır) → kiçiltmə qısa kənarı 640-da saxlayır (1138×640); 40 MP limiti orijinalda, kiçiltmədən əvvəl yoxlanır (əvvəl 45 MP şəkil təsadüfən, "çox kiçik" kimi rədd olunurdu). Qaydalar (640 px, 10 000 px, 40 MP, 10 MB, keyfiyyət) dəyişməyib (MEDIA-WEB-030) | fix/photo-16x9 |

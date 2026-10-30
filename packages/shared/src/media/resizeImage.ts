@@ -23,6 +23,14 @@ export interface ResizeImageOptions {
   targetLongEdgePx?: number;
   quality?: number;
   targetBytes?: number;
+  /**
+   * Never shrink the short edge below this (the listing photo minimum, 640 px). The server checks
+   * the uploaded file against the same minimum, so a 16:9 phone photo shrunk to a 1024 px long edge
+   * (1920×1080 → 1024×576) was refused as "too small" although the original was fine
+   * (MEDIA-WEB-030). Such a photo now keeps a 640 px short edge (→ 1138×640). A photo whose short
+   * edge is already below the minimum is left to validation, unchanged in that respect.
+   */
+  minShortEdgePx?: number;
 }
 
 const DEFAULT_TARGET_LONG_EDGE_PX = 1024;
@@ -41,7 +49,13 @@ export async function resizeImageIfNeeded(file: File, opts: ResizeImageOptions):
     const bitmap = await createImageBitmap(file);
     try {
       const longEdge = Math.max(bitmap.width, bitmap.height);
-      const targetLongEdge = Math.min(longEdge, opts.targetLongEdgePx ?? DEFAULT_TARGET_LONG_EDGE_PX);
+      const shortEdge = Math.min(bitmap.width, bitmap.height);
+      let targetLongEdge = Math.min(longEdge, opts.targetLongEdgePx ?? DEFAULT_TARGET_LONG_EDGE_PX);
+      if (opts.minShortEdgePx && shortEdge >= opts.minShortEdgePx) {
+        // the long edge that keeps the short one at the minimum (never above the original)
+        const keepsShortEdge = Math.ceil((opts.minShortEdgePx * longEdge) / shortEdge);
+        targetLongEdge = Math.min(longEdge, Math.max(targetLongEdge, keepsShortEdge));
+      }
 
       // Already within the resolution cap and comfortably small — nothing to gain.
       if (longEdge <= targetLongEdge && file.size <= opts.maxBytes / 2) {
@@ -52,6 +66,11 @@ export async function resizeImageIfNeeded(file: File, opts: ResizeImageOptions):
       const canvas = document.createElement('canvas');
       canvas.width = Math.max(1, Math.round(bitmap.width * scale));
       canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      if (opts.minShortEdgePx && shortEdge >= opts.minShortEdgePx) {
+        // rounding must not land one pixel under the minimum
+        if (canvas.width < canvas.height) canvas.width = Math.max(canvas.width, opts.minShortEdgePx);
+        else canvas.height = Math.max(canvas.height, opts.minShortEdgePx);
+      }
       const ctx = canvas.getContext('2d');
       if (!ctx) return file;
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);

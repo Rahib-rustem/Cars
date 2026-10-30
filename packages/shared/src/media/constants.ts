@@ -10,6 +10,10 @@ export const LISTING_MEDIA = {
   minImageEdgePx: 640,
   /** Longest side — rejects absurd / non-photo dumps. */
   maxImageEdgePx: 10_000,
+  /** Total pixels of the ORIGINAL photo — same cap as the server (ListingMediaLimits.MAX_IMAGE_PIXELS,
+   * decompression-bomb guard). Checked before the browser shrinks the photo, so shrinking never
+   * turns a refused original into an accepted upload. */
+  maxImagePixels: 40_000_000,
   /** Reject accidental taps; still easy for a short phone clip. */
   minVideoSeconds: 5,
   /** Phone-friendly hard cap (guide soft-target stays ~30–90s). */
