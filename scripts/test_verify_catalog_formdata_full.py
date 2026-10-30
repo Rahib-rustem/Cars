@@ -152,10 +152,39 @@ class FullCheckCatchesEveryStep(unittest.TestCase):
     def test_3_generation_years_label_and_photo(self):
         site = site_from_source()
         site["gens"][(2024, "21")][0] = {**site["gens"][(2024, "21")][0], "yearsLabel": "2024 – i.z."}
-        self.assertCaught(run(site), "2024 › " + SUV + " → nəsil (ad + illər)")
+        diffs = run(site)
+        self.assertCaught(diffs, "2024 › " + SUV + " → nəsil (ad + illər)")
+        # label drift is a generation finding, not a reason to skip the rest of that generation
+        self.assertFalse(any("→ yanacaq" in d for d in diffs), diffs)
         site = site_from_source()
         site["gens"][(2025, "21")][1] = {**site["gens"][(2025, "21")][1], "photoUrl": None}
         self.assertCaught(run(site), "nəsil şəkli")
+
+    def test_3b_years_label_drift_still_catches_fuel(self):
+        """«2024 – 2026» vs «2024 – i.z.» used to unpair the generation and hide a missing Benzin."""
+        site = site_from_source()
+        site["gens"][(2024, "21")][0] = {**site["gens"][(2024, "21")][0], "yearsLabel": "2024 – i.z."}
+        site["mods"] = [m for m in site["mods"] if not (m["gen"] == "241" and m["fuelTypeId"] == "1")]
+        self.assertCaught(run(site), "2024 › " + SUV + " → nəsil (ad + illər)", "→ yanacaq", "Benzin")
+
+    def test_3c_unique_name_pairs_when_ids_differ(self):
+        site = site_from_source()
+        site["gens"][(2024, "21")][0] = {**site["gens"][(2024, "21")][0], "id": "888",
+                                         "yearsLabel": "2024 – i.z."}
+        for m in site["mods"]:
+            if m["gen"] == "241":
+                m["gen"] = "888"
+        site["mods"] = [m for m in site["mods"] if not (m["gen"] == "888" and m["fuelTypeId"] == "1")]
+        self.assertCaught(run(site), "→ nəsil (ad + illər)", "→ yanacaq", "Benzin")
+
+    def test_3d_unpaired_extra_generation_is_not_invented(self):
+        """A site-only generation with a different id and name is reported as extra, not paired."""
+        site = site_from_source()
+        site["gens"][(2024, "21")] = list(site["gens"][(2024, "21")]) + [
+            {"id": "999", "name": "II", "yearsLabel": "2024 – 2026", "photoUrl": None}]
+        diffs = run(site)
+        self.assertCaught(diffs, "nəsil (ad + illər)", "II (2024 – 2026)")
+        self.assertFalse(any("999" in d and "yanacaq" in d for d in diffs), diffs)
 
     def test_4_fuel(self):
         site = site_from_source()
@@ -468,6 +497,29 @@ class SourceReplayAfterInterruption(EveryYearCrawl):
         with self.path.open("a") as f:
             f.write('{"key": "x", "at": "2026-')
         self.assertEqual(vff.SourceReplayCache(self.path).get({"a": 2}, {}), {"gear_id": [{"id": 2}]})
+
+    def test_wait_for_network_returns_once_the_host_resolves_again(self):
+        import socket
+        from unittest import mock
+        answers = [OSError("nodename nor servname provided"), OSError("again"), [("ok",)]]
+
+        def resolve(*_a):
+            r = answers.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+
+        with mock.patch.object(socket, "getaddrinfo", side_effect=resolve), \
+                mock.patch.object(vff, "NETWORK_POLL_S", 0):
+            self.assertTrue(vff.wait_for_network("https://source.example/api/form_data.json"))
+        self.assertEqual(answers, [])  # polled until it came back, not given up after the first miss
+
+    def test_wait_for_network_gives_up_after_the_limit(self):
+        import socket
+        from unittest import mock
+        with mock.patch.object(socket, "getaddrinfo", side_effect=OSError("down")), \
+                mock.patch.object(vff, "NETWORK_POLL_S", 0), mock.patch.object(vff, "NETWORK_WAIT_MAX_S", 0):
+            self.assertFalse(vff.wait_for_network("https://source.example/api/form_data.json"))
 
     def test_discard_after_recording_means_the_next_check_asks_afresh(self):
         cache = vff.SourceReplayCache(self.path)

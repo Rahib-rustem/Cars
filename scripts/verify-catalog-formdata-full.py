@@ -22,7 +22,11 @@ Per model:
 Order: popular makes, then the others — each group by the make's total estimated requests (quickest
 make first); inside a make, its quickest models first.
 Stops on a block (403/429/503), on a soft block (5 models in a row whose form returns no years
-while we have data) and on 3 network failures in a row.
+while we have data) and on 3 network failures in a row. A network failure (the Mac's internet
+dropped, not the source) waits for the connection to come back and retries the SAME model — its
+answers so far are replayed from the cache, so the source is asked only what is still missing.
+Before, the model was skipped: on 2026-10-26/27 Range Rover (6709 steps, ~7 h) was dropped twice,
+one year before its end, by a short DNS outage.
 
 Usage:
   python3 scripts/verify-catalog-formdata-full.py --limit 20
@@ -38,6 +42,7 @@ import importlib.util
 import json
 import subprocess
 import urllib.error
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -53,6 +58,25 @@ SOURCE_CACHE = ROOT / "scripts/catalog-verify/source-cache"
 SOURCE_CACHE_MAX_AGE_H = 24
 SOFT_BLOCK_STREAK = 5
 EMPTY_STEP_STREAK = 2  # models in a row whose crawl hit an empty step → treated as a block, run stops
+NETWORK_WAIT_MAX_S = 30 * 60  # how long a network failure waits for the connection before giving up
+NETWORK_POLL_S = 30
+
+
+def wait_for_network(url: str) -> bool:
+    """True once the source's host resolves again (DNS only — no request to the source)."""
+    import socket
+    import time
+
+    host = urllib.parse.urlsplit(url).hostname or ""
+    deadline = time.monotonic() + NETWORK_WAIT_MAX_S
+    while True:
+        try:
+            socket.getaddrinfo(host, 443)
+            return True
+        except OSError:
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(NETWORK_POLL_S)
 
 
 _OPTION_KEYS = ("generation_years", "category_id", "generation_id", "fuel_type_id", "gear_id",
@@ -294,15 +318,15 @@ def compare_with_site(api: str, make_id: str, model_id: str, src: dict[str, Any]
         for cid in sorted(src_c.keys() & site_c.keys()):
             p = profile(api, make_id, model_id, year=y, categoryId=cid)
             path = f"{y} › {src_c[cid]}"
-            s_gens = {(norm(g["name"]), norm(g.get("yearsLabel"))): (gid, g) for gid, g in ytree[cid]["gens"].items()}
-            o_gens = {(norm(g["name"]), norm(g.get("yearsLabel"))): g for g in p.get("generations") or []}
-            only_s = sorted(f"{g['name']} ({g.get('yearsLabel')})" for k, (_i, g) in s_gens.items() if k not in o_gens)
-            only_o = sorted(f"{g['name']} ({g.get('yearsLabel')})" for k, g in o_gens.items() if k not in s_gens)
+            src_gens = ytree[cid]["gens"]
+            site_gens = p.get("generations") or []
+            s_keys = {(norm(g["name"]), norm(g.get("yearsLabel"))): (gid, g) for gid, g in src_gens.items()}
+            o_keys = {(norm(g["name"]), norm(g.get("yearsLabel"))): g for g in site_gens}
+            only_s = sorted(f"{g['name']} ({g.get('yearsLabel')})" for k, (_i, g) in s_keys.items() if k not in o_keys)
+            only_o = sorted(f"{g['name']} ({g.get('yearsLabel')})" for k, g in o_keys.items() if k not in s_keys)
             if only_s or only_o:
                 diffs.append(f"{path} → nəsil (ad + illər): mənbədə əlavə {only_s or '—'} · saytda əlavə {only_o or '—'}")
-            for k in sorted(s_gens.keys() & o_gens.keys()):
-                _gid, sg = s_gens[k]
-                og = o_gens[k]
+            for sg, og in pair_generations(src_gens, site_gens):
                 gpath = f"{path} › {sg['name']} ({sg.get('yearsLabel')})"
                 if sg.get("photo") and not (og.get("photoUrl") or og.get("thumbnailUrl")):
                     diffs.append(f"{gpath} → nəsil şəkli: mənbədə var · saytda yox")
@@ -310,6 +334,56 @@ def compare_with_site(api: str, make_id: str, model_id: str, src: dict[str, Any]
                                          dict(year=y, categoryId=cid, generationId=og["id"]), sg, mods_by_id, y,
                                          doors_from_body_name(src_c[cid]))
     return diffs
+
+
+def pair_generations(src_gens: dict[str, Any], site_gens: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    """Which source generation is which site generation, so the subtree (fuel → …) is still compared.
+
+    Exact (name, yearsLabel) first — the seller-visible pair. Leftovers then match by generation id
+    (shared catalog ids), then by a name that is unique on both leftover sides. A years-label drift
+    such as «2025 – 2026» vs «2025 – i.z.» used to leave both as extras and skip fuel entirely.
+    Unpaired extras stay extras: there is no site generationId to query, and inventing a pair would
+    compare the wrong trees.
+    """
+    s_by_label = {(norm(g["name"]), norm(g.get("yearsLabel"))): (gid, g) for gid, g in src_gens.items()}
+    o_by_label = {(norm(g["name"]), norm(g.get("yearsLabel"))): g for g in site_gens}
+    paired_s: set[str] = set()
+    paired_o: set[str] = set()
+    pairs: list[tuple[dict[str, Any], dict[str, Any]]] = []
+
+    def take(gid: str, sg: dict[str, Any], og: dict[str, Any]) -> None:
+        oid = str(og["id"])
+        if gid in paired_s or oid in paired_o:
+            return
+        paired_s.add(gid)
+        paired_o.add(oid)
+        pairs.append((sg, og))
+
+    for k in sorted(s_by_label.keys() & o_by_label.keys()):
+        gid, sg = s_by_label[k]
+        take(gid, sg, o_by_label[k])
+
+    o_left_by_id = {str(g["id"]): g for g in site_gens if str(g["id"]) not in paired_o}
+    for gid, sg in src_gens.items():
+        if gid in paired_s:
+            continue
+        og = o_left_by_id.get(str(gid))
+        if og is not None:
+            take(gid, sg, og)
+
+    s_by_name: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+    o_by_name: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for gid, sg in src_gens.items():
+        if gid not in paired_s:
+            s_by_name[norm(sg["name"])].append((gid, sg))
+    for og in site_gens:
+        if str(og["id"]) not in paired_o:
+            o_by_name[norm(og["name"])].append(og)
+    for name in sorted(s_by_name.keys() & o_by_name.keys()):
+        if len(s_by_name[name]) == 1 and len(o_by_name[name]) == 1:
+            gid, sg = s_by_name[name][0]
+            take(gid, sg, o_by_name[name][0])
+    return pairs
 
 
 def doors_from_body_name(name: str) -> int | None:
@@ -455,7 +529,9 @@ def model_verdict(e: dict[str, Any]) -> bool:
 
 
 # 2: every step incl. names, seats options, doors, lists. 3: the source is walked for EVERY year too
-# (crawl_model_every_year) — nothing assumed about a generation's sub-tree being year-independent
+# (crawl_model_every_year) — nothing assumed about a generation's sub-tree being year-independent.
+# Generation pairing (id / unique name after a years-label drift) is a compare-only change: already
+# crawled models can be re-diffed with --site-only against saved snapshots, no source recrawl.
 CHECK_VERSION = 3
 
 
@@ -571,7 +647,10 @@ def main() -> int:
     shards: dict[str, dict[str, Any]] = {}
     empty_streak = network_failures = empty_step_streak = 0
 
-    for make_id, model_id, make_name, model_name in todo:
+    i = 0
+    while i < len(todo):
+        make_id, model_id, make_name, model_name = todo[i]
+        i += 1
         key = f"{make_id}:{model_id}"
         print(f"- {make_name} {model_name} ({key})", flush=True)
         if make_id not in shards:
@@ -642,6 +721,11 @@ def main() -> int:
             if network_failures >= 3:
                 print("STOP: 3 network failures in a row", flush=True)
                 break
+            if not wait_for_network(posting.BASE_URL):
+                print(f"STOP: no connection for {NETWORK_WAIT_MAX_S // 60} min", flush=True)
+                break
+            print("  connection back — the same model again (answers so far come from the cache)", flush=True)
+            i -= 1  # retry this model instead of skipping it
             continue
         finally:
             posting.fetch_form_data = real_fetch
