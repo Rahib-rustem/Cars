@@ -95,6 +95,28 @@ final class ListingMediaController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// After [restore]: an upload the server has since swept (a draft reopened after the grace
+  /// period) goes back to queued, so it is uploaded again from the phone's own copy instead of
+  /// publishing a dead URL. A listing's existing media is never checked or touched.
+  Future<void> verifyRestoredUploads() async {
+    for (final item in List.of(_items)) {
+      final uploaded = item.uploaded;
+      if (uploaded == null ||
+          item.asset.origin == ListingMediaOrigin.existingListing) {
+        continue;
+      }
+      if (await _uploader.isStored(uploaded.publicUrl)) continue;
+      final index = _index(item.asset.localId);
+      if (index < 0) continue;
+      _items[index] = ListingMediaItem(
+        asset: item.asset,
+        status: ListingMediaUploadStatus.queued,
+        progress: 0,
+      );
+    }
+    notifyListeners();
+  }
+
   ListingMediaAddFailure? add(ListingMediaAsset asset) {
     if (!asset.hasAllowedType) return ListingMediaAddFailure.unsupportedType;
     if (!asset.hasAllowedSize) return ListingMediaAddFailure.tooLarge;

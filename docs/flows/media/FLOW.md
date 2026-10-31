@@ -59,6 +59,7 @@ oxuma üçün imzalı link (`toReadableUrl`), web `Step3Media`/`VideoTrimModal`/
 | POST | `/api/mobile/v1/media/photos` | `MMC.uploadPhoto` | authenticated (`SC:139`) | yox | istifadəçi limiti; web `/photos` ilə eyni |
 | POST | `/api/mobile/v1/media/presign` | `MMC:31` | authenticated (`SC:139`) | yox | istifadəçi limiti |
 | POST | `/api/mobile/v1/media/confirm` | `MMC:39` | authenticated | yox | — (trim sahələri **ötürülmür**, `MMC:44-45`) |
+| POST | `/api/media/discard` | `MPC.discard` | permitAll (`SC:193`) | tələb | — ; gövdə `{publicUrl, draftId?}`; yalnız öz, elana **bağlanmamış** yükləmə (qonaq öz draft-ı); elandakı şəkil rədd olunur |
 | POST | `/api/mobile/v1/media/discard` | `MMC:48` | authenticated | yox | — |
 | POST | `/api/mobile/v1/media/draft` | — | **yoxdur** (mobil qonaq yolu bu budaqda yoxdur; `feature/mobile-media-parity` birləşdirilməyib) | — | — |
 
@@ -172,11 +173,17 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
 - `deleteCar`/`deleteCarAsAdmin`/`purgeListing` → `purgeStoredMedia` (`CS:609-615`) hər `car_media.s3_key`-i
   saxlancdan silir — yalnız elanın öz fayllarını (`MediaUploadRegistry.belongsToListing`: qeyd bu elana bağlıdır;
   qeydiyyatdan əvvəlki elanlar üçün sahibin prefiksi və ya `cars/{id}/`); başqasının faylı silinmir (MEDIA-SEC-004).
-- Redaktədə çıxarılan şəkillərin sətri silinir (`CS:860`), faylı qalır → təmizləmə işinə qalır.
-- `OJ` (`OJ:77-119`, cron `app.media.orphan-cleanup-cron`, defolt **söndürülü** və **dry-run**): `uploads/` (və ya lokal
+- Formadan dərcdən əvvəl çıxarılan şəkil/video (bu ziyarətdə yüklənmiş) → web `discardUpload` → `POST /api/media/discard` →
+  fayl və qeyd **dərhal** silinir (mobil `remove` → `/api/mobile/v1/media/discard`, əvvəldən var). Elanın mövcud şəkli
+  redaktədə çıxarılanda burada silinmir (server də elandakı faylı rədd edir) — elan saxlananda sətri silinir (`CS:860`),
+  faylı istinadsız qalır → təmizləmə işi götürür.
+- `OJ` (`OJ:77-119`, cron `app.media.orphan-cleanup-cron`, defolt **açıq**, dry-run **söndürülü** — 2026-10-31-dən; əvvəl söndürülü + dry-run idi, heç nə silinmirdi): `uploads/` (və ya lokal
   qovluq) altında `{userId|draft-uuid}/{photos|videos|documents}/…` formalı, `grace-hours`-dan köhnə və `MRC`-ə görə heç
   bir cədvəldə (car_media, dealers logo/cover/pending_profile, business_applications, verification, brand
-  authorization) olmayan obyektləri silir; `cars/{id}/…` heç vaxt silinmir.
+  authorization) olmayan obyektləri silir; `media_uploads` qeydi də silinir (`forgetSwept`, statusundan asılı olmayaraq —
+  redaktədə elandan çıxarılmış ATTACHED şəkil də); `cars/{id}/…` heç vaxt silinmir.
+- Mobil qaralama yüklənmiş linki telefonda saxlayır: qaralama açılanda `verifyRestoredUploads` hər linki `HEAD` ilə
+  yoxlayır, 404/403 olarsa element `queued` olur və telefondakı nüsxədən yenidən yüklənir (şəbəkə xətası "var" sayılır).
 
 ### 3.6 Logo / örtük / sənəd
 
@@ -256,8 +263,8 @@ yükləmədə yeni draft). **Mobil:** media faylları sahib/elan qovluğunda, la
 | `app.media.ffmpeg-path` | `MEDIA_FFMPEG_PATH` | `ffmpeg` | |
 | `app.media.presign.user-max` / `user-window-minutes` | `MEDIA_PRESIGN_USER_MAX` / `…_WINDOW_MINUTES` | 30 / 60 | istifadəçi başına presign |
 | `app.media.draft.ip-max` / `ip-window-minutes` | `MEDIA_DRAFT_IP_MAX` / `…_WINDOW_MINUTES` | 60 / 60 | IP başına draft + qonaq presign (ortaq); stenddə hamı bir IP-dir |
-| `app.media.orphan-cleanup-enabled` | `MEDIA_ORPHAN_CLEANUP_ENABLED` | false | təmizləmə işi |
-| `app.media.orphan-cleanup-dry-run` | `MEDIA_ORPHAN_CLEANUP_DRY_RUN` | true | yalnız log |
+| `app.media.orphan-cleanup-enabled` | `MEDIA_ORPHAN_CLEANUP_ENABLED` | **true** (2026-10-31-dən; əvvəl false) | təmizləmə işi |
+| `app.media.orphan-cleanup-dry-run` | `MEDIA_ORPHAN_CLEANUP_DRY_RUN` | **false** (əvvəl true) | `true` → yalnız log |
 | `app.media.orphan-cleanup-grace-hours` | `MEDIA_ORPHAN_CLEANUP_GRACE_HOURS` | 48 | |
 | `app.media.orphan-cleanup-cron` | `MEDIA_ORPHAN_CLEANUP_CRON` | `0 0 4 * * *` | |
 | `spring.servlet.multipart.max-file-size` / `max-request-size` | — | 25MB / 30MB | yalnız köhnə multipart |
@@ -313,7 +320,8 @@ logo/örtükdə `FailureMapper`.
 | Geniş (16:9) şəkil | qəbul — orijinal serverə gedir | qəbul — orijinal serverə gedir (əvvəl seçici 1024 px-ə kiçildib 1024×576 edirdi → rədd) | — |
 | Şəkil yükləmə yolu | `POST /api/media/photos` (tək sorğu) | `POST /api/mobile/v1/media/photos` (tək sorğu) | eyni server kodu |
 | Təkrar cəhd | şəkil: yox (xəta göstərilir, istifadəçi yenidən seçir); video: PUT 2 dəfə | şəkil: yeni açar; video: eyni `uploadKey` | |
-| Xətada server faylı | confirm rədd edəndə server silir; PUT xətasında heç nə | `discard` çağırır | web-də `discard` endpoint-i yoxdur |
+| Formadan çıxarılan yükləmə | `POST /api/media/discard` (dərhal) | `discard` (dərhal) | eyni |
+| Köhnəlmiş qaralama linki | — (web qaralama saxlamır) | açılanda `HEAD` yoxlaması, silinibsə yenidən yüklənir | |
 | Xəta səbəbi | göstərilir (5 kod istisna) | **göstərilmir** (🐞 MEDIA-MOB-020) | |
 | Örtük qaydası | `COVER` | **`IMAGE`** (🐞 MEDIA-PARITY-004) | |
 | Logo | `LOGO` | `LOGO` | |
@@ -344,7 +352,7 @@ logo/örtükdə `FailureMapper`.
 | Oxşar adlı kənar bucket | yalnız kanonik host və CDN; `contains` şərti silindi | MEDIA-SEC-009 🧪 |
 
 **Açıq risklər:** prod-da S3 bucket/CloudFront siyasəti (ictimai oxuma, CORS) koddan görünmür — **yoxlanmayıb**;
-təmizləmə işi prod-da açıq olub-olmadığı — yoxlanmayıb.
+prod mühitində `MEDIA_ORPHAN_CLEANUP_*` dəyişənləri ilə defolt (açıq, real silmə) üstələnib-üstələnmədiyi — yoxlanmayıb.
 
 ## 9. Məlum boşluqlar və qərarlar
 
@@ -369,8 +377,7 @@ bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 **Zəif yerlər (qərar lazımdır):** `MediaDraftRateLimiter` javadoc-u confirm-in də sayıldığını deyir, sayılmır; xəta mesajı
 şəkil slotlarından ~450 px aşağıda (video blokundan sonra) çıxır — 1280-də ekrandan kənarda qala bilər (MEDIA-VIS-010);
 yükləmə gedərkən bucaq siyahısı artıq "1/3" göstərir; `PhotoUploadSlots`-da klaviatura ilə sıra dəyişmə yoxdur (yalnız
-"Əsas şəkil et"); `FileUpload` link sahəsinin label-i yoxdur (yalnız placeholder); web-də yarımçıq yüklənmiş faylı silmək
-üçün `discard` çağırılmır (təmizləmə işinə qalır); redaktədə çıxarılan şəkillərin faylı dərhal silinmir; stend public
+"Əsas şəkil et"); `FileUpload` link sahəsinin label-i yoxdur (yalnız placeholder); stend public
 tətbiqi WebSocket-i `ws://localhost:8080`-ə (real dev portu) açır (e2e infrastruktur, media yox); `validateBusinessDocumentFile`
 ölü kod.
 
@@ -397,3 +404,4 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-26 | Web 16:9 telefon şəklini (1920×1080) 1024×576-ya kiçildib "çox kiçik" deyə rədd edirdi (server də kiçildilmiş faylı yoxlayır) → kiçiltmə qısa kənarı 640-da saxlayır (1138×640); 40 MP limiti orijinalda, kiçiltmədən əvvəl yoxlanır (əvvəl 45 MP şəkil təsadüfən, "çox kiçik" kimi rədd olunurdu). Qaydalar (640 px, 10 000 px, 40 MP, 10 MB, keyfiyyət) dəyişməyib (MEDIA-WEB-030) | fix/photo-16x9 |
 | 2026-10-30 | Elan şəkli brauzerdə (və mobil seçicidə) 1024 px-ə kiçildilir, sonra presign → PUT → confirm ilə gedirdi: iki yerdə emal, 3 sorğu, önizləmə lokal fayl idi; 16:9 xətası (MEDIA-WEB-030) buradan çıxırdı, mobil seçici də 16:9-u 1024×576 edib rədd etdirirdi → **xam fayl tək `POST /api/media/photos` (mobil `/api/mobile/v1/media/photos`)**: server saxlayır, yoxlayır, normallaşdırır, cavabda saxlanan nüsxə; plitə cavaba qədər yalnız "Yüklənir…" göstərir. `resizeImage.ts` silindi. 10 MB-dan böyük foto artıq kiçildilmir — dərhal rədd. Qaydalar (640 px, 10 000 px, 40 MP, 10 MB, keyfiyyət, 1024/250 KB nüsxə) dəyişməyib; video/logo/örtük/sənəd presign ilə qalır, köhnə mobil versiyalar üçün foto presign-i də işləyir | feature/server-side-photo-upload |
 | 2026-10-30 | Saxlanan elan şəkli: uzun tərəf 1024 px, JPEG 0.76→0.60 pilləli, ≤ 250 KB (lazım olsa ölçü də kiçilirdi) — ölçülməmiş təxmin idi (portret 768×1024, keyfiyyət dəyişkən) → **1024×768 çərçivə, nisbət saxlanır, böyütmə yox, JPEG 87 sabit, EXIF yox** — bazarın aparıcı elan saytında ölçülüb (30+ şəkil: 1024×768, 16:9 1024×576, portret 576×768, q≈87, orta 153 KB). Qalereya 660 / kart 460×343 versiyaları və diler loqosu növbəti mərhələdir. Tək mənbə `ListingPhotoStandard`, `ListingPhotoStandardTest` sabitləyir, `listing-photo-standard` agenti qoruyur; sənəd [LISTING-PHOTO-STANDARD.md](LISTING-PHOTO-STANDARD.md). Yükləmə qaydaları (640/10 000/40 MP/10 MB) dəyişməyib; köhnə şəkillər yenidən emal edilməyib | feature/server-side-photo-upload |
+| 2026-10-31 | Təmizləmə işi defolt **söndürülü + dry-run** idi və heç bir mühitdə açılmamışdı — atılmış forma, formadan silinən, redaktədə elandan çıxarılan fayllar **heç vaxt silinmirdi**; web formadan silinəndə serverə heç nə demirdi → iş defolt açıq və real silir (48 saat + bütün cədvəllərdə istinad yoxlaması), silinən faylın `media_uploads` qeydi də gedir; web üçün `POST /api/media/discard` (bu ziyarətdə yüklənmiş, elana bağlanmamış fayl dərhal silinir); mobil qaralama açılanda silinmiş linki aşkar edib telefondakı nüsxədən yenidən yükləyir | fix/media-orphan-cleanup |

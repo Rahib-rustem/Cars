@@ -759,6 +759,9 @@ final class _Uploader implements ListingMediaUploader {
   Future<void> discard(String publicUrl) async {}
 
   @override
+  Future<bool> isStored(String publicUrl) async => true;
+
+  @override
   Future<UploadedListingMedia> upload(
     ListingMediaAsset asset, {
     required void Function(double progress) onProgress,

@@ -124,6 +124,21 @@ final class ApiListingMediaUploader implements ListingMediaUploader {
   }
 
   @override
+  Future<bool> isStored(String publicUrl) async {
+    try {
+      final response = await _uploadDio.headUri<void>(
+        Uri.parse(publicUrl),
+        options: Options(validateStatus: (_) => true),
+      );
+      final status = response.statusCode ?? 200;
+      return status != 404 && status != 403;
+    } on DioException {
+      // offline or a timeout says nothing about the file — keep it; publishing reports a real loss
+      return true;
+    }
+  }
+
+  @override
   Future<void> discard(String publicUrl) async {
     await _api.discard(
       discardUploadRequest: DiscardUploadRequest(publicUrl: publicUrl),

@@ -457,6 +457,14 @@ public class MediaService {
         uploads.forget(relativeKey);
     }
 
+    /** Same as {@link #discardPendingUpload}, for a not-yet-signed-in guest's draft upload. */
+    public void discardPendingDraftUpload(String draftId, String publicUrl) {
+        String relativeKey = requireOwnedDraftRelativeKey(draftId, publicUrl);
+        uploads.requireConfirmable(relativeKey, null, draftId); // never a photo already on a listing
+        deleteStoredObject(toObjectKey(relativeKey));
+        uploads.forget(relativeKey);
+    }
+
     /** Path-shape check only — that the URL is one of our storage objects. */
     public void assertOwnedStorageUrl(String publicUrl) {
         requireOurRelativeKey(publicUrl);

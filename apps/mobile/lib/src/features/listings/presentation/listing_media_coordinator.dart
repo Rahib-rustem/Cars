@@ -56,6 +56,7 @@ final class ListingMediaCoordinator extends ChangeNotifier {
   Future<void> initialize() async {
     await _form.initialize();
     uploads.restore(_form.draft.media);
+    await uploads.verifyRestoredUploads();
   }
 
   Future<void> pickGallery() => _pick(_picker.pickGalleryImages);
