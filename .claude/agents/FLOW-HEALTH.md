@@ -269,7 +269,7 @@ Evidence: `scratchpad/mutate.py` runs, all KILLED, `git diff` clean after each.
 
 ### Weakness — upload places did not all follow the same rules
 Domain: media-agent
-Status: Fixed (most) — branch docs/upload-inventory-audit 2026-10-31; open: INV-006, INV-014, INV-016; INV-011 deferred
+Status: Fixed (most) — branch docs/upload-inventory-audit 2026-10-31; INV-006 closed (fix/close-document-upload); open: INV-014, INV-016; INV-011 deferred
 Flow: every file upload (web, app, admin, backend)
 Detail: a full audit found 16 gaps — the strongest are the unused legacy multipart endpoint, `import-url`
 (no limit, DNS rebinding, any mediaType, IMAGE not standardised), guest presign of dealer kinds, a dead

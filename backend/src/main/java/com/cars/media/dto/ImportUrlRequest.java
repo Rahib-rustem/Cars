@@ -12,6 +12,6 @@ public class ImportUrlRequest {
     @Size(max = 2000, message = ValidationMessages.SIZE_MAX)
     private String url;
 
-    /** IMAGE (default), LOGO, VIDEO, DOCUMENT — governs which size/dimension rules apply. */
+    /** IMAGE (default), LOGO or COVER — any other kind is refused before a download (INV-004). */
     private String mediaType;
 }

@@ -12,6 +12,17 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-10-31 — media: business document (PDF) upload closed — Done (branch fix/close-document-upload)
+- Owner decision on INV-006: presign and signed-in confirm refuse `DOCUMENT` with `media.unsupported_type`
+  (`MediaService.UPLOADABLE_KINDS` = IMAGE/VIDEO/LOGO/COVER). No form had sent a document since 2026-08-30, yet any
+  signed-in user could store a 3 MB PDF. Old documents stay readable (`toReadableOwnDocumentUrl`), their
+  `{id}/documents/` keys stay recognised; a new document string on an application/salon is refused because no
+  confirmed DOCUMENT can be made any more.
+- Removed dead code: web `validateBusinessDocumentFile`, `BUSINESS_DOCUMENT_MEDIA`, `BusinessDocumentMime`, the
+  `'DOCUMENT'` kind in `useMediaUpload`; app `BusinessDocumentValidator` (+ its test); MediaService PDF branches.
+  `MEDIA_DOCUMENT_TOO_LARGE` and its translations stay for old clients; DTO patterns unchanged (mobile contract).
+- Affects: media-agent, dealer-agent (business application / salon documents are read-only now).
+
 ## 2026-10-31 — media: upload audit fixes — Done (branch docs/upload-inventory-audit, not committed)
 - Removed legacy `POST /api/cars/{id}/media` + `DELETE …/{mediaId}` (unused; extension from file name, PDFs on
   listings, no standard). Old `cars/{id}/…` files are still recognised.

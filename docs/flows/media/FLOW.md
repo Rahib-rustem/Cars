@@ -221,8 +221,10 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
   adından yox, baytlardan (`sniffImageContentType`). Seçici yalnız `imageQuality: 95` (iPhone HEIC → JPEG), kiçiltmə yoxdur.
   Rədd səbəbi göstərilir: `dealerImageErrorMessage` hər media kodu üçün öz mətnini verir (əvvəl ümumi "yenilənmədi").
   Köhnə tətbiq versiyası örtüyü hələ `IMAGE` kimi göndərsə, server salonu saxlayanda onu yenidən `COVER` kimi yoxlayır.
-- Web-də yeni müraciət `documents` göndərmir; `validateBusinessDocumentFile`/`BUSINESS_DOCUMENT_MEDIA` (10 MB, şəkil+PDF)
-  heç yerdə istifadə olunmur və backend `DOCUMENT` (yalnız PDF, 3 MB) ilə uyğun deyil.
+- Sənəd (PDF) yükləməsi **bağlıdır** (2026-10-31, INV-006): heç bir forma (web 2026-08-30-dan, app `documents: const []`)
+  sənəd göndərmir, presign və confirm `DOCUMENT`-i `media.unsupported_type` ilə rədd edir. Əvvəl daxil olmuş istənilən
+  istifadəçi 3 MB PDF saxlaya bilirdi; ölü web `validateBusinessDocumentFile`/`BUSINESS_DOCUMENT_MEDIA` (10 MB, backend
+  ilə uyğunsuz) və app `BusinessDocumentValidator` silindi. Köhnə müraciətlərin sənədləri oxunur (yuxarıdakı imzalı link).
 
 ### 3.7 URL-dən idxal
 
@@ -301,7 +303,7 @@ yükləmədə yeni draft). **Mobil:** media faylları sahib/elan qovluğunda, la
 | `spring.servlet.multipart.max-file-size` / `max-request-size` | — | 25MB / 30MB | multipart endpoint-i qalmayıb (2026-10-31) — heç bir media yolu istifadə etmir |
 | Elan qaydaları (`LML`, web `LISTING_MEDIA`) | kod | 3–25 şəkil, 1 video; 10 MB / 200 MB; 640…10 000 px; ≤ 40 MP (yalnız backend); video 5…90 s, kəsmə ilə 600 s-ə qədər; jpeg/png/webp, mp4/mov | **dəyişməz (owner)** |
 | Logo / örtük | kod (`DealerImageStandard`, `CIV`) | logo qısa kənar ≥ 120 → saxlanır 352×352 JPEG 87; örtük ≥ 1010×323, ≤ 10 000, ≤ 40 MP, nisbət 2020:646 ± 5 % → saxlanır olduğu kimi, metadata-sız | [standart §7](LISTING-PHOTO-STANDARD.md) |
-| Sənəd | kod | yalnız PDF, 3 MB | |
+| Sənəd | kod | **yükləmə bağlıdır** (2026-10-31, INV-006); əvvəl yalnız PDF, 3 MB | köhnə sənədlər yalnız oxunur |
 | Normallaşdırma / su nişanı | kod (`ListingPhotoStandard`) | 1024×768 çərçivə, nisbət saxlanır, JPEG 87 sabit, EXIF yox | [LISTING-PHOTO-STANDARD.md](LISTING-PHOTO-STANDARD.md); dəyişmək yalnız sahibin qərarı ilə |
 | Presign ömrü / oxuma linki | kod | PUT 15 dəq, GET 30 dəq | |
 | Web PUT təkrarı | kod | 500 ms, 1500 ms | |
@@ -321,7 +323,7 @@ logo/örtükdə `FailureMapper`.
 | `MEDIA_PRESIGN_RATE_LIMIT` | 429 | istifadəçi limiti | mətn var | qırmızı plitə |
 | `MEDIA_UNSUPPORTED_TYPE` | 400 | MIME/magic bytes/ölçü 0 | "Dəstəklənməyən fayl formatı" | qırmızı plitə |
 | `MEDIA_IMAGE_TOO_LARGE` / `MEDIA_VIDEO_TOO_LARGE` | 400 | 10 MB / 200 MB | "Şəkil çox böyükdür (maks. 10 MB)" / "Video … 200 MB" | qırmızı plitə |
-| `MEDIA_DOCUMENT_TOO_LARGE` | 400 | > 3 MB PDF | "Sənəd çox böyükdür (**maks. 10 MB**)" — yanlış rəqəm (🐞 MEDIA-I18N-005) | — |
+| `MEDIA_DOCUMENT_TOO_LARGE` | — | artıq atılmır (sənəd yükləməsi bağlıdır, INV-006); kod və tərcümə köhnə klientlər üçün qalır | "Sənəd çox böyükdür (maks. 10 MB)" | — |
 | `MEDIA_IMAGE_DIMENSIONS` | 400 | kənar/piksel | "Şəklin ölçüsü {w}×{h}px — tələb olunan aralıq …" | qırmızı plitə |
 | `MEDIA_COVER_DIMENSIONS` | 400 | örtük | mətn var | `FailureMapper` |
 | `MEDIA_IMAGE_BLURRY` / `_FRAMED` / `_SCREENSHOT` | 400 | keyfiyyət | öz mətnləri | qırmızı plitə |
@@ -405,14 +407,13 @@ bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 | ~~MEDIA-PARITY-004~~ | düzəldildi 2026-10-31 (fix/mobile-cover-as-cover) | — | — |
 | ~~MEDIA-ADMIN-001~~ | düzəldildi 2026-10-31 (`AdminMediaError`) | — | — |
 | ~~MEDIA-ADMIN-002~~ | düzəldildi 2026-10-31 — köhnə endpoint silindi | — | — |
-| INV-006, 014, 016 | açıq tapıntılar: ölü `DOCUMENT` növü (owner qərarı), app-da yükləmə xətasının səbəbi, app qalereya videosunun müddəti/kəsmə; INV-011 (kataloq) təxirə salınıb. Qalan INV-001…020 düzəldildi | [`UPLOAD-INVENTORY.md` §4](UPLOAD-INVENTORY.md) | oradakı təkliflər |
+| INV-014, 016 | açıq tapıntılar: app-da yükləmə xətasının səbəbi, app qalereya videosunun müddəti/kəsmə; INV-011 (kataloq) təxirə salınıb. INV-006 (sənəd) bağlandı, qalan INV-001…020 düzəldildi | [`UPLOAD-INVENTORY.md` §4](UPLOAD-INVENTORY.md) | oradakı təkliflər |
 
 **Zəif yerlər (qərar lazımdır):** `MediaDraftRateLimiter` javadoc-u confirm-in də sayıldığını deyir, sayılmır; xəta mesajı
 şəkil slotlarından ~450 px aşağıda (video blokundan sonra) çıxır — 1280-də ekrandan kənarda qala bilər (MEDIA-VIS-010);
 yükləmə gedərkən bucaq siyahısı artıq "1/3" göstərir; `PhotoUploadSlots`-da klaviatura ilə sıra dəyişmə yoxdur (yalnız
 "Əsas şəkil et"); `FileUpload` link sahəsinin label-i yoxdur (yalnız placeholder); stend public
-tətbiqi WebSocket-i `ws://localhost:8080`-ə (real dev portu) açır (e2e infrastruktur, media yox); `validateBusinessDocumentFile`
-ölü kod.
+tətbiqi WebSocket-i `ws://localhost:8080`-ə (real dev portu) açır (e2e infrastruktur, media yox).
 
 **Yoxlanmayıb:** prod S3/CloudFront siyasətləri və CORS; Redis limit store; real S3-də presign PUT-un brauzerdən işləməsi
 (stend lokal saxlancdadır); ffmpeg-in prod konteynerdə mövcudluğu; mobil ekranların real cihazda görünüşü (tap avtomatlaşdırması
@@ -443,3 +444,4 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-31 | Mobil örtüyü `IMAGE` kimi yükləyirdi (elan şəkli qaydaları, örtük qaydası keçilirdi), növü fayl adından təxmin edirdi (`.png` deyilsə `image/jpeg`), loqo/örtük rəddinin səbəbini göstərmirdi → örtük `COVER`, növ baytlardan, boş/10 MB+/şəkil olmayan fayl sorğusuz rədd, hər media kodunun öz mətni (az/en/ru), seçici HEIC əvəzinə JPEG verir | fix/mobile-cover-as-cover |
 | 2026-10-31 | Bütün layihədə fayl yükləmə auditi: hər yükləmə yeri (web, app, admin, backend) bir cədvəldə, hamısına aid ümumi standart S1–S11, uyğunluq matrisi, 16 tapıntı (INV-001…016) → yeni [`UPLOAD-INVENTORY.md`](UPLOAD-INVENTORY.md). Kod dəyişməyib | docs/upload-inventory-audit |
 | 2026-10-31 | Yükləmə auditinin düzəlişləri: köhnə multipart endpoint-ləri silindi; `import-url` — ortaq limit, yalnız şəkil növləri, DNS bir dəfə həll olunur (`RemoteImageFetcher`), idxal faylı yüklənmiş faylın confirm yolundan keçir (elan şəkli də standarta düşür); qonaq yalnız IMAGE/VIDEO; link yapışdırmada rədd olunan fayl `import-url`-ə keçmir; ortaq `validateLogoFile` (web, admin, app); admin elan videosu + redaktədə video itməsi düzəldildi; admin xətaları real səbəblə; mobil OpenAPI kontraktı yeniləndi | docs/upload-inventory-audit |
+| 2026-10-31 | Sənəd (PDF) yükləməsi heç bir formada yox idi, amma presign `DOCUMENT` (3 MB PDF) daxil olmuş hər kəsə açıq idi → presign və confirm `DOCUMENT`-i rədd edir (`UPLOADABLE_KINDS`), köhnə sənədlər oxunur; ölü web/app sənəd yoxlaması silindi (INV-006) | fix/close-document-upload |

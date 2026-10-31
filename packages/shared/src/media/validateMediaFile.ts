@@ -1,4 +1,4 @@
-import { BUSINESS_DOCUMENT_MEDIA, LISTING_MEDIA } from './constants';
+import { LISTING_MEDIA } from './constants';
 import { inspectImageQuality } from './imageQuality';
 import { readFileHeader, sniffImageContentType, sniffVideoContentType } from './sniffMedia';
 
@@ -47,19 +47,6 @@ export function validateVideoFile(file: File): MediaValidationResult {
     return { ok: false, error: 'type' };
   }
   if (file.size > LISTING_MEDIA.maxVideoBytes) {
-    return { ok: false, error: 'size' };
-  }
-  return { ok: true };
-}
-
-export function validateBusinessDocumentFile(file: File): MediaValidationResult {
-  if (!file || file.size <= 0) {
-    return { ok: false, error: 'empty' };
-  }
-  if (!BUSINESS_DOCUMENT_MEDIA.types.includes(file.type as (typeof BUSINESS_DOCUMENT_MEDIA.types)[number])) {
-    return { ok: false, error: 'type' };
-  }
-  if (file.size > BUSINESS_DOCUMENT_MEDIA.maxBytes) {
     return { ok: false, error: 'size' };
   }
   return { ok: true };

@@ -86,7 +86,7 @@ Admin yükləmə xətaları real səbəbi saxlayır: `AdminMediaError` (addım, 
 |---|---|---|---|---|---|---|
 | B1 | `POST /api/media/photos` | qonaq (draft) / daxil olmuş | IMAGE | istifadəçi / draft IP | ✅ listing | `Content-Length` > 10 MB oxunmadan rədd |
 | B2 | `POST /api/mobile/v1/media/photos` | daxil olmuş | IMAGE | istifadəçi | ✅ listing | |
-| B3 | `POST /api/media/presign` (+ mobil) | daxil olmuş | IMAGE, VIDEO, LOGO, COVER, DOCUMENT (INV-006 qərar gözləyir) | istifadəçi | confirm-də | |
+| B3 | `POST /api/media/presign` (+ mobil) | daxil olmuş | IMAGE, VIDEO, LOGO, COVER (DOCUMENT 2026-10-31-dən bağlı — INV-006) | istifadəçi | confirm-də | |
 | B3q | eyni, qonaq (`draftId`) | qonaq | **yalnız IMAGE, VIDEO** (`MS:73, 198`); qonaq confirm-i də | draft IP | confirm-də | |
 | B4 | `PUT /api/media/local/{key}` | yalnız `app.aws.enabled=false` | açar qovluğuna görə | gövdə kəsilir | — | yalnız PENDING açar |
 | B5 | `POST /api/media/confirm` (+ mobil) | sahib | presign-dəki | limit yoxdur (FLOW §9) | ✅ IMAGE/LOGO/COVER, VIDEO sıxılır | |
@@ -134,7 +134,7 @@ Prioritet: **P1** təhlükəsizlik · **P2** standart/paritet · **P3** keyfiyy�
 | INV-003 | P1 | SSRF yoxlaması host-u həll edirdi, `HttpClient` yenidən həll edirdi (DNS rebinding) | `RIF`: httpclient5 `DnsResolver` — ad bir dəfə həll olunur, ünvan yoxlanır, qoşulma həmin ünvana gedir; yönləndirmələr əl ilə, hər addım eyni yoxlamadan keçir; IPv6 ULA, `0.0.0.0/8`, `*.localhost` də bağlıdır | ✅ | `RemoteImageFetcherTest` (9 hal: test DNS-i ilə lokal server — qoşulma yalnız yoxlamanın cavabına gedir) |
 | INV-004 | P1 | `import-url` istənilən `mediaType` qəbul edirdi (şəkil "VIDEO" kimi təsdiqlənirdi) | yalnız IMAGE/LOGO/COVER, qalanı **endirmədən əvvəl** `media.unsupported_type` | ✅ | `HTTP#importUrl_onlyImageKinds_nothingIsDownloadedForAnotherKind` (mutasiya tutuldu) |
 | INV-005 | P1 | Qonaq LOGO/COVER/DOCUMENT yükləyə bilirdi | qonaq presign və confirm yalnız IMAGE/VIDEO | ✅ | `HTTP#guest_mayUploadOnlyListingPhotosAndVideo` (mutasiya tutuldu), `DRH#fullAnonymousFlow…` IMAGE-ə keçdi |
-| INV-006 | P1 | `DOCUMENT` növü ölüdür: heç bir müştəri göndərmir (web 2026-08-30-da çıxarıb, app `documents: const []`), amma daxil olmuş istifadəçi PDF (3 MB) yükləyə bilir | dəyişməyib | ❓ | — |
+| INV-006 | P1 | `DOCUMENT` növü ölü idi: heç bir müştəri göndərmirdi (web 2026-08-30-da çıxarıb, app `documents: const []`), amma daxil olmuş istifadəçi PDF (3 MB) yükləyə bilirdi | presign və confirm `DOCUMENT`-i `media.unsupported_type` ilə rədd edir (web və app); köhnə sənədlər oxunur (imzalı link yalnız müraciətçinin öz `documents/` açarına), açarları hələ bizimki sayılır; ölü kod silindi: web `validateBusinessDocumentFile`/`BUSINESS_DOCUMENT_MEDIA`, app `BusinessDocumentValidator` | ✅ | `HTTP#documentUpload_isClosed_onWebAndApp_andAPhotoCannotBeConfirmedAsOne`, `MSV#presign_document_isClosed_evenForAPdfWithinTheOldLimit`, `AWS#readableUrl_signsOnlyTheOwnersOwnDocuments` |
 | INV-007 | P2 | `import-url` ilə gələn elan şəkli standarta salınmırdı (10 MB orijinal, EXIF/GPS, keyfiyyət yoxlaması yox) | idxal faylı PENDING kimi yazılır və **yüklənmiş faylın confirm yolundan** keçir: ölçü, tip, kənar, 40 MP, keyfiyyət, örtük nisbəti, saxlama standartı; rədd olunanda fayl və qeyd silinir | ✅ | `HTTP#importUrl_listingPhoto_isStoredInTheListingStandard_withoutExif`, `#importUrl_aRefusedImage_isNotKept` (mutasiya tutuldu) |
 | INV-008 | P2 | Web salon profilində örtük yalnız tip/ölçü ilə yoxlanırdı | `validateCoverFile` seçimdə və yükləmədə | ✅ | `VDI` testləri, `UMUT` |
 | INV-009 | P2 | Admin diler formasında loqo/örtük ümumi yoxlama ilə | `validateLogoFile` / `validateCoverFile`, xəta öz mətni ilə | ✅ | `VDI` testləri |
@@ -150,13 +150,14 @@ Prioritet: **P1** təhlükəsizlik · **P2** standart/paritet · **P3** keyfiyy�
 | INV-019 | P2 | Admin elan formasında şəkil limiti 20 idi (sayt 25) | `LISTING_MEDIA.maxImages` | ✅ | kod oxunuşu |
 | INV-020 | P3 | `docs/openapi/mobile-v1.json` `/photos` və `discard.draftId`-siz qalmışdı — `MobileOpenApiContractTest` `dev`-də sınırdı | kontrakt yeniləndi | ✅ | `MobileOpenApiContractTest` |
 
-### INV-006 üçün kontekst (owner qərarı)
+### INV-006 üçün kontekst (owner qərarı: bağlandı 2026-10-31)
 
 `DOCUMENT` = biznes müraciətinə əlavə edilən **sənəd faylları** (VÖEN/qeydiyyat şəhadətnaməsi və s., PDF). Diler
 müraciəti əvvəllər sənəd tələb edirdi; 2026-08-30 (`5130f359`, "Unify dealer applications onto one path") web
 formasından çıxarıldı, app-da da `documents: const []` göndərilir. Backend hələ də qəbul edir (`presign` DOCUMENT, 3 MB
-PDF), admin köhnə müraciətlərin sənədlərini oxuyur (`BusinessApplicationSummary`). Təklif: presign-də bağlamaq,
-köhnə sənədlərin oxunmasını saxlamaq; sənəd funksiyası qayıdanda bir limit və müştəri yoxlaması ilə yenidən açmaq.
+PDF), admin köhnə müraciətlərin sənədlərini oxuyur (`BusinessApplicationSummary`). **Qərar (2026-10-31): bağlandı** —
+yükləmə qapalıdır, köhnə sənədlərin oxunması qalır. Sənəd funksiyası qayıdanda: `UPLOADABLE_KINDS`-ə `DOCUMENT` əlavə
+olunur, bir limit (web, app, server eyni) və müştəri yoxlaması ilə, S1–S11-ə uyğun.
 
 ---
 
@@ -174,6 +175,7 @@ köhnə sənədlərin oxunmasını saxlamaq; sənəd funksiyası qayıdanda bir 
 
 | Tarix | Dəyişiklik | Budaq |
 |---|---|---|
+| 2026-10-31 | INV-006 bağlandı (owner: "ok"): `DOCUMENT` yükləməsi qapalı, ölü web/app sənəd yoxlaması silindi. Açıq: INV-014, INV-016 (🐞), INV-011 (⏸) | fix/close-document-upload |
 | 2026-10-31 | Düzəlişlər: INV-001…005, 007…010, 012, 013, 015 + düzəliş zamanı tapılan INV-017…020. Açıq: INV-006 (❓), INV-014, INV-016 (🐞), INV-011 (⏸) | docs/upload-inventory-audit |
 | 2026-10-31 | Owner qərarları: INV-011 (kataloq) təxirə salındı; INV-015 (admin video) — edilir; INV-006 (PDF) — gözləyir | docs/upload-inventory-audit |
 | 2026-10-31 | İlk tam audit: 11 istifadəçi yeri, 10 admin yeri, 10 backend nöqtəsi; ümumi standart S1–S11; 16 uyğunsuzluq (INV-001…016) | docs/upload-inventory-audit |
