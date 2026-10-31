@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:dio/dio.dart';
 
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
+import 'package:avtoline_mobile/src/core/media/dealer_image_file.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/salon/data/salon_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
@@ -45,12 +47,17 @@ final class SalonRepositoryImpl implements SalonRepository {
   @override
   Future<Result<String>> uploadImage(File file, {required bool isLogo}) async {
     try {
-      final bytes = await file.length();
+      final check = await checkDealerImageFile(file);
+      if (check is DealerImageRefused) {
+        return Failure(ValidationFailure(code: check.code));
+      }
+      final ok = check as DealerImageOk;
+      final bytes = ok.sizeBytes;
       final filename = file.uri.pathSegments.last;
-      final contentType = filename.toLowerCase().endsWith('.png')
-          ? 'image/png'
-          : 'image/jpeg';
-      final mediaType = isLogo ? 'LOGO' : 'IMAGE';
+      // the file's own bytes decide its type (a .png name on a JPEG, or a WebP, was mislabelled)
+      final contentType = ok.contentType;
+      // a cover goes under the cover rules (ratio, 1010×323) — it was sent as IMAGE (MEDIA-PARITY-004)
+      final mediaType = isLogo ? 'LOGO' : 'COVER';
       final presigned = (await _media.presign(
         presignRequest: PresignRequest(
           filename: filename,

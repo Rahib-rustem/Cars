@@ -123,6 +123,7 @@ Domain: media-agent
 Status: Open
 Detail: app marks a refused upload red with an icon, no text; admin `upload.ts` throws "confirm failed"; `video_trim_*`, `draft_required`, `draft_rate_limit` have no text (generic "upload failed"); `document_too_large` says 10 MB, limit is 3 MB. Also: web PUT retries 4xx (MEDIA-WEB-012); app uploads covers as IMAGE not COVER (MEDIA-PARITY-004).
 Evidence: `listing_media_failure_reason_test.dart` (skip), `upload.test.ts` / `useMediaUpload.test.ts` / `mediaI18n.test.ts` (`it.fails`), `logo_cover_upload_test.dart` (skip).
+Update 2026-10-31 (fix/mobile-cover-as-cover): the app's salon/business logo and cover uploads now show each media code's own reason (az/en/ru) and send covers as COVER (MEDIA-PARITY-004 fixed, `logo_cover_upload_test.dart` no longer skipped). Listing-photo failures in the app (MEDIA-MOB-020) and admin (MEDIA-ADMIN-001) are still open.
 
 ### Weakness — upload error shows ~445 px below the photo slots (MEDIA-VIS-010)
 Domain: media-agent

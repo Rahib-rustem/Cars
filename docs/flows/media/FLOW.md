@@ -207,8 +207,11 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
 - Sənəd oxuma: `BAS:240-243` → `toReadableUrls` → `MS.toReadableUrl` (`MS:1223-1245`) URL-dən açarı çıxarır və
   — indi `toReadableOwnDocumentUrls(..., müraciətçi)`: yalnız `{müraciətçi}/documents/` açarları imzalanır, qalanı
   qaytarılmır (əvvəl istənilən açar — MEDIA-SEC-008, yalnız S3 rejimində).
-- Mobil: logo `LOGO`, örtük **`IMAGE`** kimi yüklənir (elan şəkli qaydaları) — web ilə fərq (🐞 MEDIA-PARITY-004).
-  Server salonu saxlayanda belə örtüyü yenidən `COVER` kimi yoxlayır (yuxarıda), ona görə qayda artıq keçilmir.
+- Mobil: logo `LOGO`, örtük **`COVER`** kimi yüklənir (2026-10-31-dək `IMAGE` idi — MEDIA-PARITY-004 düzəldildi). Yükləmədən
+  əvvəl `checkDealerImageFile`: boş / 10 MB-dan böyük / şəkil olmayan fayl öz kodu ilə dərhal rədd, sorğu getmir; növ fayl
+  adından yox, baytlardan (`sniffImageContentType`). Seçici yalnız `imageQuality: 95` (iPhone HEIC → JPEG), kiçiltmə yoxdur.
+  Rədd səbəbi göstərilir: `dealerImageErrorMessage` hər media kodu üçün öz mətnini verir (əvvəl ümumi "yenilənmədi").
+  Köhnə tətbiq versiyası örtüyü hələ `IMAGE` kimi göndərsə, server salonu saxlayanda onu yenidən `COVER` kimi yoxlayır.
 - Web-də yeni müraciət `documents` göndərmir; `validateBusinessDocumentFile`/`BUSINESS_DOCUMENT_MEDIA` (10 MB, şəkil+PDF)
   heç yerdə istifadə olunmur və backend `DOCUMENT` (yalnız PDF, 3 MB) ilə uyğun deyil.
 
@@ -333,7 +336,7 @@ logo/örtükdə `FailureMapper`.
 | Formadan çıxarılan yükləmə | `POST /api/media/discard` (dərhal) | `discard` (dərhal) | eyni |
 | Köhnəlmiş qaralama linki | — (web qaralama saxlamır) | açılanda `HEAD` yoxlaması, silinibsə yenidən yüklənir | |
 | Xəta səbəbi | göstərilir (5 kod istisna) | **göstərilmir** (🐞 MEDIA-MOB-020) | |
-| Örtük qaydası | `COVER` | **`IMAGE`** (🐞 MEDIA-PARITY-004) | |
+| Örtük qaydası | `COVER` | `COVER` (2026-10-31-dən) | eyni |
 | Logo | `LOGO` | `LOGO` | |
 | Link ilə idxal | var (FileUpload) | yoxdur | |
 | Auth | cookie + CSRF | Bearer, CSRF yox | |
@@ -380,7 +383,7 @@ bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 | MEDIA-I18N-004 | 5 media kodunun mətni yoxdur | `errorMessages.ts`, `mapApiError.ts` | az/en/ru `error.media.video_trim_*`, `draft_required`, `draft_rate_limit` əlavə et |
 | MEDIA-I18N-005 | sənəd limiti mətndə 10 MB, kodda 3 MB | `errorMessages.ts` | mətni 3 MB et |
 | MEDIA-MOB-020 | mobil uğursuz yükləmədə səbəb göstərilmir | `listing_media_controller.dart:212-222` | xəta kodunu elementdə saxla, plitə altında ARB mətni göstər |
-| MEDIA-PARITY-004 | mobil örtüyü `IMAGE` kimi yükləyir | `business_application_repository_impl.dart:89`, `salon_repository_impl.dart:53` | `isLogo ? 'LOGO' : 'COVER'` |
+| ~~MEDIA-PARITY-004~~ | düzəldildi 2026-10-31 (fix/mobile-cover-as-cover) | — | — |
 | MEDIA-ADMIN-001 | admin yükləmə xətası səbəbi itirir | `apps/admin/src/shared/media/upload.ts:41,57,68` | cavab gövdəsindəki `code`-u xətaya qoy, `getApiErrorMessage` ilə göstər |
 | MEDIA-ADMIN-002 | köhnə `DELETE /api/cars/{id}/media/{mediaId}` ADMIN-ə icazə verir, servis rədd edir | `MC:33`, `MS:1072` | admin üçün sahiblik yoxlamasını keç və ya endpoint-i sil |
 
@@ -417,3 +420,4 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-31 | Web: 40 MP yoxlaması (`checkOriginalListingImagePixels`) 10 MB yoxlamasından **əvvəl** şəkli tam açırdı — 60 MB / 100 MP seçim zəif telefonda səhifəni dondura bilərdi, şəkil də iki dəfə açılırdı → 40 MP `validateListingImageFile`-ın içinə köçdü: əvvəl ölçü və tip (açmadan), sonra bir decode. Qaydalar dəyişməyib; MEDIA-PARITY-003 bağlandı | fix/photo-size-check-first |
 | 2026-10-31 | Təmizləmə işi defolt **söndürülü + dry-run** idi və heç bir mühitdə açılmamışdı — atılmış forma, formadan silinən, redaktədə elandan çıxarılan fayllar **heç vaxt silinmirdi**; web formadan silinəndə serverə heç nə demirdi → iş defolt açıq və real silir (48 saat + bütün cədvəllərdə istinad yoxlaması), silinən faylın `media_uploads` qeydi də gedir; web üçün `POST /api/media/discard` (bu ziyarətdə yüklənmiş, elana bağlanmamış fayl dərhal silinir); mobil qaralama açılanda silinmiş linki aşkar edib telefondakı nüsxədən yenidən yükləyir | fix/media-orphan-cleanup |
 | 2026-10-31 | Loqo və örtük yükləndiyi kimi saxlanırdı (10 MB loqo, EXIF/GPS ilə); örtüyün nisbəti yoxlanmırdı (1508×401 də keçirdi — testdə qəsdən "flexible ratio" idi); tətbiqin `IMAGE` kimi yüklədiyi örtük salonda `COVER` yoxlamasını keçirdi → mənbədə ölçülmüş standart: loqo 352×352 JPEG 87, örtük piksel olaraq olduğu kimi + metadata itkisiz silinir + nisbət 2020:646 ± 5 % (web və server); başqa növ kimi təsdiqlənmiş yükləmə həmin növ kimi yenidən yoxlanır. Mövcud loqo/örtüklər yenidən emal edilməyib | fix/dealer-logo-cover-standard |
+| 2026-10-31 | Mobil örtüyü `IMAGE` kimi yükləyirdi (elan şəkli qaydaları, örtük qaydası keçilirdi), növü fayl adından təxmin edirdi (`.png` deyilsə `image/jpeg`), loqo/örtük rəddinin səbəbini göstərmirdi → örtük `COVER`, növ baytlardan, boş/10 MB+/şəkil olmayan fayl sorğusuz rədd, hər media kodunun öz mətni (az/en/ru), seçici HEIC əvəzinə JPEG verir | fix/mobile-cover-as-cover |

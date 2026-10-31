@@ -1029,6 +1029,28 @@ class AppLocalizationsAz extends AppLocalizations {
       'Bu adla artıq bir səhifə var. Başqa ad seçin.';
 
   @override
+  String get mediaImageTooLargeError => 'Şəkil çox böyükdür (maks. 10MB).';
+
+  @override
+  String get mediaUnsupportedTypeError =>
+      'Yalnız PNG, JPG və WEBP qəbul edilir.';
+
+  @override
+  String get mediaDecodeFailedError => 'Boş və ya zədələnmiş şəkil faylı.';
+
+  @override
+  String get mediaLogoDimensionsError =>
+      'Loqo ən az 120 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.';
+
+  @override
+  String get mediaCoverDimensionsError =>
+      'Örtük ən az 1010×323 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.';
+
+  @override
+  String get mediaCoverRatioError =>
+      'Örtük enli banner olmalıdır: eni hündürlüyündən təxminən 3,1 dəfə böyük (məsələn 2020×646 px).';
+
+  @override
   String get mediaDuplicateImageError =>
       'Bu şəkil artıq əlavə edilib — loqo və örtük şəkilləri arasında (və örtük şəkillərinin öz aralarında) təkrar ola bilməz.';
 
