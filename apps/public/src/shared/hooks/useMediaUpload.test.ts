@@ -17,7 +17,7 @@ vi.mock('@cars/shared/media', async () => {
 
 const {
   MediaPutError, createMediaDraft, getUploadedImageDimensions, importMediaFromUrl,
-  resolveMediaUploadErrorMessage, uploadFileViaPresign, uploadListingPhoto,
+  discardUpload, resolveMediaUploadErrorMessage, uploadFileViaPresign, uploadListingPhoto,
 } = await import('./useMediaUpload');
 
 const S3_PUT = 'https://cars-media-prod.s3.eu-central-1.amazonaws.com/uploads/7/photos/a.jpg?X-Amz-Signature=x';
@@ -89,6 +89,23 @@ describe('uploadListingPhoto', () => {
     const refusal = Object.assign(new Error('400'), { response: { status: 400, data: { code: 'media.image_blurry' } } });
     post.mockRejectedValue(refusal);
     await expect(uploadListingPhoto(file())).rejects.toBe(refusal);
+  });
+});
+
+describe('discardUpload', () => {
+  it('posts the URL (and a guest\'s draftId) to /media/discard', async () => {
+    post.mockResolvedValue({ data: undefined });
+    await discardUpload(PUBLIC);
+    await discardUpload(PUBLIC, 'd-1');
+    expect(post).toHaveBeenNthCalledWith(1, '/media/discard', { publicUrl: PUBLIC });
+    expect(post).toHaveBeenNthCalledWith(2, '/media/discard', { publicUrl: PUBLIC, draftId: 'd-1' });
+  });
+
+  it('a failure never throws (the tile is already gone) — its real cause is logged', async () => {
+    const cause = new Error('403 media.not_authorized');
+    post.mockRejectedValue(cause);
+    await expect(discardUpload(PUBLIC)).resolves.toBeUndefined();
+    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('discard failed'), PUBLIC, cause);
   });
 });
 

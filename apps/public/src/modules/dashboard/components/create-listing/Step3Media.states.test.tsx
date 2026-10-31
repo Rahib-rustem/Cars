@@ -20,11 +20,13 @@ vi.mock('next/navigation', () => ({
 }));
 
 const uploadListingPhoto = vi.fn();
+const discardUpload = vi.fn();
 vi.mock('@/shared/hooks/useMediaUpload', async () => {
   const actual = await vi.importActual<typeof import('@/shared/hooks/useMediaUpload')>('@/shared/hooks/useMediaUpload');
   return {
     ...actual,
     uploadListingPhoto: (...args: unknown[]) => uploadListingPhoto(...args),
+    discardUpload: (...args: unknown[]) => discardUpload(...args),
   };
 });
 
@@ -73,6 +75,7 @@ const tiles = () => Array.from(document.querySelectorAll('img')).map((i) => i.ge
 
 beforeEach(() => {
   uploadListingPhoto.mockReset();
+  discardUpload.mockReset();
   validateListingImageFile.mockReset();
   validateListingImageFile.mockResolvedValue({ ok: true });
   let blob = 0;
@@ -171,6 +174,24 @@ describe('Step3Media — photo step states', () => {
     expect(form().imageUrls).not.toContain('http://s/1/photos/c.jpg');
     expect(form().imageUrls).toHaveLength(2);
   });
+
+  it.each([undefined, 'd3333333-3333-3333-3333-333333333333'])(
+    'removing a photo uploaded on this visit deletes it on the server at once (draftId %s); a listing\'s existing photo is not',
+    async (draftId) => {
+      uploadListingPhoto.mockResolvedValue('http://s/1/photos/new.jpg');
+      const { form } = renderStep3({ draftId, initial: { imageUrls: ['http://s/1/photos/existing.jpg'] } });
+      await userEvent.upload(imageInput(), photo());
+      await waitFor(() => expect(form().imageUrls).toEqual(['http://s/1/photos/existing.jpg', 'http://s/1/photos/new.jpg']));
+      await waitFor(() => expect(screen.queryByText(az['listing.media.uploading'])).toBeNull(), { timeout: 2000 });
+
+      await userEvent.click(screen.getAllByRole('button', { name: az['listing.media.remove'] })[1]);
+      expect(discardUpload).toHaveBeenCalledWith('http://s/1/photos/new.jpg', draftId);
+
+      await userEvent.click(screen.getAllByRole('button', { name: az['listing.media.remove'] })[0]);
+      expect(form().imageUrls).toEqual([]);
+      expect(discardUpload).toHaveBeenCalledTimes(1); // the existing photo is left for the listing update
+    },
+  );
 
   it.each([undefined, 'd2222222-2222-2222-2222-222222222222'])('auth state %s: identical calls, only the draftId differs', async (draftId) => {
     uploadListingPhoto.mockResolvedValue('http://s/x.jpg');

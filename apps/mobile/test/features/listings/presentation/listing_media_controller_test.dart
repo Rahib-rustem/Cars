@@ -87,6 +87,52 @@ void main() {
   });
 
   test(
+    'a reopened draft whose upload the server swept goes back to queued; the rest stay uploaded',
+    () async {
+      final uploader = _Uploader(gone: {'https://media/1.jpg'});
+      final controller = ListingMediaController(uploader);
+      controller.restore([
+        ListingMediaDraftItem(asset: _asset('1'), publicUrl: 'https://media/1.jpg'),
+        ListingMediaDraftItem(asset: _asset('2'), publicUrl: 'https://media/2.jpg'),
+        ListingMediaDraftItem(asset: _asset('3')),
+      ]);
+
+      await controller.verifyRestoredUploads();
+
+      expect(controller.items[0].status, ListingMediaUploadStatus.queued);
+      expect(controller.items[0].uploaded, isNull);
+      expect(controller.items[1].status, ListingMediaUploadStatus.uploaded);
+      expect(controller.items[2].status, ListingMediaUploadStatus.queued);
+      expect(uploader.checked, ['https://media/1.jpg', 'https://media/2.jpg']);
+      expect(controller.readyForSubmitWithMinimum(1), isFalse);
+    },
+  );
+
+  test('a listing\'s existing media is never checked on restore', () async {
+    final uploader = _Uploader(gone: {'https://media/1.jpg'});
+    final controller = ListingMediaController(uploader);
+    controller.restore([
+      ListingMediaDraftItem(
+        asset: ListingMediaAsset(
+          localId: 'existing-1',
+          path: '',
+          filename: '1.jpg',
+          contentType: 'image/jpeg',
+          sizeBytes: 1,
+          type: ListingMediaType.image,
+          origin: ListingMediaOrigin.existingListing,
+        ),
+        publicUrl: 'https://media/1.jpg',
+      ),
+    ]);
+
+    await controller.verifyRestoredUploads();
+
+    expect(uploader.checked, isEmpty);
+    expect(controller.items.single.status, ListingMediaUploadStatus.uploaded);
+  });
+
+  test(
     'removing existing listing media defers deletion until update',
     () async {
       final uploader = _Uploader();
@@ -129,15 +175,27 @@ ListingMediaAsset _asset(
 );
 
 final class _Uploader implements ListingMediaUploader {
-  _Uploader({this.failFirst = false, this.waitForCancel = false});
+  _Uploader({
+    this.failFirst = false,
+    this.waitForCancel = false,
+    this.gone = const {},
+  });
 
   final bool failFirst;
   final bool waitForCancel;
+  final Set<String> gone;
   var attempts = 0;
   final discarded = <String>[];
+  final checked = <String>[];
 
   @override
   Future<void> discard(String publicUrl) async => discarded.add(publicUrl);
+
+  @override
+  Future<bool> isStored(String publicUrl) async {
+    checked.add(publicUrl);
+    return !gone.contains(publicUrl);
+  }
 
   @override
   Future<UploadedListingMedia> upload(

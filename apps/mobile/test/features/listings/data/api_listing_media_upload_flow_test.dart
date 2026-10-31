@@ -165,6 +165,19 @@ void main() {
     },
   );
 
+  test('isStored: 404 or 403 → gone; 200 → stored; a network error says nothing → stored', () async {
+    final s = stack();
+    s.backend.headStatus = 404;
+    expect(await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'), isFalse);
+    s.backend.headStatus = 403;
+    expect(await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'), isFalse);
+    s.backend.headStatus = 200;
+    expect(await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'), isTrue);
+    s.backend.headThrows = true;
+    expect(await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'), isTrue);
+    expect(s.backend.calls.where((c) => c.startsWith('HEAD ')), hasLength(3));
+  });
+
   test('a retry of the same picked file presigns the same uploadKey', () async {
     final s = stack();
     for (var i = 0; i < 2; i++) {
@@ -305,6 +318,8 @@ final class _FakeBackend implements HttpClientAdapter {
   int photoBytes = 0;
   int photoStatus = 200;
   Map<String, Object?>? photoBody;
+  int headStatus = 200;
+  bool headThrows = false;
 
   @override
   Future<ResponseBody> fetch(
@@ -312,6 +327,16 @@ final class _FakeBackend implements HttpClientAdapter {
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
   ) async {
+    if (options.method == 'HEAD') {
+      if (headThrows) {
+        throw DioException.connectionError(
+          requestOptions: options,
+          reason: 'offline',
+        );
+      }
+      calls.add('HEAD ${options.uri}');
+      return ResponseBody.fromString('', headStatus);
+    }
     if (options.method == 'PUT') {
       calls.add('PUT ${options.uri}');
       options.headers.forEach((k, v) => putHeaders[k.toLowerCase()] = '$v');

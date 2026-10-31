@@ -4,6 +4,7 @@ import com.cars.common.ApiErrors;
 import com.cars.common.ClientIp;
 import com.cars.common.ErrorCode;
 import com.cars.media.dto.ConfirmUploadRequest;
+import com.cars.media.dto.DiscardUploadRequest;
 import com.cars.media.dto.ImportUrlRequest;
 import com.cars.media.dto.MediaDraftResponse;
 import com.cars.media.dto.PresignRequest;
@@ -90,6 +91,24 @@ public class MediaPresignController {
         String draft = requireDraftUuid(draftId);
         return ResponseEntity.ok(mediaService.uploadListingPhoto(
                 null, draft, ClientIp.from(httpRequest), httpRequest.getInputStream(), httpRequest.getContentLengthLong()));
+    }
+
+    /**
+     * A photo the user removed from the form before publishing: deleted at once (not left for the
+     * nightly sweep). Only the caller's own upload that is not on a listing — an attached photo
+     * removed while editing stays until the listing is saved (then the sweep takes it).
+     */
+    @PostMapping("/discard")
+    public ResponseEntity<Void> discard(
+            @Valid @RequestBody DiscardUploadRequest request,
+            @AuthenticationPrincipal User user
+    ) {
+        if (user != null) {
+            mediaService.discardPendingUpload(user.getId(), request.getPublicUrl());
+        } else {
+            mediaService.discardPendingDraftUpload(requireDraftUuid(request.getDraftId()), request.getPublicUrl());
+        }
+        return ResponseEntity.noContent().build();
     }
 
     private static String requireDraftId(String draftId) {

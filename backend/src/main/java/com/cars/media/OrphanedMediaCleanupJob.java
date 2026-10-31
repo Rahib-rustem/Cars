@@ -31,11 +31,12 @@ import java.util.regex.Pattern;
  * abandons the create-listing form (or a script that calls /media/presign repeatedly and never
  * confirms) leaves the object in storage forever with nothing to ever clean it up otherwise.
  *
- * Two independent safety gates, both default-safe: {@code app.media.orphan-cleanup-enabled}
- * (off by default, same posture as VehicleCatalogBackfillRunner — review before switching on
- * per environment) and {@code app.media.orphan-cleanup-dry-run} (on by default even once
- * enabled — logs exactly what it would delete for as many real runs as needed before the second
- * flag is flipped to actually start deleting anything).
+ * Also sweeps a photo removed from the form before publishing and a photo dropped from an edited
+ * listing — both stop being referenced. The upload's media_uploads row goes with the object.
+ *
+ * On by default (since 2026-10-31 — before, it was off and in dry-run, so nothing was ever deleted).
+ * {@code app.media.orphan-cleanup-dry-run=true} only logs what would go. The safety is the grace
+ * period plus MediaReferenceChecker, which covers every table that stores an upload URL.
  */
 @Slf4j
 @Component
@@ -51,13 +52,14 @@ public class OrphanedMediaCleanupJob {
             Pattern.compile("^(?:\\d+|draft-[0-9a-fA-F-]{36})/(photos|videos|documents)/[^/]+$");
 
     private final MediaReferenceChecker referenceChecker;
+    private final MediaUploadRegistry uploads;
     @Autowired(required = false)
     private S3Client s3Client;
 
-    @Value("${app.media.orphan-cleanup-enabled:false}")
+    @Value("${app.media.orphan-cleanup-enabled:true}")
     private boolean enabled;
 
-    @Value("${app.media.orphan-cleanup-dry-run:true}")
+    @Value("${app.media.orphan-cleanup-dry-run:false}")
     private boolean dryRun;
 
     @Value("${app.media.orphan-cleanup-grace-hours:48}")
@@ -105,6 +107,7 @@ public class OrphanedMediaCleanupJob {
                         dryRun ? "found (dry run)" : "deleting", c.relativeKey(), c.lastModified(), c.sizeBytes());
                 if (!dryRun) {
                     deleteObject(c.relativeKey());
+                    uploads.forgetSwept(c.relativeKey());
                     deleted++;
                     bytesReclaimed += c.sizeBytes();
                 }

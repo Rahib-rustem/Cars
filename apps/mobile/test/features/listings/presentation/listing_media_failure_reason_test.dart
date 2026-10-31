@@ -101,6 +101,9 @@ final class _RefusingUploader implements ListingMediaUploader {
   final String code;
   @override
   Future<void> discard(String publicUrl) async {}
+
+  @override
+  Future<bool> isStored(String publicUrl) async => true;
   @override
   Future<UploadedListingMedia> upload(
     ListingMediaAsset asset, {

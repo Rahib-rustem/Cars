@@ -199,6 +199,14 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-ORPHAN-003 | Qonaq draft faylı: dərc olunub → qalır; atılıb → silinir | müsbət | BE | inteqrasiya | `HTTP#guestPhotos_handedOverAtPublish_keepTheirDraftKey_andSurviveTheOrphanSweep` | 🧪 |
 | MEDIA-ORPHAN-004 | İstinad yoxlaması bütün cədvəllərdə (car_media, dealers, business_applications, verification, brand authorization; jsonb və mətn) | müsbət | BE | inteqrasiya | `REF#*` (15 test) | ✅ |
 | MEDIA-ORPHAN-005 | S3 rejimində siyahı/sil (paginator) | şəbəkə | BE | inteqrasiya | — (S3 mock yoxdur) | ❌ |
+| MEDIA-ORPHAN-006 | Defolt: iş açıq, dry-run söndürülü, 48 saat (əvvəl söndürülü + dry-run) | uyğunluq | BE | inteqrasiya | `HTTP#sweep_isOnByDefault_andDeletesForReal` | ✅ |
+| MEDIA-ORPHAN-007 | Redaktədə elandan çıxarılan şəkil: faylı və `media_uploads` qeydi silinir, elanda qalanlar qalır | müsbət | BE | inteqrasiya | `HTTP#sweep_aPhotoDroppedFromAnEditedListing_isDeleted_withItsRow_theKeptOnesStay` | 🧪 (`forgetSwept` söndürüldü → test sındı) |
+| MEDIA-ORPHAN-008 | Web `/discard`: öz bağlanmamış yükləmə → 204, fayl+qeyd dərhal silinir; elandakı şəkil → 4xx, qalır; yad → 403; CSRF-siz → 403 | təhlükəsizlik | BE | inteqrasiya | `HTTP#discard_web_signedIn_removedBeforePublishing_…` | 🧪 (`requireConfirmable` söndürüldü → test sındı) |
+| MEDIA-ORPHAN-009 | Web `/discard` qonaq: yalnız öz draft-ı; draftId-siz → `media.draft_required`; başqa draft → 403 | təhlükəsizlik | BE | inteqrasiya | `HTTP#discard_web_guest_ownDraftOnly` | ✅ |
+| MEDIA-ORPHAN-010 | Web forma: bu ziyarətdə yüklənmiş şəkil silinəndə `discardUpload(url, draftId)`; elanın mövcud şəkli silinəndə çağırılmır | müsbət | WEB | unit | `S3S#removing a photo uploaded on this visit …` (2 hal) | ✅ |
+| MEDIA-ORPHAN-011 | `discardUpload` gövdəsi `{publicUrl, draftId?}`; xəta atılmır, real səbəb log-a yazılır | şəbəkə | WEB | unit | `UMUT#discardUpload …` (2 test) | ✅ |
+| MEDIA-ORPHAN-012 | Mobil qaralama: silinmiş link (404/403) → `queued`, yenidən yüklənir; qalanlar `uploaded`; elanın mövcud mediası yoxlanmır | müsbət | MOB | unit | `LMCT#a reopened draft whose upload the server swept …`, `LMCT#a listing's existing media is never checked …` | ✅ |
+| MEDIA-ORPHAN-013 | Mobil `isStored`: 404/403 → yox; 200 → var; şəbəkə xətası → var | şəbəkə | MOB | inteqrasiya (real Dio) | `AMF#isStored: …` | ✅ |
 
 ## Qaydalar (dəyişməz — yalnız test olunur)
 

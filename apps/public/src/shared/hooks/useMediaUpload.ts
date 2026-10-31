@@ -186,6 +186,20 @@ export async function uploadListingPhoto(file: File, draftId?: string): Promise<
   return data.publicUrl;
 }
 
+/**
+ * Deletes an upload the user removed from the form before it was ever on a listing (POST
+ * /media/discard). Best effort: the tile is already gone, and the nightly orphan sweep removes the
+ * file anyway — a failure is logged with its real cause, never shown. The server refuses a photo
+ * that is already on a listing, so removing one while editing never deletes it here.
+ */
+export async function discardUpload(publicUrl: string, draftId?: string): Promise<void> {
+  try {
+    await apiClient.post('/media/discard', { publicUrl, ...(draftId ? { draftId } : {}) });
+  } catch (err: unknown) {
+    console.warn('[media-upload] discard failed, the nightly sweep will remove it:', publicUrl, err);
+  }
+}
+
 /** Backend downloads the remote file and stores it in our S3/local storage. */
 export async function importMediaFromUrl(
   sourceUrl: string,

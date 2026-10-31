@@ -16,6 +16,7 @@ import {
 } from '@cars/shared/media';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import {
+  discardUpload,
   resolveMediaUploadErrorMessage,
   uploadListingPhoto,
   useMediaUpload,
@@ -72,6 +73,10 @@ export function Step3Media({
   // after being removed and re-added under a new blob) has to be caught by
   // hashing the file itself, before it ever uploads.
   const imageHashesRef = useRef<Map<string, string>>(new Map());
+  // Uploads made on this visit of the form (never a listing's existing media) — removing one deletes
+  // it on the server at once instead of leaving it for the nightly orphan sweep.
+  const sessionUploadsRef = useRef<Set<string>>(new Set());
+  const draftIdRef = useRef<string | undefined>(undefined);
 
   const { uploading, progress, error, uploadVideo, clearError, setError } = useMediaUpload(
     (err) => resolveMediaUploadErrorMessage(err, t('listing.media.uploadFailed'), t),
@@ -181,6 +186,7 @@ export function Step3Media({
     let draftId: string | undefined;
     try {
       draftId = await ensureDraftId();
+      draftIdRef.current = draftId;
     } catch (err: unknown) {
       blobs.forEach((blob) => removeBlobFromForm(blob));
       setError(resolveMediaUploadErrorMessage(err, t('listing.media.uploadFailed'), t));
@@ -215,6 +221,7 @@ export function Step3Media({
 
       try {
         const remote = await uploadListingPhoto(file, draftId);
+        sessionUploadsRef.current.add(remote);
         const replaced = imageUrlsRef.current.map((u) => (u === blob ? remote : u));
         imageUrlsRef.current = replaced;
         imageHashesRef.current.delete(blob);
@@ -257,6 +264,7 @@ export function Step3Media({
     if (!trimCandidate) return;
     const { file, durationSeconds } = trimCandidate;
     const draftId = await ensureDraftId();
+    draftIdRef.current = draftId;
     // The modal now always opens, even for a video that already fits — most pickers confirm
     // without touching the handles. Only send trim params (and make the server actually cut +
     // re-encode) when the user picked a real sub-range; a confirmed full range uploads the
@@ -270,6 +278,9 @@ export function Step3Media({
     if (!result || !('url' in result)) {
       throw new Error('video trim/upload failed');
     }
+    sessionUploadsRef.current.add(result.url);
+    // a video picked over this visit's earlier one replaces it — the earlier file is no longer used
+    if (form.videoUrl && form.videoUrl !== result.url) discardIfThisVisit(form.videoUrl);
     onChange({ videoUrl: result.url });
     setTrimCandidate(null);
   }
@@ -283,6 +294,7 @@ export function Step3Media({
         // delete action, not an upload failure) must let the same photo be
         // re-added afterward instead of permanently reading as a duplicate.
         imageHashesRef.current.delete(url);
+        discardIfThisVisit(url);
       });
 
       imageUrlsRef.current = patch.imageUrls;
@@ -290,8 +302,14 @@ export function Step3Media({
     }
 
     if (patch.videoUrl === '') {
+      if (form.videoUrl) discardIfThisVisit(form.videoUrl);
       onChange({ videoUrl: '' });
     }
+  }
+
+  function discardIfThisVisit(url: string) {
+    if (!sessionUploadsRef.current.delete(url)) return;
+    void discardUpload(url, draftIdRef.current);
   }
 
   const uploadError = error

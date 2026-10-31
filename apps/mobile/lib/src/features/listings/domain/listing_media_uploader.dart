@@ -38,4 +38,9 @@ abstract interface class ListingMediaUploader {
   });
 
   Future<void> discard(String publicUrl);
+
+  /// Whether an earlier upload is still in storage. A draft keeps its uploaded URLs on the phone;
+  /// the server sweeps uploads that no listing uses after a grace period, so a draft reopened
+  /// days later may point at a deleted file. False only when storage answers that it is gone.
+  Future<bool> isStored(String publicUrl);
 }

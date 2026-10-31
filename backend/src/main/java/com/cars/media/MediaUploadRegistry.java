@@ -115,6 +115,15 @@ public class MediaUploadRegistry {
         });
     }
 
+    /**
+     * The orphan sweep deleted this object — nothing in the database references it any more (also an
+     * ATTACHED photo dropped from an edited listing), so its row goes too, whatever its status.
+     */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void forgetSwept(String key) {
+        repository.findByStorageKeyForUpdate(key).ifPresent(repository::delete);
+    }
+
     /** Import-from-URL writes and validates the object itself — registered as CONFIRMED. */
     @Transactional
     public void registerConfirmed(String key, Long ownerUserId, String mediaType, Integer width, Integer height) {

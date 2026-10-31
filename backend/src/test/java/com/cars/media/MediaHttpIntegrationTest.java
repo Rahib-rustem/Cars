@@ -112,6 +112,7 @@ class MediaHttpIntegrationTest {
     @Autowired private OrphanedMediaCleanupJob cleanupJob;
     @Autowired private JdbcTemplate jdbcTemplate;
     @Autowired private ObjectMapper objectMapper;
+    @Autowired private org.springframework.core.env.Environment environment;
 
     @MockitoBean
     private com.cars.ai.ListingModerationService listingModerationService;
@@ -696,6 +697,80 @@ class MediaHttpIntegrationTest {
         cleanupJob.run();
         for (String url : urls) assertTrue(Files.exists(stored(url)), "attached draft photo survives: " + url);
         assertFalse(Files.exists(stored(abandoned)), "an abandoned guest draft upload is swept");
+    }
+
+    // ─── /api/media/discard (web) and the orphan sweep ─────────────────────
+
+    @Test
+    void discard_web_signedIn_removedBeforePublishing_isDeletedAtOnce_aListingPhotoIsRefusedAndKept() throws Exception {
+        User user = newUser(Role.BUYER);
+        String loose = uploadAsUser(user, photo(900, 700), null);
+        mockMvc.perform(json(post("/api/media/discard"), Map.of("publicUrl", loose)).cookie(session(user)).with(csrf()))
+                .andExpect(status().isNoContent());
+        assertFalse(Files.exists(stored(loose)), "a photo removed from the form is deleted at once");
+        assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT count(*) FROM media_uploads WHERE storage_key = ?", Integer.class, relativeKey(loose)));
+
+        List<String> onListing = threeUserPhotos(user);
+        carService.createCar(listing(onListing), user.getId());
+        mockMvc.perform(json(post("/api/media/discard"), Map.of("publicUrl", onListing.get(0))).cookie(session(user)).with(csrf()))
+                .andExpect(status().is4xxClientError());
+        assertTrue(Files.exists(stored(onListing.get(0))), "a photo on a listing is never discarded");
+
+        User stranger = newUser(Role.BUYER);
+        String someoneElses = uploadAsUser(user, photo(900, 700), null);
+        mockMvc.perform(json(post("/api/media/discard"), Map.of("publicUrl", someoneElses)).cookie(session(stranger)).with(csrf()))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(json(post("/api/media/discard"), Map.of("publicUrl", someoneElses)).cookie(session(user)))
+                .andExpect(status().isForbidden()); // no CSRF
+        assertTrue(Files.exists(stored(someoneElses)));
+    }
+
+    @Test
+    void discard_web_guest_ownDraftOnly() throws Exception {
+        String ip = newIp();
+        String draftId = mintDraft(ip);
+        String url = uploadAsGuest(draftId, ip, photo(900, 700));
+        mockMvc.perform(json(post("/api/media/discard"), Map.of("publicUrl", url, "draftId", mintDraft(ip)))
+                        .with(csrf()).with(ip(ip)))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(json(post("/api/media/discard"), Map.of("publicUrl", url)).with(csrf()).with(ip(ip)))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.draft_required"));
+        assertTrue(Files.exists(stored(url)));
+        mockMvc.perform(json(post("/api/media/discard"), Map.of("publicUrl", url, "draftId", draftId))
+                        .with(csrf()).with(ip(ip)))
+                .andExpect(status().isNoContent());
+        assertFalse(Files.exists(stored(url)));
+    }
+
+    @Test
+    void sweep_aPhotoDroppedFromAnEditedListing_isDeleted_withItsRow_theKeptOnesStay() throws Exception {
+        User user = newUser(Role.BUYER);
+        List<String> first = threeUserPhotos(user);
+        CarResponse car = carService.createCar(listing(first), user.getId());
+        String added = uploadAsUser(user, photo(900, 700), null);
+        List<String> edited = List.of(first.get(1), first.get(2), added);
+        carService.updateCar(car.getId(), listing(edited), user.getId());
+
+        ReflectionTestUtils.setField(cleanupJob, "enabled", true);
+        ReflectionTestUtils.setField(cleanupJob, "dryRun", false);
+        ReflectionTestUtils.setField(cleanupJob, "graceHours", 0);
+        Thread.sleep(20);
+        cleanupJob.run();
+
+        assertFalse(Files.exists(stored(first.get(0))), "the dropped photo is swept");
+        assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT count(*) FROM media_uploads WHERE storage_key = ?", Integer.class, relativeKey(first.get(0))));
+        for (String url : edited) assertTrue(Files.exists(stored(url)), "a photo still on the listing stays: " + url);
+    }
+
+    @Test
+    void sweep_isOnByDefault_andDeletesForReal() {
+        // what the application starts with (application.properties) — before 2026-10-31 it was off
+        // and in dry-run, so no abandoned upload was ever deleted
+        assertEquals("true", environment.getProperty("app.media.orphan-cleanup-enabled"));
+        assertEquals("false", environment.getProperty("app.media.orphan-cleanup-dry-run"));
+        assertEquals("48", environment.getProperty("app.media.orphan-cleanup-grace-hours"));
     }
 
     @Test
