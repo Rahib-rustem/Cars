@@ -17,7 +17,7 @@
 `QP` = `media/MediaImageQualityProbeTest.java` · `MB` = `media/MediaMagicBytesTest.java` · `EXIF` = `media/ExifOrientationTest.java` ·
 `CIVT` = `media/CoverImageValidatorTest.java` · `CUH` = `media/CoverUploadHttpTest.java` · `CDN` = `media/MediaServiceCdnUrlTest.java` ·
 `MMCT` = `media/MobileMediaControllerTest.java` · `SEC` = `config/SecurityConfigIntegrationTest.java` · `CSM` = `car/CarServiceMediaTest.java` ·
-`LMP` = `ai/ListingModerationPipelineTest.java` · `PSTD` = `media/ListingPhotoStandardTest.java`.
+`LMP` = `ai/ListingModerationPipelineTest.java` · `DIF` = `apps/mobile/test/core/media/dealer_image_file_test.dart` · `PSTD` = `media/ListingPhotoStandardTest.java`.
 Web: `UMUT` = `apps/public/src/shared/hooks/useMediaUpload.test.ts` · `S3S` = `apps/public/src/modules/dashboard/components/create-listing/Step3Media.states.test.tsx` ·
 `S3T` = `…/create-listing/Step3Media.test.tsx` · `VTM` = `…/create-listing/VideoTrimModal.test.tsx` · `MI18N` = `…/create-listing/mediaI18n.test.ts` ·
 `LMR` = `packages/shared/src/media/listingMediaRules.test.ts` · `VMFT` = `packages/shared/src/media/validateMediaFile.test.ts` ·
@@ -303,7 +303,10 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-MOB-024 | Real cihazda kamera/qalereya seçimi | vizual | MOB | vizual | — (tap avtomatlaşdırması yoxdur) | ❌ |
 | MEDIA-MOB-030 | Biznes/salon logosu `LOGO` kimi presign → PUT → confirm, təsdiqlənmiş URL | müsbət | MOB | inteqrasiya | `LCU#business application: logo goes …`, `LCU#salon profile: logo goes …` | ✅ |
 | MEDIA-MOB-031 | Logo confirm rəddi → `Failure` | şəbəkə | MOB | inteqrasiya | `LCU#…: a refused confirm comes back as a Failure, …` (2) | ✅ |
-| MEDIA-PARITY-004 | Mobil örtük `COVER` qaydası ilə yüklənməlidir (indi `IMAGE`) | uyğunluq | MOB | inteqrasiya | `LCU#…: a cover is uploaded under the cover rules … — BUG MEDIA-PARITY-004` (skip ×2) | 🐞 |
+| MEDIA-PARITY-004 | Mobil örtük `COVER` qaydası ilə yüklənir (2026-10-31-dək `IMAGE` idi) | uyğunluq | MOB | inteqrasiya | `LCU#…: a cover is uploaded under the cover rules (COVER, like web) — MEDIA-PARITY-004 fixed` (×2) | 🧪 (`IMAGE`-ə qaytarıldı → test sındı) |
+| MEDIA-MOB-032 | Növ fayl adından yox, baytlardan: `.png` adlı WebP → `image/webp` (presign və PUT) | uyğunluq | MOB | inteqrasiya | `LCU#…: the type comes from the bytes, not the name …` (×2), `DIF#sniff: …` | ✅ |
+| MEDIA-MOB-033 | 10 MB-dan böyük, boş və ya şəkil olmayan loqo/örtük → öz kodu ilə `ValidationFailure`, heç bir sorğu getmir | mənfi | MOB | inteqrasiya | `LCU#…: over 10 MB, empty or not an image …` (×2) | ✅ |
+| MEDIA-MOB-034 | Serverin rədd kodu saxlanır və səbəb kimi göstərilir: hər media kodunun öz mətni (az/en/ru), başqa kodlar ümumi mətnə | UI-vəziyyət | MOB | unit + inteqrasiya | `DIF#$locale: every media code has its own message …` (×3), `LCU#…: the server's refusal keeps its code …` (×2) | ✅ |
 
 ## i18n
 

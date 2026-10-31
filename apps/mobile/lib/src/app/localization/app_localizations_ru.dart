@@ -1034,6 +1034,29 @@ class AppLocalizationsRu extends AppLocalizations {
       'Страница с таким названием уже существует. Выберите другое название.';
 
   @override
+  String get mediaImageTooLargeError =>
+      'Изображение слишком большое (макс. 10 МБ).';
+
+  @override
+  String get mediaUnsupportedTypeError => 'Принимаются только PNG, JPG и WEBP.';
+
+  @override
+  String get mediaDecodeFailedError =>
+      'Пустой или повреждённый файл изображения.';
+
+  @override
+  String get mediaLogoDimensionsError =>
+      'Логотип: минимум 120 пикселей, максимум 10000 на сторону и 40 мегапикселей всего.';
+
+  @override
+  String get mediaCoverDimensionsError =>
+      'Обложка: минимум 1010×323 пикселя, максимум 10000 на сторону и 40 мегапикселей всего.';
+
+  @override
+  String get mediaCoverRatioError =>
+      'Обложка должна быть широким баннером: ширина примерно в 3,1 раза больше высоты (например 2020×646 px).';
+
+  @override
   String get mediaDuplicateImageError =>
       'Это изображение уже добавлено — нельзя использовать его и как логотип, и как обложку, а также нельзя добавить одну и ту же обложку дважды.';
 

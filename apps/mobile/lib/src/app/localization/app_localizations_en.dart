@@ -1031,6 +1031,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'A page with this name already exists. Choose a different name.';
 
   @override
+  String get mediaImageTooLargeError => 'The image is too large (max. 10 MB).';
+
+  @override
+  String get mediaUnsupportedTypeError =>
+      'Only PNG, JPG and WEBP are accepted.';
+
+  @override
+  String get mediaDecodeFailedError => 'Empty or damaged image file.';
+
+  @override
+  String get mediaLogoDimensionsError =>
+      'The logo must be at least 120 px, at most 10000 px per side and 40 megapixels total.';
+
+  @override
+  String get mediaCoverDimensionsError =>
+      'Cover must be at least 1010×323 px, at most 10000 px per side and 40 megapixels total.';
+
+  @override
+  String get mediaCoverRatioError =>
+      'The cover must be a wide banner: about 3.1 times wider than tall (e.g. 2020×646 px).';
+
+  @override
   String get mediaDuplicateImageError =>
       'This image has already been added — it can\'t be used as both the logo and a cover, or added as a cover twice.';
 

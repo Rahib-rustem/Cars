@@ -191,7 +191,10 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
 - Sənəd oxuma: `BAS:240-243` → `toReadableUrls` → `MS.toReadableUrl` (`MS:1223-1245`) URL-dən açarı çıxarır və
   — indi `toReadableOwnDocumentUrls(..., müraciətçi)`: yalnız `{müraciətçi}/documents/` açarları imzalanır, qalanı
   qaytarılmır (əvvəl istənilən açar — MEDIA-SEC-008, yalnız S3 rejimində).
-- Mobil: logo `LOGO`, örtük **`IMAGE`** kimi yüklənir (elan şəkli qaydaları) — web ilə fərq (🐞 MEDIA-PARITY-004).
+- Mobil: logo `LOGO`, örtük **`COVER`** kimi yüklənir (2026-10-31-dək `IMAGE` idi — MEDIA-PARITY-004 düzəldildi). Yükləmədən
+  əvvəl `checkDealerImageFile`: boş / 10 MB-dan böyük / şəkil olmayan fayl öz kodu ilə dərhal rədd, sorğu getmir; növ fayl
+  adından yox, baytlardan (`sniffImageContentType`). Seçici yalnız `imageQuality: 95` (iPhone HEIC → JPEG), kiçiltmə yoxdur.
+  Rədd səbəbi göstərilir: `dealerImageErrorMessage` hər media kodu üçün öz mətnini verir (əvvəl ümumi "yenilənmədi").
 - Web-də yeni müraciət `documents` göndərmir; `validateBusinessDocumentFile`/`BUSINESS_DOCUMENT_MEDIA` (10 MB, şəkil+PDF)
   heç yerdə istifadə olunmur və backend `DOCUMENT` (yalnız PDF, 3 MB) ilə uyğun deyil.
 
@@ -315,7 +318,7 @@ logo/örtükdə `FailureMapper`.
 | Təkrar cəhd | şəkil: yox (xəta göstərilir, istifadəçi yenidən seçir); video: PUT 2 dəfə | şəkil: yeni açar; video: eyni `uploadKey` | |
 | Xətada server faylı | confirm rədd edəndə server silir; PUT xətasında heç nə | `discard` çağırır | web-də `discard` endpoint-i yoxdur |
 | Xəta səbəbi | göstərilir (5 kod istisna) | **göstərilmir** (🐞 MEDIA-MOB-020) | |
-| Örtük qaydası | `COVER` | **`IMAGE`** (🐞 MEDIA-PARITY-004) | |
+| Örtük qaydası | `COVER` | `COVER` (2026-10-31-dən) | eyni |
 | Logo | `LOGO` | `LOGO` | |
 | Link ilə idxal | var (FileUpload) | yoxdur | |
 | Auth | cookie + CSRF | Bearer, CSRF yox | |
@@ -362,7 +365,7 @@ bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 | MEDIA-I18N-004 | 5 media kodunun mətni yoxdur | `errorMessages.ts`, `mapApiError.ts` | az/en/ru `error.media.video_trim_*`, `draft_required`, `draft_rate_limit` əlavə et |
 | MEDIA-I18N-005 | sənəd limiti mətndə 10 MB, kodda 3 MB | `errorMessages.ts` | mətni 3 MB et |
 | MEDIA-MOB-020 | mobil uğursuz yükləmədə səbəb göstərilmir | `listing_media_controller.dart:212-222` | xəta kodunu elementdə saxla, plitə altında ARB mətni göstər |
-| MEDIA-PARITY-004 | mobil örtüyü `IMAGE` kimi yükləyir | `business_application_repository_impl.dart:89`, `salon_repository_impl.dart:53` | `isLogo ? 'LOGO' : 'COVER'` |
+| ~~MEDIA-PARITY-004~~ | düzəldildi 2026-10-31 (fix/mobile-cover-as-cover) | — | — |
 | MEDIA-ADMIN-001 | admin yükləmə xətası səbəbi itirir | `apps/admin/src/shared/media/upload.ts:41,57,68` | cavab gövdəsindəki `code`-u xətaya qoy, `getApiErrorMessage` ilə göstər |
 | MEDIA-ADMIN-002 | köhnə `DELETE /api/cars/{id}/media/{mediaId}` ADMIN-ə icazə verir, servis rədd edir | `MC:33`, `MS:1072` | admin üçün sahiblik yoxlamasını keç və ya endpoint-i sil |
 
@@ -397,3 +400,4 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-26 | Web 16:9 telefon şəklini (1920×1080) 1024×576-ya kiçildib "çox kiçik" deyə rədd edirdi (server də kiçildilmiş faylı yoxlayır) → kiçiltmə qısa kənarı 640-da saxlayır (1138×640); 40 MP limiti orijinalda, kiçiltmədən əvvəl yoxlanır (əvvəl 45 MP şəkil təsadüfən, "çox kiçik" kimi rədd olunurdu). Qaydalar (640 px, 10 000 px, 40 MP, 10 MB, keyfiyyət) dəyişməyib (MEDIA-WEB-030) | fix/photo-16x9 |
 | 2026-10-30 | Elan şəkli brauzerdə (və mobil seçicidə) 1024 px-ə kiçildilir, sonra presign → PUT → confirm ilə gedirdi: iki yerdə emal, 3 sorğu, önizləmə lokal fayl idi; 16:9 xətası (MEDIA-WEB-030) buradan çıxırdı, mobil seçici də 16:9-u 1024×576 edib rədd etdirirdi → **xam fayl tək `POST /api/media/photos` (mobil `/api/mobile/v1/media/photos`)**: server saxlayır, yoxlayır, normallaşdırır, cavabda saxlanan nüsxə; plitə cavaba qədər yalnız "Yüklənir…" göstərir. `resizeImage.ts` silindi. 10 MB-dan böyük foto artıq kiçildilmir — dərhal rədd. Qaydalar (640 px, 10 000 px, 40 MP, 10 MB, keyfiyyət, 1024/250 KB nüsxə) dəyişməyib; video/logo/örtük/sənəd presign ilə qalır, köhnə mobil versiyalar üçün foto presign-i də işləyir | feature/server-side-photo-upload |
 | 2026-10-30 | Saxlanan elan şəkli: uzun tərəf 1024 px, JPEG 0.76→0.60 pilləli, ≤ 250 KB (lazım olsa ölçü də kiçilirdi) — ölçülməmiş təxmin idi (portret 768×1024, keyfiyyət dəyişkən) → **1024×768 çərçivə, nisbət saxlanır, böyütmə yox, JPEG 87 sabit, EXIF yox** — bazarın aparıcı elan saytında ölçülüb (30+ şəkil: 1024×768, 16:9 1024×576, portret 576×768, q≈87, orta 153 KB). Qalereya 660 / kart 460×343 versiyaları və diler loqosu növbəti mərhələdir. Tək mənbə `ListingPhotoStandard`, `ListingPhotoStandardTest` sabitləyir, `listing-photo-standard` agenti qoruyur; sənəd [LISTING-PHOTO-STANDARD.md](LISTING-PHOTO-STANDARD.md). Yükləmə qaydaları (640/10 000/40 MP/10 MB) dəyişməyib; köhnə şəkillər yenidən emal edilməyib | feature/server-side-photo-upload |
+| 2026-10-31 | Mobil örtüyü `IMAGE` kimi yükləyirdi (elan şəkli qaydaları, örtük qaydası keçilirdi), növü fayl adından təxmin edirdi (`.png` deyilsə `image/jpeg`), loqo/örtük rəddinin səbəbini göstərmirdi → örtük `COVER`, növ baytlardan, boş/10 MB+/şəkil olmayan fayl sorğusuz rədd, hər media kodunun öz mətni (az/en/ru), seçici HEIC əvəzinə JPEG verir | fix/mobile-cover-as-cover |

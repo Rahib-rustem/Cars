@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
+import 'package:avtoline_mobile/src/core/media/dealer_image_file.dart';
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
@@ -415,13 +416,23 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
   );
 
   Future<void> _pickLogo(SalonController controller) async {
-    final file = await _picker.pickImage(source: ImageSource.gallery);
+    // imageQuality only makes the picker hand over a JPEG (an iPhone's HEIC otherwise) — nothing is
+    // resized on the phone; the server stores the logo/cover in its own standard
+    final file = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 95,
+    );
     if (file == null) return;
     await controller.setLogo(File(file.path));
   }
 
   Future<void> _pickCover(SalonController controller) async {
-    final file = await _picker.pickImage(source: ImageSource.gallery);
+    // imageQuality only makes the picker hand over a JPEG (an iPhone's HEIC otherwise) — nothing is
+    // resized on the phone; the server stores the logo/cover in its own standard
+    final file = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 95,
+    );
     if (file == null) return;
     await controller.addCoverPhoto(File(file.path));
   }
@@ -430,8 +441,9 @@ class _SalonFormState extends ConsumerState<_SalonForm> {
       switch (failure.code) {
         'validation.email' => context.l10n.profileEmailInvalid,
         'network.unavailable' => context.l10n.profileNetworkError,
-        'media.duplicate_image' => context.l10n.mediaDuplicateImageError,
-        _ => context.l10n.salonSaveError,
+        _ =>
+          dealerImageErrorMessage(context.l10n, failure.code) ??
+              context.l10n.salonSaveError,
       };
 }
 

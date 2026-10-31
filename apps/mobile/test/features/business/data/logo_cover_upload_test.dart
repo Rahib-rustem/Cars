@@ -6,7 +6,9 @@ import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
+import 'package:avtoline_mobile/src/core/media/dealer_image_file.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/business/data/business_application_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/business/data/business_application_repository_impl.dart';
@@ -21,7 +23,7 @@ void main() {
   setUp(() async {
     dir = await Directory.systemTemp.createTemp('logo-cover-');
     image = File('${dir.path}/brand.png')
-      ..writeAsBytesSync(List.filled(512, 1));
+      ..writeAsBytesSync([..._pngHeader, ...List.filled(504, 1)]);
   });
   tearDown(() => dir.delete(recursive: true));
 
@@ -70,19 +72,74 @@ void main() {
     );
 
     test(
-      '${entry.key}: a cover is uploaded under the cover rules (COVER, like web) — BUG MEDIA-PARITY-004',
+      '${entry.key}: a cover is uploaded under the cover rules (COVER, like web) — MEDIA-PARITY-004 fixed',
       () async {
         final backend = _Backend();
         await entry.value(backend, image, false);
         expect(backend.presign!['mediaType'], 'COVER');
         expect(backend.confirm!['mediaType'], 'COVER');
       },
-      skip:
-          true, // BUG MEDIA-PARITY-004: the app sends IMAGE (listing-photo rules: 640 px short edge,
-      // blur/frame heuristics, 1024 px re-encode) for covers; a valid 1500×500 banner is refused.
+    );
+
+    test(
+      '${entry.key}: the type comes from the bytes, not the name — a WebP named .png goes as image/webp',
+      () async {
+        final webp = File('${dir.path}/cover.png')
+          ..writeAsBytesSync([
+            ...'RIFF'.codeUnits,
+            0,
+            0,
+            0,
+            0,
+            ...'WEBP'.codeUnits,
+            ...List.filled(64, 2),
+          ]);
+        final backend = _Backend();
+        await entry.value(backend, webp, false);
+        expect(backend.presign!['contentType'], 'image/webp');
+        expect(backend.putContentType, 'image/webp');
+      },
+    );
+
+    test(
+      '${entry.key}: over 10 MB, empty or not an image → refused with its code, no request at all',
+      () async {
+        final cases = <String, List<int>>{
+          'media.image_too_large': [
+            ..._pngHeader,
+            ...List.filled(maxDealerImageBytes, 0),
+          ],
+          'media.decode_failed': const [],
+          'media.unsupported_type': '%PDF-1.7 not an image'.codeUnits,
+        };
+        for (final MapEntry(key: code, value: bytes) in cases.entries) {
+          final file = File('${dir.path}/$code.jpg')..writeAsBytesSync(bytes);
+          final backend = _Backend();
+          final result = await entry.value(backend, file, false);
+          expect(result, isA<Failure<String>>(), reason: code);
+          final failure = (result as Failure<String>).failure;
+          expect(failure, isA<ValidationFailure>(), reason: code);
+          expect(failure.code, code);
+          expect(backend.presign, isNull, reason: '$code: nothing is sent');
+        }
+      },
+    );
+
+    test(
+      "${entry.key}: the server's refusal keeps its code (shown as the reason)",
+      () async {
+        final backend = _Backend()..confirmStatus = 400;
+        final result = await entry.value(backend, image, false);
+        expect(
+          (result as Failure<String>).failure.code,
+          'media.cover_dimensions',
+        );
+      },
     );
   }
 }
+
+const _pngHeader = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
 
 Dio _dio(_Backend backend) =>
     Dio(BaseOptions(baseUrl: 'https://api.test'))..httpClientAdapter = backend;

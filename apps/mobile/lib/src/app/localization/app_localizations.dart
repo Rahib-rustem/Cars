@@ -2014,6 +2014,42 @@ abstract class AppLocalizations {
   /// **'Bu adla artıq bir səhifə var. Başqa ad seçin.'**
   String get businessCompanyNameTaken;
 
+  /// No description provided for @mediaImageTooLargeError.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çox böyükdür (maks. 10MB).'**
+  String get mediaImageTooLargeError;
+
+  /// No description provided for @mediaUnsupportedTypeError.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız PNG, JPG və WEBP qəbul edilir.'**
+  String get mediaUnsupportedTypeError;
+
+  /// No description provided for @mediaDecodeFailedError.
+  ///
+  /// In az, this message translates to:
+  /// **'Boş və ya zədələnmiş şəkil faylı.'**
+  String get mediaDecodeFailedError;
+
+  /// No description provided for @mediaLogoDimensionsError.
+  ///
+  /// In az, this message translates to:
+  /// **'Loqo ən az 120 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.'**
+  String get mediaLogoDimensionsError;
+
+  /// No description provided for @mediaCoverDimensionsError.
+  ///
+  /// In az, this message translates to:
+  /// **'Örtük ən az 1010×323 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.'**
+  String get mediaCoverDimensionsError;
+
+  /// No description provided for @mediaCoverRatioError.
+  ///
+  /// In az, this message translates to:
+  /// **'Örtük enli banner olmalıdır: eni hündürlüyündən təxminən 3,1 dəfə böyük (məsələn 2020×646 px).'**
+  String get mediaCoverRatioError;
+
   /// No description provided for @mediaDuplicateImageError.
   ///
   /// In az, this message translates to:
