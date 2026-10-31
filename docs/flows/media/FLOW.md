@@ -189,8 +189,16 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
 ### 3.6 Logo / örtük / sənəd
 
 - Web `FileUpload` (`FU`): `deferUpload` ilə fayllar submit-də `flush()` ilə yüklənir (qonaq OTP-dən sonra);
-  örtük əvvəl brauzerdə `validateCoverFile` (≥ 1010×323, ≤ 10 MB, magic bytes), sonra `COVER` presign/confirm
-  (`CIV`: eyni hədlər + 40 MP + kəsilmiş JPEG-in rəddi). Logo `LOGO` (qısa kənar ≥ 120, keyfiyyət yoxlaması yox).
+  örtük əvvəl brauzerdə `validateCoverFile` (≥ 1010×323, ≤ 10 MB, magic bytes, **nisbət 2020:646 ± 5 %**), sonra
+  `COVER` presign/confirm (`CIV`: eyni hədlər + nisbət (EXIF fırlanmasına görə göstərilən ölçüdə) + 40 MP + kəsilmiş
+  JPEG-in rəddi). Logo `LOGO` (qısa kənar ≥ 120, keyfiyyət yoxlaması yox).
+- **Saxlanma standartı** (`DealerImageStandard`, [standart §7](LISTING-PHOTO-STANDARD.md)), confirm-də və `import-url`-də eyni:
+  loqo → bütünlüklə 352×352 ağ kvadrata sığdırılır (kəsilmir, böyüdülmür, şəffaflıq ağ fona), JPEG 87, metadata yox;
+  örtük → piksellərə toxunulmur, yalnız metadata itkisiz silinir (JPEG APP1/APP13/şərh; PNG tEXt/zTXt/iTXt/eXIf/tIME;
+  WebP EXIF/XMP + VP8X bayraqları), ICC və Adobe qalır; EXIF fırlanmalı JPEG düz çevrilib 0.92 ilə yenidən yazılır.
+- Başqa növ kimi təsdiqlənmiş yükləmə (tətbiqin `IMAGE` kimi göndərdiyi örtük) `COVER`/`LOGO` kimi istifadə olunanda
+  **yenidən** həmin növün qaydası ilə yoxlanır və saxlanır, qeyd yeni növü yazır (`reconfirmAs`); əvvəl təsdiqlənmiş
+  qeyd cavabı ilə yoxlamasız keçirdi.
 - Link yapışdırma (`FU:217-255`): brauzer `fetch` → uğurda `onUploadFile`, CORS xətasında `import-url`.
   `deferUpload`-a baxmır → qonaqda `import-url` 401 → `/login`, forma itir (🐞 MEDIA-WEB-020, real brauzerdə görüldü).
 - Backend: müraciətdə yeni örtüklər yenidən `confirmUpload(userId, url, "COVER")` (`BAS:79-84`), salonda da
@@ -200,6 +208,7 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
   — indi `toReadableOwnDocumentUrls(..., müraciətçi)`: yalnız `{müraciətçi}/documents/` açarları imzalanır, qalanı
   qaytarılmır (əvvəl istənilən açar — MEDIA-SEC-008, yalnız S3 rejimində).
 - Mobil: logo `LOGO`, örtük **`IMAGE`** kimi yüklənir (elan şəkli qaydaları) — web ilə fərq (🐞 MEDIA-PARITY-004).
+  Server salonu saxlayanda belə örtüyü yenidən `COVER` kimi yoxlayır (yuxarıda), ona görə qayda artıq keçilmir.
 - Web-də yeni müraciət `documents` göndərmir; `validateBusinessDocumentFile`/`BUSINESS_DOCUMENT_MEDIA` (10 MB, şəkil+PDF)
   heç yerdə istifadə olunmur və backend `DOCUMENT` (yalnız PDF, 3 MB) ilə uyğun deyil.
 
@@ -270,7 +279,7 @@ yükləmədə yeni draft). **Mobil:** media faylları sahib/elan qovluğunda, la
 | `app.media.orphan-cleanup-cron` | `MEDIA_ORPHAN_CLEANUP_CRON` | `0 0 4 * * *` | |
 | `spring.servlet.multipart.max-file-size` / `max-request-size` | — | 25MB / 30MB | yalnız köhnə multipart |
 | Elan qaydaları (`LML`, web `LISTING_MEDIA`) | kod | 3–25 şəkil, 1 video; 10 MB / 200 MB; 640…10 000 px; ≤ 40 MP (yalnız backend); video 5…90 s, kəsmə ilə 600 s-ə qədər; jpeg/png/webp, mp4/mov | **dəyişməz (owner)** |
-| Logo / örtük | kod | logo qısa kənar ≥ 120; örtük ≥ 1010×323, ≤ 10 000, ≤ 40 MP | |
+| Logo / örtük | kod (`DealerImageStandard`, `CIV`) | logo qısa kənar ≥ 120 → saxlanır 352×352 JPEG 87; örtük ≥ 1010×323, ≤ 10 000, ≤ 40 MP, nisbət 2020:646 ± 5 % → saxlanır olduğu kimi, metadata-sız | [standart §7](LISTING-PHOTO-STANDARD.md) |
 | Sənəd | kod | yalnız PDF, 3 MB | |
 | Normallaşdırma / su nişanı | kod (`ListingPhotoStandard`) | 1024×768 çərçivə, nisbət saxlanır, JPEG 87 sabit, EXIF yox | [LISTING-PHOTO-STANDARD.md](LISTING-PHOTO-STANDARD.md); dəyişmək yalnız sahibin qərarı ilə |
 | Presign ömrü / oxuma linki | kod | PUT 15 dəq, GET 30 dəq | |
@@ -407,3 +416,4 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-30 | Saxlanan elan şəkli: uzun tərəf 1024 px, JPEG 0.76→0.60 pilləli, ≤ 250 KB (lazım olsa ölçü də kiçilirdi) — ölçülməmiş təxmin idi (portret 768×1024, keyfiyyət dəyişkən) → **1024×768 çərçivə, nisbət saxlanır, böyütmə yox, JPEG 87 sabit, EXIF yox** — bazarın aparıcı elan saytında ölçülüb (30+ şəkil: 1024×768, 16:9 1024×576, portret 576×768, q≈87, orta 153 KB). Qalereya 660 / kart 460×343 versiyaları və diler loqosu növbəti mərhələdir. Tək mənbə `ListingPhotoStandard`, `ListingPhotoStandardTest` sabitləyir, `listing-photo-standard` agenti qoruyur; sənəd [LISTING-PHOTO-STANDARD.md](LISTING-PHOTO-STANDARD.md). Yükləmə qaydaları (640/10 000/40 MP/10 MB) dəyişməyib; köhnə şəkillər yenidən emal edilməyib | feature/server-side-photo-upload |
 | 2026-10-31 | Web: 40 MP yoxlaması (`checkOriginalListingImagePixels`) 10 MB yoxlamasından **əvvəl** şəkli tam açırdı — 60 MB / 100 MP seçim zəif telefonda səhifəni dondura bilərdi, şəkil də iki dəfə açılırdı → 40 MP `validateListingImageFile`-ın içinə köçdü: əvvəl ölçü və tip (açmadan), sonra bir decode. Qaydalar dəyişməyib; MEDIA-PARITY-003 bağlandı | fix/photo-size-check-first |
 | 2026-10-31 | Təmizləmə işi defolt **söndürülü + dry-run** idi və heç bir mühitdə açılmamışdı — atılmış forma, formadan silinən, redaktədə elandan çıxarılan fayllar **heç vaxt silinmirdi**; web formadan silinəndə serverə heç nə demirdi → iş defolt açıq və real silir (48 saat + bütün cədvəllərdə istinad yoxlaması), silinən faylın `media_uploads` qeydi də gedir; web üçün `POST /api/media/discard` (bu ziyarətdə yüklənmiş, elana bağlanmamış fayl dərhal silinir); mobil qaralama açılanda silinmiş linki aşkar edib telefondakı nüsxədən yenidən yükləyir | fix/media-orphan-cleanup |
+| 2026-10-31 | Loqo və örtük yükləndiyi kimi saxlanırdı (10 MB loqo, EXIF/GPS ilə); örtüyün nisbəti yoxlanmırdı (1508×401 də keçirdi — testdə qəsdən "flexible ratio" idi); tətbiqin `IMAGE` kimi yüklədiyi örtük salonda `COVER` yoxlamasını keçirdi → mənbədə ölçülmüş standart: loqo 352×352 JPEG 87, örtük piksel olaraq olduğu kimi + metadata itkisiz silinir + nisbət 2020:646 ± 5 % (web və server); başqa növ kimi təsdiqlənmiş yükləmə həmin növ kimi yenidən yoxlanır. Mövcud loqo/örtüklər yenidən emal edilməyib | fix/dealer-logo-cover-standard |

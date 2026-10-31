@@ -8,11 +8,15 @@ export const COVER_MEDIA = {
   maxBytes: 10 * 1024 * 1024,
   maxEdge: 10000,
   maxPixels: 40000000,
+  /** 2020:646 — the measured source cover; ± ratioTolerance (same as the server's DealerImageStandard). */
+  ratio: 2020 / 646,
+  ratioTolerance: 0.05,
 } as const;
 export class CoverValidationError extends Error {
   constructor(
     public key:
       | 'error.media.cover_dimensions'
+      | 'error.media.cover_ratio'
       | 'error.media.image_too_large'
       | 'error.media.decode_failed'
       | 'error.media.unsupported_type'
@@ -42,6 +46,9 @@ export async function validateCoverFile(file: File): Promise<void> {
       image.width * image.height > COVER_MEDIA.maxPixels
     )
       throw new CoverValidationError('error.media.cover_dimensions');
+    const ratio = image.width / image.height;
+    if (Math.abs(ratio - COVER_MEDIA.ratio) > COVER_MEDIA.ratio * COVER_MEDIA.ratioTolerance)
+      throw new CoverValidationError('error.media.cover_ratio');
   } finally {
     image.close();
   }

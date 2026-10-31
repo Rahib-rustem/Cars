@@ -773,6 +773,84 @@ class MediaHttpIntegrationTest {
         assertEquals("48", environment.getProperty("app.media.orphan-cleanup-grace-hours"));
     }
 
+    // ─── dealer logo / cover standard ──────────────────────────────────────
+
+    /** presign → local PUT → confirm with the given kind; returns the confirm answer. */
+    private JsonNode uploadKind(User user, byte[] bytes, String contentType, String kind) throws Exception {
+        JsonNode presigned = body(mockMvc.perform(json(post("/api/media/presign"), presignBody(contentType, kind, bytes.length))
+                        .cookie(session(user)).with(csrf())).andExpect(status().isOk()).andReturn());
+        String url = presigned.get("publicUrl").asText();
+        mockMvc.perform(put("/api/media/local/" + relativeKey(url)).contentType(contentType).content(bytes)
+                .cookie(session(user)).with(csrf())).andExpect(status().isOk());
+        return body(mockMvc.perform(json(post("/api/media/confirm"), Map.of("publicUrl", url, "mediaType", kind))
+                        .cookie(session(user)).with(csrf()))
+                .andExpect(status().isOk()).andReturn());
+    }
+
+    private static byte[] withExifApp1(byte[] jpeg) {
+        byte[] payload = "Exif\0\0GPS 40.40 49.86".getBytes(java.nio.charset.StandardCharsets.ISO_8859_1);
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        out.write(jpeg, 0, 2);
+        out.write(0xFF); out.write(0xE1); out.write((payload.length + 2) >> 8); out.write((payload.length + 2) & 0xFF);
+        out.writeBytes(payload);
+        out.write(jpeg, 2, jpeg.length - 2);
+        return out.toByteArray();
+    }
+
+    @Test
+    void logo_isStoredAs352SquareJpeg_withoutExif() throws Exception {
+        User user = newUser(Role.BUYER);
+        JsonNode answer = uploadKind(user, withExifApp1(photo(1200, 600)), "image/jpeg", "LOGO");
+        assertEquals(352, answer.get("width").asInt());
+        assertEquals(352, answer.get("height").asInt());
+        byte[] stored = Files.readAllBytes(stored(answer.get("publicUrl").asText()));
+        BufferedImage image = ImageIO.read(new java.io.ByteArrayInputStream(stored));
+        assertEquals(352, image.getWidth());
+        assertEquals(352, image.getHeight());
+        assertFalse(new String(stored, java.nio.charset.StandardCharsets.ISO_8859_1).contains("GPS 40.40"), "EXIF is gone");
+    }
+
+    @Test
+    void cover_keepsItsPixels_losesItsExif_andMustBeTheBannerRatio() throws Exception {
+        User user = newUser(Role.BUYER);
+        JsonNode answer = uploadKind(user, withExifApp1(photo(2020, 646)), "image/jpeg", "COVER");
+        assertEquals(2020, answer.get("width").asInt());
+        assertEquals(646, answer.get("height").asInt());
+        byte[] stored = Files.readAllBytes(stored(answer.get("publicUrl").asText()));
+        assertFalse(new String(stored, java.nio.charset.StandardCharsets.ISO_8859_1).contains("GPS 40.40"), "EXIF is gone");
+        assertEquals(2020, ImageIO.read(new java.io.ByteArrayInputStream(stored)).getWidth(), "not resized");
+
+        byte[] square = photo(1500, 1500);
+        JsonNode presigned = body(mockMvc.perform(json(post("/api/media/presign"), presignBody("image/jpeg", "COVER", square.length))
+                .cookie(session(user)).with(csrf())).andExpect(status().isOk()).andReturn());
+        String url = presigned.get("publicUrl").asText();
+        mockMvc.perform(put("/api/media/local/" + relativeKey(url)).contentType("image/jpeg").content(square)
+                .cookie(session(user)).with(csrf())).andExpect(status().isOk());
+        mockMvc.perform(json(post("/api/media/confirm"), Map.of("publicUrl", url, "mediaType", "COVER"))
+                        .cookie(session(user)).with(csrf()))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.cover_ratio"));
+        assertFalse(Files.exists(stored(url)), "a refused cover is deleted");
+    }
+
+    @Test
+    void aPhotoConfirmedAsImage_usedAsACover_isCheckedAsACover_notLetThrough() throws Exception {
+        User user = newUser(Role.BUYER);
+        // what the app did: a cover sent as IMAGE (listing rules), later saved on the salon as COVER
+        String square = uploadKind(user, photo(1500, 1500), "image/jpeg", "IMAGE").get("publicUrl").asText();
+        ApiException refused = assertThrows(ApiException.class, () -> mediaService.confirmUpload(user.getId(), square, "COVER"));
+        // its IMAGE copy is 768×768 — under the cover minimum, so the size rule refuses it first
+        assertEquals(ErrorCode.MEDIA_COVER_DIMENSIONS, refused.getErrorCode());
+        String wideButNotBanner = uploadKind(user, photo(2400, 1200), "image/jpeg", "IMAGE").get("publicUrl").asText();
+        assertEquals(ErrorCode.MEDIA_COVER_RATIO, assertThrows(ApiException.class,
+                () -> mediaService.confirmUpload(user.getId(), wideButNotBanner, "COVER")).getErrorCode());
+
+        String banner = uploadKind(user, photo(2400, 768), "image/jpeg", "IMAGE").get("publicUrl").asText();
+        var asCover = mediaService.confirmUpload(user.getId(), banner, "COVER");
+        assertEquals(1024, asCover.getWidth()); // the IMAGE copy (listing standard), now checked and recorded as a cover
+        assertEquals("COVER", jdbcTemplate.queryForObject(
+                "SELECT media_type FROM media_uploads WHERE storage_key = ?", String.class, relativeKey(banner)));
+    }
+
     @Test
     void deletingAListing_purgesItsStoredFiles() throws Exception {
         User user = newUser(Role.BUYER);

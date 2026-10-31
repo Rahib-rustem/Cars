@@ -105,6 +105,21 @@ public class MediaUploadRegistry {
         });
     }
 
+    /**
+     * A CONFIRMED upload now validated and stored as another kind (a cover an app uploaded as IMAGE,
+     * re-confirmed as COVER when the salon is saved) — the row records the kind it now is.
+     */
+    @Transactional
+    public void reconfirmAs(String key, String mediaType, Integer width, Integer height) {
+        repository.findByStorageKeyForUpdate(key).ifPresent(row -> {
+            if (row.getStatus() == MediaUpload.Status.CONFIRMED) {
+                row.setMediaType(normalizeType(mediaType));
+                row.setWidth(width);
+                row.setHeight(height);
+            }
+        });
+    }
+
     /** A refused or abandoned upload: the row goes with the object (never an ATTACHED one). */
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void forget(String key) {

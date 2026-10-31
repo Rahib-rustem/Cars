@@ -29,9 +29,16 @@ public final class CoverImageValidator {
             try {
                 reader.setInput(input, false, true);
                 int width = reader.getWidth(0), height = reader.getHeight(0);
+                // an EXIF rotation of 90/270 swaps the displayed sides — judge the cover as it is shown
+                int orientation = ExifOrientation.read(bytes);
+                if (orientation >= 5 && orientation <= 8) {
+                    int swap = width; width = height; height = swap;
+                }
                 if (width < MIN_WIDTH || height < MIN_HEIGHT || width > 10_000 || height > 10_000
                         || (long) width * height > MAX_PIXELS)
                     throw ApiErrors.badRequest(ErrorCode.MEDIA_COVER_DIMENSIONS);
+                if (!DealerImageStandard.coverRatioOk(width, height))
+                    throw ApiErrors.badRequest(ErrorCode.MEDIA_COVER_RATIO);
                 // Decoder warnings include truncated JPEG streams that ImageIO otherwise tolerates.
                 boolean[] warning = {false};
                 reader.addIIOReadWarningListener((source, message) -> warning[0] = true);

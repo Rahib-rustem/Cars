@@ -115,12 +115,33 @@ Standartı yalnız platformanın sahibi açıq qərarla dəyişə bilər. Dəyi�
 |---|---|---|
 | Qalereya versiyası | 660×496 çərçivə | tam ölçülü fayl brauzerdə kiçildilib göstərilir |
 | Kart və kiçik versiyalar | 460×343, 330×248, 154×116 (kəsilir) | tam ölçülü fayl brauzerdə kiçildilib göstərilir |
-| Diler loqosu | 352×352 | emal olunmur |
 | Su nişanı | mərkəzdə bir yazı və küncdə kiçik yazı | diaqonal, təkrarlanan yazı |
 | Köhnə elanlar | — | köhnə qaydada saxlanıblar (1024 px uzun kənar, keyfiyyət 0.76) |
 
-## 7. Qərarlar jurnalı
+## 7. Diler loqosu və örtüyü
+
+**Kod:** `backend/src/main/java/com/cars/media/DealerImageStandard.java` · **Test:** `DealerImageStandardTest`
+
+Mənbədə 7 dilerdə ölçülüb (2026-10-30, desktop və mobil eyni):
+
+- loqo həmişə 352×352 JPEG-dir, keyfiyyət ≈ 87, ~7 KB;
+- örtük **emal olunmur**, orijinal göstərilir: ~2020×646 (2216×709 də var), nisbət ≈ 3.13:1, PNG/JPEG, 0.2–2.6 MB.
+
+| | Yükləmə qaydası (orijinal) | Saxlanan |
+|---|---|---|
+| Loqo | qısa kənar ≥ 120 px, ≤ 10 MB, ≤ 40 MP | **352×352** JPEG 87; bütün loqo ağ kvadratın içinə sığdırılır (kəsilmir, böyüdülmür; şəffaflıq ağ fona düşür); metadata yox |
+| Örtük | ≥ 1010×323, ≤ 10 000 px, ≤ 40 MP, ≤ 10 MB, **nisbət 2020:646 ± 5 %** (2.97–3.28) | piksellər **olduğu kimi**; yalnız metadata itkisiz silinir (JPEG: EXIF/XMP/IPTC/şərh; PNG: mətn/EXIF/vaxt; WebP: EXIF/XMP). ICC rəng profili qalır. EXIF fırlanmalı JPEG düz çevrilib keyfiyyət 0.92 ilə yazılır |
+
+**Qoruma:**
+- Web və server örtük nisbətini eyni yoxlayır.
+- Başqa növ kimi təsdiqlənmiş fayl (məsələn, tətbiqin `IMAGE` kimi göndərdiyi örtük) loqo və ya örtük kimi
+  istifadə olunanda həmin növün qaydası ilə yenidən yoxlanır və saxlanır.
+
+**Mövcud fayllar:** əvvəl yüklənmiş loqo və örtüklər dəyişmir.
+
+## 8. Qərarlar jurnalı
 
 | Tarix | Qərar | Sahibin sözü |
 |---|---|---|
+| 2026-10-31 | Diler loqosu 352×352 JPEG 87; örtük olduğu kimi + metadata silinir + nisbət 2020:646 ± 5 % (§7) | "1, 2, 3 hər biri lazımdır. və dəqiqliklə işlənməlidir!" |
 | 2026-10-30 | Tam ölçü: 1024×768 çərçivə, nisbət saxlanır, böyütmə yoxdur, JPEG 87 sabit, yalnız server emal edir | "Elan şəkilləri eyni ... kimi olmalıdır" · "bunu professional bir sənəd və agent yarat ki bunu hər zaman qorusun" · "ok, tam olaraq mənbə kimi olacaq" · "başla" |
