@@ -922,6 +922,124 @@ class MediaHttpIntegrationTest {
         }
     }
 
+    /** Runs {@code body} with import-url's download answering {@code served} (the URL is not
+     * fetched — the SSRF guard itself is RemoteImageFetcherTest); counts the downloads. */
+    private int withImportServing(byte[] served, ThrowingRunnable body) throws Exception {
+        Object target = org.springframework.test.util.AopTestUtils.getTargetObject(mediaService);
+        Object real = ReflectionTestUtils.getField(target, "remoteImages");
+        int[] calls = {0};
+        ReflectionTestUtils.setField(target, "remoteImages", new RemoteImageFetcher() {
+            @Override
+            public byte[] fetch(java.net.URI start, long maxBytes) {
+                calls[0]++;
+                return served;
+            }
+        });
+        try {
+            body.run();
+        } finally {
+            ReflectionTestUtils.setField(target, "remoteImages", real);
+        }
+        return calls[0];
+    }
+
+    private interface ThrowingRunnable {
+        void run() throws Exception;
+    }
+
+    @Test
+    void importUrl_listingPhoto_isStoredInTheListingStandard_withoutExif() throws Exception {
+        User user = newUser(Role.BUYER);
+        JsonNode[] answer = new JsonNode[1];
+        withImportServing(withExifApp1(photo(3000, 2000)), () ->
+                answer[0] = body(mockMvc.perform(json(post("/api/media/import-url"),
+                                Map.of("url", "https://images.example.com/car.jpg", "mediaType", "IMAGE"))
+                        .cookie(session(user)).with(csrf())).andExpect(status().isOk()).andReturn()));
+        // before 2026-10-31 an imported listing photo was kept as fetched (3000×2000, EXIF/GPS) — INV-007
+        assertEquals(1024, answer[0].get("width").asInt());
+        assertEquals(683, answer[0].get("height").asInt());
+        byte[] stored = Files.readAllBytes(stored(answer[0].get("publicUrl").asText()));
+        BufferedImage image = ImageIO.read(new java.io.ByteArrayInputStream(stored));
+        assertEquals(1024, image.getWidth());
+        assertFalse(new String(stored, java.nio.charset.StandardCharsets.ISO_8859_1).contains("GPS 40.40"), "EXIF is gone");
+        assertEquals("CONFIRMED", jdbcTemplate.queryForObject(
+                "SELECT status FROM media_uploads WHERE storage_key = ?", String.class, relativeKey(answer[0].get("publicUrl").asText())));
+    }
+
+    @Test
+    void importUrl_aRefusedImage_isNotKept() throws Exception {
+        User user = newUser(Role.BUYER);
+        withImportServing(photo(500, 400), () ->
+                mockMvc.perform(json(post("/api/media/import-url"), Map.of("url", "https://images.example.com/small.jpg"))
+                                .cookie(session(user)).with(csrf()))
+                        .andExpect(status().isBadRequest())
+                        .andExpect(jsonPath("$.code").value("media.image_dimensions")));
+        assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT count(*) FROM media_uploads WHERE owner_user_id = ?", Integer.class, user.getId()));
+    }
+
+    @Test
+    void importUrl_onlyImageKinds_nothingIsDownloadedForAnotherKind() throws Exception {
+        User user = newUser(Role.BUYER);
+        int downloads = withImportServing(photo(900, 700), () -> {
+            for (String kind : List.of("VIDEO", "DOCUMENT", "ANYTHING")) {
+                mockMvc.perform(json(post("/api/media/import-url"), Map.of("url", "https://images.example.com/a.jpg", "mediaType", kind))
+                                .cookie(session(user)).with(csrf()))
+                        .andExpect(status().isBadRequest())
+                        .andExpect(jsonPath("$.code").value("media.unsupported_type"));
+            }
+        });
+        // before 2026-10-31 the image was stored and recorded as a confirmed VIDEO/DOCUMENT — INV-004
+        assertEquals(0, downloads);
+    }
+
+    @Test
+    void importUrl_sharesThePerUserLimit_everyAttemptCounts() throws Exception {
+        User user = newUser(Role.BUYER);
+        int downloads = withImportServing(new byte[] {1, 2, 3}, () -> {
+            for (int i = 0; i < 8; i++) {
+                mockMvc.perform(json(post("/api/media/import-url"), Map.of("url", "https://images.example.com/" + i + ".jpg"))
+                                .cookie(session(user)).with(csrf()))
+                        .andExpect(status().isBadRequest()); // not an image — still a download made
+            }
+            mockMvc.perform(json(post("/api/media/import-url"), Map.of("url", "https://images.example.com/9.jpg"))
+                            .cookie(session(user)).with(csrf()))
+                    .andExpect(status().isTooManyRequests())
+                    .andExpect(jsonPath("$.code").value("media.presign_rate_limit"));
+            mockMvc.perform(json(post("/api/media/presign"), presignBody("image/jpeg", "IMAGE", 10)).cookie(session(user)).with(csrf()))
+                    .andExpect(status().isTooManyRequests()); // one quota with presign
+        });
+        // before 2026-10-31 import-url had no limit at all — INV-002
+        assertEquals(8, downloads);
+    }
+
+    @Test
+    void guest_mayUploadOnlyListingPhotosAndVideo() throws Exception {
+        String ip = newIp();
+        String draftId = mintDraft(ip);
+        for (String kind : List.of("LOGO", "COVER", "DOCUMENT")) {
+            String type = "DOCUMENT".equals(kind) ? "application/pdf" : "image/jpeg";
+            mockMvc.perform(json(post("/api/media/presign"), withDraft(presignBody(type, kind, 1000), draftId))
+                            .with(csrf()).with(ip(ip)))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.code").value("media.unsupported_type"));
+        }
+        String photoUrl = uploadAsGuest(draftId, ip, photo(900, 700));
+        mockMvc.perform(json(post("/api/media/confirm"), Map.of("publicUrl", photoUrl, "mediaType", "COVER", "draftId", draftId))
+                        .with(csrf()).with(ip(ip)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.unsupported_type"));
+        mockMvc.perform(json(post("/api/media/presign"), withDraft(presignBody("video/mp4", "VIDEO", 1000), draftId))
+                        .with(csrf()).with(ip(ip)))
+                .andExpect(status().isOk());
+    }
+
+    private static Map<String, Object> withDraft(Map<String, Object> body, String draftId) {
+        Map<String, Object> copy = new java.util.HashMap<>(body);
+        copy.put("draftId", draftId);
+        return copy;
+    }
+
     @Test
     void mobile_bearerOnly_noCsrf_noDraftPath_discardScoped() throws Exception {
         mockMvc.perform(json(post("/api/mobile/v1/media/presign"), presignBody("image/jpeg", "IMAGE", 10)))
@@ -945,14 +1063,17 @@ class MediaHttpIntegrationTest {
     }
 
     @Test
-    void legacyMultipart_buyer403_anonymous401() throws Exception {
-        User buyer = newUser(Role.BUYER);
+    void legacyMultipartUploadAndDelete_areGone() throws Exception {
+        // POST /api/cars/{id}/media took the extension from the file name, put PDFs on a listing and
+        // skipped the stored standard; no client called it (UPLOAD-INVENTORY INV-001)
+        User dealer = newUser(Role.DEALER);
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart("/api/cars/1/media")
-                        .file("files", photo(700, 700)).cookie(session(buyer)).with(csrf()))
-                .andExpect(status().isForbidden());
-        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart("/api/cars/1/media")
-                        .file("files", photo(700, 700)).with(csrf()))
-                .andExpect(status().isUnauthorized());
+                        .file(new org.springframework.mock.web.MockMultipartFile("files", "x.html", "image/jpeg", photo(700, 700)))
+                        .cookie(session(dealer)).with(csrf()))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/cars/1/media/1")
+                        .cookie(session(dealer)).with(csrf()))
+                .andExpect(status().isNotFound());
     }
 
     // ─── 🐞 security bugs (expected behaviour; @Disabled until fixed) ───────

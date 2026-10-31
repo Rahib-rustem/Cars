@@ -1,14 +1,15 @@
 # Media axını (FLOW)
 
 > Sahib: `media-agent` (`.claude/agents/media-agent.md`). Format: `docs/flows/README.md`.
-> Bütün hallar və testlər: [`CASES.md`](CASES.md). Son yoxlama: **2026-10-25**, budaq
+> Bütün hallar və testlər: [`CASES.md`](CASES.md). **Bütün yükləmə yerlərinin siyahısı, ümumi standart (S1–S11) və
+> uyğunluq matrisi:** [`UPLOAD-INVENTORY.md`](UPLOAD-INVENTORY.md) — yeni yükləmə yeri əvvəl oraya yazılır. Son yoxlama: **2026-10-25**, budaq
 > `docs/media-flow-and-cases` (= `dev` + auth pilot sənədləri). Köhnə `docs/MEDIA.md` — dizayn qeydi
 > (TUS/HLS/Lambda kimi heç vaxt qurulmamış şeyləri təsvir edir); ziddiyyət olarsa bu fayl düzdür.
 > Sətir nömrələri bu commit-dəki kod üçündür.
 
 Qısaltmalar: `MS` = `backend/src/main/java/com/cars/media/MediaService.java`,
 `MPC` = `…/media/MediaPresignController.java`, `MMC` = `…/media/MobileMediaController.java`,
-`LMC` = `…/media/LocalMediaController.java`, `MC` = `…/media/MediaController.java` (köhnə multipart),
+`LMC` = `…/media/LocalMediaController.java`, `RIF` = `…/media/RemoteImageFetcher.java` (import-url endirməsi),
 `OJ` = `…/media/OrphanedMediaCleanupJob.java`, `MRC` = `…/media/MediaReferenceChecker.java`,
 `LML` = `…/media/ListingMediaLimits.java`, `CIV` = `…/media/CoverImageValidator.java`,
 `CS` = `backend/src/main/java/com/cars/car/CarService.java`, `SC` = `…/config/SecurityConfig.java`,
@@ -51,11 +52,11 @@ oxuma üçün imzalı link (`toReadableUrl`), web `Step3Media`/`VideoTrimModal`/
 | POST | `/api/media/photos?draftId=` | `MPC.uploadPhoto` | permitAll (`SC:193`) | tələb | presign ilə **eyni** sayğaclar (istifadəçi / draft IP); gövdə = xam fayl, `Content-Length` > 10 MB → dərhal `media.image_too_large`, oxuma 10 MB-da kəsilir |
 | POST | `/api/media/presign` | `MPC:40` | permitAll (`SC:193`) | tələb | daxil olmuş: istifadəçi `app.media.presign.user-max`; qonaq: draft IP limiti (mint ilə **ortaq** sayğac) |
 | POST | `/api/media/confirm` | `MPC:58` | permitAll (`SC:193`) | tələb | **limit yoxdur** (`MediaDraftRateLimiter` javadoc-u əksini deyir, §9) |
-| POST | `/api/media/import-url` | `MPC:80` | authenticated (`SC:214` anyRequest) + `@PreAuthorize DEALER/BUYER/ADMIN` | tələb | yoxdur |
+| POST | `/api/media/import-url` | `MPC:132` | authenticated (`SC:214` anyRequest) + `@PreAuthorize DEALER/BUYER/ADMIN` | tələb | presign ilə **ortaq** istifadəçi limiti, hər cəhd sayılır (2026-10-31-dək limit yox idi); yalnız IMAGE/LOGO/COVER |
 | PUT | `/api/media/local/{key}` | `LMC:30` | permitAll (`SC:194`); yalnız `app.aws.enabled=false` olanda mövcuddur | tələb | ölçü limiti gövdədə (`LMC:57-63`) |
 | GET/HEAD | `/media/files/**` | `config/LocalMediaConfig.java` | permitAll (`SC:185-186`) | — | — |
-| POST | `/api/cars/{carId}/media` (köhnə multipart) | `MC:22` | `DEALER` | tələb | 25 fayl (`MS:1030`) |
-| DELETE | `/api/cars/{carId}/media/{mediaId}` (köhnə) | `MC:32` | `DEALER/ADMIN` (servis yalnız sahibə icazə verir) | tələb | — |
+| ~~POST~~ | ~~`/api/cars/{carId}/media`~~ (köhnə multipart) | — | **silindi 2026-10-31** (UPLOAD-INVENTORY INV-001): fayl adından uzantı, PDF elan mediasına, standart/qeydiyyat yox; heç bir klient çağırmırdı | — | — |
+| ~~DELETE~~ | ~~`/api/cars/{carId}/media/{mediaId}`~~ (köhnə) | — | **silindi 2026-10-31** (MEDIA-ADMIN-002) | — | — |
 | POST | `/api/mobile/v1/media/photos` | `MMC.uploadPhoto` | authenticated (`SC:139`) | yox | istifadəçi limiti; web `/photos` ilə eyni |
 | POST | `/api/mobile/v1/media/presign` | `MMC:31` | authenticated (`SC:139`) | yox | istifadəçi limiti |
 | POST | `/api/mobile/v1/media/confirm` | `MMC:39` | authenticated | yox | — (trim sahələri **ötürülmür**, `MMC:44-45`) |
@@ -95,7 +96,11 @@ Media-nı **saxlayan** (domenin istehlakçısı olan) endpoint-lər: `POST/PUT /
 
 `src/shared/media/upload.ts` — eyni presign/PUT/confirm (fetch ilə); `CarFormModal.tsx:247` (elan şəkilləri,
 admin-in öz `{adminId}/photos/...` qovluğunda), `DealerFormModal.tsx:284-288` (logo/örtük + `import-url`).
-Xəta mətni real səbəbi itirir: `'presign failed'`, `'upload failed'`, `'confirm failed'` (🐞 MEDIA-ADMIN-001).
+Xəta: `AdminMediaError` (addım, status, serverin gövdəsi) → `adminMediaErrorMessage` — serverin kodu öz mətni ilə
+(2026-10-31-dək `'presign failed'` / `'upload failed'` / `'confirm failed'`, MEDIA-ADMIN-001). Elan forması videonu
+`AdminListingVideoField` ilə yükləyir (web qaydaları, 90–600 s üçün başlanğıc saniyəsi + server kəsməsi) və mövcud
+videonu hər saxlamada göndərir — əvvəl admin redaktəsi sahibin videosunu silirdi (INV-018). Diler forması loqo/örtüyü
+`validateLogoFile`/`validateCoverFile` ilə yoxlayır. Siyahı: [`UPLOAD-INVENTORY.md`](UPLOAD-INVENTORY.md) §2.2.
 
 ## 3. Axınlar addım-addım
 
@@ -199,7 +204,11 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
 - Başqa növ kimi təsdiqlənmiş yükləmə (tətbiqin `IMAGE` kimi göndərdiyi örtük) `COVER`/`LOGO` kimi istifadə olunanda
   **yenidən** həmin növün qaydası ilə yoxlanır və saxlanır, qeyd yeni növü yazır (`reconfirmAs`); əvvəl təsdiqlənmiş
   qeyd cavabı ilə yoxlamasız keçirdi.
-- Link yapışdırma (`FU:217-255`): brauzer `fetch` → uğurda `onUploadFile`, CORS xətasında `import-url`.
+- Link yapışdırma (`FU:220-270`): brauzer `fetch` → `validateFile` → `onUploadFile`; `import-url` **yalnız** brauzer linki
+  yükləyə bilmədikdə (CORS). 2026-10-31-dək istənilən yükləmə xətası (dublikat, kiçik ölçü) da `import-url`-ə keçirdi (INV-017).
+- Loqo brauzerdə `validateLogoFile` (qısa kənar ≥ 120, ≤ 10 MB, magic bytes, 40 MP) — müraciət, salon profili, admin;
+  app `checkDealerImageFile(file, isLogo:)` başlıqdan ölçünü oxuyub eyni rəqəmləri yoxlayır (örtükdə EXIF fırlanması üçün
+  hər iki istiqamət qəbul olunur, son söz serverindir).
   `deferUpload`-a baxmır → qonaqda `import-url` 401 → `/login`, forma itir (🐞 MEDIA-WEB-020, real brauzerdə görüldü).
 - Backend: müraciətdə yeni örtüklər yenidən `confirmUpload(userId, url, "COVER")` (`BAS:79-84`), salonda da
   (`DSS:427-431`). Yeni logo / sənəd URL-i sahibin öz təsdiqlənmiş LOGO / DOCUMENT yükləməsi olmalıdır
@@ -217,11 +226,20 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
 
 ### 3.7 URL-dən idxal
 
-`MS.importFromUrl` (`MS:808-875`): http/https, host qadağan siyahısı (localhost, 10/8, 172.16/12, 192.168/16,
-169.254/16, `.internal`, metadata) + DNS həllindən sonra loopback/link-local/site-local/multicast/CGNAT (`MS:967-1016`);
-yönləndirmələr əl ilə, hər addım yoxlanır, ≤ 4 addım; 10 s bağlantı, 25 s cavab; gövdə 10 MB-da kəsilir; MIME
-magic bytes ilə; `COVER` → `CIV`, qalanı ölçü (LOGO 120, IMAGE 640); `{userId}/photos/{uuid}` altında saxlanır.
-Keyfiyyət yoxlaması və normallaşdırma **yoxdur** (confirm-dən fərqli). Mənbə URL heç vaxt saxlanmır.
+`MS.importFromUrl` (`MS:980`) + `RIF` (2026-10-31-dən; əvvəl hər şey `MS`-də idi):
+1. Növ: yalnız `IMAGE` (defolt) / `LOGO` / `COVER`, qalanı **endirmədən əvvəl** `media.unsupported_type` (INV-004).
+2. URL: http/https və host (`RIF.parsePublicHttpUrl`), sonra presign ilə **ortaq** istifadəçi limiti — hər cəhd sayılır,
+   çünki endirmənin özü xərcdir (INV-002).
+3. Endirmə (`RIF.fetch`): ad siyahısı (localhost, `*.localhost`, `.local`, `.internal`, metadata, 10/8, 172.16/12,
+   192.168/16, 169.254/16); ad **bir dəfə** httpclient5 `DnsResolver`-də həll olunur, hər ünvan yoxlanır (loopback,
+   link-local, site-local, multicast, any-local, `0/8`, CGNAT, IPv6 ULA) və qoşulma **həmin** ünvana gedir — DNS rebinding
+   bağlıdır (INV-003). Yönləndirmələr əl ilə, ≤ 4, hər addım eyni yoxlamadan; 10 s bağlantı, 25 s cavab; gövdə 10 MB-da
+   kəsilir. Xətanın səbəbi host ilə log-a yazılır (yol/query yox).
+4. Tip baytlardan (`MediaMagicBytes`), sonra fayl `{userId}/photos/{uuid}` altında **PENDING** yazılır və yüklənmiş faylın
+   **eyni confirm yolundan** keçir: ölçü, tip, kənar, 40 MP, keyfiyyət (IMAGE), örtük nisbəti, saxlama standartı
+   (elan şəkli 1024×768 JPEG 87, loqo 352×352, örtük metadata-sız). Rədd olunanda fayl və qeyd silinir. 2026-10-31-dək
+   idxal olunan elan şəkli standarta salınmırdı (10 MB orijinal, EXIF/GPS, keyfiyyət yoxlaması yox — INV-007).
+Mənbə URL heç vaxt saxlanmır.
 
 ### 3.8 Mobil yükləmə (bu budaq)
 
@@ -280,7 +298,7 @@ yükləmədə yeni draft). **Mobil:** media faylları sahib/elan qovluğunda, la
 | `app.media.orphan-cleanup-dry-run` | `MEDIA_ORPHAN_CLEANUP_DRY_RUN` | **false** (əvvəl true) | `true` → yalnız log |
 | `app.media.orphan-cleanup-grace-hours` | `MEDIA_ORPHAN_CLEANUP_GRACE_HOURS` | 48 | |
 | `app.media.orphan-cleanup-cron` | `MEDIA_ORPHAN_CLEANUP_CRON` | `0 0 4 * * *` | |
-| `spring.servlet.multipart.max-file-size` / `max-request-size` | — | 25MB / 30MB | yalnız köhnə multipart |
+| `spring.servlet.multipart.max-file-size` / `max-request-size` | — | 25MB / 30MB | multipart endpoint-i qalmayıb (2026-10-31) — heç bir media yolu istifadə etmir |
 | Elan qaydaları (`LML`, web `LISTING_MEDIA`) | kod | 3–25 şəkil, 1 video; 10 MB / 200 MB; 640…10 000 px; ≤ 40 MP (yalnız backend); video 5…90 s, kəsmə ilə 600 s-ə qədər; jpeg/png/webp, mp4/mov | **dəyişməz (owner)** |
 | Logo / örtük | kod (`DealerImageStandard`, `CIV`) | logo qısa kənar ≥ 120 → saxlanır 352×352 JPEG 87; örtük ≥ 1010×323, ≤ 10 000, ≤ 40 MP, nisbət 2020:646 ± 5 % → saxlanır olduğu kimi, metadata-sız | [standart §7](LISTING-PHOTO-STANDARD.md) |
 | Sənəd | kod | yalnız PDF, 3 MB | |
@@ -354,7 +372,8 @@ logo/örtükdə `FailureMapper`.
 | CSRF | permitAll olsa da CSRF tələb olunur | MEDIA-DRAFT-002, MEDIA-PRESIGN-003, MEDIA-LOCAL-001 |
 | Qonaq spam | IP limiti (mint + presign ortaq) | MEDIA-DRAFT-003 🧪 |
 | Saxlanc doldurma | istifadəçi limiti + təmizləmə işi | MEDIA-PRESIGN-008 🧪, MEDIA-ORPHAN-* |
-| SSRF (`import-url`) | host siyahısı + DNS + əl ilə yönləndirmə + ölçü | MEDIA-IMPORT-002 🧪 |
+| SSRF (`import-url`) | `RIF`: ad siyahısı; ünvan **bir dəfə** httpclient5 `DnsResolver`-də həll olunur və yoxlanır, qoşulma həmin ünvana (DNS rebinding bağlı, 2026-10-31); əl ilə yönləndirmə; ölçü | MEDIA-IMPORT-002 🧪, MEDIA-IMPORT-005, `RemoteImageFetcherTest` |
+| Sərbəst növ / qonaq növləri | `import-url` yalnız IMAGE/LOGO/COVER; qonaq yalnız IMAGE/VIDEO (presign + confirm) | MEDIA-INV-004/005 🧪 |
 | Dərc olunmuş qonaq şəklinin silinməsi | `media_uploads` qeydiyyatı (V110, `MediaUploadRegistry`): təsdiq yalnız sahibin PENDING/CONFIRMED yükləməsinə; ATTACHED (elanda) heç vaxt; dərc edəndə qaralama yükləməsi hesaba keçir, URL-dəki draftId daha heç nə açmır | MEDIA-SEC-001 🧪, MEDIA-REG-003/004 |
 | Dərc olunmuş qonaq şəklinin dəyişdirilməsi | qonaq presign-ində açarı həmişə server təyin edir (`uploadKey` nəzərə alınmır); lokal PUT yalnız presign olunmuş PENDING açara; S3-də yalnız yeni açara presign | MEDIA-SEC-002 🧪, MEDIA-REG-002 |
 | Moderasiyadan keçmiş, damğalı şəklin dəyişdirilməsi (sahib) | `uploadKey` yalnız öz PENDING (tamamlanmamış) yükləməsinin təkrarı üçün; təsdiqlənmiş və ya elandakı açar üçün yeni təsadüfi açar verilir, qeydiyyat da onu yenidən PENDING etmir | MEDIA-SEC-003 🧪, MEDIA-REG-001 |
@@ -384,8 +403,9 @@ bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 | MEDIA-I18N-005 | sənəd limiti mətndə 10 MB, kodda 3 MB | `errorMessages.ts` | mətni 3 MB et |
 | MEDIA-MOB-020 | mobil uğursuz yükləmədə səbəb göstərilmir | `listing_media_controller.dart:212-222` | xəta kodunu elementdə saxla, plitə altında ARB mətni göstər |
 | ~~MEDIA-PARITY-004~~ | düzəldildi 2026-10-31 (fix/mobile-cover-as-cover) | — | — |
-| MEDIA-ADMIN-001 | admin yükləmə xətası səbəbi itirir | `apps/admin/src/shared/media/upload.ts:41,57,68` | cavab gövdəsindəki `code`-u xətaya qoy, `getApiErrorMessage` ilə göstər |
-| MEDIA-ADMIN-002 | köhnə `DELETE /api/cars/{id}/media/{mediaId}` ADMIN-ə icazə verir, servis rədd edir | `MC:33`, `MS:1072` | admin üçün sahiblik yoxlamasını keç və ya endpoint-i sil |
+| ~~MEDIA-ADMIN-001~~ | düzəldildi 2026-10-31 (`AdminMediaError`) | — | — |
+| ~~MEDIA-ADMIN-002~~ | düzəldildi 2026-10-31 — köhnə endpoint silindi | — | — |
+| INV-006, 014, 016 | açıq tapıntılar: ölü `DOCUMENT` növü (owner qərarı), app-da yükləmə xətasının səbəbi, app qalereya videosunun müddəti/kəsmə; INV-011 (kataloq) təxirə salınıb. Qalan INV-001…020 düzəldildi | [`UPLOAD-INVENTORY.md` §4](UPLOAD-INVENTORY.md) | oradakı təkliflər |
 
 **Zəif yerlər (qərar lazımdır):** `MediaDraftRateLimiter` javadoc-u confirm-in də sayıldığını deyir, sayılmır; xəta mesajı
 şəkil slotlarından ~450 px aşağıda (video blokundan sonra) çıxır — 1280-də ekrandan kənarda qala bilər (MEDIA-VIS-010);
@@ -421,3 +441,5 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-31 | Təmizləmə işi defolt **söndürülü + dry-run** idi və heç bir mühitdə açılmamışdı — atılmış forma, formadan silinən, redaktədə elandan çıxarılan fayllar **heç vaxt silinmirdi**; web formadan silinəndə serverə heç nə demirdi → iş defolt açıq və real silir (48 saat + bütün cədvəllərdə istinad yoxlaması), silinən faylın `media_uploads` qeydi də gedir; web üçün `POST /api/media/discard` (bu ziyarətdə yüklənmiş, elana bağlanmamış fayl dərhal silinir); mobil qaralama açılanda silinmiş linki aşkar edib telefondakı nüsxədən yenidən yükləyir | fix/media-orphan-cleanup |
 | 2026-10-31 | Loqo və örtük yükləndiyi kimi saxlanırdı (10 MB loqo, EXIF/GPS ilə); örtüyün nisbəti yoxlanmırdı (1508×401 də keçirdi — testdə qəsdən "flexible ratio" idi); tətbiqin `IMAGE` kimi yüklədiyi örtük salonda `COVER` yoxlamasını keçirdi → mənbədə ölçülmüş standart: loqo 352×352 JPEG 87, örtük piksel olaraq olduğu kimi + metadata itkisiz silinir + nisbət 2020:646 ± 5 % (web və server); başqa növ kimi təsdiqlənmiş yükləmə həmin növ kimi yenidən yoxlanır. Mövcud loqo/örtüklər yenidən emal edilməyib | fix/dealer-logo-cover-standard |
 | 2026-10-31 | Mobil örtüyü `IMAGE` kimi yükləyirdi (elan şəkli qaydaları, örtük qaydası keçilirdi), növü fayl adından təxmin edirdi (`.png` deyilsə `image/jpeg`), loqo/örtük rəddinin səbəbini göstərmirdi → örtük `COVER`, növ baytlardan, boş/10 MB+/şəkil olmayan fayl sorğusuz rədd, hər media kodunun öz mətni (az/en/ru), seçici HEIC əvəzinə JPEG verir | fix/mobile-cover-as-cover |
+| 2026-10-31 | Bütün layihədə fayl yükləmə auditi: hər yükləmə yeri (web, app, admin, backend) bir cədvəldə, hamısına aid ümumi standart S1–S11, uyğunluq matrisi, 16 tapıntı (INV-001…016) → yeni [`UPLOAD-INVENTORY.md`](UPLOAD-INVENTORY.md). Kod dəyişməyib | docs/upload-inventory-audit |
+| 2026-10-31 | Yükləmə auditinin düzəlişləri: köhnə multipart endpoint-ləri silindi; `import-url` — ortaq limit, yalnız şəkil növləri, DNS bir dəfə həll olunur (`RemoteImageFetcher`), idxal faylı yüklənmiş faylın confirm yolundan keçir (elan şəkli də standarta düşür); qonaq yalnız IMAGE/VIDEO; link yapışdırmada rədd olunan fayl `import-url`-ə keçmir; ortaq `validateLogoFile` (web, admin, app); admin elan videosu + redaktədə video itməsi düzəldildi; admin xətaları real səbəblə; mobil OpenAPI kontraktı yeniləndi | docs/upload-inventory-audit |

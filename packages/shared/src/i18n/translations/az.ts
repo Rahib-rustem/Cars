@@ -1195,7 +1195,6 @@ const az = {
   'dash.verify.rejected.title': 'Müraciət imtina edildi',
   'dash.verify.rejected.desc': 'Düzəliş edib yenidən müraciət edə bilərsiniz.',
   'dash.verify.error.address': 'Salon ünvanını daxil edin',
-  'dash.verify.error.image': 'Yalnız şəkil faylları qəbul olunur',
 
   'dash.dealer': 'Diler',
   'dash.salon.nav': 'Avtosalon profili',
@@ -1259,6 +1258,7 @@ const az = {
   'dash.salon.form.logo': 'Loqo',
   'dash.salon.form.cover': 'Cover şəkillər',
   'dash.salon.form.logoHint': 'Profil kartında görünəcək.',
+  'error.media.logo_dimensions': 'Loqonun qısa tərəfi ən az 120 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.',
   'error.media.cover_ratio': 'Örtük enli banner olmalıdır: eni hündürlüyündən təxminən 3,1 dəfə böyük (məsələn 2020×646 px).',
   'error.media.cover_dimensions': 'Örtük ən az 1010×323 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.',
   'error.media.presign_rate_limit': 'Qısa müddətdə çox sayda fayl yükləmə sorğusu göndərdiniz. Bir qədər gözləyib yenidən cəhd edin.',

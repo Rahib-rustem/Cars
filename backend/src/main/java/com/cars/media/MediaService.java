@@ -1,11 +1,9 @@
 package com.cars.media;
 
 import com.cars.car.Car;
-import com.cars.car.CarRepository;
 import com.cars.common.ApiErrors;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
-import com.cars.media.dto.CarMediaResponse;
 import com.cars.media.dto.PresignRequest;
 import com.cars.media.dto.PresignResponse;
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +13,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-import org.springframework.web.multipart.MultipartFile;
 import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.core.sync.RequestBody;
@@ -69,6 +66,12 @@ import java.util.regex.Pattern;
 @Service
 public class MediaService {
 
+    /** What import-url may store: images only (UPLOAD-INVENTORY INV-004). */
+    private static final Set<String> IMPORTABLE_KINDS = Set.of("IMAGE", "LOGO", "COVER");
+    /** What a not-yet-signed-in guest may upload: a listing's photos and video. Logos, covers and
+     * documents belong to forms that upload only after sign-in (INV-005). */
+    private static final Set<String> GUEST_KINDS = Set.of("IMAGE", "VIDEO");
+
     private static final Set<String> ALLOWED_IMAGE_TYPES = Set.of(
             "image/jpeg", "image/png", "image/webp"
     );
@@ -88,11 +91,11 @@ public class MediaService {
      * `draft-{uuid}/photos|videos|documents/{file}` — see /media/draft. */
     private static final Pattern DRAFT_UPLOAD_PATH =
             Pattern.compile("^draft-[0-9a-fA-F-]{36}/(photos|videos|documents)/[^/]+$");
-    /** Legacy multipart: `cars/{carId}/{file}` */
+    /** Files stored by the removed multipart endpoint (POST /api/cars/{carId}/media, deleted
+     * 2026-10-31, INV-001) — still on old listings, so still recognised as ours. */
     private static final Pattern LEGACY_CAR_MEDIA_PATH =
             Pattern.compile("^cars/\\d+/[^/]+$");
 
-    private final CarRepository carRepository;
     private final CarMediaRepository carMediaRepository;
     private final S3Client s3Client;
     private final S3Presigner s3Presigner;
@@ -101,6 +104,8 @@ public class MediaService {
     private final MediaDraftRateLimiter draftRateLimiter;
     /** Who owns each upload and how far it got — see {@link MediaUploadRegistry}. */
     private final MediaUploadRegistry uploads;
+    /** Downloads for import-url, SSRF-guarded (resolves once, connects to the checked address). */
+    private final RemoteImageFetcher remoteImages;
     /** Self-reference through the Spring proxy — calling an {@code @Async} method via {@code
      * this} from inside the same bean bypasses the proxy and runs synchronously, silently
      * defeating the whole point (confirmUpload would block for the length of the ffmpeg
@@ -132,7 +137,6 @@ public class MediaService {
     private String cdnBaseUrl;
 
     public MediaService(
-            CarRepository carRepository,
             CarMediaRepository carMediaRepository,
             @Autowired(required = false) S3Client s3Client,
             @Autowired(required = false) S3Presigner s3Presigner,
@@ -140,9 +144,9 @@ public class MediaService {
             MediaPresignRateLimiter presignRateLimiter,
             MediaDraftRateLimiter draftRateLimiter,
             @org.springframework.context.annotation.Lazy MediaService self,
-            MediaUploadRegistry uploads
+            MediaUploadRegistry uploads,
+            RemoteImageFetcher remoteImages
     ) {
-        this.carRepository = carRepository;
         this.carMediaRepository = carMediaRepository;
         this.s3Client = s3Client;
         this.s3Presigner = s3Presigner;
@@ -151,6 +155,7 @@ public class MediaService {
         this.draftRateLimiter = draftRateLimiter;
         this.self = self;
         this.uploads = uploads;
+        this.remoteImages = remoteImages;
     }
 
     /** Mints a new anonymous upload draft for a not-yet-signed-in guest — see /media/draft. */
@@ -190,6 +195,9 @@ public class MediaService {
             throw ApiErrors.tooManyRequests(ErrorCode.MEDIA_DRAFT_RATE_LIMIT);
         }
         ValidatedPresign v = validatePresignRequest(request);
+        if (!GUEST_KINDS.contains(v.mediaType())) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
         draftRateLimiter.recordActivity(clientIp);
         // A guest's key is always the server's: the draft id is visible in every published guest
         // photo URL, so a client-chosen uploadKey let anyone presign a live photo's key and
@@ -397,6 +405,9 @@ public class MediaService {
     /** Same as {@link #confirmUpload}, for a not-yet-signed-in guest — see /media/draft. */
     public PresignResponse confirmDraftUpload(
             String draftId, String publicUrl, String mediaType, Double trimStartSeconds, Double trimEndSeconds) {
+        if (mediaType != null && !GUEST_KINDS.contains(mediaType.trim().toUpperCase(Locale.ROOT))) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
         String relativeKey = requireOwnedDraftRelativeKey(draftId, publicUrl);
         MediaUpload upload = uploads.requireConfirmable(relativeKey, null, draftId);
         return confirmUploadAt(upload, relativeKey, publicUrl, mediaType, trimStartSeconds, trimEndSeconds);
@@ -958,164 +969,49 @@ public class MediaService {
     private record EncodedListingImage(byte[] bytes, int width, int height) {}
 
     /**
-     * Download a remote image and store it in S3 / local storage.
-     * Never persist the source URL — always re-host the bytes.
+     * Download a remote image and store it in S3 / local storage — never the source URL, always
+     * our own copy. Only image kinds (INV-004: any other string was recorded as that kind, an
+     * image could become a "video"). Counts against the same per-user quota as presign, and every
+     * attempt counts, because the download itself is the cost (INV-002). The bytes then go through
+     * the very same confirm path as an uploaded file of this kind — size, type, edges, 40 MP,
+     * quality, cover ratio, and the stored standard (INV-007: an imported listing photo was kept
+     * as fetched, up to 10 MB with its EXIF/GPS).
      */
     public PresignResponse importFromUrl(Long userId, String rawUrl, String mediaType) {
-        URI uri = parsePublicHttpUrl(rawUrl);
-        assertUrlSafe(uri);
+        String kind = mediaType == null || mediaType.isBlank() ? "IMAGE" : mediaType.trim().toUpperCase(Locale.ROOT);
+        if (!IMPORTABLE_KINDS.contains(kind)) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
+        URI uri = RemoteImageFetcher.parsePublicHttpUrl(rawUrl);
+        if (presignRateLimiter.isBlocked(userId)) {
+            throw ApiErrors.tooManyRequests(ErrorCode.MEDIA_PRESIGN_RATE_LIMIT);
+        }
+        presignRateLimiter.recordPresign(userId);
 
-        FetchedImage fetched = fetchImageBytes(uri);
-        byte[] bytes = fetched.bytes();
-        String contentType = fetched.contentType();
-
-        if (bytes == null || bytes.length == 0) {
+        byte[] bytes = remoteImages.fetch(uri, MAX_IMAGE_BYTES);
+        if (bytes.length == 0) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
         }
-        if (bytes.length > MAX_IMAGE_BYTES) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_IMAGE_TOO_LARGE);
-        }
-
-        // Remote Content-Type is untrusted, even when it claims an allowed image type.
-        contentType = MediaMagicBytes.sniffImageContentType(bytes);
+        // the remote Content-Type is untrusted — only the bytes decide
+        String contentType = MediaMagicBytes.sniffImageContentType(bytes);
         if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
 
+        String storageKey = String.format("%d/photos/%s%s", userId, UUID.randomUUID(),
+                extensionFromFilename(null, contentType));
+        uploads.registerPending(storageKey, userId, null, kind);
+        String objectKey = toObjectKey(storageKey);
         try {
-            if ("COVER".equalsIgnoreCase(mediaType)) {
-                CoverImageValidator.validate(bytes);
-            } else {
-                MediaImageProbe.Dimensions dim = MediaImageProbe.readDimensions(bytes, contentType);
-                assertImageDimensionsWithinRange(dim, minEdgePxFor(mediaType));
-            }
-        } catch (ApiException e) {
-            throw e;
-        } catch (Exception e) {
-            // Imported URLs may contain signed query parameters; never copy them into logs.
-            log.warn("Failed to decode imported image: {}", e.toString());
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
+            writeStoredBytes(storageKey, objectKey, bytes, contentType);
+        } catch (IOException | RuntimeException e) {
+            uploads.forget(storageKey);
+            log.warn("Storing an imported image at {} failed: {}", storageKey, e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
         }
-
-        // stored in the same standard as an uploaded file of this kind
-        try {
-            if ("LOGO".equalsIgnoreCase(mediaType) || "COVER".equalsIgnoreCase(mediaType)) {
-                DealerImageStandard.Encoded encoded = standardizeDealerImageBytes(bytes, contentType, mediaType);
-                bytes = encoded.bytes();
-                contentType = encoded.contentType();
-            }
-        } catch (IOException e) {
-            log.warn("Failed to standardize imported image: {}", e.toString());
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
-        }
-
-        String ext = extensionFromFilename(null, contentType);
-        String storageKey = String.format("%d/photos/%s%s", userId, UUID.randomUUID(), ext);
-        // validated right here — registered as this user's confirmed upload
-        uploads.registerConfirmed(storageKey, userId, mediaType, null, null);
-
-        try {
-            if (!awsEnabled) {
-                Path target = Paths.get(localStoragePath).resolve(storageKey).normalize();
-                Files.createDirectories(target.getParent());
-                Files.write(target, bytes);
-                String publicUrl = localPublicUrl + "/" + storageKey;
-                return PresignResponse.builder()
-                        .uploadUrl(publicUrl)
-                        .publicUrl(publicUrl)
-                        .build();
-            }
-
-            String s3Key = "uploads/" + storageKey;
-            PutObjectRequest put = PutObjectRequest.builder()
-                    .bucket(bucketName)
-                    .key(s3Key)
-                    .contentType(contentType)
-                    .contentLength((long) bytes.length)
-                    .build();
-            s3Client.putObject(put, RequestBody.fromBytes(bytes));
-            String publicUrl = publicUrlForKey(s3Key);
-            return PresignResponse.builder()
-                    .uploadUrl(publicUrl)
-                    .publicUrl(publicUrl)
-                    .build();
-        } catch (IOException e) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
-        }
-    }
-
-    private URI parsePublicHttpUrl(String rawUrl) {
-        if (rawUrl == null || rawUrl.isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
-        }
-        try {
-            URI uri = URI.create(rawUrl.trim());
-            String scheme = uri.getScheme() != null ? uri.getScheme().toLowerCase() : "";
-            if (!scheme.equals("http") && !scheme.equals("https")) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
-            }
-            if (uri.getHost() == null || uri.getHost().isBlank()) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
-            }
-            return uri;
-        } catch (IllegalArgumentException e) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
-        }
-    }
-
-    private void assertHostAllowed(URI uri) {
-        assertUrlSafe(uri);
-    }
-
-    private record FetchedImage(byte[] bytes, String contentType) {}
-
-    /**
-     * Fetch with redirects disabled at the client; validate every hop manually.
-     * Caps body size while streaming to avoid memory DoS.
-     */
-    private FetchedImage fetchImageBytes(URI start) {
-        HttpClient client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(10))
-                .followRedirects(HttpClient.Redirect.NEVER)
-                .build();
-
-        URI current = start;
-        for (int hop = 0; hop < 4; hop++) {
-            assertUrlSafe(current);
-            try {
-                HttpRequest httpRequest = HttpRequest.newBuilder(current)
-                        .timeout(Duration.ofSeconds(25))
-                        .header("User-Agent", "Avtoline-MediaImport/1.0")
-                        .GET()
-                        .build();
-                HttpResponse<InputStream> response =
-                        client.send(httpRequest, HttpResponse.BodyHandlers.ofInputStream());
-                int status = response.statusCode();
-                if (status >= 300 && status < 400) {
-                    String location = response.headers().firstValue("Location").orElse("");
-                    response.body().close();
-                    if (location.isBlank()) {
-                        throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
-                    }
-                    current = current.resolve(location);
-                    continue;
-                }
-                if (status < 200 || status >= 300) {
-                    response.body().close();
-                    throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
-                }
-                String contentType = response.headers().firstValue("Content-Type")
-                        .map(v -> v.split(";")[0].trim().toLowerCase(Locale.ROOT))
-                        .orElse("");
-                byte[] bytes = readLimited(response.body(), MAX_IMAGE_BYTES);
-                return new FetchedImage(bytes, contentType);
-            } catch (ApiException e) {
-                throw e;
-            } catch (Exception e) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FETCH_FAILED);
-            }
-        }
-        throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
+        String publicUrl = awsEnabled ? publicUrlForKey(objectKey) : localPublicUrl + "/" + storageKey;
+        MediaUpload upload = uploads.requireConfirmable(storageKey, userId, null);
+        return confirmUploadAt(upload, storageKey, publicUrl, kind, null, null);
     }
 
     private static byte[] readLimited(InputStream in, long maxBytes) throws IOException {
@@ -1134,145 +1030,12 @@ public class MediaService {
         }
     }
 
-    private void assertUrlSafe(URI uri) {
-        if (uri == null || uri.getHost() == null || uri.getHost().isBlank()) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
-        }
-        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
-        if (!scheme.equals("http") && !scheme.equals("https")) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_INVALID);
-        }
-        String host = uri.getHost().toLowerCase(Locale.ROOT);
-        if (host.equals("localhost")
-                || host.equals("127.0.0.1")
-                || host.equals("0.0.0.0")
-                || host.equals("::1")
-                || host.endsWith(".local")
-                || host.endsWith(".internal")
-                || host.equals("metadata.google.internal")
-                || host.endsWith(".metadata.google.internal")
-                || host.equals("metadata")
-                || host.startsWith("169.254.")
-                || host.startsWith("10.")
-                || host.startsWith("192.168.")
-                || host.matches("172\\.(1[6-9]|2[0-9]|3[0-1])\\..*")) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
-        }
-        try {
-            InetAddress[] addresses = InetAddress.getAllByName(host);
-            for (InetAddress address : addresses) {
-                if (address.isAnyLocalAddress()
-                        || address.isLoopbackAddress()
-                        || address.isLinkLocalAddress()
-                        || address.isSiteLocalAddress()
-                        || address.isMulticastAddress()) {
-                    throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
-                }
-                byte[] raw = address.getAddress();
-                if (raw.length == 4) {
-                    int b0 = raw[0] & 0xff;
-                    int b1 = raw[1] & 0xff;
-                    // 100.64.0.0/10 (CGNAT) and 169.254.0.0/16 already covered by link-local
-                    if (b0 == 100 && b1 >= 64 && b1 <= 127) {
-                        throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
-                    }
-                }
-            }
-        } catch (ApiException e) {
-            throw e;
-        } catch (Exception e) {
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_URL_FORBIDDEN_HOST);
-        }
-    }
-
-    @Transactional
-    public List<CarMediaResponse> uploadMedia(Long carId, Long userId, List<MultipartFile> files) throws IOException {
-        Car car = carRepository.findById(carId)
-                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
-
-        if (!car.isOwnedBy(userId)) {
-            throw ApiErrors.forbidden(ErrorCode.MEDIA_NOT_AUTHORIZED);
-        }
-
-        if (files == null || files.isEmpty()) {
-            throw ApiErrors.badRequest(ErrorCode.VALIDATION_PHOTOS_REQUIRED);
-        }
-        if (files.size() > 25) {
-            throw ApiErrors.badRequest(ErrorCode.VALIDATION_MAX);
-        }
-
-        boolean hasPrimary = car.getMedia().stream().anyMatch(CarMedia::isPrimary);
-        int orderStart = car.getMedia().size();
-        List<CarMediaResponse> saved = new java.util.ArrayList<>();
-
-        for (int i = 0; i < files.size(); i++) {
-            MultipartFile file = files.get(i);
-            validateUploadFile(file);
-            String s3Key = buildS3Key(carId, file.getOriginalFilename());
-            String url = uploadToS3(file, s3Key);
-
-            MediaType mediaType = file.getContentType() != null && file.getContentType().startsWith("video")
-                    ? MediaType.VIDEO
-                    : MediaType.IMAGE;
-
-            boolean isPrimary = !hasPrimary && i == 0;
-            if (isPrimary) hasPrimary = true;
-
-            CarMedia media = CarMedia.builder()
-                    .url(url)
-                    .s3Key(s3Key)
-                    .mediaType(mediaType)
-                    .isPrimary(isPrimary)
-                    .displayOrder(orderStart + i)
-                    .fileSizeBytes(file.getSize())
-                    .contentType(file.getContentType())
-                    .car(car)
-                    .build();
-
-            saved.add(CarMediaResponse.from(carMediaRepository.save(media)));
-        }
-        return saved;
-    }
-
-    @Transactional
-    public void deleteMedia(Long mediaId, Long userId) {
-        CarMedia media = carMediaRepository.findById(mediaId)
-                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.MEDIA_NOT_FOUND, "id", mediaId));
-
-        if (!media.getCar().isOwnedBy(userId)) {
-            throw ApiErrors.forbidden(ErrorCode.MEDIA_NOT_AUTHORIZED);
-        }
-
-        deleteFromS3(media.getS3Key());
-        carMediaRepository.delete(media);
-    }
-
     /** Best-effort removal of an uploaded object (local dev or S3). */
     public void deleteStoredObject(String s3Key) {
         if (s3Key == null || s3Key.isBlank()) {
             return;
         }
         deleteFromS3(s3Key);
-    }
-
-    private String uploadToS3(MultipartFile file, String s3Key) throws IOException {
-        if (!awsEnabled) {
-            Path target = Paths.get(localStoragePath).resolve(s3Key).normalize();
-            Files.createDirectories(target.getParent());
-            Files.write(target, file.getBytes());
-            return localPublicUrl + "/" + s3Key;
-        }
-
-        PutObjectRequest request = PutObjectRequest.builder()
-                .bucket(bucketName)
-                .key(s3Key)
-                .contentType(file.getContentType())
-                .contentLength(file.getSize())
-                .build();
-
-        s3Client.putObject(request, RequestBody.fromInputStream(file.getInputStream(), file.getSize()));
-
-        return String.format("https://%s.s3.%s.amazonaws.com/%s", bucketName, region, s3Key);
     }
 
     private void deleteFromS3(String s3Key) {
@@ -1290,74 +1053,6 @@ public class MediaService {
                 .bucket(bucketName)
                 .key(s3Key)
                 .build());
-    }
-
-    private void validateUploadFile(MultipartFile file) {
-        if (file == null || file.isEmpty()) {
-            throw ApiErrors.badRequest(ErrorCode.VALIDATION_REQUIRED);
-        }
-
-        Path temp = null;
-        try {
-            temp = Files.createTempFile("media-multipart-", ".bin");
-            file.transferTo(temp);
-
-            byte[] header;
-            try (InputStream in = Files.newInputStream(temp)) {
-                header = in.readNBytes(64);
-            }
-
-            String sniffedImage = MediaMagicBytes.sniffImageContentType(header);
-            String sniffedVideo = MediaMagicBytes.sniffVideoContentType(header);
-            String sniffedPdf = MediaMagicBytes.sniffPdfContentType(header);
-            String sniffed = !sniffedImage.isBlank() ? sniffedImage
-                    : !sniffedVideo.isBlank() ? sniffedVideo
-                    : sniffedPdf;
-
-            if (sniffed.isBlank()) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-            }
-
-            String declared = file.getContentType() != null ? file.getContentType() : "";
-            if (!declared.isBlank() && !declared.equalsIgnoreCase(sniffed)
-                    && !(declared.startsWith("video/") && sniffed.startsWith("video/"))) {
-                if (!(ALLOWED_VIDEO_TYPES.contains(declared) && ALLOWED_VIDEO_TYPES.contains(sniffed))) {
-                    throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-                }
-            }
-
-            long size = Files.size(temp);
-            if (ALLOWED_VIDEO_TYPES.contains(sniffed)) {
-                assertSizeWithinLimit(size, "VIDEO", MAX_VIDEO_BYTES);
-                assertVideoDuration(temp);
-            } else if (ALLOWED_IMAGE_TYPES.contains(sniffed)) {
-                assertSizeWithinLimit(size, "IMAGE", MAX_IMAGE_BYTES);
-                assertImageDimensions(temp, sniffed, ListingMediaLimits.MIN_IMAGE_EDGE_PX);
-                assertImageQuality(temp);
-            } else if (ALLOWED_DOCUMENT_TYPES.contains(sniffed)) {
-                assertSizeWithinLimit(size, "DOCUMENT", MAX_DOCUMENT_BYTES);
-            } else {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-            }
-        } catch (ApiException e) {
-            throw e;
-        } catch (IOException e) {
-            log.warn("Failed to read uploaded multipart file to a temp file: {}", e.toString());
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
-        } finally {
-            if (temp != null) {
-                try {
-                    Files.deleteIfExists(temp);
-                } catch (IOException ignored) {
-                    /* best-effort */
-                }
-            }
-        }
-    }
-
-    private String buildS3Key(Long carId, String originalFilename) {
-        String ext = extensionFromFilename(originalFilename, null);
-        return String.format("cars/%d/%s%s", carId, UUID.randomUUID(), ext);
     }
 
     private String extensionFromFilename(String filename, String contentType) {
@@ -1730,24 +1425,6 @@ public class MediaService {
             throw e;
         } catch (Exception e) {
             log.warn("Image quality probe failed for {}: {}", path, e.toString());
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_PROBE_FAILED);
-        }
-    }
-
-    /** Legacy multipart upload path only (POST /api/cars/{carId}/media) — simple hard cap, no
-     * trim support there (that flow has no trim-UI client to produce trimStart/trimEnd). The
-     * presign/confirm flow uses resolveVideoTrim below instead. */
-    private void assertVideoDuration(Path path) {
-        try {
-            double seconds = MediaVideoProbe.readDurationSeconds(path);
-            if (seconds < ListingMediaLimits.MIN_VIDEO_SECONDS
-                    || seconds > ListingMediaLimits.MAX_VIDEO_SECONDS) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_VIDEO_DURATION);
-            }
-        } catch (ApiException e) {
-            throw e;
-        } catch (Exception e) {
-            log.warn("Video duration probe failed for {}: {}", path, e.toString());
             throw ApiErrors.badRequest(ErrorCode.MEDIA_PROBE_FAILED);
         }
     }

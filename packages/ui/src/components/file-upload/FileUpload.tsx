@@ -210,8 +210,11 @@ function FileUploadInner(
   }
 
   /**
-   * Paste URL → show preview immediately (local pending) → upload as a normal File
-   * via onUploadFile (presign/S3). Falls back to onImportUrl on CORS failures.
+   * Paste URL → show preview immediately (local pending) → the browser downloads it and it goes up
+   * as a normal File: validateFile, then onUploadFile. Only when the browser cannot download it
+   * (CORS, unreachable) does the server fetch it (onImportUrl). Before 2026-10-31 any upload
+   * failure fell back to onImportUrl too — a duplicate or a refused file went up by the other road,
+   * and validateFile never ran on a pasted link.
    * Uses a nested-form-free UI so parent forms never reload the page.
    */
   async function handleAddUrl(e: React.MouseEvent | React.KeyboardEvent) {
@@ -237,11 +240,17 @@ function FileUploadInner(
     setShowUrl(false);
 
     try {
-      let publicUrl: string;
+      let file: File | null;
       try {
-        const file = await urlToImageFile(raw);
-        publicUrl = await onUploadFile(file);
+        file = await urlToImageFile(raw);
       } catch {
+        file = null; // the browser may not read it (CORS) — the server fetches it instead
+      }
+      let publicUrl: string;
+      if (file) {
+        if (validateFile) await validateFile(file);
+        publicUrl = await onUploadFile(file);
+      } else {
         publicUrl = await onImportUrl(raw);
       }
       setPending((prev) => prev.filter((p) => p.id !== previewId));

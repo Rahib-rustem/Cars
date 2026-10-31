@@ -83,7 +83,7 @@ final class BusinessApplicationRepositoryImpl
   @override
   Future<Result<String>> uploadImage(File file, {required bool isLogo}) async {
     try {
-      final check = await checkDealerImageFile(file);
+      final check = await checkDealerImageFile(file, isLogo: isLogo);
       if (check is DealerImageRefused) {
         return Failure(ValidationFailure(code: check.code));
       }

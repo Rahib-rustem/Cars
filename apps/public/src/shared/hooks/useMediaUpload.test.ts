@@ -9,10 +9,13 @@ import az from '@cars/shared/i18n/translations/az';
 const post = vi.fn();
 vi.mock('@/shared/libs/api', () => ({ apiClient: { post: (...a: unknown[]) => post(...a) } }));
 
-const validateCoverFile = vi.fn(async (_file: File) => undefined);
+const validateDealerImageFile = vi.fn(async (_file: File, _kind: 'LOGO' | 'COVER') => undefined);
 vi.mock('@cars/shared/media', async () => {
   const actual = await vi.importActual<typeof import('@cars/shared/media')>('@cars/shared/media');
-  return { ...actual, validateCoverFile: (f: File) => validateCoverFile(f) };
+  return {
+    ...actual,
+    validateDealerImageFile: (f: File, k: 'LOGO' | 'COVER') => validateDealerImageFile(f, k),
+  };
 });
 
 const {
@@ -36,6 +39,7 @@ function presignThen(uploadUrl: string, confirm: Record<string, unknown> = {}) {
 }
 
 beforeEach(() => {
+  validateDealerImageFile.mockClear();
   vi.useFakeTimers({ shouldAdvanceTime: true });
   post.mockReset();
   fetchMock.mockReset();
@@ -148,14 +152,18 @@ describe('uploadFileViaPresign', () => {
     expect(post.mock.calls[1][1]).toEqual({ publicUrl: PUBLIC, mediaType: 'VIDEO' });
   });
 
-  it('COVER is validated in the browser before any request; a rejected cover sends nothing', async () => {
-    presignThen(S3_PUT);
-    validateCoverFile.mockRejectedValueOnce(new Error('too small'));
-    await expect(uploadFileViaPresign(file('image/png', 'c.png'), 'COVER')).rejects.toThrow('too small');
-    expect(post).not.toHaveBeenCalled();
-    await uploadFileViaPresign(file('image/png', 'c.png'), 'COVER');
-    expect(validateCoverFile).toHaveBeenCalledTimes(2);
-  });
+  it.each(['COVER', 'LOGO'] as const)(
+    '%s is validated in the browser before any request; a rejected one sends nothing',
+    async (kind) => {
+      presignThen(S3_PUT);
+      validateDealerImageFile.mockRejectedValueOnce(new Error('too small'));
+      await expect(uploadFileViaPresign(file('image/png', 'c.png'), kind)).rejects.toThrow('too small');
+      expect(post).not.toHaveBeenCalled();
+      await uploadFileViaPresign(file('image/png', 'c.png'), kind);
+      expect(validateDealerImageFile).toHaveBeenCalledTimes(2);
+      expect(validateDealerImageFile).toHaveBeenLastCalledWith(expect.any(File), kind);
+    },
+  );
 
   it('PUT 5xx and network failures are retried twice (500 ms, 1500 ms) before giving up', async () => {
     presignThen(S3_PUT);

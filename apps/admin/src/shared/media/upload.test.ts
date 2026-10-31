@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { importMediaFromUrl, uploadFileViaPresign } from './upload';
+import { adminMediaErrorMessage, AdminMediaError, importMediaFromUrl, uploadFileViaPresign } from './upload';
 
 /**
  * Admin panel upload helper (dealer logo/cover, admin car photos) — docs/flows/media/CASES.md
@@ -55,22 +55,48 @@ describe('admin uploadFileViaPresign', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  // 🐞 MEDIA-ADMIN-001: every failure becomes 'presign failed' / 'upload failed' / 'confirm failed';
-  // the server's code (e.g. media.cover_dimensions with the measured size) is thrown away.
-  it.fails('a refused confirm keeps the server reason (code) in the error — BUG MEDIA-ADMIN-001', async () => {
+  // MEDIA-ADMIN-001 (fixed 2026-10-31): every failure used to become 'presign failed' / 'upload failed' /
+  // 'confirm failed'; the server's code (e.g. media.cover_ratio) was thrown away.
+  it('a refused confirm keeps the server reason (code) and shows its own message', async () => {
     fetchMock
       .mockResolvedValueOnce(json(200, { uploadUrl: 'https://s3.test/x', publicUrl: 'p' }))
       .mockResolvedValueOnce(new Response(null, { status: 200 }))
-      .mockResolvedValueOnce(json(400, { status: 400, code: 'media.cover_dimensions' }));
-    await expect(uploadFileViaPresign(file(), 'COVER')).rejects.toThrow(/media\.cover_dimensions/);
+      .mockResolvedValueOnce(json(400, { status: 400, code: 'media.cover_ratio' }));
+    const err = await uploadFileViaPresign(file(), 'COVER').catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(AdminMediaError);
+    expect((err as AdminMediaError).step).toBe('confirm');
+    expect(String(err)).toMatch(/media\.cover_ratio/);
+    expect(adminMediaErrorMessage(err)).toMatch(/banner/);
+  });
+
+  it('a refused import and a refused presign keep their codes too', async () => {
+    fetchMock.mockResolvedValueOnce(json(400, { status: 400, code: 'media.url_forbidden_host' }));
+    const imported = await importMediaFromUrl('https://images.example.com/a.jpg', 'LOGO').catch((e: unknown) => e);
+    expect(imported).toMatchObject({ step: 'import', status: 400, data: { code: 'media.url_forbidden_host' } });
+    fetchMock.mockResolvedValueOnce(json(429, { status: 429, code: 'media.presign_rate_limit' }));
+    const presign = await uploadFileViaPresign(file()).catch((e: unknown) => e);
+    expect(adminMediaErrorMessage(presign)).toMatch(/çox sayda/);
+  });
+
+  it('a video is confirmed with its trim range', async () => {
+    fetchMock
+      .mockResolvedValueOnce(json(200, { uploadUrl: 'https://s3.test/v', publicUrl: 'https://cdn/v.mp4' }))
+      .mockResolvedValueOnce(new Response(null, { status: 200 }))
+      .mockResolvedValueOnce(json(200, { publicUrl: 'https://cdn/v.mp4' }));
+    const video = new File([new Uint8Array([0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70])], 'car.mp4', { type: 'video/mp4' });
+    await uploadFileViaPresign(video, 'VIDEO', { trimStartSeconds: 10, trimEndSeconds: 100 });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ mediaType: 'VIDEO', contentType: 'video/mp4' });
+    expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({
+      publicUrl: 'https://cdn/v.mp4', mediaType: 'VIDEO', trimStartSeconds: 10, trimEndSeconds: 100,
+    });
   });
 
   it('importMediaFromUrl posts url + mediaType with CSRF and returns the stored URL', async () => {
     fetchMock.mockResolvedValueOnce(json(200, { publicUrl: 'https://cdn/x.jpg' }));
-    await expect(importMediaFromUrl('https://turbo.az/a.jpg', 'COVER')).resolves.toBe('https://cdn/x.jpg');
+    await expect(importMediaFromUrl('https://images.example.com/a.jpg', 'COVER')).resolves.toBe('https://cdn/x.jpg');
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toMatch(/\/media\/import-url$/);
-    expect(JSON.parse(init.body)).toEqual({ url: 'https://turbo.az/a.jpg', mediaType: 'COVER' });
+    expect(JSON.parse(init.body)).toEqual({ url: 'https://images.example.com/a.jpg', mediaType: 'COVER' });
     expect(init.headers['X-XSRF-TOKEN']).toBe('adm+tok');
   });
 });

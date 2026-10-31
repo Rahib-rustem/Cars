@@ -18,7 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class CoverUploadHttpTest {
     @TempDir Path storage;
     @Test void putAndConfirmEnforceBackendRulesWithoutFrontend() throws Exception {
-        var service = new MediaService(null,null,null,null,null,null,null,null, org.mockito.Mockito.mock(MediaUploadRegistry.class));
+        var service = new MediaService(null,null,null,null,null,null,null, org.mockito.Mockito.mock(MediaUploadRegistry.class), null);
         ReflectionTestUtils.setField(service,"localStoragePath",storage.toString());
         ReflectionTestUtils.setField(service,"localPublicUrl","http://localhost:8080/media/files");
         var local = new LocalMediaController(org.mockito.Mockito.mock(MediaUploadRegistry.class));

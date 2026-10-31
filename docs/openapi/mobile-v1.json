@@ -310,6 +310,27 @@
         } ]
       }
     },
+    "/api/mobile/v1/media/photos" : {
+      "post" : {
+        "tags" : [ "Mobile media" ],
+        "operationId" : "uploadPhoto",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PresignResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/media/discard" : {
       "post" : {
         "tags" : [ "Mobile media" ],
@@ -3168,6 +3189,11 @@
         "required" : [ "publicUrl" ],
         "type" : "object",
         "properties" : {
+          "draftId" : {
+            "maxLength" : 64,
+            "minLength" : 0,
+            "type" : "string"
+          },
           "publicUrl" : {
             "maxLength" : 2000,
             "minLength" : 0,

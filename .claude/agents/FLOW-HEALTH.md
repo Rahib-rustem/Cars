@@ -266,3 +266,22 @@ Evidence: `scratchpad/mutate.py` runs, all KILLED, `git diff` clean after each.
 
 ## moderation
 (no entries yet — add as found)
+
+### Weakness — upload places did not all follow the same rules
+Domain: media-agent
+Status: Fixed (most) — branch docs/upload-inventory-audit 2026-10-31; open: INV-006, INV-014, INV-016; INV-011 deferred
+Flow: every file upload (web, app, admin, backend)
+Detail: a full audit found 16 gaps — the strongest are the unused legacy multipart endpoint, `import-url`
+(no limit, DNS rebinding, any mediaType, IMAGE not standardised), guest presign of dealer kinds, a dead
+DOCUMENT kind, and free-text catalog image URLs. Web salon profile and admin dealer form skip the
+logo/cover client checks the application form has.
+Evidence: code read 2026-10-31, `docs/flows/media/UPLOAD-INVENTORY.md` §2–§4 with file:line for each.
+
+### Weakness — admin listing edit silently deleted the owner's video
+Domain: listing-agent, media-agent
+Status: Fixed — branch docs/upload-inventory-audit 2026-10-31
+Flow: admin → listings → edit → save
+Detail: the admin form never sent `videoUrl`; `CarService.replaceMedia` replaces all media on an update, so every
+admin save of a listing with a video removed it (the file was then swept as orphaned).
+Evidence: code read (`CarFormModal.toRequest`, `CarService.replaceMedia`); now pinned by
+`AdminListingVideoField.test.tsx#admin listing save carries the video`.

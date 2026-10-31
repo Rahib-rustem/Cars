@@ -3,8 +3,8 @@
 import { useCallback, useState } from 'react';
 import {
   LISTING_MEDIA,
-  CoverValidationError,
-  validateCoverFile,
+  DealerImageValidationError,
+  validateDealerImageFile,
   listingImageErrorKey,
   listingVideoErrorKey,
   validateListingImageFile,
@@ -106,7 +106,7 @@ export function resolveMediaUploadErrorMessage(
       ? t('listing.media.uploadFailedNetwork')
       : t('listing.media.uploadFailedServer');
   }
-  if (err instanceof CoverValidationError) return t(err.key);
+  if (err instanceof DealerImageValidationError) return t(err.key);
   return getApiErrorMessage(err, fallback, t);
 }
 
@@ -136,7 +136,7 @@ export async function uploadFileViaPresign(
   trim?: VideoTrimRange,
   draftId?: string,
 ): Promise<string> {
-  if (mediaType === 'COVER') await validateCoverFile(file);
+  if (mediaType === 'LOGO' || mediaType === 'COVER') await validateDealerImageFile(file, mediaType);
   const { data } = await apiClient.post<PresignedResponse>('/media/presign', {
     filename: file.name,
     contentType: file.type,
