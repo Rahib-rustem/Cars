@@ -28,7 +28,8 @@ import { t } from '@/shared/utils/t';
 import { extractApiErrorBody, getApiErrorMessage, mapValidationErrors } from '@/shared/utils/apiError';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
 import { getRichTextEditorLabels } from '@/shared/utils/richTextEditorLabels';
-import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/media/upload';
+import { adminMediaErrorMessage, importMediaFromUrl, uploadFileViaPresign } from '@/shared/media/upload';
+import { AdminListingVideoField } from './AdminListingVideoField';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 interface CarFormState {
@@ -52,6 +53,7 @@ interface CarFormState {
   location: string;
   description: string;
   imageUrls: string[];
+  videoUrl: string;
   isOfficial: boolean;
   hasShowroom: boolean;
   vinVerified: boolean;
@@ -83,6 +85,7 @@ const EMPTY: CarFormState = {
   location: '',
   description: '',
   imageUrls: [],
+  videoUrl: '',
   isOfficial: false,
   hasShowroom: false,
   vinVerified: false,
@@ -98,7 +101,7 @@ const COMPACT_GRID =
 
 const FIELD_SM = 'h-8 py-1';
 
-function carToForm(car: AdminCar): CarFormState {
+export function carToForm(car: AdminCar): CarFormState {
   const images = (car.media ?? [])
     .filter((m) => m.mediaType === 'IMAGE')
     .sort((a, b) => a.displayOrder - b.displayOrder)
@@ -124,6 +127,8 @@ function carToForm(car: AdminCar): CarFormState {
     location: car.location ?? '',
     description: car.description ?? '',
     imageUrls: images.length > 0 ? images : (car.primaryImageUrl ? [car.primaryImageUrl] : []),
+    // carried on every save: the update replaces all media, so a missing video meant a deleted one
+    videoUrl: (car.media ?? []).find((m) => m.mediaType === 'VIDEO')?.url ?? '',
     isOfficial: car.isOfficial,
     hasShowroom: car.hasShowroom,
     vinVerified: car.vinVerified,
@@ -135,7 +140,7 @@ function carToForm(car: AdminCar): CarFormState {
   };
 }
 
-function toRequest(form: CarFormState): CreateCarRequest | null {
+export function toRequest(form: CarFormState): CreateCarRequest | null {
   if (!form.fuelType || !form.transmission || !form.condition) {
     return null;
   }
@@ -163,6 +168,7 @@ function toRequest(form: CarFormState): CreateCarRequest | null {
     location: form.location.trim() || undefined,
     description: form.description.trim() || undefined,
     imageUrls: form.imageUrls,
+    videoUrl: form.videoUrl || undefined,
     isOfficial: form.isOfficial,
     hasShowroom: form.hasShowroom,
     vinVerified: form.vinVerified,
@@ -244,7 +250,19 @@ export function CarFormModal({ car, onClose }: Props) {
     if (!check.ok) {
       throw new Error(t(listingImageErrorKey(check.error ?? 'type')));
     }
-    return uploadFileViaPresign(file, 'IMAGE');
+    try {
+      return await uploadFileViaPresign(file, 'IMAGE');
+    } catch (err) {
+      throw new Error(adminMediaErrorMessage(err));
+    }
+  }
+
+  async function handleImportUrl(url: string): Promise<string> {
+    try {
+      return await importMediaFromUrl(url, 'IMAGE');
+    } catch (err) {
+      throw new Error(adminMediaErrorMessage(err));
+    }
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -365,13 +383,19 @@ export function CarFormModal({ car, onClose }: Props) {
                   }))
                 }
                 onUploadFile={handleUploadFile}
-                onImportUrl={importMediaFromUrl}
+                onImportUrl={handleImportUrl}
                 multiple
-                maxFiles={20}
+                maxFiles={LISTING_MEDIA.maxImages}
                 labels={uploadLabels}
                 onError={(message) => setError(message)}
               />
             </div>
+
+            <AdminListingVideoField
+              value={form.videoUrl}
+              onChange={(videoUrl) => setForm((p) => ({ ...p, videoUrl }))}
+              onError={(message) => setError(message)}
+            />
 
             <RichTextEditor
               label={t('car.description')}

@@ -21,8 +21,8 @@ import { cn } from '@cars/ui';
 import { t } from '@/shared/utils/t';
 import { extractApiErrorBody, getApiErrorMessage, mapValidationErrors } from '@/shared/utils/apiError';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
-import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/media/upload';
-import { validateImageFile } from '@cars/shared/media';
+import { adminMediaErrorMessage, importMediaFromUrl, uploadFileViaPresign } from '@/shared/media/upload';
+import { validateDealerImageFile } from '@cars/shared/media';
 
 /** A whole clickable card reads as a real choice — a bare checkbox+label row doesn't, for a business capability picker. */
 function ServiceToggle({
@@ -276,16 +276,30 @@ export function DealerFormModal({ dealer, onClose }: Props) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
-  async function handleUploadFile(file: File, mediaType: 'IMAGE' | 'LOGO' | 'COVER' = 'IMAGE'): Promise<string> {
-    const check = validateImageFile(file);
-    if (!check.ok) {
-      throw new Error(t(check.error === 'size' ? 'listing.media.imageSize' : 'listing.media.imageType'));
+  /** The same logo/cover rule as the dealer's own forms (before 2026-10-31 only type/size, INV-009). */
+  async function validateDealerImage(file: File, mediaType: 'LOGO' | 'COVER'): Promise<void> {
+    try {
+      await validateDealerImageFile(file, mediaType);
+    } catch (err) {
+      throw new Error(adminMediaErrorMessage(err));
     }
-    return uploadFileViaPresign(file, mediaType);
   }
 
-  async function handleImportUrl(url: string, mediaType: 'IMAGE' | 'LOGO' | 'COVER' = 'IMAGE'): Promise<string> {
-    return importMediaFromUrl(url, mediaType);
+  async function handleUploadFile(file: File, mediaType: 'LOGO' | 'COVER'): Promise<string> {
+    await validateDealerImage(file, mediaType);
+    try {
+      return await uploadFileViaPresign(file, mediaType);
+    } catch (err) {
+      throw new Error(adminMediaErrorMessage(err));
+    }
+  }
+
+  async function handleImportUrl(url: string, mediaType: 'LOGO' | 'COVER'): Promise<string> {
+    try {
+      return await importMediaFromUrl(url, mediaType);
+    } catch (err) {
+      throw new Error(adminMediaErrorMessage(err));
+    }
   }
 
   /** Uploads any locally-staged logo/cover files, then builds the update payload from the real URLs. */
@@ -591,6 +605,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                     ref={logoUploadRef}
                     deferUpload
                     variant="avatar"
+                    validateFile={(file) => validateDealerImage(file, 'LOGO')}
                     value={form.logoUrl}
                     onChange={(v) => setField('logoUrl', typeof v === 'string' ? v : v[0] ?? '')}
                     onUploadFile={(file) => handleUploadFile(file, 'LOGO')}
@@ -610,6 +625,7 @@ export function DealerFormModal({ dealer, onClose }: Props) {
                     ref={coverUploadRef}
                     deferUpload
                     variant="cover"
+                    validateFile={(file) => validateDealerImage(file, 'COVER')}
                     multiple
                     maxFiles={5}
                     value={form.coverPhotoUrls}
