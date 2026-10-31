@@ -144,21 +144,13 @@ class MediaServiceValidationTest {
     }
 
     @Test
-    void presign_document_acceptsOnlyPdfWithinLimit() {
-        PresignRequest pdf = documentRequest("application/pdf", 3 * 1024 * 1024L);
-        assertNotNull(mediaService.createPresignedUpload(TEST_USER_ID, pdf).getUploadUrl());
-
-        for (String imageType : new String[]{"image/jpeg", "image/png", "image/webp"}) {
-            ApiException imageError = assertThrows(ApiException.class,
-                    () -> mediaService.createPresignedUpload(
-                            TEST_USER_ID, documentRequest(imageType, 1024L)));
-            assertEquals(ErrorCode.MEDIA_UNSUPPORTED_TYPE, imageError.getErrorCode());
+    void presign_document_isClosed_evenForAPdfWithinTheOldLimit() {
+        // UPLOAD-INVENTORY INV-006: no form uploads business documents since 2026-08-30
+        for (String type : new String[]{"application/pdf", "image/jpeg"}) {
+            ApiException closed = assertThrows(ApiException.class,
+                    () -> mediaService.createPresignedUpload(TEST_USER_ID, documentRequest(type, 1024L)));
+            assertEquals(ErrorCode.MEDIA_UNSUPPORTED_TYPE, closed.getErrorCode(), type);
         }
-
-        ApiException sizeError = assertThrows(ApiException.class,
-                () -> mediaService.createPresignedUpload(
-                        TEST_USER_ID, documentRequest("application/pdf", 3 * 1024 * 1024L + 1)));
-        assertEquals(ErrorCode.MEDIA_DOCUMENT_TOO_LARGE, sizeError.getErrorCode());
     }
 
     /**

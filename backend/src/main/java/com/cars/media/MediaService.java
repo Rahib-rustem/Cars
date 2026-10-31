@@ -66,10 +66,15 @@ import java.util.regex.Pattern;
 @Service
 public class MediaService {
 
+    /** Every kind a file can be uploaded as. DOCUMENT (business-application PDFs) was closed on
+     * 2026-10-31: no form has sent one since 2026-08-30, yet any signed-in user could still
+     * store a 3 MB PDF (UPLOAD-INVENTORY INV-006). Old documents are still read
+     * ({@link #toReadableOwnDocumentUrl}) and their keys still recognised as ours. */
+    private static final Set<String> UPLOADABLE_KINDS = Set.of("IMAGE", "VIDEO", "LOGO", "COVER");
     /** What import-url may store: images only (UPLOAD-INVENTORY INV-004). */
     private static final Set<String> IMPORTABLE_KINDS = Set.of("IMAGE", "LOGO", "COVER");
     /** What a not-yet-signed-in guest may upload: a listing's photos and video. Logos, covers and
-     * documents belong to forms that upload only after sign-in (INV-005). */
+     * documents belonged to forms that upload only after sign-in (INV-005). */
     private static final Set<String> GUEST_KINDS = Set.of("IMAGE", "VIDEO");
 
     private static final Set<String> ALLOWED_IMAGE_TYPES = Set.of(
@@ -78,12 +83,8 @@ public class MediaService {
     private static final Set<String> ALLOWED_VIDEO_TYPES = Set.of(
             "video/mp4", "video/quicktime"
     );
-    private static final Set<String> ALLOWED_DOCUMENT_TYPES = Set.of(
-            "application/pdf"
-    );
     private static final long MAX_IMAGE_BYTES = ListingMediaLimits.MAX_IMAGE_BYTES;
     private static final long MAX_VIDEO_BYTES = ListingMediaLimits.MAX_VIDEO_BYTES;
-    private static final long MAX_DOCUMENT_BYTES = 3 * 1024 * 1024L;
     /** Presign flow: `{userId}/photos|videos|documents/{file}` */
     private static final Pattern OWNED_UPLOAD_PATH =
             Pattern.compile("^\\d+/(photos|videos|documents)/[^/]+$");
@@ -310,11 +311,10 @@ public class MediaService {
     private ValidatedPresign validatePresignRequest(PresignRequest request) {
         String contentType = request.getContentType() != null ? request.getContentType() : "image/jpeg";
         String mediaType = request.getMediaType() != null ? request.getMediaType().trim().toUpperCase() : "IMAGE";
-        if (!Set.of("IMAGE", "VIDEO", "DOCUMENT", "LOGO", "COVER").contains(mediaType)) {
+        if (!UPLOADABLE_KINDS.contains(mediaType)) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
         boolean isVideo = "VIDEO".equals(mediaType);
-        boolean isDocument = "DOCUMENT".equals(mediaType);
 
         if (isVideo) {
             if (!ALLOWED_VIDEO_TYPES.contains(contentType)) {
@@ -322,13 +322,6 @@ public class MediaService {
             }
             if (request.getFileSize() != null && request.getFileSize() > MAX_VIDEO_BYTES) {
                 throw ApiErrors.badRequest(ErrorCode.MEDIA_VIDEO_TOO_LARGE);
-            }
-        } else if (isDocument) {
-            if (!ALLOWED_DOCUMENT_TYPES.contains(contentType)) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-            }
-            if (request.getFileSize() != null && request.getFileSize() > MAX_DOCUMENT_BYTES) {
-                throw ApiErrors.badRequest(ErrorCode.MEDIA_DOCUMENT_TOO_LARGE);
             }
         } else {
             if (!ALLOWED_IMAGE_TYPES.contains(contentType)) {
@@ -343,7 +336,7 @@ public class MediaService {
         // retrying after fixing a rejected file shouldn't burn their hourly allowance for it
         // (same "record only on success" convention as ContactPhoneRevealService).
         String ext = extensionFromFilename(null, contentType);
-        String folder = isVideo ? "videos" : isDocument ? "documents" : "photos";
+        String folder = isVideo ? "videos" : "photos";
         String objectId = StringUtils.hasText(request.getUploadKey())
                 ? request.getUploadKey().trim()
                 : UUID.randomUUID().toString();
@@ -397,6 +390,9 @@ public class MediaService {
      */
     public PresignResponse confirmUpload(
             Long userId, String publicUrl, String mediaType, Double trimStartSeconds, Double trimEndSeconds) {
+        if (mediaType != null && !UPLOADABLE_KINDS.contains(mediaType.trim().toUpperCase(Locale.ROOT))) {
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
+        }
         String relativeKey = requireOwnedRelativeKey(userId, publicUrl);
         MediaUpload upload = uploads.requireConfirmable(relativeKey, userId, null);
         return confirmUploadAt(upload, relativeKey, publicUrl, mediaType, trimStartSeconds, trimEndSeconds);
@@ -1243,7 +1239,7 @@ public class MediaService {
         return "uploads/" + relativeKey;
     }
 
-    /** @param dimensions decoded pixel size for an image/logo (null for video/document, or if
+    /** @param dimensions decoded pixel size for an image/logo (null for video, or if
      * validation didn't reach the decode step) — confirmUpload gets it straight from this same
      * read, no second fetch+decode required.
      * @param videoTrim {startSeconds, durationSeconds} ffmpeg should encode — null for "encode
@@ -1255,7 +1251,6 @@ public class MediaService {
         String kind = mediaType != null ? mediaType.trim().toUpperCase(Locale.ROOT) : "IMAGE";
         long maxBytes = switch (kind) {
             case "VIDEO" -> MAX_VIDEO_BYTES;
-            case "DOCUMENT" -> MAX_DOCUMENT_BYTES;
             default -> MAX_IMAGE_BYTES;
         };
 
@@ -1274,15 +1269,6 @@ public class MediaService {
                             .build());
                     long size = head.contentLength() != null ? head.contentLength() : 0L;
                     assertSizeWithinLimit(size, kind, maxBytes);
-
-                    if ("DOCUMENT".equals(kind)) {
-                        byte[] header = readS3HeaderBytes(objectKey);
-                        String sniffed = sniffContentType(header);
-                        if (!matchesExpectedMedia(kind, sniffed)) {
-                            throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
-                        }
-                        return new MediaValidationResult(null, null);
-                    }
 
                     temp = Files.createTempFile("media-validate-", ".bin");
                     downloadS3Object(objectKey, temp, kind, maxBytes);
@@ -1339,12 +1325,10 @@ public class MediaService {
             } else if ("LOGO".equals(kind)) {
                 // Logos are small brand marks, not photos — skip the blur/framing/screenshot heuristics.
                 return new MediaValidationResult(assertImageDimensions(materialised, sniffed, minEdgePxFor(kind)), null);
-            } else if (!"DOCUMENT".equals(kind)) {
-                MediaImageProbe.Dimensions dim = assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
-                assertImageQuality(materialised);
-                return new MediaValidationResult(dim, null);
             }
-            return new MediaValidationResult(null, null);
+            MediaImageProbe.Dimensions dim = assertImageDimensions(materialised, sniffed, minEdgePxFor(kind));
+            assertImageQuality(materialised);
+            return new MediaValidationResult(dim, null);
         } finally {
             if (temp != null) {
                 try {
@@ -1363,7 +1347,6 @@ public class MediaService {
         if (size > maxBytes) {
             throw ApiErrors.badRequest(switch (kind) {
                 case "VIDEO" -> ErrorCode.MEDIA_VIDEO_TOO_LARGE;
-                case "DOCUMENT" -> ErrorCode.MEDIA_DOCUMENT_TOO_LARGE;
                 default -> ErrorCode.MEDIA_IMAGE_TOO_LARGE;
             });
         }
@@ -1500,33 +1483,16 @@ public class MediaService {
         }
     }
 
-    private byte[] readS3HeaderBytes(String objectKey) {
-        GetObjectRequest get = GetObjectRequest.builder()
-                .bucket(bucketName)
-                .key(objectKey)
-                .range("bytes=0-63")
-                .build();
-        try (ResponseInputStream<GetObjectResponse> stream = s3Client.getObject(get)) {
-            return stream.readNBytes(64);
-        } catch (IOException e) {
-            log.warn("Failed to read S3 header bytes for key={}: {}", objectKey, e.toString());
-            throw ApiErrors.badRequest(ErrorCode.MEDIA_STORAGE_READ_FAILED);
-        }
-    }
-
     private String sniffContentType(byte[] header) {
         String image = MediaMagicBytes.sniffImageContentType(header);
         if (!image.isBlank()) return image;
-        String video = MediaMagicBytes.sniffVideoContentType(header);
-        if (!video.isBlank()) return video;
-        return MediaMagicBytes.sniffPdfContentType(header);
+        return MediaMagicBytes.sniffVideoContentType(header);
     }
 
     private boolean matchesExpectedMedia(String kind, String sniffed) {
         if (sniffed == null || sniffed.isBlank()) return false;
         return switch (kind) {
             case "VIDEO" -> ALLOWED_VIDEO_TYPES.contains(sniffed);
-            case "DOCUMENT" -> ALLOWED_DOCUMENT_TYPES.contains(sniffed);
             default -> ALLOWED_IMAGE_TYPES.contains(sniffed);
         };
     }

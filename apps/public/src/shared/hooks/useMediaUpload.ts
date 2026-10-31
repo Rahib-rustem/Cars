@@ -132,7 +132,7 @@ export async function createMediaDraft(): Promise<string> {
 
 export async function uploadFileViaPresign(
   file: File,
-  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO' | 'COVER',
+  mediaType: 'IMAGE' | 'VIDEO' | 'LOGO' | 'COVER',
   trim?: VideoTrimRange,
   draftId?: string,
 ): Promise<string> {
@@ -203,7 +203,7 @@ export async function discardUpload(publicUrl: string, draftId?: string): Promis
 /** Backend downloads the remote file and stores it in our S3/local storage. */
 export async function importMediaFromUrl(
   sourceUrl: string,
-  mediaType: 'IMAGE' | 'VIDEO' | 'DOCUMENT' | 'LOGO' | 'COVER' = 'IMAGE',
+  mediaType: 'IMAGE' | 'VIDEO' | 'LOGO' | 'COVER' = 'IMAGE',
 ): Promise<string> {
   const { data } = await apiClient.post<PresignedResponse>('/media/import-url', {
     url: sourceUrl,

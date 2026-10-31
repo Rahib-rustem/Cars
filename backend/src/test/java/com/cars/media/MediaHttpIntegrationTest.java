@@ -485,9 +485,9 @@ class MediaHttpIntegrationTest {
         mockMvc.perform(json(post("/api/media/presign"), presignBody("video/mp4", "VIDEO", 200L * 1024 * 1024 + 1))
                         .cookie(s).with(csrf()))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.video_too_large"));
-        mockMvc.perform(json(post("/api/media/presign"), presignBody("application/pdf", "DOCUMENT", 3L * 1024 * 1024 + 1))
+        mockMvc.perform(json(post("/api/media/presign"), presignBody("application/pdf", "DOCUMENT", 1000))
                         .cookie(s).with(csrf()))
-                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.document_too_large"));
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("media.unsupported_type"));
         Map<String, Object> shortKey = presignBody("image/jpeg", "IMAGE", 10);
         shortKey.put("uploadKey", "abc");
         mockMvc.perform(json(post("/api/media/presign"), shortKey).cookie(s).with(csrf()))
@@ -1074,6 +1074,37 @@ class MediaHttpIntegrationTest {
         mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/cars/1/media/1")
                         .cookie(session(dealer)).with(csrf()))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void documentUpload_isClosed_onWebAndApp_andAPhotoCannotBeConfirmedAsOne() throws Exception {
+        // UPLOAD-INVENTORY INV-006: business-application PDFs left every form on 2026-08-30, yet
+        // until 2026-10-31 any signed-in user could still store one (3 MB)
+        User user = newUser(Role.BUYER);
+        mockMvc.perform(json(post("/api/media/presign"), presignBody("application/pdf", "DOCUMENT", 1000))
+                        .cookie(session(user)).with(csrf()))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.unsupported_type"));
+        mockMvc.perform(json(post("/api/mobile/v1/media/presign"), presignBody("application/pdf", "DOCUMENT", 1000))
+                        .header("Authorization", bearer(user)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.unsupported_type"));
+        assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT count(*) FROM media_uploads WHERE owner_user_id = ?", Integer.class, user.getId()));
+
+        Map<String, Object> req = presignBody("image/jpeg", "IMAGE", 1000);
+        String publicUrl = body(mockMvc.perform(json(post("/api/media/presign"), req).cookie(session(user)).with(csrf()))
+                .andExpect(status().isOk()).andReturn()).get("publicUrl").asText();
+        mockMvc.perform(put("/api/media/local/" + relativeKey(publicUrl))
+                        .contentType("image/jpeg").content(photo(900, 700)).cookie(session(user)).with(csrf()))
+                .andExpect(status().isOk());
+        mockMvc.perform(json(post("/api/media/confirm"), Map.of("publicUrl", publicUrl, "mediaType", "DOCUMENT"))
+                        .cookie(session(user)).with(csrf()))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.unsupported_type"));
+        assertEquals("PENDING", jdbcTemplate.queryForObject(
+                "SELECT status FROM media_uploads WHERE storage_key = ?", String.class, relativeKey(publicUrl)),
+                "the refused confirm leaves the photo untouched");
     }
 
     // ─── 🐞 security bugs (expected behaviour; @Disabled until fixed) ───────
