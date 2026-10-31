@@ -21,7 +21,7 @@ class MediaServiceCdnUrlTest {
 
     @BeforeEach
     void setUp() {
-        mediaService = new MediaService(null, null, null, null, null, null, null, null, org.mockito.Mockito.mock(MediaUploadRegistry.class));
+        mediaService = new MediaService(null, null, null, null, null, null, null, org.mockito.Mockito.mock(MediaUploadRegistry.class), null);
         ReflectionTestUtils.setField(mediaService, "awsEnabled", true);
         ReflectionTestUtils.setField(mediaService, "bucketName", "test-bucket");
         ReflectionTestUtils.setField(mediaService, "region", "eu-north-1");

@@ -45,7 +45,7 @@ class MediaDraftHttpTest {
         ReflectionTestUtils.setField(draftLimiter, "max", 1000);
         ReflectionTestUtils.setField(draftLimiter, "windowMinutes", 60);
 
-        var service = new MediaService(null, null, null, null, null, rateLimiter, draftLimiter, null, org.mockito.Mockito.mock(MediaUploadRegistry.class));
+        var service = new MediaService(null, null, null, null, rateLimiter, draftLimiter, null, org.mockito.Mockito.mock(MediaUploadRegistry.class), null);
         ReflectionTestUtils.setField(service, "localStoragePath", storage.toString());
         ReflectionTestUtils.setField(service, "localPublicUrl", "http://localhost:8080/media/files");
         ReflectionTestUtils.setField(service, "backendPublicUrl", "http://localhost:8080");
@@ -105,7 +105,7 @@ class MediaDraftHttpTest {
         String draftId = draftJson.replaceAll(".*\"draftId\"\\s*:\\s*\"([^\"]+)\".*", "$1");
         org.junit.jupiter.api.Assertions.assertTrue(UUID_PATTERN.matcher(draftId).matches(), "got: " + draftJson);
 
-        String presignBody = "{\"filename\":\"a.png\",\"contentType\":\"image/png\",\"mediaType\":\"COVER\","
+        String presignBody = "{\"filename\":\"a.jpg\",\"contentType\":\"image/jpeg\",\"mediaType\":\"IMAGE\","
                 + "\"fileSize\":1024,\"draftId\":\"" + draftId + "\"}";
         var presignResult = mvc.perform(post("/api/media/presign").contentType("application/json").content(presignBody))
                 .andExpect(status().isOk())
@@ -116,11 +116,12 @@ class MediaDraftHttpTest {
                 publicUrl.contains("/draft-" + draftId + "/photos/"), "got: " + publicUrl);
 
         String relativeKey = publicUrl.substring(publicUrl.indexOf("/media/files/") + "/media/files/".length());
-        byte[] png = CoverImageValidatorTest.image(1010, 323, "png");
-        mvc.perform(put("/api/media/local/" + relativeKey).contentType("image/png").content(png))
+        // a guest uploads listing photos and video only (INV-005) — a cover here is refused
+        byte[] jpeg = MediaHttpIntegrationTest.photo(900, 700);
+        mvc.perform(put("/api/media/local/" + relativeKey).contentType("image/jpeg").content(jpeg))
                 .andExpect(status().isOk());
 
-        String confirmBody = "{\"publicUrl\":\"" + publicUrl + "\",\"mediaType\":\"COVER\",\"draftId\":\"" + draftId + "\"}";
+        String confirmBody = "{\"publicUrl\":\"" + publicUrl + "\",\"mediaType\":\"IMAGE\",\"draftId\":\"" + draftId + "\"}";
         mvc.perform(post("/api/media/confirm").contentType("application/json").content(confirmBody))
                 .andExpect(status().isOk());
 

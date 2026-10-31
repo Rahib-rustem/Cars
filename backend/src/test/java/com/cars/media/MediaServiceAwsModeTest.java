@@ -55,7 +55,7 @@ class MediaServiceAwsModeTest {
         var draftLimiter = new MediaDraftRateLimiter(new InMemoryRateLimitStore());
         ReflectionTestUtils.setField(draftLimiter, "max", 100);
         ReflectionTestUtils.setField(draftLimiter, "windowMinutes", 60);
-        service = new MediaService(null, carMediaRepository, null, presigner, null, presignLimiter, draftLimiter, null, org.mockito.Mockito.mock(MediaUploadRegistry.class));
+        service = new MediaService(carMediaRepository, null, presigner, null, presignLimiter, draftLimiter, null, org.mockito.Mockito.mock(MediaUploadRegistry.class), null);
         ReflectionTestUtils.setField(service, "awsEnabled", true);
         ReflectionTestUtils.setField(service, "bucketName", BUCKET);
         ReflectionTestUtils.setField(service, "region", "eu-central-1");
@@ -144,26 +144,5 @@ class MediaServiceAwsModeTest {
     void lookAlikeBucketUrl_mustBeRefused() {
         String foreign = "https://evil-" + BUCKET + ".s3.eu-central-1.amazonaws.com/uploads/5/photos/a.jpg";
         assertThrows(ApiException.class, () -> service.assertOwnedStorageUrl(foreign));
-    }
-
-    @Test
-    void legacyDeleteMedia_owner_deletes_stranger403_unknown404() {
-        User owner = new User();
-        owner.setId(10L);
-        Car car = new Car();
-        car.setOwner(owner);
-        CarMedia media = CarMedia.builder().id(5L).car(car).s3Key("cars/1/a.jpg").build();
-        when(carMediaRepository.findById(5L)).thenReturn(Optional.of(media));
-        when(carMediaRepository.findById(6L)).thenReturn(Optional.empty());
-        ReflectionTestUtils.setField(service, "awsEnabled", false);
-        ReflectionTestUtils.setField(service, "localStoragePath", System.getProperty("java.io.tmpdir"));
-
-        ApiException stranger = assertThrows(ApiException.class, () -> service.deleteMedia(5L, 11L));
-        assertEquals(ErrorCode.MEDIA_NOT_AUTHORIZED, stranger.getErrorCode());
-        verify(carMediaRepository, never()).delete(media);
-        ApiException missing = assertThrows(ApiException.class, () -> service.deleteMedia(6L, 10L));
-        assertEquals(ErrorCode.MEDIA_NOT_FOUND, missing.getErrorCode());
-        service.deleteMedia(5L, 10L);
-        verify(carMediaRepository).delete(media);
     }
 }
