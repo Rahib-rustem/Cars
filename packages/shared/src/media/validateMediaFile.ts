@@ -66,27 +66,11 @@ export function validateBusinessDocumentFile(file: File): MediaValidationResult 
 }
 
 /**
- * The ORIGINAL listing photo, before the browser shrinks it: over the pixel cap is refused as
- * "too small or too big" (the same message as before). Without this, shrinking would let a 45 MP
- * original through once the short edge is kept at 640 px (MEDIA-WEB-030 fix).
+ * Listing photos: size + magic bytes + dimensions (incl. the 40 MP cap) + blur/frame/screenshot
+ * heuristics. Size and type are checked first, from the file's metadata and header only — a file
+ * over 10 MB is refused before it is ever decoded, so a huge pick cannot freeze a phone. The photo
+ * is decoded once.
  */
-export async function checkOriginalListingImagePixels(file: File): Promise<MediaValidationResult> {
-  if (typeof createImageBitmap !== 'function') return { ok: true };
-  try {
-    const bitmap = await createImageBitmap(file);
-    try {
-      return bitmap.width * bitmap.height > LISTING_MEDIA.maxImagePixels
-        ? { ok: false, error: 'dimensions' }
-        : { ok: true };
-    } finally {
-      bitmap.close();
-    }
-  } catch {
-    return { ok: true }; // not decodable here — validateListingImageFile reports it after the resize step
-  }
-}
-
-/** Listing photos: size + magic bytes + dimensions + blur/frame/screenshot heuristics. */
 export async function validateListingImageFile(file: File): Promise<MediaValidationResult> {
   if (!file || file.size <= 0) {
     return { ok: false, error: 'empty' };
@@ -117,7 +101,8 @@ export async function validateListingImageFile(file: File): Promise<MediaValidat
       const maxEdge = Math.max(bitmap.width, bitmap.height);
       if (
         minEdge < LISTING_MEDIA.minImageEdgePx ||
-        maxEdge > LISTING_MEDIA.maxImageEdgePx
+        maxEdge > LISTING_MEDIA.maxImageEdgePx ||
+        bitmap.width * bitmap.height > LISTING_MEDIA.maxImagePixels
       ) {
         return { ok: false, error: 'dimensions' };
       }

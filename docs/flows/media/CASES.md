@@ -209,7 +209,8 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-RULE-003 | Klient: MIME səhv, baytlar səhv, MIME↔bayt uyğunsuz → type; MIME yoxdursa baytlar qərar verir | mənfi | WEB | unit | `LMR#wrong declared type, wrong bytes, …` | 🧪 |
 | MEDIA-RULE-004 | Klient: 639 qısa və ya 10 001 uzun kənar → dimensions; 10 000×640 qəbul | kənar | WEB | unit | `LMR#short edge 639 or long edge 10001 → dimensions` | 🧪 |
 | MEDIA-RULE-005 | Klient keyfiyyət: blur/framed/screenshot; decode xətası → type | mənfi | WEB | unit | `LMR#quality heuristic %s → that error`, `LMR#a decoder failure is reported as type, …` | ✅ |
-| MEDIA-RULE-006 | 40 MP yalnız serverdə (klientdə 8000×6000 keçir) | uyğunluq | WEB | unit | `LMR#known parity gap: …` | ⚠️ boşluq qeyd olunub, qərar lazımdır (MEDIA-PARITY-003) |
+| MEDIA-RULE-006 | 40 MP brauzerdə də: 8000×5000 keçir, 8000×6000 → dimensions (MEDIA-PARITY-003 bağlandı, 2026-10-31) | uyğunluq | WEB | unit | `LMR#40 MP cap, same as the server: …` | ✅ |
+| MEDIA-RULE-014 | 60 MB seçim yalnız ölçüsünə görə rədd olunur — açılmır, başlıq da oxunmur | təhlükəsizlik | WEB | unit | `LMR#a 60 MB pick is refused from its size alone …` | ✅ |
 | MEDIA-RULE-007 | Magic bytes (klient = `MediaMagicBytes`): jpeg/png/webp; gif/svg/pdf/mətn yox; mp4 brendləri, qt, HEIC/M4A (major və uyğun brend) rədd | təhlükəsizlik | WEB + BE | unit | `LMR#jpeg, png, webp are recognised; …`, `LMR#mp4 brands → video/mp4, …`, `MB#*` | 🧪 |
 | MEDIA-RULE-008 | Klient video: mp4/mov; boş; 200 MB+1; webm, HEIC baytları, mətn → type | mənfi | WEB | unit | `LMR#mp4 and mov with matching bytes pass; …`, `LMR#webm/avi declared, …` | ✅ |
 | MEDIA-RULE-009 | Video müddət təsnifatı: 5 / 90 / 90+ / 600 / 600+ | kənar | WEB | unit | `VMFT#classifyVideoDuration *` (8 test) | ✅ |
@@ -253,7 +254,7 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-WEB-027 | a11y: klaviatura ilə sıra dəyişmə (dnd-kit `KeyboardSensor` yoxdur) | a11y | WEB | komponent | — (funksiya yoxdur; FLOW §9) | ❌ |
 | MEDIA-WEB-028 | Yüklənmə zamanı ikinci seçim / təkrar klik | təkrar klik | WEB | komponent | — | ❌ |
 | MEDIA-WEB-030 | Adi 16:9 telefon şəkli (1920×1080) qəbul olunur — 2026-10-30-dan orijinal serverə gedir, brauzerdə kiçiltmə yoxdur (`resizeImage.ts` silindi) | mənfi | WEB + BE + E2E | inteqrasiya + e2e | `HTTP#photos_signedIn_rawSixteenByNine_…`, `E2EG#MEDIA-WEB-030: …` | ✅ |
-| MEDIA-WEB-031 | 40 MP-dan böyük orijinal (9000×5000) kiçiltmədən əvvəl rədd edilir (serverlə eyni limit), "çox kiçik və ya çox böyük" | təhlükəsizlik | WEB + E2E | unit + e2e | `listing-media.spec.ts` (photo-too-many-pixels); server də rədd edir (`MEDIA-PHOTO-006` ilə eyni yol) | ✅ |
+| MEDIA-WEB-031 | 40 MP-dan böyük orijinal (9000×5000) brauzerdə rədd edilir (ölçü yoxlamasından sonra, bir decode) (serverlə eyni limit), "çox kiçik və ya çox böyük" | təhlükəsizlik | WEB + E2E | unit + e2e | `listing-media.spec.ts` (photo-too-many-pixels); server də rədd edir (`MEDIA-PHOTO-006` ilə eyni yol) | ✅ |
 | MEDIA-X-001 | Qonaq qiyməti yazandan sonra yaradılış formasında **qalmalıdır** (indi `price-assessment` 401 → refresh 401 → `/login`) — sahibi listing-agent | uyğunluq | E2E | e2e | `E2EG#MEDIA-X-001: …`; mövcud `E2EC#guest fills the whole form …` də bu səbəbdən düşür — düzəldildi (fix/price-assessment-guest: qiymət yoxlaması yalnız daxil olmuş istifadəçidə); real brauzerdə keçir | ✅ |
 
 ## Web — logo/örtük (`FileUpload`)

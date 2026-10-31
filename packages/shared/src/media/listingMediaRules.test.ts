@@ -130,9 +130,21 @@ describe('validateListingImageFile', () => {
     await expect(validateListingImageFile(fileOf(JPEG, 'image/jpeg'))).resolves.toEqual({ ok: true });
   });
 
-  it('known parity gap: the client has no 40 MP cap — 8000×6000 passes here, the server refuses it (MEDIA-PARITY-003)', async () => {
-    bitmap(8000, 6000);
+  it('40 MP cap, same as the server: 8000×5000 passes, 8000×6000 → dimensions (MEDIA-PARITY-003 closed)', async () => {
+    bitmap(8000, 5000);
     await expect(validateListingImageFile(fileOf(JPEG, 'image/jpeg'))).resolves.toEqual({ ok: true });
+    bitmap(8000, 6000);
+    await expect(validateListingImageFile(fileOf(JPEG, 'image/jpeg'))).resolves.toEqual({ ok: false, error: 'dimensions' });
+  });
+
+  it('a 60 MB pick is refused from its size alone — never decoded, header never read', async () => {
+    const decode = vi.fn();
+    vi.stubGlobal('createImageBitmap', decode);
+    const huge = sizedFile(JPEG, 'image/jpeg', 60 * 1024 * 1024);
+    const slice = vi.spyOn(huge, 'slice');
+    await expect(validateListingImageFile(huge)).resolves.toEqual({ ok: false, error: 'size' });
+    expect(decode).not.toHaveBeenCalled();
+    expect(slice).not.toHaveBeenCalled();
   });
 
   it.each(['blur', 'framed', 'screenshot'] as const)('quality heuristic %s → that error', async (issue) => {
