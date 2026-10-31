@@ -370,7 +370,7 @@ class MediaServiceValidationTest {
         Files.createDirectories(stored.getParent());
         uploadRegistry.registerPending(relative, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
-            writeNoisyJpeg(stored.toFile(), 1500, 615);
+            writeNoisyJpeg(stored.toFile(), 1920, 614); // the 2020:646 banner ratio, short edge under 640
 
             PresignResponse ok = mediaService.confirmUpload(
                     TEST_USER_ID, localPublicUrl + "/" + relative, "COVER");
@@ -385,7 +385,7 @@ class MediaServiceValidationTest {
         Files.createDirectories(stored2.getParent());
         uploadRegistry.registerPending(relative2, TEST_USER_ID, null, "IMAGE"); // as presign does
         try {
-            writeNoisyJpeg(stored2.toFile(), 1500, 615);
+            writeNoisyJpeg(stored2.toFile(), 1920, 614);
 
             ApiException ex = assertThrows(ApiException.class, () -> mediaService.confirmUpload(
                     TEST_USER_ID, localPublicUrl + "/" + relative2, "IMAGE"));

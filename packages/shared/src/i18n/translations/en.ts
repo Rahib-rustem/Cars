@@ -1241,6 +1241,7 @@ const en: TranslationDictionary = {
   'dash.salon.form.logo': 'Logo',
   'dash.salon.form.cover': 'Cover photos',
   'dash.salon.form.logoHint': 'Shown on the dealer card.',
+  'error.media.cover_ratio': 'The cover must be a wide banner: about 3.1 times wider than tall (e.g. 2020×646 px).',
   'error.media.cover_dimensions': 'Cover must be at least 1010×323 px, at most 10000 px per side and 40 megapixels total.',
   'error.media.presign_rate_limit': 'You\'ve requested too many uploads in a short time. Please wait a bit and try again.',
   'dash.salon.form.coverHint': 'Up to 5 images. Minimum 1010×323 px; recommended: 2020×646 px. JPEG, PNG, WebP; up to 10 MB. Other aspect ratios may crop.',

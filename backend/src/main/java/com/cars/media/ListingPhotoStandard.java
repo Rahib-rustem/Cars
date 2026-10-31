@@ -66,6 +66,11 @@ public final class ListingPhotoStandard {
 
     /** Baseline JPEG at {@link #JPEG_QUALITY}, no metadata carried over (EXIF/GPS are dropped). */
     public static byte[] writeJpeg(BufferedImage image) throws IOException {
+        return writeJpeg(image, JPEG_QUALITY);
+    }
+
+    /** Same writer at another quality — only for the one documented exception (a rotated dealer cover). */
+    static byte[] writeJpeg(BufferedImage image, float quality) throws IOException {
         BufferedImage rgb = image;
         if (image.getType() != BufferedImage.TYPE_INT_RGB) {
             rgb = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
@@ -85,7 +90,7 @@ public final class ListingPhotoStandard {
         try {
             ImageWriteParam param = writer.getDefaultWriteParam();
             param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
-            param.setCompressionQuality(JPEG_QUALITY);
+            param.setCompressionQuality(quality);
             try (ImageOutputStream ios = ImageIO.createImageOutputStream(out)) {
                 writer.setOutput(ios);
                 writer.write(null, new IIOImage(rgb, null, null), param);

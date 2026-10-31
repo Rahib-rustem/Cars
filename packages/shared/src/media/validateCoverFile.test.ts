@@ -9,8 +9,10 @@ describe('cover upload validation', () => {
     [1010, 323],
     [2020, 646],
     [4040, 1292],
-    [1508, 401],
-  ])('accepts %sx%s without imposing an aspect ratio', async (width, height) => {
+    [2216, 709], // measured on the source
+    [2120, 646], // +5 % ratio edge
+    [1924, 646], // −5 % ratio edge
+  ])('accepts %sx%s (the 2020:646 banner ratio ± 5 %%)', async (width, height) => {
     const close = vi.fn();
     vi.stubGlobal('createImageBitmap', vi.fn().mockResolvedValue({ width, height, close }));
     await expect(validateCoverFile(file())).resolves.toBeUndefined();
@@ -27,6 +29,17 @@ describe('cover upload validation', () => {
     await expect(validateCoverFile(file())).rejects.toMatchObject({
       key: 'error.media.cover_dimensions',
     });
+    expect(close).toHaveBeenCalled();
+  });
+  it.each([
+    [1508, 401], // 3.76:1 — was accepted before 2026-10-31 (no ratio rule)
+    [2020, 1000],
+    [3000, 646],
+    [1010, 1010],
+  ])('rejects %sx%s: not the banner ratio', async (width, height) => {
+    const close = vi.fn();
+    vi.stubGlobal('createImageBitmap', vi.fn().mockResolvedValue({ width, height, close }));
+    await expect(validateCoverFile(file())).rejects.toMatchObject({ key: 'error.media.cover_ratio' });
     expect(close).toHaveBeenCalled();
   });
   it('rejects empty, oversized and spoofed files before decoding', async () => {

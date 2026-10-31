@@ -17,7 +17,7 @@
 `QP` = `media/MediaImageQualityProbeTest.java` · `MB` = `media/MediaMagicBytesTest.java` · `EXIF` = `media/ExifOrientationTest.java` ·
 `CIVT` = `media/CoverImageValidatorTest.java` · `CUH` = `media/CoverUploadHttpTest.java` · `CDN` = `media/MediaServiceCdnUrlTest.java` ·
 `MMCT` = `media/MobileMediaControllerTest.java` · `SEC` = `config/SecurityConfigIntegrationTest.java` · `CSM` = `car/CarServiceMediaTest.java` ·
-`LMP` = `ai/ListingModerationPipelineTest.java` · `PSTD` = `media/ListingPhotoStandardTest.java`.
+`LMP` = `ai/ListingModerationPipelineTest.java` · `PSTD` = `media/ListingPhotoStandardTest.java` · `DIS` = `media/DealerImageStandardTest.java` · `VCF` = `packages/shared/src/media/validateCoverFile.test.ts`.
 Web: `UMUT` = `apps/public/src/shared/hooks/useMediaUpload.test.ts` · `S3S` = `apps/public/src/modules/dashboard/components/create-listing/Step3Media.states.test.tsx` ·
 `S3T` = `…/create-listing/Step3Media.test.tsx` · `VTM` = `…/create-listing/VideoTrimModal.test.tsx` · `MI18N` = `…/create-listing/mediaI18n.test.ts` ·
 `LMR` = `packages/shared/src/media/listingMediaRules.test.ts` · `VMFT` = `packages/shared/src/media/validateMediaFile.test.ts` ·
@@ -269,6 +269,14 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-WEB-020 | Qonaq `/avtosalonlar/qosul`-da logo linki yapışdırır → səhifədə **qalmalıdır** (indi `import-url` 401 → `/login`, forma itir) | UI-vəziyyət | WEB + E2E | komponent + e2e | `FUT#deferUpload: a pasted link is also deferred until flush() — BUG MEDIA-WEB-020` (`it.fails`), `E2EG#MEDIA-WEB-020: …` — **qismən**: AUTH-WEB-061-dən sonra qonaq səhifədə qalır, forma itmir (e2e keçir); amma yapışdırılmış link hələ də gecikdirilmir — qonaq üçün `import-url` 401, loqo idxal olunmur (`FUT` testi hələ 🐞) | ⚠️ |
 | MEDIA-FU-007 | Link sahəsinin label-i (yalnız placeholder) | a11y | WEB | komponent | — | ❌ |
 | MEDIA-FU-008 | Biznes müraciəti tam axını (fayl seç → OTP → flush → submit) | müsbət | E2E | e2e | — (mövcud `business-*` spec-lər dealer-agent-indir; media addımı ayrıca yoxlanmayıb) | ❌ |
+| MEDIA-FU-009 | Örtük nisbəti 2020:646 ± 5 % brauzerdə: 2216×709, ±5 % kənarları keçir; 1508×401, 2020×1000, 3000×646, 1010×1010 → `error.media.cover_ratio` | mənfi | WEB | unit | `VCF#accepts %sx%s (the 2020:646 banner ratio …)`, `VCF#rejects %sx%s: not the banner ratio` | ✅ |
+| MEDIA-DEALER-001 | Standart sabitlənib: loqo 352, örtük nisbəti 2020/646, tolerans 5 % | uyğunluq | BE | unit | `DIS#theStandardValues_areTheMeasuredReference` | ✅ |
+| MEDIA-DEALER-002 | Loqo: enli şəffaf PNG → 352×352 JPEG, ağ fon, kənarları kəsilmir; kiçik loqo mərkəzdə, böyüdülmür; EXIF yox | müsbət | BE | unit + inteqrasiya | `DIS#logo_*` (2), `HTTP#logo_isStoredAs352SquareJpeg_withoutExif` | ✅ |
+| MEDIA-DEALER-003 | Örtük nisbəti serverdə (10 hal, ±5 % kənarları) + `CIV` rəddi `media.cover_ratio` | mənfi | BE | unit | `DIS#coverRatio_is2020by646_plusMinus5Percent`, `CIVT#rejectsAnotherRatio` | ✅ |
+| MEDIA-DEALER-004 | Örtük metadata itkisiz silinir: JPEG (APP1/APP13/şərh gedir, ICC/Adobe qalır, şəkil baytları eyni), PNG (orijinala bayt-bayt), WebP (EXIF/XMP + bayraqlar, RIFF ölçüsü) | təhlükəsizlik | BE | unit | `DIS#cover_jpeg_*`, `DIS#cover_png_*`, `DIS#cover_webp_*` | ✅ |
+| MEDIA-DEALER-005 | EXIF fırlanmalı JPEG örtük düz çevrilir, EXIF qalmır | kənar | BE | unit | `DIS#cover_jpegWithExifRotation_isTurnedUpright_andHasNoExif` | ✅ |
+| MEDIA-DEALER-006 | Örtük real axında: piksellər dəyişmir, EXIF gedir; kvadrat örtük → `media.cover_ratio`, fayl silinir | müsbət | BE | inteqrasiya | `HTTP#cover_keepsItsPixels_losesItsExif_andMustBeTheBannerRatio` | ✅ |
+| MEDIA-DEALER-007 | `IMAGE` kimi təsdiqlənmiş fayl `COVER` kimi istifadə olunanda yenidən yoxlanır (ölçü və ya nisbət rəddi), keçəndə qeyd `COVER` olur | təhlükəsizlik | BE | inteqrasiya | `HTTP#aPhotoConfirmedAsImage_usedAsACover_isCheckedAsACover_notLetThrough` | 🧪 (yoxlama söndürüldü → test sındı) |
 
 ## Admin
 

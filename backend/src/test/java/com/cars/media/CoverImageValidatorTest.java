@@ -25,10 +25,16 @@ class CoverImageValidatorTest {
         image.flush();
         return out.toByteArray();
     }
-    @ParameterizedTest @CsvSource({"1010,323,png", "2020,646,jpeg", "4040,1292,png", "1508,401,jpeg"})
-    void acceptsValidImagesAndFlexibleRatios(int w, int h, String format) throws Exception {
+    @ParameterizedTest @CsvSource({"1010,323,png", "2020,646,jpeg", "4040,1292,png", "2216,709,jpeg"})
+    void acceptsValidImagesInTheBannerRatio(int w, int h, String format) throws Exception {
         var result = CoverImageValidator.validate(image(w,h,format));
         assertEquals(w,result.width()); assertEquals(h,result.height());
+    }
+    /** Since 2026-10-31 the cover has the source's 2020:646 ratio ± 5 % (before: any ratio, e.g. 1508×401). */
+    @ParameterizedTest @CsvSource({"1508,401,jpeg", "2020,1000,png", "1010,1010,png", "3000,646,jpeg"})
+    void rejectsAnotherRatio(int w, int h, String format) throws Exception {
+        byte[] bytes = image(w,h,format);
+        assertEquals(ErrorCode.MEDIA_COVER_RATIO, assertThrows(ApiException.class, () -> CoverImageValidator.validate(bytes)).getErrorCode());
     }
     @ParameterizedTest @CsvSource({"1009,323", "1010,322", "1000,266", "10001,323", "1010,10001", "8000,5001"})
     void rejectsDimensionsBeforeDecode(int w,int h) throws Exception {

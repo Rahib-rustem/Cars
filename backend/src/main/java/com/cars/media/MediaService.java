@@ -412,6 +412,26 @@ public class MediaService {
     private PresignResponse confirmUploadAt(
             MediaUpload upload, String relativeKey, String publicUrl, String mediaType,
             Double trimStartSeconds, Double trimEndSeconds) {
+        if (upload != null && upload.getStatus() == MediaUpload.Status.CONFIRMED
+                && isDealerImage(mediaType) && !mediaType.equalsIgnoreCase(upload.getMediaType())) {
+            // confirmed as another kind (an app that sent a cover as IMAGE): it is validated and stored
+            // as this kind now, never let through on the strength of the earlier, different check
+            validateStoredObject(relativeKey, mediaType, null, null);
+            MediaImageProbe.Dimensions dim;
+            try {
+                dim = standardizeDealerImage(relativeKey, mediaType);
+            } catch (IOException e) {
+                log.warn("Re-confirming {} as {} failed: {}", relativeKey, mediaType, e.getMessage());
+                throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
+            }
+            uploads.reconfirmAs(relativeKey, mediaType, dim.width(), dim.height());
+            return PresignResponse.builder()
+                    .uploadUrl(publicUrl)
+                    .publicUrl(publicUrl)
+                    .width(dim.width())
+                    .height(dim.height())
+                    .build();
+        }
         if (upload != null && upload.getStatus() == MediaUpload.Status.CONFIRMED) {
             return PresignResponse.builder()
                     .uploadUrl(publicUrl)
@@ -426,6 +446,8 @@ public class MediaService {
             dim = validated.dimensions();
             if ("IMAGE".equalsIgnoreCase(mediaType)) {
                 dim = normalizeListingImage(relativeKey);
+            } else if ("LOGO".equalsIgnoreCase(mediaType) || "COVER".equalsIgnoreCase(mediaType)) {
+                dim = standardizeDealerImage(relativeKey, mediaType);
             } else if ("VIDEO".equalsIgnoreCase(mediaType)) {
                 triggerVideoCompression(relativeKey, validated.videoTrim());
             }
@@ -796,6 +818,37 @@ public class MediaService {
      * a listing or sent to AI. This is deliberately watermark-free: provenance is established
      * only after moderation, at the publication boundary.
      */
+    /**
+     * A dealer logo or cover, already validated, rewritten in the dealer image standard
+     * (DealerImageStandard): the logo as a 352×352 JPEG, the cover with its metadata removed.
+     */
+    private MediaImageProbe.Dimensions standardizeDealerImage(String relativeKey, String mediaType) throws IOException {
+        String objectKey = toObjectKey(relativeKey);
+        StoredImage stored = fetchStoredImage(relativeKey, objectKey);
+        if (stored == null) {
+            throw new IOException("Stored image is unavailable");
+        }
+        DealerImageStandard.Encoded encoded = standardizeDealerImageBytes(stored.bytes(), stored.contentType(), mediaType);
+        writeStoredBytes(relativeKey, objectKey, encoded.bytes(), encoded.contentType());
+        return new MediaImageProbe.Dimensions(encoded.width(), encoded.height());
+    }
+
+    private static boolean isDealerImage(String mediaType) {
+        return "LOGO".equalsIgnoreCase(mediaType) || "COVER".equalsIgnoreCase(mediaType);
+    }
+
+    private static DealerImageStandard.Encoded standardizeDealerImageBytes(
+            byte[] bytes, String contentType, String mediaType) throws IOException {
+        if ("LOGO".equalsIgnoreCase(mediaType)) {
+            return DealerImageStandard.encodeLogo(bytes);
+        }
+        MediaImageProbe.Dimensions raw = MediaImageProbe.readDimensions(bytes, contentType);
+        int orientation = ExifOrientation.read(bytes);
+        boolean swapped = orientation >= 5 && orientation <= 8;
+        return DealerImageStandard.cleanCover(bytes, contentType,
+                swapped ? raw.height() : raw.width(), swapped ? raw.width() : raw.height());
+    }
+
     private MediaImageProbe.Dimensions normalizeListingImage(String relativeKey) throws IOException {
         String objectKey = toObjectKey(relativeKey);
         StoredImage stored = fetchStoredImage(relativeKey, objectKey);
@@ -933,6 +986,18 @@ public class MediaService {
         } catch (Exception e) {
             // Imported URLs may contain signed query parameters; never copy them into logs.
             log.warn("Failed to decode imported image: {}", e.toString());
+            throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
+        }
+
+        // stored in the same standard as an uploaded file of this kind
+        try {
+            if ("LOGO".equalsIgnoreCase(mediaType) || "COVER".equalsIgnoreCase(mediaType)) {
+                DealerImageStandard.Encoded encoded = standardizeDealerImageBytes(bytes, contentType, mediaType);
+                bytes = encoded.bytes();
+                contentType = encoded.contentType();
+            }
+        } catch (IOException e) {
+            log.warn("Failed to standardize imported image: {}", e.toString());
             throw ApiErrors.badRequest(ErrorCode.MEDIA_DECODE_FAILED);
         }
 

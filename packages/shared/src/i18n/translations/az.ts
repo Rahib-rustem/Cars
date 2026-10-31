@@ -1259,6 +1259,7 @@ const az = {
   'dash.salon.form.logo': 'Loqo',
   'dash.salon.form.cover': 'Cover şəkillər',
   'dash.salon.form.logoHint': 'Profil kartında görünəcək.',
+  'error.media.cover_ratio': 'Örtük enli banner olmalıdır: eni hündürlüyündən təxminən 3,1 dəfə böyük (məsələn 2020×646 px).',
   'error.media.cover_dimensions': 'Örtük ən az 1010×323 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.',
   'error.media.presign_rate_limit': 'Qısa müddətdə çox sayda fayl yükləmə sorğusu göndərdiniz. Bir qədər gözləyib yenidən cəhd edin.',
   'dash.salon.form.coverHint': 'Ən çox 5 şəkil. Minimum 1010×323 px; tövsiyə: 2020×646 px. JPEG, PNG, WebP; maksimum 10 MB. Fərqli nisbətdə kənarlar kəsilə bilər.',
