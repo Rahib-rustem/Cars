@@ -24,4 +24,11 @@ export { sniffImageContentType, sniffVideoContentType, readFileHeader } from './
 export { inspectImageQuality, type ImageQualityIssue } from './imageQuality';
 export { urlToImageFile } from './urlToImageFile';
 
-export { COVER_MEDIA, CoverValidationError, validateCoverFile } from './validateCoverFile';
+export {
+  COVER_MEDIA,
+  LOGO_MEDIA,
+  DealerImageValidationError,
+  validateCoverFile,
+  validateLogoFile,
+  validateDealerImageFile,
+} from './validateDealerImageFile';

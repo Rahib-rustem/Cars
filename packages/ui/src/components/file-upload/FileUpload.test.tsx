@@ -102,7 +102,7 @@ describe('FileUpload', () => {
   it('a pasted link: fetched in the browser and uploaded; CORS failure falls back to server import', async () => {
     urlToImageFile.mockResolvedValueOnce(png('remote.png'));
     const a = setup();
-    await pasteUrl('https://turbo.az/a.png');
+    await pasteUrl('https://images.example.com/a.png');
     await waitFor(() => expect(a.onUploadFile).toHaveBeenCalledTimes(1));
     expect(a.onImportUrl).not.toHaveBeenCalled();
   });
@@ -110,9 +110,32 @@ describe('FileUpload', () => {
   it('CORS failure on a pasted link → server-side import-url', async () => {
     urlToImageFile.mockRejectedValueOnce(new TypeError('Failed to fetch'));
     const { onImportUrl, onChange } = setup();
-    await pasteUrl('https://turbo.az/a.png');
-    await waitFor(() => expect(onImportUrl).toHaveBeenCalledWith('https://turbo.az/a.png'));
+    await pasteUrl('https://images.example.com/a.png');
+    await waitFor(() => expect(onImportUrl).toHaveBeenCalledWith('https://images.example.com/a.png'));
     await waitFor(() => expect(onChange).toHaveBeenCalled());
+  });
+
+  it('a pasted link that the upload refuses is NOT re-sent through the server import', async () => {
+    // before 2026-10-31 any upload failure (a duplicate, a too-small file) fell back to import-url,
+    // so the refused file went up by the other road
+    urlToImageFile.mockResolvedValueOnce(png('remote.png'));
+    const onUploadFile = vi.fn(async () => { throw new Error('Bu şəkil artıq əlavə olunub'); });
+    const { onImportUrl, onError, onChange } = setup({ onUploadFile });
+    await pasteUrl('https://images.example.com/a.png');
+    await waitFor(() => expect(onError).toHaveBeenCalledWith('Bu şəkil artıq əlavə olunub'));
+    expect(onImportUrl).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('a pasted link goes through validateFile like a picked file', async () => {
+    urlToImageFile.mockResolvedValueOnce(png('remote.png'));
+    const validateFile = vi.fn(async () => { throw new Error('Loqo çox kiçikdir'); });
+    const { onUploadFile, onImportUrl, onError } = setup({ validateFile });
+    await pasteUrl('https://images.example.com/a.png');
+    await waitFor(() => expect(onError).toHaveBeenCalledWith('Loqo çox kiçikdir'));
+    expect(validateFile).toHaveBeenCalledTimes(1);
+    expect(onUploadFile).not.toHaveBeenCalled();
+    expect(onImportUrl).not.toHaveBeenCalled();
   });
 
   it('maxFiles reached: no add zone, a pick past the limit shows maxReached', async () => {
@@ -129,7 +152,7 @@ describe('FileUpload', () => {
   it.fails('deferUpload: a pasted link is also deferred until flush() — BUG MEDIA-WEB-020', async () => {
     urlToImageFile.mockResolvedValueOnce(png('remote.png'));
     const { onUploadFile, onImportUrl } = setup({ deferUpload: true });
-    await pasteUrl('https://turbo.az/a.png');
+    await pasteUrl('https://images.example.com/a.png');
     await new Promise((r) => setTimeout(r, 50));
     expect(onUploadFile).not.toHaveBeenCalled();
     expect(onImportUrl).not.toHaveBeenCalled();

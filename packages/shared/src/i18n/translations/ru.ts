@@ -1176,7 +1176,6 @@ const ru: TranslationDictionary = {
   'dash.verify.rejected.title': 'Заявка отклонена',
   'dash.verify.rejected.desc': 'Вы можете исправить данные и подать заявку снова.',
   'dash.verify.error.address': 'Укажите адрес салона',
-  'dash.verify.error.image': 'Принимаются только изображения',
 
   'dash.dealer': 'Дилер',
   'dash.salon.nav': 'Профиль автосалона',
@@ -1240,6 +1239,7 @@ const ru: TranslationDictionary = {
   'dash.salon.form.logo': 'Логотип',
   'dash.salon.form.cover': 'Обложки',
   'dash.salon.form.logoHint': 'Отображается на карточке дилера.',
+  'error.media.logo_dimensions': 'Логотип должен быть не меньше 120 px по короткой стороне, не больше 10000 px по любой стороне и не больше 40 мегапикселей.',
   'error.media.cover_ratio': 'Обложка должна быть широким баннером: ширина примерно в 3,1 раза больше высоты (например 2020×646 px).',
   'error.media.cover_dimensions': 'Обложка: минимум 1010×323 пикселя, максимум 10000 на сторону и 40 мегапикселей всего.',
   'error.media.presign_rate_limit': 'Вы отправили слишком много запросов на загрузку за короткое время. Подождите немного и попробуйте снова.',

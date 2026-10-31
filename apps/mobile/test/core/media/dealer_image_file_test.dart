@@ -66,4 +66,41 @@ void main() {
       },
     );
   }
+
+  // the same numbers as the server and web (UPLOAD-INVENTORY INV-010) — before 2026-10-31 the app
+  // sent every logo/cover and only the server's answer told the dealer it was too small
+  test('logo: short edge ≥ 120, ≤ 10000 per edge, ≤ 40 MP', () {
+    expect(logoSizeRefusal(120, 120), isNull);
+    expect(logoSizeRefusal(1200, 120), isNull);
+    expect(logoSizeRefusal(119, 400), 'media.image_dimensions');
+    expect(logoSizeRefusal(10001, 500), 'media.image_dimensions');
+    expect(logoSizeRefusal(8000, 5001), 'media.image_dimensions');
+  });
+
+  test(
+    'cover: ≥ 1010×323, the 2020:646 banner ± 5 %, either way round (EXIF turn)',
+    () {
+      for (final (w, h) in const [
+        (1010, 323),
+        (2020, 646),
+        (2216, 709),
+        (2120, 646),
+        (1924, 646),
+        (646, 2020),
+      ]) {
+        expect(coverSizeRefusal(w, h), isNull, reason: '$w×$h');
+      }
+      expect(coverSizeRefusal(1009, 323), 'media.cover_dimensions');
+      expect(coverSizeRefusal(1010, 322), 'media.cover_dimensions');
+      expect(coverSizeRefusal(10001, 3200), 'media.cover_dimensions');
+      for (final (w, h) in const [
+        (1508, 401),
+        (2020, 1000),
+        (3000, 646),
+        (1010, 1010),
+      ]) {
+        expect(coverSizeRefusal(w, h), 'media.cover_ratio', reason: '$w×$h');
+      }
+    },
+  );
 }

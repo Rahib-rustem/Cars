@@ -1177,7 +1177,6 @@ const en: TranslationDictionary = {
   'dash.verify.rejected.title': 'Application rejected',
   'dash.verify.rejected.desc': 'You can fix the issues and apply again.',
   'dash.verify.error.address': 'Enter the showroom address',
-  'dash.verify.error.image': 'Only image files are accepted',
 
   'dash.dealer': 'Dealer',
   'dash.salon.nav': 'Salon profile',
@@ -1241,6 +1240,7 @@ const en: TranslationDictionary = {
   'dash.salon.form.logo': 'Logo',
   'dash.salon.form.cover': 'Cover photos',
   'dash.salon.form.logoHint': 'Shown on the dealer card.',
+  'error.media.logo_dimensions': 'The logo must be at least 120 px on its short side, at most 10000 px on either side and at most 40 megapixels in total.',
   'error.media.cover_ratio': 'The cover must be a wide banner: about 3.1 times wider than tall (e.g. 2020×646 px).',
   'error.media.cover_dimensions': 'Cover must be at least 1010×323 px, at most 10000 px per side and 40 megapixels total.',
   'error.media.presign_rate_limit': 'You\'ve requested too many uploads in a short time. Please wait a bit and try again.',

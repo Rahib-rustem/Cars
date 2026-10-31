@@ -1,6 +1,6 @@
 'use client';
 
-import { validateCoverFile } from '@cars/shared/media';
+import { validateDealerImageFile } from '@cars/shared/media';
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -333,7 +333,18 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
     return errors;
   }
 
+  /** The logo/cover rule before anything is sent — for a pick and for a pasted link alike
+   * (the logo had no check here before 2026-10-31, UPLOAD-INVENTORY INV-010). */
+  async function validateDealerImage(file: File, mediaType: 'LOGO' | 'COVER'): Promise<void> {
+    try {
+      await validateDealerImageFile(file, mediaType);
+    } catch (err: unknown) {
+      throw new Error(resolveMediaUploadErrorMessage(err, t('common.error'), t));
+    }
+  }
+
   async function handleUploadFile(file: File, mediaType: 'LOGO' | 'COVER'): Promise<string> {
+    await validateDealerImage(file, mediaType);
     const hash = await fileContentHash(file);
     const isDuplicate = isDuplicateImageHash(hash, {
       logoHash: logoHashRef.current,
@@ -682,6 +693,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                         ref={logoUploadRef}
                         deferUpload
                         variant="avatar"
+                        validateFile={(file) => validateDealerImage(file, 'LOGO')}
                         maxFiles={1}
                         value={logoUrl}
                         onChange={(v) => {
@@ -702,10 +714,7 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
                         ref={coverUploadRef}
                         deferUpload
                         variant="cover"
-                        validateFile={async (file) => {
-                          try { await validateCoverFile(file); }
-                          catch (error) { throw new Error(resolveMediaUploadErrorMessage(error, t('common.error'), t)); }
-                        }}
+                        validateFile={(file) => validateDealerImage(file, 'COVER')}
                         multiple
                         maxFiles={MAX_COVERS}
                         value={coverPhotoUrls}
