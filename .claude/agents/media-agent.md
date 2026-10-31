@@ -28,6 +28,11 @@ coverage minimums and done-criteria: `docs/flows/README.md`; the finished auth p
   `ListingPhotoStandard.java`, pinned by `ListingPhotoStandardTest`. Never add client-side resizing or a
   second size/quality constant. Run the `listing-photo-standard` agent's checks before finishing any
   change that touches photo upload or encoding.
+- Every upload place in the project (web, app, admin, backend, URL fields that show a file) is listed in
+  `docs/flows/media/UPLOAD-INVENTORY.md` with the common rules S1–S11 and a compliance matrix. Adding,
+  changing or removing an upload place updates that file in the same commit; an unlisted upload place is a bug.
+- `import-url` downloads only through `RemoteImageFetcher` (resolve once, connect to the checked address) and then
+  the normal confirm path — never store fetched bytes without it. Guests upload IMAGE/VIDEO only.
 - Real-user checks on the isolated e2e stand only (`scripts/e2e/stack.sh`, 15433/18080/13000/13001),
   never the live dev servers (8080/3000/3001/5433).
 
@@ -68,13 +73,15 @@ coverage minimums and done-criteria: `docs/flows/README.md`; the finished auth p
 
 **Shared validation package** (`packages/shared/src/media/`):
 - `validateMediaFile.ts` (+ test) — the core type/size/dimension/duration rules (see hard rule below).
-- `validateCoverFile.ts` (+ test) — cover-photo-specific rules, deliberately separate thresholds from listing photos.
-- `constants.ts`, `index.ts`, `imageQuality.ts` (blur/sharpness heuristics), `resizeImage.ts` (client-side downscale before upload), `sniffMedia.ts` (magic-byte sniffing, the client-side mirror of the backend's `MediaMagicBytes`), `urlToImageFile.ts`.
+- `validateDealerImageFile.ts` (+ test) — dealer logo (`validateLogoFile`, short edge ≥ 120) and cover (`validateCoverFile`,
+  ≥ 1010×323, 2020:646 ± 5 %) rules, one entry point `validateDealerImageFile(file, kind)`; separate thresholds from listing
+  photos. Was `validateCoverFile.ts` until 2026-10-31.
+- `constants.ts`, `index.ts`, `imageQuality.ts` (blur/sharpness heuristics), `sniffMedia.ts` (magic-byte sniffing, the client-side mirror of the backend's `MediaMagicBytes`), `urlToImageFile.ts`.
 
 ## Key flows — the actual step sequence, not just the files involved
 
 **Image/video upload (identical for guest and signed-in, this is the whole point of the architecture):**
-1. User picks a file in `Step3Media.tsx` → client-side validation (`packages/shared/src/media/validateMediaFile.ts`/`validateCoverFile.ts`) → optional client-side resize (`resizeImage.ts`).
+1. User picks a file in `Step3Media.tsx` → client-side validation (`packages/shared/src/media/validateMediaFile.ts`/`validateDealerImageFile.ts`) → no client-side resize (`resizeImage.ts` was deleted 2026-10-30; the server makes the stored copy).
 2. `ensureDraftId()` (in `CreateListingView`, guest only) → `ensureCsrf()` → `POST /api/media/draft` → anonymous `draftId` minted, IP rate-limited (`MediaDraftRateLimiter`). Signed-in: skipped, resolves `undefined`.
 3. `useMediaUpload.ts` → `POST /api/media/presign` → `MediaService.createPresignedUpload`/`createPresignedDraftUpload` → validates type/size → `MediaPresignRateLimiter`/`MediaDraftRateLimiter` records → returns a short-lived signed S3 PUT URL scoped to `{userId}/...` or `draft-{uuid}/...`.
 4. Browser `PUT`s file bytes **directly to S3** (bypasses backend entirely).

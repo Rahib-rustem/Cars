@@ -17,11 +17,11 @@
 `QP` = `media/MediaImageQualityProbeTest.java` · `MB` = `media/MediaMagicBytesTest.java` · `EXIF` = `media/ExifOrientationTest.java` ·
 `CIVT` = `media/CoverImageValidatorTest.java` · `CUH` = `media/CoverUploadHttpTest.java` · `CDN` = `media/MediaServiceCdnUrlTest.java` ·
 `MMCT` = `media/MobileMediaControllerTest.java` · `SEC` = `config/SecurityConfigIntegrationTest.java` · `CSM` = `car/CarServiceMediaTest.java` ·
-`LMP` = `ai/ListingModerationPipelineTest.java` · `PSTD` = `media/ListingPhotoStandardTest.java` · `DIS` = `media/DealerImageStandardTest.java` · `VCF` = `packages/shared/src/media/validateCoverFile.test.ts` · `DIF` = `apps/mobile/test/core/media/dealer_image_file_test.dart`.
+`LMP` = `ai/ListingModerationPipelineTest.java` · `PSTD` = `media/ListingPhotoStandardTest.java` · `DIS` = `media/DealerImageStandardTest.java` · `DIF` = `apps/mobile/test/core/media/dealer_image_file_test.dart`.
 Web: `UMUT` = `apps/public/src/shared/hooks/useMediaUpload.test.ts` · `S3S` = `apps/public/src/modules/dashboard/components/create-listing/Step3Media.states.test.tsx` ·
 `S3T` = `…/create-listing/Step3Media.test.tsx` · `VTM` = `…/create-listing/VideoTrimModal.test.tsx` · `MI18N` = `…/create-listing/mediaI18n.test.ts` ·
 `LMR` = `packages/shared/src/media/listingMediaRules.test.ts` · `VMFT` = `packages/shared/src/media/validateMediaFile.test.ts` ·
-`VCF` = `packages/shared/src/media/validateCoverFile.test.ts` · `FUT` = `packages/ui/src/components/file-upload/FileUpload.test.tsx` ·
+`VDI` = `packages/shared/src/media/validateDealerImageFile.test.ts` (əvvəl `VCF`, `validateCoverFile.test.ts`) · `FUT` = `packages/ui/src/components/file-upload/FileUpload.test.tsx` ·
 `MPL` = `packages/ui/src/components/listing-media/MediaPreviewLightbox.test.tsx` · `ADM` = `apps/admin/src/shared/media/upload.test.ts`.
 Mobil (`apps/mobile/test/features/…`): `AMF` = `listings/data/api_listing_media_upload_flow_test.dart` · `AMU` = `listings/data/api_listing_media_uploader_test.dart` ·
 `LMCT` = `listings/presentation/listing_media_controller_test.dart` · `LMCO` = `listings/presentation/listing_media_coordinator_test.dart` ·
@@ -144,9 +144,9 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-ATTACH-006 | Su nişanı uğursuz (fayl yoxdur) → dərc bloklanır | şəbəkə | BE | inteqrasiya + unit | `HTTP#publicationWatermark_missingFile_blocksPublication`, `LMP#aiApprove_trustedSeller_watermarkFailureBlocksPublication` | ✅ |
 | MEDIA-ATTACH-007 | Real brauzer: yarat → moderasiya → ictimai səhifədə bütün şəkillər + oynayan video; rədd → gizli | müsbət | E2E | e2e | `E2EL#approved: …`, `E2EL#rejected: …` | ✅ |
 | MEDIA-ATTACH-008 | Redaktədə çıxarılan şəklin faylı (sətir silinir, fayl təmizləmə işinə qalır) | kənar | BE | inteqrasiya | — | ❌ |
-| MEDIA-ATTACH-009 | Köhnə multipart: BUYER 403, anonim 401 | səhv rol | BE | inteqrasiya | `HTTP#legacyMultipart_buyer403_anonymous401` | ✅ |
-| MEDIA-ATTACH-010 | Köhnə delete: sahib silir, yad 403, yox 404 | başqasının resursu | BE | unit | `AWS#legacyDeleteMedia_owner_deletes_stranger403_unknown404` | 🧪 |
-| MEDIA-ATTACH-011 | Köhnə delete ADMIN rolu ilə (endpoint icazə verir, servis rədd edir) | səhv rol | BE | — | — (MEDIA-ADMIN-002, FLOW §9; istifadə edən klient tapılmadı) | ❌ |
+| MEDIA-ATTACH-009 | Köhnə multipart endpoint-i **yoxdur** (2026-10-31 silindi, INV-001): DEALER `.html` adlı JPEG göndərir → 404; köhnə delete → 404 | təhlükəsizlik | BE | inteqrasiya | `HTTP#legacyMultipartUploadAndDelete_areGone` | ✅ |
+| MEDIA-ATTACH-010 | ~~Köhnə delete: sahib silir, yad 403, yox 404~~ — endpoint silindi (MEDIA-ATTACH-009) | — | BE | — | test silindi | 🚫 |
+| MEDIA-ATTACH-011 | ~~Köhnə delete ADMIN rolu ilə~~ — endpoint silindi (MEDIA-ADMIN-002 bağlandı) | — | BE | — | `HTTP#legacyMultipartUploadAndDelete_areGone` | ✅ |
 
 ## Təhlükəsizlik (audit halları — hamısı koddan və testlə təsdiqləndi)
 
@@ -187,8 +187,8 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-IMPORT-001 | Anonim → 401 | auth yoxdur | BE | inteqrasiya | `HTTP#importUrl_anonymous401_ssrfHostsRefused` | ✅ |
 | MEDIA-IMPORT-002 | 127.0.0.1, 169.254.169.254, 10.x, localhost, metadata.google.internal → `url_forbidden_host` | təhlükəsizlik | BE | inteqrasiya | `HTTP#importUrl_anonymous401_ssrfHostsRefused` | 🧪 |
 | MEDIA-IMPORT-003 | ftp://, file://, URL olmayan → `url_invalid` | mənfi | BE | inteqrasiya | `HTTP#importUrl_anonymous401_ssrfHostsRefused` | ✅ |
-| MEDIA-IMPORT-004 | Real kənar şəkil idxalı (turbo.az) | müsbət | BE | inteqrasiya | `CIVT#realTurboImport` — şərtlə **skip** olunur (şəbəkə/fixture), bu sessiyada işləməyib | ❌ |
-| MEDIA-IMPORT-005 | Yönləndirmə daxili hosta, 10 MB+ gövdə, 25 s timeout | təhlükəsizlik | BE | inteqrasiya | — (yerli HTTP server lazımdır) | ❌ |
+| MEDIA-IMPORT-004 | Kənar şəkil idxalı (müsbət): elan şəkli 3000×2000 + EXIF → saxlanan 1024×683, EXIF yoxdur, `media_uploads` CONFIRMED; kiçik şəkil → `image_dimensions`, nə fayl, nə qeyd qalır | müsbət | BE | inteqrasiya | `HTTP#importUrl_listingPhoto_isStoredInTheListingStandard_withoutExif`, `HTTP#importUrl_aRefusedImage_isNotKept` (endirmə əvəzlənir; real şəbəkə idxalı `CIVT`-dəki opsional test şərtlə skip olunur) | 🧪 |
+| MEDIA-IMPORT-005 | Yönləndirmə metadata ünvanına / şəxsi ünvana həll olunan ada, limitdən böyük gövdə, 404 | təhlükəsizlik | BE | unit (lokal HTTP server) | `RemoteImageFetcherTest#aRedirectToTheMetadataAddress_isRefused`, `#aRedirectToANameThatResolvesPrivate_isRefusedByTheSameGuard`, `#aBodyPastTheLimit_isCutOff`, `#aMissingFile_isAFetchFailure` | ✅ |
 
 ## Sahibsiz faylların təmizlənməsi
 
@@ -223,7 +223,7 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-RULE-008 | Klient video: mp4/mov; boş; 200 MB+1; webm, HEIC baytları, mətn → type | mənfi | WEB | unit | `LMR#mp4 and mov with matching bytes pass; …`, `LMR#webm/avi declared, …` | ✅ |
 | MEDIA-RULE-009 | Video müddət təsnifatı: 5 / 90 / 90+ / 600 / 600+ | kənar | WEB | unit | `VMFT#classifyVideoDuration *` (8 test) | ✅ |
 | MEDIA-RULE-010 | Hər xəta öz `listing.media.*` mətninə | i18n | WEB | unit | `LMR#every image/video error maps to …` | ✅ |
-| MEDIA-RULE-011 | Örtük (klient və server): ≥ 1010×323, ≤ 10 000, ≤ 40 MP, 10 MB, saxta/kəsilmiş fayl | mənfi | WEB + BE | unit + inteqrasiya | `VCF#*`, `CIVT#*`, `CUH#putAndConfirmEnforceBackendRulesWithoutFrontend`, `VAL#confirm_coverPhoto_*` | ✅ |
+| MEDIA-RULE-011 | Örtük (klient və server): ≥ 1010×323, ≤ 10 000, ≤ 40 MP, 10 MB, saxta/kəsilmiş fayl | mənfi | WEB + BE | unit + inteqrasiya | `VDI#*`, `CIVT#*`, `CUH#putAndConfirmEnforceBackendRulesWithoutFrontend`, `VAL#confirm_coverPhoto_*` | ✅ |
 | MEDIA-RULE-012 | Logo qısa kənar ≥ 120, keyfiyyət yoxlaması yox; LOGO/COVER presign qəbul | müsbət | BE | inteqrasiya | `VAL#presign_logoAndCoverMediaTypes_accepted` | ⚠️ logo confirm ölçü həddinin öz testi yoxdur |
 | MEDIA-RULE-013 | Real brauzer: JPG/PNG/WebP/640 qəbul; 600×450 və 45 MP rədd; 12 MB dərhal rədd (heç nə göndərilmir, 2026-10-30-dan); .jpg adlı mətn və PDF rədd; dublikat rədd | müsbət | E2E | e2e | `E2EL#JPG, PNG, WebP and an exactly-640px photo …`, `E2EL#rejects ${name} …`, `E2EL#a 12 MB photo is refused at once …`, `E2EL#a text file named .jpg and a PDF …`, `E2EL#the same photo twice …` | ✅ |
 
@@ -274,11 +274,12 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-FU-003 | `validateFile` rəddi və yükləmə xətası real mətnlə | UI-vəziyyət | WEB | komponent | `FUT#validateFile rejection …`, `FUT#an upload failure surfaces the thrown reason, …` | ✅ |
 | MEDIA-FU-004 | http olmayan link lokalda rədd | təhlükəsizlik | WEB | komponent | `FUT#a pasted non-http link is refused locally …` | 🧪 |
 | MEDIA-FU-005 | Link: brauzer fetch → yükləmə; CORS xətası → `import-url` | müsbət | WEB | komponent | `FUT#a pasted link: …`, `FUT#CORS failure on a pasted link → server-side import-url` | ✅ |
+| MEDIA-FU-010 | Link: yükləmə **rədd olunanda** (dublikat, kiçik) `import-url`-ə keçmir; yapışdırılan fayl `validateFile`-dan keçir (INV-017) | təhlükəsizlik | WEB | komponent | `FUT#a pasted link that the upload refuses is NOT re-sent …`, `FUT#a pasted link goes through validateFile …` | 🧪 (köhnə kodla sındı) |
 | MEDIA-FU-006 | maxFiles dolanda əlavə zonası gizlənir | limit | WEB | komponent | `FUT#maxFiles reached: …` | ⚠️ `maxReached` mətni yoxlanmır |
 | MEDIA-WEB-020 | Qonaq `/avtosalonlar/qosul`-da logo linki yapışdırır → səhifədə **qalmalıdır** (indi `import-url` 401 → `/login`, forma itir) | UI-vəziyyət | WEB + E2E | komponent + e2e | `FUT#deferUpload: a pasted link is also deferred until flush() — BUG MEDIA-WEB-020` (`it.fails`), `E2EG#MEDIA-WEB-020: …` — **qismən**: AUTH-WEB-061-dən sonra qonaq səhifədə qalır, forma itmir (e2e keçir); amma yapışdırılmış link hələ də gecikdirilmir — qonaq üçün `import-url` 401, loqo idxal olunmur (`FUT` testi hələ 🐞) | ⚠️ |
 | MEDIA-FU-007 | Link sahəsinin label-i (yalnız placeholder) | a11y | WEB | komponent | — | ❌ |
 | MEDIA-FU-008 | Biznes müraciəti tam axını (fayl seç → OTP → flush → submit) | müsbət | E2E | e2e | — (mövcud `business-*` spec-lər dealer-agent-indir; media addımı ayrıca yoxlanmayıb) | ❌ |
-| MEDIA-FU-009 | Örtük nisbəti 2020:646 ± 5 % brauzerdə: 2216×709, ±5 % kənarları keçir; 1508×401, 2020×1000, 3000×646, 1010×1010 → `error.media.cover_ratio` | mənfi | WEB | unit | `VCF#accepts %sx%s (the 2020:646 banner ratio …)`, `VCF#rejects %sx%s: not the banner ratio` | ✅ |
+| MEDIA-FU-009 | Örtük nisbəti 2020:646 ± 5 % brauzerdə: 2216×709, ±5 % kənarları keçir; 1508×401, 2020×1000, 3000×646, 1010×1010 → `error.media.cover_ratio` | mənfi | WEB | unit | `VDI#accepts %sx%s (the 2020:646 banner ratio …)`, `VDI#rejects %sx%s: not the banner ratio` | ✅ |
 | MEDIA-DEALER-001 | Standart sabitlənib: loqo 352, örtük nisbəti 2020/646, tolerans 5 % | uyğunluq | BE | unit | `DIS#theStandardValues_areTheMeasuredReference` | ✅ |
 | MEDIA-DEALER-002 | Loqo: enli şəffaf PNG → 352×352 JPEG, ağ fon, kənarları kəsilmir; kiçik loqo mərkəzdə, böyüdülmür; EXIF yox | müsbət | BE | unit + inteqrasiya | `DIS#logo_*` (2), `HTTP#logo_isStoredAs352SquareJpeg_withoutExif` | ✅ |
 | MEDIA-DEALER-003 | Örtük nisbəti serverdə (10 hal, ±5 % kənarları) + `CIV` rəddi `media.cover_ratio` | mənfi | BE | unit | `DIS#coverRatio_is2020by646_plusMinus5Percent`, `CIVT#rejectsAnotherRatio` | ✅ |
@@ -294,7 +295,10 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-ADMIN-003 | presign (CSRF, cookie) → S3 PUT (cookie/CSRF yox) → confirm | müsbət | ADMIN | unit | `ADM#presign (CSRF, cookies) → S3 PUT …` | 🧪 |
 | MEDIA-ADMIN-004 | Lokal PUT cookie + CSRF; uğursuz PUT-dan sonra confirm yox | müsbət | ADMIN | unit | `ADM#local storage: …`, `ADM#a failing step stops the chain …` | ✅ |
 | MEDIA-ADMIN-005 | `import-url` sorğusu | müsbət | ADMIN | unit | `ADM#importMediaFromUrl posts url + mediaType …` | ✅ |
-| MEDIA-ADMIN-001 | Rədd olunan confirm-də server kodu xətada qalmalıdır (indi "confirm failed") | UI-vəziyyət | ADMIN | unit | `ADM#a refused confirm keeps the server reason … — BUG MEDIA-ADMIN-001` (`it.fails`) | 🐞 |
+| MEDIA-ADMIN-001 | Rədd olunan presign/confirm/import-da serverin kodu xətada qalır və öz mətni ilə göstərilir (`AdminMediaError`, `adminMediaErrorMessage`) | UI-vəziyyət | ADMIN | unit | `ADM#a refused confirm keeps the server reason …`, `ADM#a refused import and a refused presign keep their codes too` | ✅ (2026-10-31) |
+| MEDIA-ADMIN-006 | Admin elan videosu: ≤ 90 s bütöv; 5 dəq. → başlanğıc 30 s, son 120 s server kəsir; rədd səbəbi; silmə (INV-015) | müsbət | ADMIN | komponent | `AdminListingVideoField.test.tsx` | ✅ |
+| MEDIA-ADMIN-007 | Admin redaktəsi sahibin videosunu **saxlayır** (əvvəl hər saxlamada silinirdi, INV-018); silinmiş video göndərilmir | reqressiya | ADMIN | unit | `AdminListingVideoField.test.tsx#admin listing save carries the video` | ✅ |
+| MEDIA-ADMIN-008 | Admin video klienti kəsməni confirm-ə ötürür | müsbət | ADMIN | unit | `ADM#a video is confirmed with its trim range` | ✅ |
 | MEDIA-ADMIN-006 | Admin `CarFormModal`/`DealerFormModal` media UI (1280) | vizual | ADMIN | vizual | — | ❌ |
 
 ## Mobil
@@ -353,6 +357,26 @@ Ekran görüntüləri: `/private/tmp/claude-501/-Users-rahib-Desktop-generals-ca
 | MEDIA-VIS-009 | Biznes müraciəti, qonaq link yapışdırandan sonra `/login` | vizual | E2E | vizual (1280) | `E2EG` → `business-guest-paste-url-1280.png` | 🐞 |
 | MEDIA-VIS-010 | Xəta alert-i şəkil slotlarına yaxın olmalıdır (indi ~445 px aşağıda, video blokundan sonra; 1280×900-də slotlara baxan istifadəçi görmür) | vizual | E2E | vizual | `E2EG` log: `1280: add-photo y=1164, alert y=1608`; `390: 1665 / 2149` | ⚠️ ölçülüb, qərar lazımdır |
 | MEDIA-VIS-011 | 390-da `scrollIntoView` başlığı yapışqan irəliləyiş paneli altında qalır (`scroll-margin` yoxdur) | vizual | E2E | vizual (390) | `E2EG` → `empty-390.png` | ⚠️ |
+
+## Bütün yükləmə yerləri — audit tapıntıları (2026-10-31)
+
+Mənbə: [`UPLOAD-INVENTORY.md`](UPLOAD-INVENTORY.md) §4. INV-013…016 mövcud MEDIA-ADMIN-001, MEDIA-MOB-020 və qərar
+gözləyən iki işdir (admin video, app qalereya videosu) — orada qeyd olunub.
+
+| ID | Hal | Növ | Status |
+|---|---|---|---|
+| MEDIA-INV-001 | Köhnə `POST /api/cars/{id}/media` yoxdur (404) — standartdan yan keçən, fayl adından uzantı götürən yol bağlıdır | təhlükəsizlik | ✅ `HTTP#legacyMultipartUploadAndDelete_areGone` |
+| MEDIA-INV-002 | `import-url` istifadəçi limitinə tabedir (presign sayğacı), limitdən sonra 429 | təhlükəsizlik | 🧪 `HTTP#importUrl_sharesThePerUserLimit_everyAttemptCounts` |
+| MEDIA-INV-003 | `import-url` DNS rebinding: yoxlanmış ünvandan başqasına qoşulmur | təhlükəsizlik | ✅ `RemoteImageFetcherTest` (9 hal) |
+| MEDIA-INV-004 | `import-url` `mediaType` yalnız IMAGE/LOGO/COVER; VIDEO/DOCUMENT/digər → `media.unsupported_type` | təhlükəsizlik | 🧪 `HTTP#importUrl_onlyImageKinds_nothingIsDownloadedForAnotherKind` |
+| MEDIA-INV-005 | Qonaq draft presign yalnız IMAGE/VIDEO; LOGO/COVER/DOCUMENT → rədd | təhlükəsizlik | 🧪 `HTTP#guest_mayUploadOnlyListingPhotosAndVideo` |
+| MEDIA-INV-006 | `DOCUMENT` presign bağlıdır (müştəri yoxdur); köhnə sənədlərin oxunması işləyir | təhlükəsizlik | ❓ owner qərarı gözləyir |
+| MEDIA-INV-007 | `import-url` ilə elan şəkli saxlananda 1024×768 çərçivə JPEG 87, EXIF yoxdur, keyfiyyət yoxlanır | standart | 🧪 `HTTP#importUrl_listingPhoto_isStoredInTheListingStandard_withoutExif`, `#importUrl_aRefusedImage_isNotKept` |
+| MEDIA-INV-008 | Web salon profilində səhv nisbətli örtük yükləmədən əvvəl `error.media.cover_ratio` ilə rədd | paritet | ✅ `VDI` (cover), `SVV` `validateFile` |
+| MEDIA-INV-009 | Admin diler formasında loqo/örtük öz qaydası ilə yoxlanır (kənar, nisbət) | paritet | ✅ `VDI`, `ADF` `validateFile` |
+| MEDIA-INV-010 | Ortaq `validateLogoFile`: < 120 px loqo yükləmədən əvvəl rədd (web, admin; app eyni rəqəmlər) | paritet | 🧪 `VDI#logo upload validation`, `dealer_image_file_test.dart`, `logo_cover_upload_test.dart` |
+| MEDIA-INV-011 | Kataloq şəkil URL-ləri: qərar (yükləmə və ya yalnız https + öz host) və onun testi | standart | 🚫 təxirə salınıb (owner, 2026-10-31) |
+| MEDIA-INV-012 | `import-url` alınmayanda real səbəb log-da (host/query-siz) | keyfiyyət | ✅ kod oxunuşu (`RIF` log) |
 
 ## Mutasiya yoxlamaları (🧪)
 

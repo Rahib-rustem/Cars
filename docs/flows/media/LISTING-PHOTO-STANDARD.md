@@ -90,6 +90,9 @@ idi, ən böyük versiya deyildi. Mənbəni birbaşa ölçəndə bu səhv düzə
    5. `{publicUrl, width, height}` qaytarır.
 3. **Ön izləmə:** serverin saxladığı nüsxə göstərilir. Cavab gələnə qədər plitədə yalnız "Yüklənir…" görünür.
 4. **Dərc:** su nişanı nüsxənin üzərinə çəkilir və şəkil eyni keyfiyyətlə bir dəfə yenidən yazılır.
+5. **Hər giriş yolu eynidir:** sayt, mobil, admin (presign → confirm) və URL-dən idxal (`import-url`, 2026-10-31-dən)
+   eyni confirm yolundan keçir — elan şəkli harada yüklənməsindən asılı olmayaraq bu standartda saxlanır. Bütün yükləmə
+   yerlərinin siyahısı: [`UPLOAD-INVENTORY.md`](UPLOAD-INVENTORY.md).
 
 ## 5. Dəyişiklik qaydası
 
@@ -143,5 +146,6 @@ Mənbədə 7 dilerdə ölçülüb (2026-10-30, desktop və mobil eyni):
 
 | Tarix | Qərar | Sahibin sözü |
 |---|---|---|
+| 2026-10-31 | URL-dən idxal olunan elan şəkli də bu standarta salınır (əvvəl orijinal saxlanırdı); bütün yükləmələr ümumi qaydalara tabe (UPLOAD-INVENTORY S1–S11) | "File upload üçün nəzərdə tutduğumuzun hamısı bütün file upload-lara aid edilməlidir" · "başla" |
 | 2026-10-31 | Diler loqosu 352×352 JPEG 87; örtük olduğu kimi + metadata silinir + nisbət 2020:646 ± 5 % (§7) | "1, 2, 3 hər biri lazımdır. və dəqiqliklə işlənməlidir!" |
 | 2026-10-30 | Tam ölçü: 1024×768 çərçivə, nisbət saxlanır, böyütmə yoxdur, JPEG 87 sabit, yalnız server emal edir | "Elan şəkilləri eyni ... kimi olmalıdır" · "bunu professional bir sənəd və agent yarat ki bunu hər zaman qorusun" · "ok, tam olaraq mənbə kimi olacaq" · "başla" |

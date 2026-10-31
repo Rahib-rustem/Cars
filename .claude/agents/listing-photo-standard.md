@@ -36,7 +36,7 @@ Reply in Azerbaijani, short and plain.
    re-validated against 640 anywhere (grep for `MIN_IMAGE_EDGE_PX` uses on stored/normalised images).
 8. **Dealer logo / cover (document §7).** `DealerImageStandard`: logo stored 352×352 JPEG 87 (fitted on white,
    never cropped), cover pixels untouched with metadata stripped, cover ratio 2020:646 ± 5 % on web
-   (`validateCoverFile`) and server (`CoverImageValidator`) alike; a file confirmed as another kind is re-checked
+   (`validateCoverFile`, logo `validateLogoFile` ≥ 120 px — `validateDealerImageFile.ts`) and server (`CoverImageValidator`) alike; a file confirmed as another kind is re-checked
    when used as LOGO/COVER. `DealerImageStandardTest` pins the values.
 7. **Numbers are measured, never guessed.** Any proposed size/quality must cite a measurement of the
    source (document §2). The 2026-10-30 first draft guessed 660 from a gallery-size sample — that is

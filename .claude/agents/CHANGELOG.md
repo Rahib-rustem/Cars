@@ -12,6 +12,32 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-10-31 — media: upload audit fixes — Done (branch docs/upload-inventory-audit, not committed)
+- Removed legacy `POST /api/cars/{id}/media` + `DELETE …/{mediaId}` (unused; extension from file name, PDFs on
+  listings, no standard). Old `cars/{id}/…` files are still recognised.
+- `import-url`: new `RemoteImageFetcher` (httpclient5, resolve once → connect to the checked address; DNS rebinding
+  closed), image kinds only, shares the presign per-user limit (every attempt counts), stored through the normal
+  confirm path (an imported listing photo now gets the 1024×768 standard). Guests: IMAGE/VIDEO only.
+- `FileUpload` link paste: only a browser fetch failure falls back to `import-url`; a refused upload no longer
+  slips through it; `validateFile` runs on pasted files.
+- Shared `validateLogoFile` + `validateDealerImageFile(file, kind)` (renamed module `validateDealerImageFile.ts`),
+  used by web application/salon forms and admin dealer form; app `checkDealerImageFile(file, isLogo:)` checks the
+  same sizes from the header. New key `error.media.logo_dimensions`; unused `dash.verify.error.image` removed.
+- Admin: listing video (`AdminListingVideoField`); an admin edit no longer drops the owner's video; photo limit 25;
+  `AdminMediaError` keeps the server's code (MEDIA-ADMIN-001).
+- `docs/openapi/mobile-v1.json` regenerated (`/photos`, `discard.draftId` were missing; contract test failed on dev).
+- Affects: media-agent, dealer-agent (logo/cover checks on application/salon/admin forms), listing-agent (admin
+  listing form video), auth-agent (none). Open: INV-006 (DOCUMENT, owner decision), INV-014, INV-016; INV-011 deferred.
+
+## 2026-10-31 — media: every upload place audited and listed — Done (branch docs/upload-inventory-audit, docs only)
+- New `docs/flows/media/UPLOAD-INVENTORY.md`: every upload place (web 11, admin 10, backend 10), common
+  rules S1–S11 for all uploads, compliance matrix, 16 findings INV-001…016. No code changed.
+- Highest: legacy `POST /api/cars/{id}/media` (unused, takes the extension from the file name, no standard);
+  `import-url` has no rate limit, re-resolves DNS after the SSRF check, accepts any `mediaType`, and does not
+  store IMAGE in the listing standard; guests can presign LOGO/COVER/DOCUMENT; catalog image fields are free URLs.
+- Affects: media-agent, dealer-agent (salon/application cover+logo checks), catalog-agent (INV-011),
+  listing-agent (admin listing form), auth-agent (none).
+
 ## 2026-10-30 — media: listing photo standard fixed + guardian agent — Done (branch feature/server-side-photo-upload, not committed)
 - Stored listing photo = 1024×768 box, aspect kept, never enlarged, JPEG quality 87, no EXIF — measured
   on the market's leading classifieds site (30+ photos). Was: 1024 px long edge (portrait 768×1024),
