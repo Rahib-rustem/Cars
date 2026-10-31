@@ -7,7 +7,6 @@ import { CheckIcon } from '@cars/ui/icons';
 import { ListingMediaGallery } from '@cars/ui/listing-media';
 import {
   LISTING_MEDIA,
-  checkOriginalListingImagePixels,
   listingImageErrorKey,
   listingVideoErrorKey,
   validateListingImageFile,
@@ -191,13 +190,8 @@ export function Step3Media({
     for (const { file, blob } of prepared) {
       const startedAt = Date.now();
       // The photo goes to the server as it is — nothing is resized here; the server normalises it.
-      // These checks only answer at once, before a byte is sent (the server checks the same).
-      const original = await checkOriginalListingImagePixels(file);
-      if (!original.ok) {
-        removeBlobFromForm(blob);
-        setError(listingImageErrorKey(original.error ?? 'dimensions'));
-        continue;
-      }
+      // This only answers at once, before a byte is sent (the server checks the same): size and type
+      // first without decoding (a huge pick never freezes the page), then one decode for pixels.
       const check = await validateListingImageFile(file);
       if (!check.ok) {
         removeBlobFromForm(blob);

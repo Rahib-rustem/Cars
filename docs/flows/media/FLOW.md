@@ -105,9 +105,10 @@ Xəta mətni real səbəbi itirir: `'presign failed'`, `'upload failed'`, `'conf
    (`PhotoUploadSlots`: `isUploading` olanda `<img>` çəkilmir).
 2. `ensureDraftId()` (bir dəfə): qonaqda `GET /api/auth/csrf` + `POST /api/media/draft` → `{draftId}`; daxil
    olmuşda `undefined`. Xəta → bütün bu partiyanın plitələri silinir, real səbəb göstərilir.
-3. Hər fayl ardıcıl, **brauzerdə heç bir kiçiltmə yoxdur**: `checkOriginalListingImagePixels` (40 MP) və
-   `validateListingImageFile` (`VMF`: boş, 10 MB, MIME, magic bytes, qısa kənar ≥ 640, uzun ≤ 10 000) yalnız
-   dərhal cavab vermək üçündür — server eynisini yoxlayır. 10 MB-dan böyük foto burada rədd olunur, heç nə göndərilmir.
+3. Hər fayl ardıcıl, **brauzerdə heç bir kiçiltmə yoxdur**: `validateListingImageFile` (`VMF`) yalnız dərhal cavab
+   vermək üçündür — server eynisini yoxlayır. Sıra: boş → **10 MB** → MIME → magic bytes (yalnız 16 bayt) — bunlar
+   faylı **açmadan**; yalnız keçəndə **bir** decode: qısa kənar ≥ 640, uzun ≤ 10 000, ≤ 40 MP, keyfiyyət. 10 MB-dan
+   böyük foto açılmadan rədd olunur (60 MB seçim səhifəni dondurmur), heç nə göndərilmir.
 4. SHA-256 məzmun hash-i ilə dublikat yoxlaması → `listing.media.imageDuplicate`.
 5. `uploadListingPhoto(file, draftId)` (`UMU`): **bir** `POST /media/photos?draftId=` sorğusu, gövdə = xam fayl,
    `Content-Type` = faylın tipi (yoxdursa `application/octet-stream`), 120 s timeout →
@@ -309,7 +310,7 @@ logo/örtükdə `FailureMapper`.
 | Qonaq yükləməsi | real, `draft-{uuid}` | göndərmədə OTP-dən sonra real (öncə simulyasiya) | mobil paritet `feature/mobile-media-parity`-dədir, birləşdirilməyib |
 | Video kəsmə | modal, 600 s-ə qədər | **yoxdur**; > 90 s qalereya videosu server tərəfindən rədd | eyni budaq |
 | Brauzer/klient yoxlaması | magic bytes, ölçü, keyfiyyət, dublikat | MIME + ölçü + dublikat (MD5); ölçü/keyfiyyət yalnız serverdə | |
-| 40 MP limiti | brauzerdə dərhal (`checkOriginalListingImagePixels`) | yoxdur | server həmişə yoxlayır |
+| 40 MP limiti | brauzerdə dərhal (`validateListingImageFile`, ölçü yoxlamasından sonra) | yoxdur | server həmişə yoxlayır |
 | Geniş (16:9) şəkil | qəbul — orijinal serverə gedir | qəbul — orijinal serverə gedir (əvvəl seçici 1024 px-ə kiçildib 1024×576 edirdi → rədd) | — |
 | Şəkil yükləmə yolu | `POST /api/media/photos` (tək sorğu) | `POST /api/mobile/v1/media/photos` (tək sorğu) | eyni server kodu |
 | Təkrar cəhd | şəkil: yox (xəta göstərilir, istifadəçi yenidən seçir); video: PUT 2 dəfə | şəkil: yeni açar; video: eyni `uploadKey` | |
@@ -397,3 +398,4 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-26 | Web 16:9 telefon şəklini (1920×1080) 1024×576-ya kiçildib "çox kiçik" deyə rədd edirdi (server də kiçildilmiş faylı yoxlayır) → kiçiltmə qısa kənarı 640-da saxlayır (1138×640); 40 MP limiti orijinalda, kiçiltmədən əvvəl yoxlanır (əvvəl 45 MP şəkil təsadüfən, "çox kiçik" kimi rədd olunurdu). Qaydalar (640 px, 10 000 px, 40 MP, 10 MB, keyfiyyət) dəyişməyib (MEDIA-WEB-030) | fix/photo-16x9 |
 | 2026-10-30 | Elan şəkli brauzerdə (və mobil seçicidə) 1024 px-ə kiçildilir, sonra presign → PUT → confirm ilə gedirdi: iki yerdə emal, 3 sorğu, önizləmə lokal fayl idi; 16:9 xətası (MEDIA-WEB-030) buradan çıxırdı, mobil seçici də 16:9-u 1024×576 edib rədd etdirirdi → **xam fayl tək `POST /api/media/photos` (mobil `/api/mobile/v1/media/photos`)**: server saxlayır, yoxlayır, normallaşdırır, cavabda saxlanan nüsxə; plitə cavaba qədər yalnız "Yüklənir…" göstərir. `resizeImage.ts` silindi. 10 MB-dan böyük foto artıq kiçildilmir — dərhal rədd. Qaydalar (640 px, 10 000 px, 40 MP, 10 MB, keyfiyyət, 1024/250 KB nüsxə) dəyişməyib; video/logo/örtük/sənəd presign ilə qalır, köhnə mobil versiyalar üçün foto presign-i də işləyir | feature/server-side-photo-upload |
 | 2026-10-30 | Saxlanan elan şəkli: uzun tərəf 1024 px, JPEG 0.76→0.60 pilləli, ≤ 250 KB (lazım olsa ölçü də kiçilirdi) — ölçülməmiş təxmin idi (portret 768×1024, keyfiyyət dəyişkən) → **1024×768 çərçivə, nisbət saxlanır, böyütmə yox, JPEG 87 sabit, EXIF yox** — bazarın aparıcı elan saytında ölçülüb (30+ şəkil: 1024×768, 16:9 1024×576, portret 576×768, q≈87, orta 153 KB). Qalereya 660 / kart 460×343 versiyaları və diler loqosu növbəti mərhələdir. Tək mənbə `ListingPhotoStandard`, `ListingPhotoStandardTest` sabitləyir, `listing-photo-standard` agenti qoruyur; sənəd [LISTING-PHOTO-STANDARD.md](LISTING-PHOTO-STANDARD.md). Yükləmə qaydaları (640/10 000/40 MP/10 MB) dəyişməyib; köhnə şəkillər yenidən emal edilməyib | feature/server-side-photo-upload |
+| 2026-10-31 | Web: 40 MP yoxlaması (`checkOriginalListingImagePixels`) 10 MB yoxlamasından **əvvəl** şəkli tam açırdı — 60 MB / 100 MP seçim zəif telefonda səhifəni dondura bilərdi, şəkil də iki dəfə açılırdı → 40 MP `validateListingImageFile`-ın içinə köçdü: əvvəl ölçü və tip (açmadan), sonra bir decode. Qaydalar dəyişməyib; MEDIA-PARITY-003 bağlandı | fix/photo-size-check-first |
