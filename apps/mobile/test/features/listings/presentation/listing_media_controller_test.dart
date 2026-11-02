@@ -25,6 +25,33 @@ void main() {
     );
   });
 
+  test('rejects a video outside the probed [min, maxRawVideoSecondsBeforeTrim] window', () {
+    final controller = ListingMediaController(_Uploader());
+    expect(
+      controller.add(_video('v1', durationSeconds: null)),
+      ListingMediaAddFailure.badDuration,
+      reason: 'a failed probe must not silently pass through',
+    );
+    expect(
+      controller.add(
+        _video('v2', durationSeconds: ListingMediaAsset.minVideoSeconds - 1),
+      ),
+      ListingMediaAddFailure.badDuration,
+    );
+    expect(
+      controller.add(
+        _video(
+          'v3',
+          durationSeconds: ListingMediaAsset.maxRawVideoSecondsBeforeTrim + 1,
+        ),
+      ),
+      ListingMediaAddFailure.badDuration,
+    );
+    // Between maxVideoSeconds and the raw ceiling is still accepted here —
+    // that's exactly the range the trim screen exists to narrow down.
+    expect(controller.add(_video('v4', durationSeconds: 300)), isNull);
+  });
+
   test('rejects a re-picked photo at a brand new path when its content '
       'hash matches an already-added one', () {
     final controller = ListingMediaController(_Uploader());
@@ -173,6 +200,17 @@ ListingMediaAsset _asset(
   type: ListingMediaType.image,
   contentHash: contentHash,
 );
+
+ListingMediaAsset _video(String id, {double? durationSeconds}) =>
+    ListingMediaAsset(
+      localId: id,
+      path: '/$id.mp4',
+      filename: '$id.mp4',
+      contentType: 'video/mp4',
+      sizeBytes: 1024,
+      type: ListingMediaType.video,
+      durationSeconds: durationSeconds,
+    );
 
 final class _Uploader implements ListingMediaUploader {
   _Uploader({

@@ -1858,6 +1858,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingMediaCancel => 'Cancel';
 
   @override
+  String get listingMediaDurationError =>
+      'Video must be between 5 and 600 seconds.';
+
+  @override
+  String get listingMediaTrimTitle => 'Trim your video';
+
+  @override
+  String listingMediaTrimDescription(String max) {
+    return 'Choose the part to use in the listing (up to ${max}s). If you leave it as is, the full video uploads.';
+  }
+
+  @override
+  String listingMediaTrimSelected(String seconds, String max) {
+    return 'Selected: ${seconds}s / ${max}s max';
+  }
+
+  @override
+  String get listingMediaTrimStart => 'Start';
+
+  @override
+  String get listingMediaTrimEnd => 'End';
+
+  @override
+  String get listingMediaTrimPlay => 'Play selected part';
+
+  @override
+  String get listingMediaTrimPause => 'Pause';
+
+  @override
+  String get listingMediaTrimConfirm => 'Confirm & upload';
+
+  @override
+  String get listingMediaTrimCancel => 'Cancel';
+
+  @override
+  String get listingMediaTrimProcessing => 'Trimming...';
+
+  @override
+  String get listingMediaTrimProcessingHint =>
+      'Trimming and uploading your video — this can take a few seconds, stay on this screen.';
+
+  @override
+  String get listingMediaTrimFailed =>
+      'Something went wrong while trimming the video. Please try again.';
+
+  @override
   String get listingReviewTitle => 'Review listing';
 
   @override

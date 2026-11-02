@@ -18,6 +18,7 @@ import 'package:avtoline_mobile_api/src/model/has_reported_response.dart';
 import 'package:avtoline_mobile_api/src/model/image_dimension.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
+import 'package:avtoline_mobile_api/src/model/media_draft_response.dart';
 import 'package:avtoline_mobile_api/src/model/media_item.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_account_delete_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
@@ -148,6 +149,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'InquiryResponse':
       return InquiryResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MediaDraftResponse':
+      return MediaDraftResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MediaItem':
       return MediaItem.fromJson(value as Map<String, dynamic>) as ReturnType;

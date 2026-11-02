@@ -194,6 +194,53 @@ class SecurityConfigIntegrationTest {
                 .andExpect(jsonPath("$.code").value("media.draft_required"));
     }
 
+    /**
+     * Mobile mirrors the web draft/presign/confirm parity (see MobileMediaController), but
+     * never needs the CSRF-cookie dance web does — /api/mobile/** is CSRF-exempt entirely
+     * (no cookie jar, no CSRF threat model for a native app), so this is a plain anonymous POST.
+     */
+    @Test
+    void mobileMediaDraft_anonymousNoBearer_succeedsWithoutAnyCsrfToken() throws Exception {
+        mockMvc.perform(post("/api/mobile/v1/media/draft"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.draftId").exists());
+    }
+
+    @Test
+    void mobileMediaPresign_anonymousWithoutDraftId_rejectedAsBusinessError_notAuth() throws Exception {
+        mockMvc.perform(post("/api/mobile/v1/media/presign")
+                        .contentType("application/json")
+                        .content("{\"filename\":\"a.jpg\",\"contentType\":\"image/jpeg\",\"mediaType\":\"IMAGE\",\"fileSize\":1024}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.draft_required"));
+    }
+
+    @Test
+    void mobileMediaDiscard_anonymousWithoutDraftId_rejectedAsBusinessError_notAuth() throws Exception {
+        mockMvc.perform(post("/api/mobile/v1/media/discard")
+                        .contentType("application/json")
+                        .content("{\"publicUrl\":\"https://media.example/draft-x/photos/a.jpg\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.draft_required"));
+    }
+
+    @Test
+    void mobileMediaPhotos_anonymousWithoutDraftId_rejectedAsBusinessError_notAuth() throws Exception {
+        mockMvc.perform(post("/api/mobile/v1/media/photos")
+                        .contentType("image/jpeg")
+                        .content(new byte[] {(byte) 0xFF, (byte) 0xD8}))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.draft_required"));
+    }
+
+    @Test
+    void mobileMediaImportOrOtherPaths_anonymous_stillRejected() throws Exception {
+        mockMvc.perform(post("/api/mobile/v1/media/import-url")
+                        .contentType("application/json")
+                        .content("{\"url\":\"https://example.com/a.jpg\",\"mediaType\":\"IMAGE\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
     @Test
     void cors_allowsConfiguredWebOrigin_andRejectsUnknownOrigin() throws Exception {
         mockMvc.perform(options("/api/mobile/v1/app-config")

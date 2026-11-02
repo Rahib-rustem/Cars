@@ -1864,6 +1864,52 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingMediaCancel => 'Отменить';
 
   @override
+  String get listingMediaDurationError =>
+      'Видео должно быть от 5 до 600 секунд.';
+
+  @override
+  String get listingMediaTrimTitle => 'Обрежьте видео';
+
+  @override
+  String listingMediaTrimDescription(String max) {
+    return 'Выберите часть для объявления (до $max сек.). Если ничего не менять, загрузится всё видео.';
+  }
+
+  @override
+  String listingMediaTrimSelected(String seconds, String max) {
+    return 'Выбрано: $secondsс / $maxс макс.';
+  }
+
+  @override
+  String get listingMediaTrimStart => 'Начало';
+
+  @override
+  String get listingMediaTrimEnd => 'Конец';
+
+  @override
+  String get listingMediaTrimPlay => 'Воспроизвести выбранное';
+
+  @override
+  String get listingMediaTrimPause => 'Пауза';
+
+  @override
+  String get listingMediaTrimConfirm => 'Подтвердить и загрузить';
+
+  @override
+  String get listingMediaTrimCancel => 'Отмена';
+
+  @override
+  String get listingMediaTrimProcessing => 'Обрезка...';
+
+  @override
+  String get listingMediaTrimProcessingHint =>
+      'Видео обрезается и загружается — это может занять несколько секунд, оставайтесь на этом экране.';
+
+  @override
+  String get listingMediaTrimFailed =>
+      'Не удалось обрезать видео. Попробуйте ещё раз.';
+
+  @override
   String get listingReviewTitle => 'Проверьте объявление';
 
   @override

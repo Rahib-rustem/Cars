@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:crypto/crypto.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:video_player/video_player.dart';
 
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_picker.dart';
@@ -38,9 +41,15 @@ final class ImagePickerListingMediaPicker implements ListingMediaPicker {
 
   @override
   Future<ListingMediaAsset?> recordVideo() async {
+    // Capped at the absolute trim-eligible ceiling, not at
+    // maxVideoSeconds — a recording over that fits the exact same
+    // "pick any raw-eligible length, then always offer a trim step" shape
+    // as a gallery pick, matching web's uncapped file-input selection.
     final file = await _picker.pickVideo(
       source: ImageSource.camera,
-      maxDuration: const Duration(seconds: 90),
+      maxDuration: Duration(
+        seconds: ListingMediaAsset.maxRawVideoSecondsBeforeTrim.round(),
+      ),
     );
     return file == null ? null : _map(file, ListingMediaType.video);
   }
@@ -56,6 +65,9 @@ final class ImagePickerListingMediaPicker implements ListingMediaPicker {
     final contentHash = type == ListingMediaType.image
         ? md5.convert(await file.readAsBytes()).toString()
         : null;
+    final durationSeconds = type == ListingMediaType.video
+        ? await _probeVideoDuration(file.path)
+        : null;
     return ListingMediaAsset(
       localId: '${DateTime.now().microsecondsSinceEpoch}:${file.name}',
       path: file.path,
@@ -64,7 +76,25 @@ final class ImagePickerListingMediaPicker implements ListingMediaPicker {
       sizeBytes: await file.length(),
       type: type,
       contentHash: contentHash,
+      durationSeconds: durationSeconds,
     );
+  }
+
+  /// Real decode of the picked file's own metadata — mirrors web reading
+  /// `<video>.duration` once right after a file is selected (see
+  /// validateListingVideoFile). A probe failure (corrupt file, unsupported
+  /// codec) surfaces as `null`, which [ListingMediaAsset.hasAllowedDuration]
+  /// treats as a hard rejection rather than silently letting it through.
+  static Future<double?> _probeVideoDuration(String path) async {
+    final controller = VideoPlayerController.file(File(path));
+    try {
+      await controller.initialize();
+      return controller.value.duration.inMilliseconds / 1000.0;
+    } on Object {
+      return null;
+    } finally {
+      await controller.dispose();
+    }
   }
 
   static String _contentType(String filename) {

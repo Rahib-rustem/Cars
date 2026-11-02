@@ -57,12 +57,12 @@ oxuma üçün imzalı link (`toReadableUrl`), web `Step3Media`/`VideoTrimModal`/
 | GET/HEAD | `/media/files/**` | `config/LocalMediaConfig.java` | permitAll (`SC:185-186`) | — | — |
 | ~~POST~~ | ~~`/api/cars/{carId}/media`~~ (köhnə multipart) | — | **silindi 2026-10-31** (UPLOAD-INVENTORY INV-001): fayl adından uzantı, PDF elan mediasına, standart/qeydiyyat yox; heç bir klient çağırmırdı | — | — |
 | ~~DELETE~~ | ~~`/api/cars/{carId}/media/{mediaId}`~~ (köhnə) | — | **silindi 2026-10-31** (MEDIA-ADMIN-002) | — | — |
-| POST | `/api/mobile/v1/media/photos` | `MMC.uploadPhoto` | authenticated (`SC:139`) | yox | istifadəçi limiti; web `/photos` ilə eyni |
-| POST | `/api/mobile/v1/media/presign` | `MMC:31` | authenticated (`SC:139`) | yox | istifadəçi limiti |
-| POST | `/api/mobile/v1/media/confirm` | `MMC:39` | authenticated | yox | — (trim sahələri **ötürülmür**, `MMC:44-45`) |
+| POST | `/api/mobile/v1/media/photos` | `MMC.uploadPhoto` | permitAll (`SC`) | yox | daxil olmuş: istifadəçi limiti; qonaq: `?draftId=` (UUID) + draft IP limiti; web `/photos` ilə eyni |
+| POST | `/api/mobile/v1/media/presign` | `MMC.presign` | permitAll (`SC`) | yox | Bearer → istifadəçi; Bearer-siz → `draftId` tələb (qonaq yalnız IMAGE/VIDEO) |
+| POST | `/api/mobile/v1/media/confirm` | `MMC.confirm` | permitAll (`SC`) | yox | trim sahələri ötürülür (2026-11-02-dən; əvvəl ötürülmürdü) |
 | POST | `/api/media/discard` | `MPC.discard` | permitAll (`SC:193`) | tələb | — ; gövdə `{publicUrl, draftId?}`; yalnız öz, elana **bağlanmamış** yükləmə (qonaq öz draft-ı); elandakı şəkil rədd olunur |
-| POST | `/api/mobile/v1/media/discard` | `MMC:48` | authenticated | yox | — |
-| POST | `/api/mobile/v1/media/draft` | — | **yoxdur** (mobil qonaq yolu bu budaqda yoxdur; `feature/mobile-media-parity` birləşdirilməyib) | — | — |
+| POST | `/api/mobile/v1/media/discard` | `MMC.discard` | permitAll (`SC`) | yox | gövdə `{publicUrl, draftId?}` — web ilə eyni |
+| POST | `/api/mobile/v1/media/draft` | `MMC.createDraft` | permitAll (`SC`) | yox | IP limiti, web `/api/media/draft` ilə eyni (2026-11-02-dən; əvvəl yox idi) |
 
 Media-nı **saxlayan** (domenin istehlakçısı olan) endpoint-lər: `POST/PUT /api/cars` (`imageUrls`, `videoUrl`,
 `imageDimensions`), `POST /api/dealers/me/business-application` (`logoUrl`, `coverPhotoUrls`, `documents`),
@@ -84,10 +84,11 @@ Media-nı **saxlayan** (domenin istehlakçısı olan) endpoint-lər: `POST/PUT /
 | Ekran / sinif | Fayl |
 |---|---|
 | Elan forması media bölməsi | `features/listings/presentation/widgets/listing_media_section.dart` |
-| Koordinator | `presentation/listing_media_coordinator.dart` (qonaqda 550 ms "simulyasiya" yükləmə, real yükləmə yox) |
+| Koordinator | `presentation/listing_media_coordinator.dart` (qonaq və daxil olmuş eyni: seçimdə real yükləmə; video əvvəl `trimCandidate` olur) |
+| Video kəsmə | `presentation/widgets/listing_video_trim_screen.dart` (zaman xətti, başlanğıc/son tutacaqları, təkrarlanan önizləmə; tam aralıq seçilibsə orijinal kəsilmədən gedir — web kimi) |
 | Yükləmə vəziyyəti | `presentation/listing_media_controller.dart` (`queued/uploading/uploaded/failed/cancelled`) |
-| HTTP | `ALMU` (presign `uploadKey = sha256(localId)` → PUT → confirm; xətada `discard`) |
-| Seçici | `data/image_picker_listing_media_picker.dart` (kamera videosu 90 s; qalereya videosuna müddət yoxlaması yoxdur) |
+| HTTP | `ALMU` (qonaqda bir dəfə `draft`, hamısına ötürülür; şəkil `/photos`, video presign `uploadKey = sha256(localId)` → PUT → confirm + trim; xətada `discard`) |
+| Seçici | `data/image_picker_listing_media_picker.dart` (kamera 600 s-ə qədər; hər videonun müddəti `video_player` ilə oxunur) |
 | Lokal saxlama | `data/private_listing_media_file_store.dart` (sahib/elan qovluğu) |
 | Göndərmə | `listing_form_screen.dart:395-404`: qonaq → `InlineOtpSheet` → `uploadPending()` → `readyForSubmit` |
 | Logo/örtük | `features/business/data/business_application_repository_impl.dart:81-125`, `features/salon/data/salon_repository_impl.dart:46-…` |
@@ -243,17 +244,21 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
    idxal olunan elan şəkli standarta salınmırdı (10 MB orijinal, EXIF/GPS, keyfiyyət yoxlaması yox — INV-007).
 Mənbə URL heç vaxt saxlanmır.
 
-### 3.8 Mobil yükləmə (bu budaq)
+### 3.8 Mobil yükləmə
 
 1. Seçim → `ListingMediaAsset` (MIME + ölçü yoxlaması: 10 MB / 200 MB, şəkil üçün MD5 dublikat), şəxsi qovluğa kopya.
-2. Daxil olmuş: dərhal `upload()`; qonaq: 550 ms simulyasiya, status `queued` (heç nə göndərilmir).
-3. Göndərmədə qonaq OTP keçir → `uploadPending()` → hər element `ALMU.upload`:
-   **şəkil:** bir `POST /api/mobile/v1/media/photos` (gövdə = fayl axını, `Content-Type`, `Content-Length`, 2 dəq
-   göndərmə limiti) → `{publicUrl,width,height}`; telefonda ölçü kiçiltməsi yoxdur (seçicidə yalnız `imageQuality: 85`
-   qalır ki, iPhone HEIC əvəzinə JPEG versin). **video:** presign (`uploadKey = sha256(localId)`, təkrarda eyni açar) →
-   `PUT` → confirm → `{publicUrl,width,height}`; istənilən xətada `discard` (ən yaxşı cəhd), xəta qalır.
-4. Uğursuz element qırmızı çərçivə + ikon; **səbəb göstərilmir** (🐞 MEDIA-MOB-020). Trim yoxdur: qalereyadan
-   > 90 s video `media.video_trim_required` ilə rədd olunur (web-də kəsmə modalı var).
+   Video: müddət seçimdə oxunur; 5 s-dən qısa və ya 600 s-dən uzun → `badDuration` (göndərilmir); say limiti.
+2. Video həmişə əvvəl kəsmə ekranına düşür (web `VideoTrimModal` kimi): seçilən aralıq ≤ 90 s; tam aralıq seçilibsə
+   (və ≤ 90 s) orijinal kəsilmədən gedir, əks halda `trimStartSeconds/trimEndSeconds` confirm-ə ötürülür, kəsməni server edir.
+3. Qonaq və daxil olmuş eyni: seçimdən dərhal sonra `ALMU.upload` (2026-11-02-dən; əvvəl qonaqda 550 ms simulyasiya,
+   yükləmə OTP-dən sonra idi). Qonaqda `ALMU` bir dəfə `POST /api/mobile/v1/media/draft` edir və `draftId`-ni hər sorğuya qoyur.
+   **şəkil:** bir `POST /api/mobile/v1/media/photos` (qonaqda `?draftId=`; gövdə = fayl axını, `Content-Type`,
+   `Content-Length`, 2 dəq göndərmə limiti) → `{publicUrl,width,height}`; telefonda ölçü kiçiltməsi yoxdur (seçicidə yalnız
+   `imageQuality: 85` qalır ki, iPhone HEIC əvəzinə JPEG versin). **video:** presign (`uploadKey = sha256(localId)`, təkrarda
+   eyni açar) → `PUT` → confirm (+ trim) → `{publicUrl,width,height}`; istənilən xətada `discard` (ən yaxşı cəhd), xəta qalır.
+4. Göndərmədə qonaq OTP keçir → `uploadPending()` (yalnız uğursuz/gözləyən elementlər) → `readyForSubmit`; qonaq
+   draft-ı dərcdə istifadəçiyə keçir (§3.3).
+5. Uğursuz element qırmızı çərçivə + ikon; **səbəb göstərilmir** (🐞 MEDIA-MOB-020).
 
 ## 4. Məlumat və vəziyyət modeli
 
@@ -346,8 +351,8 @@ logo/örtükdə `FailureMapper`.
 
 | Funksiya | Web | Mobil | Fərq / səbəb |
 |---|---|---|---|
-| Qonaq yükləməsi | real, `draft-{uuid}` | göndərmədə OTP-dən sonra real (öncə simulyasiya) | mobil paritet `feature/mobile-media-parity`-dədir, birləşdirilməyib |
-| Video kəsmə | modal, 600 s-ə qədər | **yoxdur**; > 90 s qalereya videosu server tərəfindən rədd | eyni budaq |
+| Qonaq yükləməsi | real, `draft-{uuid}` | real, `draft-{uuid}`, seçimdə (2026-11-02-dən) | eyni |
+| Video kəsmə | modal, 600 s-ə qədər | kəsmə ekranı, 600 s-ə qədər (2026-11-02-dən) | eyni qaydalar; web 2 dəfə PUT təkrarı edir |
 | Brauzer/klient yoxlaması | magic bytes, ölçü, keyfiyyət, dublikat | MIME + ölçü + dublikat (MD5); ölçü/keyfiyyət yalnız serverdə | |
 | 40 MP limiti | brauzerdə dərhal (`validateListingImageFile`, ölçü yoxlamasından sonra) | yoxdur | server həmişə yoxlayır |
 | Geniş (16:9) şəkil | qəbul — orijinal serverə gedir | qəbul — orijinal serverə gedir (əvvəl seçici 1024 px-ə kiçildib 1024×576 edirdi → rədd) | — |
@@ -407,7 +412,7 @@ bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 | ~~MEDIA-PARITY-004~~ | düzəldildi 2026-10-31 (fix/mobile-cover-as-cover) | — | — |
 | ~~MEDIA-ADMIN-001~~ | düzəldildi 2026-10-31 (`AdminMediaError`) | — | — |
 | ~~MEDIA-ADMIN-002~~ | düzəldildi 2026-10-31 — köhnə endpoint silindi | — | — |
-| INV-014, 016 | açıq tapıntılar: app-da yükləmə xətasının səbəbi, app qalereya videosunun müddəti/kəsmə; INV-011 (kataloq) təxirə salınıb. INV-006 (sənəd) bağlandı, qalan INV-001…020 düzəldildi | [`UPLOAD-INVENTORY.md` §4](UPLOAD-INVENTORY.md) | oradakı təkliflər |
+| INV-014 | açıq tapıntı: app-da yükləmə xətasının səbəbi; INV-011 (kataloq) təxirə salınıb. INV-016 (app video kəsmə) 2026-11-02 bağlandı, INV-006 (sənəd) bağlandı, qalan INV-001…020 düzəldildi | [`UPLOAD-INVENTORY.md` §4](UPLOAD-INVENTORY.md) | oradakı təkliflər |
 
 **Zəif yerlər (qərar lazımdır):** `MediaDraftRateLimiter` javadoc-u confirm-in də sayıldığını deyir, sayılmır; xəta mesajı
 şəkil slotlarından ~450 px aşağıda (video blokundan sonra) çıxır — 1280-də ekrandan kənarda qala bilər (MEDIA-VIS-010);
@@ -444,4 +449,5 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-10-31 | Mobil örtüyü `IMAGE` kimi yükləyirdi (elan şəkli qaydaları, örtük qaydası keçilirdi), növü fayl adından təxmin edirdi (`.png` deyilsə `image/jpeg`), loqo/örtük rəddinin səbəbini göstərmirdi → örtük `COVER`, növ baytlardan, boş/10 MB+/şəkil olmayan fayl sorğusuz rədd, hər media kodunun öz mətni (az/en/ru), seçici HEIC əvəzinə JPEG verir | fix/mobile-cover-as-cover |
 | 2026-10-31 | Bütün layihədə fayl yükləmə auditi: hər yükləmə yeri (web, app, admin, backend) bir cədvəldə, hamısına aid ümumi standart S1–S11, uyğunluq matrisi, 16 tapıntı (INV-001…016) → yeni [`UPLOAD-INVENTORY.md`](UPLOAD-INVENTORY.md). Kod dəyişməyib | docs/upload-inventory-audit |
 | 2026-10-31 | Yükləmə auditinin düzəlişləri: köhnə multipart endpoint-ləri silindi; `import-url` — ortaq limit, yalnız şəkil növləri, DNS bir dəfə həll olunur (`RemoteImageFetcher`), idxal faylı yüklənmiş faylın confirm yolundan keçir (elan şəkli də standarta düşür); qonaq yalnız IMAGE/VIDEO; link yapışdırmada rədd olunan fayl `import-url`-ə keçmir; ortaq `validateLogoFile` (web, admin, app); admin elan videosu + redaktədə video itməsi düzəldildi; admin xətaları real səbəblə; mobil OpenAPI kontraktı yeniləndi | docs/upload-inventory-audit |
+| 2026-11-02 | App-da video kəsmə yox idi (qalereyadan > 90 s video serverdə rədd olunurdu, müddət seçimdə yoxlanmırdı), qonaq heç nə yükləmirdi (550 ms simulyasiya, real yükləmə OTP-dən sonra) → kəsmə ekranı (web qaydaları: 5–90 s, 600 s-ə qədər kəsmə ilə), müddət seçimdə oxunur; qonaq seçimdə real yükləyir: mobil `draft`, `photos?draftId=`, presign/confirm/discard `draftId` ilə, qonaq yalnız IMAGE/VIDEO (web ilə eyni servis). Kod 2026-10-16-da `feature/mobile-media-parity`-də yazılmışdı, dev-ə birləşdirilməmişdi; indi qonaq şəkli web kimi `/photos`-dan gedir (orada presign idi) | feat/mobile-video-trim |
 | 2026-10-31 | Sənəd (PDF) yükləməsi heç bir formada yox idi, amma presign `DOCUMENT` (3 MB PDF) daxil olmuş hər kəsə açıq idi → presign və confirm `DOCUMENT`-i rədd edir (`UPLOADABLE_KINDS`), köhnə sənədlər oxunur; ölü web/app sənəd yoxlaması silindi (INV-006) | fix/close-document-upload |

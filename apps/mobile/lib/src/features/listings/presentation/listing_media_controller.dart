@@ -12,6 +12,7 @@ enum ListingMediaAddFailure {
   tooLarge,
   tooManyImages,
   tooManyVideos,
+  badDuration,
 }
 
 final class ListingMediaItem {
@@ -120,6 +121,7 @@ final class ListingMediaController extends ChangeNotifier {
   ListingMediaAddFailure? add(ListingMediaAsset asset) {
     if (!asset.hasAllowedType) return ListingMediaAddFailure.unsupportedType;
     if (!asset.hasAllowedSize) return ListingMediaAddFailure.tooLarge;
+    if (!asset.hasAllowedDuration) return ListingMediaAddFailure.badDuration;
     if (_items.any((item) => _isDuplicate(item.asset, asset))) {
       return ListingMediaAddFailure.duplicate;
     }

@@ -33,11 +33,6 @@ class ListingMediaSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // While true (no session yet), upload requires auth the backend
-    // doesn't have — the per-item/"upload all" actions are hidden and the
-    // review section proceeds once enough photos are staged locally,
-    // instead of requiring ListingMediaCoordinator.readyForSubmit.
-    final isAnonymous = coordinator.isAnonymous;
     final uploads = coordinator.uploads;
     // Angle slots are photos only — video is a fully separate slot below,
     // exactly like web's `photoSlots`/`videoSlot` split.
@@ -109,7 +104,6 @@ class ListingMediaSection extends StatelessWidget {
                 onReorder: coordinator.reorder,
                 child: _MediaTile(
                   item: images[index],
-                  isAnonymous: isAnonymous,
                   isPrimary: index == 0,
                   onUpload: () =>
                       coordinator.upload(images[index].asset.localId),
@@ -227,7 +221,6 @@ class ListingMediaSection extends StatelessWidget {
                 if (item.asset.type == ListingMediaType.video)
                   _MediaTile(
                     item: item,
-                    isAnonymous: isAnonymous,
                     isPrimary: false,
                     onUpload: () => coordinator.upload(item.asset.localId),
                     onCancel: () => coordinator.cancel(item.asset.localId),
@@ -243,11 +236,19 @@ class ListingMediaSection extends StatelessWidget {
           text: context.l10n.listingMediaSummary,
         ),
         const SizedBox(height: AppSpacing.md),
-        if (!isAnonymous)
-          FilledButton.tonal(
-            onPressed: uploads.items.isEmpty ? null : coordinator.uploadPending,
-            child: Text(context.l10n.listingMediaUploadAll),
-          ),
+        // Everyday picks already upload themselves the instant they land in
+        // the grid (see ListingMediaCoordinator) — this only ever matters
+        // for retrying a restored-but-unfinished or failed item, which can
+        // happen to a guest and a signed-in author alike now that both go
+        // through the same real upload.
+        FilledButton.tonal(
+          onPressed: uploads.items.every(
+                (item) => item.status == ListingMediaUploadStatus.uploaded,
+              )
+              ? null
+              : coordinator.uploadPending,
+          child: Text(context.l10n.listingMediaUploadAll),
+        ),
       ],
     );
   }
@@ -265,6 +266,7 @@ class ListingMediaSection extends StatelessWidget {
     ListingMediaAddFailure.tooLarge => context.l10n.listingMediaSizeError,
     ListingMediaAddFailure.tooManyImages => context.l10n.listingMediaImageLimit,
     ListingMediaAddFailure.tooManyVideos => context.l10n.listingMediaVideoLimit,
+    ListingMediaAddFailure.badDuration => context.l10n.listingMediaDurationError,
   };
 }
 
@@ -275,7 +277,6 @@ class ListingMediaSection extends StatelessWidget {
 class _MediaTile extends StatelessWidget {
   const _MediaTile({
     required this.item,
-    required this.isAnonymous,
     required this.isPrimary,
     required this.onUpload,
     required this.onCancel,
@@ -285,7 +286,6 @@ class _MediaTile extends StatelessWidget {
   static const _size = 96.0;
 
   final ListingMediaItem item;
-  final bool isAnonymous;
 
   /// The first photo — web treats position 0 as the listing's cover photo,
   /// so it's the only tile that gets the "Əsas şəkil" label.
@@ -350,8 +350,7 @@ class _MediaTile extends StatelessWidget {
               tooltip: context.l10n.listingMediaRemove,
             ),
           ),
-          if (!isAnonymous &&
-              item.status != ListingMediaUploadStatus.uploaded) ...[
+          if (item.status != ListingMediaUploadStatus.uploaded) ...[
             if (item.status == ListingMediaUploadStatus.uploading)
               Positioned(
                 bottom: 4,

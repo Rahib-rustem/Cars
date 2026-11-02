@@ -388,14 +388,25 @@ class MediaHttpIntegrationTest {
     }
 
     @Test
-    void photos_mobile_bearerOnly_anonymous401() throws Exception {
+    void photos_mobile_signedIn_orGuestWithADraft_bothStoredInTheStandard() throws Exception {
+        // before 2026-11-02 the app path was Bearer-only: a guest could not upload from the app at all
         User user = newUser(Role.BUYER);
         JsonNode answer = body(mockMvc.perform(post("/api/mobile/v1/media/photos").contentType("image/jpeg")
                         .content(photo(1920, 1080)).header("Authorization", bearer(user)))
                 .andExpect(status().isOk()).andReturn());
         assertEquals(576, answer.get("height").asInt());
-        mockMvc.perform(post("/api/mobile/v1/media/photos").contentType("image/jpeg").content(photo(900, 700)))
-                .andExpect(status().isUnauthorized());
+
+        String ip = newIp();
+        mockMvc.perform(post("/api/mobile/v1/media/photos").contentType("image/jpeg").content(photo(900, 700)).with(ip(ip)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.draft_required"));
+        String draftId = body(mockMvc.perform(post("/api/mobile/v1/media/draft").with(ip(ip)))
+                .andExpect(status().isOk()).andReturn()).get("draftId").asText();
+        JsonNode guest = body(mockMvc.perform(post("/api/mobile/v1/media/photos").param("draftId", draftId)
+                        .contentType("image/jpeg").content(photo(1920, 1080)).with(ip(ip)))
+                .andExpect(status().isOk()).andReturn());
+        assertTrue(guest.get("publicUrl").asText().startsWith(PUBLIC_PREFIX + "draft-" + draftId + "/photos/"));
+        assertEquals(576, guest.get("height").asInt(), "a guest's photo gets the same stored standard");
     }
 
     // ─── /api/media/draft ───────────────────────────────────────────────────
@@ -697,6 +708,24 @@ class MediaHttpIntegrationTest {
         cleanupJob.run();
         for (String url : urls) assertTrue(Files.exists(stored(url)), "attached draft photo survives: " + url);
         assertFalse(Files.exists(stored(abandoned)), "an abandoned guest draft upload is swept");
+    }
+
+    @Test
+    void appGuestPhotos_uploadedBeforeSignIn_areHandedOverAtPublish() throws Exception {
+        String ip = newIp();
+        String draftId = body(mockMvc.perform(post("/api/mobile/v1/media/draft").with(ip(ip)))
+                .andExpect(status().isOk()).andReturn()).get("draftId").asText();
+        List<String> urls = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            urls.add(body(mockMvc.perform(post("/api/mobile/v1/media/photos").param("draftId", draftId)
+                            .contentType("image/jpeg").content(photo(900, 700)).with(ip(ip)))
+                    .andExpect(status().isOk()).andReturn()).get("publicUrl").asText());
+        }
+
+        User seller = newUser(Role.BUYER); // signed in via the app's publish-time OTP
+        CarResponse car = carService.createCar(listing(urls), seller.getId());
+        assertEquals(urls, jdbcTemplate.queryForList(
+                "SELECT url FROM car_media WHERE car_id = ? ORDER BY display_order", String.class, car.getId()));
     }
 
     // ─── /api/media/discard (web) and the orphan sweep ─────────────────────
@@ -1041,22 +1070,44 @@ class MediaHttpIntegrationTest {
     }
 
     @Test
-    void mobile_bearerOnly_noCsrf_noDraftPath_discardScoped() throws Exception {
-        mockMvc.perform(json(post("/api/mobile/v1/media/presign"), presignBody("image/jpeg", "IMAGE", 10)))
-                .andExpect(status().isUnauthorized());
+    void mobile_bearerOrDraft_noCsrf_guestKindsOnly_discardScoped() throws Exception {
+        String ip = newIp();
+        mockMvc.perform(json(post("/api/mobile/v1/media/presign"), presignBody("image/jpeg", "IMAGE", 10)).with(ip(ip)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.draft_required"));
         User user = newUser(Role.BUYER);
         mockMvc.perform(json(post("/api/mobile/v1/media/presign"), presignBody("image/jpeg", "IMAGE", 10)).cookie(session(user)))
-                .andExpect(status().isUnauthorized()); // cookie is not accepted on /api/mobile/**
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.draft_required")); // a cookie is not a sign-in on /api/mobile/**
         JsonNode res = body(mockMvc.perform(json(post("/api/mobile/v1/media/presign"), presignBody("image/jpeg", "IMAGE", 10))
                         .header("Authorization", bearer(user)))
                 .andExpect(status().isOk()).andReturn());
         assertTrue(res.get("publicUrl").asText().contains("/" + user.getId() + "/photos/"));
-        mockMvc.perform(json(post("/api/mobile/v1/media/draft"), Map.of()).header("Authorization", bearer(user)))
-                .andExpect(status().isNotFound()); // no guest/draft path in the app on this branch
+
+        // guest: draft from the app path, no CSRF; only listing photos and video, same as web
+        String draftId = body(mockMvc.perform(post("/api/mobile/v1/media/draft").with(ip(ip)))
+                .andExpect(status().isOk()).andReturn()).get("draftId").asText();
+        for (String kind : List.of("LOGO", "COVER", "DOCUMENT")) {
+            String type = "DOCUMENT".equals(kind) ? "application/pdf" : "image/jpeg";
+            mockMvc.perform(json(post("/api/mobile/v1/media/presign"), withDraft(presignBody(type, kind, 1000), draftId)).with(ip(ip)))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.code").value("media.unsupported_type"));
+        }
+        JsonNode guestVideo = body(mockMvc.perform(json(post("/api/mobile/v1/media/presign"),
+                        withDraft(presignBody("video/mp4", "VIDEO", 1000), draftId)).with(ip(ip)))
+                .andExpect(status().isOk()).andReturn());
+        assertTrue(guestVideo.get("publicUrl").asText().contains("/draft-" + draftId + "/videos/"));
+
         User other = newUser(Role.BUYER);
         mockMvc.perform(json(post("/api/mobile/v1/media/discard"), Map.of("publicUrl", res.get("publicUrl").asText()))
                         .header("Authorization", bearer(other)))
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("media.not_authorized"));
+        String otherDraft = body(mockMvc.perform(post("/api/mobile/v1/media/draft").with(ip(newIp())))
+                .andExpect(status().isOk()).andReturn()).get("draftId").asText();
+        mockMvc.perform(json(post("/api/mobile/v1/media/discard"),
+                        Map.of("publicUrl", res.get("publicUrl").asText(), "draftId", otherDraft)).with(ip(ip)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("media.path_invalid")); // a guest's draft never reaches a user's upload
         mockMvc.perform(json(post("/api/mobile/v1/media/discard"), Map.of("publicUrl", res.get("publicUrl").asText()))
                         .header("Authorization", bearer(user)))
                 .andExpect(status().isNoContent());

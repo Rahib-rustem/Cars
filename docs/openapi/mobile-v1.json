@@ -17,7 +17,7 @@
     "description" : "Native OTP and Bearer-token session lifecycle"
   }, {
     "name" : "Mobile media",
-    "description" : "Authenticated presign, direct PUT, and confirmation contract"
+    "description" : "Presign, direct PUT, and confirmation contract — draftId-scoped before login, userId-scoped after"
   }, {
     "name" : "Mobile dealer",
     "description" : "Business (Avtosalon) application and public profile"
@@ -314,6 +314,14 @@
       "post" : {
         "tags" : [ "Mobile media" ],
         "operationId" : "uploadPhoto",
+        "parameters" : [ {
+          "name" : "draftId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
         "responses" : {
           "200" : {
             "description" : "OK",
@@ -321,6 +329,27 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/PresignResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/media/draft" : {
+      "post" : {
+        "tags" : [ "Mobile media" ],
+        "operationId" : "createDraft",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MediaDraftResponse"
                 }
               }
             }
@@ -3182,6 +3211,14 @@
           "width" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "MediaDraftResponse" : {
+        "type" : "object",
+        "properties" : {
+          "draftId" : {
+            "type" : "string"
           }
         }
       },
