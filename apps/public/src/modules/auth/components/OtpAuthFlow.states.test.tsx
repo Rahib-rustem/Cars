@@ -25,9 +25,9 @@ type Dict = typeof az;
 const AZ = az; // error.* codes are merged into each locale dictionary
 
 function wrapperFor(dictionary: Dict, locale: 'az' | 'en' | 'ru' = 'az') {
-  return ({ children }: { children: ReactNode }) => (
-    <I18nProvider initialDictionary={dictionary} initialLocale={locale}>{children}</I18nProvider>
-  );
+  return function Wrapper({ children }: { children: ReactNode }) {
+    return <I18nProvider initialDictionary={dictionary} initialLocale={locale}>{children}</I18nProvider>;
+  };
 }
 
 function apiError(status: number, code?: string) {
