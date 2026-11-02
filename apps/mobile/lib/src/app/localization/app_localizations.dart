@@ -3538,6 +3538,84 @@ abstract class AppLocalizations {
   /// **'Dayandır'**
   String get listingMediaCancel;
 
+  /// No description provided for @listingMediaDurationError.
+  ///
+  /// In az, this message translates to:
+  /// **'Video 5-600 saniyə aralığında olmalıdır.'**
+  String get listingMediaDurationError;
+
+  /// No description provided for @listingMediaTrimTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Videonu kəsin'**
+  String get listingMediaTrimTitle;
+
+  /// No description provided for @listingMediaTrimDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanda istifadə olunacaq hissəni seçin (maksimum {max} san.). Heç nə dəyişməsəniz, tam video yüklənəcək.'**
+  String listingMediaTrimDescription(String max);
+
+  /// No description provided for @listingMediaTrimSelected.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilib: {seconds}s / {max}s maks.'**
+  String listingMediaTrimSelected(String seconds, String max);
+
+  /// No description provided for @listingMediaTrimStart.
+  ///
+  /// In az, this message translates to:
+  /// **'Başlanğıc'**
+  String get listingMediaTrimStart;
+
+  /// No description provided for @listingMediaTrimEnd.
+  ///
+  /// In az, this message translates to:
+  /// **'Son'**
+  String get listingMediaTrimEnd;
+
+  /// No description provided for @listingMediaTrimPlay.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmiş hissəni oynat'**
+  String get listingMediaTrimPlay;
+
+  /// No description provided for @listingMediaTrimPause.
+  ///
+  /// In az, this message translates to:
+  /// **'Dayandır'**
+  String get listingMediaTrimPause;
+
+  /// No description provided for @listingMediaTrimConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiqlə və yüklə'**
+  String get listingMediaTrimConfirm;
+
+  /// No description provided for @listingMediaTrimCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get listingMediaTrimCancel;
+
+  /// No description provided for @listingMediaTrimProcessing.
+  ///
+  /// In az, this message translates to:
+  /// **'Kəsilir...'**
+  String get listingMediaTrimProcessing;
+
+  /// No description provided for @listingMediaTrimProcessingHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Video kəsilir və yüklənir — bu bir neçə saniyə çəkə bilər, səhifəni tərk etməyin.'**
+  String get listingMediaTrimProcessingHint;
+
+  /// No description provided for @listingMediaTrimFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Video kəsilərkən xəta baş verdi. Yenidən cəhd edin.'**
+  String get listingMediaTrimFailed;
+
   /// No description provided for @listingReviewTitle.
   ///
   /// In az, this message translates to:

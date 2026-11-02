@@ -7,6 +7,11 @@ void main() {
   // TODO add properties to the entity
 
   group(DiscardUploadRequest, () {
+    // String draftId
+    test('to test the property `draftId`', () async {
+      // TODO
+    });
+
     // String publicUrl
     test('to test the property `publicUrl`', () async {
       // TODO

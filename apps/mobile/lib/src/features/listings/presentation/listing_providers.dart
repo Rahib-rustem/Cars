@@ -93,6 +93,7 @@ final listingUploadDioProvider = Provider<Dio>((ref) {
 
 final listingMediaCoordinatorProvider = ChangeNotifierProvider.autoDispose
     .family<ListingMediaCoordinator, ListingFormScope>((ref, scope) {
+      final isAnonymous = scope.ownerId == anonymousListingOwnerId;
       final coordinator = ListingMediaCoordinator(
         ownerId: scope.ownerId,
         // ref.read, not watch: the coordinator only needs the controller
@@ -106,11 +107,12 @@ final listingMediaCoordinatorProvider = ChangeNotifierProvider.autoDispose
             MobileMediaApi(ref.watch(dioProvider)),
             ref.watch(listingUploadDioProvider),
             ref.watch(dioProvider),
+            isAnonymous: isAnonymous,
           ),
         ),
         picker: ImagePickerListingMediaPicker(ImagePicker()),
         files: PrivateListingMediaFileStore(),
-        isAnonymous: scope.ownerId == anonymousListingOwnerId,
+        isAnonymous: isAnonymous,
         listingId: scope.listingId,
       );
       coordinator.initialize();

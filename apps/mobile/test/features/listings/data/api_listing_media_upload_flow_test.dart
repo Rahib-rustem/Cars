@@ -43,7 +43,12 @@ void main() {
       ..httpClientAdapter = backend;
     final upload = Dio()..httpClientAdapter = backend;
     return (
-      uploader: ApiListingMediaUploader(MobileMediaApi(api), upload, api),
+      uploader: ApiListingMediaUploader(
+        MobileMediaApi(api),
+        upload,
+        api,
+        isAnonymous: false,
+      ),
       backend: backend,
     );
   }
@@ -111,45 +116,50 @@ void main() {
     final s = stack();
     final cancellation = ListingUploadCancellation()..cancel();
     await expectLater(
-      s.uploader.upload(asset(), onProgress: (_) {}, cancellation: cancellation),
+      s.uploader.upload(
+        asset(),
+        onProgress: (_) {},
+        cancellation: cancellation,
+      ),
       throwsA(
-        isA<DioException>().having((e) => e.type, 'type', DioExceptionType.cancel),
+        isA<DioException>().having(
+          (e) => e.type,
+          'type',
+          DioExceptionType.cancel,
+        ),
       ),
     );
   });
 
-  test(
-    'video: presign body, PUT bytes + headers, confirm body',
-    () async {
-      final s = stack();
-      final progress = <double>[];
-      await s.uploader.upload(
-        asset(type: ListingMediaType.video),
-        onProgress: progress.add,
-        cancellation: ListingUploadCancellation(),
-      );
+  test('video: presign body, PUT bytes + headers, confirm body', () async {
+    final s = stack();
+    final progress = <double>[];
+    await s.uploader.upload(
+      asset(type: ListingMediaType.video),
+      onProgress: progress.add,
+      cancellation: ListingUploadCancellation(),
+    );
 
-      expect(s.backend.calls, [
-        'POST /api/mobile/v1/media/presign',
-        'PUT https://s3.test/uploads/7/photos/key.jpg',
-        'POST /api/mobile/v1/media/confirm',
-      ]);
-      expect(s.backend.bodies['presign'], {
-        'filename': 'car.mp4',
-        'contentType': 'video/mp4',
-        'mediaType': 'VIDEO',
-        'fileSize': 2048,
-        'uploadKey': listingUploadKey('owner:7:car.jpg:2048'),
-      });
-      expect(s.backend.putHeaders[Headers.contentTypeHeader], 'video/mp4');
-      expect(s.backend.putHeaders[Headers.contentLengthHeader], '2048');
-      expect(s.backend.putBytes, 2048);
-      expect(progress, isNotEmpty);
-    },
-  );
+    expect(s.backend.calls, [
+      'POST /api/mobile/v1/media/presign',
+      'PUT https://s3.test/uploads/7/photos/key.jpg',
+      'POST /api/mobile/v1/media/confirm',
+    ]);
+    expect(s.backend.bodies['presign'], {
+      'filename': 'car.mp4',
+      'contentType': 'video/mp4',
+      'mediaType': 'VIDEO',
+      'fileSize': 2048,
+      'uploadKey': listingUploadKey('owner:7:car.jpg:2048'),
+    });
+    expect(s.backend.putHeaders[Headers.contentTypeHeader], 'video/mp4');
+    expect(s.backend.putHeaders[Headers.contentLengthHeader], '2048');
+    expect(s.backend.putBytes, 2048);
+    expect(progress, isNotEmpty);
+  });
 
   test(
-    'video: mediaType VIDEO, no trim fields are ever sent (no trim UI on this branch)',
+    'video: mediaType VIDEO, and with no trim range picked no trim fields are sent',
     () async {
       final s = stack();
       await s.uploader.upload(
@@ -165,18 +175,33 @@ void main() {
     },
   );
 
-  test('isStored: 404 or 403 → gone; 200 → stored; a network error says nothing → stored', () async {
-    final s = stack();
-    s.backend.headStatus = 404;
-    expect(await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'), isFalse);
-    s.backend.headStatus = 403;
-    expect(await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'), isFalse);
-    s.backend.headStatus = 200;
-    expect(await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'), isTrue);
-    s.backend.headThrows = true;
-    expect(await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'), isTrue);
-    expect(s.backend.calls.where((c) => c.startsWith('HEAD ')), hasLength(3));
-  });
+  test(
+    'isStored: 404 or 403 → gone; 200 → stored; a network error says nothing → stored',
+    () async {
+      final s = stack();
+      s.backend.headStatus = 404;
+      expect(
+        await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'),
+        isFalse,
+      );
+      s.backend.headStatus = 403;
+      expect(
+        await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'),
+        isFalse,
+      );
+      s.backend.headStatus = 200;
+      expect(
+        await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'),
+        isTrue,
+      );
+      s.backend.headThrows = true;
+      expect(
+        await s.uploader.isStored('https://cdn.test/uploads/7/photos/a.jpg'),
+        isTrue,
+      );
+      expect(s.backend.calls.where((c) => c.startsWith('HEAD ')), hasLength(3));
+    },
+  );
 
   test('a retry of the same picked file presigns the same uploadKey', () async {
     final s = stack();

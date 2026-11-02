@@ -38,6 +38,9 @@ final class PrivateListingMediaFileStore implements ListingMediaFileStore {
       sizeBytes: await target.length(),
       type: asset.type,
       contentHash: asset.contentHash,
+      durationSeconds: asset.durationSeconds,
+      trimStartSeconds: asset.trimStartSeconds,
+      trimEndSeconds: asset.trimEndSeconds,
     );
   }
 

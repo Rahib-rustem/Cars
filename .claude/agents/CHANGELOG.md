@@ -12,6 +12,20 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-02 — media + listing: app video trim and app guest upload — Done (branch feat/mobile-video-trim)
+- Code written 2026-10-16 on `feature/mobile-media-parity` (fd45daff) was never merged into dev, so the 2026-10-31 audit
+  (on dev) logged INV-016 "app has no trim". Moved onto current dev; INV-016 closed.
+- App: a picked video always opens `ListingVideoTrimScreen` first (web rules: 5–90 s, up to 600 s with a cut, duration read
+  at pick); trim range goes to confirm. A guest uploads for real at pick, scoped to `draft-{uuid}` (was a 550 ms fake,
+  real upload only after OTP).
+- Backend: `/api/mobile/v1/media/{draft,presign,confirm,photos,discard}` are now reachable without Bearer, mirroring
+  `/api/media/*` exactly: guest needs a draftId (photos/discard: a UUID), guest kinds IMAGE/VIDEO only (service rule,
+  unchanged), same IP limits. Differs from fd45daff: a guest photo goes to `/photos?draftId=` (server-only processing,
+  photo standard unchanged), not presign; guest discard works.
+- Mobile OpenAPI contract + Dart client regenerated (`MediaDraftResponse`, `createDraft`, `discard.draftId`).
+- Affects: media-agent, listing-agent (guest draft handover at publish — same `CarService.attachMedia`, now tested from the
+  app path), auth-agent (new anonymous mobile endpoints).
+
 ## 2026-10-31 — media: business document (PDF) upload closed — Done (branch fix/close-document-upload)
 - Owner decision on INV-006: presign and signed-in confirm refuse `DOCUMENT` with `media.unsupported_type`
   (`MediaService.UPLOADABLE_KINDS` = IMAGE/VIDEO/LOGO/COVER). No form had sent a document since 2026-08-30, yet any

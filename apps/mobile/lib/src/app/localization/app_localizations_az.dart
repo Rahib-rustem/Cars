@@ -1853,6 +1853,52 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingMediaCancel => 'Dayandır';
 
   @override
+  String get listingMediaDurationError =>
+      'Video 5-600 saniyə aralığında olmalıdır.';
+
+  @override
+  String get listingMediaTrimTitle => 'Videonu kəsin';
+
+  @override
+  String listingMediaTrimDescription(String max) {
+    return 'Elanda istifadə olunacaq hissəni seçin (maksimum $max san.). Heç nə dəyişməsəniz, tam video yüklənəcək.';
+  }
+
+  @override
+  String listingMediaTrimSelected(String seconds, String max) {
+    return 'Seçilib: ${seconds}s / ${max}s maks.';
+  }
+
+  @override
+  String get listingMediaTrimStart => 'Başlanğıc';
+
+  @override
+  String get listingMediaTrimEnd => 'Son';
+
+  @override
+  String get listingMediaTrimPlay => 'Seçilmiş hissəni oynat';
+
+  @override
+  String get listingMediaTrimPause => 'Dayandır';
+
+  @override
+  String get listingMediaTrimConfirm => 'Təsdiqlə və yüklə';
+
+  @override
+  String get listingMediaTrimCancel => 'Ləğv et';
+
+  @override
+  String get listingMediaTrimProcessing => 'Kəsilir...';
+
+  @override
+  String get listingMediaTrimProcessingHint =>
+      'Video kəsilir və yüklənir — bu bir neçə saniyə çəkə bilər, səhifəni tərk etməyin.';
+
+  @override
+  String get listingMediaTrimFailed =>
+      'Video kəsilərkən xəta baş verdi. Yenidən cəhd edin.';
+
+  @override
   String get listingReviewTitle => 'Elanı yoxlayın';
 
   @override

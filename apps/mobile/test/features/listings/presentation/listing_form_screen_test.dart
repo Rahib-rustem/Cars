@@ -295,10 +295,19 @@ void main() {
       // native gallery picker UI the same way tapping the gallery
       // button would (it calls the exact same coordinator method).
       await _tap(tester, find.text('Qalereyadan seç'));
+      // A guest's photos upload for real the instant they're picked, same
+      // as a signed-in author's (see ListingMediaCoordinator) — the
+      // "upload all" action is only ever a retry for something still
+      // pending, so once every picked photo has already landed as
+      // uploaded it renders disabled rather than hidden outright.
       expect(
-        find.text('Hamısını yüklə'),
-        findsNothing,
-        reason: 'upload is deferred to submit while anonymous',
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, 'Hamısını yüklə'),
+            )
+            .onPressed,
+        isNull,
+        reason: 'every picked photo already finished uploading for real',
       );
 
       // ── Commercial section (price/location), revealed once media is

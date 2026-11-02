@@ -7,7 +7,7 @@
 > | Bu faylda yazılan | Kodda olan |
 > |---|---|
 > | Video TUS / multipart ilə, Lambda + MediaConvert → HLS, thumbnail | Video da presign → bir PUT → confirm; serverdə ffmpeg ilə H.264 ≤ 720p sıxma və istəyə bağlı kəsmə (`VideoCompressor`); HLS, Lambda, thumbnail **yoxdur** |
-> | `POST /api/cars/{carId}/media/presign|confirm`, `mediaId`, `video/initiate|part|complete`, `PATCH …/order`, `…/primary`, `GET /api/media/{id}/status`, webhook | `POST /api/media/draft|presign|confirm|import-url`, `PUT /api/media/local/**` (dev), mobil `/api/mobile/v1/media/presign|confirm|discard`; sıra və əsas şəkil elan yaradılarkən `imageUrls` sırası ilə; köhnə yalnız `POST/DELETE /api/cars/{carId}/media` |
+> | `POST /api/cars/{carId}/media/presign|confirm`, `mediaId`, `video/initiate|part|complete`, `PATCH …/order`, `…/primary`, `GET /api/media/{id}/status`, webhook | `POST /api/media/draft|presign|confirm|import-url`, `PUT /api/media/local/**` (dev), mobil `/api/mobile/v1/media/draft|photos|presign|confirm|discard` (2026-11-02-dən qonaq da, `draftId` ilə); sıra və əsas şəkil elan yaradılarkən `imageUrls` sırası ilə; köhnə yalnız `POST/DELETE /api/cars/{carId}/media` |
 > | Açar `cars/{carId}/photos|thumbs|videos|hls/…`, `dealers/{id}/logo`, `users/{id}/avatar` | `uploads/{userId}/{photos|videos|documents}/…`, qonaq `uploads/draft-{uuid}/…`; köhnə `cars/{carId}/{uuid}` |
 > | Confirm DB sətri yaradır | confirm heç bir sətir yazmır; `car_media` yalnız elan yaradılarkən (`CarService.attachMedia`) |
 > | Hər şey CloudFront-dan, S3 bağlıdır, silmədə invalidation | `app.media.cdn-base-url` istəyə bağlıdır, yoxdursa birbaşa S3 URL; CloudFront invalidation kodu yoxdur; bucket siyasəti koddan görünmür (yoxlanmayıb) |

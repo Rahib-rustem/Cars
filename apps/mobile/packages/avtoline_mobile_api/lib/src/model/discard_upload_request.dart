@@ -17,7 +17,10 @@ part 'discard_upload_request.g.dart';
 )
 class DiscardUploadRequest {
   /// Returns a new [DiscardUploadRequest] instance.
-  DiscardUploadRequest({required this.publicUrl});
+  DiscardUploadRequest({this.draftId, required this.publicUrl});
+
+  @JsonKey(name: r'draftId', required: false, includeIfNull: false)
+  final String? draftId;
 
   @JsonKey(name: r'publicUrl', required: true, includeIfNull: false)
   final String publicUrl;
@@ -25,10 +28,12 @@ class DiscardUploadRequest {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is DiscardUploadRequest && other.publicUrl == publicUrl;
+      other is DiscardUploadRequest &&
+          other.draftId == draftId &&
+          other.publicUrl == publicUrl;
 
   @override
-  int get hashCode => publicUrl.hashCode;
+  int get hashCode => draftId.hashCode + publicUrl.hashCode;
 
   factory DiscardUploadRequest.fromJson(Map<String, dynamic> json) =>
       _$DiscardUploadRequestFromJson(json);

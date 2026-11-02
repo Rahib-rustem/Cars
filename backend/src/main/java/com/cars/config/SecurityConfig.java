@@ -136,6 +136,12 @@ public class SecurityConfig {
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/devices", "/api/mobile/v1/devices/**")
                         .authenticated();
+                // Same as /api/media: a not-yet-signed-in app user uploads scoped to an anonymous
+                // draftId — MediaService enforces the scoping, kinds (IMAGE/VIDEO) and rate limits.
+                auth.requestMatchers("/api/mobile/v1/media/draft", "/api/mobile/v1/media/presign",
+                                "/api/mobile/v1/media/confirm", "/api/mobile/v1/media/photos",
+                                "/api/mobile/v1/media/discard")
+                        .permitAll();
                 auth.requestMatchers("/api/mobile/v1/media/**").authenticated();
                 auth.requestMatchers("/api/mobile/v1/favorites", "/api/mobile/v1/favorites/**")
                         .authenticated();

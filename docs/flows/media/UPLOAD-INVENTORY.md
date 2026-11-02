@@ -53,8 +53,8 @@ Bu qaydalar **hər** yükləmə yerinə aiddir. İstisna yalnız §4-də ID ilə
 |---|---|---|---|---|---|---|---|
 | U1 | Elan yarat / redaktə, media addımı | Web (qonaq + daxil olmuş) | elan şəkli (3–25) | IMAGE | `POST /api/media/photos[?draftId]` (xam gövdə) | `validateListingImageFile` (tip, 10 MB, kənar, 40 MP, keyfiyyət) | `S3M`, `UMU.uploadListingPhoto` |
 | U2 | eyni | Web | elan videosu (≤ 1) | VIDEO | `presign` → PUT → `confirm` (kəsmə ilə) | `validateListingVideoFile` (tip, 200 MB, 5–90 s; 90–600 s → kəsmə modalı) | `S3M`, `VideoTrimModal` |
-| U3 | Elan forması, media bölməsi | App (daxil olmuş) | elan şəkli: qalereya / kamera | IMAGE | `POST /api/mobile/v1/media/photos` | `imageQuality: 85` (HEIC → JPEG); ölçü/kənar serverdə | `ALMU._uploadPhoto`, `image_picker_listing_media_picker.dart` |
-| U4 | eyni | App | elan videosu: qalereya / kamera | VIDEO | mobil `presign` → PUT → `confirm` | kamera 90 s; **qalereya videosunun müddəti seçimdə yoxlanmır, kəsmə yoxdur** (INV-016) | `ALMU`, `listing_media_coordinator.dart` |
+| U3 | Elan forması, media bölməsi | App (qonaq + daxil olmuş, 2026-11-02-dən) | elan şəkli: qalereya / kamera | IMAGE | `POST /api/mobile/v1/media/photos[?draftId]` | `imageQuality: 85` (HEIC → JPEG); ölçü/kənar serverdə | `ALMU._uploadPhoto`, `image_picker_listing_media_picker.dart` |
+| U4 | eyni | App | elan videosu: qalereya / kamera | VIDEO | mobil `presign` → PUT → `confirm` (kəsmə ilə) | tip, 200 MB, müddət seçimdə (`video_player`): 5–600 s, sonra həmişə kəsmə ekranı (≤ 90 s) — web ilə eyni (INV-016, 2026-11-02) | `ALMU`, `listing_media_coordinator.dart`, `listing_video_trim_screen.dart` |
 | U5 | Avtosalon müraciəti (`/avtosalonlar/qosul`) | Web | loqo | LOGO | `presign` → PUT → `confirm` (submit-də, `deferUpload`); link → §U11 | `validateLogoFile` (tip, 10 MB, qısa kənar ≥ 120, 40 MP) seçimdə + dublikat hash | `BAV:338-356, 696` |
 | U6 | eyni | Web | örtük (≤ 5) | COVER | eyni | `validateCoverFile` (tip, 10 MB, ≥ 1010×323, nisbət 2020:646 ± 5 %) + dublikat | `BAV:717` |
 | U7 | Kabinet → salon profili | Web | loqo | LOGO | eyni | `validateLogoFile` + dublikat | `SVV:262-305, 617` |
@@ -85,9 +85,9 @@ Admin yükləmə xətaları real səbəbi saxlayır: `AdminMediaError` (addım, 
 | # | Endpoint | Kim | Növlər | Limit | Standart (S3) | Qeyd |
 |---|---|---|---|---|---|---|
 | B1 | `POST /api/media/photos` | qonaq (draft) / daxil olmuş | IMAGE | istifadəçi / draft IP | ✅ listing | `Content-Length` > 10 MB oxunmadan rədd |
-| B2 | `POST /api/mobile/v1/media/photos` | daxil olmuş | IMAGE | istifadəçi | ✅ listing | |
+| B2 | `POST /api/mobile/v1/media/photos` | qonaq (draft) / daxil olmuş (2026-11-02-dən; əvvəl yalnız daxil olmuş) | IMAGE | istifadəçi / draft IP | ✅ listing | B1 ilə eyni |
 | B3 | `POST /api/media/presign` (+ mobil) | daxil olmuş | IMAGE, VIDEO, LOGO, COVER (DOCUMENT 2026-10-31-dən bağlı — INV-006) | istifadəçi | confirm-də | |
-| B3q | eyni, qonaq (`draftId`) | qonaq | **yalnız IMAGE, VIDEO** (`MS:73, 198`); qonaq confirm-i də | draft IP | confirm-də | |
+| B3q | eyni, qonaq (`draftId`; mobil 2026-11-02-dən, `POST /api/mobile/v1/media/draft`) | qonaq | **yalnız IMAGE, VIDEO** (`MS:73, 198`); qonaq confirm-i də | draft IP | confirm-də | |
 | B4 | `PUT /api/media/local/{key}` | yalnız `app.aws.enabled=false` | açar qovluğuna görə | gövdə kəsilir | — | yalnız PENDING açar |
 | B5 | `POST /api/media/confirm` (+ mobil) | sahib | presign-dəki | limit yoxdur (FLOW §9) | ✅ IMAGE/LOGO/COVER, VIDEO sıxılır | |
 | B6 | `POST /api/media/import-url` | DEALER/BUYER/ADMIN | **yalnız IMAGE, LOGO, COVER** (`MS:70`) | **presign ilə ortaq istifadəçi limiti**, hər cəhd sayılır | ✅ yüklənmiş fayl ilə **eyni confirm yolu** | SSRF: `RIF` — ünvan bir dəfə həll olunur və qoşulma yoxlanmış ünvana gedir; hər yönləndirmə eyni yoxlamadan keçir |
@@ -109,7 +109,7 @@ Faylı **saxlayan** (URL-i bazaya yazan) yerlər — `MediaReferenceChecker` ham
 | Qayda | U1 web şəkil | U2 web video | U3 app şəkil | U4 app video | U5/U7 web loqo | U6/U8 web örtük | U9/U10 app loqo/örtük | A1 admin şəkil | A2 admin video | A3 admin loqo/örtük | U11 link / import-url | A5–A8 kataloq |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | S1 server yoxlaması | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⏸ |
-| S2 müştəri: ucuz → ağır | ✅ | ✅ | — (server) | ❌ INV-016 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⏸ |
+| S2 müştəri: ucuz → ağır | ✅ | ✅ | — (server) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⏸ |
 | S3 bir saxlanma standartı | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⏸ |
 | S4 açar/uzantı serverdən | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 | S5 sahiblik + qeydiyyat | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
@@ -117,7 +117,7 @@ Faylı **saxlayan** (URL-i bazaya yazan) yerlər — `MediaReferenceChecker` ham
 | S7 minimal növ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
 | S8 sahibsiz təmizlənir | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (48 s) | ✅ (48 s) | ✅ (48 s) | ✅ | — |
 | S9 səbəb itmir | ✅ | ✅ | ❌ INV-014 | ❌ INV-014 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| S10 web/app/admin paritet | ✅ | ⚠️ app-da kəsmə yox (INV-016) | ✅ | ⚠️ INV-016 | ✅ | ✅ | ✅ | ✅ (25) | ✅ (kəsmə UI sadədir) | ✅ | ✅ | — |
+| S10 web/app/admin paritet | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ (25) | ✅ (kəsmə UI sadədir) | ✅ | ✅ | — |
 | S11 test | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ ekran testi yox | ✅ | ⚠️ ekran testi yox | ✅ | — |
 
 ---
@@ -144,7 +144,7 @@ Prioritet: **P1** təhlükəsizlik · **P2** standart/paritet · **P3** keyfiyy�
 | INV-013 | P3 | Admin yükləmə xətası səbəbi itirirdi (MEDIA-ADMIN-001) | `AdminMediaError` + `adminMediaErrorMessage` — serverin kodu öz mətni ilə | ✅ | `ADM` (əvvəlki `it.fails` artıq adi test) |
 | INV-014 | P3 | App elan yükləməsi uğursuz olanda səbəb göstərilmir (MEDIA-MOB-020) | dəyişməyib | 🐞 | — |
 | INV-015 | P2 | Admin elan formasında video yox idi | `ALV`: web qaydaları, 90–600 s üçün kəsmə (başlanğıc saniyəsi), serverin xəta səbəbi | ✅ | `AdminListingVideoField.test.tsx` (7 hal) |
-| INV-016 | P3 | App qalereya videosunun müddəti seçimdə yoxlanmır, kəsmə yoxdur | dəyişməyib | 🐞 | — |
+| INV-016 | P3 | App qalereya videosunun müddəti seçimdə yoxlanmır, kəsmə yoxdur; qonaq app-da heç nə yükləmirdi (simulyasiya) | kəsmə ekranı (web qaydaları), müddət seçimdə; qonaq web kimi `draft-{uuid}` ilə real yükləyir. Kod 2026-10-16-da `feature/mobile-media-parity`-də yazılmışdı, dev-ə birləşdirilməmişdi — audit dev üzərində olduğu üçün "yoxdur" göründü | ✅ 2026-11-02 | `MobileMediaControllerTest`, `HTTP#photos_mobile_signedIn_orGuestWithADraft_bothStoredInTheStandard`, `#mobile_bearerOrDraft_noCsrf_guestKindsOnly_discardScoped`, `#appGuestPhotos_uploadedBeforeSignIn_areHandedOverAtPublish`, `api_listing_media_uploader_test.dart`, `listing_media_coordinator_test.dart` |
 | INV-017 | P1 | Link yapışdıranda **istənilən** yükləmə xətası (dublikat, kiçik ölçü) `import-url`-ə keçirdi — rədd olunan fayl ikinci yolla yüklənirdi; yapışdırılan linkdə `validateFile` işləmirdi | `import-url` yalnız brauzer linki yükləyə bilmədikdə; yüklənən fayl `validateFile`-dan keçir | ✅ | `FUT` 2 yeni hal (mutasiya tutuldu) |
 | INV-018 | P1 | **Admin elanı redaktə edəndə sahibin videosu silinirdi**: forma `videoUrl` göndərmirdi, server redaktədə bütün medianı əvəzləyir | forma mövcud videonu hər saxlamada göndərir | ✅ | `AdminListingVideoField.test.tsx` "admin listing save carries the video" |
 | INV-019 | P2 | Admin elan formasında şəkil limiti 20 idi (sayt 25) | `LISTING_MEDIA.maxImages` | ✅ | kod oxunuşu |
@@ -175,6 +175,7 @@ olunur, bir limit (web, app, server eyni) və müştəri yoxlaması ilə, S1–S
 
 | Tarix | Dəyişiklik | Budaq |
 |---|---|---|
+| 2026-11-02 | INV-016 bağlandı: app video kəsmə + qonaq yükləməsi (`feature/mobile-media-parity` dev üzərinə köçürüldü, qonaq şəkli `/photos?draftId` ilə). Açıq: INV-014 (🐞), INV-011 (⏸) | feat/mobile-video-trim |
 | 2026-10-31 | INV-006 bağlandı (owner: "ok"): `DOCUMENT` yükləməsi qapalı, ölü web/app sənəd yoxlaması silindi. Açıq: INV-014, INV-016 (🐞), INV-011 (⏸) | fix/close-document-upload |
 | 2026-10-31 | Düzəlişlər: INV-001…005, 007…010, 012, 013, 015 + düzəliş zamanı tapılan INV-017…020. Açıq: INV-006 (❓), INV-014, INV-016 (🐞), INV-011 (⏸) | docs/upload-inventory-audit |
 | 2026-10-31 | Owner qərarları: INV-011 (kataloq) təxirə salındı; INV-015 (admin video) — edilir; INV-006 (PDF) — gözləyir | docs/upload-inventory-audit |

@@ -78,7 +78,7 @@ void main() {
         print('QA_CLEANED_LISTING_ID=$cleanupListingId');
       }
 
-      final uploader = ApiListingMediaUploader(MobileMediaApi(dio), uploadDio);
+      final uploader = ApiListingMediaUploader(MobileMediaApi(dio), uploadDio, dio, isAnonymous: false);
       final uploaded = <UploadedListingMedia>[];
       final filenames = dataset == 'audi-a4-2020-long'
           ? const [
