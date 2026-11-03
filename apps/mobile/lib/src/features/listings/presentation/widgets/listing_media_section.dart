@@ -7,6 +7,7 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_failure_text.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_section_title.dart';
 
@@ -204,6 +205,19 @@ class ListingMediaSection extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Text(
             _addFailure(context, coordinator.addFailure!),
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+        ],
+        // the server's reason for each refused upload, once per distinct reason
+        // (MEDIA-MOB-020: before 2026-11-02 only the tile turned red)
+        for (final reason in {
+          for (final item in uploads.items)
+            if (item.status == ListingMediaUploadStatus.failed)
+              listingMediaFailureText(context.l10n, item.failure),
+        }) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            reason,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
         ],

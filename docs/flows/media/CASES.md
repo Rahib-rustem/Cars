@@ -26,7 +26,7 @@ Web: `UMUT` = `apps/public/src/shared/hooks/useMediaUpload.test.ts` · `S3S` = `
 Mobil (`apps/mobile/test/features/…`): `AMF` = `listings/data/api_listing_media_upload_flow_test.dart` · `AMU` = `listings/data/api_listing_media_uploader_test.dart` ·
 `LMCT` = `listings/presentation/listing_media_controller_test.dart` · `LMCO` = `listings/presentation/listing_media_coordinator_test.dart` ·
 `LMA` = `listings/domain/listing_media_asset_test.dart` · `PFS` = `listings/data/private_listing_media_file_store_test.dart` ·
-`LMFR` = `listings/presentation/listing_media_failure_reason_test.dart` · `LCU` = `business/data/logo_cover_upload_test.dart`.
+`LMFR` = `listings/presentation/listing_media_failure_reason_test.dart` · `LMFT` = `listings/presentation/listing_media_failure_text_test.dart` · `LCU` = `business/data/logo_cover_upload_test.dart`.
 E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts` · `E2EL` = `media/listing-media.spec.ts` ·
 `E2ET` = `media/media-api-trust-boundary.spec.ts` · `E2EC` = `create-listing-edge-cases.spec.ts`.
 
@@ -319,7 +319,7 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-MOB-010 | Media bölməsi 320 px overflow-suz, bucaq siyahısı, ilk şəkil əsas | vizual | MOB | widget | `LMCO#media controls and queue render without overflow at 320px`, `LMCO#the required-angle checklist advances …`, `LMCO#only the first photo gets the primary-photo badge` | ✅ |
 | MEDIA-MOB-011 | Şəxsi qovluq: yalnız sahib/elan qovluğu, yaratma/redaktə ayrı | təhlükəsizlik | MOB | unit | `PFS#*` | ✅ |
 | MEDIA-MOB-012 | Rədd olunan yükləmə `failed` (qırmızı + ikon), göndərmə bloklanır | UI-vəziyyət | MOB | widget | `LMFR#a refused upload is marked failed …` | ✅ |
-| MEDIA-MOB-020 | Server səbəbi (bulanıq və s.) istifadəçiyə **göstərilməlidir** (indi itir) | UI-vəziyyət | MOB | widget | `LMFR#the server reason (media.image_blurry) is shown … — BUG MEDIA-MOB-020` (skip; `--run-skipped` uğursuz) | 🐞 |
+| MEDIA-MOB-020 | Server səbəbi istifadəçiyə göstərilir (web-in mətni): bulanıq; ölçüdə real ölçü + aralıq; en/ru; tanınmayan kod → ümumi mətn; hər kodun mətni; şəbəkə; səbəb yenidən cəhddə silinir, ləğvdə yoxdur (2026-11-02-dən; əvvəl itirdi) | UI-vəziyyət | MOB | widget + unit | `LMFR#the server reason (media.image_blurry) is shown to the user`, `LMFR#a too-small photo shows its real size …`, `LMFR#the reason follows the app language …`, `LMFR#a code with no text …`, `LMFT#*` | ✅ |
 | MEDIA-MOB-021 | Qonaq OTP-dən sonra `uploadPending` → hamısı yüklənir → göndərmə | müsbət | MOB | widget | — (`listing_form_screen_test.dart` bu yolu yükləmə ilə birlikdə yoxlamır) | ❌ |
 | MEDIA-MOB-022 | Seçilən video əvvəl kəsmə ekranına düşür; 5 s-dən qısa / 600 s-dən uzun dərhal rədd; tam aralıq → orijinal kəsilmədən; aralıq → trim confirm-ə; confirm rəddi namizədi saxlayır; ləğv heç nə əlavə etmir | uyğunluq | MOB | unit | `LMCO#a picked video never uploads straight away …`, `LMCO#a video outside the raw-eligible duration window …`, `LMCO#… trim range threaded through`, `LMCO#… untouched source …`, `LMCO#a failed confirm leaves the trim candidate …`, `LMCO#cancelling a trim candidate …` | ✅ |
 | MEDIA-MOB-025 | Kəsmə ekranının real görüntüsü (video decode, tutacaqlar, mətnlər) | vizual | MOB | vizual | iOS simulyator (2026-10-16 ilk budaqda, 2026-11-02 təkrar); widget testi yoxdur — `video_player` platforma kanalı testdə işləmir | ⚠️ yalnız əl ilə |

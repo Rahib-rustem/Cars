@@ -1838,6 +1838,62 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingMediaFailed => 'Yükləmə alınmadı — yenidən cəhd edin';
 
   @override
+  String get listingMediaErrorUnsupportedType => 'Dəstəklənməyən fayl formatı';
+
+  @override
+  String get listingMediaErrorImageTooLarge =>
+      'Şəkil çox böyükdür (maks. 10 MB)';
+
+  @override
+  String get listingMediaErrorVideoTooLarge =>
+      'Video çox böyükdür (maks. 200 MB)';
+
+  @override
+  String listingMediaErrorImageDimensions(
+    String width,
+    String height,
+    String min,
+    String max,
+  ) {
+    return 'Şəklin ölçüsü $width×${height}px — tələb olunan aralıq: ${min}px - ${max}px (ən qısa/uzun kənar)';
+  }
+
+  @override
+  String get listingMediaErrorImageBlurry =>
+      'Şəkil çox bulanıqdır — daha aydın şəkil yükləyin';
+
+  @override
+  String get listingMediaErrorImageFramed =>
+      'Çərçivəli və ya bəzəkli şəkillər qəbul edilmir';
+
+  @override
+  String get listingMediaErrorImageScreenshot =>
+      'Skrinşot və ekran şəkilləri qəbul edilmir';
+
+  @override
+  String get listingMediaErrorDecodeFailed =>
+      'Fayl oxuna bilmədi — zədəli ola bilər. Başqa fayl sınayın.';
+
+  @override
+  String get listingMediaErrorStorageReadFailed =>
+      'Fayl yoxlanıla bilmədi. Bir az sonra yenidən cəhd edin.';
+
+  @override
+  String get listingMediaErrorProbeFailed =>
+      'Faylın keyfiyyəti yoxlanıla bilmədi. Başqa fayl sınayın.';
+
+  @override
+  String get listingMediaErrorNotFound => 'Media tapılmadı';
+
+  @override
+  String get listingMediaErrorRateLimit =>
+      'Qısa müddətdə çox sayda fayl yükləmə sorğusu göndərdiniz. Bir qədər gözləyib yenidən cəhd edin.';
+
+  @override
+  String get listingMediaErrorNetwork =>
+      'İnternet bağlantısı kəsildi. Bağlantınızı yoxlayıb yenidən cəhd edin.';
+
+  @override
   String get listingMediaCancelled => 'Yükləmə dayandırıldı';
 
   @override

@@ -1849,6 +1849,62 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingMediaFailed => 'Ошибка загрузки — повторите попытку';
 
   @override
+  String get listingMediaErrorUnsupportedType => 'Неподдерживаемый тип файла';
+
+  @override
+  String get listingMediaErrorImageTooLarge =>
+      'Изображение слишком большое (макс. 10 МБ)';
+
+  @override
+  String get listingMediaErrorVideoTooLarge =>
+      'Видео слишком большое (макс. 200 МБ)';
+
+  @override
+  String listingMediaErrorImageDimensions(
+    String width,
+    String height,
+    String min,
+    String max,
+  ) {
+    return 'Размер фото $width×${height}px — нужен диапазон: ${min}px - ${max}px (короткая/длинная сторона)';
+  }
+
+  @override
+  String get listingMediaErrorImageBlurry =>
+      'Фото слишком размытое — загрузите более чёткое изображение';
+
+  @override
+  String get listingMediaErrorImageFramed =>
+      'Фото в рамках или с декоративными полями не принимаются';
+
+  @override
+  String get listingMediaErrorImageScreenshot =>
+      'Скриншоты и снимки экрана не принимаются';
+
+  @override
+  String get listingMediaErrorDecodeFailed =>
+      'Не удалось прочитать файл — возможно, он повреждён. Попробуйте другой файл.';
+
+  @override
+  String get listingMediaErrorStorageReadFailed =>
+      'Не удалось проверить файл. Повторите попытку позже.';
+
+  @override
+  String get listingMediaErrorProbeFailed =>
+      'Не удалось проверить качество файла. Попробуйте другой файл.';
+
+  @override
+  String get listingMediaErrorNotFound => 'Медиа не найдено';
+
+  @override
+  String get listingMediaErrorRateLimit =>
+      'Вы отправили слишком много запросов на загрузку за короткое время. Подождите немного и попробуйте снова.';
+
+  @override
+  String get listingMediaErrorNetwork =>
+      'Соединение потеряно. Проверьте интернет и повторите попытку.';
+
+  @override
   String get listingMediaCancelled => 'Загрузка отменена';
 
   @override

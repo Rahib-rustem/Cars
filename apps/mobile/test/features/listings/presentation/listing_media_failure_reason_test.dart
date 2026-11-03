@@ -20,9 +20,12 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_media
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_media_section.dart';
 
 /// What the app shows when the server refuses an upload (docs/flows/media/CASES.md
-/// MEDIA-MOB-020/021). Today the tile only turns red with an icon; the reason is lost.
+/// MEDIA-MOB-020). Before 2026-11-02 the tile only turned red with an icon; the reason was lost.
 void main() {
-  Future<ListingMediaCoordinator> refusedUpload(String code) async {
+  Future<ListingMediaCoordinator> refusedUpload(
+    String code, {
+    Map<String, Object?>? params,
+  }) async {
     final coordinator = ListingMediaCoordinator(
       ownerId: 42,
       form: ListingFormController(
@@ -30,7 +33,7 @@ void main() {
         catalog: const _Catalog(),
         drafts: _Drafts(),
       ),
-      uploads: ListingMediaController(_RefusingUploader(code)),
+      uploads: ListingMediaController(_RefusingUploader(code, params: params)),
       picker: _Picker([_asset]),
       files: _Files(),
       isAnonymous: false,
@@ -39,10 +42,14 @@ void main() {
     return coordinator;
   }
 
-  Future<void> show(WidgetTester tester, ListingMediaCoordinator c) async {
+  Future<void> show(
+    WidgetTester tester,
+    ListingMediaCoordinator c, {
+    String locale = 'az',
+  }) async {
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('az'),
+        locale: Locale(locale),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -70,21 +77,70 @@ void main() {
     },
   );
 
-  testWidgets(
-    'the server reason (media.image_blurry) is shown to the user — BUG MEDIA-MOB-020',
-    (tester) async {
-      final c = await refusedUpload('media.image_blurry');
-      final pick = c.pickGallery();
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 1600));
-      await pick;
-      await show(tester, c);
-      expect(find.textContaining('bulanıq'), findsWidgets);
-      expect(find.textContaining('aydın'), findsOneWidget);
-    },
-    skip:
-        true, // BUG MEDIA-MOB-020: the reason is dropped in ListingMediaController.upload (on Object)
-  );
+  Future<ListingMediaCoordinator> pickedAndRefused(
+    WidgetTester tester,
+    String code, {
+    Map<String, Object?>? params,
+  }) async {
+    final c = await refusedUpload(code, params: params);
+    final pick = c.pickGallery();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1600));
+    await pick;
+    return c;
+  }
+
+  testWidgets('the server reason (media.image_blurry) is shown to the user', (
+    tester,
+  ) async {
+    final c = await pickedAndRefused(tester, 'media.image_blurry');
+    expect(c.uploads.items.single.failure?.code, 'media.image_blurry');
+    await show(tester, c);
+    expect(
+      find.text('Şəkil çox bulanıqdır — daha aydın şəkil yükləyin'),
+      findsOneWidget,
+    );
+    expect(find.text('Yükləmə alınmadı — yenidən cəhd edin'), findsNothing);
+  });
+
+  testWidgets('a too-small photo shows its real size and the allowed range', (
+    tester,
+  ) async {
+    final c = await pickedAndRefused(
+      tester,
+      'media.image_dimensions',
+      params: {'width': 500, 'height': 375, 'min': 640, 'max': 10000},
+    );
+    await show(tester, c);
+    expect(
+      find.text(
+        'Şəklin ölçüsü 500×375px — tələb olunan aralıq: 640px - 10000px (ən qısa/uzun kənar)',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the reason follows the app language (en, ru)', (tester) async {
+    final c = await pickedAndRefused(tester, 'media.image_screenshot');
+    await show(tester, c, locale: 'en');
+    expect(
+      find.text('Screenshots and screen captures are not allowed'),
+      findsOneWidget,
+    );
+    await show(tester, c, locale: 'ru');
+    expect(
+      find.text('Скриншоты и снимки экрана не принимаются'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a code with no text of its own falls back to the general line', (
+    tester,
+  ) async {
+    final c = await pickedAndRefused(tester, 'media.something_new');
+    await show(tester, c);
+    expect(find.text('Yükləmə alınmadı — yenidən cəhd edin'), findsOneWidget);
+  });
 }
 
 const _asset = ListingMediaAsset(
@@ -97,8 +153,9 @@ const _asset = ListingMediaAsset(
 );
 
 final class _RefusingUploader implements ListingMediaUploader {
-  _RefusingUploader(this.code);
+  _RefusingUploader(this.code, {this.params});
   final String code;
+  final Map<String, Object?>? params;
   @override
   Future<void> discard(String publicUrl) async {}
 
@@ -117,7 +174,11 @@ final class _RefusingUploader implements ListingMediaUploader {
       response: Response(
         requestOptions: options,
         statusCode: 400,
-        data: {'status': 400, 'code': code},
+        data: {
+          'status': 400,
+          'code': code,
+          if (params != null) 'params': params,
+        },
       ),
     );
   }
