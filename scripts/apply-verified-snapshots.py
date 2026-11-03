@@ -160,13 +160,15 @@ FORM_MOD_FIELDS = [
 ]
 
 
-def labels_by_body(trees: dict[str, Any], gen_id: str, default: str | None) -> dict[str, str] | None:
-    """{categoryId: label} for the bodies under which the source's form labels this generation with
-    other years than its own (LADA 4x4 I Restaylinq: 3-door "1995 – 2019", 5-door "1991 – 2019")."""
+def labels_by_body(trees: dict[str, Any], gen_id: str, default: str | None,
+                   field: str = "yearsLabel") -> dict[str, str] | None:
+    """{categoryId: value} for the bodies under which the source's form shows this generation's
+    `field` differently from its own — years (LADA 4x4 I Restaylinq: 3-door "1995 – 2019", 5-door
+    "1991 – 2019") or name (Kia K3 gen 45: sedan "II (China Market)", 5-door "II (BD)")."""
     out: dict[str, str] = {}
     for bodies in trees.values():
         for cat_id, body in bodies.items():
-            label = ((body.get("gens") or {}).get(gen_id) or {}).get("yearsLabel")
+            label = ((body.get("gens") or {}).get(gen_id) or {}).get(field)
             if label and label != default:
                 out[str(cat_id)] = label
     return out or None
@@ -185,13 +187,15 @@ def merge_form_parity(ours: dict[str, Any], snap: dict[str, Any]) -> tuple[list[
             if sg.get(f) is not None and og.get(f) != sg.get(f):
                 changes.append(f"{og.get('name')}: {f} '{og.get(f)}' → '{sg.get(f)}'")
                 og[f] = sg.get(f)
-        by_body = labels_by_body(src.get("yearTrees") or {}, str(sg.get("id")), sg.get("yearsLabel"))
-        if (og.get("yearsLabelByCategory") or None) != by_body:
-            changes.append(f"{og.get('name')}: bana görə illər '{og.get('yearsLabelByCategory')}' → '{by_body}'")
-            if by_body:
-                og["yearsLabelByCategory"] = by_body
-            else:
-                og.pop("yearsLabelByCategory", None)
+        for field, key, label in (("yearsLabel", "yearsLabelByCategory", "bana görə illər"),
+                                  ("name", "nameByCategory", "bana görə ad")):
+            by_body = labels_by_body(src.get("yearTrees") or {}, str(sg.get("id")), sg.get(field), field)
+            if (og.get(key) or None) != by_body:
+                changes.append(f"{og.get('name')}: {label} '{og.get(key)}' → '{by_body}'")
+                if by_body:
+                    og[key] = by_body
+                else:
+                    og.pop(key, None)
         years = offered.get(gen_key(sg))
         if years and og.get("offeredYears") != years:
             changes.append(f"{og.get('name')}: formada göstərildiyi illər → {years[0]}–{years[-1]} ({len(years)} il)")

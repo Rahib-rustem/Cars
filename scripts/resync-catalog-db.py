@@ -58,7 +58,7 @@ FIELD_AZ = {"name": "ad", "years_label": "illər", "year_from": "ilk il", "year_
             "gear_option_id": "ötürücü", "transmission_option_id": "qutu", "engine_capacity_liters": "litr",
             "engine_volume_cc": "cc", "power_hp": "at gücü", "seats": "yer", "doors": "qapı",
             "offered_years": "formada göstərildiyi illər", "seats_options": "yer variantları",
-            "years_label_by_category": "bana görə illər"}
+            "years_label_by_category": "bana görə illər", "name_by_category": "bana görə ad"}
 
 
 # ── DB access ────────────────────────────────────────────────────────────────────────────────
@@ -159,6 +159,12 @@ def main() -> int:
     elif args.apply:
         print("DB has no years_label_by_category column yet — start the backend once so Flyway applies V111.", file=sys.stderr)
         return 2
+    # V112: a generation's name per body, where the source's form shows another one
+    if "name_by_category" in cols:
+        GEN_FIELDS.append("name_by_category")
+    elif args.apply:
+        print("DB has no name_by_category column yet — start the backend once so Flyway applies V112.", file=sys.stderr)
+        return 2
 
     catalog = load_json(CATALOG)
     makes_db = {r["legacy_source_id"]: r for r in query("select id, legacy_source_id, name from vehicle_makes")}
@@ -168,6 +174,7 @@ def main() -> int:
                          "g.photo_url, g.thumbnail_url, g.created_at, g.updated_at, " + synced + ", "
                          + ("g.offered_years, " if "offered_years" in GEN_FIELDS else "")
                          + ("g.years_label_by_category, " if "years_label_by_category" in GEN_FIELDS else "")
+                         + ("g.name_by_category, " if "name_by_category" in GEN_FIELDS else "")
                          + ("g.public_id" if has_public else "NULL AS public_id") + " from vehicle_generations g")
     gens_db_by_key: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for r in sorted(gens_db_rows, key=lambda r: int(r["id"])):
@@ -306,7 +313,8 @@ def main() -> int:
                 want = {"name": g.get("name"), "years_label": g.get("yearsLabel"), "year_from": g.get("yearFrom"),
                         "year_to": g.get("yearTo"), "photo_url": g.get("photoUrl"), "thumbnail_url": g.get("thumbnailUrl"),
                         "offered_years": g.get("offeredYears") or None,
-                        "years_label_by_category": g.get("yearsLabelByCategory") or None}
+                        "years_label_by_category": g.get("yearsLabelByCategory") or None,
+                        "name_by_category": g.get("nameByCategory") or None}
                 if grow is not None:
                     matched_gen_ids.add(grow["id"])
                 if grow is None:

@@ -70,6 +70,14 @@ public class VehicleGeneration {
     @Column(name = "years_label_by_category", columnDefinition = "jsonb")
     private java.util.Map<String, String> yearsLabelByCategory;
 
+    /**
+     * The source's form names this generation differently under some bodies (V112):
+     * {categoryId: name}. Null → name for every body.
+     */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "name_by_category", columnDefinition = "jsonb")
+    private java.util.Map<String, String> nameByCategory;
+
     @Column(name = "photo_url")
     private String photoUrl;
 
