@@ -382,6 +382,7 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
                                 .yearTo(genEntry.getYearTo())
                                 .offeredYears(genEntry.getOfferedYears())
                                 .yearsLabelByCategory(genEntry.getYearsLabelByCategory())
+                                .nameByCategory(genEntry.getNameByCategory())
                                 .photoUrl(genEntry.getPhotoUrl())
                                 .thumbnailUrl(genEntry.getThumbnailUrl())
                                 .build());

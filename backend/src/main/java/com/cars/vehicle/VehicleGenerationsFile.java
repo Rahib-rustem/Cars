@@ -37,6 +37,8 @@ class VehicleGenerationEntry {
     private List<Integer> offeredYears;
     /** Label the source's form shows under a body when it differs from yearsLabel (V111). */
     private java.util.Map<String, String> yearsLabelByCategory;
+    /** Name the source's form shows under a body when it differs from name (V112). */
+    private java.util.Map<String, String> nameByCategory;
     private String photoUrl;
     private String thumbnailUrl;
     private List<VehicleGenerationCategoryEntry> categories;

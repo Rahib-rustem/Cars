@@ -188,4 +188,19 @@ class VehicleGenerationYearsTest {
         assertEquals("1995 – 2019", VehicleCatalogService.yearsLabelFor(g, null)); // no body chosen yet
         assertEquals("1995 – 2019", VehicleCatalogService.yearsLabelFor(gen("x", 1995, 2019, "1995 – 2019"), "21"));
     }
+
+    @Test
+    void generationName_followsTheChosenBody_whenTheSourceNamesItDifferently() {
+        // Kia K3 gen 45: sedan (1) "II (China Market)", 5-door hatchback (2) "II (BD)".
+        var g = gen("45", 2019, 2022, "2019 – 2022");
+        g.setName("II (China Market)");
+        g.setNameByCategory(java.util.Map.of("2", "II (BD)"));
+        assertEquals("II (BD)", VehicleCatalogService.nameFor(g, "2"));
+        assertEquals("II (China Market)", VehicleCatalogService.nameFor(g, "1"));
+        assertEquals("II (China Market)", VehicleCatalogService.nameFor(g, null)); // no body chosen yet
+        var blank = gen("45", 2019, 2022, "2019 – 2022");
+        blank.setNameByCategory(java.util.Map.of("2", " "));
+        assertEquals("45", VehicleCatalogService.nameFor(blank, "2")); // blank override never wins
+        assertEquals("45", VehicleCatalogService.nameFor(gen("45", 2019, 2022, "2019 – 2022"), "2"));
+    }
 }

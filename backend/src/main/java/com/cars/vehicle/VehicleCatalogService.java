@@ -947,6 +947,7 @@ public class VehicleCatalogService {
         copy.setYearTo(source.getYearTo());
         copy.setOfferedYears(source.getOfferedYears());
         copy.setYearsLabelByCategory(source.getYearsLabelByCategory());
+        copy.setNameByCategory(source.getNameByCategory());
         copy.setPhotoUrl(source.getPhotoUrl());
         copy.setThumbnailUrl(source.getThumbnailUrl());
         if (source.getCategories() == null) {
@@ -1182,6 +1183,7 @@ public class VehicleCatalogService {
         genEntry.setYearTo(dbGen.getYearTo());
         genEntry.setOfferedYears(dbGen.getOfferedYears());
         genEntry.setYearsLabelByCategory(dbGen.getYearsLabelByCategory());
+        genEntry.setNameByCategory(dbGen.getNameByCategory());
         genEntry.setPhotoUrl(dbGen.getPhotoUrl());
         genEntry.setThumbnailUrl(dbGen.getThumbnailUrl());
 
@@ -1728,10 +1730,24 @@ public class VehicleCatalogService {
         return entry.getYearsLabel();
     }
 
+    /**
+     * The name the source's form shows for this generation under the chosen body: Kia K3 gen 45 is
+     * "II (China Market)" as a sedan but "II (BD)" as a 5-door hatchback (V112).
+     */
+    static String nameFor(VehicleGenerationEntry entry, String categoryId) {
+        if (categoryId != null && entry.getNameByCategory() != null) {
+            String byBody = entry.getNameByCategory().get(categoryId);
+            if (StringUtils.hasText(byBody)) {
+                return byBody;
+            }
+        }
+        return entry.getName();
+    }
+
     private VehicleGenerationResponse toGenerationResponse(VehicleGenerationEntry entry, String categoryId) {
         return VehicleGenerationResponse.builder()
                 .id(entry.getId())
-                .name(entry.getName())
+                .name(nameFor(entry, categoryId))
                 .yearsLabel(yearsLabelFor(entry, categoryId))
                 .yearFrom(entry.getYearFrom())
                 .yearTo(entry.getYearTo())
@@ -2160,6 +2176,13 @@ public class VehicleCatalogService {
                                 if (!StringUtils.hasText(generationName)
                                         && StringUtils.hasText(generation.getName())) {
                                     generationName = generation.getName();
+                                }
+                                if (!StringUtils.hasText(generationId) || generationId.equals(generation.getId())) {
+                                    // the body the listing was posted under names the generation (V112)
+                                    String byBody = nameFor(generation, category.getId());
+                                    if (StringUtils.hasText(byBody)) {
+                                        generationName = byBody;
+                                    }
                                 }
                             }
                         }
