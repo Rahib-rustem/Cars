@@ -258,7 +258,9 @@ Mənbə URL heç vaxt saxlanmır.
    eyni açar) → `PUT` → confirm (+ trim) → `{publicUrl,width,height}`; istənilən xətada `discard` (ən yaxşı cəhd), xəta qalır.
 4. Göndərmədə qonaq OTP keçir → `uploadPending()` (yalnız uğursuz/gözləyən elementlər) → `readyForSubmit`; qonaq
    draft-ı dərcdə istifadəçiyə keçir (§3.3).
-5. Uğursuz element qırmızı çərçivə + ikon; **səbəb göstərilmir** (🐞 MEDIA-MOB-020).
+5. Uğursuz element qırmızı çərçivə + ikon; serverin səbəbi (kod + `params`) elementdə saxlanır (`ListingMediaFailure`) və media
+   bölməsində qırmızı mətn kimi göstərilir — hər fərqli səbəb bir dəfə, web-in sözləri ilə (`listingMediaFailureText`, az/en/ru).
+   2026-11-02-dən; əvvəl səbəb itirdi (MEDIA-MOB-020).
 
 ## 4. Məlumat və vəziyyət modeli
 
@@ -318,7 +320,7 @@ yükləmədə yeni draft). **Mobil:** media faylları sahib/elan qovluğunda, la
 
 Cavab `{status, code, params?, timestamp}`; ölçü xətalarında `params` (məs. `width,height,min,max`). Web mətni:
 `resolveMediaUploadErrorMessage` (`UMU:99-111`) → şəbəkə/saxlanc → `getApiErrorMessage` (`ERROR_I18N_KEYS[code] ?? error.<code>`),
-tapılmasa fallback "Yükləmə uğursuz oldu. Yenidən cəhd edin.". Mobil: elan mediasında **heç bir mətn** (qırmızı plitə, 🐞 MEDIA-MOB-020);
+tapılmasa fallback "Yükləmə uğursuz oldu. Yenidən cəhd edin.". Mobil: elan mediasında `listingMediaFailureText` — eyni kodlara web-in mətnləri (2026-11-02-dən; əvvəl yalnız qırmızı plitə, MEDIA-MOB-020);
 logo/örtükdə `FailureMapper`.
 
 | `ErrorCode` (kod) | HTTP | Nə vaxt | Web-də (az) | Mobildə |
@@ -360,7 +362,7 @@ logo/örtükdə `FailureMapper`.
 | Təkrar cəhd | şəkil: yox (xəta göstərilir, istifadəçi yenidən seçir); video: PUT 2 dəfə | şəkil: yeni açar; video: eyni `uploadKey` | |
 | Formadan çıxarılan yükləmə | `POST /api/media/discard` (dərhal) | `discard` (dərhal) | eyni |
 | Köhnəlmiş qaralama linki | — (web qaralama saxlamır) | açılanda `HEAD` yoxlaması, silinibsə yenidən yüklənir | |
-| Xəta səbəbi | göstərilir (5 kod istisna) | **göstərilmir** (🐞 MEDIA-MOB-020) | |
+| Xəta səbəbi | göstərilir (5 kod istisna) | göstərilir (2026-11-02-dən); `video_trim_*` → kəsmə xətası mətni, `draft_rate_limit` → limit mətni, `draft_required` → ümumi mətn | mobil web-in mətnsiz 3 kodunu da göstərir (MEDIA-I18N-004 web-də açıq) |
 | Örtük qaydası | `COVER` | `COVER` (2026-10-31-dən) | eyni |
 | Logo | `LOGO` | `LOGO` | |
 | Link ilə idxal | var (FileUpload) | yoxdur | |
@@ -408,11 +410,11 @@ bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 | MEDIA-WEB-012 | PUT 4xx də təkrarlanır | `UMU:71-93` | 4xx-i `catch`-dan kənarda at (və ya `catch`-da `MediaPutError(server,<500)`-ü yenidən at) |
 | MEDIA-I18N-004 | 5 media kodunun mətni yoxdur | `errorMessages.ts`, `mapApiError.ts` | az/en/ru `error.media.video_trim_*`, `draft_required`, `draft_rate_limit` əlavə et |
 | MEDIA-I18N-005 | sənəd limiti mətndə 10 MB, kodda 3 MB | `errorMessages.ts` | mətni 3 MB et |
-| MEDIA-MOB-020 | mobil uğursuz yükləmədə səbəb göstərilmir | `listing_media_controller.dart:212-222` | xəta kodunu elementdə saxla, plitə altında ARB mətni göstər |
+| ~~MEDIA-MOB-020~~ | düzəldildi 2026-11-02 (fix/mobile-upload-failure-reason) | — | — |
 | ~~MEDIA-PARITY-004~~ | düzəldildi 2026-10-31 (fix/mobile-cover-as-cover) | — | — |
 | ~~MEDIA-ADMIN-001~~ | düzəldildi 2026-10-31 (`AdminMediaError`) | — | — |
 | ~~MEDIA-ADMIN-002~~ | düzəldildi 2026-10-31 — köhnə endpoint silindi | — | — |
-| INV-014 | açıq tapıntı: app-da yükləmə xətasının səbəbi; INV-011 (kataloq) təxirə salınıb. INV-016 (app video kəsmə) 2026-11-02 bağlandı, INV-006 (sənəd) bağlandı, qalan INV-001…020 düzəldildi | [`UPLOAD-INVENTORY.md` §4](UPLOAD-INVENTORY.md) | oradakı təkliflər |
+| INV-011 | açıq qalan yeganə: kataloq şəkilləri (təxirə salınıb). INV-014 (app xəta səbəbi) və INV-016 (app video kəsmə) 2026-11-02 bağlandı, INV-006 (sənəd) bağlandı, qalan INV-001…020 düzəldildi | [`UPLOAD-INVENTORY.md` §4](UPLOAD-INVENTORY.md) | oradakı təkliflər |
 
 **Zəif yerlər (qərar lazımdır):** `MediaDraftRateLimiter` javadoc-u confirm-in də sayıldığını deyir, sayılmır; xəta mesajı
 şəkil slotlarından ~450 px aşağıda (video blokundan sonra) çıxır — 1280-də ekrandan kənarda qala bilər (MEDIA-VIS-010);
@@ -436,6 +438,7 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 
 | Tarix | Əvvəl → indi | Commit |
 |---|---|---|
+| 2026-11-02 | App-da elan şəkli/videosu rədd olunanda plitə yalnız qırmızı olurdu, səbəb (`media.image_blurry`, ölçü və s.) `ListingMediaController.upload`-da itirdi → kod və `params` elementdə saxlanır, media bölməsində web-in mətni göstərilir (az/en/ru; şəkil ölçüsündə real ölçü və aralıq; şəbəkə kəsilməsi öz mətni; tanınmayan kod ümumi mətn); yenidən cəhd səbəbi silir, ləğvdə səbəb yoxdur (MEDIA-MOB-020, INV-014) | fix/mobile-upload-failure-reason |
 | 2026-10-24 | Yaradılış formasında qiymət yoxlaması yox idi → var; qonaq üçün 401 → `/login` (media axınını qırır, MEDIA-X-001) | `a1b97590` (listing-agent) |
 | 2026-10-12 | Qonaq yükləmələri təxirə salınırdı → `draft-{uuid}` ilə dərhal real; video kəsmə | `c443d606` |
 | 2026-10-25 | Media üçün yalnız köhnəlmiş `docs/MEDIA.md` var idi → bu FLOW.md + CASES.md; **kodda davranış dəyişikliyi yoxdur**; yeni testlər, 🐞 qeydləri | bu budaq |

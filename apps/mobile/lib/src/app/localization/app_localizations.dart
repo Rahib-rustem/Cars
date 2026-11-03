@@ -3508,6 +3508,89 @@ abstract class AppLocalizations {
   /// **'Yükləmə alınmadı — yenidən cəhd edin'**
   String get listingMediaFailed;
 
+  /// No description provided for @listingMediaErrorUnsupportedType.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəstəklənməyən fayl formatı'**
+  String get listingMediaErrorUnsupportedType;
+
+  /// No description provided for @listingMediaErrorImageTooLarge.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çox böyükdür (maks. 10 MB)'**
+  String get listingMediaErrorImageTooLarge;
+
+  /// No description provided for @listingMediaErrorVideoTooLarge.
+  ///
+  /// In az, this message translates to:
+  /// **'Video çox böyükdür (maks. 200 MB)'**
+  String get listingMediaErrorVideoTooLarge;
+
+  /// No description provided for @listingMediaErrorImageDimensions.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəklin ölçüsü {width}×{height}px — tələb olunan aralıq: {min}px - {max}px (ən qısa/uzun kənar)'**
+  String listingMediaErrorImageDimensions(
+    String width,
+    String height,
+    String min,
+    String max,
+  );
+
+  /// No description provided for @listingMediaErrorImageBlurry.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çox bulanıqdır — daha aydın şəkil yükləyin'**
+  String get listingMediaErrorImageBlurry;
+
+  /// No description provided for @listingMediaErrorImageFramed.
+  ///
+  /// In az, this message translates to:
+  /// **'Çərçivəli və ya bəzəkli şəkillər qəbul edilmir'**
+  String get listingMediaErrorImageFramed;
+
+  /// No description provided for @listingMediaErrorImageScreenshot.
+  ///
+  /// In az, this message translates to:
+  /// **'Skrinşot və ekran şəkilləri qəbul edilmir'**
+  String get listingMediaErrorImageScreenshot;
+
+  /// No description provided for @listingMediaErrorDecodeFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Fayl oxuna bilmədi — zədəli ola bilər. Başqa fayl sınayın.'**
+  String get listingMediaErrorDecodeFailed;
+
+  /// No description provided for @listingMediaErrorStorageReadFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Fayl yoxlanıla bilmədi. Bir az sonra yenidən cəhd edin.'**
+  String get listingMediaErrorStorageReadFailed;
+
+  /// No description provided for @listingMediaErrorProbeFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Faylın keyfiyyəti yoxlanıla bilmədi. Başqa fayl sınayın.'**
+  String get listingMediaErrorProbeFailed;
+
+  /// No description provided for @listingMediaErrorNotFound.
+  ///
+  /// In az, this message translates to:
+  /// **'Media tapılmadı'**
+  String get listingMediaErrorNotFound;
+
+  /// No description provided for @listingMediaErrorRateLimit.
+  ///
+  /// In az, this message translates to:
+  /// **'Qısa müddətdə çox sayda fayl yükləmə sorğusu göndərdiniz. Bir qədər gözləyib yenidən cəhd edin.'**
+  String get listingMediaErrorRateLimit;
+
+  /// No description provided for @listingMediaErrorNetwork.
+  ///
+  /// In az, this message translates to:
+  /// **'İnternet bağlantısı kəsildi. Bağlantınızı yoxlayıb yenidən cəhd edin.'**
+  String get listingMediaErrorNetwork;
+
   /// No description provided for @listingMediaCancelled.
   ///
   /// In az, this message translates to:

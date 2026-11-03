@@ -1843,6 +1843,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingMediaFailed => 'Upload failed — try again';
 
   @override
+  String get listingMediaErrorUnsupportedType => 'Unsupported file type';
+
+  @override
+  String get listingMediaErrorImageTooLarge => 'Image is too large (max 10 MB)';
+
+  @override
+  String get listingMediaErrorVideoTooLarge =>
+      'Video is too large (max 200 MB)';
+
+  @override
+  String listingMediaErrorImageDimensions(
+    String width,
+    String height,
+    String min,
+    String max,
+  ) {
+    return 'Image is $width×${height}px — required range: ${min}px - ${max}px (shortest/longest edge)';
+  }
+
+  @override
+  String get listingMediaErrorImageBlurry =>
+      'Photo is too blurry — upload a clearer image';
+
+  @override
+  String get listingMediaErrorImageFramed =>
+      'Framed or decorated photos are not allowed';
+
+  @override
+  String get listingMediaErrorImageScreenshot =>
+      'Screenshots and screen captures are not allowed';
+
+  @override
+  String get listingMediaErrorDecodeFailed =>
+      'The file could not be read — it may be corrupted. Try a different file.';
+
+  @override
+  String get listingMediaErrorStorageReadFailed =>
+      'The file could not be checked. Please try again shortly.';
+
+  @override
+  String get listingMediaErrorProbeFailed =>
+      'The file\'s quality could not be checked. Try a different file.';
+
+  @override
+  String get listingMediaErrorNotFound => 'Media not found';
+
+  @override
+  String get listingMediaErrorRateLimit =>
+      'You\'ve requested too many uploads in a short time. Please wait a bit and try again.';
+
+  @override
+  String get listingMediaErrorNetwork =>
+      'Connection lost. Check your internet and try again.';
+
+  @override
   String get listingMediaCancelled => 'Upload cancelled';
 
   @override

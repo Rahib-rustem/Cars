@@ -12,6 +12,14 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
+- MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
+  failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`
+  shows `listingMediaFailureText` — web's own words (az/en/ru) per code, real size + range for `image_dimensions`,
+  a network line, general line for unknown codes. A retry clears the reason; a cancel has none.
+- 13 new ARB keys `listingMediaError*`. No backend or rule change.
+- Affects: media-agent, listing-agent (create-listing media section).
+
 ## 2026-11-02 — media + listing: app video trim and app guest upload — Done (branch feat/mobile-video-trim)
 - Code written 2026-10-16 on `feature/mobile-media-parity` (fd45daff) was never merged into dev, so the 2026-10-31 audit
   (on dev) logged INV-016 "app has no trim". Moved onto current dev; INV-016 closed.
