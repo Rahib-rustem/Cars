@@ -411,7 +411,11 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
   const showFuel = hasCascade && Boolean(form.generationId);
   const showDrivetrain = showFuel && Boolean(form.fuelTypeId);
   const showTransmission = showDrivetrain && Boolean(form.drivetrainId);
-  const showModification = showTransmission && hasMods;
+  // Same as the source's form and the app (listing_vehicle_section.dart): modifications appear
+  // only once a gearbox is picked — they used to show next to the gearbox choices. A model
+  // with no gearbox options goes straight from drivetrain to modification.
+  const transmissionAnswered = Boolean(form.transmissionId) || !(profile?.transmissions?.length);
+  const showModification = showTransmission && transmissionAnswered && hasMods;
   const showEngineSpecs = !hasCascade && bodySelected;
 
   const vehicleCoreReady = hasCascade
