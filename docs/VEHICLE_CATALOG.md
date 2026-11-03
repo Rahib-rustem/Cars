@@ -126,6 +126,11 @@ npm run catalog:migrate-media:dry     # preview
 
 - Year 2004 → 2 generations: `I (2001–2004)` and `I Restaylinq (2004–2007)`
 - Each step filters fuel → gear → transmission → modification server-side
+- The form reveals one step at a time, as the source's posting form does: modifications appear only
+  after a gearbox is picked (a model with no gearbox options goes straight from drivetrain to
+  modification). Before 2026-11-03 the web form listed modifications next to the gearbox choices
+  (`ListingDetailsForm.tsx` `showModification`; test `ListingDetailsForm.modificationStep.test.tsx`).
+  The app already worked this way (`listing_vehicle_section.dart`).
 
 ---
 
