@@ -8,6 +8,7 @@ import 'package:avtoline_mobile/src/core/platform/whatsapp_launcher.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_detail.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/order_price_breakdown.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_listing_link.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
@@ -206,6 +207,15 @@ class _DetailContent extends StatelessWidget {
       orderListingsEnabled: config.effectiveOrderListingsEnabled,
       approxAzn: context.l10n.catalogPriceApproxAzn,
       onRequestLabel: context.l10n.catalogPriceOnRequest,
+      orderTotalAzn: OrderPriceBreakdown.of(
+        availableByOrder: detail.availableByOrder,
+        price: detail.price,
+        currency: detail.currency,
+        customsIncluded: detail.customsIncluded,
+        bakuDeliveryPrice: detail.bakuDeliveryPrice,
+        bakuDeliveryCurrency: detail.bakuDeliveryCurrency,
+        customsDutyEstimate: detail.customsDutyEstimate,
+      ).headlineTotalAzn,
     );
     final isApprox = priceRow?.isApprox ?? false;
     return Column(

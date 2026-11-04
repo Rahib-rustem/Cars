@@ -130,4 +130,36 @@ describe('buildListingCardPriceRow', () => {
       foreignIsApprox: false,
     });
   });
+
+  it('Sifarişlə without customs: the headline is the ≈ estimated total, like the source', () => {
+    expect(
+      buildListingCardPriceRow({
+        price: 12800,
+        priceCurrency: 'USD',
+        availableByOrder: true,
+        orderTotalAzn: 29092,
+        approxAzn,
+      }),
+    ).toEqual({
+      foreignAmount: null,
+      foreignCurrency: null,
+      primaryLabel: '≈ 29.092 ₼',
+      isApprox: true,
+      foreignIsApprox: false,
+    });
+  });
+
+  it('ignores an order total on in-stock listings and when by-order is switched off', () => {
+    const inStock = buildListingCardPriceRow({ price: 25000, priceCurrency: 'AZN', orderTotalAzn: 30000, approxAzn });
+    expect(inStock?.primaryLabel).toBe('25.000 ₼');
+    const off = buildListingCardPriceRow({
+      price: 25000,
+      priceCurrency: 'AZN',
+      availableByOrder: true,
+      orderListingsEnabled: false,
+      orderTotalAzn: 30000,
+      approxAzn,
+    });
+    expect(off?.primaryLabel).toBe('25.000 ₼');
+  });
 });

@@ -4142,6 +4142,12 @@
           "creditAvailable" : {
             "type" : "boolean"
           },
+          "customsDutyEstimate" : {
+            "type" : "number"
+          },
+          "customsIncluded" : {
+            "type" : "boolean"
+          },
           "dealerName" : {
             "type" : "string"
           },

@@ -62,4 +62,11 @@ void main() {
   test('in-stock: nothing', () {
     expect(of(byOrder: false), isA<OrderPriceNone>());
   });
+
+  test('headlineTotalAzn: the total only when customs is not included and estimated', () {
+    expect(of(included: false, price: 12800, currency: 'USD', delivery: null).headlineTotalAzn, 27662);
+    expect(of(included: false, estimate: null).headlineTotalAzn, isNull);
+    expect(of().headlineTotalAzn, isNull);
+    expect(of(byOrder: false).headlineTotalAzn, isNull);
+  });
 }

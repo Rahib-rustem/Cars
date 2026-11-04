@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { orderPriceBreakdown } from './orderExtraCosts';
+import { orderPriceBreakdown, orderTotalAzn } from './orderExtraCosts';
 
 type Input = Parameters<typeof orderPriceBreakdown>[0];
 
@@ -65,5 +65,22 @@ describe('orderPriceBreakdown', () => {
 
   it('in-stock listings carry nothing, whatever stale data says', () => {
     expect(orderPriceBreakdown({ ...changan, availableByOrder: false }).kind).toBe('none');
+  });
+});
+
+describe('orderTotalAzn — the by-order headline', () => {
+  const notIncluded = { ...changan, customsIncluded: false, price: 12800, priceCurrency: 'USD' as const, bakuDeliveryPrice: null };
+
+  it('customs not included: delivered price + estimate', () => {
+    expect(orderTotalAzn(notIncluded)).toBe(27662);
+  });
+
+  it('estimate still pending: none — the headline stays the delivered price', () => {
+    expect(orderTotalAzn({ ...notIncluded, customsDutyEstimate: null })).toBeNull();
+  });
+
+  it('customs included or in stock: none — the price already is the total', () => {
+    expect(orderTotalAzn(changan)).toBeNull();
+    expect(orderTotalAzn({ ...notIncluded, availableByOrder: false })).toBeNull();
   });
 });

@@ -48,6 +48,7 @@ import { SalonInfoCard } from '../components/SalonInfoCard';
 import { carsApi } from '../services/carsApi';
 import { getDealer } from '@/modules/dealers/views/DealerDetailView';
 import { OrderPriceBreakdownBlock } from '@/modules/customs/components/OrderPriceInfo';
+import { orderTotalAzn } from '@/modules/customs/lib/orderExtraCosts';
 
 
 export async function getCar(slug: string): Promise<Car | null> {
@@ -119,6 +120,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     orderListingsEnabled: PUBLIC_ORDER_LISTINGS_ENABLED,
     approxAzn: (formatted) => t('car.price.approxAzn', { price: formatted }),
     onRequestLabel: t('car.price.onRequest'),
+    orderTotalAzn: orderTotalAzn(car),
   });
   const isApprox = priceRow?.isApprox ?? false;
   const listingTitle = formatListingTitle(car, {

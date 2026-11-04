@@ -846,8 +846,6 @@ const en: TranslationDictionary = {
   'order.price.customsEstimated': 'Customs costs (estimated)',
   'order.price.total': 'Total (estimated)',
   'order.price.customsPending': 'Customs costs are being calculated…',
-  'order.price.noteIncluded': 'The price includes customs duties and delivery.',
-  'order.price.noteNotIncluded': 'The price includes delivery; customs duties are not included.',
   'order.price.cityAbroad': 'Imported from abroad',
   'listing.orderPrice.title': 'Customs',
   'listing.orderPrice.customsIncluded': 'Customs is included in the price',

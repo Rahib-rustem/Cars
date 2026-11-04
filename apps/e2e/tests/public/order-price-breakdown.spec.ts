@@ -133,7 +133,9 @@ test.describe('by-order price — "Qiymət nədən ibarətdir"', () => {
     await expect(block.getByText('Qiymət nədən ibarətdir')).toBeVisible();
     expect(flat(await visible(page, 'order-price-delivery').textContent())).toBe('12 800 $≈ 21 760 ₼');
     expect(flat(await visible(page, 'order-price-customs').textContent())).toBe('≈ 6 440 ₼');
-    await expect(visible(page, 'order-price-note')).toHaveText('Qiymətə gömrük rüsumları və çatdırılma xərcləri daxildir.');
+    // Simplified 2026-11-04: no "what's included" sentence, no total row — the headline is the total.
+    await expect(page.locator('[data-testid="order-price-note"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid="order-price-total"]')).toHaveCount(0);
     await expect(page.getByText('Xaricdən gətirilir').first()).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/2-detail-included.png`, fullPage: false });
     await block.screenshot({ path: `${SHOTS}/2b-block-included.png` });
@@ -189,16 +191,19 @@ test.describe('by-order price — "Qiymət nədən ibarətdir"', () => {
     await page.goto(`/elanlar/${listing.slug}`);
     await expect(visible(page, 'order-price-breakdown')).toBeVisible();
     expect(flat(await visible(page, 'order-price-delivery').textContent())).toBe('12 800 $≈ 21 760 ₼');
-    await expect(visible(page, 'order-price-note')).toHaveText('Qiymətə çatdırılma daxildir, gömrük rüsumları daxil deyil.');
-    // The server computes the estimate after save — once it lands, customs + total show.
+    await expect(page.locator('[data-testid="order-price-note"]')).toHaveCount(0);
+    // The server computes the estimate after save — once it lands, the customs row shows and the
+    // headline price becomes ≈ delivered price + customs (the biggest figure, as on the source).
     await expect(async () => {
       await page.reload();
-      await expect(visible(page, 'order-price-total')).toBeVisible({ timeout: 3000 });
+      await expect(visible(page, 'order-price-customs')).toBeVisible({ timeout: 3000 });
     }).toPass({ timeout: 60000 });
+    await expect(page.locator('[data-testid="order-price-total"]')).toHaveCount(0);
     const customs = Number(flat(await visible(page, 'order-price-customs').textContent()).replace(/\D/g, ''));
-    const total = Number(flat(await visible(page, 'order-price-total').textContent()).replace(/\D/g, ''));
     expect(customs).toBeGreaterThan(0);
-    expect(total).toBe(21760 + customs);
+    const dotted = String(21760 + customs).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    await expect(page.getByText(new RegExp(`≈\\s*${dotted.replace('.', '\\.')}\\s*₼`)).filter({ visible: true }).first()).toBeVisible();
+    await page.screenshot({ path: `${SHOTS}/7-detail-not-included.png` });
     await visible(page, 'order-price-breakdown').screenshot({ path: `${SHOTS}/7-block-not-included.png` });
   });
 });

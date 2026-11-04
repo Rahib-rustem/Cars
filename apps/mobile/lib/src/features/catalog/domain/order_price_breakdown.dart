@@ -55,6 +55,13 @@ sealed class OrderPriceBreakdown {
     );
   }
 
+  /// The by-order headline when customs is NOT in the price (≈ price + estimate);
+  /// null otherwise, and while the estimate is pending.
+  num? get headlineTotalAzn => switch (this) {
+    OrderPriceNotIncluded(:final totalAzn) => totalAzn,
+    _ => null,
+  };
+
   static num _azn(num amount, String? currency) =>
       foreignToAzn(amount, currency) ?? amount;
 }

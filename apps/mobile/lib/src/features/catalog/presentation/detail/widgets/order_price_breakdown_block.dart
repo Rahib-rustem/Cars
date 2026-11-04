@@ -19,10 +19,10 @@ String _symbol(String currency) => switch (currency) {
 };
 
 /// "Qiymət nədən ibarətdir" under a by-order listing's price — same content
-/// and rules as web's OrderPriceBreakdownBlock (2026-11-03): delivered-to-Baku
-/// price and customs, plus the estimated total when customs is not in the
-/// price. A customs-included listing without a delivered price shows only the
-/// one-line note.
+/// and rules as web's OrderPriceBreakdownBlock: the delivered-to-Baku price and
+/// customs, nothing more. The headline price above is already the total, so no
+/// total row and no "what's included" sentence (2026-11-04, simplified, as on
+/// the source). Nothing for a customs-included listing without a delivered price.
 class OrderPriceBreakdownBlock extends StatelessWidget {
   const OrderPriceBreakdownBlock({required this.detail, super.key});
 
@@ -42,16 +42,6 @@ class OrderPriceBreakdownBlock extends StatelessWidget {
       bakuDeliveryCurrency: detail.bakuDeliveryCurrency,
       customsDutyEstimate: detail.customsDutyEstimate,
     );
-    final note = Text(
-      detail.customsIncluded == true
-          ? l10n.orderPriceNoteIncluded
-          : l10n.orderPriceNoteNotIncluded,
-      key: const Key('orderPriceNote'),
-      style: theme.textTheme.bodySmall?.copyWith(
-        color: theme.colorScheme.onSurfaceVariant,
-      ),
-    );
-
     final (OrderPriceAmount delivery, List<Widget> rows) = switch (b) {
       OrderPriceNone() => (const OrderPriceAmount(0, 'AZN', 0), const []),
       OrderPriceIncluded(:final delivery, :final customsAzn) => (
@@ -64,7 +54,7 @@ class OrderPriceBreakdownBlock extends StatelessWidget {
           ),
         ],
       ),
-      OrderPriceNotIncluded(:final delivery, :final customsAzn, :final totalAzn) =>
+      OrderPriceNotIncluded(:final delivery, :final customsAzn) =>
         (
           delivery,
           customsAzn == null
@@ -83,18 +73,11 @@ class OrderPriceBreakdownBlock extends StatelessWidget {
                     label: l10n.orderPriceCustomsEstimated,
                     value: '≈ ${_grouped(customsAzn)} ₼',
                   ),
-                  const Divider(height: AppSpacing.sm),
-                  _Row(
-                    key: const Key('orderPriceTotal'),
-                    label: l10n.orderPriceTotal,
-                    value: '≈ ${_grouped(totalAzn!)} ₼',
-                    strong: true,
-                  ),
                 ],
         ),
     };
 
-    if (b is OrderPriceNone) return note;
+    if (b is OrderPriceNone) return const SizedBox.shrink();
 
     final deliveryValue = delivery.currency == 'AZN'
         ? '${_grouped(delivery.azn)} ₼'
@@ -127,8 +110,6 @@ class OrderPriceBreakdownBlock extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xxs),
           ...rows,
-          const SizedBox(height: AppSpacing.xs),
-          note,
         ],
       ),
     );
@@ -139,19 +120,15 @@ class _Row extends StatelessWidget {
   const _Row({
     required this.label,
     required this.value,
-    this.strong = false,
     super.key,
   });
 
   final String label;
   final String value;
-  final bool strong;
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      fontWeight: strong ? FontWeight.w700 : FontWeight.w400,
-    );
+    final style = Theme.of(context).textTheme.bodyMedium;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Row(
