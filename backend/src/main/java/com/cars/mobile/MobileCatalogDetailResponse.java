@@ -35,6 +35,11 @@ public record MobileCatalogDetailResponse(
         Boolean vinVerified,
         Boolean availableByOrder,
         Boolean customsIncluded,
+        /** By-order, customs included: price delivered to Baku before customs; null = not given. */
+        BigDecimal bakuDeliveryPrice,
+        PriceCurrency bakuDeliveryPriceCurrency,
+        /** By-order, customs not included: the server's AZN customs estimate; null = not computed yet. */
+        BigDecimal customsDutyEstimate,
         Boolean creditAvailable,
         Boolean barterPossible,
         String sellerType,
@@ -86,6 +91,9 @@ public record MobileCatalogDetailResponse(
                 source.getVinVerified(),
                 source.getAvailableByOrder(),
                 source.getCustomsIncluded(),
+                source.getBakuDeliveryPrice(),
+                source.getBakuDeliveryPriceCurrency(),
+                source.getCustomsDutyEstimate(),
                 source.getCreditAvailable(),
                 source.getBarterPossible(),
                 source.getDealerId() != null ? "dealer" : "private",

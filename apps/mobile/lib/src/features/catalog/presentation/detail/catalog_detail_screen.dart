@@ -13,6 +13,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_repository.d
 import 'package:avtoline_mobile/src/features/catalog/presentation/catalog_providers.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_detail_controller.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/catalog_share_action.dart';
+import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/order_price_breakdown_block.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_detail_sections.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/catalog_similar_listings.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/detail/widgets/dealer_contact_bar.dart';
@@ -306,6 +307,13 @@ class _DetailContent extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xxs),
         _DetailMetaRow(detail: detail, listingId: detail.id),
+        // "Qiymət nədən ibarətdir" right under the price, as on web.
+        if (config.effectiveOrderListingsEnabled &&
+            detail.availableByOrder &&
+            !detail.isSold) ...[
+          const SizedBox(height: AppSpacing.sm),
+          OrderPriceBreakdownBlock(detail: detail),
+        ],
         if (detail.isSold) ...[
           const SizedBox(height: AppSpacing.sm),
           _SoldBanner(),

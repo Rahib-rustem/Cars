@@ -22,6 +22,10 @@ class CarResponse {
   CarResponse({
     this.availableByOrder,
 
+    this.bakuDeliveryPrice,
+
+    this.bakuDeliveryPriceCurrency,
+
     this.barterPossible,
 
     this.batteryCapacity,
@@ -173,6 +177,16 @@ class CarResponse {
 
   @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
   final bool? availableByOrder;
+
+  @JsonKey(name: r'bakuDeliveryPrice', required: false, includeIfNull: false)
+  final num? bakuDeliveryPrice;
+
+  @JsonKey(
+    name: r'bakuDeliveryPriceCurrency',
+    required: false,
+    includeIfNull: false,
+  )
+  final CarResponseBakuDeliveryPriceCurrencyEnum? bakuDeliveryPriceCurrency;
 
   @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
   final bool? barterPossible;
@@ -413,6 +427,8 @@ class CarResponse {
       identical(this, other) ||
       other is CarResponse &&
           other.availableByOrder == availableByOrder &&
+          other.bakuDeliveryPrice == bakuDeliveryPrice &&
+          other.bakuDeliveryPriceCurrency == bakuDeliveryPriceCurrency &&
           other.barterPossible == barterPossible &&
           other.batteryCapacity == batteryCapacity &&
           other.bodyType == bodyType &&
@@ -491,6 +507,8 @@ class CarResponse {
   @override
   int get hashCode =>
       availableByOrder.hashCode +
+      bakuDeliveryPrice.hashCode +
+      bakuDeliveryPriceCurrency.hashCode +
       barterPossible.hashCode +
       batteryCapacity.hashCode +
       bodyType.hashCode +
@@ -575,6 +593,22 @@ class CarResponse {
   String toString() {
     return toJson().toString();
   }
+}
+
+enum CarResponseBakuDeliveryPriceCurrencyEnum {
+  @JsonValue(r'AZN')
+  AZN(r'AZN'),
+  @JsonValue(r'USD')
+  USD(r'USD'),
+  @JsonValue(r'EUR')
+  EUR(r'EUR');
+
+  const CarResponseBakuDeliveryPriceCurrencyEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
 }
 
 enum CarResponseConditionEnum {

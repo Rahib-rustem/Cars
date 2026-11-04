@@ -2106,19 +2106,66 @@ class AppLocalizationsRu extends AppLocalizations {
       'У вас есть разрешение предлагать эту марку под заказ.';
 
   @override
-  String get listingCustomsTitle => 'Доставка и таможня';
+  String get listingCustomsTitle => 'Таможня';
 
   @override
   String get listingCustomsHint =>
-      'Покупатель должен знать, что входит в цену. Подробности — в описании объявления.';
+      'Цена «на заказ» — всегда цена с доставкой в Баку.';
 
   @override
-  String get listingCustomsIncluded =>
-      'В цену включены доставка и таможенная пошлина';
+  String get listingCustomsIncluded => 'Таможня включена в цену';
 
   @override
-  String get listingCustomsNotIncluded =>
-      'Доставка и таможенная пошлина не включены в цену';
+  String get listingCustomsNotIncluded => 'Таможня не включена в цену';
+
+  @override
+  String get orderPriceTitle => 'Из чего состоит цена';
+
+  @override
+  String get orderPriceDelivery => 'С доставкой в Баку';
+
+  @override
+  String get orderPriceCustoms => 'Таможенные расходы';
+
+  @override
+  String get orderPriceCustomsEstimated => 'Таможенные расходы (примерно)';
+
+  @override
+  String get orderPriceTotal => 'Итого (примерно)';
+
+  @override
+  String get orderPriceCustomsPending => 'Таможенные расходы рассчитываются…';
+
+  @override
+  String get orderPriceNoteIncluded =>
+      'В цену включены таможенные пошлины и доставка.';
+
+  @override
+  String get orderPriceNoteNotIncluded =>
+      'В цену включена доставка, таможенные пошлины не включены.';
+
+  @override
+  String get orderPriceCityAbroad => 'Привозится из-за рубежа';
+
+  @override
+  String get listingOrderPriceIncludedHint =>
+      'Цена объявления — итоговая: таможня и доставка в Баку включены.';
+
+  @override
+  String get listingOrderPriceNotIncludedHint =>
+      'Цена объявления — цена с доставкой в Баку: доставка включена, таможня нет. Покупатель увидит примерную таможню и итог.';
+
+  @override
+  String get listingOrderPriceDeliveryLabel =>
+      'С доставкой в Баку (без таможни)';
+
+  @override
+  String get listingOrderPriceDeliveryHint =>
+      'Необязательно. Если укажете, покупатель увидит, из чего состоит цена.';
+
+  @override
+  String get listingOrderPriceDeliveryAbovePrice =>
+      'Цена с доставкой не может быть выше цены объявления.';
 
   @override
   String get listingOrderRequiredTitle => 'Объявление под заказ';

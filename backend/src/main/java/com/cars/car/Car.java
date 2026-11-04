@@ -138,8 +138,15 @@ public class Car {
     @Enumerated(EnumType.STRING)
     @Column(length = 16)
     private com.cars.customs.CustomsOrigin customsOrigin;
-    /** By-order: shipping (cargo) cost is included in the price (dealer checkbox). */
+    /** By-order: shipping is in the price — always true for by-order since 2026-11-03 (the price
+     * is a delivered-to-Baku price, as on the source); kept for older clients. */
     private Boolean transportIncluded;
+    /** By-order with customs included: the price delivered to Baku before customs ("Bakı təhvili").
+     * Customs shown to buyers = price − this. Null = not given. */
+    private BigDecimal bakuDeliveryPrice;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "baku_delivery_price_currency", length = 3)
+    private PriceCurrency bakuDeliveryPriceCurrency;
     /**
      * Server-computed snapshot of the State Customs Committee calculator for by-order listings
      * (see CarService#applyCustomsDutyEstimate) — never accepted from client input. AZN.

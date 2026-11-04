@@ -225,10 +225,10 @@ class CatalogListingCard extends ConsumerWidget {
   }
 
   String _place(BuildContext context, CatalogConfig config) {
-    // The photo already carries the “Sifarişlə” badge. Repeating it here
-    // steals the only line available for the full publication date.
+    // By-order cars are not in a city yet — "Sifarişlə, bugün 21:31", as the
+    // source and web write it (2026-11-03; it used to be left empty here).
     if (config.effectiveOrderListingsEnabled && listing.availableByOrder) {
-      return '';
+      return context.l10n.catalogBadgeAvailableByOrder;
     }
     final location = listing.location?.trim();
     return location != null && location.isNotEmpty ? location : '';

@@ -269,8 +269,11 @@ export interface Car {
   customsIncluded: boolean | null;
   /** By-order: made in / shipped from — what the customs estimate is computed for. Null on legacy rows (= OTHER). */
   customsOrigin?: CustomsOrigin | null;
-  /** By-order: shipping (cargo) cost is included in the price (dealer checkbox). */
+  /** By-order: shipping is in the price — always true for by-order since 2026-11-03. */
   transportIncluded?: boolean | null;
+  /** By-order, customs included: the price delivered to Baku before customs ("Bakı təhvili"); null = not given. */
+  bakuDeliveryPrice?: number | null;
+  bakuDeliveryPriceCurrency?: PriceCurrency | null;
   /**
    * Estimated Azerbaijan import duty (AZN) from the State Customs Committee calculator,
    * computed server-side for by-order listings. Null when not by-order or not yet computed
@@ -356,8 +359,11 @@ export interface CreateCarRequest {
   customsIncluded?: boolean | null;
   /** By-order: made in / shipped from — the customs estimate's origin; absent → OTHER. */
   customsOrigin?: CustomsOrigin | null;
-  /** By-order: shipping (cargo) cost is included in the price (dealer checkbox). */
+  /** Ignored by the server since 2026-11-03 — a by-order price always includes shipping. */
   transportIncluded?: boolean | null;
+  /** By-order, customs included: the price delivered to Baku before customs; optional. */
+  bakuDeliveryPrice?: number | null;
+  bakuDeliveryPriceCurrency?: PriceCurrency | null;
   creditAvailable?: boolean;
   creditRate?: number;
   barterPossible?: boolean;

@@ -65,8 +65,11 @@ public class CarResponse {
     private Boolean customsIncluded;
     /** By-order: OTHER / FREE_TRADE — what the customs estimate was computed for. */
     private com.cars.customs.CustomsOrigin customsOrigin;
-    /** By-order: shipping (cargo) cost is included in the price. */
+    /** By-order: shipping is in the price (always true for by-order). */
     private Boolean transportIncluded;
+    /** By-order, customs included: price delivered to Baku before customs; null = not given. */
+    private BigDecimal bakuDeliveryPrice;
+    private PriceCurrency bakuDeliveryPriceCurrency;
     /** Server-computed AZN customs-duty estimate (by-order listings only); null if not computed. */
     private BigDecimal customsDutyEstimate;
     /** AZN breakdown from the government calculator, in its own order. */
@@ -191,6 +194,8 @@ public class CarResponse {
                 .customsIncluded(car.getCustomsIncluded())
                 .customsOrigin(car.getCustomsOrigin())
                 .transportIncluded(car.getTransportIncluded())
+                .bakuDeliveryPrice(car.getBakuDeliveryPrice())
+                .bakuDeliveryPriceCurrency(car.getBakuDeliveryPriceCurrency())
                 .customsDutyEstimate(car.getCustomsDutyEstimate())
                 .customsDutyBreakdown(com.cars.customs.DutyLineItem.listFrom(car.getCustomsDutyBreakdown()))
                 .customsDutyCalculatedAt(car.getCustomsDutyCalculatedAt())

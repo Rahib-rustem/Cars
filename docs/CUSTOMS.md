@@ -18,6 +18,23 @@
 | `cars` cədvəli (V98–V103) | `customs_included` (birləşmiş radio) | Yekun sütunlar: `customs_included`, `transport_included` (V102), `customs_origin` (V101). **V103** aralıq sütunları silir (`customs_shown`, `transport_cost`, `transport_cost_currency`) və boşları `false`-a normallaşdırır. Köhnə klient yalnız `customsIncluded` göndərirsə (o vaxt "nəqliyyat **və** gömrük" demək idi) `transportIncluded` da ondan götürülür |
 | Mobil API kontraktı | — | `CarResponse`-a `customsDutyEstimate/Breakdown/CalculatedAt` + `DutyLineItem` sxemi; **v2:** `customsShown`, `transportCost`, `transportCostCurrency`. Dart client yenidən generasiya olunub. Mobil tətbiqin öz UI-ı və admin `CarFormModal` hələ köhnə radio-nu göndərir — backend onu `customsShown`-a çevirir |
 
+## 1a. Sifarişlə qiymət — mənbə ilə eyni (2026-11-03, V113, budaq `feature/order-price-breakdown`)
+
+Mənbədə 10 sifarişlə elan yoxlanıldı (siyahı, 9 detal, tövsiyələr səhifəsi). Orada sifarişlə qiymət **həmişə Bakıya çatdırılmış qiymətdir**, detalda "Qiymət nədən ibarətdir" bloku var və gömrük **qiymət − Bakı təhvili** kimi göstərilir (8 elanın 8-i bu düsturla, biri "≈ 0 ₼" — hesablama yox, fərqdir). Sahibin qərarı: dilerin seçimi qalır — gömrük qiymətə daxildir, ya yox.
+
+| Sahə | Əvvəl | Sonra |
+|---|---|---|
+| Elan forması (web) | İki kart: "Gömrük daxildir" (seçiləndə kalkulyator) və "Nəqliyyat (karqo) daxildir" | **Bir checkbox, defolt seçili:** "Gömrük qiymətə daxildir". Seçili → qiymət yekundur; istəyə bağlı **"Bakı təhvili (gömrüksüz)"** (məbləğ + valyuta) və canlı "Gömrük xərcləri ≈ qiymət − təhvil". Seçilməyib → qiymət Bakı təhvilidir; mənşə + DGK təxmini + "Cəmi (təxmini)". **Nəqliyyat kartı çıxdı** — sifarişlə qiymət həmişə çatdırılma daxil. Sifarişlə elanda **şəhər soruşulmur** |
+| Elan forması (mobil) | "Daxildir / daxil deyil" radio, defolt yox | Eyni radio, **defolt "daxildir"**; daxildirsə Bakı təhvili sahəsi + canlı gömrük; seçimə görə izah; şəhər seçimi gizlənir |
+| Detal (web + mobil) | Web: ⓘ paneli və qiymət altında "Qiymətə … daxildir" sətri; mobil: heç nə | **"Qiymət nədən ibarətdir"** bloku: daxildirsə Bakı təhvili (X $ ≈ Y ₼) + Gömrük xərcləri ≈ (qiymət − Y); daxil deyilsə Bakı təhvili (= qiymət) + Gömrük xərcləri (təxmini) ⓘ + Cəmi (təxmini); hesablanmayıbsa "hesablanır…". Altında qayda sətri. Daxildir, amma təhvil yazılmayıb → yalnız qayda sətri. "Şəhər" sətri → **"Xaricdən gətirilir"** |
+| Kart (web + mobil) | Web: "Gömrük daxildir" yaşıl sətri; mobil: alt sətir boş | Yaşıl sətir çıxdı; alt sətir **"Sifarişlə, tarix"** (mənbədəki kimi) |
+| Backend | `transportIncluded` dilerin seçimi | `transportIncluded` sifarişlədə **həmişə true** (V113 köhnələri də); yeni `bakuDeliveryPrice` + `bakuDeliveryPriceCurrency` (yalnız gömrük daxil olanda saxlanır, valyuta defolt USD); qiymətdən çoxdursa `listing.order_delivery_above_price` (400). Valyuta: `DisplayRates` (1 $ = 1.70 ₼, 1 € = 1.85 ₼ — web/mobil ilə eyni) |
+| Mobil API | Detalda gömrük məlumatı yox idi | `MobileCatalogDetailResponse` + `CreateCarRequest`/`CarResponse`: `bakuDeliveryPrice`, `bakuDeliveryPriceCurrency`, detalda `customsDutyEstimate`; Dart klient yenidən generasiya |
+
+Testlər: backend `CustomsDutyListingIntegrationTest` (6 yeni), `CarServiceOrderListingIntegrationTest`, `DisplayRatesTest`; web `orderExtraCosts.test.ts`, `OrderPriceInfo.test.tsx`, `ListingOrderCostsField.test.tsx`, `listingFormSchema.test.ts`, `CarCard.test.tsx`; mobil `order_price_breakdown_test`, `order_price_breakdown_block_test`, `listing_commercial_details_test`, `listing_request_mapper_test`, `catalog_listing_card_test`.
+
+Mənbədə olan, bizdə hələ olmayan: "Sifarişlə" nişanının yanında tövsiyələr səhifəsinə keçid (alıcı üçün 7 bənd); axtarışda "Hamısı / Satışdadır / Sifarişlə" seçimi və başlıqda "Sifarişlə" menyusu.
+
 ## 2. DGK API — kəşf edilmiş faktlar (2026-10-17, canlı yoxlanılıb)
 
 - `POST https://c2b-fbusiness.customs.gov.az/api/v1/dictionaries/calAutoDutyv2` — açar/token **tələb etmir**.

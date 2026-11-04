@@ -1,60 +1,69 @@
 import { describe, expect, it } from 'vitest';
-import { includedCardKey, includedPhraseKey, orderPriceInfo } from './orderExtraCosts';
+import { orderPriceBreakdown } from './orderExtraCosts';
 
-type Input = Parameters<typeof orderPriceInfo>[0];
+type Input = Parameters<typeof orderPriceBreakdown>[0];
 
-const base: Input = {
+// The source's own listings (2026-11-03) — customs = total − delivered price, 1 $ = 1.70 ₼.
+const changan: Input = {
   availableByOrder: true,
-  price: 45000,
+  price: 28200,
   priceCurrency: 'AZN',
-  customsIncluded: false,
-  transportIncluded: false,
-  customsDutyEstimate: 7478.8,
+  customsIncluded: true,
+  bakuDeliveryPrice: 12800,
+  bakuDeliveryPriceCurrency: 'USD',
+  customsDutyEstimate: 5902,
 };
 
-describe('orderPriceInfo', () => {
-  it('customs NOT included: estimate on top, total = price + customs', () => {
-    const info = orderPriceInfo(base);
-    expect(info.customsIncluded).toBe(false);
-    expect(info.customsAzn).toBe(7478.8);
-    expect(info.totalWithCustomsAzn).toBeCloseTo(52478.8);
+describe('orderPriceBreakdown', () => {
+  it('customs included + delivered price: customs = price − delivered price (Changan Oshan X5 Plus)', () => {
+    const b = orderPriceBreakdown(changan);
+    expect(b.kind).toBe('included');
+    if (b.kind !== 'included') return;
+    expect(b.delivery).toEqual({ amount: 12800, currency: 'USD', azn: 21760 });
+    expect(b.customsAzn).toBe(6440);
   });
 
-  it('customs included: no total — the price already is it', () => {
-    const info = orderPriceInfo({ ...base, customsIncluded: true });
-    expect(info.customsIncluded).toBe(true);
-    expect(info.customsAzn).toBe(7478.8);
-    expect(info.totalWithCustomsAzn).toBeNull();
+  it('a USD total converts too (BMW X7: 65 000 $ total, 48 000 $ delivered → 28 900 ₼)', () => {
+    const b = orderPriceBreakdown({ ...changan, price: 65000, priceCurrency: 'USD', bakuDeliveryPrice: 48000 });
+    expect(b.kind === 'included' && b.customsAzn).toBe(28900);
   });
 
-  it('converts a foreign price to AZN before adding customs', () => {
-    expect(orderPriceInfo({ ...base, price: 20000, priceCurrency: 'USD' }).totalWithCustomsAzn).toBeCloseTo(41478.8);
+  it('delivered price equal to the total: customs 0, still shown (the source shows "≈ 0 ₼")', () => {
+    const b = orderPriceBreakdown({ ...changan, price: 36000, priceCurrency: 'USD', bakuDeliveryPrice: 36000 });
+    expect(b.kind === 'included' && b.customsAzn).toBe(0);
   });
 
-  it('pending estimate: no total', () => {
-    const info = orderPriceInfo({ ...base, customsDutyEstimate: null });
-    expect(info.customsPending).toBe(true);
-    expect(info.totalWithCustomsAzn).toBeNull();
+  it('customs included without a delivered price: nothing to break down', () => {
+    expect(orderPriceBreakdown({ ...changan, bakuDeliveryPrice: null }).kind).toBe('none');
+  });
+
+  it('customs included ignores the server estimate — the dealer\'s own figures win', () => {
+    const b = orderPriceBreakdown({ ...changan, customsDutyEstimate: 99999 });
+    expect(b.kind === 'included' && b.customsAzn).toBe(6440);
+  });
+
+  it('customs NOT included: the price is the delivered price, estimate on top, total = both', () => {
+    const b = orderPriceBreakdown({
+      ...changan,
+      customsIncluded: false,
+      price: 12800,
+      priceCurrency: 'USD',
+      bakuDeliveryPrice: null,
+    });
+    expect(b.kind).toBe('notIncluded');
+    if (b.kind !== 'notIncluded') return;
+    expect(b.delivery).toEqual({ amount: 12800, currency: 'USD', azn: 21760 });
+    expect(b.customsAzn).toBe(5902);
+    expect(b.totalAzn).toBe(27662);
+  });
+
+  it('customs NOT included while the estimate is pending: no total yet', () => {
+    const b = orderPriceBreakdown({ ...changan, customsIncluded: false, customsDutyEstimate: null });
+    expect(b.kind === 'notIncluded' && b.customsAzn).toBeNull();
+    expect(b.kind === 'notIncluded' && b.totalAzn).toBeNull();
   });
 
   it('in-stock listings carry nothing, whatever stale data says', () => {
-    const info = orderPriceInfo({ ...base, availableByOrder: false, customsIncluded: true, transportIncluded: true });
-    expect(info.byOrder).toBe(false);
-    expect(info.customsIncluded).toBe(false);
-    expect(info.transportIncluded).toBe(false);
-    expect(info.customsAzn).toBeNull();
-  });
-});
-
-describe('included phrases', () => {
-  it('picks the line for each combination, none when nothing is included', () => {
-    expect(includedPhraseKey(true, true)).toBe('customs.price.included.both');
-    expect(includedPhraseKey(true, false)).toBe('customs.price.included.customs');
-    expect(includedPhraseKey(false, true)).toBe('customs.price.included.transport');
-    expect(includedPhraseKey(false, false)).toBeNull();
-    expect(includedCardKey(true, true)).toBe('customs.card.included.both');
-    expect(includedCardKey(true, false)).toBe('customs.card.included.customs');
-    expect(includedCardKey(false, true)).toBe('customs.card.included.transport');
-    expect(includedCardKey(false, false)).toBeNull();
+    expect(orderPriceBreakdown({ ...changan, availableByOrder: false }).kind).toBe('none');
   });
 });

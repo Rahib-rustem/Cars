@@ -2096,19 +2096,65 @@ class AppLocalizationsAz extends AppLocalizations {
       'Bu marka üzrə sifarişlə satış icazəniz var.';
 
   @override
-  String get listingCustomsTitle => 'Gömrük və nəqliyyat';
+  String get listingCustomsTitle => 'Gömrük';
 
   @override
   String get listingCustomsHint =>
-      'Alıcı qiymətə nə daxil olduğunu bilsin. Ətraflı şərtləri elan təsvirində yaza bilərsiniz.';
+      'Sifarişlə qiymət həmişə Bakıya çatdırılmış qiymətdir.';
 
   @override
-  String get listingCustomsIncluded =>
-      'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir';
+  String get listingCustomsIncluded => 'Gömrük qiymətə daxildir';
 
   @override
-  String get listingCustomsNotIncluded =>
-      'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxil deyil';
+  String get listingCustomsNotIncluded => 'Gömrük qiymətə daxil deyil';
+
+  @override
+  String get orderPriceTitle => 'Qiymət nədən ibarətdir';
+
+  @override
+  String get orderPriceDelivery => 'Bakı təhvili';
+
+  @override
+  String get orderPriceCustoms => 'Gömrük xərcləri';
+
+  @override
+  String get orderPriceCustomsEstimated => 'Gömrük xərcləri (təxmini)';
+
+  @override
+  String get orderPriceTotal => 'Cəmi (təxmini)';
+
+  @override
+  String get orderPriceCustomsPending => 'Gömrük xərcləri hesablanır…';
+
+  @override
+  String get orderPriceNoteIncluded =>
+      'Qiymətə gömrük rüsumları və çatdırılma xərcləri daxildir.';
+
+  @override
+  String get orderPriceNoteNotIncluded =>
+      'Qiymətə çatdırılma daxildir, gömrük rüsumları daxil deyil.';
+
+  @override
+  String get orderPriceCityAbroad => 'Xaricdən gətirilir';
+
+  @override
+  String get listingOrderPriceIncludedHint =>
+      'Elanın qiyməti yekun qiymətdir: gömrük və Bakıya çatdırılma daxil.';
+
+  @override
+  String get listingOrderPriceNotIncludedHint =>
+      'Elanın qiyməti Bakı təhvili qiymətidir: çatdırılma daxil, gömrük daxil deyil. Alıcı təxmini gömrüyü və cəmi görəcək.';
+
+  @override
+  String get listingOrderPriceDeliveryLabel => 'Bakı təhvili (gömrüksüz)';
+
+  @override
+  String get listingOrderPriceDeliveryHint =>
+      'İstəyə bağlıdır. Yazsanız, alıcı qiymətin nədən ibarət olduğunu görəcək.';
+
+  @override
+  String get listingOrderPriceDeliveryAbovePrice =>
+      'Bakı təhvili elanın qiymətindən çox ola bilməz.';
 
   @override
   String get listingOrderRequiredTitle => 'Sifarişlə elan';

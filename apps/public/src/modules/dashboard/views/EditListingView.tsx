@@ -78,10 +78,12 @@ function carToForm(car: Car): ListingFormState {
     hasShowroom: car.hasShowroom,
     vinVerified: car.vinVerified,
     availableByOrder: car.availableByOrder,
-    customsIncluded: Boolean(car.customsIncluded),
+    // A listing turned by-order while editing starts "customs included", as a new one does.
+    customsIncluded: car.availableByOrder ? Boolean(car.customsIncluded) : true,
     // No origin stored (pre-V101) → OTHER, which is also how those rows were computed.
     customsOrigin: car.customsOrigin ?? 'OTHER',
-    transportIncluded: Boolean(car.transportIncluded),
+    bakuDeliveryPrice: car.bakuDeliveryPrice != null ? String(car.bakuDeliveryPrice) : '',
+    bakuDeliveryPriceCurrency: car.bakuDeliveryPriceCurrency ?? 'USD',
     creditAvailable: car.creditAvailable,
     barterPossible: car.barterPossible,
     imageUrls: car.media.filter((m) => m.mediaType === 'IMAGE').map((m) => m.url),

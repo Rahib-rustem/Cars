@@ -174,35 +174,39 @@ class CarServiceOrderListingIntegrationTest {
         assertEquals(null, saved.getCustomsIncluded());
     }
 
+    /** 2026-11-03: a by-order price is always a delivered-to-Baku price — shipping is in it whatever
+     * a client sends; customs is the dealer's one choice. */
     @Test
-    void byOrder_twoIndependentIncludedCheckboxes_persistAsSent() {
+    void byOrder_customsIsTheDealersChoice_shippingIsAlwaysIncluded() {
         User user = newDealerUser();
         newDealer(user, SalonStatus.ACTIVE);
 
-        for (boolean customs : new boolean[] {true, false}) {
-            for (boolean transport : new boolean[] {true, false}) {
-                CreateCarRequest request = orderRequest("Hyundai");
-                request.setCustomsIncluded(customs);
-                request.setTransportIncluded(transport);
-                CarResponse created = carService.createCar(request, user.getId());
-                assertEquals(customs, created.getCustomsIncluded(), "customs " + customs + "/" + transport);
-                assertEquals(transport, created.getTransportIncluded(), "transport " + customs + "/" + transport);
-            }
+        // Four listings (the create rate limit allows no more here): each customs answer, and a
+        // client's shipping answer true / false / absent — shipping is stored as included every time.
+        Object[][] cases = {{true, false}, {false, true}, {true, null}, {false, false}};
+        for (Object[] c : cases) {
+            boolean customs = (Boolean) c[0];
+            Boolean transport = (Boolean) c[1];
+            CreateCarRequest request = orderRequest("Hyundai");
+            request.setCustomsIncluded(customs);
+            request.setTransportIncluded(transport);
+            CarResponse created = carService.createCar(request, user.getId());
+            assertEquals(customs, created.getCustomsIncluded(), "customs " + customs + "/" + transport);
+            assertEquals(Boolean.TRUE, created.getTransportIncluded(), "transport " + customs + "/" + transport);
         }
     }
 
     @Test
-    void byOrder_nothingTicked_isValid_andStoredAsNotIncluded() {
+    void byOrder_noCustomsAnswer_isValid_andStoredAsNotIncluded() {
         User user = newDealerUser();
         newDealer(user, SalonStatus.ACTIVE);
 
         CreateCarRequest request = orderRequest("Hyundai");
         request.setCustomsIncluded(null);
-        request.setTransportIncluded(false);
         CarResponse created = carService.createCar(request, user.getId());
 
         assertEquals(Boolean.FALSE, created.getCustomsIncluded());
-        assertEquals(Boolean.FALSE, created.getTransportIncluded());
+        assertEquals(Boolean.TRUE, created.getTransportIncluded());
         assertEquals(com.cars.customs.CustomsOrigin.OTHER, created.getCustomsOrigin());
     }
 
@@ -220,26 +224,6 @@ class CarServiceOrderListingIntegrationTest {
         unspecified.setCustomsOrigin(null);
         assertEquals(com.cars.customs.CustomsOrigin.OTHER,
                 carService.createCar(unspecified, user.getId()).getCustomsOrigin());
-    }
-
-    @Test
-    void byOrder_legacyClient_singleAnswerMeantTransportAndCustoms() {
-        User user = newDealerUser();
-        newDealer(user, SalonStatus.ACTIVE);
-
-        CreateCarRequest included = orderRequest("Hyundai");
-        included.setCustomsIncluded(true);
-        included.setTransportIncluded(null); // older client: no separate shipping answer
-        CarResponse a = carService.createCar(included, user.getId());
-        assertEquals(Boolean.TRUE, a.getCustomsIncluded());
-        assertEquals(Boolean.TRUE, a.getTransportIncluded());
-
-        CreateCarRequest notIncluded = orderRequest("Hyundai");
-        notIncluded.setCustomsIncluded(false);
-        notIncluded.setTransportIncluded(null);
-        CarResponse b = carService.createCar(notIncluded, user.getId());
-        assertEquals(Boolean.FALSE, b.getCustomsIncluded());
-        assertEquals(Boolean.FALSE, b.getTransportIncluded());
     }
 
     @Test

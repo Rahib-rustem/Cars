@@ -47,7 +47,7 @@ import { VinLookupRow } from '../components/VinLookupRow';
 import { SalonInfoCard } from '../components/SalonInfoCard';
 import { carsApi } from '../services/carsApi';
 import { getDealer } from '@/modules/dealers/views/DealerDetailView';
-import { OrderIncludedNote, OrderPriceInfoButton } from '@/modules/customs/components/OrderPriceInfo';
+import { OrderPriceBreakdownBlock } from '@/modules/customs/components/OrderPriceInfo';
 
 
 export async function getCar(slug: string): Promise<Car | null> {
@@ -201,7 +201,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     .join(' / ');
 
   const specs = [
-    car.location    ? { label: t('car.location'), value: car.location } : null,
+    // By-order cars are not in a city yet — the source writes "Xaricdən gətirilir" here.
+    car.availableByOrder ? { label: t('car.location'), value: t('order.price.cityAbroad') }
+      : car.location ? { label: t('car.location'), value: car.location } : null,
     { label: t('car.year'),         value: car.year },
     car.bodyType    ? { label: t('car.body'), value: car.bodyType } : null,
     car.color       ? { label: t('car.color'),  value: car.color } : null,
@@ -406,14 +408,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   className="shrink-0"
                 />
               </div>
-              {/* The tag bleeds to the screen edge, so on mobile the info icon (and the
-                  "Qiymətə … daxildir" line) sit right under it, right-aligned. */}
-              {showOrderPriceInfo ? (
-                <div className="-mt-1 flex items-center justify-end gap-1">
-                  <OrderIncludedNote car={car} className="text-right" />
-                  <OrderPriceInfoButton car={car} className="shrink-0" />
-                </div>
-              ) : null}
+              {/* Mobile: "Qiymət nədən ibarətdir" right under the price tag (desktop: in the card). */}
+              {showOrderPriceInfo ? <OrderPriceBreakdownBlock car={car} className="mt-1 lg:hidden" /> : null}
               {/* View count + posted date + report, all on one line, right under
                   the title — as high on the page as it can go, not buried in the
                   price card below (which pushed it down under badges/highlights
@@ -464,11 +460,10 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                     isSold={isSold}
                     t={t}
                   />
-                  {showOrderPriceInfo ? <OrderPriceInfoButton car={car} className="shrink-0" /> : null}
                 </div>
                 <ListingDetailActions carId={car.id} />
               </div>
-              {showOrderPriceInfo ? <OrderIncludedNote car={car} className="mt-1 hidden lg:block" /> : null}
+              {showOrderPriceInfo ? <OrderPriceBreakdownBlock car={car} className="mt-3 hidden lg:block" /> : null}
               {isSold ? (
                 <p className="mt-1 text-sm font-semibold text-slate-700 lg:mt-1">{t('car.sold.banner')}</p>
               ) : null}

@@ -21,6 +21,10 @@ class CreateCarRequest {
   CreateCarRequest({
     this.availableByOrder,
 
+    this.bakuDeliveryPrice,
+
+    this.bakuDeliveryPriceCurrency,
+
     this.barterPossible,
 
     this.batteryCapacity,
@@ -112,6 +116,18 @@ class CreateCarRequest {
 
   @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
   final bool? availableByOrder;
+
+  // minimum: 0.01
+  @JsonKey(name: r'bakuDeliveryPrice', required: false, includeIfNull: false)
+  final num? bakuDeliveryPrice;
+
+  @JsonKey(
+    name: r'bakuDeliveryPriceCurrency',
+    required: false,
+    includeIfNull: false,
+  )
+  final CreateCarRequestBakuDeliveryPriceCurrencyEnum?
+  bakuDeliveryPriceCurrency;
 
   @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
   final bool? barterPossible;
@@ -257,6 +273,8 @@ class CreateCarRequest {
       identical(this, other) ||
       other is CreateCarRequest &&
           other.availableByOrder == availableByOrder &&
+          other.bakuDeliveryPrice == bakuDeliveryPrice &&
+          other.bakuDeliveryPriceCurrency == bakuDeliveryPriceCurrency &&
           other.barterPossible == barterPossible &&
           other.batteryCapacity == batteryCapacity &&
           other.bodyType == bodyType &&
@@ -305,6 +323,8 @@ class CreateCarRequest {
   @override
   int get hashCode =>
       availableByOrder.hashCode +
+      bakuDeliveryPrice.hashCode +
+      bakuDeliveryPriceCurrency.hashCode +
       barterPossible.hashCode +
       batteryCapacity.hashCode +
       bodyType.hashCode +
@@ -359,6 +379,22 @@ class CreateCarRequest {
   String toString() {
     return toJson().toString();
   }
+}
+
+enum CreateCarRequestBakuDeliveryPriceCurrencyEnum {
+  @JsonValue(r'AZN')
+  AZN(r'AZN'),
+  @JsonValue(r'USD')
+  USD(r'USD'),
+  @JsonValue(r'EUR')
+  EUR(r'EUR');
+
+  const CreateCarRequestBakuDeliveryPriceCurrencyEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
 }
 
 enum CreateCarRequestConditionEnum {
