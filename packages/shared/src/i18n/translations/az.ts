@@ -5,7 +5,7 @@ const az = {
   'nav.home':      'Ana səhifə',
   'nav.cars':      'Avtomobillər',
   'nav.dealers':   'Avtosalonlar',
-  'nav.post':      'Pulsuz elan',
+  'nav.post':      'Yeni elan',
   'nav.login':     'Daxil ol',
   'nav.logout':    'Çıxış',
   'nav.dashboard': 'Kabinet',
