@@ -85,13 +85,16 @@ export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
         ) : null}
       </div>
 
-      <FormSection id="location" label={t('car.location')} error={err('location')} hideErrorMessage>
-        <CityGridPicker
-          value={form.location}
-          onChange={(location) => onChange({ location })}
-          error={err('location')}
-        />
-      </FormSection>
+      {/* By-order cars are not in a city yet — buyers read "Xaricdən gətirilir", as on the source. */}
+      {form.availableByOrder ? null : (
+        <FormSection id="location" label={t('car.location')} error={err('location')} hideErrorMessage>
+          <CityGridPicker
+            value={form.location}
+            onChange={(location) => onChange({ location })}
+            error={err('location')}
+          />
+        </FormSection>
+      )}
 
       <ListingBadgePicker
         title={t('car.listingBadges')}

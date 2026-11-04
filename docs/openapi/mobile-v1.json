@@ -2327,6 +2327,15 @@
           "availableByOrder" : {
             "type" : "boolean"
           },
+          "bakuDeliveryPrice" : {
+            "minimum" : 0.01,
+            "exclusiveMinimum" : false,
+            "type" : "number"
+          },
+          "bakuDeliveryPriceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
           "barterPossible" : {
             "type" : "boolean"
           },
@@ -2532,6 +2541,13 @@
         "properties" : {
           "availableByOrder" : {
             "type" : "boolean"
+          },
+          "bakuDeliveryPrice" : {
+            "type" : "number"
+          },
+          "bakuDeliveryPriceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
           },
           "barterPossible" : {
             "type" : "boolean"
@@ -5015,6 +5031,13 @@
           "availableByOrder" : {
             "type" : "boolean"
           },
+          "bakuDeliveryPrice" : {
+            "type" : "number"
+          },
+          "bakuDeliveryPriceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
           "barterPossible" : {
             "type" : "boolean"
           },
@@ -5036,6 +5059,9 @@
           },
           "creditAvailable" : {
             "type" : "boolean"
+          },
+          "customsDutyEstimate" : {
+            "type" : "number"
           },
           "customsIncluded" : {
             "type" : "boolean"

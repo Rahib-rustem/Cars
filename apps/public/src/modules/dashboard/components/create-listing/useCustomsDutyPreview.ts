@@ -45,9 +45,9 @@ export function customsPreviewRequest(form: PreviewFields): CustomsDutyRequest |
  */
 export function useCustomsDutyPreview(form: PreviewFields): CustomsPreviewState {
   const [state, setState] = useState<CustomsPreviewState>({ status: 'off' });
-  // Only once the dealer ticked "customs is included" and an origin is set — the origin changes
-  // the import duty, so there is no honest number to show before that.
-  const active = form.availableByOrder && form.customsIncluded !== false;
+  // Only when customs is NOT in the price (2026-11-03) — then buyers see this estimate on top of the
+  // delivered price — and once an origin is set, which changes the import duty.
+  const active = form.availableByOrder && form.customsIncluded === false;
   const request = active ? customsPreviewRequest(form) : null;
   const requestKey = request ? JSON.stringify(request) : null;
   const needsOrigin = active && !form.customsOrigin;

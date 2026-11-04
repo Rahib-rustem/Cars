@@ -542,25 +542,41 @@ public class CarService {
     }
 
     /**
-     * By-order: what the price already includes — two independent dealer checkboxes, customs
-     * (customsIncluded) and shipping/cargo (transportIncluded). The customs estimate is computed
-     * either way (for customsOrigin, default OTHER) so buyers see it: as "included ≈ X" or as
-     * "+ ≈ X on top". Older clients send only customsIncluded, which then meant "transport AND
-     * customs" — so it also fills transportIncluded when that is absent. In-stock: nothing.
+     * By-order, as on the source (2026-11-03): the price is a delivered-to-Baku price, so shipping is
+     * always in it. One dealer checkbox says whether customs is in it too:
+     * <ul>
+     *   <li>included — the price is the total; the dealer may add the delivered price before customs
+     *       ("Bakı təhvili"), and buyers see customs = price − that. It cannot exceed the price.</li>
+     *   <li>not included — the price is the delivered price itself; buyers see the server's customs
+     *       estimate on top (computed for customsOrigin, default OTHER).</li>
+     * </ul>
+     * In-stock: nothing.
      */
     static void applyOrderExtraCosts(Car car, CreateCarRequest request, boolean byOrder) {
         if (!byOrder) {
             car.setCustomsIncluded(null);
             car.setCustomsOrigin(null);
             car.setTransportIncluded(null);
+            car.setBakuDeliveryPrice(null);
+            car.setBakuDeliveryPriceCurrency(null);
             return;
         }
         boolean customsIncluded = Boolean.TRUE.equals(request.getCustomsIncluded());
         car.setCustomsIncluded(customsIncluded);
-        car.setTransportIncluded(request.getTransportIncluded() != null
-                ? request.getTransportIncluded()
-                : customsIncluded);
+        car.setTransportIncluded(true);
         car.setCustomsOrigin(com.cars.customs.CustomsOrigin.orDefault(request.getCustomsOrigin()));
+        BigDecimal delivery = customsIncluded ? request.getBakuDeliveryPrice() : null;
+        PriceCurrency deliveryCurrency = delivery == null ? null
+                : request.getBakuDeliveryPriceCurrency() != null ? request.getBakuDeliveryPriceCurrency() : PriceCurrency.USD;
+        if (delivery != null) {
+            BigDecimal deliveryAzn = com.cars.customs.DisplayRates.toAzn(delivery, deliveryCurrency);
+            BigDecimal priceAzn = com.cars.customs.DisplayRates.toAzn(car.getPrice(), car.getPriceCurrency());
+            if (priceAzn != null && deliveryAzn.compareTo(priceAzn) > 0) {
+                throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_DELIVERY_ABOVE_PRICE);
+            }
+        }
+        car.setBakuDeliveryPrice(delivery);
+        car.setBakuDeliveryPriceCurrency(deliveryCurrency);
     }
 
     /** dealers.phone (business contact) when set, else the dealer's own login phone. */

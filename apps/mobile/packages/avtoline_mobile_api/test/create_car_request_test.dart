@@ -12,6 +12,16 @@ void main() {
       // TODO
     });
 
+    // num bakuDeliveryPrice
+    test('to test the property `bakuDeliveryPrice`', () async {
+      // TODO
+    });
+
+    // String bakuDeliveryPriceCurrency
+    test('to test the property `bakuDeliveryPriceCurrency`', () async {
+      // TODO
+    });
+
     // bool barterPossible
     test('to test the property `barterPossible`', () async {
       // TODO

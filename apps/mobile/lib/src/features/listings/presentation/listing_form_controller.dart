@@ -550,13 +550,24 @@ final class ListingFormController extends ChangeNotifier {
     await updateCommercial(
       draft.commercial.copyWith(
         availableByOrder: value,
-        customsIncluded: value ? draft.commercial.customsIncluded : null,
+        // On by default, as on the source and web (2026-11-03).
+        customsIncluded: value ? (draft.commercial.customsIncluded ?? true) : null,
       ),
     );
   }
 
   Future<void> setCustomsIncluded(bool value) async {
     await updateCommercial(draft.commercial.copyWith(customsIncluded: value));
+  }
+
+  Future<void> setBakuDeliveryPrice(String value) async {
+    await updateCommercial(draft.commercial.copyWith(bakuDeliveryPrice: value));
+  }
+
+  Future<void> setBakuDeliveryCurrency(ListingCurrency value) async {
+    await updateCommercial(
+      draft.commercial.copyWith(bakuDeliveryCurrency: value),
+    );
   }
 
   Future<void> selectModel(ListingCatalogOption? model) async {

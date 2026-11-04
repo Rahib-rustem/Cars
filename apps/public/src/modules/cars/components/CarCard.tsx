@@ -16,7 +16,6 @@ import {
 } from '@cars/shared';
 import { PUBLIC_ORDER_LISTINGS_ENABLED } from '@cars/shared/product';
 import { ListingImageBadges } from '@/design-system';
-import { includedCardKey } from '@/modules/customs/lib/orderExtraCosts';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { FavoriteButton } from '@/modules/favorites/components/FavoriteButton';
 import { useI18n } from '@/shared/contexts/I18nContext';
@@ -76,11 +75,6 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
       )
     : null;
   const place = car.availableByOrder ? t('badge.order') : location;
-  // By-order: a short "Gömrük daxildir" under the price when the dealer says the price includes
-  // customs and/or shipping — nothing when neither (the card has no room for more).
-  const includedKey = car.availableByOrder
-    ? includedCardKey(car.customsIncluded === true, car.transportIncluded === true)
-    : null;
   const priceRow = buildListingCardPriceRow({
     price: car.price,
     priceCurrency: car.priceCurrency,
@@ -180,12 +174,6 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
             primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
           />
         </div>
-        {includedKey ? (
-          <p data-testid="card-included-note" className="truncate text-[11px] font-semibold leading-snug text-emerald-700">
-            {t(includedKey)}
-          </p>
-        ) : null}
-
         <h2
           className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"
           title={title}

@@ -3954,26 +3954,110 @@ abstract class AppLocalizations {
   /// No description provided for @listingCustomsTitle.
   ///
   /// In az, this message translates to:
-  /// **'Gömrük və nəqliyyat'**
+  /// **'Gömrük'**
   String get listingCustomsTitle;
 
   /// No description provided for @listingCustomsHint.
   ///
   /// In az, this message translates to:
-  /// **'Alıcı qiymətə nə daxil olduğunu bilsin. Ətraflı şərtləri elan təsvirində yaza bilərsiniz.'**
+  /// **'Sifarişlə qiymət həmişə Bakıya çatdırılmış qiymətdir.'**
   String get listingCustomsHint;
 
   /// No description provided for @listingCustomsIncluded.
   ///
   /// In az, this message translates to:
-  /// **'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir'**
+  /// **'Gömrük qiymətə daxildir'**
   String get listingCustomsIncluded;
 
   /// No description provided for @listingCustomsNotIncluded.
   ///
   /// In az, this message translates to:
-  /// **'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxil deyil'**
+  /// **'Gömrük qiymətə daxil deyil'**
   String get listingCustomsNotIncluded;
+
+  /// No description provided for @orderPriceTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət nədən ibarətdir'**
+  String get orderPriceTitle;
+
+  /// No description provided for @orderPriceDelivery.
+  ///
+  /// In az, this message translates to:
+  /// **'Bakı təhvili'**
+  String get orderPriceDelivery;
+
+  /// No description provided for @orderPriceCustoms.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük xərcləri'**
+  String get orderPriceCustoms;
+
+  /// No description provided for @orderPriceCustomsEstimated.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük xərcləri (təxmini)'**
+  String get orderPriceCustomsEstimated;
+
+  /// No description provided for @orderPriceTotal.
+  ///
+  /// In az, this message translates to:
+  /// **'Cəmi (təxmini)'**
+  String get orderPriceTotal;
+
+  /// No description provided for @orderPriceCustomsPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük xərcləri hesablanır…'**
+  String get orderPriceCustomsPending;
+
+  /// No description provided for @orderPriceNoteIncluded.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymətə gömrük rüsumları və çatdırılma xərcləri daxildir.'**
+  String get orderPriceNoteIncluded;
+
+  /// No description provided for @orderPriceNoteNotIncluded.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymətə çatdırılma daxildir, gömrük rüsumları daxil deyil.'**
+  String get orderPriceNoteNotIncluded;
+
+  /// No description provided for @orderPriceCityAbroad.
+  ///
+  /// In az, this message translates to:
+  /// **'Xaricdən gətirilir'**
+  String get orderPriceCityAbroad;
+
+  /// No description provided for @listingOrderPriceIncludedHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanın qiyməti yekun qiymətdir: gömrük və Bakıya çatdırılma daxil.'**
+  String get listingOrderPriceIncludedHint;
+
+  /// No description provided for @listingOrderPriceNotIncludedHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanın qiyməti Bakı təhvili qiymətidir: çatdırılma daxil, gömrük daxil deyil. Alıcı təxmini gömrüyü və cəmi görəcək.'**
+  String get listingOrderPriceNotIncludedHint;
+
+  /// No description provided for @listingOrderPriceDeliveryLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Bakı təhvili (gömrüksüz)'**
+  String get listingOrderPriceDeliveryLabel;
+
+  /// No description provided for @listingOrderPriceDeliveryHint.
+  ///
+  /// In az, this message translates to:
+  /// **'İstəyə bağlıdır. Yazsanız, alıcı qiymətin nədən ibarət olduğunu görəcək.'**
+  String get listingOrderPriceDeliveryHint;
+
+  /// No description provided for @listingOrderPriceDeliveryAbovePrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Bakı təhvili elanın qiymətindən çox ola bilməz.'**
+  String get listingOrderPriceDeliveryAbovePrice;
 
   /// No description provided for @listingOrderRequiredTitle.
   ///

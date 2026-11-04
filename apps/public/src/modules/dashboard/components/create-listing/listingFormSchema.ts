@@ -1,6 +1,6 @@
 import type { CreateCarRequest, CustomsOrigin, FuelType, Transmission, CarCondition, PriceCurrency } from '@cars/types';
 import { LISTING_MEDIA } from '@cars/shared/media';
-import { containsProfanePersonName } from '@cars/shared';
+import { containsProfanePersonName, convertForeignToAzn } from '@cars/shared';
 import { getUploadedImageDimensions } from '@/shared/hooks/useMediaUpload';
 
 /** Shape of the multi-step form state — all fields optional until submitted */
@@ -59,12 +59,16 @@ export interface ListingFormState {
   hasShowroom:      boolean;
   vinVerified:      boolean;
   availableByOrder: boolean;
-  /** By-order checkbox: customs duty is included in the price (reveals origin + estimate). */
+  /**
+   * By-order checkbox (on by default, as on the source): customs is in the price, which is then the
+   * total. Off: the price is the delivered-to-Baku price and buyers see the customs estimate on top.
+   */
   customsIncluded: boolean;
   /** By-order: made in / shipped from. Defaults to OTHER (by-order imports are almost all non-CIS). */
   customsOrigin: CustomsOrigin | '';
-  /** By-order checkbox: shipping (cargo) cost is included in the price. */
-  transportIncluded: boolean;
+  /** By-order, customs included: price delivered to Baku before customs ("Bakı təhvili"), optional. */
+  bakuDeliveryPrice: string;
+  bakuDeliveryPriceCurrency: PriceCurrency;
   creditAvailable:  boolean;
   barterPossible:   boolean;
 
@@ -83,7 +87,7 @@ export const EMPTY_FORM: ListingFormState = {
   hasHit: false, painted: false, forParts: false,
   contactName: '', contactPhone: '', contactEmail: '',
   isOfficial: false, hasShowroom: false, vinVerified: false,
-  availableByOrder: false, customsIncluded: false, customsOrigin: 'OTHER', transportIncluded: false,
+  availableByOrder: false, customsIncluded: true, customsOrigin: 'OTHER', bakuDeliveryPrice: '', bakuDeliveryPriceCurrency: 'USD',
   creditAvailable: false, barterPossible: false,
   imageUrls: [], videoUrl: '',
 };
@@ -120,7 +124,8 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     marketId:     f.marketId || undefined,
     extras:       f.extras.length > 0 ? f.extras : undefined,
     vin:          vin || undefined,
-    location:     f.location   || undefined,
+    // By-order cars are not in a city yet — shown as "Xaricdən gətirilir", no city asked.
+    location:     f.availableByOrder ? undefined : f.location || undefined,
     description:  f.description || undefined,
     contactName:  f.contactName.trim(),
     contactPhone: normalizeAzPhone(f.contactPhone),
@@ -132,7 +137,8 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     customsIncluded:  f.availableByOrder ? f.customsIncluded : null,
     // Estimated for every by-order listing (buyers see it either way) — OTHER unless chosen.
     customsOrigin:    f.availableByOrder ? f.customsOrigin || 'OTHER' : null,
-    transportIncluded: f.availableByOrder ? f.transportIncluded : null,
+    bakuDeliveryPrice: bakuDeliveryOf(f),
+    bakuDeliveryPriceCurrency: bakuDeliveryOf(f) == null ? null : f.bakuDeliveryPriceCurrency,
     creditAvailable:  f.creditAvailable,
     barterPossible:   f.barterPossible,
     hasHit:   f.hasHit,
@@ -221,7 +227,7 @@ export function validateStep2(f: ListingFormState): string[] {
   ) {
     errors.push('condition');
   }
-  if (!f.location.trim()) errors.push('location');
+  if (!f.availableByOrder && !f.location.trim()) errors.push('location');
   if (!isValidOptionalVin(f.vin)) errors.push('vin');
   if (!f.contactName.trim()) {
     errors.push('contactName');
@@ -230,8 +236,31 @@ export function validateStep2(f: ListingFormState): string[] {
   }
   if (!normalizeAzPhone(f.contactPhone)) errors.push('contactPhone');
   if (f.availableByOrder && orderListingMissingFields(f).length > 0) errors.push('orderSpecs');
-  if (f.availableByOrder && f.customsIncluded && !f.customsOrigin) errors.push('customsOrigin');
+  // The estimate is shown only when customs is NOT in the price.
+  if (f.availableByOrder && !f.customsIncluded && !f.customsOrigin) errors.push('customsOrigin');
+  if (bakuDeliveryAbovePrice(f)) errors.push('bakuDelivery');
   return errors;
+}
+
+/** The delivered price sent with a by-order, customs-included listing; null otherwise or when empty. */
+type DeliveryFields = Pick<
+  ListingFormState,
+  'availableByOrder' | 'customsIncluded' | 'bakuDeliveryPrice' | 'bakuDeliveryPriceCurrency' | 'price' | 'priceCurrency'
+>;
+
+export function bakuDeliveryOf(f: DeliveryFields): number | null {
+  if (!f.availableByOrder || !f.customsIncluded) return null;
+  const n = Number(f.bakuDeliveryPrice);
+  return f.bakuDeliveryPrice.trim() && Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/** Same rule as the server (LISTING_ORDER_DELIVERY_ABOVE_PRICE): customs = price − delivered ≥ 0. */
+export function bakuDeliveryAbovePrice(f: DeliveryFields): boolean {
+  const delivery = bakuDeliveryOf(f);
+  const priceAzn = convertForeignToAzn(Number(f.price), f.priceCurrency) ?? Number(f.price);
+  if (delivery == null || !(priceAzn > 0)) return false;
+  const deliveryAzn = convertForeignToAzn(delivery, f.bakuDeliveryPriceCurrency) ?? delivery;
+  return deliveryAzn > priceAzn;
 }
 
 export type OrderListingField = 'year' | 'fuelType' | 'engineSize' | 'price';

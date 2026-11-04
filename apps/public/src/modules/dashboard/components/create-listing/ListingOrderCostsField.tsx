@@ -3,13 +3,14 @@
 import { useId, type ReactNode } from 'react';
 import type { CustomsOrigin } from '@cars/types';
 import { InfoTooltip } from '@cars/ui/components';
-import { CheckIcon, CustomsIcon, TruckIcon } from '@cars/ui/icons';
+import { CheckIcon, CustomsIcon } from '@cars/ui/icons';
 import { cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { CustomsDutyBreakdownList } from '@/modules/customs/components/CustomsDutyBreakdownList';
-import { formatAzn } from '@/modules/customs/lib/customsFormat';
-import { includedPhraseKey } from '@/modules/customs/lib/orderExtraCosts';
-import type { ListingFormState } from './listingFormSchema';
+import { formatGroupedDigits } from '@cars/shared';
+import { formatAzn, toAzn } from '@/modules/customs/lib/customsFormat';
+import { bakuDeliveryOf, type ListingFormState } from './listingFormSchema';
+import { PriceCurrencyField } from './PriceCurrencyField';
 import { useCustomsDutyPreview } from './useCustomsDutyPreview';
 
 type CostFormFields = Pick<
@@ -22,7 +23,8 @@ type CostFormFields = Pick<
   | 'priceCurrency'
   | 'customsIncluded'
   | 'customsOrigin'
-  | 'transportIncluded'
+  | 'bakuDeliveryPrice'
+  | 'bakuDeliveryPriceCurrency'
 >;
 
 interface Props {
@@ -44,6 +46,7 @@ function CostCard({
   checked,
   onToggle,
   children,
+  alwaysShowBody = false,
 }: {
   testId: string;
   icon: ReactNode;
@@ -52,6 +55,8 @@ function CostCard({
   checked: boolean;
   onToggle: (checked: boolean) => void;
   children?: ReactNode;
+  /** The body follows the checkbox either way (its content changes) instead of only when checked. */
+  alwaysShowBody?: boolean;
 }) {
   const id = useId();
   const titleId = `${id}-title`;
@@ -100,7 +105,7 @@ function CostCard({
           </span>
         </span>
       </label>
-      {checked && children ? <div className="border-t border-gray-100 px-3.5 pb-3.5 pt-3">{children}</div> : null}
+      {(checked || alwaysShowBody) && children ? <div className="border-t border-gray-100 px-3.5 pb-3.5 pt-3">{children}</div> : null}
     </div>
   );
 }
@@ -150,11 +155,13 @@ function OriginSwitch({
 }
 
 /**
- * By-order listing: what the price already INCLUDES — two optional, independent cards.
- * Ticking customs reveals where the car comes from (pre-selected "other countries"; free-trade
- * zeroes the import duty) and the real duty computed from fields already filled. Buyers see a
- * one-line "Qiymətə … daxildir" under the price, with the figures behind an info icon.
- * Preview only: the figure buyers see is recomputed on the server after save.
+ * By-order price (2026-11-03, as on the source): the price is always a delivered-to-Baku price;
+ * one checkbox, on by default, says whether customs is in it too.
+ * - on: the price is the total. The dealer may add the delivered price before customs
+ *   ("Bakı təhvili"); buyers then see customs = price − that ("Qiymət nədən ibarətdir").
+ * - off: the price is the delivered price; buyers see the customs estimate (where the car comes
+ *   from + the State Customs Committee calculator) and the estimated total.
+ * Preview only: the estimate buyers see is recomputed on the server after save.
  */
 export function ListingOrderCostsField({ form, errors, onChange }: Props) {
   const { t } = useI18n();
@@ -163,7 +170,12 @@ export function ListingOrderCostsField({ form, errors, onChange }: Props) {
   if (!form.availableByOrder) return null;
 
   const originError = errors.includes('customsOrigin');
-  const phraseKey = includedPhraseKey(form.customsIncluded, form.transportIncluded);
+  const deliveryError = errors.includes('bakuDelivery');
+  const priceAzn = toAzn(Number(form.price), form.priceCurrency);
+  const delivery = bakuDeliveryOf(form);
+  const deliveryAzn = delivery == null ? null : toAzn(delivery, form.bakuDeliveryPriceCurrency);
+  const customsFromDelivery =
+    priceAzn != null && deliveryAzn != null && deliveryAzn <= priceAzn ? priceAzn - deliveryAzn : null;
 
   return (
     <section
@@ -171,22 +183,39 @@ export function ListingOrderCostsField({ form, errors, onChange }: Props) {
       aria-labelledby="order-costs-title"
       className="scroll-mt-28 space-y-3"
     >
-      <div>
-        <p id="order-costs-title" className="text-sm font-semibold text-gray-900">
-          {t('listing.orderCosts.title')}
-        </p>
-        <p className="mt-0.5 text-xs text-gray-500">{t('listing.orderCosts.hint')}</p>
-      </div>
+      <p id="order-costs-title" className="text-sm font-semibold text-gray-900">
+        {t('listing.orderPrice.title')}
+      </p>
 
-      <div className="grid items-stretch gap-3 sm:grid-cols-2">
-        <CostCard
-          testId="order-cost-customs"
-          icon={<CustomsIcon size={18} />}
-          title={t('listing.orderCosts.customs.label')}
-          description={t('listing.orderCosts.customs.description')}
-          checked={form.customsIncluded}
-          onToggle={(customsIncluded) => onChange({ customsIncluded })}
-        >
+      <CostCard
+        testId="order-cost-customs"
+        icon={<CustomsIcon size={18} />}
+        title={t('listing.orderPrice.customsIncluded')}
+        description={form.customsIncluded ? t('listing.orderPrice.includedHint') : t('listing.orderPrice.notIncludedHint')}
+        checked={form.customsIncluded}
+        onToggle={(customsIncluded) => onChange({ customsIncluded })}
+        alwaysShowBody
+      >
+        {form.customsIncluded ? (
+          <div className="space-y-2">
+            <PriceCurrencyField
+              label={t('listing.orderPrice.delivery.label')}
+              price={form.bakuDeliveryPrice}
+              currency={form.bakuDeliveryPriceCurrency}
+              error={deliveryError ? t('listing.orderPrice.deliveryAbovePrice') : undefined}
+              onPriceChange={(bakuDeliveryPrice) => onChange({ bakuDeliveryPrice })}
+              onCurrencyChange={(bakuDeliveryPriceCurrency) => onChange({ bakuDeliveryPriceCurrency })}
+            />
+            {customsFromDelivery != null ? (
+              <p data-testid="order-cost-customs-from-delivery" aria-live="polite" className="flex items-baseline justify-between gap-3 rounded-lg bg-gray-50 px-3 py-2 text-sm">
+                <span className="text-gray-600">{t('order.price.customs')}</span>
+                <span className="font-semibold tabular-nums text-gray-900">≈ {formatGroupedDigits(Math.round(customsFromDelivery))} ₼</span>
+              </p>
+            ) : (
+              <p className="text-xs text-gray-500">{t('listing.orderPrice.delivery.hint')}</p>
+            )}
+          </div>
+        ) : (
           <div className="space-y-3">
             <div className="space-y-1.5">
               <p id={originLabelId} className="flex items-center gap-1 text-xs font-medium text-gray-700">
@@ -201,38 +230,44 @@ export function ListingOrderCostsField({ form, errors, onChange }: Props) {
               {originError ? <p className="text-xs text-red-600">{t('listing.validation.customsOrigin')}</p> : null}
             </div>
 
-            <div aria-live="polite" className="rounded-lg bg-gray-50 px-3 py-2.5">
+            <div aria-live="polite" className="space-y-1 rounded-lg bg-gray-50 px-3 py-2.5 text-sm">
               {preview.status === 'ready' ? (
                 <>
-                  <p className="text-xs text-gray-500">{t('listing.orderCosts.customs.includedAmount')}</p>
-                  <p
-                    data-testid="order-cost-customs-amount"
-                    className="mt-0.5 text-lg font-bold tabular-nums leading-tight text-gray-900"
-                  >
-                    ≈ {formatAzn(preview.estimate.totalAzn)}
-                  </p>
-                  <p className="mt-1 flex items-center gap-1 text-xs text-gray-500">
-                    {t('customs.price.howCalculated')}
-                    <InfoTooltip
-                      label={t('customs.breakdown.show')}
-                      portal
-                      bubbleClassName="w-80 max-w-[calc(100vw-2rem)]"
-                      text={
-                        <span className="block space-y-2">
-                          <span className="block font-semibold text-white">{t('customs.breakdown.title')}</span>
-                          <CustomsDutyBreakdownList
-                            lineItems={preview.estimate.lineItems}
-                            total={preview.estimate.totalAzn}
-                            customsValue={preview.estimate.customsValueAzn}
-                            tone="dark"
-                          />
-                          <span className="block text-[11px] leading-snug text-white/60">
-                            {t('customs.estimate.disclaimer')} {t('listing.customs.estimate.serverNote')}
+                  <p className="flex items-baseline justify-between gap-3">
+                    <span className="flex items-center gap-1 text-gray-600">
+                      {t('order.price.customsEstimated')}
+                      <InfoTooltip
+                        label={t('customs.breakdown.show')}
+                        portal
+                        bubbleClassName="w-80 max-w-[calc(100vw-2rem)]"
+                        text={
+                          <span className="block space-y-2">
+                            <span className="block font-semibold text-white">{t('customs.breakdown.title')}</span>
+                            <CustomsDutyBreakdownList
+                              lineItems={preview.estimate.lineItems}
+                              total={preview.estimate.totalAzn}
+                              customsValue={preview.estimate.customsValueAzn}
+                              tone="dark"
+                            />
+                            <span className="block text-[11px] leading-snug text-white/60">
+                              {t('customs.estimate.disclaimer')} {t('listing.customs.estimate.serverNote')}
+                            </span>
                           </span>
-                        </span>
-                      }
-                    />
+                        }
+                      />
+                    </span>
+                    <span data-testid="order-cost-customs-amount" className="font-semibold tabular-nums text-gray-900">
+                      ≈ {formatAzn(preview.estimate.totalAzn)}
+                    </span>
                   </p>
+                  {priceAzn != null ? (
+                    <p className="flex items-baseline justify-between gap-3">
+                      <span className="font-semibold text-gray-900">{t('order.price.total')}</span>
+                      <span data-testid="order-cost-total" className="font-bold tabular-nums text-gray-900">
+                        ≈ {formatAzn(priceAzn + preview.estimate.totalAzn)}
+                      </span>
+                    </p>
+                  ) : null}
                 </>
               ) : (
                 <p
@@ -252,32 +287,8 @@ export function ListingOrderCostsField({ form, errors, onChange }: Props) {
               )}
             </div>
           </div>
-        </CostCard>
-
-        <CostCard
-          testId="order-cost-transport"
-          icon={<TruckIcon size={18} />}
-          title={t('listing.orderCosts.transport.label')}
-          description={t('listing.orderCosts.transport.description')}
-          checked={form.transportIncluded}
-          onToggle={(transportIncluded) => onChange({ transportIncluded })}
-        >
-          <p className="flex items-start gap-1.5 text-xs leading-snug text-gray-600">
-            <CheckIcon size={14} className="mt-px shrink-0 text-emerald-600" aria-hidden />
-            {t('listing.orderCosts.transport.checkedNote')}
-          </p>
-        </CostCard>
-      </div>
-
-      {/* Exactly what the buyer will read under the price. */}
-      <p
-        data-testid="order-costs-buyer-preview"
-        className="rounded-lg bg-gray-50 px-3 py-2 text-xs leading-snug text-gray-600"
-      >
-        {phraseKey
-          ? t('listing.orderCosts.buyerSees', { text: t(phraseKey) })
-          : t('listing.orderCosts.buyerSeesNothing')}
-      </p>
+        )}
+      </CostCard>
     </section>
   );
 }

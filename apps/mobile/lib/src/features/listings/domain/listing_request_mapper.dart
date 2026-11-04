@@ -81,7 +81,8 @@ final class ListingRequestMapper {
       doors: int.tryParse(draft.vehicle.doors.trim()),
       seats: int.tryParse(draft.vehicle.seats.trim()),
       description: _optional(contact.description),
-      location: _optional(contact.location),
+      // By-order cars are not in a city yet ("Xaricdən gətirilir").
+      location: commercial.availableByOrder ? null : _optional(contact.location),
       country: 'AZ',
       contactName: contact.contactName.trim(),
       contactPhone: normalizeAzPhone(contact.contactPhone),
@@ -101,6 +102,17 @@ final class ListingRequestMapper {
       customsIncluded: commercial.availableByOrder
           ? commercial.customsIncluded
           : null,
+      bakuDeliveryPrice: commercial.bakuDelivery,
+      bakuDeliveryPriceCurrency: commercial.bakuDelivery == null
+          ? null
+          : switch (commercial.bakuDeliveryCurrency) {
+              ListingCurrency.azn =>
+                CreateCarRequestBakuDeliveryPriceCurrencyEnum.AZN,
+              ListingCurrency.usd =>
+                CreateCarRequestBakuDeliveryPriceCurrencyEnum.USD,
+              ListingCurrency.eur =>
+                CreateCarRequestBakuDeliveryPriceCurrencyEnum.EUR,
+            },
       barterPossible: commercial.barterPossible,
       creditAvailable: commercial.creditAvailable,
       marketId: disclosure.marketId,

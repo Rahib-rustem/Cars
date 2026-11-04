@@ -9,6 +9,12 @@ part of 'car_response.dart';
 abstract class _$CarResponseCWProxy {
   CarResponse availableByOrder(bool? availableByOrder);
 
+  CarResponse bakuDeliveryPrice(num? bakuDeliveryPrice);
+
+  CarResponse bakuDeliveryPriceCurrency(
+    CarResponseBakuDeliveryPriceCurrencyEnum? bakuDeliveryPriceCurrency,
+  );
+
   CarResponse barterPossible(bool? barterPossible);
 
   CarResponse batteryCapacity(num? batteryCapacity);
@@ -165,6 +171,8 @@ abstract class _$CarResponseCWProxy {
   /// ````
   CarResponse call({
     bool? availableByOrder,
+    num? bakuDeliveryPrice,
+    CarResponseBakuDeliveryPriceCurrencyEnum? bakuDeliveryPriceCurrency,
     bool? barterPossible,
     num? batteryCapacity,
     String? bodyType,
@@ -251,6 +259,15 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   @override
   CarResponse availableByOrder(bool? availableByOrder) =>
       this(availableByOrder: availableByOrder);
+
+  @override
+  CarResponse bakuDeliveryPrice(num? bakuDeliveryPrice) =>
+      this(bakuDeliveryPrice: bakuDeliveryPrice);
+
+  @override
+  CarResponse bakuDeliveryPriceCurrency(
+    CarResponseBakuDeliveryPriceCurrencyEnum? bakuDeliveryPriceCurrency,
+  ) => this(bakuDeliveryPriceCurrency: bakuDeliveryPriceCurrency);
 
   @override
   CarResponse barterPossible(bool? barterPossible) =>
@@ -518,6 +535,8 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   /// ````
   CarResponse call({
     Object? availableByOrder = const $CopyWithPlaceholder(),
+    Object? bakuDeliveryPrice = const $CopyWithPlaceholder(),
+    Object? bakuDeliveryPriceCurrency = const $CopyWithPlaceholder(),
     Object? barterPossible = const $CopyWithPlaceholder(),
     Object? batteryCapacity = const $CopyWithPlaceholder(),
     Object? bodyType = const $CopyWithPlaceholder(),
@@ -598,6 +617,16 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.availableByOrder
           // ignore: cast_nullable_to_non_nullable
           : availableByOrder as bool?,
+      bakuDeliveryPrice: bakuDeliveryPrice == const $CopyWithPlaceholder()
+          ? _value.bakuDeliveryPrice
+          // ignore: cast_nullable_to_non_nullable
+          : bakuDeliveryPrice as num?,
+      bakuDeliveryPriceCurrency:
+          bakuDeliveryPriceCurrency == const $CopyWithPlaceholder()
+          ? _value.bakuDeliveryPriceCurrency
+          // ignore: cast_nullable_to_non_nullable
+          : bakuDeliveryPriceCurrency
+                as CarResponseBakuDeliveryPriceCurrencyEnum?,
       barterPossible: barterPossible == const $CopyWithPlaceholder()
           ? _value.barterPossible
           // ignore: cast_nullable_to_non_nullable
@@ -916,6 +945,14 @@ CarResponse _$CarResponseFromJson(
 ) => $checkedCreate('CarResponse', json, ($checkedConvert) {
   final val = CarResponse(
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
+    bakuDeliveryPrice: $checkedConvert('bakuDeliveryPrice', (v) => v as num?),
+    bakuDeliveryPriceCurrency: $checkedConvert(
+      'bakuDeliveryPriceCurrency',
+      (v) => $enumDecodeNullable(
+        _$CarResponseBakuDeliveryPriceCurrencyEnumEnumMap,
+        v,
+      ),
+    ),
     barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
     batteryCapacity: $checkedConvert('batteryCapacity', (v) => v as num?),
     bodyType: $checkedConvert('bodyType', (v) => v as String?),
@@ -1059,6 +1096,10 @@ Map<String, dynamic> _$CarResponseToJson(
   CarResponse instance,
 ) => <String, dynamic>{
   'availableByOrder': ?instance.availableByOrder,
+  'bakuDeliveryPrice': ?instance.bakuDeliveryPrice,
+  'bakuDeliveryPriceCurrency':
+      ?_$CarResponseBakuDeliveryPriceCurrencyEnumEnumMap[instance
+          .bakuDeliveryPriceCurrency],
   'barterPossible': ?instance.barterPossible,
   'batteryCapacity': ?instance.batteryCapacity,
   'bodyType': ?instance.bodyType,
@@ -1138,6 +1179,12 @@ Map<String, dynamic> _$CarResponseToJson(
   'vin': ?instance.vin,
   'vinVerified': ?instance.vinVerified,
   'year': ?instance.year,
+};
+
+const _$CarResponseBakuDeliveryPriceCurrencyEnumEnumMap = {
+  CarResponseBakuDeliveryPriceCurrencyEnum.AZN: 'AZN',
+  CarResponseBakuDeliveryPriceCurrencyEnum.USD: 'USD',
+  CarResponseBakuDeliveryPriceCurrencyEnum.EUR: 'EUR',
 };
 
 const _$CarResponseConditionEnumEnumMap = {

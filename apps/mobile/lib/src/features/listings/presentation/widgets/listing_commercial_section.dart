@@ -21,6 +21,7 @@ class ListingCommercialSection extends StatefulWidget {
 class _ListingCommercialSectionState extends State<ListingCommercialSection> {
   late final TextEditingController _price;
   late final TextEditingController _mileage;
+  late final TextEditingController _bakuDelivery;
 
   @override
   void initState() {
@@ -31,12 +32,16 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
     _mileage = TextEditingController(
       text: widget.controller.draft.commercial.mileage,
     );
+    _bakuDelivery = TextEditingController(
+      text: widget.controller.draft.commercial.bakuDeliveryPrice,
+    );
   }
 
   @override
   void dispose() {
     _price.dispose();
     _mileage.dispose();
+    _bakuDelivery.dispose();
     super.dispose();
   }
 
@@ -125,8 +130,12 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
           const SizedBox(height: AppSpacing.sm),
           _PriceOutlierWarning(assessment: assessment),
         ],
-        const SizedBox(height: AppSpacing.md),
-        ListingCityPicker(controller: widget.controller),
+        // By-order cars are not in a city yet — buyers read "Xaricdən
+        // gətirilir", as on web and the source (2026-11-03).
+        if (!details.availableByOrder) ...[
+          const SizedBox(height: AppSpacing.md),
+          ListingCityPicker(controller: widget.controller),
+        ],
         const SizedBox(height: AppSpacing.md),
         Text(
           context.l10n.listingBadgesTitle,
@@ -214,6 +223,72 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
               ],
             ),
           ),
+          if (details.customsIncluded != null)
+            Text(
+              details.customsIncluded!
+                  ? context.l10n.listingOrderPriceIncludedHint
+                  : context.l10n.listingOrderPriceNotIncludedHint,
+              key: const Key('listingOrderPriceHint'),
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          if (details.customsIncluded == true) ...[
+            const SizedBox(height: AppSpacing.sm),
+            TextField(
+              key: const Key('listingBakuDeliveryField'),
+              controller: _bakuDelivery,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: InputDecoration(
+                labelText: context.l10n.listingOrderPriceDeliveryLabel,
+                errorText: details.bakuDeliveryAbovePrice
+                    ? context.l10n.listingOrderPriceDeliveryAbovePrice
+                    : null,
+                suffixIconConstraints: const BoxConstraints(
+                  minWidth: 0,
+                  minHeight: 0,
+                  maxWidth: 150,
+                  maxHeight: 40,
+                ),
+                suffixIcon: Padding(
+                  padding: const EdgeInsets.only(right: AppSpacing.xs),
+                  child: _UnitToggle(
+                    options: [
+                      for (final value in ListingCurrency.values)
+                        value.name.toUpperCase(),
+                    ],
+                    selected: details.bakuDeliveryCurrency.name.toUpperCase(),
+                    onChanged: (value) =>
+                        widget.controller.setBakuDeliveryCurrency(
+                          ListingCurrency.values.byName(value.toLowerCase()),
+                        ),
+                  ),
+                ),
+              ),
+              onChanged: widget.controller.setBakuDeliveryPrice,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            if (details.customsFromDelivery case final customs?)
+              Row(
+                key: const Key('listingCustomsFromDelivery'),
+                children: [
+                  Expanded(child: Text(context.l10n.orderPriceCustoms)),
+                  Text(
+                    '≈ ${customs.round().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ' ')} ₼',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ],
+              )
+            else if (!details.bakuDeliveryAbovePrice)
+              Text(
+                context.l10n.listingOrderPriceDeliveryHint,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+          ],
         ],
       ],
     );

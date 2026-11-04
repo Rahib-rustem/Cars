@@ -2100,19 +2100,67 @@ class AppLocalizationsEn extends AppLocalizations {
       'You are authorized to offer this make by order.';
 
   @override
-  String get listingCustomsTitle => 'Transport & customs';
+  String get listingCustomsTitle => 'Customs';
 
   @override
   String get listingCustomsHint =>
-      'Buyers should know what the price includes. Add extra terms in the listing description.';
+      'A by-order price is always the delivered-to-Baku price.';
 
   @override
-  String get listingCustomsIncluded =>
-      'Price includes transport and customs duty';
+  String get listingCustomsIncluded => 'Customs is included in the price';
 
   @override
   String get listingCustomsNotIncluded =>
-      'Price excludes transport and customs duty';
+      'Customs is not included in the price';
+
+  @override
+  String get orderPriceTitle => 'What the price is made of';
+
+  @override
+  String get orderPriceDelivery => 'Delivered to Baku';
+
+  @override
+  String get orderPriceCustoms => 'Customs costs';
+
+  @override
+  String get orderPriceCustomsEstimated => 'Customs costs (estimated)';
+
+  @override
+  String get orderPriceTotal => 'Total (estimated)';
+
+  @override
+  String get orderPriceCustomsPending => 'Customs costs are being calculated…';
+
+  @override
+  String get orderPriceNoteIncluded =>
+      'The price includes customs duties and delivery.';
+
+  @override
+  String get orderPriceNoteNotIncluded =>
+      'The price includes delivery; customs duties are not included.';
+
+  @override
+  String get orderPriceCityAbroad => 'Imported from abroad';
+
+  @override
+  String get listingOrderPriceIncludedHint =>
+      'The listing price is the final price: customs and delivery to Baku included.';
+
+  @override
+  String get listingOrderPriceNotIncludedHint =>
+      'The listing price is the delivered-to-Baku price: delivery included, customs not. Buyers will see the estimated customs and total.';
+
+  @override
+  String get listingOrderPriceDeliveryLabel =>
+      'Delivered to Baku (before customs)';
+
+  @override
+  String get listingOrderPriceDeliveryHint =>
+      'Optional. If you add it, buyers will see what the price is made of.';
+
+  @override
+  String get listingOrderPriceDeliveryAbovePrice =>
+      'The delivered price cannot be higher than the listing price.';
 
   @override
   String get listingOrderRequiredTitle => 'By-order listing';

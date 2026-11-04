@@ -114,6 +114,12 @@ final class ListingRepositoryImpl implements ListingRepository {
         },
         availableByOrder: source.availableByOrder ?? false,
         customsIncluded: source.customsIncluded,
+        bakuDeliveryPrice: source.bakuDeliveryPrice?.toString() ?? '',
+        bakuDeliveryCurrency: switch (source.bakuDeliveryPriceCurrency) {
+          CarResponseBakuDeliveryPriceCurrencyEnum.AZN => ListingCurrency.azn,
+          CarResponseBakuDeliveryPriceCurrencyEnum.EUR => ListingCurrency.eur,
+          _ => ListingCurrency.usd,
+        },
       ),
       contact: ListingContactDetails(
         colorName: source.color,
