@@ -63,3 +63,13 @@ export function orderPriceBreakdown(car: BreakdownFields): OrderPriceBreakdown {
     totalAzn: customsAzn == null ? null : priceAzn + customsAzn,
   };
 }
+
+/**
+ * The by-order headline when customs is NOT in the price: ≈ price + customs estimate in AZN (as on
+ * the source, the big price is the total). Null otherwise — and while the estimate is pending, so
+ * the headline stays the delivered price until the total is known.
+ */
+export function orderTotalAzn(car: BreakdownFields): number | null {
+  const b = orderPriceBreakdown(car);
+  return b.kind === 'notIncluded' ? b.totalAzn : null;
+}

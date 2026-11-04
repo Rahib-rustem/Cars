@@ -21,6 +21,10 @@ public record MobileCatalogListingResponse(
         String description,
         Boolean forParts,
         Boolean availableByOrder,
+        /** By-order only: whether customs is in the price; when false the card shows ≈ price + customsDutyEstimate. */
+        Boolean customsIncluded,
+        /** By-order, customs not included: the server's customs estimate in AZN (null until computed). */
+        BigDecimal customsDutyEstimate,
         Boolean dealerVerified,
         Boolean hasShowroom,
         Boolean isOfficial,
@@ -48,6 +52,8 @@ public record MobileCatalogListingResponse(
                 source.getDescription(),
                 source.getForParts(),
                 source.getAvailableByOrder(),
+                source.getCustomsIncluded(),
+                source.getCustomsDutyEstimate(),
                 source.getDealerVerified(),
                 source.getHasShowroom(),
                 source.getIsOfficial(),

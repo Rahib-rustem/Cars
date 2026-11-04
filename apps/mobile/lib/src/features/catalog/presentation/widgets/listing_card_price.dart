@@ -42,6 +42,9 @@ ListingCardPriceRowData? buildListingCardPriceRow({
   required bool orderListingsEnabled,
   required String Function(String aznWithSymbol) approxAzn,
   String? onRequestLabel,
+  /// Sifarişlə, customs NOT in the price: ≈ price + customs estimate in AZN.
+  /// As on the source (and web), the headline is the biggest figure — the total.
+  num? orderTotalAzn,
 }) {
   if (price == null) {
     return onRequestLabel == null
@@ -51,6 +54,13 @@ ListingCardPriceRowData? buildListingCardPriceRow({
 
   final foreign = isForeignCurrency(currency);
   final isByOrderApprox = orderListingsEnabled && availableByOrder;
+
+  if (isByOrderApprox && orderTotalAzn != null && orderTotalAzn > 0) {
+    return ListingCardPriceRowData(
+      primaryLabel: approxAzn(formatListingCardAzn(orderTotalAzn)),
+      isApprox: true,
+    );
+  }
 
   if (foreign) {
     final azn = foreignToAzn(price, currency) ?? price;

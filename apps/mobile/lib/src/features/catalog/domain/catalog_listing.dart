@@ -1,4 +1,5 @@
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_config.dart';
+import 'package:avtoline_mobile/src/features/catalog/domain/order_price_breakdown.dart';
 
 final class CatalogListing {
   const CatalogListing({
@@ -16,6 +17,8 @@ final class CatalogListing {
     this.description,
     this.forParts = false,
     this.availableByOrder = false,
+    this.customsIncluded,
+    this.customsDutyEstimate,
     this.dealerVerified = false,
     this.hasShowroom = false,
     this.isOfficial = false,
@@ -42,6 +45,12 @@ final class CatalogListing {
   final String? description;
   final bool forParts;
   final bool availableByOrder;
+
+  /// By-order only: whether customs is in the price.
+  final bool? customsIncluded;
+
+  /// By-order, customs not included: the server's customs estimate in AZN.
+  final num? customsDutyEstimate;
   final bool dealerVerified;
   final bool hasShowroom;
   final bool isOfficial;
@@ -52,6 +61,17 @@ final class CatalogListing {
   final bool vinVerified;
   final String? status;
   final DateTime? createdAt;
+
+  /// Card headline for a by-order listing without customs: ≈ price + estimate.
+  num? get orderTotalAzn => OrderPriceBreakdown.of(
+    availableByOrder: availableByOrder,
+    price: price,
+    currency: currency,
+    customsIncluded: customsIncluded,
+    bakuDeliveryPrice: null,
+    bakuDeliveryCurrency: null,
+    customsDutyEstimate: customsDutyEstimate,
+  ).headlineTotalAzn;
 
   String get title =>
       [make, model].where((value) => value.isNotEmpty).join(' ');

@@ -33,6 +33,20 @@ Mənbədə 10 sifarişlə elan yoxlanıldı (siyahı, 9 detal, tövsiyələr sə
 
 Testlər: backend `CustomsDutyListingIntegrationTest` (6 yeni), `CarServiceOrderListingIntegrationTest`, `DisplayRatesTest`; web `orderExtraCosts.test.ts`, `OrderPriceInfo.test.tsx`, `ListingOrderCostsField.test.tsx`, `listingFormSchema.test.ts`, `CarCard.test.tsx`; mobil `order_price_breakdown_test`, `order_price_breakdown_block_test`, `listing_commercial_details_test`, `listing_request_mapper_test`, `catalog_listing_card_test`.
 
+### 1b. Başlıq qiyməti = yekun, izah sətri yox (2026-11-04, budaq `fix/order-price-headline-total`)
+
+Sahibin iradı: mənbədə böyük qiymət həmişə yekun (ən böyük) rəqəmdir, bizdə gömrük daxil olmayanda başlıqda Bakı təhvili, yekun isə blokun içində idi; görünən qayda sətri də 2026-10-18 "sadə, ətraflı yalnız hover-də" qərarına zidd idi.
+
+| Sahə | Əvvəl | Sonra |
+|---|---|---|
+| Başlıq qiyməti — detal + kart (web + mobil), gömrük **daxil deyil** | Bakı təhvili (məs. ≈ 21 760 ₼, altında 12 800 $) | **≈ Bakı təhvili + gömrük təxmini** (məs. ≈ 29 092 ₼), xarici valyuta sətri yoxdur. Təxmin hələ hesablanmayıbsa — əvvəlki kimi Bakı təhvili |
+| Başlıq qiyməti, gömrük **daxil** | Qiymət | Dəyişmədi (qiymət onsuz da yekundur) |
+| "Qiymət nədən ibarətdir" bloku | Bakı təhvili, gömrük, (daxil deyilsə) "Cəmi (təxmini)" sətri + altında qayda sətri ("Qiymətə … daxildir / daxil deyil") | Yalnız **Bakı təhvili** və **Gömrük xərcləri** (daxil deyilsə "(təxmini)" + ⓘ hesablama). "Cəmi" sətri və qayda sətri **çıxdı** — başlıq yekundur. Daxildir, amma təhvil yazılmayıb → **heç nə** (əvvəl tək qayda sətri) |
+| Mobil siyahı API | `MobileCatalogListingResponse`-da gömrük sahəsi yox | `customsIncluded`, `customsDutyEstimate` əlavə olundu (kart yekunu hesablaya bilsin); Dart klient yenidən generasiya |
+| Kod | — | Web: `buildListingCardPriceRow({ orderTotalAzn })` (`@cars/shared`), `orderTotalAzn(car)` (`orderExtraCosts.ts`); mobil: `buildListingCardPriceRow(orderTotalAzn:)`, `OrderPriceBreakdown.headlineTotalAzn`, `CatalogListing.orderTotalAzn`. Silinən mətnlər: `order.price.noteIncluded/noteNotIncluded`, mobil `orderPriceTotal`, `orderPriceNoteIncluded/NotIncluded`. Elan formasındakı "Cəmi (təxmini)" önizləməsi qaldı (diler üçündür) |
+
+Qeyd: filtr və sıralama hələ saxlanılan qiymətlə (Bakı təhvili) işləyir — başlıqdakı yekun yalnız göstərişdir.
+
 Mənbədə olan, bizdə hələ olmayan: "Sifarişlə" nişanının yanında tövsiyələr səhifəsinə keçid (alıcı üçün 7 bənd); axtarışda "Hamısı / Satışdadır / Sifarişlə" seçimi və başlıqda "Sifarişlə" menyusu.
 
 ## 2. DGK API — kəşf edilmiş faktlar (2026-10-17, canlı yoxlanılıb)

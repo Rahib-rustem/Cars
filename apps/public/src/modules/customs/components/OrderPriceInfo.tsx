@@ -46,24 +46,17 @@ function Row({ label, children, testId, strong }: { label: ReactNode; children: 
 }
 
 /**
- * "Qiymət nədən ibarətdir" under a by-order listing's price (2026-11-03, as the source shows it):
- * delivered-to-Baku price and customs, plus — when customs is not in the price — the estimated
- * total. Nothing for a customs-included listing without a delivered price; the one-line note
- * under it says what the price includes either way.
+ * "Qiymət nədən ibarətdir" under a by-order listing's price (as the source shows it): the
+ * delivered-to-Baku price and customs — nothing more. The headline price above is already the
+ * total (customs included: the price; not included: ≈ price + estimate), so the block repeats
+ * neither a total row nor a "what's included" sentence (2026-11-04, simplified). Nothing for a
+ * customs-included listing without a delivered price.
  */
 export function OrderPriceBreakdownBlock({ car, className }: { car: InfoCar; className?: string }) {
   const { t } = useI18n();
   if (!car.availableByOrder) return null;
   const b = orderPriceBreakdown(car);
-  const note = car.customsIncluded === true ? t('order.price.noteIncluded') : t('order.price.noteNotIncluded');
-
-  if (b.kind === 'none') {
-    return (
-      <p data-testid="order-price-note" className={cn('text-xs leading-snug text-gray-600', className)}>
-        {note}
-      </p>
-    );
-  }
+  if (b.kind === 'none') return null;
 
   const delivery =
     b.delivery.currency === 'AZN' ? (
@@ -132,17 +125,9 @@ export function OrderPriceBreakdownBlock({ car, className }: { car: InfoCar; cla
             >
               ≈ {azn(b.customsAzn)}
             </Row>
-            <div className="border-t border-amber-200 pt-1.5">
-              <Row label={t('order.price.total')} testId="order-price-total" strong>
-                ≈ {azn(b.totalAzn!)}
-              </Row>
-            </div>
           </>
         )}
       </dl>
-      <p data-testid="order-price-note" className="mt-2 text-xs leading-snug text-gray-600">
-        {note}
-      </p>
     </div>
   );
 }

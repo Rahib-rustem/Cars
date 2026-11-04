@@ -811,8 +811,6 @@ const ru: TranslationDictionary = {
   'order.price.customsEstimated': 'Таможенные расходы (примерно)',
   'order.price.total': 'Итого (примерно)',
   'order.price.customsPending': 'Таможенные расходы рассчитываются…',
-  'order.price.noteIncluded': 'В цену включены таможенные пошлины и доставка.',
-  'order.price.noteNotIncluded': 'В цену включена доставка, таможенные пошлины не включены.',
   'order.price.cityAbroad': 'Привозится из-за рубежа',
   'listing.orderPrice.title': 'Таможня',
   'listing.orderPrice.customsIncluded': 'Таможня включена в цену',

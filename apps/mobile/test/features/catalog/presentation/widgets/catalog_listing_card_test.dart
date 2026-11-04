@@ -278,6 +278,29 @@ void main() {
     },
   );
 
+  testWidgets(
+    'a by-order listing without customs shows the ≈ total (price + estimate) as its price',
+    (tester) async {
+      await pumpCard(
+        tester,
+        const CatalogListing(
+          id: 7,
+          make: 'Toyota',
+          model: 'Prius',
+          price: 12800,
+          currency: 'USD',
+          availableByOrder: true,
+          customsIncluded: false,
+          customsDutyEstimate: 7332,
+        ),
+      );
+
+      expect(find.textContaining('29.092'), findsOneWidget);
+      expect(find.textContaining('21.760'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('a USD listing keeps AZN above the foreign price', (
     tester,
   ) async {

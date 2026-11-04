@@ -42,20 +42,19 @@ function renderBlock(overrides: Partial<Car> = {}, base: InfoCar = included, dic
 }
 
 describe('OrderPriceBreakdownBlock — "Qiymət nədən ibarətdir"', () => {
-  it('customs included: delivered price with its AZN value, customs = total − delivered, the included note', () => {
+  it('customs included: delivered price with its AZN value, customs = total − delivered — no total row, no note', () => {
     renderBlock();
     const block = screen.getByTestId('order-price-breakdown');
     expect(within(block).getByText('Qiymət nədən ibarətdir')).toBeInTheDocument();
     expect(nbsp(screen.getByTestId('order-price-delivery').textContent)).toBe('12 800 $≈ 21 760 ₼');
     expect(nbsp(screen.getByTestId('order-price-customs').textContent)).toBe('≈ 6 440 ₼');
     expect(screen.queryByTestId('order-price-total')).toBeNull();
-    expect(screen.getByTestId('order-price-note')).toHaveTextContent('Qiymətə gömrük rüsumları və çatdırılma xərcləri daxildir.');
+    expect(screen.queryByTestId('order-price-note')).toBeNull();
   });
 
-  it('customs included without a delivered price: no block, only the note', () => {
-    renderBlock({ bakuDeliveryPrice: null });
-    expect(screen.queryByTestId('order-price-breakdown')).toBeNull();
-    expect(screen.getByTestId('order-price-note')).toHaveTextContent('Qiymətə gömrük rüsumları və çatdırılma xərcləri daxildir.');
+  it('customs included without a delivered price: nothing at all', () => {
+    const { container } = renderBlock({ bakuDeliveryPrice: null });
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('a delivered price in AZN is shown once, without a conversion line', () => {
@@ -63,13 +62,13 @@ describe('OrderPriceBreakdownBlock — "Qiymət nədən ibarətdir"', () => {
     expect(nbsp(screen.getByTestId('order-price-delivery').textContent)).toBe('21 760 ₼');
   });
 
-  it('customs NOT included: delivered price = the price, estimated customs and estimated total', () => {
+  it('customs NOT included: delivered price = the price and the estimated customs — the total is the headline, not a row', () => {
     renderBlock({}, notIncluded);
     expect(nbsp(screen.getByTestId('order-price-delivery').textContent)).toBe('12 800 $≈ 21 760 ₼');
     expect(screen.getByText('Gömrük xərcləri (təxmini)')).toBeInTheDocument();
     expect(nbsp(screen.getByTestId('order-price-customs').textContent)).toBe('≈ 5 902 ₼');
-    expect(nbsp(screen.getByTestId('order-price-total').textContent)).toBe('≈ 27 662 ₼');
-    expect(screen.getByTestId('order-price-note')).toHaveTextContent('Qiymətə çatdırılma daxildir, gömrük rüsumları daxil deyil.');
+    expect(screen.queryByTestId('order-price-total')).toBeNull();
+    expect(screen.queryByTestId('order-price-note')).toBeNull();
   });
 
   it('customs NOT included while the estimate is pending: says so, no total', () => {
@@ -84,11 +83,10 @@ describe('OrderPriceBreakdownBlock — "Qiymət nədən ibarətdir"', () => {
   });
 
   it.each([
-    ['en', en, 'What the price is made of', 'The price includes customs duties and delivery.'],
-    ['ru', ru, 'Из чего состоит цена', 'В цену включены таможенные пошлины и доставка.'],
-  ] as const)('reads in %s', (_l, dict, title, note) => {
+    ['en', en, 'What the price is made of'],
+    ['ru', ru, 'Из чего состоит цена'],
+  ] as const)('reads in %s', (_l, dict, title) => {
     renderBlock({}, included, dict);
     expect(screen.getByText(title)).toBeInTheDocument();
-    expect(screen.getByTestId('order-price-note')).toHaveTextContent(note);
   });
 });

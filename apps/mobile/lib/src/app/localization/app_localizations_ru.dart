@@ -2131,18 +2131,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get orderPriceCustomsEstimated => 'Таможенные расходы (примерно)';
 
   @override
-  String get orderPriceTotal => 'Итого (примерно)';
-
-  @override
   String get orderPriceCustomsPending => 'Таможенные расходы рассчитываются…';
-
-  @override
-  String get orderPriceNoteIncluded =>
-      'В цену включены таможенные пошлины и доставка.';
-
-  @override
-  String get orderPriceNoteNotIncluded =>
-      'В цену включена доставка, таможенные пошлины не включены.';
 
   @override
   String get orderPriceCityAbroad => 'Привозится из-за рубежа';

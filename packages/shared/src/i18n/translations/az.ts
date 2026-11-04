@@ -861,8 +861,6 @@ const az = {
   'order.price.customsEstimated': 'Gömrük xərcləri (təxmini)',
   'order.price.total': 'Cəmi (təxmini)',
   'order.price.customsPending': 'Gömrük xərcləri hesablanır…',
-  'order.price.noteIncluded': 'Qiymətə gömrük rüsumları və çatdırılma xərcləri daxildir.',
-  'order.price.noteNotIncluded': 'Qiymətə çatdırılma daxildir, gömrük rüsumları daxil deyil.',
   'order.price.cityAbroad': 'Xaricdən gətirilir',
   'listing.orderPrice.title': 'Gömrük',
   'listing.orderPrice.customsIncluded': 'Gömrük qiymətə daxildir',

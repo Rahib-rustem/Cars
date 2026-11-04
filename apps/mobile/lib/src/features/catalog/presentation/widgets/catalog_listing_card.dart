@@ -169,6 +169,7 @@ class CatalogListingCard extends ConsumerWidget {
       orderListingsEnabled: config.effectiveOrderListingsEnabled,
       approxAzn: l10n.catalogPriceApproxAzn,
       onRequestLabel: l10n.catalogPriceOnRequest,
+      orderTotalAzn: listing.orderTotalAzn,
     );
     if (row == null) {
       return Text(
@@ -191,6 +192,7 @@ class CatalogListingCard extends ConsumerWidget {
       availableByOrder: listing.availableByOrder,
       orderListingsEnabled: config.effectiveOrderListingsEnabled,
       approxAzn: context.l10n.catalogPriceApproxAzn,
+      orderTotalAzn: listing.orderTotalAzn,
     );
     if (row == null) return context.l10n.catalogPriceOnRequest;
     if (row.foreignAmount == null || row.foreignCurrency == null) {

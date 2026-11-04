@@ -2126,18 +2126,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderPriceCustomsEstimated => 'Customs costs (estimated)';
 
   @override
-  String get orderPriceTotal => 'Total (estimated)';
-
-  @override
   String get orderPriceCustomsPending => 'Customs costs are being calculated…';
-
-  @override
-  String get orderPriceNoteIncluded =>
-      'The price includes customs duties and delivery.';
-
-  @override
-  String get orderPriceNoteNotIncluded =>
-      'The price includes delivery; customs duties are not included.';
 
   @override
   String get orderPriceCityAbroad => 'Imported from abroad';

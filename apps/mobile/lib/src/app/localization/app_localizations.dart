@@ -3999,29 +3999,11 @@ abstract class AppLocalizations {
   /// **'Gömrük xərcləri (təxmini)'**
   String get orderPriceCustomsEstimated;
 
-  /// No description provided for @orderPriceTotal.
-  ///
-  /// In az, this message translates to:
-  /// **'Cəmi (təxmini)'**
-  String get orderPriceTotal;
-
   /// No description provided for @orderPriceCustomsPending.
   ///
   /// In az, this message translates to:
   /// **'Gömrük xərcləri hesablanır…'**
   String get orderPriceCustomsPending;
-
-  /// No description provided for @orderPriceNoteIncluded.
-  ///
-  /// In az, this message translates to:
-  /// **'Qiymətə gömrük rüsumları və çatdırılma xərcləri daxildir.'**
-  String get orderPriceNoteIncluded;
-
-  /// No description provided for @orderPriceNoteNotIncluded.
-  ///
-  /// In az, this message translates to:
-  /// **'Qiymətə çatdırılma daxildir, gömrük rüsumları daxil deyil.'**
-  String get orderPriceNoteNotIncluded;
 
   /// No description provided for @orderPriceCityAbroad.
   ///

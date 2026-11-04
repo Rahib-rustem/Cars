@@ -2121,18 +2121,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get orderPriceCustomsEstimated => 'Gömrük xərcləri (təxmini)';
 
   @override
-  String get orderPriceTotal => 'Cəmi (təxmini)';
-
-  @override
   String get orderPriceCustomsPending => 'Gömrük xərcləri hesablanır…';
-
-  @override
-  String get orderPriceNoteIncluded =>
-      'Qiymətə gömrük rüsumları və çatdırılma xərcləri daxildir.';
-
-  @override
-  String get orderPriceNoteNotIncluded =>
-      'Qiymətə çatdırılma daxildir, gömrük rüsumları daxil deyil.';
 
   @override
   String get orderPriceCityAbroad => 'Xaricdən gətirilir';
