@@ -2096,11 +2096,56 @@ class AppLocalizationsAz extends AppLocalizations {
       'Bu marka üzrə sifarişlə satış icazəniz var.';
 
   @override
-  String get listingCustomsTitle => 'Gömrük';
+  String get listingCustomsTitle => 'Gömrük avtomatik hesablanır';
 
   @override
   String get listingCustomsHint =>
-      'Elanın qiyməti Bakı təhvili qiymətidir (çatdırılma daxil). Gömrük avtomatik hesablanır — alıcı ≈ qiymət + gömrük görəcək.';
+      'Qiymət sahəsinə avtomobilin Bakıya çatdırılmış qiymətini (Bakı təhvili, gömrüksüz) yazın. Gömrük rüsumunu sistem özü hesablayır — sizdən yalnız avtomobilin haradan gətirildiyini seçmək tələb olunur.';
+
+  @override
+  String get listingCustomsInfo =>
+      'Gömrük rüsumu Dövlət Gömrük Komitəsinin rəsmi kalkulyatoru ilə hesablanır: buraxılış ili, yanacaq növü, mühərrik həcmi, qiymət və avtomobilin haradan gətirildiyi nəzərə alınır. Elan yadda saxlananda məbləğ serverdə yenidən hesablanır. Alıcı elanda «Qiymət nədən ibarətdir» blokunda Bakı təhvilini və gömrüyü, böyük qiymət kimi isə ≈ Bakı təhvili + gömrük görür.';
+
+  @override
+  String get listingCustomsOriginOtherDesc =>
+      'Avropa, ABŞ, Koreya, Çin, Yaponiya, BƏƏ və s. İdxal rüsumu tətbiq olunur — sifarişlə avtomobillərin əksəriyyəti bu qrupdadır.';
+
+  @override
+  String get listingCustomsOriginFreeTradeDesc =>
+      'Avtomobil həm azad ticarət ölkəsində istehsal olunub, həm də oradan gətirilirsə idxal rüsumu tutulmur.';
+
+  @override
+  String get listingCustomsBuyerSees => 'Alıcı elanda görəcək';
+
+  @override
+  String get listingCustomsHeadline => 'Elanın qiyməti';
+
+  @override
+  String get listingCustomsFreeTradeCountries =>
+      'Azad ticarət sazişi olan ölkələr: Rusiya, Gürcüstan, Moldova, Ukrayna, Özbəkistan, Türkmənistan, Qazaxıstan, Qırğızıstan, Tacikistan. Avtomobil həm bu ölkədə istehsal olunubsa, həm də oradan gətirilirsə idxal rüsumu tutulmur.';
+
+  @override
+  String get listingCustomsInfoTitle => 'Necə hesablanır';
+
+  @override
+  String get listingCustomsOriginLabel => 'Avtomobil haradan gətirilir?';
+
+  @override
+  String get listingCustomsOriginOther => 'Digər ölkələr';
+
+  @override
+  String get listingCustomsOriginFreeTrade => 'Azad ticarət ölkəsi';
+
+  @override
+  String get listingCustomsNeedsSpecs =>
+      'Gömrüyü görmək üçün il, yanacaq növü, mühərrik həcmi və qiyməti doldurun.';
+
+  @override
+  String get listingCustomsLoading => 'Gömrük hesablanır…';
+
+  @override
+  String get listingCustomsUnavailable =>
+      'Gömrük kalkulyatoru hazırda cavab vermir — məbləğ elan dərc olunduqdan sonra avtomatik hesablanacaq.';
 
   @override
   String get orderPriceTitle => 'Qiymət nədən ibarətdir';

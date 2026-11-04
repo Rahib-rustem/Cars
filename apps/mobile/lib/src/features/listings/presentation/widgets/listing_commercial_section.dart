@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/core/money/usd_azn.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_city_picker.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_section_title.dart';
@@ -185,17 +187,7 @@ class _ListingCommercialSectionState extends State<ListingCommercialSection> {
         ],
         if (details.availableByOrder) ...[
           const SizedBox(height: AppSpacing.md),
-          Text(
-            context.l10n.listingCustomsTitle,
-            style: Theme.of(context).textTheme.labelLarge,
-          ),
-          const SizedBox(height: AppSpacing.xxs),
-          Text(
-            context.l10n.listingCustomsHint,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
+          _OrderCustomsSection(controller: widget.controller),
         ],
       ],
     );
@@ -390,6 +382,208 @@ class _PriceOutlierWarning extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// By-order (2026-11-04, same content as web's ListingOrderCostsField): the
+/// price is the delivered-to-Baku price and the system computes customs. Tells
+/// the dealer exactly that (ⓘ opens how it is calculated — a sheet, since a
+/// hover tooltip is not discoverable on touch), asks only where the car comes
+/// from ("other countries" by default), and previews what buyers will see.
+class _OrderCustomsSection extends StatelessWidget {
+  const _OrderCustomsSection({required this.controller});
+
+  final ListingFormController controller;
+
+  static String _azn(num value) =>
+      '${value.round().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ' ')} ₼';
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    final details = controller.draft.commercial;
+    final price = double.tryParse(details.price.replaceAll(',', '.'));
+    final priceAzn = price == null || price <= 0
+        ? null
+        : foreignToAzn(price, details.currency.name) ?? price;
+    final preview = controller.customsPreview;
+
+    return Container(
+      key: const Key('listingOrderCustoms'),
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.listingCustomsTitle,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              IconButton(
+                key: const Key('listingCustomsInfo'),
+                tooltip: l10n.listingCustomsInfoTitle,
+                icon: const Icon(Icons.info_outline_rounded, size: 20),
+                visualDensity: VisualDensity.compact,
+                onPressed: () => _showInfo(context, l10n.listingCustomsInfo),
+              ),
+            ],
+          ),
+          Text(l10n.listingCustomsHint, style: muted),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            l10n.listingCustomsOriginLabel,
+            style: theme.textTheme.labelLarge,
+          ),
+          const SizedBox(height: AppSpacing.xxs),
+          RadioGroup<ListingCustomsOrigin>(
+            groupValue: details.customsOrigin,
+            onChanged: (value) {
+              if (value != null) controller.setCustomsOrigin(value);
+            },
+            child: Column(
+              children: [
+                RadioListTile<ListingCustomsOrigin>(
+                  key: const Key('listingCustomsOriginOther'),
+                  contentPadding: EdgeInsets.zero,
+                  value: ListingCustomsOrigin.other,
+                  title: Text(l10n.listingCustomsOriginOther),
+                  subtitle: Text(l10n.listingCustomsOriginOtherDesc),
+                ),
+                RadioListTile<ListingCustomsOrigin>(
+                  key: const Key('listingCustomsOriginFreeTrade'),
+                  contentPadding: EdgeInsets.zero,
+                  value: ListingCustomsOrigin.freeTrade,
+                  title: Row(
+                    children: [
+                      Flexible(child: Text(l10n.listingCustomsOriginFreeTrade)),
+                      IconButton(
+                        key: const Key('listingCustomsFreeTradeInfo'),
+                        tooltip: l10n.listingCustomsInfoTitle,
+                        icon: const Icon(Icons.info_outline_rounded, size: 18),
+                        visualDensity: VisualDensity.compact,
+                        onPressed: () => _showInfo(
+                          context,
+                          l10n.listingCustomsFreeTradeCountries,
+                        ),
+                      ),
+                    ],
+                  ),
+                  subtitle: Text(l10n.listingCustomsOriginFreeTradeDesc),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Container(
+            key: const Key('listingCustomsPreview'),
+            width: double.infinity,
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.listingCustomsBuyerSees, style: muted),
+                const SizedBox(height: AppSpacing.xxs),
+                if (priceAzn != null)
+                  _PreviewRow(
+                    key: const Key('listingCustomsPreviewDelivery'),
+                    label: l10n.orderPriceDelivery,
+                    value: _azn(priceAzn),
+                  ),
+                if (preview != null) ...[
+                  _PreviewRow(
+                    key: const Key('listingCustomsPreviewCustoms'),
+                    label: l10n.orderPriceCustoms,
+                    value: '≈ ${_azn(preview.totalAzn)}',
+                  ),
+                  if (priceAzn != null)
+                    _PreviewRow(
+                      key: const Key('listingCustomsPreviewTotal'),
+                      label: l10n.listingCustomsHeadline,
+                      value: '≈ ${_azn(priceAzn + preview.totalAzn)}',
+                      strong: true,
+                    ),
+                ] else
+                  Text(
+                    switch (controller.customsPreviewStatus) {
+                      ListingCustomsPreviewStatus.needsSpecs =>
+                        l10n.listingCustomsNeedsSpecs,
+                      ListingCustomsPreviewStatus.unavailable =>
+                        l10n.listingCustomsUnavailable,
+                      _ => l10n.listingCustomsLoading,
+                    },
+                    key: const Key('listingCustomsPreviewStatus'),
+                    style: muted,
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static void _showInfo(BuildContext context, String text) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            0,
+            AppSpacing.md,
+            AppSpacing.md,
+          ),
+          child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+        ),
+      ),
+    );
+  }
+}
+
+class _PreviewRow extends StatelessWidget {
+  const _PreviewRow({
+    required this.label,
+    required this.value,
+    this.strong = false,
+    super.key,
+  });
+
+  final String label;
+  final String value;
+  final bool strong;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.bodyMedium?.copyWith(
+      fontWeight: strong ? FontWeight.w700 : FontWeight.w400,
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: style)),
+          Text(value, style: style),
         ],
       ),
     );

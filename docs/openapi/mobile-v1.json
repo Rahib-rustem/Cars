@@ -564,6 +564,37 @@
         } ]
       }
     },
+    "/api/mobile/v1/listings/customs-preview" : {
+      "post" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "customsPreview",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CustomsDutyRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomsDutyEstimate"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/inquiries/{id}/messages" : {
       "post" : {
         "tags" : [ "mobile-inquiry-controller" ],
@@ -3367,6 +3398,70 @@
             "type" : "boolean"
           },
           "upperBound" : {
+            "type" : "number"
+          }
+        }
+      },
+      "CustomsDutyRequest" : {
+        "required" : [ "fuelType", "price", "year" ],
+        "type" : "object",
+        "properties" : {
+          "engineSize" : {
+            "maximum" : 10000,
+            "minimum" : 0,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "fuelType" : {
+            "type" : "string",
+            "enum" : [ "GASOLINE", "DIESEL", "ELECTRIC", "HYBRID", "PLUG_IN_HYBRID", "LPG", "CNG" ]
+          },
+          "origin" : {
+            "type" : "string",
+            "enum" : [ "OTHER", "FREE_TRADE" ]
+          },
+          "price" : {
+            "maximum" : 100000000,
+            "exclusiveMaximum" : false,
+            "minimum" : 0,
+            "exclusiveMinimum" : true,
+            "type" : "number"
+          },
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "year" : {
+            "maximum" : 2100,
+            "minimum" : 1950,
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CustomsDutyEstimate" : {
+        "type" : "object",
+        "properties" : {
+          "approximateYear" : {
+            "type" : "boolean"
+          },
+          "calculatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customsValueAzn" : {
+            "type" : "number"
+          },
+          "lineItems" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DutyLineItem"
+            }
+          },
+          "totalAzn" : {
+            "type" : "number"
+          },
+          "usdCourse" : {
             "type" : "number"
           }
         }

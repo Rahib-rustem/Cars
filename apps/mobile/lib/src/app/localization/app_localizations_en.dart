@@ -2100,11 +2100,56 @@ class AppLocalizationsEn extends AppLocalizations {
       'You are authorized to offer this make by order.';
 
   @override
-  String get listingCustomsTitle => 'Customs';
+  String get listingCustomsTitle => 'Customs is calculated automatically';
 
   @override
   String get listingCustomsHint =>
-      'The listing price is the delivered-to-Baku price (shipping included). Customs is calculated automatically — buyers see ≈ price + customs.';
+      'Enter the delivered-to-Baku price (before customs) as the listing price. The system calculates the customs duty itself — you only choose where the car is shipped from.';
+
+  @override
+  String get listingCustomsInfo =>
+      'Customs duty is calculated with the official calculator of the State Customs Committee from the year, fuel type, engine size, price and where the car comes from. It is recalculated on the server when the listing is saved. Buyers see the delivered price and customs in “What the price is made of”, and ≈ delivered price + customs as the main price.';
+
+  @override
+  String get listingCustomsOriginOtherDesc =>
+      'Europe, USA, Korea, China, Japan, UAE, etc. Import duty applies — most by-order cars fall here.';
+
+  @override
+  String get listingCustomsOriginFreeTradeDesc =>
+      'No import duty if the car was both made in and shipped from a free-trade country.';
+
+  @override
+  String get listingCustomsBuyerSees => 'Buyers will see';
+
+  @override
+  String get listingCustomsHeadline => 'Listing price';
+
+  @override
+  String get listingCustomsFreeTradeCountries =>
+      'Free-trade countries: Russia, Georgia, Moldova, Ukraine, Uzbekistan, Turkmenistan, Kazakhstan, Kyrgyzstan, Tajikistan. No import duty is charged only if the car was both made in and shipped from one of them.';
+
+  @override
+  String get listingCustomsInfoTitle => 'How it is calculated';
+
+  @override
+  String get listingCustomsOriginLabel => 'Where is the car shipped from?';
+
+  @override
+  String get listingCustomsOriginOther => 'Other countries';
+
+  @override
+  String get listingCustomsOriginFreeTrade => 'Free-trade country';
+
+  @override
+  String get listingCustomsNeedsSpecs =>
+      'Fill in year, fuel type, engine size and price to see the customs duty.';
+
+  @override
+  String get listingCustomsLoading => 'Calculating customs duty…';
+
+  @override
+  String get listingCustomsUnavailable =>
+      'The customs calculator is not responding right now — the amount will be calculated automatically after the listing is published.';
 
   @override
   String get orderPriceTitle => 'What the price is made of';

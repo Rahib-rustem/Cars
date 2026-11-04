@@ -55,6 +55,28 @@ public class CustomsDutyService {
         return enabled;
     }
 
+    /**
+     * The calculator endpoints' answer (web /api/customs/*, mobile /listings/customs-preview): the
+     * estimate, or an error the caller can show — 503 when switched off or the government is down
+     * (never a made-up number), 400 when a non-electric car has no engine size.
+     */
+    public CustomsDutyEstimate estimateOrFail(CustomsDutyRequest request) {
+        if (!isEnabled()) {
+            throw com.cars.common.ApiErrors.serviceUnavailable(com.cars.common.ErrorCode.CUSTOMS_CALCULATOR_DISABLED);
+        }
+        // Engine size is only optional for EVs — reject here so a missing field reads as the
+        // caller's mistake (400), not as "government unavailable" (503).
+        if (request.fuelType() != FuelType.ELECTRIC
+                && (request.engineSize() == null || request.engineSize() <= 0)) {
+            throw com.cars.common.ApiErrors.of(com.cars.common.ErrorCode.VALIDATION_REQUIRED,
+                    org.springframework.http.HttpStatus.BAD_REQUEST, java.util.Map.of("field", "engineSize"));
+        }
+        return estimate(request.fuelType(), request.engineSize(), request.year(),
+                        request.price(), request.priceCurrency(), request.origin())
+                .orElseThrow(() -> com.cars.common.ApiErrors.serviceUnavailable(
+                        com.cars.common.ErrorCode.CUSTOMS_CALCULATOR_UNAVAILABLE));
+    }
+
     /** Listings: origin unknown → "other countries" (the import duty applies). */
     public Optional<CustomsDutyEstimate> estimate(FuelType fuelType, Integer engineSizeCc, Integer year,
                                                   BigDecimal price, PriceCurrency currency) {

@@ -28,7 +28,10 @@ interface Props {
   onChange: (patch: Partial<ListingFormState>) => void;
 }
 
-/** Two-option segmented control (a radiogroup), compact enough to sit inside a card. */
+/**
+ * The dealer's one customs input: where the car is made in / shipped from. Two option cards
+ * (a radiogroup) side by side, each with the rule it implies, "other countries" pre-selected.
+ */
 function OriginSwitch({
   value,
   onChange,
@@ -39,33 +42,61 @@ function OriginSwitch({
   labelledBy: string;
 }) {
   const { t } = useI18n();
-  const options: { value: CustomsOrigin; label: string }[] = [
-    { value: 'OTHER', label: t('listing.orderCosts.origin.otherShort') },
-    { value: 'FREE_TRADE', label: t('listing.orderCosts.origin.freeTradeShort') },
+  const options: { value: CustomsOrigin; label: string; description: string; info?: string }[] = [
+    { value: 'OTHER', label: t('listing.orderCosts.origin.otherShort'), description: t('listing.orderPrice.origin.otherDesc') },
+    {
+      value: 'FREE_TRADE',
+      label: t('listing.orderCosts.origin.freeTradeShort'),
+      description: t('listing.orderPrice.origin.freeTradeDesc'),
+      info: t('customs.form.originHint'),
+    },
   ];
   return (
-    <div role="radiogroup" aria-labelledby={labelledBy} className="grid grid-cols-2 gap-2">
+    <div role="radiogroup" aria-labelledby={labelledBy} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       {options.map((o) => {
         const selected = value === o.value;
         return (
-          // Selected = the brand "selected" border (same as a chosen card), no fill; unselected =
-          // light grey border. A white-on-grey pill was too subtle to tell which one is chosen.
-          <button
+          // Selected = the brand "selected" border (same as a chosen card), no fill.
+          <div
             key={o.value}
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            onClick={() => onChange(o.value)}
             className={cn(
-              'flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-xs font-semibold transition-colors',
-              'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600/40 focus-visible:ring-offset-1',
-              selected
-                ? 'border-primary-600 bg-white text-gray-900 ring-1 ring-primary-600'
-                : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300',
+              'relative rounded-lg border bg-white transition-colors',
+              selected ? 'border-primary-600 ring-1 ring-primary-600' : 'border-gray-200 hover:border-gray-300',
             )}
           >
-            {o.label}
-          </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              aria-labelledby={`${labelledBy}-${o.value}-label`}
+              aria-describedby={`${labelledBy}-${o.value}-desc`}
+              onClick={() => onChange(o.value)}
+              className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-600/40 focus-visible:ring-offset-1"
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border',
+                  selected ? 'border-primary-600' : 'border-gray-300',
+                )}
+              >
+                {selected ? <span className="h-2 w-2 rounded-full bg-primary-600" /> : null}
+              </span>
+              <span className="min-w-0 flex-1 pr-5">
+                <span id={`${labelledBy}-${o.value}-label`} className="block text-sm font-semibold text-gray-900">
+                  {o.label}
+                </span>
+                <span id={`${labelledBy}-${o.value}-desc`} className="mt-0.5 block text-xs leading-snug text-gray-500">
+                  {o.description}
+                </span>
+              </span>
+            </button>
+            {o.info ? (
+              <span className="absolute right-2.5 top-2.5">
+                <InfoTooltip text={o.info} portal bubbleClassName="w-72" />
+              </span>
+            ) : null}
+          </div>
         );
       })}
     </div>
@@ -74,8 +105,10 @@ function OriginSwitch({
 
 /**
  * By-order price (2026-11-04, as on the source): the price is always the delivered-to-Baku price and
- * the system computes customs — no dealer choice. The dealer only says where the car comes from; the
- * estimate and the ≈ total buyers will see are previewed here (recomputed on the server after save).
+ * the system computes customs — no dealer choice. The section tells the dealer exactly that (ⓘ: how
+ * it is calculated and what buyers see), asks only where the car comes from ("other countries" by
+ * default), and previews what buyers will see — Bakı təhvili, customs, ≈ listing price (recomputed on
+ * the server after save).
  */
 export function ListingOrderCostsField({ form, errors, onChange }: Props) {
   const { t } = useI18n();
@@ -98,17 +131,21 @@ export function ListingOrderCostsField({ form, errors, onChange }: Props) {
           <CustomsIcon size={18} />
         </span>
         <span className="min-w-0 flex-1">
-          <span id="order-costs-title" className="block text-sm font-semibold leading-snug text-gray-900">
-            {t('listing.orderPrice.title')}
+          <span className="flex items-center gap-1">
+            <span id="order-costs-title" className="text-sm font-semibold leading-snug text-gray-900">
+              {t('listing.orderPrice.title')}
+            </span>
+            <InfoTooltip text={t('listing.orderPrice.info')} portal bubbleClassName="w-80 max-w-[calc(100vw-2rem)]" />
           </span>
-          <span className="mt-0.5 block text-xs leading-snug text-gray-500">{t('listing.orderPrice.hint')}</span>
+          <span data-testid="order-cost-hint" className="mt-0.5 block text-xs leading-snug text-gray-600">
+            {t('listing.orderPrice.hint')}
+          </span>
         </span>
       </div>
 
       <div className="space-y-1.5">
-        <p id={originLabelId} className="flex items-center gap-1 text-xs font-medium text-gray-700">
+        <p id={originLabelId} className="text-xs font-medium text-gray-700">
           {t('listing.orderCosts.origin.label')}
-          <InfoTooltip text={t('customs.form.originHint')} portal bubbleClassName="w-72" />
         </p>
         <OriginSwitch
           value={form.customsOrigin}
@@ -119,6 +156,15 @@ export function ListingOrderCostsField({ form, errors, onChange }: Props) {
       </div>
 
       <div aria-live="polite" className="space-y-1 rounded-lg bg-gray-50 px-3 py-2.5 text-sm">
+        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{t('listing.orderPrice.buyerSees')}</p>
+        {priceAzn != null ? (
+          <p className="flex items-baseline justify-between gap-3">
+            <span className="text-gray-600">{t('order.price.delivery')}</span>
+            <span data-testid="order-cost-delivery" className="tabular-nums text-gray-900">
+              {formatAzn(priceAzn)}
+            </span>
+          </p>
+        ) : null}
         {preview.status === 'ready' ? (
           <>
             <p className="flex items-baseline justify-between gap-3">
@@ -144,13 +190,13 @@ export function ListingOrderCostsField({ form, errors, onChange }: Props) {
                   }
                 />
               </span>
-              <span data-testid="order-cost-customs-amount" className="font-semibold tabular-nums text-gray-900">
+              <span data-testid="order-cost-customs-amount" className="tabular-nums text-gray-900">
                 ≈ {formatAzn(preview.estimate.totalAzn)}
               </span>
             </p>
             {priceAzn != null ? (
-              <p className="flex items-baseline justify-between gap-3">
-                <span className="font-semibold text-gray-900">{t('order.price.total')}</span>
+              <p className="flex items-baseline justify-between gap-3 border-t border-gray-200 pt-1">
+                <span className="font-semibold text-gray-900">{t('listing.orderPrice.headline')}</span>
                 <span data-testid="order-cost-total" className="font-bold tabular-nums text-gray-900">
                   ≈ {formatAzn(priceAzn + preview.estimate.totalAzn)}
                 </span>

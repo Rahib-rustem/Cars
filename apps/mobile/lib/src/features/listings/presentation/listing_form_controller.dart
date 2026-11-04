@@ -16,6 +16,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_pro
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_value_mapper.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
@@ -145,7 +146,50 @@ final class ListingFormController extends ChangeNotifier {
   @override
   void notifyListeners() {
     _schedulePriceAssessment();
+    _scheduleCustomsPreview();
     super.notifyListeners();
+  }
+
+  /// By-order: the system's customs estimate for the current inputs (web's
+  /// useCustomsDutyPreview) — same debounce as the price check.
+  ListingCustomsPreview? customsPreview;
+  ListingCustomsPreviewStatus customsPreviewStatus =
+      ListingCustomsPreviewStatus.needsSpecs;
+  ListingCustomsQuery? _customsQuery;
+  Timer? _customsPreviewTimer;
+
+  void _scheduleCustomsPreview() {
+    if (_disposed) return;
+    final query = ListingCustomsQuery.fromDraft(draft);
+    if (query == _customsQuery) return;
+    _customsQuery = query;
+    _customsPreviewTimer?.cancel();
+    customsPreview = null;
+    final listings = _listings;
+    if (query == null || listings == null) {
+      customsPreviewStatus = ListingCustomsPreviewStatus.needsSpecs;
+      return;
+    }
+    customsPreviewStatus = ListingCustomsPreviewStatus.loading;
+    _customsPreviewTimer = Timer(priceAssessmentDelay, () async {
+      final result = await listings.customsPreview(query);
+      if (_disposed || query != _customsQuery) return; // a newer input won
+      switch (result) {
+        case Success(value: final value):
+          customsPreview = value;
+          customsPreviewStatus = ListingCustomsPreviewStatus.ready;
+        case Failure(failure: final failure):
+          // Kept, not swallowed: the form says "not answering" and the
+          // cause stays in the log.
+          debugPrint('[customs preview] request failed: $failure');
+          customsPreviewStatus = ListingCustomsPreviewStatus.unavailable;
+      }
+      super.notifyListeners();
+    });
+  }
+
+  Future<void> setCustomsOrigin(ListingCustomsOrigin value) async {
+    await updateCommercial(draft.commercial.copyWith(customsOrigin: value));
   }
 
   void _schedulePriceAssessment() {
@@ -525,9 +569,7 @@ final class ListingFormController extends ChangeNotifier {
         !policy.isOrderEligible(make?.name) &&
         draft.commercial.availableByOrder) {
       draft = draft.copyWith(
-        commercial: draft.commercial.copyWith(
-          availableByOrder: false,
-        ),
+        commercial: draft.commercial.copyWith(availableByOrder: false),
       );
     }
     await _persistDraft();
@@ -546,9 +588,7 @@ final class ListingFormController extends ChangeNotifier {
   Future<void> setAvailableByOrder(bool value) async {
     if (policy.orderListingRequired) value = true;
     if (value && !canSelectOrderListing && !policy.orderListingRequired) return;
-    await updateCommercial(
-      draft.commercial.copyWith(availableByOrder: value),
-    );
+    await updateCommercial(draft.commercial.copyWith(availableByOrder: value));
   }
 
   Future<void> selectModel(ListingCatalogOption? model) async {
@@ -1002,6 +1042,7 @@ final class ListingFormController extends ChangeNotifier {
     _disposed = true;
     _makeSearchDebounce?.cancel();
     _priceAssessmentTimer?.cancel();
+    _customsPreviewTimer?.cancel();
     super.dispose();
   }
 }

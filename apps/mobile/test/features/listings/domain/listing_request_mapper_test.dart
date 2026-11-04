@@ -1,3 +1,4 @@
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
@@ -176,6 +177,7 @@ void main() {
 
     final request = const ListingRequestMapper().map(draft, minimumImages: 7);
     expect(request.customsIncluded, isFalse);
+    expect(request.customsOrigin, CreateCarRequestCustomsOriginEnum.OTHER);
     expect(request.bakuDeliveryPrice, isNull);
     expect(request.bakuDeliveryPriceCurrency, isNull);
     expect(request.location, isNull);

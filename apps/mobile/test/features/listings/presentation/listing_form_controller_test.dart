@@ -16,6 +16,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 
 void main() {
   const bmw = ListingCatalogOption(id: 'bmw', name: 'BMW');
@@ -999,11 +1000,15 @@ final class _UnreachableListings implements ListingRepository {
   }) => throw UnimplementedError();
 
   @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
   Future<Result<ListingPriceAssessment>> assessPrice(
     ListingPriceAssessmentQuery query,
-  ) async => const Success(
-    ListingPriceAssessment(available: false, outlier: false),
-  );
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _Listings implements ListingRepository {
@@ -1039,11 +1044,15 @@ final class _Listings implements ListingRepository {
   }) => throw UnimplementedError();
 
   @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
   Future<Result<ListingPriceAssessment>> assessPrice(
     ListingPriceAssessmentQuery query,
-  ) async => const Success(
-    ListingPriceAssessment(available: false, outlier: false),
-  );
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _Catalog implements ListingCatalogRepository {

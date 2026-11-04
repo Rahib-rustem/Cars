@@ -47,17 +47,26 @@ void main() {
     },
   );
 
-  test('by-order needs nothing beyond the price — customs is computed (2026-11-04)', () {
-    const byOrder = ListingCommercialDetails(
-      price: '27000',
-      currency: ListingCurrency.usd,
-      mileage: '0',
-      condition: ListingCondition.newVehicle,
-      availableByOrder: true,
-    );
-    expect(byOrder.isValid, isTrue);
-    final back = ListingCommercialDetails.fromJson(byOrder.toJson());
-    expect(back.availableByOrder, isTrue);
-    expect(byOrder.toJson().containsKey('customsIncluded'), isFalse);
-  });
+  test(
+    'by-order needs nothing beyond the price — customs is computed (2026-11-04)',
+    () {
+      const byOrder = ListingCommercialDetails(
+        price: '27000',
+        currency: ListingCurrency.usd,
+        mileage: '0',
+        condition: ListingCondition.newVehicle,
+        availableByOrder: true,
+      );
+      expect(byOrder.isValid, isTrue);
+      expect(byOrder.customsOrigin, ListingCustomsOrigin.other);
+      final back = ListingCommercialDetails.fromJson(
+        byOrder
+            .copyWith(customsOrigin: ListingCustomsOrigin.freeTrade)
+            .toJson(),
+      );
+      expect(back.availableByOrder, isTrue);
+      expect(back.customsOrigin, ListingCustomsOrigin.freeTrade);
+      expect(byOrder.toJson().containsKey('customsIncluded'), isFalse);
+    },
+  );
 }

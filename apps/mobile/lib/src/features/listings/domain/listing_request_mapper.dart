@@ -82,7 +82,9 @@ final class ListingRequestMapper {
       seats: int.tryParse(draft.vehicle.seats.trim()),
       description: _optional(contact.description),
       // By-order cars are not in a city yet ("Xaricdən gətirilir").
-      location: commercial.availableByOrder ? null : _optional(contact.location),
+      location: commercial.availableByOrder
+          ? null
+          : _optional(contact.location),
       country: 'AZ',
       contactName: contact.contactName.trim(),
       contactPhone: normalizeAzPhone(contact.contactPhone),
@@ -101,6 +103,14 @@ final class ListingRequestMapper {
       availableByOrder: commercial.availableByOrder,
       // By-order: customs is never in the price — the system computes it.
       customsIncluded: commercial.availableByOrder ? false : null,
+      customsOrigin: !commercial.availableByOrder
+          ? null
+          : switch (commercial.customsOrigin) {
+              ListingCustomsOrigin.other =>
+                CreateCarRequestCustomsOriginEnum.OTHER,
+              ListingCustomsOrigin.freeTrade =>
+                CreateCarRequestCustomsOriginEnum.FREE_TRADE,
+            },
       barterPossible: commercial.barterPossible,
       creditAvailable: commercial.creditAvailable,
       marketId: disclosure.marketId,

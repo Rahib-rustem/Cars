@@ -163,4 +163,9 @@ final class _Remote implements ListingRemoteDataSource {
   Future<PriceOutlierAssessment> assessPrice(
     PriceAssessmentRequest request,
   ) async => PriceOutlierAssessment(available: false, outlier: false);
+
+  @override
+  Future<CustomsDutyEstimate> customsPreview(
+    CustomsDutyRequest request,
+  ) async => CustomsDutyEstimate(totalAzn: 11000);
 }

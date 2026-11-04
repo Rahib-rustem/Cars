@@ -62,6 +62,17 @@ Sahibin qərarı: "Elan yaradarkən checkbox-u sil. Prosesi sadələşdiririk, s
 
 DB sütunları (`baku_delivery_price*`, `customs_included`) və API sahələri geri uyğunluq üçün qalır, amma sifarişlə elanda həmişə boş / false-dur.
 
+### 1d. Elan formasında diler üçün izah, mənşə seçimi və canlı hesab (2026-11-04, budaq `feature/order-customs-form-guide`)
+
+Sahibin tələbi: diler "Sifarişlə" seçəndə sistemin avtomatik hesabını görməli, Bakı təhvilini yazmalı olduğunu peşəkar, aydın dildə başa düşməli; yeganə seçimi mənşədir (Digər ölkələr / Azad ticarət, defolt Digər), qısa izah + ⓘ-da ətraflı.
+
+| Sahə | Əvvəl (§1c) | Sonra |
+|---|---|---|
+| Web — "Gömrük" bölməsi | Başlıq "Gömrük", bir sətir izah; mənşə — iki kiçik düymə, ⓘ-da azad ticarət ölkələri; önizləmə: gömrük + cəmi | Başlıq **"Gömrük avtomatik hesablanır"** + ⓘ (DGK kalkulyatoru, hansı məlumatlar nəzərə alınır, serverdə yenidən hesablanma, alıcının nə gördüyü); izah: "Qiymət sahəsinə Bakı təhvilini (gömrüksüz) yazın… sizdən yalnız mənşə tələb olunur". Mənşə — **iki kart yan-yana**, hər birində qısa izah (Digər: "Avropa, ABŞ, Koreya… idxal rüsumu tətbiq olunur"; Azad ticarət: "həm istehsal, həm göndərmə — idxal rüsumu tutulmur" + ⓘ ölkə siyahısı), defolt Digər. Önizləmə **"Alıcı elanda görəcək"**: Bakı təhvili, Gömrük xərcləri ≈ (ⓘ sətirlər), **Elanın qiyməti ≈** |
+| Mobil — "Gömrük" bölməsi | Başlıq + bir sətir izah; mənşə seçimi **yox idi** (həmişə OTHER), canlı hesab **yox idi** | Web ilə eyni mətnlər; ⓘ toxunanda **alt panel** açılır (hover toxunuşda yoxdur); mənşə — iki radio, hər birində izah, azad ticarət yanında ⓘ ölkə siyahısı; **canlı hesab** (450 ms debounce, web-in qaydaları): Bakı təhvili, Gömrük ≈, Elanın qiyməti ≈; spesifikasiya çatmırsa / kalkulyator cavab vermirsə aydın status |
+| Mobil API | Gömrük önizləməsi yox idi | **`POST /api/mobile/v1/listings/customs-preview`** (yalnız DEALER/ADMIN) — web-in `/api/customs/preview` ilə eyni cavab; ortaq məntiq `CustomsDutyService.estimateOrFail`. Dart klient: `CustomsDutyRequest`/`CustomsDutyEstimate` |
+| Mobil sorğu | `customsOrigin` göndərilmirdi | Sifarişlə elanda `customsOrigin` (OTHER / FREE_TRADE) göndərilir, redaktədə geri yüklənir, qaralamada saxlanır |
+
 Mənbədə olan, bizdə hələ olmayan: "Sifarişlə" nişanının yanında tövsiyələr səhifəsinə keçid (alıcı üçün 7 bənd); axtarışda "Hamısı / Satışdadır / Sifarişlə" seçimi və başlıqda "Sifarişlə" menyusu.
 
 ## 2. DGK API — kəşf edilmiş faktlar (2026-10-17, canlı yoxlanılıb)

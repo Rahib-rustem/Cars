@@ -21,6 +21,11 @@ void main() {
       // TODO
     });
 
+    //Future<CustomsDutyEstimate> customsPreview(CustomsDutyRequest customsDutyRequest) async
+    test('test customsPreview', () async {
+      // TODO
+    });
+
     //Future deleteListing(int id) async
     test('test deleteListing', () async {
       // TODO

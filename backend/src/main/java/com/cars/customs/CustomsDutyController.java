@@ -31,7 +31,7 @@ public class CustomsDutyController {
 
     @PostMapping("/preview")
     public CustomsDutyEstimate preview(@Valid @RequestBody CustomsDutyRequest request) {
-        return estimateOrFail(request);
+        return customsDutyService.estimateOrFail(request);
     }
 
     @PostMapping("/calculate")
@@ -42,22 +42,6 @@ public class CustomsDutyController {
             throw ApiErrors.tooManyRequests(ErrorCode.CUSTOMS_CALCULATOR_RATE_LIMIT);
         }
         rateLimiter.record(clientIp);
-        return estimateOrFail(request);
-    }
-
-    private CustomsDutyEstimate estimateOrFail(CustomsDutyRequest request) {
-        if (!customsDutyService.isEnabled()) {
-            throw ApiErrors.serviceUnavailable(ErrorCode.CUSTOMS_CALCULATOR_DISABLED);
-        }
-        // Engine size is only optional for EVs — reject here so a missing field reads as the
-        // caller's mistake (400), not as "government unavailable" (503).
-        if (request.fuelType() != com.cars.car.FuelType.ELECTRIC
-                && (request.engineSize() == null || request.engineSize() <= 0)) {
-            throw ApiErrors.of(ErrorCode.VALIDATION_REQUIRED, org.springframework.http.HttpStatus.BAD_REQUEST,
-                    java.util.Map.of("field", "engineSize"));
-        }
-        return customsDutyService.estimate(request.fuelType(), request.engineSize(), request.year(),
-                        request.price(), request.priceCurrency(), request.origin())
-                .orElseThrow(() -> ApiErrors.serviceUnavailable(ErrorCode.CUSTOMS_CALCULATOR_UNAVAILABLE));
+        return customsDutyService.estimateOrFail(request);
     }
 }

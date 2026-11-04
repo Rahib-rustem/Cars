@@ -70,22 +70,36 @@ describe('ListingOrderCostsField — by-order price, as on the source (2026-11-0
     expect(apiClient.post).not.toHaveBeenCalled();
   });
 
-  it('no checkbox and no delivered-price field — the price is Bakı təhvili, customs is computed', () => {
+  it('tells the dealer what to enter and that customs is automatic; ⓘ explains how', () => {
     renderField(byOrder);
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-    expect(screen.getByText(az['listing.orderPrice.hint'])).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: az['listing.orderPrice.title'] })).toBeInTheDocument();
+    expect(screen.getByTestId('order-cost-hint')).toHaveTextContent(az['listing.orderPrice.hint']);
+    expect(screen.getAllByRole('tooltip').some((t) => t.textContent?.includes('Dövlət Gömrük Komitəsinin'))).toBe(true);
   });
 
-  it('origin, the computed customs and the ≈ total buyers will see', async () => {
+  it('origin: two options with what each means, "other countries" chosen by default', () => {
+    renderField(byOrder);
+    const other = screen.getByRole('radio', { name: az['listing.orderCosts.origin.otherShort'] });
+    const freeTrade = screen.getByRole('radio', { name: az['listing.orderCosts.origin.freeTradeShort'] });
+    expect(other).toHaveAttribute('aria-checked', 'true');
+    expect(freeTrade).toHaveAttribute('aria-checked', 'false');
+    expect(other).toHaveAccessibleDescription(az['listing.orderPrice.origin.otherDesc']);
+    expect(freeTrade).toHaveAccessibleDescription(az['listing.orderPrice.origin.freeTradeDesc']);
+  });
+
+  it('previews what buyers will see: Bakı təhvili, the computed customs and ≈ the listing price', async () => {
     vi.mocked(apiClient.post).mockResolvedValue({ data: ESTIMATE } as never);
     renderField(byOrder);
-    expect(screen.getByRole('radio', { name: az['listing.orderCosts.origin.otherShort'] })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByText(az['listing.orderPrice.buyerSees'])).toBeInTheDocument();
     expect(screen.getByText(az['listing.customs.estimate.loading'])).toBeInTheDocument();
     await settle();
     expect(apiClient.post).toHaveBeenCalledWith('/customs/preview', expect.objectContaining({ engineSize: 2000, origin: 'OTHER' }));
+    // 20 000 $ ≈ 34 000 ₼
+    expect(nbsp(screen.getByTestId('order-cost-delivery').textContent)).toBe('34 000,00 AZN');
     expect(nbsp(screen.getByTestId('order-cost-customs-amount').textContent)).toBe('≈ 7 478,80 AZN');
-    // 20 000 $ ≈ 34 000 ₼ + 7 478,80 ₼
+    expect(screen.getByText(az['listing.orderPrice.headline'])).toBeInTheDocument();
     expect(nbsp(screen.getByTestId('order-cost-total').textContent)).toBe('≈ 41 478,80 AZN');
   });
 

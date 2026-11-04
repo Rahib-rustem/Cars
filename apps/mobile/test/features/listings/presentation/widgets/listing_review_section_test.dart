@@ -14,6 +14,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_section.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 
 void main() {
   Widget app(Widget child) => MaterialApp(
@@ -133,11 +134,15 @@ final class _Repository implements ListingRepository {
   }) async => Success(CarResponse(id: 1));
 
   @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
   Future<Result<ListingPriceAssessment>> assessPrice(
     ListingPriceAssessmentQuery query,
-  ) async => const Success(
-    ListingPriceAssessment(available: false, outlier: false),
-  );
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _Drafts implements ListingDraftStore {
