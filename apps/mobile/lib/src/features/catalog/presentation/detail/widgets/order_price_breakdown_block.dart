@@ -19,10 +19,9 @@ String _symbol(String currency) => switch (currency) {
 };
 
 /// "Qiymət nədən ibarətdir" under a by-order listing's price — same content
-/// and rules as web's OrderPriceBreakdownBlock: the delivered-to-Baku price and
-/// customs, nothing more. The headline price above is already the total, so no
-/// total row and no "what's included" sentence (2026-11-04, simplified, as on
-/// the source). Nothing for a customs-included listing without a delivered price.
+/// as web's OrderPriceBreakdownBlock (2026-11-04, as on the source): the
+/// delivered-to-Baku price (the listing price) on one line and the
+/// system-computed customs. The headline above is ≈ price + customs.
 class OrderPriceBreakdownBlock extends StatelessWidget {
   const OrderPriceBreakdownBlock({required this.detail, super.key});
 
@@ -37,51 +36,32 @@ class OrderPriceBreakdownBlock extends StatelessWidget {
       availableByOrder: detail.availableByOrder,
       price: detail.price,
       currency: detail.currency,
-      customsIncluded: detail.customsIncluded,
-      bakuDeliveryPrice: detail.bakuDeliveryPrice,
-      bakuDeliveryCurrency: detail.bakuDeliveryCurrency,
       customsDutyEstimate: detail.customsDutyEstimate,
     );
-    final (OrderPriceAmount delivery, List<Widget> rows) = switch (b) {
-      OrderPriceNone() => (const OrderPriceAmount(0, 'AZN', 0), const []),
-      OrderPriceIncluded(:final delivery, :final customsAzn) => (
-        delivery,
-        [
-          _Row(
-            key: const Key('orderPriceCustoms'),
-            label: l10n.orderPriceCustoms,
-            value: '≈ ${_grouped(customsAzn)} ₼',
-          ),
-        ],
-      ),
-      OrderPriceNotIncluded(:final delivery, :final customsAzn) =>
-        (
-          delivery,
-          customsAzn == null
-              ? [
-                  Text(
-                    l10n.orderPriceCustomsPending,
-                    key: const Key('orderPriceCustomsPending'),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ]
-              : [
-                  _Row(
-                    key: const Key('orderPriceCustoms'),
-                    label: l10n.orderPriceCustomsEstimated,
-                    value: '≈ ${_grouped(customsAzn)} ₼',
-                  ),
-                ],
-        ),
-    };
-
-    if (b is OrderPriceNone) return const SizedBox.shrink();
+    if (b is! OrderPriceForOrder) return const SizedBox.shrink();
+    final delivery = b.delivery;
+    final customsAzn = b.customsAzn;
+    final rows = customsAzn == null
+        ? <Widget>[
+            Text(
+              l10n.orderPriceCustomsPending,
+              key: const Key('orderPriceCustomsPending'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ]
+        : <Widget>[
+            _Row(
+              key: const Key('orderPriceCustoms'),
+              label: l10n.orderPriceCustoms,
+              value: '≈ ${_grouped(customsAzn)} ₼',
+            ),
+          ];
 
     final deliveryValue = delivery.currency == 'AZN'
         ? '${_grouped(delivery.azn)} ₼'
-        : '${_grouped(delivery.amount)} ${_symbol(delivery.currency)}\n'
+        : '${_grouped(delivery.amount)} ${_symbol(delivery.currency)} '
               '≈ ${_grouped(delivery.azn)} ₼';
 
     return Container(

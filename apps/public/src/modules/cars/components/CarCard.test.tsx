@@ -197,18 +197,18 @@ describe('CarCard by-order (2026-11-03, as on the source)', () => {
     expect(screen.queryByText('Bakı', { exact: false })).not.toBeInTheDocument();
   });
 
-  it('customs not included: the headline is ≈ delivered price + customs estimate, like the source', () => {
+  it('the headline is ≈ price (Bakı təhvili) + computed customs, like the source', () => {
     const { container } = renderCard(
-      makeCar({ availableByOrder: true, customsIncluded: false, price: 12800, priceCurrency: 'USD', customsDutyEstimate: 7332 }),
+      makeCar({ availableByOrder: true, price: 12800, priceCurrency: 'USD', customsDutyEstimate: 7332 }),
     );
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
     expect(text).toContain('≈ 29.092 ₼');
     expect(text).not.toContain('21.760');
   });
 
-  it('customs not included, estimate still pending: the headline stays the delivered price', () => {
+  it('customs still being calculated: the headline stays the price', () => {
     const { container } = renderCard(
-      makeCar({ availableByOrder: true, customsIncluded: false, price: 12800, priceCurrency: 'USD', customsDutyEstimate: null }),
+      makeCar({ availableByOrder: true, price: 12800, priceCurrency: 'USD', customsDutyEstimate: null }),
     );
     expect((container.textContent ?? '').replace(/\u00A0/g, ' ')).toContain('≈ 21.760 ₼');
   });

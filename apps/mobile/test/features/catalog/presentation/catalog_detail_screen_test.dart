@@ -547,7 +547,6 @@ void main() {
         price: 95000,
         currency: 'USD',
         availableByOrder: true,
-        customsIncluded: true,
       ),
     );
     await tester.pumpAndSettle();
@@ -577,7 +576,6 @@ void main() {
           price: 28000,
           currency: 'AZN',
           availableByOrder: true,
-          customsIncluded: true,
           isOfficial: true,
         ),
       );

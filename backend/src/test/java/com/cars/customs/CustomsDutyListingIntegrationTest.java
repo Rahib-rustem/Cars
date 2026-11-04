@@ -144,58 +144,24 @@ class CustomsDutyListingIntegrationTest {
                         + "customs_duty_usd_course, customs_duty_calculated_at FROM cars WHERE id = ?", carId);
     }
 
-    // ── "Qiymət nədən ibarətdir" (2026-11-03): price includes customs → optional delivered price ──
+    // ── "Qiymət nədən ibarətdir" (2026-11-04): the price is always the delivered price, customs computed ──
 
-    private CreateCarRequest customsIncluded(String price, PriceCurrency currency, String delivery, PriceCurrency deliveryCurrency) {
+    @Test
+    void anOlderClientsCustomsIncludedChoice_isIgnored_customsIsAlwaysComputed() {
+        User user = activeDealer();
         CreateCarRequest r = request(true);
         r.setCustomsIncluded(Boolean.TRUE);
-        r.setPrice(new BigDecimal(price));
-        r.setPriceCurrency(currency);
-        r.setBakuDeliveryPrice(delivery == null ? null : new BigDecimal(delivery));
-        r.setBakuDeliveryPriceCurrency(deliveryCurrency);
-        return r;
-    }
+        r.setPrice(new BigDecimal("28200"));
+        r.setPriceCurrency(PriceCurrency.AZN);
+        r.setBakuDeliveryPrice(new BigDecimal("12800"));
+        r.setBakuDeliveryPriceCurrency(PriceCurrency.USD);
 
-    @Test
-    void customsIncluded_keepsTheDeliveredPrice_andShippingIsAlwaysIncluded() {
-        User user = activeDealer();
-        // The source's Changan Oshan X5 Plus: 28 200 ₼ total, delivered 12 800 $ ≈ 21 760 ₼ → customs ≈ 6 440 ₼.
-        CarResponse created = carService.createCar(
-                customsIncluded("28200", PriceCurrency.AZN, "12800", PriceCurrency.USD), user.getId());
+        CarResponse created = carService.createCar(r, user.getId());
 
-        assertEquals(Boolean.TRUE, created.getCustomsIncluded());
-        assertEquals(0, new BigDecimal("12800").compareTo(created.getBakuDeliveryPrice()));
-        assertEquals(PriceCurrency.USD, created.getBakuDeliveryPriceCurrency());
-        assertEquals(Boolean.TRUE, created.getTransportIncluded());
-    }
-
-    @Test
-    void customsIncluded_deliveredPriceEqualToThePrice_isAllowed_customsIsZero() {
-        User user = activeDealer();
-        // The source shows "Gömrük xərcləri ≈ 0 ₼" for such a listing (Range Rover 2020, 36 000 $ / 36 000 $).
-        CarResponse created = carService.createCar(
-                customsIncluded("36000", PriceCurrency.USD, "36000", PriceCurrency.USD), user.getId());
-
-        assertEquals(0, new BigDecimal("36000").compareTo(created.getBakuDeliveryPrice()));
-    }
-
-    @Test
-    void customsIncluded_deliveredPriceAboveThePrice_isRefused() {
-        User user = activeDealer();
-        // 20 000 $ ≈ 34 000 ₼ delivered vs a 30 000 ₼ total — customs would be negative.
-        com.cars.common.ApiException ex = org.junit.jupiter.api.Assertions.assertThrows(com.cars.common.ApiException.class,
-                () -> carService.createCar(customsIncluded("30000", PriceCurrency.AZN, "20000", PriceCurrency.USD), user.getId()));
-        assertEquals(com.cars.common.ErrorCode.LISTING_ORDER_DELIVERY_ABOVE_PRICE, ex.getErrorCode());
-    }
-
-    @Test
-    void customsIncluded_withoutDeliveredPrice_savesNone() {
-        User user = activeDealer();
-        CarResponse created = carService.createCar(
-                customsIncluded("28200", PriceCurrency.AZN, null, null), user.getId());
-
+        assertEquals(Boolean.FALSE, created.getCustomsIncluded());
         assertNull(created.getBakuDeliveryPrice());
         assertNull(created.getBakuDeliveryPriceCurrency());
+        assertEquals(Boolean.TRUE, created.getTransportIncluded());
     }
 
     @Test

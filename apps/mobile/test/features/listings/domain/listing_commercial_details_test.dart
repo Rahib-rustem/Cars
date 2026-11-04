@@ -47,47 +47,17 @@ void main() {
     },
   );
 
-  group('by-order delivered price ("Bakı təhvili", 2026-11-03)', () {
-    const base = ListingCommercialDetails(
-      price: '28200',
+  test('by-order needs nothing beyond the price — customs is computed (2026-11-04)', () {
+    const byOrder = ListingCommercialDetails(
+      price: '27000',
+      currency: ListingCurrency.usd,
       mileage: '0',
       condition: ListingCondition.newVehicle,
       availableByOrder: true,
-      customsIncluded: true,
-      bakuDeliveryPrice: '12800',
     );
-
-    test('customs = price − delivered price (the source\'s Changan: 6 440 ₼)', () {
-      expect(base.bakuDelivery, 12800);
-      expect(base.customsFromDelivery, 6440);
-      expect(base.bakuDeliveryAbovePrice, isFalse);
-      expect(base.isValid, isTrue);
-    });
-
-    test('a delivered price above the price makes the form invalid', () {
-      final above = base.copyWith(price: '20000');
-      expect(above.bakuDeliveryAbovePrice, isTrue);
-      expect(above.customsFromDelivery, isNull);
-      expect(above.isValid, isFalse);
-    });
-
-    test('equal is fine — customs 0', () {
-      expect(base.copyWith(price: '21760').customsFromDelivery, 0);
-    });
-
-    test('ignored when customs is not in the price, or not by-order, or empty', () {
-      expect(base.copyWith(customsIncluded: false).bakuDelivery, isNull);
-      expect(base.copyWith(availableByOrder: false).bakuDelivery, isNull);
-      expect(base.copyWith(bakuDeliveryPrice: '').bakuDelivery, isNull);
-      expect(base.copyWith(customsIncluded: false, price: '1').isValid, isTrue);
-    });
-
-    test('survives a draft round trip', () {
-      final back = ListingCommercialDetails.fromJson(
-        base.copyWith(bakuDeliveryCurrency: ListingCurrency.eur).toJson(),
-      );
-      expect(back.bakuDeliveryPrice, '12800');
-      expect(back.bakuDeliveryCurrency, ListingCurrency.eur);
-    });
+    expect(byOrder.isValid, isTrue);
+    final back = ListingCommercialDetails.fromJson(byOrder.toJson());
+    expect(back.availableByOrder, isTrue);
+    expect(byOrder.toJson().containsKey('customsIncluded'), isFalse);
   });
 }

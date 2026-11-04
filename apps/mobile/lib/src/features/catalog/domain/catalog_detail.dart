@@ -29,9 +29,6 @@ final class CatalogDetail {
     this.forParts = false,
     this.vinVerified = false,
     this.availableByOrder = false,
-    this.customsIncluded,
-    this.bakuDeliveryPrice,
-    this.bakuDeliveryCurrency,
     this.customsDutyEstimate,
     this.creditAvailable = false,
     this.barterPossible = false,
@@ -81,13 +78,8 @@ final class CatalogDetail {
   final bool forParts;
   final bool vinVerified;
   final bool availableByOrder;
-  final bool? customsIncluded;
 
-  /// By-order, customs included: price delivered to Baku before customs.
-  final num? bakuDeliveryPrice;
-  final String? bakuDeliveryCurrency;
-
-  /// By-order, customs not included: the server's AZN customs estimate.
+  /// By-order: the system's AZN customs estimate (null until computed).
   final num? customsDutyEstimate;
   final bool creditAvailable;
   final bool barterPossible;

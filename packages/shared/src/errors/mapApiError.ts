@@ -57,7 +57,6 @@ export const ERROR_I18N_KEYS = {
   'listing.order_not_authorized': 'error.listing.order_not_authorized',
   'listing.order_disabled': 'error.listing.order_disabled',
   'listing.order_min_photos': 'error.listing.order_min_photos',
-  'listing.order_delivery_above_price': 'error.listing.order_delivery_above_price',
   'listing.customs_required': 'error.listing.customs_required',
   'listing.new_condition_conflict': 'error.listing.new_condition_conflict',
   'listing.create_rate_limit': 'error.listing.create_rate_limit',

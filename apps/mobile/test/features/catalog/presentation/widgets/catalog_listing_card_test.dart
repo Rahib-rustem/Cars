@@ -279,7 +279,7 @@ void main() {
   );
 
   testWidgets(
-    'a by-order listing without customs shows the ≈ total (price + estimate) as its price',
+    'a by-order listing shows the ≈ total (price + computed customs) as its price',
     (tester) async {
       await pumpCard(
         tester,
@@ -290,7 +290,6 @@ void main() {
           price: 12800,
           currency: 'USD',
           availableByOrder: true,
-          customsIncluded: false,
           customsDutyEstimate: 7332,
         ),
       );

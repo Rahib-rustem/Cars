@@ -69,16 +69,15 @@ describe('validateStep2 by-order costs', () => {
     expect(EMPTY_FORM.customsOrigin).toBe('OTHER');
   });
 
-  it('requires an origin only when customs is NOT in the price — the estimate is shown only then', () => {
+  it('a by-order listing needs an origin — customs is always computed for it', () => {
     const base = readyPriceForm({ availableByOrder: true, ...orderSpecs });
-    expect(validateStep2({ ...base, customsIncluded: true, customsOrigin: '' })).not.toContain('customsOrigin');
-    expect(validateStep2({ ...base, customsIncluded: false, customsOrigin: '' })).toContain('customsOrigin');
-    expect(validateStep2({ ...base, customsIncluded: false, customsOrigin: 'OTHER' })).not.toContain('customsOrigin');
+    expect(validateStep2({ ...base, customsOrigin: '' })).toContain('customsOrigin');
+    expect(validateStep2({ ...base, customsOrigin: 'OTHER' })).not.toContain('customsOrigin');
   });
 
 });
 
-describe('formToRequest by-order price (2026-11-03)', () => {
+describe('formToRequest by-order price (2026-11-04: customs always computed)', () => {
   const vehicle: Partial<ListingFormState> = {
     make: 'Hyundai',
     model: 'Tucson',
@@ -86,41 +85,25 @@ describe('formToRequest by-order price (2026-11-03)', () => {
     ...orderSpecs,
   };
 
-  it('customs included (the default) sends the delivered price and its currency, no city', () => {
+  it('sends customs as not in the price, the origin for the estimate, no delivered price and no city', () => {
     const request = formToRequest(
-      readyPriceForm({ ...vehicle, availableByOrder: true, location: 'Bakı', bakuDeliveryPrice: '12800', bakuDeliveryPriceCurrency: 'USD' }),
+      readyPriceForm({ ...vehicle, availableByOrder: true, location: 'Bakı', customsOrigin: 'FREE_TRADE' }),
     );
     expect(request.availableByOrder).toBe(true);
-    expect(request.customsIncluded).toBe(true);
-    expect(request.bakuDeliveryPrice).toBe(12800);
-    expect(request.bakuDeliveryPriceCurrency).toBe('USD');
+    expect(request.customsIncluded).toBe(false);
+    expect(request.customsOrigin).toBe('FREE_TRADE');
+    expect(request).not.toHaveProperty('bakuDeliveryPrice');
     expect(request.location).toBeUndefined();
     expect(request).not.toHaveProperty('transportIncluded');
   });
 
-  it('customs included with no delivered price: nothing sent for it', () => {
-    const request = formToRequest(readyPriceForm({ ...vehicle, availableByOrder: true }));
-    expect(request.bakuDeliveryPrice).toBeNull();
-    expect(request.bakuDeliveryPriceCurrency).toBeNull();
-  });
-
-  it('customs NOT included: no delivered price (the price is it), origin sent for the estimate', () => {
-    const request = formToRequest(
-      readyPriceForm({ ...vehicle, availableByOrder: true, customsIncluded: false, customsOrigin: 'FREE_TRADE', bakuDeliveryPrice: '12800' }),
-    );
-    expect(request.customsIncluded).toBe(false);
-    expect(request.bakuDeliveryPrice).toBeNull();
-    expect(request.customsOrigin).toBe('FREE_TRADE');
-  });
-
   it('clears everything on an in-stock listing even with leftover answers, and keeps the city', () => {
     const request = formToRequest(
-      readyPriceForm({ ...vehicle, availableByOrder: false, location: 'Bakı', customsOrigin: 'FREE_TRADE', bakuDeliveryPrice: '12800' }),
+      readyPriceForm({ ...vehicle, availableByOrder: false, location: 'Bakı', customsOrigin: 'FREE_TRADE' }),
     );
     expect(request.availableByOrder).toBe(false);
     expect(request.customsIncluded).toBeNull();
     expect(request.customsOrigin).toBeNull();
-    expect(request.bakuDeliveryPrice).toBeNull();
     expect(request.location).toBe('Bakı');
   });
 });
@@ -131,13 +114,6 @@ describe('validateStep2 by-order price', () => {
   it('a by-order listing needs no city', () => {
     expect(validateStep2(readyPriceForm({ ...vehicle, availableByOrder: true, location: '' }))).not.toContain('location');
     expect(validateStep2(readyPriceForm({ ...vehicle, availableByOrder: false, location: '' }))).toContain('location');
-  });
-
-  it('a delivered price above the price is refused (12 800 $ ≈ 21 760 ₼ > 20 000 ₼), equal is fine', () => {
-    const base = { ...vehicle, availableByOrder: true, price: '20000', priceCurrency: 'AZN' as const, bakuDeliveryPriceCurrency: 'USD' as const };
-    expect(validateStep2(readyPriceForm({ ...base, bakuDeliveryPrice: '12800' }))).toContain('bakuDelivery');
-    expect(validateStep2(readyPriceForm({ ...base, price: '21760', bakuDeliveryPrice: '12800' }))).not.toContain('bakuDelivery');
-    expect(validateStep2(readyPriceForm({ ...base, customsIncluded: false, bakuDeliveryPrice: '99999' }))).not.toContain('bakuDelivery');
   });
 });
 
