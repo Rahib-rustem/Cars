@@ -17,7 +17,6 @@ final class CatalogListing {
     this.description,
     this.forParts = false,
     this.availableByOrder = false,
-    this.customsIncluded,
     this.customsDutyEstimate,
     this.dealerVerified = false,
     this.hasShowroom = false,
@@ -46,10 +45,7 @@ final class CatalogListing {
   final bool forParts;
   final bool availableByOrder;
 
-  /// By-order only: whether customs is in the price.
-  final bool? customsIncluded;
-
-  /// By-order, customs not included: the server's customs estimate in AZN.
+  /// By-order: the system's customs estimate in AZN (null until computed).
   final num? customsDutyEstimate;
   final bool dealerVerified;
   final bool hasShowroom;
@@ -62,14 +58,11 @@ final class CatalogListing {
   final String? status;
   final DateTime? createdAt;
 
-  /// Card headline for a by-order listing without customs: ≈ price + estimate.
+  /// Card headline for a by-order listing: ≈ price + computed customs.
   num? get orderTotalAzn => OrderPriceBreakdown.of(
     availableByOrder: availableByOrder,
     price: price,
     currency: currency,
-    customsIncluded: customsIncluded,
-    bakuDeliveryPrice: null,
-    bakuDeliveryCurrency: null,
     customsDutyEstimate: customsDutyEstimate,
   ).headlineTotalAzn;
 

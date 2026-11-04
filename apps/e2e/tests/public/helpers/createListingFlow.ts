@@ -143,8 +143,8 @@ export async function fillAndPublishDealerListing(
   await expect(orderToggle).toBeVisible({ timeout: 10000 });
   if (opts.availableByOrder) {
     await orderToggle.check();
-    // "Gömrük qiymətə daxildir" is a checkbox, on by default (ListingOrderCostsField) — keep it.
-    await expect(page.getByRole('checkbox', { name: 'Gömrük qiymətə daxildir' })).toBeChecked();
+    // No customs choice any more (2026-11-04) — the system computes it.
+    await expect(page.locator('#listing-section-order-costs')).toBeVisible();
   }
 
   await expect(page.getByText('İrəliləyiş: 5/5')).toBeVisible({ timeout: 60000 });

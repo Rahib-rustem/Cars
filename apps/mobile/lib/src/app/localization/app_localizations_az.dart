@@ -2100,13 +2100,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingCustomsHint =>
-      'Sifarişlə qiymət həmişə Bakıya çatdırılmış qiymətdir.';
-
-  @override
-  String get listingCustomsIncluded => 'Gömrük qiymətə daxildir';
-
-  @override
-  String get listingCustomsNotIncluded => 'Gömrük qiymətə daxil deyil';
+      'Elanın qiyməti Bakı təhvili qiymətidir (çatdırılma daxil). Gömrük avtomatik hesablanır — alıcı ≈ qiymət + gömrük görəcək.';
 
   @override
   String get orderPriceTitle => 'Qiymət nədən ibarətdir';
@@ -2118,32 +2112,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get orderPriceCustoms => 'Gömrük xərcləri';
 
   @override
-  String get orderPriceCustomsEstimated => 'Gömrük xərcləri (təxmini)';
-
-  @override
   String get orderPriceCustomsPending => 'Gömrük xərcləri hesablanır…';
 
   @override
   String get orderPriceCityAbroad => 'Xaricdən gətirilir';
-
-  @override
-  String get listingOrderPriceIncludedHint =>
-      'Elanın qiyməti yekun qiymətdir: gömrük və Bakıya çatdırılma daxil.';
-
-  @override
-  String get listingOrderPriceNotIncludedHint =>
-      'Elanın qiyməti Bakı təhvili qiymətidir: çatdırılma daxil, gömrük daxil deyil. Alıcı təxmini gömrüyü və cəmi görəcək.';
-
-  @override
-  String get listingOrderPriceDeliveryLabel => 'Bakı təhvili (gömrüksüz)';
-
-  @override
-  String get listingOrderPriceDeliveryHint =>
-      'İstəyə bağlıdır. Yazsanız, alıcı qiymətin nədən ibarət olduğunu görəcək.';
-
-  @override
-  String get listingOrderPriceDeliveryAbovePrice =>
-      'Bakı təhvili elanın qiymətindən çox ola bilməz.';
 
   @override
   String get listingOrderRequiredTitle => 'Sifarişlə elan';

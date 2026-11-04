@@ -142,7 +142,8 @@ class CarServiceOrderListingIntegrationTest {
         CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
 
         assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()));
-        assertTrue(Boolean.TRUE.equals(created.getCustomsIncluded()));
+        // 2026-11-04: customs is never in a by-order price — the system computes it.
+        assertEquals(Boolean.FALSE, created.getCustomsIncluded());
     }
 
     @Test
@@ -174,10 +175,10 @@ class CarServiceOrderListingIntegrationTest {
         assertEquals(null, saved.getCustomsIncluded());
     }
 
-    /** 2026-11-03: a by-order price is always a delivered-to-Baku price — shipping is in it whatever
-     * a client sends; customs is the dealer's one choice. */
+    /** 2026-11-04: a by-order price is always a delivered-to-Baku price — shipping is in it and
+     * customs is not, whatever a client sends; the system computes customs. */
     @Test
-    void byOrder_customsIsTheDealersChoice_shippingIsAlwaysIncluded() {
+    void byOrder_customsNeverInThePrice_shippingAlwaysIncluded_whateverAClientSends() {
         User user = newDealerUser();
         newDealer(user, SalonStatus.ACTIVE);
 
@@ -191,7 +192,7 @@ class CarServiceOrderListingIntegrationTest {
             request.setCustomsIncluded(customs);
             request.setTransportIncluded(transport);
             CarResponse created = carService.createCar(request, user.getId());
-            assertEquals(customs, created.getCustomsIncluded(), "customs " + customs + "/" + transport);
+            assertEquals(Boolean.FALSE, created.getCustomsIncluded(), "customs " + customs + "/" + transport);
             assertEquals(Boolean.TRUE, created.getTransportIncluded(), "transport " + customs + "/" + transport);
         }
     }

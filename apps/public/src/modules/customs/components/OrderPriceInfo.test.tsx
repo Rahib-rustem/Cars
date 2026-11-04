@@ -15,66 +15,45 @@ vi.mock('next/navigation', () => ({
 
 type InfoCar = Parameters<typeof OrderPriceBreakdownBlock>[0]['car'];
 
-// The source's Changan Oshan X5 Plus (2026-11-03): 28 200 ₼ total, 12 800 $ delivered.
-const included: InfoCar = {
-  availableByOrder: true,
-  price: 28200,
-  priceCurrency: 'AZN',
-  customsIncluded: true,
-  bakuDeliveryPrice: 12800,
-  bakuDeliveryPriceCurrency: 'USD',
-  customsOrigin: 'OTHER',
-  customsDutyEstimate: 5902,
-  customsDutyBreakdown: [{ code: '32', name: 'ƏDV', value: 5902 }],
-  customsDutyCalculatedAt: '2026-11-03T10:00:00',
-};
+// 2026-11-04: the price is always the delivered-to-Baku price, customs is computed by the system.
+const byOrder: InfoCar = { availableByOrder: true, price: 27000, priceCurrency: 'USD', customsDutyEstimate: 11000 };
 
-const notIncluded: InfoCar = { ...included, customsIncluded: false, price: 12800, priceCurrency: 'USD', bakuDeliveryPrice: null };
+const nbsp = (s: string | null | undefined) => (s ?? '').replace(/[  ]/g, ' ');
 
-const nbsp = (s: string | null | undefined) => (s ?? '').replace(/ | /g, ' ');
-
-function renderBlock(overrides: Partial<Car> = {}, base: InfoCar = included, dictionary: TranslationDictionary = az) {
+function renderBlock(overrides: Partial<Car> = {}, dictionary: TranslationDictionary = az) {
   return render(
     <I18nProvider initialDictionary={dictionary}>
-      <OrderPriceBreakdownBlock car={{ ...base, ...overrides }} />
+      <OrderPriceBreakdownBlock car={{ ...byOrder, ...overrides }} />
     </I18nProvider>,
   );
 }
 
 describe('OrderPriceBreakdownBlock — "Qiymət nədən ibarətdir"', () => {
-  it('customs included: delivered price with its AZN value, customs = total − delivered — no total row, no note', () => {
+  it('shows Bakı təhvili on one line and the computed customs — like the source', () => {
     renderBlock();
     const block = screen.getByTestId('order-price-breakdown');
     expect(within(block).getByText('Qiymət nədən ibarətdir')).toBeInTheDocument();
-    expect(nbsp(screen.getByTestId('order-price-delivery').textContent)).toBe('12 800 $≈ 21 760 ₼');
-    expect(nbsp(screen.getByTestId('order-price-customs').textContent)).toBe('≈ 6 440 ₼');
+    expect(within(block).getByText('Bakı təhvili')).toBeInTheDocument();
+    expect(nbsp(screen.getByTestId('order-price-delivery').textContent)).toBe('27 000 $ ≈ 45 900 ₼');
+    expect(within(block).getByText('Gömrük xərcləri')).toBeInTheDocument();
+    expect(nbsp(screen.getByTestId('order-price-customs').textContent)).toBe('≈ 11 000 ₼');
+  });
+
+  it('no total row and no "what is included" sentence — the headline is the total', () => {
+    renderBlock();
     expect(screen.queryByTestId('order-price-total')).toBeNull();
     expect(screen.queryByTestId('order-price-note')).toBeNull();
   });
 
-  it('customs included without a delivered price: nothing at all', () => {
-    const { container } = renderBlock({ bakuDeliveryPrice: null });
-    expect(container).toBeEmptyDOMElement();
+  it('an AZN price is shown once, without a conversion', () => {
+    renderBlock({ price: 45900, priceCurrency: 'AZN' });
+    expect(nbsp(screen.getByTestId('order-price-delivery').textContent)).toBe('45 900 ₼');
   });
 
-  it('a delivered price in AZN is shown once, without a conversion line', () => {
-    renderBlock({ bakuDeliveryPrice: 21760, bakuDeliveryPriceCurrency: 'AZN' });
-    expect(nbsp(screen.getByTestId('order-price-delivery').textContent)).toBe('21 760 ₼');
-  });
-
-  it('customs NOT included: delivered price = the price and the estimated customs — the total is the headline, not a row', () => {
-    renderBlock({}, notIncluded);
-    expect(nbsp(screen.getByTestId('order-price-delivery').textContent)).toBe('12 800 $≈ 21 760 ₼');
-    expect(screen.getByText('Gömrük xərcləri (təxmini)')).toBeInTheDocument();
-    expect(nbsp(screen.getByTestId('order-price-customs').textContent)).toBe('≈ 5 902 ₼');
-    expect(screen.queryByTestId('order-price-total')).toBeNull();
-    expect(screen.queryByTestId('order-price-note')).toBeNull();
-  });
-
-  it('customs NOT included while the estimate is pending: says so, no total', () => {
-    renderBlock({ customsDutyEstimate: null }, notIncluded);
+  it('customs still being calculated: says so', () => {
+    renderBlock({ customsDutyEstimate: null });
     expect(screen.getByTestId('order-price-customs-pending')).toHaveTextContent('Gömrük xərcləri hesablanır…');
-    expect(screen.queryByTestId('order-price-total')).toBeNull();
+    expect(screen.queryByTestId('order-price-customs')).toBeNull();
   });
 
   it('in-stock listing: nothing at all', () => {
@@ -86,7 +65,7 @@ describe('OrderPriceBreakdownBlock — "Qiymət nədən ibarətdir"', () => {
     ['en', en, 'What the price is made of'],
     ['ru', ru, 'Из чего состоит цена'],
   ] as const)('reads in %s', (_l, dict, title) => {
-    renderBlock({}, included, dict);
+    renderBlock({}, dict);
     expect(screen.getByText(title)).toBeInTheDocument();
   });
 });

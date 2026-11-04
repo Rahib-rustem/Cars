@@ -56,14 +56,12 @@ async function settle() {
   });
 }
 
-describe('ListingOrderCostsField — by-order price, as on the source (2026-11-03)', () => {
+describe('ListingOrderCostsField — by-order price, as on the source (2026-11-04: no checkbox, customs computed)', () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.mocked(apiClient.post).mockReset();
   });
   afterEach(() => vi.useRealTimers());
-
-  const customsBox = () => screen.getByRole('checkbox', { name: az['listing.orderPrice.customsIncluded'] });
 
   it('renders nothing and calls nothing for an in-stock listing', () => {
     renderField({ ...byOrder, availableByOrder: false });
@@ -72,50 +70,16 @@ describe('ListingOrderCostsField — by-order price, as on the source (2026-11-0
     expect(apiClient.post).not.toHaveBeenCalled();
   });
 
-  it('one checkbox, ticked by default (a new form) — the price is the total; no shipping checkbox', () => {
+  it('no checkbox and no delivered-price field — the price is Bakı təhvili, customs is computed', () => {
     renderField(byOrder);
-    act(() => vi.advanceTimersByTime(1000));
-    expect(customsBox()).toBeChecked();
-    expect(customsBox()).toHaveAccessibleDescription(az['listing.orderPrice.includedHint']);
-    expect(screen.queryByRole('checkbox', { name: /karqo|Nəqliyyat/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: az['listing.orderPrice.delivery.label'] })).toBeInTheDocument();
-    expect(screen.getByText(az['listing.orderPrice.delivery.hint'])).toBeInTheDocument();
-    // Customs is in the price — no government estimate is asked for.
-    expect(apiClient.post).not.toHaveBeenCalled();
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    expect(screen.getByText(az['listing.orderPrice.hint'])).toBeInTheDocument();
   });
 
-  it('customs included + delivered price: shows customs = price − delivered, live', () => {
-    renderField({ ...byOrder, price: '28200', priceCurrency: 'AZN', bakuDeliveryPrice: '12800', bakuDeliveryPriceCurrency: 'USD' });
-    expect(nbsp(screen.getByTestId('order-cost-customs-from-delivery').textContent)).toContain('≈ 6 440 ₼');
-  });
-
-  it('typing the delivered price and its currency reports them', () => {
-    const onChange = renderField(byOrder);
-    fireEvent.change(screen.getByRole('textbox', { name: az['listing.orderPrice.delivery.label'] }), { target: { value: '12800' } });
-    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ bakuDeliveryPrice: expect.stringMatching(/^12\s?800$|^12800$/) }));
-  });
-
-  it('a delivered price above the price shows the error and no customs figure', () => {
-    renderField(
-      { ...byOrder, price: '30000', priceCurrency: 'AZN', bakuDeliveryPrice: '20000', bakuDeliveryPriceCurrency: 'USD' },
-      ['bakuDelivery'],
-    );
-    expect(screen.getByText(az['listing.orderPrice.deliveryAbovePrice'])).toBeInTheDocument();
-    expect(screen.queryByTestId('order-cost-customs-from-delivery')).not.toBeInTheDocument();
-  });
-
-  it('unticking reports it', () => {
-    const onChange = renderField(byOrder);
-    fireEvent.click(customsBox());
-    expect(onChange).toHaveBeenCalledWith({ customsIncluded: false });
-  });
-
-  it('customs NOT included: the price is the delivered price — origin, the estimate and the estimated total', async () => {
+  it('origin, the computed customs and the ≈ total buyers will see', async () => {
     vi.mocked(apiClient.post).mockResolvedValue({ data: ESTIMATE } as never);
-    renderField({ ...byOrder, customsIncluded: false });
-    expect(customsBox()).not.toBeChecked();
-    expect(customsBox()).toHaveAccessibleDescription(az['listing.orderPrice.notIncludedHint']);
-    expect(screen.queryByRole('textbox', { name: az['listing.orderPrice.delivery.label'] })).not.toBeInTheDocument();
+    renderField(byOrder);
     expect(screen.getByRole('radio', { name: az['listing.orderCosts.origin.otherShort'] })).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByText(az['listing.customs.estimate.loading'])).toBeInTheDocument();
     await settle();
@@ -126,14 +90,14 @@ describe('ListingOrderCostsField — by-order price, as on the source (2026-11-0
   });
 
   it('switching origin reports it', () => {
-    const onChange = renderField({ ...byOrder, customsIncluded: false });
+    const onChange = renderField(byOrder);
     fireEvent.click(screen.getByRole('radio', { name: az['listing.orderCosts.origin.freeTradeShort'] }));
     expect(onChange).toHaveBeenCalledWith({ customsOrigin: 'FREE_TRADE' });
   });
 
   it('tooltips are portalled out of the form section so they are never clipped', async () => {
     vi.mocked(apiClient.post).mockResolvedValue({ data: ESTIMATE } as never);
-    renderField({ ...byOrder, customsIncluded: false });
+    renderField(byOrder);
     await settle();
     const section = screen.getByRole('region', { name: az['listing.orderPrice.title'] });
     for (const bubble of screen.getAllByRole('tooltip')) expect(section.contains(bubble)).toBe(false);
@@ -142,7 +106,7 @@ describe('ListingOrderCostsField — by-order price, as on the source (2026-11-0
   it('says the government is unavailable rather than showing a made-up figure', async () => {
     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     vi.mocked(apiClient.post).mockRejectedValue(new Error('503'));
-    renderField({ ...byOrder, customsIncluded: false });
+    renderField(byOrder);
     await settle();
     expect(screen.getByText(az['listing.customs.estimate.unavailable'])).toBeInTheDocument();
     expect(screen.queryByTestId('order-cost-customs-amount')).not.toBeInTheDocument();
@@ -151,14 +115,14 @@ describe('ListingOrderCostsField — by-order price, as on the source (2026-11-0
   });
 
   it('asks for the missing specs if a field was cleared', () => {
-    renderField({ ...byOrder, customsIncluded: false, engineSize: '' });
+    renderField({ ...byOrder, engineSize: '' });
     act(() => vi.advanceTimersByTime(1000));
     expect(screen.getByText(az['listing.customs.estimate.needsSpecs'])).toBeInTheDocument();
     expect(apiClient.post).not.toHaveBeenCalled();
   });
 
   it('shows the origin validation error', () => {
-    renderField({ ...byOrder, customsIncluded: false, customsOrigin: '' }, ['customsOrigin']);
+    renderField({ ...byOrder, customsOrigin: '' }, ['customsOrigin']);
     expect(screen.getByText(az['listing.validation.customsOrigin'])).toBeInTheDocument();
   });
 });

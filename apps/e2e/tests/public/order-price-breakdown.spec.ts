@@ -4,10 +4,10 @@ import { adminApi, approveListing } from '../support/admin';
 import { duplicateListingPhotos, fillVehicleDetailsUpToMedia, getMyLatestListing } from './helpers/createListingFlow';
 
 /**
- * By-order price, as the source shows it (docs/CUSTOMS.md §1a, 2026-11-03), in a real browser:
- * the dealer's one "Gömrük qiymətə daxildir" checkbox in the create form, the optional delivered
- * price ("Bakı təhvili"), and what buyers then see — "Qiymət nədən ibarətdir" on the listing page,
- * "Xaricdən gətirilir" instead of a city, "Sifarişlə" on the card — plus edit hydration.
+ * By-order price, as the source shows it (docs/CUSTOMS.md §1c, 2026-11-04), in a real browser: no
+ * customs choice in the create form (the system computes it), and what buyers then see —
+ * "Qiymət nədən ibarətdir" (Bakı təhvili + customs) on the listing page, ≈ price + customs as the
+ * headline and on the card, "Xaricdən gətirilir" instead of a city.
  *
  * Needs the isolated stand (scripts/e2e/stack.sh up): becoming a live dealer is not under test
  * here, so the dealer is set up straight in the stand's own throwaway Postgres container.
@@ -98,112 +98,71 @@ async function publishAndApprove(page: Page) {
 const flat = (s: string | null) => (s ?? '').replace(/[  \s]+/g, ' ').trim();
 const visible = (page: Page, testId: string) => page.locator(`[data-testid="${testId}"]:visible`);
 
-test.describe('by-order price — "Qiymət nədən ibarətdir"', () => {
+test.describe('by-order price — "Qiymət nədən ibarətdir" (2026-11-04: customs always computed)', () => {
   test.setTimeout(4 * 60 * 1000);
 
-  test('customs included + Bakı təhvili: form preview, listing page, card, edit', async ({ page }) => {
+  test('no customs choice in the form; buyers see Bakı təhvili, computed customs and ≈ total as the price', async ({ page }) => {
     const company = await signInAsLiveDealer(page);
-    const costs = await fillByOrderForm(page, '28200');
+    const costs = await fillByOrderForm(page, '12800');
+    await page.locator('#listing-section-price').getByRole('button', { name: 'USD', exact: true }).click();
 
-    // By-order: no city to pick — the car comes from abroad.
+    // By-order: no city, no customs checkbox, no delivered-price field — the system computes customs.
     await expect(page.locator('#listing-section-location')).toHaveCount(0);
-    const customsBox = costs.getByRole('checkbox', { name: 'Gömrük qiymətə daxildir' });
-    await expect(customsBox).toBeChecked();
-    await costs.getByRole('textbox', { name: 'Bakı təhvili (gömrüksüz)' }).fill('12800');
-    await costs.getByRole('button', { name: 'USD', exact: true }).click();
-    await expect(costs.getByTestId('order-cost-customs-from-delivery')).toHaveText(/Gömrük xərcləri\s*≈ 6[\s ]440 ₼/);
-    await costs.screenshot({ path: `${SHOTS}/1-form-included.png` });
+    await expect(costs.getByRole('checkbox')).toHaveCount(0);
+    await expect(costs.getByRole('textbox')).toHaveCount(0);
+    await expect(
+      costs.getByTestId('order-cost-customs-amount').or(costs.getByText(/kalkulyatoru hazırda cavab vermir|hesablanır|doldurun/)),
+    ).toBeVisible({ timeout: 30000 });
+    await costs.screenshot({ path: `${SHOTS}/1-form.png` });
 
     const listing = await publishAndApprove(page);
     const car = await (await page.request.get(`/api/cars/slug/${listing.slug}`)).json();
-    expect(car).toMatchObject({ availableByOrder: true, customsIncluded: true, transportIncluded: true, bakuDeliveryPrice: 12800, bakuDeliveryPriceCurrency: 'USD' });
+    expect(car).toMatchObject({ availableByOrder: true, customsIncluded: false, transportIncluded: true, priceCurrency: 'USD' });
+    expect(car.bakuDeliveryPrice ?? null).toBeNull();
     expect(car.location ?? null).toBeNull();
+
+    // The server computes customs after save — once it lands, the block shows it and the headline
+    // price becomes ≈ price + customs (the biggest figure, as on the source).
+    await page.goto(`/elanlar/${listing.slug}`);
+    await expect(async () => {
+      await page.reload();
+      await expect(visible(page, 'order-price-customs')).toBeVisible({ timeout: 3000 });
+    }).toPass({ timeout: 60000 });
+    const block = visible(page, 'order-price-breakdown');
+    await expect(block.getByText('Qiymət nədən ibarətdir')).toBeVisible();
+    expect(flat(await visible(page, 'order-price-delivery').textContent())).toBe('12 800 $ ≈ 21 760 ₼');
+    await expect(block.getByText('Gömrük xərcləri', { exact: true })).toBeVisible();
+    await expect(page.locator('[data-testid="order-price-note"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid="order-price-total"]')).toHaveCount(0);
+    const customs = Number(flat(await visible(page, 'order-price-customs').textContent()).replace(/\D/g, ''));
+    expect(customs).toBeGreaterThan(0);
+    const total = 21760 + customs;
+    const dotted = String(total).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    await expect(page.getByText(new RegExp(`≈\\s*${dotted.replace('.', '\\.')}\\s*₼`)).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByText('Xaricdən gətirilir').first()).toBeVisible();
+    await page.screenshot({ path: `${SHOTS}/2-detail.png` });
 
     // A visitor (not the owner) sees the dealer card with the company name next to the block.
     const visitor = await page.context().browser()!.newPage({ baseURL: test.info().project.use.baseURL });
     await visitor.goto(`/elanlar/${listing.slug}`);
     await expect(visible(visitor, 'order-price-breakdown')).toBeVisible();
     await expect(visitor.getByText(company).first()).toBeVisible();
-    await visitor.screenshot({ path: `${SHOTS}/2c-detail-visitor.png` });
     await visitor.close();
 
-    await page.goto(`/elanlar/${listing.slug}`);
-    const block = visible(page, 'order-price-breakdown');
-    await expect(block).toBeVisible();
-    await expect(block.getByText('Qiymət nədən ibarətdir')).toBeVisible();
-    expect(flat(await visible(page, 'order-price-delivery').textContent())).toBe('12 800 $≈ 21 760 ₼');
-    expect(flat(await visible(page, 'order-price-customs').textContent())).toBe('≈ 6 440 ₼');
-    // Simplified 2026-11-04: no "what's included" sentence, no total row — the headline is the total.
-    await expect(page.locator('[data-testid="order-price-note"]')).toHaveCount(0);
-    await expect(page.locator('[data-testid="order-price-total"]')).toHaveCount(0);
-    await expect(page.getByText('Xaricdən gətirilir').first()).toBeVisible();
-    await page.screenshot({ path: `${SHOTS}/2-detail-included.png`, fullPage: false });
-    await block.screenshot({ path: `${SHOTS}/2b-block-included.png` });
-
-    // The catalog page is cached for a short while — a just-approved listing shows up on a later load.
+    // The card shows the same ≈ total and "Sifarişlə" (the catalog page is cached briefly).
     const card = page.locator('article').filter({ has: page.locator(`a[href*="${listing.slug}"]`) }).first();
     await expect(async () => {
       await page.goto('/elanlar?sort=createdAt,desc');
       await expect(card).toBeVisible({ timeout: 5000 });
     }).toPass({ timeout: 90000 });
     await expect(card.getByText(/Sifarişlə/).first()).toBeVisible();
+    await expect(card.getByText(new RegExp(`≈\\s*${dotted.replace('.', '\\.')}`)).first()).toBeVisible();
     await card.screenshot({ path: `${SHOTS}/3-card.png` });
 
-    // Edit brings the dealer's choice and delivered price back.
+    // Edit: still no customs choice.
     await page.goto(`/dashboard/listings/${listing.id}/edit`);
     const editCosts = page.locator('#listing-section-order-costs');
-    await expect(editCosts.getByRole('checkbox', { name: 'Gömrük qiymətə daxildir' })).toBeChecked({ timeout: 30000 });
-    await expect(editCosts.getByRole('textbox', { name: 'Bakı təhvili (gömrüksüz)' })).toHaveValue(/12[\s .]?800/);
-    await editCosts.screenshot({ path: `${SHOTS}/4-edit-included.png` });
-  });
-
-  test('a delivered price above the listing price is refused in the form', async ({ page }) => {
-    await signInAsLiveDealer(page);
-    const costs = await fillByOrderForm(page, '20000');
-    await costs.getByRole('textbox', { name: 'Bakı təhvili (gömrüksüz)' }).fill('30000');
-    await costs.getByRole('button', { name: 'AZN', exact: true }).click();
-    await expect(costs.getByTestId('order-cost-customs-from-delivery')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Elan yayımla' }).first().click();
-    await expect(costs.getByText('Bakı təhvili elanın qiymətindən çox ola bilməz.')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Elan yaradıldı' })).toHaveCount(0);
-    await costs.screenshot({ path: `${SHOTS}/5-form-above-price.png` });
-  });
-
-  test('customs not included: price is Bakı təhvili, buyers see the estimate and the total', async ({ page }) => {
-    await signInAsLiveDealer(page);
-    const costs = await fillByOrderForm(page, '12800');
-    await page.locator('#listing-section-price').getByRole('button', { name: 'USD', exact: true }).click();
-    const customsBox = costs.getByRole('checkbox', { name: 'Gömrük qiymətə daxildir' });
-    await customsBox.uncheck();
-    await expect(costs.getByRole('textbox', { name: 'Bakı təhvili (gömrüksüz)' })).toHaveCount(0);
-    await costs.getByRole('radio').first().click();
-    // The State Customs Committee calculator answers, or the form says it will be computed later.
-    await expect(
-      costs.getByTestId('order-cost-customs-amount').or(costs.getByText(/kalkulyatoru hazırda cavab vermir|hesablanır|doldurun/)),
-    ).toBeVisible({ timeout: 30000 });
-    await costs.screenshot({ path: `${SHOTS}/6-form-not-included.png` });
-
-    const listing = await publishAndApprove(page);
-    const car = await (await page.request.get(`/api/cars/slug/${listing.slug}`)).json();
-    expect(car).toMatchObject({ availableByOrder: true, customsIncluded: false, transportIncluded: true, priceCurrency: 'USD' });
-    expect(car.bakuDeliveryPrice ?? null).toBeNull();
-
-    await page.goto(`/elanlar/${listing.slug}`);
-    await expect(visible(page, 'order-price-breakdown')).toBeVisible();
-    expect(flat(await visible(page, 'order-price-delivery').textContent())).toBe('12 800 $≈ 21 760 ₼');
-    await expect(page.locator('[data-testid="order-price-note"]')).toHaveCount(0);
-    // The server computes the estimate after save — once it lands, the customs row shows and the
-    // headline price becomes ≈ delivered price + customs (the biggest figure, as on the source).
-    await expect(async () => {
-      await page.reload();
-      await expect(visible(page, 'order-price-customs')).toBeVisible({ timeout: 3000 });
-    }).toPass({ timeout: 60000 });
-    await expect(page.locator('[data-testid="order-price-total"]')).toHaveCount(0);
-    const customs = Number(flat(await visible(page, 'order-price-customs').textContent()).replace(/\D/g, ''));
-    expect(customs).toBeGreaterThan(0);
-    const dotted = String(21760 + customs).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    await expect(page.getByText(new RegExp(`≈\\s*${dotted.replace('.', '\\.')}\\s*₼`)).filter({ visible: true }).first()).toBeVisible();
-    await page.screenshot({ path: `${SHOTS}/7-detail-not-included.png` });
-    await visible(page, 'order-price-breakdown').screenshot({ path: `${SHOTS}/7-block-not-included.png` });
+    await expect(editCosts).toBeVisible({ timeout: 30000 });
+    await expect(editCosts.getByRole('checkbox')).toHaveCount(0);
   });
 });

@@ -17,7 +17,7 @@ type PreviewFields = Pick<
   ListingFormState,
   'availableByOrder' | 'fuelType' | 'engineSize' | 'year' | 'price' | 'priceCurrency'
 > &
-  Partial<Pick<ListingFormState, 'customsIncluded' | 'customsOrigin'>>;
+  Partial<Pick<ListingFormState, 'customsOrigin'>>;
 
 /**
  * Request body from the wizard's own fields, or null while something required is missing.
@@ -47,7 +47,7 @@ export function useCustomsDutyPreview(form: PreviewFields): CustomsPreviewState 
   const [state, setState] = useState<CustomsPreviewState>({ status: 'off' });
   // Only when customs is NOT in the price (2026-11-03) — then buyers see this estimate on top of the
   // delivered price — and once an origin is set, which changes the import duty.
-  const active = form.availableByOrder && form.customsIncluded === false;
+  const active = form.availableByOrder;
   const request = active ? customsPreviewRequest(form) : null;
   const requestKey = request ? JSON.stringify(request) : null;
   const needsOrigin = active && !form.customsOrigin;

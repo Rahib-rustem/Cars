@@ -182,9 +182,8 @@ void main() {
   });
 
   testWidgets(
-    'tapping a customs radio option calls setCustomsIncluded with the '
-    'tapped value — regression check for the RadioGroup migration '
-    '(groupValue/onChanged on Radio itself was deprecated)',
+    'by-order: no customs choice and no delivered-price field — only the '
+    'note that customs is computed automatically (2026-11-04)',
     (tester) async {
       final drafts = _Drafts();
       final controller = ListingFormController(
@@ -228,15 +227,15 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(const Key('listingCustomsIncluded')));
-      await tester.pumpAndSettle();
-
-      expect(drafts.value?.commercial.customsIncluded, isTrue);
-
-      await tester.tap(find.byKey(const Key('listingCustomsNotIncluded')));
-      await tester.pumpAndSettle();
-
-      expect(drafts.value?.commercial.customsIncluded, isFalse);
+      expect(find.byKey(const Key('listingCustomsIncluded')), findsNothing);
+      expect(find.byKey(const Key('listingCustomsNotIncluded')), findsNothing);
+      expect(find.byKey(const Key('listingBakuDeliveryField')), findsNothing);
+      expect(find.text('Gömrük'), findsOneWidget);
+      expect(
+        find.textContaining('Gömrük avtomatik hesablanır'),
+        findsOneWidget,
+      );
+      expect(drafts.value?.commercial.availableByOrder, isTrue);
       expect(tester.takeException(), isNull);
     },
   );

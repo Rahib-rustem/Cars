@@ -71,8 +71,7 @@
 **Məhdudiyyət:** mobil tətbiq (Flutter) üçün avtomatik toxunma aləti hələ yoxdur — bu plan web + admin üçündür.
 
 ### Sifarişlə qiymət — "Qiymət nədən ibarətdir" (`tests/public/order-price-breakdown.spec.ts`, 2026-11-04)
-- **Gömrük daxil + Bakı təhvili:** formada şəhər yoxdur, checkbox standart seçilidir, 12 800 $ yazılınca canlı "Gömrük xərcləri ≈ 6 440 ₼"; dərc → admin təsdiqi → detalda blok (12 800 $ ≈ 21 760 ₼, ≈ 6 440 ₼; 2026-11-04-dən qayda sətri və "Cəmi" sətri **yoxdur**), "Xaricdən gətirilir", kartda "Sifarişlə"; redaktədə checkbox və 12 800 geri gəlir.
-- **Bakı təhvili qiymətdən çox:** forma "Bakı təhvili elanın qiymətindən çox ola bilməz." deyir, elan dərc olunmur.
-- **Gömrük daxil deyil:** Bakı təhvili sahəsi gizlənir, mənşə seçilir; dərcdən sonra server dövlət kalkulyatorunun təxminini yazır → detalda "Gömrük xərcləri (təxmini)", başlıq qiyməti isə **≈ 21 760 + gömrük** (2026-11-04-dən; əvvəl blokda "Cəmi (təxmini)" sətri idi).
+- **Əvvəl (2026-11-04 səhər):** 3 test — gömrük daxil + Bakı təhvili, təhvil qiymətdən çox, gömrük daxil deyil.
+- **İndi (§1c, gömrük həmişə hesablanır):** 1 test — formada checkbox və təhvil sahəsi yoxdur, şəhər yoxdur, canlı gömrük önizləməsi; dərc → admin təsdiqi → detalda "Bakı təhvili 12 800 $ ≈ 21 760 ₼" + "Gömrük xərcləri ≈ …", başlıq **≈ 21 760 + gömrük**, qayda/cəmi sətri yoxdur, "Xaricdən gətirilir"; ziyarətçi diler kartını görür; kartda eyni ≈ cəmi və "Sifarişlə"; redaktədə checkbox yoxdur.
 - Diler olmaq burada yoxlanmır: test istifadəçini stendin öz bazasında (`cars-e2e-postgres`) aktiv salon edir.
 - `duplicateListingPhotos` artıq hər nüsxənin sonuna fərqli bayt yazır — əvvəl eyni fayl 7 dəfə köçürülürdü və formanın "eyni şəkil" qoruması 4-nü atırdı (köməkçi səssiz sınmışdı). Köhnə `radio /daxildir$/` addımları yeni checkbox yoxlamasına dəyişdi.

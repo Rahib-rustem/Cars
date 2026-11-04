@@ -47,6 +47,21 @@ Sahibin iradı: mənbədə böyük qiymət həmişə yekun (ən böyük) rəqəm
 
 Qeyd: filtr və sıralama hələ saxlanılan qiymətlə (Bakı təhvili) işləyir — başlıqdakı yekun yalnız göstərişdir.
 
+### 1c. Gömrük həmişə sistem tərəfindən hesablanır — dilerin seçimi yoxdur (2026-11-04, budaq `fix/order-price-auto-customs`, V114)
+
+Sahibin qərarı: "Elan yaradarkən checkbox-u sil. Prosesi sadələşdiririk, sistem avtomatik hesablayıb istənilən sifarişlə elanında bunu göstərəcək." §1a-dakı "gömrük daxildir / daxil deyil" seçimi və §1a/§1b-dəki "Bakı təhvili" sahəsi ləğv olundu.
+
+| Sahə | Əvvəl (§1a/§1b) | Sonra |
+|---|---|---|
+| Elan forması (web + mobil) | "Gömrük qiymətə daxildir" checkbox (mobil: radio), daxildirsə "Bakı təhvili (gömrüksüz)" sahəsi | **Seçim yoxdur.** "Gömrük" bölməsində bir izah ("Elanın qiyməti Bakı təhvili qiymətidir… gömrük avtomatik hesablanır") + mənşə + canlı gömrük və ≈ cəmi önizləməsi (web) |
+| Elanın qiyməti | Seçimdən asılı: ya yekun, ya Bakı təhvili | **Həmişə Bakı təhvili** (çatdırılma daxil, gömrük yox) |
+| Detal bloku | Daxildirsə Bakı təhvili + (qiymət − təhvil); təhvil yazılmayıbsa **heç nə** | **Hər sifarişlə elanda:** "Bakı təhvili 27 000 $ ≈ 45 900 ₼" (bir sətir) + "Gömrük xərcləri ≈ 11 000 ₼" (sistemin hesabı); hesablanmayıbsa "hesablanır…" |
+| Başlıq qiyməti (detal + kart) | Yalnız "daxil deyil"də ≈ cəmi | **Hər sifarişlə elanda ≈ qiymət + gömrük** (məs. ≈ 56 900 ₼); gömrük hələ hesablanmayıbsa qiymətin özü |
+| Backend | `customsIncluded` dilerdən, `bakuDeliveryPrice` saxlanırdı; qiymətdən çoxdursa `listing.order_delivery_above_price` | `applyOrderExtraCosts` həmişə `customsIncluded=false`, `bakuDeliveryPrice=null` (köhnə klientin göndərdiyi nəzərə alınmır); xəta kodu silindi. **V114:** mövcud sifarişlə elanlar da `customs_included=false`, təhvil sahələri boşaldılır |
+| Kod | — | Web: `orderPriceBreakdown` tək hal (`kind: 'order'`), `ListingOrderCostsField` checkbox-suz, `bakuDeliveryOf`/`bakuDeliveryAbovePrice` silindi. Mobil: `OrderPriceBreakdown.of` yalnız qiymət + təxmin, `ListingCommercialDetails`-dən `customsIncluded`/`bakuDelivery*` çıxdı. Silinən mətnlər: `listing.orderPrice.customsIncluded/includedHint/notIncludedHint/delivery.*/deliveryAbovePrice`, `order.price.customsEstimated` və mobil analoqları |
+
+DB sütunları (`baku_delivery_price*`, `customs_included`) və API sahələri geri uyğunluq üçün qalır, amma sifarişlə elanda həmişə boş / false-dur.
+
 Mənbədə olan, bizdə hələ olmayan: "Sifarişlə" nişanının yanında tövsiyələr səhifəsinə keçid (alıcı üçün 7 bənd); axtarışda "Hamısı / Satışdadır / Sifarişlə" seçimi və başlıqda "Sifarişlə" menyusu.
 
 ## 2. DGK API — kəşf edilmiş faktlar (2026-10-17, canlı yoxlanılıb)

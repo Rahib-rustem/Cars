@@ -211,9 +211,6 @@ class _DetailContent extends StatelessWidget {
         availableByOrder: detail.availableByOrder,
         price: detail.price,
         currency: detail.currency,
-        customsIncluded: detail.customsIncluded,
-        bakuDeliveryPrice: detail.bakuDeliveryPrice,
-        bakuDeliveryCurrency: detail.bakuDeliveryCurrency,
         customsDutyEstimate: detail.customsDutyEstimate,
       ).headlineTotalAzn,
     );

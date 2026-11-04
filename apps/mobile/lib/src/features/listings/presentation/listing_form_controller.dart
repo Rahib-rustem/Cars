@@ -527,7 +527,6 @@ final class ListingFormController extends ChangeNotifier {
       draft = draft.copyWith(
         commercial: draft.commercial.copyWith(
           availableByOrder: false,
-          customsIncluded: null,
         ),
       );
     }
@@ -548,25 +547,7 @@ final class ListingFormController extends ChangeNotifier {
     if (policy.orderListingRequired) value = true;
     if (value && !canSelectOrderListing && !policy.orderListingRequired) return;
     await updateCommercial(
-      draft.commercial.copyWith(
-        availableByOrder: value,
-        // On by default, as on the source and web (2026-11-03).
-        customsIncluded: value ? (draft.commercial.customsIncluded ?? true) : null,
-      ),
-    );
-  }
-
-  Future<void> setCustomsIncluded(bool value) async {
-    await updateCommercial(draft.commercial.copyWith(customsIncluded: value));
-  }
-
-  Future<void> setBakuDeliveryPrice(String value) async {
-    await updateCommercial(draft.commercial.copyWith(bakuDeliveryPrice: value));
-  }
-
-  Future<void> setBakuDeliveryCurrency(ListingCurrency value) async {
-    await updateCommercial(
-      draft.commercial.copyWith(bakuDeliveryCurrency: value),
+      draft.commercial.copyWith(availableByOrder: value),
     );
   }
 

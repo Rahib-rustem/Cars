@@ -99,20 +99,8 @@ final class ListingRequestMapper {
           )
           .toList(),
       availableByOrder: commercial.availableByOrder,
-      customsIncluded: commercial.availableByOrder
-          ? commercial.customsIncluded
-          : null,
-      bakuDeliveryPrice: commercial.bakuDelivery,
-      bakuDeliveryPriceCurrency: commercial.bakuDelivery == null
-          ? null
-          : switch (commercial.bakuDeliveryCurrency) {
-              ListingCurrency.azn =>
-                CreateCarRequestBakuDeliveryPriceCurrencyEnum.AZN,
-              ListingCurrency.usd =>
-                CreateCarRequestBakuDeliveryPriceCurrencyEnum.USD,
-              ListingCurrency.eur =>
-                CreateCarRequestBakuDeliveryPriceCurrencyEnum.EUR,
-            },
+      // By-order: customs is never in the price — the system computes it.
+      customsIncluded: commercial.availableByOrder ? false : null,
       barterPossible: commercial.barterPossible,
       creditAvailable: commercial.creditAvailable,
       marketId: disclosure.marketId,
