@@ -5,7 +5,7 @@ const en: TranslationDictionary = {
   'nav.home':      'Home',
   'nav.cars':      'Cars',
   'nav.dealers':   'Showrooms',
-  'nav.post':      'Free listing',
+  'nav.post':      'New listing',
   'nav.login':     'Login',
   'nav.logout':    'Logout',
   'nav.dashboard': 'Cabinet',

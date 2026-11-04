@@ -5,7 +5,7 @@ const ru: TranslationDictionary = {
   'nav.home':      'Главная',
   'nav.cars':      'Автомобили',
   'nav.dealers':   'Автосалоны',
-  'nav.post':      'Бесплатное объявление',
+  'nav.post':      'Новое объявление',
   'nav.login':     'Войти',
   'nav.logout':    'Выйти',
   'nav.dashboard': 'Кабинет',
