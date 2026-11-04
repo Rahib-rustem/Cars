@@ -19,6 +19,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_dis
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_commercial_section.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 
 /// Web/mobile parity (2026-10-24): the app warns about a price far outside
 /// comparable listings exactly like web's create/edit form
@@ -49,7 +50,10 @@ Future<void> _settle() => Future<void>.delayed(_delay * 3);
 void main() {
   group('ListingPriceAssessmentQuery — web usePriceAssessment inputs', () {
     test('nothing to ask until make, model, year and a positive price', () {
-      expect(ListingPriceAssessmentQuery.fromDraft(const ListingDraft()), isNull);
+      expect(
+        ListingPriceAssessmentQuery.fromDraft(const ListingDraft()),
+        isNull,
+      );
       expect(
         ListingPriceAssessmentQuery.fromDraft(
           _palisade.copyWith(
@@ -95,8 +99,10 @@ void main() {
     test('only a real outlier with both bounds and a currency warns', () {
       expect(_outlier.showsWarning, isTrue);
       expect(
-        const ListingPriceAssessment(available: true, outlier: false)
-            .showsWarning,
+        const ListingPriceAssessment(
+          available: true,
+          outlier: false,
+        ).showsWarning,
         isFalse,
       );
       expect(
@@ -144,24 +150,29 @@ void main() {
       expect(listings.queries.map((q) => q.price), [9000]);
     });
 
-    test('a late answer for an old price never overwrites the new one', () async {
-      final listings = _Listings(manual: true);
-      final controller = _controller(listings);
-      await controller.updateCommercial(_palisade.commercial);
-      await _settle();
-      await controller.updateCommercial(
-        _palisade.commercial.copyWith(price: '75000'),
-      );
-      await _settle();
+    test(
+      'a late answer for an old price never overwrites the new one',
+      () async {
+        final listings = _Listings(manual: true);
+        final controller = _controller(listings);
+        await controller.updateCommercial(_palisade.commercial);
+        await _settle();
+        await controller.updateCommercial(
+          _palisade.commercial.copyWith(price: '75000'),
+        );
+        await _settle();
 
-      listings.pending[1].complete(
-        const Success(ListingPriceAssessment(available: true, outlier: false)),
-      );
-      listings.pending[0].complete(const Success(_outlier)); // stale
-      await _settle();
+        listings.pending[1].complete(
+          const Success(
+            ListingPriceAssessment(available: true, outlier: false),
+          ),
+        );
+        listings.pending[0].complete(const Success(_outlier)); // stale
+        await _settle();
 
-      expect(controller.priceAssessment?.showsWarning, isFalse);
-    });
+        expect(controller.priceAssessment?.showsWarning, isFalse);
+      },
+    );
 
     test('a failed check shows no warning', () async {
       final listings = _Listings(fail: true);
@@ -247,6 +258,11 @@ final class _Listings implements ListingRepository {
   final bool fail;
   final queries = <ListingPriceAssessmentQuery>[];
   final pending = <Completer<Result<ListingPriceAssessment>>>[];
+
+  @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
 
   @override
   Future<Result<ListingPriceAssessment>> assessPrice(

@@ -12,6 +12,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_det
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingRepositoryImpl implements ListingRepository {
@@ -19,6 +20,37 @@ final class ListingRepositoryImpl implements ListingRepository {
 
   final ListingRemoteDataSource _remote;
   final FailureMapper _failureMapper;
+
+  @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async {
+    try {
+      final answer = await _remote.customsPreview(
+        CustomsDutyRequest(
+          fuelType: CustomsDutyRequestFuelTypeEnum.values.byName(
+            query.fuelType,
+          ),
+          engineSize: query.engineSizeCc,
+          year: query.year,
+          price: query.price,
+          priceCurrency: switch (query.currency) {
+            ListingCurrency.azn => CustomsDutyRequestPriceCurrencyEnum.AZN,
+            ListingCurrency.usd => CustomsDutyRequestPriceCurrencyEnum.USD,
+            ListingCurrency.eur => CustomsDutyRequestPriceCurrencyEnum.EUR,
+          },
+          origin: switch (query.origin) {
+            ListingCustomsOrigin.other => CustomsDutyRequestOriginEnum.OTHER,
+            ListingCustomsOrigin.freeTrade =>
+              CustomsDutyRequestOriginEnum.FREE_TRADE,
+          },
+        ),
+      );
+      return Success(ListingCustomsPreview(totalAzn: answer.totalAzn!));
+    } catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
 
   @override
   Future<Result<ListingPriceAssessment>> assessPrice(
@@ -113,6 +145,10 @@ final class ListingRepositoryImpl implements ListingRepository {
           null => null,
         },
         availableByOrder: source.availableByOrder ?? false,
+        customsOrigin:
+            source.customsOrigin == CarResponseCustomsOriginEnum.FREE_TRADE
+            ? ListingCustomsOrigin.freeTrade
+            : ListingCustomsOrigin.other,
       ),
       contact: ListingContactDetails(
         colorName: source.color,

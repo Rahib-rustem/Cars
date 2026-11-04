@@ -2106,11 +2106,56 @@ class AppLocalizationsRu extends AppLocalizations {
       'У вас есть разрешение предлагать эту марку под заказ.';
 
   @override
-  String get listingCustomsTitle => 'Таможня';
+  String get listingCustomsTitle => 'Таможня рассчитывается автоматически';
 
   @override
   String get listingCustomsHint =>
-      'Цена объявления — цена с доставкой в Баку. Таможня рассчитывается автоматически — покупатель увидит ≈ цена + таможня.';
+      'Укажите в поле цены стоимость с доставкой в Баку (без растаможки). Таможенную пошлину система рассчитает сама — нужно только выбрать, откуда ввозится автомобиль.';
+
+  @override
+  String get listingCustomsInfo =>
+      'Пошлина рассчитывается официальным калькулятором Государственного таможенного комитета по году выпуска, типу топлива, объёму двигателя, цене и стране ввоза. При сохранении объявления сумма пересчитывается на сервере. Покупатель видит в блоке «Из чего состоит цена» цену с доставкой и таможню, а основной ценой — ≈ доставка + таможня.';
+
+  @override
+  String get listingCustomsOriginOtherDesc =>
+      'Европа, США, Корея, Китай, Япония, ОАЭ и др. Применяется ввозная пошлина — сюда относится большинство авто под заказ.';
+
+  @override
+  String get listingCustomsOriginFreeTradeDesc =>
+      'Ввозная пошлина не взимается, если автомобиль и произведён, и ввозится из страны свободной торговли.';
+
+  @override
+  String get listingCustomsBuyerSees => 'Покупатель увидит';
+
+  @override
+  String get listingCustomsHeadline => 'Цена объявления';
+
+  @override
+  String get listingCustomsFreeTradeCountries =>
+      'Страны свободной торговли: Россия, Грузия, Молдова, Украина, Узбекистан, Туркменистан, Казахстан, Кыргызстан, Таджикистан. Ввозная пошлина не взимается, только если автомобиль и произведён, и ввозится из такой страны.';
+
+  @override
+  String get listingCustomsInfoTitle => 'Как рассчитывается';
+
+  @override
+  String get listingCustomsOriginLabel => 'Откуда ввозится автомобиль?';
+
+  @override
+  String get listingCustomsOriginOther => 'Другие страны';
+
+  @override
+  String get listingCustomsOriginFreeTrade => 'Страна свободной торговли';
+
+  @override
+  String get listingCustomsNeedsSpecs =>
+      'Укажите год, тип топлива, объём двигателя и цену, чтобы увидеть таможню.';
+
+  @override
+  String get listingCustomsLoading => 'Таможня рассчитывается…';
+
+  @override
+  String get listingCustomsUnavailable =>
+      'Калькулятор таможни сейчас не отвечает — сумма будет рассчитана автоматически после публикации.';
 
   @override
   String get orderPriceTitle => 'Из чего состоит цена';

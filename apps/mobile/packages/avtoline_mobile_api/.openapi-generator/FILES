@@ -12,6 +12,8 @@ doc/CarResponse.md
 doc/CityResponse.md
 doc/ConfirmUploadRequest.md
 doc/CreateCarRequest.md
+doc/CustomsDutyEstimate.md
+doc/CustomsDutyRequest.md
 doc/DashboardInquiryResponse.md
 doc/DealerSalonResponse.md
 doc/DealerStatsResponse.md
@@ -121,6 +123,8 @@ lib/src/model/car_response.dart
 lib/src/model/city_response.dart
 lib/src/model/confirm_upload_request.dart
 lib/src/model/create_car_request.dart
+lib/src/model/customs_duty_estimate.dart
+lib/src/model/customs_duty_request.dart
 lib/src/model/dashboard_inquiry_response.dart
 lib/src/model/dealer_salon_response.dart
 lib/src/model/dealer_stats_response.dart
@@ -195,6 +199,8 @@ test/car_response_test.dart
 test/city_response_test.dart
 test/confirm_upload_request_test.dart
 test/create_car_request_test.dart
+test/customs_duty_estimate_test.dart
+test/customs_duty_request_test.dart
 test/dashboard_inquiry_response_test.dart
 test/dealer_salon_response_test.dart
 test/dealer_stats_response_test.dart

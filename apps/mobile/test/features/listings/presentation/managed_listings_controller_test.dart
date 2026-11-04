@@ -10,6 +10,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart'
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 
 void main() {
   test('appends the next page without duplicating the first page', () async {
@@ -104,11 +105,15 @@ final class _Repository implements ListingRepository {
   }) => throw UnimplementedError();
 
   @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
   Future<Result<ListingPriceAssessment>> assessPrice(
     ListingPriceAssessmentQuery query,
-  ) async => const Success(
-    ListingPriceAssessment(available: false, outlier: false),
-  );
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _ManagementRepository implements ListingManagementRepository {

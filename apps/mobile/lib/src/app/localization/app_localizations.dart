@@ -3954,14 +3954,92 @@ abstract class AppLocalizations {
   /// No description provided for @listingCustomsTitle.
   ///
   /// In az, this message translates to:
-  /// **'Gömrük'**
+  /// **'Gömrük avtomatik hesablanır'**
   String get listingCustomsTitle;
 
   /// No description provided for @listingCustomsHint.
   ///
   /// In az, this message translates to:
-  /// **'Elanın qiyməti Bakı təhvili qiymətidir (çatdırılma daxil). Gömrük avtomatik hesablanır — alıcı ≈ qiymət + gömrük görəcək.'**
+  /// **'Qiymət sahəsinə avtomobilin Bakıya çatdırılmış qiymətini (Bakı təhvili, gömrüksüz) yazın. Gömrük rüsumunu sistem özü hesablayır — sizdən yalnız avtomobilin haradan gətirildiyini seçmək tələb olunur.'**
   String get listingCustomsHint;
+
+  /// No description provided for @listingCustomsInfo.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük rüsumu Dövlət Gömrük Komitəsinin rəsmi kalkulyatoru ilə hesablanır: buraxılış ili, yanacaq növü, mühərrik həcmi, qiymət və avtomobilin haradan gətirildiyi nəzərə alınır. Elan yadda saxlananda məbləğ serverdə yenidən hesablanır. Alıcı elanda «Qiymət nədən ibarətdir» blokunda Bakı təhvilini və gömrüyü, böyük qiymət kimi isə ≈ Bakı təhvili + gömrük görür.'**
+  String get listingCustomsInfo;
+
+  /// No description provided for @listingCustomsOriginOtherDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Avropa, ABŞ, Koreya, Çin, Yaponiya, BƏƏ və s. İdxal rüsumu tətbiq olunur — sifarişlə avtomobillərin əksəriyyəti bu qrupdadır.'**
+  String get listingCustomsOriginOtherDesc;
+
+  /// No description provided for @listingCustomsOriginFreeTradeDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobil həm azad ticarət ölkəsində istehsal olunub, həm də oradan gətirilirsə idxal rüsumu tutulmur.'**
+  String get listingCustomsOriginFreeTradeDesc;
+
+  /// No description provided for @listingCustomsBuyerSees.
+  ///
+  /// In az, this message translates to:
+  /// **'Alıcı elanda görəcək'**
+  String get listingCustomsBuyerSees;
+
+  /// No description provided for @listingCustomsHeadline.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanın qiyməti'**
+  String get listingCustomsHeadline;
+
+  /// No description provided for @listingCustomsFreeTradeCountries.
+  ///
+  /// In az, this message translates to:
+  /// **'Azad ticarət sazişi olan ölkələr: Rusiya, Gürcüstan, Moldova, Ukrayna, Özbəkistan, Türkmənistan, Qazaxıstan, Qırğızıstan, Tacikistan. Avtomobil həm bu ölkədə istehsal olunubsa, həm də oradan gətirilirsə idxal rüsumu tutulmur.'**
+  String get listingCustomsFreeTradeCountries;
+
+  /// No description provided for @listingCustomsInfoTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Necə hesablanır'**
+  String get listingCustomsInfoTitle;
+
+  /// No description provided for @listingCustomsOriginLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobil haradan gətirilir?'**
+  String get listingCustomsOriginLabel;
+
+  /// No description provided for @listingCustomsOriginOther.
+  ///
+  /// In az, this message translates to:
+  /// **'Digər ölkələr'**
+  String get listingCustomsOriginOther;
+
+  /// No description provided for @listingCustomsOriginFreeTrade.
+  ///
+  /// In az, this message translates to:
+  /// **'Azad ticarət ölkəsi'**
+  String get listingCustomsOriginFreeTrade;
+
+  /// No description provided for @listingCustomsNeedsSpecs.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrüyü görmək üçün il, yanacaq növü, mühərrik həcmi və qiyməti doldurun.'**
+  String get listingCustomsNeedsSpecs;
+
+  /// No description provided for @listingCustomsLoading.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük hesablanır…'**
+  String get listingCustomsLoading;
+
+  /// No description provided for @listingCustomsUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük kalkulyatoru hazırda cavab vermir — məbləğ elan dərc olunduqdan sonra avtomatik hesablanacaq.'**
+  String get listingCustomsUnavailable;
 
   /// No description provided for @orderPriceTitle.
   ///

@@ -17,6 +17,7 @@ import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 
 void main() {
   Future<void> pumpScreen(
@@ -217,11 +218,15 @@ final class _StallingListingRepository implements ListingRepository {
   }) => throw UnimplementedError();
 
   @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
   Future<Result<ListingPriceAssessment>> assessPrice(
     ListingPriceAssessmentQuery query,
-  ) async => const Success(
-    ListingPriceAssessment(available: false, outlier: false),
-  );
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _FakeListingRepository implements ListingRepository {
@@ -247,11 +252,15 @@ final class _FakeListingRepository implements ListingRepository {
   }) => throw UnimplementedError();
 
   @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
   Future<Result<ListingPriceAssessment>> assessPrice(
     ListingPriceAssessmentQuery query,
-  ) async => const Success(
-    ListingPriceAssessment(available: false, outlier: false),
-  );
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _FakeManagementRepository implements ListingManagementRepository {

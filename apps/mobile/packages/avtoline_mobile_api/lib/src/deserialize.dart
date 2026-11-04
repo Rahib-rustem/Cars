@@ -7,6 +7,8 @@ import 'package:avtoline_mobile_api/src/model/car_response.dart';
 import 'package:avtoline_mobile_api/src/model/city_response.dart';
 import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/create_car_request.dart';
+import 'package:avtoline_mobile_api/src/model/customs_duty_estimate.dart';
+import 'package:avtoline_mobile_api/src/model/customs_duty_request.dart';
 import 'package:avtoline_mobile_api/src/model/dashboard_inquiry_response.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_salon_response.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
@@ -117,6 +119,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'CreateCarRequest':
       return CreateCarRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CustomsDutyEstimate':
+      return CustomsDutyEstimate.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CustomsDutyRequest':
+      return CustomsDutyRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'DashboardInquiryResponse':
       return DashboardInquiryResponse.fromJson(value as Map<String, dynamic>)

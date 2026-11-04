@@ -30,6 +30,7 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_media
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 
 void main() {
   for (final width in [320.0, 390.0]) {
@@ -805,11 +806,15 @@ final class _Repo implements ListingRepository {
   }
 
   @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
   Future<Result<ListingPriceAssessment>> assessPrice(
     ListingPriceAssessmentQuery query,
-  ) async => const Success(
-    ListingPriceAssessment(available: false, outlier: false),
-  );
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _FakeAuth implements AuthRepository {

@@ -32,6 +32,8 @@ export 'package:avtoline_mobile_api/src/model/car_response.dart';
 export 'package:avtoline_mobile_api/src/model/city_response.dart';
 export 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 export 'package:avtoline_mobile_api/src/model/create_car_request.dart';
+export 'package:avtoline_mobile_api/src/model/customs_duty_estimate.dart';
+export 'package:avtoline_mobile_api/src/model/customs_duty_request.dart';
 export 'package:avtoline_mobile_api/src/model/dashboard_inquiry_response.dart';
 export 'package:avtoline_mobile_api/src/model/dealer_salon_response.dart';
 export 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
