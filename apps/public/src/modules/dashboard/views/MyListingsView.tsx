@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Button, Badge, FilterPills, EmptyState, Alert, ListingRowsSkeleton } from '@/design-system';
+import { Button, Badge, FilterPills, EmptyState, Alert, ListingRowsSkeleton, Checkbox } from '@/design-system';
+import { useConfirm, useToast } from '@cars/ui/overlays';
 import { CarIcon, PlusIcon, EyeIcon, PhoneIcon, ChatBubbleIcon, BarChartIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useNotifications } from '@/shared/contexts/NotificationsContext';
@@ -12,12 +13,14 @@ import { getApiErrorMessage } from '@cars/shared/errors';
 import { localizeModerationReason } from '@cars/shared/i18n/moderationReason';
 import { dashboardApi } from '../services/dashboardApi';
 import { ListingActionsMenu } from '../components/ListingActionsMenu';
+import { BulkPriceModal } from '../components/BulkPriceModal';
 import { BumpListingButton } from '@/shared/components/BumpListingButton';
 import { MyListingsFilter } from '@cars/types';
-import type { Car, Page } from '@cars/types';
+import type { BulkListingAction, BulkListingResult, Car, Page } from '@cars/types';
 import type { FilterOption } from '@/design-system';
 
 const STATUS_COLOR = {
+  DRAFT: 'gray',
   PENDING_REVIEW: 'orange',
   ACTIVE: 'green',
   REJECTED: 'red',
@@ -27,6 +30,7 @@ const STATUS_COLOR = {
 } as const;
 
 const STATUS_I18N: Record<string, string> = {
+  DRAFT: 'draft',
   PENDING_REVIEW: 'pending',
   ACTIVE: 'active',
   REJECTED: 'rejected',
@@ -43,8 +47,26 @@ export function MyListingsView() {
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
+  const T = t as (key: string, params?: Record<string, string>) => string;
+  const confirm = useConfirm();
+  const toast = useToast();
+  const [selected, setSelected] = useState<Set<number>>(new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [priceOpen, setPriceOpen] = useState(false);
+  const [bulkFailures, setBulkFailures] = useState<string[]>([]);
+
+  // "?status=DRAFT" (import result, draft-expiry notice) opens on that tab. Read once on mount —
+  // useSearchParams would force a Suspense boundary on the page.
+  useEffect(() => {
+    const status = new URLSearchParams(window.location.search).get('status');
+    if (status && (Object.values(MyListingsFilter) as string[]).includes(status)) {
+      setFilter(status as MyListingsFilter);
+    }
+  }, []);
+
   const FILTER_OPTIONS: FilterOption<MyListingsFilter>[] = [
     { value: MyListingsFilter.ALL, label: t('common.all') },
+    { value: MyListingsFilter.DRAFT, label: t('status.draft') },
     { value: MyListingsFilter.ACTIVE, label: t('status.active') },
     { value: MyListingsFilter.PENDING_REVIEW, label: t('status.pending') },
     { value: MyListingsFilter.REJECTED, label: t('status.rejected') },
@@ -86,6 +108,57 @@ export function MyListingsView() {
   useEffect(() => {
     setPageNum(0);
   }, [filter]);
+
+  // A selection only means something for the rows on screen.
+  useEffect(() => {
+    setSelected(new Set());
+  }, [filter, pageNum]);
+
+  const pageCars = page?.content ?? [];
+  const selectedCars = pageCars.filter((c) => selected.has(c.id));
+  const allSelected = pageCars.length > 0 && selectedCars.length === pageCars.length;
+
+  function toggle(id: number) {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  async function runBulk(action: BulkListingAction, price?: { mode: 'PERCENT' | 'AMOUNT'; value: number }) {
+    if (action === 'DELETE') {
+      const ok = await confirm({
+        title: t('confirm.deleteListing.title'),
+        message: T('dash.bulk.deleteConfirm', { count: String(selectedCars.length) }),
+        confirmLabel: t('action.delete'),
+        cancelLabel: t('action.cancel'),
+        variant: 'danger',
+      });
+      if (!ok) return;
+    }
+    setBulkBusy(true);
+    setBulkFailures([]);
+    try {
+      const result: BulkListingResult = await dashboardApi.bulkListings({
+        action, ids: selectedCars.map((c) => c.id), price,
+      });
+      if (result.okCount > 0) toast.success(T('dash.bulk.done', { ok: String(result.okCount) }));
+      const byId = new Map(pageCars.map((c) => [c.id, `${c.make} ${c.model} ${c.year}`]));
+      setBulkFailures(result.results.filter((r) => !r.ok).map((r) => {
+        const reason = getApiErrorMessage({ response: { data: { code: r.errorCode, params: r.params } } }, r.errorCode ?? '', t);
+        return `${byId.get(r.id) ?? `#${r.id}`}: ${reason}`;
+      }));
+      setPriceOpen(false);
+      setSelected(new Set());
+      load();
+    } catch (err: unknown) {
+      toast.error(getApiErrorMessage(err, t('common.error'), t));
+    } finally {
+      setBulkBusy(false);
+    }
+  }
 
   useEffect(() => {
     load();
@@ -135,11 +208,36 @@ export function MyListingsView() {
         />
       ) : (
         <div className="rounded-xl border border-gray-100 bg-white shadow-card">
+          {bulkFailures.length > 0 && (
+            <div className="border-b border-gray-100 p-4">
+              <Alert variant="warning">
+                <p>{T('dash.bulk.failed', { failed: String(bulkFailures.length) })}</p>
+                <ul className="mt-1 list-disc pl-5" data-testid="bulk-failures">
+                  {bulkFailures.map((f) => <li key={f}>{f}</li>)}
+                </ul>
+              </Alert>
+            </div>
+          )}
+          <div className="flex items-center gap-3 border-b border-gray-100 px-4 py-2.5">
+            <Checkbox
+              checked={allSelected}
+              indeterminate={selectedCars.length > 0 && !allSelected}
+              onChange={() => setSelected(allSelected ? new Set() : new Set(pageCars.map((c) => c.id)))}
+              label={<span className="text-sm text-gray-600">{t('dash.bulk.selectAll')}</span>}
+            />
+          </div>
           <ul className="divide-y divide-gray-50">
             {page.content.map((car) => (
-              <li key={car.id} className="relative flex flex-wrap items-start gap-4 p-4">
+              <li key={car.id} className="relative flex flex-wrap items-start gap-4 p-4" data-testid={`listing-row-${car.id}`}>
+                <div className="relative z-20 pt-5">
+                  <Checkbox
+                    checked={selected.has(car.id)}
+                    onChange={() => toggle(car.id)}
+                    aria-label={`${t('dash.bulk.select')}: ${car.make} ${car.model} ${car.year}`}
+                  />
+                </div>
                 <Link
-                  href={`/elanlar/${carListingSlug(car)}`}
+                  href={car.status === 'DRAFT' ? `/dashboard/listings/${car.id}/edit` : `/elanlar/${carListingSlug(car)}`}
                   className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100"
                   aria-hidden="true"
                   tabIndex={-1}
@@ -156,7 +254,7 @@ export function MyListingsView() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
-                      href={`/elanlar/${carListingSlug(car)}`}
+                      href={car.status === 'DRAFT' ? `/dashboard/listings/${car.id}/edit` : `/elanlar/${carListingSlug(car)}`}
                       className="font-semibold text-gray-900 hover:text-primary-600"
                     >
                       {car.make} {car.model} {car.year}
@@ -188,6 +286,14 @@ export function MyListingsView() {
                         <BarChartIcon size={13} aria-hidden /> {t('dash.stats.open')}
                       </Link>
                     </p>
+                  )}
+                  {car.status === 'DRAFT' && (
+                    <div className="relative z-20 mt-2 flex flex-wrap items-center gap-3">
+                      <span className="text-xs text-gray-500">{t('dash.listing.draftHint')}</span>
+                      <Link href={`/dashboard/listings/${car.id}/edit`}>
+                        <Button size="sm">{t('dash.listing.publishDraft')}</Button>
+                      </Link>
+                    </div>
                   )}
                   {car.status === 'REJECTED' && car.rejectionReason && (
                     <p className="mt-1 text-xs text-red-500">
@@ -240,6 +346,32 @@ export function MyListingsView() {
           </div>
         </div>
       )}
+
+      {selectedCars.length > 0 && (
+        <div
+          className="sticky bottom-4 z-30 flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-white p-3 shadow-lg"
+          role="toolbar"
+          aria-label={T('dash.bulk.selected', { count: String(selectedCars.length) })}
+          data-testid="bulk-bar"
+        >
+          <span className="mr-auto text-sm font-medium text-gray-900">
+            {T('dash.bulk.selected', { count: String(selectedCars.length) })}
+          </span>
+          <Button size="sm" variant="secondary" disabled={bulkBusy} onClick={() => runBulk('MARK_SOLD')}>{t('dash.bulk.markSold')}</Button>
+          <Button size="sm" variant="secondary" disabled={bulkBusy} onClick={() => runBulk('BUMP')}>{t('dash.bulk.bump')}</Button>
+          <Button size="sm" variant="secondary" disabled={bulkBusy} onClick={() => setPriceOpen(true)}>{t('dash.bulk.changePrice')}</Button>
+          <Button size="sm" variant="danger" disabled={bulkBusy} onClick={() => runBulk('DELETE')}>{t('dash.bulk.delete')}</Button>
+          <Button size="sm" variant="ghost" disabled={bulkBusy} onClick={() => setSelected(new Set())}>{t('dash.bulk.clear')}</Button>
+        </div>
+      )}
+
+      <BulkPriceModal
+        open={priceOpen}
+        cars={selectedCars}
+        busy={bulkBusy}
+        onClose={() => setPriceOpen(false)}
+        onApply={(price) => runBulk('CHANGE_PRICE', price)}
+      />
     </div>
   );
 }

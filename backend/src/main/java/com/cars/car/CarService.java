@@ -298,7 +298,9 @@ public class CarService {
     ) {
         boolean byOrder = effectiveAvailableByOrder(request, dealer);
         validateConditionFlags(request);
-        validateByOrderListing(request, dealer, byOrder);
+        // A bulk-import draft has no photos yet — the by-order photo minimum applies when it is
+        // published through the edit form (applyCarUpdate), like every other listing.
+        validateByOrderListing(request, dealer, byOrder, status != CarStatus.DRAFT);
         // A dealer's displayed name/phone are its verified identity, not free-text fields the
         // form happens to prefill — letting them be edited per-listing would let a listing show
         // a different (or fake) name/number than the actual verified salon behind it.
@@ -427,6 +429,12 @@ public class CarService {
     }
 
     private CarResponse applyCarUpdate(Car car, CreateCarRequest request) {
+        // A bulk-import draft saved through the full edit form (photos and all — the request's own
+        // validation) is published here: it now counts against the seller's listing quota.
+        boolean publishingDraft = car.getStatus() == CarStatus.DRAFT;
+        if (publishingDraft) {
+            listingAbuseGuard.assertCanPublishDraft(car.getSellerUser());
+        }
         Dealer dealer = car.getDealer();
         boolean byOrder = effectiveAvailableByOrder(request, dealer);
         validateConditionFlags(request);
@@ -495,6 +503,9 @@ public class CarService {
         car.setStatus(CarStatus.PENDING_REVIEW);
 
         car = carRepository.save(car);
+        if (publishingDraft && car.getSellerUser() != null) {
+            listingAbuseGuard.recordCreate(car.getSellerUser().getId());
+        }
         replaceMedia(car, request.getImageUrls(), request.getVideoUrl(), request.getImageDimensions());
         car = carRepository.findById(car.getId()).orElse(car);
         if (byOrder) {
@@ -535,6 +546,15 @@ public class CarService {
     }
 
     private void validateByOrderListing(CreateCarRequest request, Dealer dealer, boolean byOrder) {
+        validateByOrderListing(request, dealer, byOrder, true);
+    }
+
+    /** Bulk-import preview: may this dealer mark a row "sifarişlə"? Same rules as the form, minus photos. */
+    public void assertMayListByOrder(Dealer dealer) {
+        validateByOrderListing(null, dealer, true, false);
+    }
+
+    private void validateByOrderListing(CreateCarRequest request, Dealer dealer, boolean byOrder, boolean requirePhotos) {
         if (!byOrder) {
             return;
         }
@@ -546,7 +566,7 @@ public class CarService {
         if (dealer == null || !isEligibleOrderBusiness(dealer)) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED);
         }
-        if (request.getImageUrls() == null || request.getImageUrls().size() < 7) {
+        if (requirePhotos && (request.getImageUrls() == null || request.getImageUrls().size() < 7)) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_MIN_PHOTOS);
         }
         // The costs block is optional ("add customs and shipping to the price?"), so nothing
@@ -728,6 +748,94 @@ public class CarService {
         Car saved = carRepository.save(car);
         frontendRevalidateService.revalidateCarListing(saved);
         return CarResponse.from(saved);
+    }
+
+    /**
+     * Bulk import: one validated row → an owner-only DRAFT of the dealer (no photos yet, no
+     * moderation, no notification). Publishing happens later through the edit form.
+     */
+    @Transactional
+    public CarResponse createImportDraft(CreateCarRequest request, Dealer dealer) {
+        return saveNewCar(request, dealer, null, CarStatus.DRAFT, false);
+    }
+
+    /**
+     * Owner's price-only change (bulk "change price"). A draft just takes the price; any other
+     * listing goes back to review exactly like a full edit does ({@link #applyCarUpdate}): status
+     * PENDING_REVIEW, stale customs estimate dropped, moderation + seller notice, caches cleared.
+     */
+    @Transactional
+    public CarResponse changePrice(Long id, java.math.BigDecimal newPrice, Long userId) {
+        Car car = carRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
+        if (!car.isOwnedBy(userId)) {
+            throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
+        }
+        if (newPrice == null || newPrice.signum() <= 0) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_BULK_PRICE_INVALID);
+        }
+        car.setPrice(newPrice);
+        if (car.getStatus() == CarStatus.DRAFT) {
+            return CarResponse.from(carRepository.save(car));
+        }
+        boolean byOrder = Boolean.TRUE.equals(car.getAvailableByOrder());
+        car.setCustomsDutyEstimate(null);
+        car.setCustomsDutyBreakdown(null);
+        car.setCustomsDutyUsdCourse(null);
+        car.setCustomsDutyCalculatedAt(null);
+        car.setStatus(CarStatus.PENDING_REVIEW);
+        car = carRepository.save(car);
+        if (byOrder) {
+            scheduleCustomsDutyRecalculation(car.getId());
+        }
+        notificationService.listingSubmittedForSeller(car);
+        scheduleAsyncModeration(car.getId());
+        frontendRevalidateService.revalidateCarListing(car);
+        return CarResponse.from(car);
+    }
+
+    static final java.time.Duration DRAFT_LIFETIME = java.time.Duration.ofDays(60);
+    static final java.time.Duration DRAFT_WARNING_BEFORE = java.time.Duration.ofDays(7);
+
+    /**
+     * Daily: drafts untouched for 60 days are deleted; their owners are told once, 7 days ahead
+     * (drafts whose last change falls on the day 53 days ago).
+     */
+    @org.springframework.scheduling.annotation.Scheduled(cron = "${app.listing.draft-cleanup-cron:0 30 3 * * *}")
+    public void purgeStaleDrafts() {
+        purgeStaleDrafts(java.time.LocalDateTime.now());
+    }
+
+    void purgeStaleDrafts(java.time.LocalDateTime now) {
+        java.time.LocalDateTime warnTo = now.minus(DRAFT_LIFETIME).plus(DRAFT_WARNING_BEFORE);
+        java.time.LocalDateTime warnFrom = warnTo.minusDays(1);
+        java.util.Map<Long, Long> expiringPerUser = new java.util.HashMap<>();
+        for (Car draft : carRepository.findByStatusAndUpdatedAtBetween(CarStatus.DRAFT, warnFrom, warnTo)) {
+            User seller = draft.getSellerUser();
+            if (seller != null) {
+                expiringPerUser.merge(seller.getId(), 1L, Long::sum);
+            }
+        }
+        expiringPerUser.forEach((userId, count) -> {
+            try {
+                notificationService.draftsExpiringSoon(userId, count);
+            } catch (RuntimeException e) {
+                log.warn("Draft expiry notice failed for user {}", userId, e);
+            }
+        });
+        java.time.LocalDateTime cutoff = now.minus(DRAFT_LIFETIME);
+        int purged = 0;
+        for (Long id : carRepository.findIdsByStatusAndUpdatedAtBefore(CarStatus.DRAFT, cutoff)) {
+            try {
+                purgeListing(id);
+                purged++;
+            } catch (RuntimeException e) {
+                log.warn("Stale draft {} could not be deleted", id, e);
+            }
+        }
+        if (purged > 0) {
+            log.info("Deleted {} draft(s) untouched since before {}", purged, cutoff);
+        }
     }
 
     private static final java.time.Duration LISTING_LIFETIME = java.time.Duration.ofDays(30);

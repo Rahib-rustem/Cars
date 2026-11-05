@@ -2584,6 +2584,180 @@ abstract class AppLocalizations {
   /// **'Statistika yüklənmədi: {reason}'**
   String dashboardStatsLoadFailed(String reason);
 
+  /// No description provided for @managedListingStatusDraft.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaralama'**
+  String get managedListingStatusDraft;
+
+  /// No description provided for @managedListingDraftHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaralama — hələ heç kim görmür.'**
+  String get managedListingDraftHint;
+
+  /// No description provided for @managedListingPublishDraft.
+  ///
+  /// In az, this message translates to:
+  /// **'Foto əlavə et və yayımla'**
+  String get managedListingPublishDraft;
+
+  /// No description provided for @managedListingsImportHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Toplu yükləmə (Excel/CSV) kompüterdən: avtoline.az → Panel → Toplu yüklə'**
+  String get managedListingsImportHint;
+
+  /// No description provided for @listingEditDraftBanner.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu elan qaralamadır: foto əlavə edib \"Yayımla\" basanda yoxlamaya gedəcək.'**
+  String get listingEditDraftBanner;
+
+  /// No description provided for @listingEditPublishDraft.
+  ///
+  /// In az, this message translates to:
+  /// **'Yayımla'**
+  String get listingEditPublishDraft;
+
+  /// No description provided for @bulkSelected.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} seçildi'**
+  String bulkSelected(int count);
+
+  /// No description provided for @bulkSelect.
+  ///
+  /// In az, this message translates to:
+  /// **'Seç'**
+  String get bulkSelect;
+
+  /// No description provided for @bulkMarkSold.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıldı'**
+  String get bulkMarkSold;
+
+  /// No description provided for @bulkBump.
+  ///
+  /// In az, this message translates to:
+  /// **'İrəli çək'**
+  String get bulkBump;
+
+  /// No description provided for @bulkChangePrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiyməti dəyiş'**
+  String get bulkChangePrice;
+
+  /// No description provided for @bulkDelete.
+  ///
+  /// In az, this message translates to:
+  /// **'Sil'**
+  String get bulkDelete;
+
+  /// No description provided for @bulkDeleteConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} elan silinsin? Bu geri qaytarılmır.'**
+  String bulkDeleteConfirm(int count);
+
+  /// No description provided for @bulkCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get bulkCancel;
+
+  /// No description provided for @bulkPriceTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmiş elanların qiyməti'**
+  String get bulkPriceTitle;
+
+  /// No description provided for @bulkPricePercent.
+  ///
+  /// In az, this message translates to:
+  /// **'Faizlə (%)'**
+  String get bulkPricePercent;
+
+  /// No description provided for @bulkPriceAmount.
+  ///
+  /// In az, this message translates to:
+  /// **'Məbləğlə'**
+  String get bulkPriceAmount;
+
+  /// No description provided for @bulkPriceValue.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyişiklik'**
+  String get bulkPriceValue;
+
+  /// No description provided for @bulkPriceHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Mənfi rəqəm ucuzlaşdırır: -5 (%) və ya -500'**
+  String get bulkPriceHint;
+
+  /// No description provided for @bulkPriceReview.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiyməti dəyişən aktiv elanlar yenidən yoxlamaya gedəcək (qaralamalar getmir).'**
+  String get bulkPriceReview;
+
+  /// No description provided for @bulkPriceBelowZero.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni qiymət sıfırdan böyük olmalıdır.'**
+  String get bulkPriceBelowZero;
+
+  /// No description provided for @bulkApply.
+  ///
+  /// In az, this message translates to:
+  /// **'Tətbiq et'**
+  String get bulkApply;
+
+  /// No description provided for @bulkDone.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} elan yeniləndi'**
+  String bulkDone(int count);
+
+  /// No description provided for @bulkFailedTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu elanlarda alınmadı'**
+  String get bulkFailedTitle;
+
+  /// No description provided for @bulkFailedItem.
+  ///
+  /// In az, this message translates to:
+  /// **'{title}: {reason}'**
+  String bulkFailedItem(String title, String reason);
+
+  /// No description provided for @bulkReasonNotApplicable.
+  ///
+  /// In az, this message translates to:
+  /// **'əməliyyat elanın indiki statusuna uyğun deyil'**
+  String get bulkReasonNotApplicable;
+
+  /// No description provided for @bulkReasonPriceInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'yeni qiymət sıfırdan böyük olmalıdır'**
+  String get bulkReasonPriceInvalid;
+
+  /// No description provided for @bulkReasonBumpCooldown.
+  ///
+  /// In az, this message translates to:
+  /// **'24 saat keçməyib, irəli çəkmək hələ olmur'**
+  String get bulkReasonBumpCooldown;
+
+  /// No description provided for @bulkReasonNotOwned.
+  ///
+  /// In az, this message translates to:
+  /// **'elan sizin deyil'**
+  String get bulkReasonNotOwned;
+
   /// No description provided for @listingStatsTitle.
   ///
   /// In az, this message translates to:

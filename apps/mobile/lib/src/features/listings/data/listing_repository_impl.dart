@@ -231,6 +231,7 @@ final class ListingRepositoryImpl implements ListingRepository {
       make: source.make?.trim() ?? '',
       model: source.model?.trim() ?? '',
       status: switch (status) {
+        CarResponseStatusEnum.DRAFT => ManagedListingStatus.draft,
         CarResponseStatusEnum.PENDING_REVIEW =>
           ManagedListingStatus.pendingReview,
         CarResponseStatusEnum.ACTIVE => ManagedListingStatus.active,

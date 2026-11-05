@@ -16,6 +16,10 @@ class ManagedListingCard extends StatelessWidget {
     this.onDelete,
     this.onBump,
     this.onStats,
+    this.onPublish,
+    this.onToggleSelected,
+    this.selectionMode = false,
+    this.selected = false,
     this.busy = false,
     super.key,
   });
@@ -29,12 +33,30 @@ class ManagedListingCard extends StatelessWidget {
   /// Opens the listing's statistics — dealer listings only (they carry
   /// [ManagedListing.stats30d]).
   final VoidCallback? onStats;
+
+  /// A draft's "add photos and publish" (opens the edit form in publish mode).
+  final VoidCallback? onPublish;
+
+  /// Long-press (and, in [selectionMode], tap) toggles bulk selection;
+  /// `null` = this listing cannot be bulk-selected.
+  final VoidCallback? onToggleSelected;
+  final bool selectionMode;
+  final bool selected;
   final bool busy;
 
   @override
   Widget build(BuildContext context) => Card(
     clipBehavior: Clip.antiAlias,
-    child: Padding(
+    shape: selected
+        ? RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+            side: const BorderSide(color: AppColors.brand, width: 2),
+          )
+        : null,
+    child: InkWell(
+      onLongPress: onToggleSelected,
+      onTap: selectionMode ? onToggleSelected : null,
+      child: Padding(
       padding: const EdgeInsets.all(AppSpacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,6 +64,12 @@ class ManagedListingCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (selectionMode && onToggleSelected != null)
+                Checkbox(
+                  key: Key('managedListingSelect-${listing.id}'),
+                  value: selected,
+                  onChanged: (_) => onToggleSelected!(),
+                ),
               ClipRRect(
                 borderRadius: BorderRadius.circular(AppRadii.sm),
                 child: SizedBox.square(
@@ -79,6 +107,23 @@ class ManagedListingCard extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: ManagedListingStatusChip(status: listing.status),
           ),
+          if (listing.status == ManagedListingStatus.draft) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              context.l10n.managedListingDraftHint,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            if (onPublish != null && !selectionMode)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FilledButton.icon(
+                  key: const Key('managedListingPublishDraft'),
+                  onPressed: busy ? null : onPublish,
+                  icon: const Icon(Icons.add_a_photo_outlined, size: 18),
+                  label: Text(context.l10n.managedListingPublishDraft),
+                ),
+              ),
+          ],
           if (listing.stats30d case final stats?) ...[
             const SizedBox(height: AppSpacing.xs),
             _Stats30d(stats: stats, onStats: onStats),
@@ -93,10 +138,11 @@ class ManagedListingCard extends StatelessWidget {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ],
-          if (onEdit != null ||
-              onMarkSold != null ||
-              onDelete != null ||
-              onBump != null) ...[
+          if (!selectionMode &&
+              (onEdit != null ||
+                  onMarkSold != null ||
+                  onDelete != null ||
+                  onBump != null)) ...[
             const SizedBox(height: AppSpacing.xs),
             Wrap(
               alignment: WrapAlignment.end,
@@ -138,6 +184,7 @@ class ManagedListingCard extends StatelessWidget {
           ],
         ],
       ),
+    ),
     ),
   );
 

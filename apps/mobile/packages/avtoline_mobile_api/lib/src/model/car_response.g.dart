@@ -1245,6 +1245,7 @@ const _$CarResponsePriceCurrencyEnumEnumMap = {
 };
 
 const _$CarResponseStatusEnumEnumMap = {
+  CarResponseStatusEnum.DRAFT: 'DRAFT',
   CarResponseStatusEnum.PENDING_REVIEW: 'PENDING_REVIEW',
   CarResponseStatusEnum.ACTIVE: 'ACTIVE',
   CarResponseStatusEnum.SOLD: 'SOLD',

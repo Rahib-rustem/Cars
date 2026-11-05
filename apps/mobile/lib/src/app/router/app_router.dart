@@ -368,11 +368,14 @@ class ListingStatsRoute extends GoRouteData with $ListingStatsRoute {
 
 @TypedGoRoute<EditListingRoute>(path: '/listings/:listingId/edit')
 class EditListingRoute extends GoRouteData with $EditListingRoute {
-  const EditListingRoute({required this.listingId});
+  const EditListingRoute({required this.listingId, this.publish = false});
 
   final int listingId;
 
+  /// Opened from a bulk-import draft: the form says so and submits as "Publish".
+  final bool publish;
+
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      ListingFormScreen(listingId: listingId);
+      ListingFormScreen(listingId: listingId, publishDraft: publish);
 }

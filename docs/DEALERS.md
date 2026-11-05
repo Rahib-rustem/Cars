@@ -327,6 +327,9 @@ against this path; use `/admin/salon-reviews`.
 | GET | `/stats?period=7d\|30d` | KPI + activity: `current` vs `previous` window (2026-11-05; before: only 4 totals) |
 | GET | `/listings` | Own listings, each with `stats30d` (2026-11-05) |
 | GET | `/listings/{id}/stats?days=1..90` (or `from`/`to`) | One listing's activity per Baku day (2026-11-05) |
+| POST | `/listings/bulk` | Sold / bump / change price / delete on ≤ 100 own listings (2026-11-05) |
+| GET | `/import/template?format=xlsx\|csv` | Bulk-import template (2026-11-05) |
+| POST | `/import/preview` (multipart), `/import/commit` | Check a file row by row, then create DRAFT listings — [`flows/dealer-import`](./flows/dealer-import/FLOW.md) |
 | GET | `/inquiries` | Own inquiries |
 | GET/PUT | `/profile` | Dealer profile |
 | ~~POST~~ | ~~`/change-password`~~ | **Removed 2026-11-05** — sign-in is OTP only |
@@ -386,6 +389,8 @@ rather than half-converting it.
 - `/dashboard` → `DashboardView.tsx` + `ActivityStats.tsx` (7/30-day activity cards, 2026-11-05)
 - `/dashboard/listings` → `MyListingsView.tsx` (each row: last-30-days views / phone reveals / inquiries + "Statistika")
 - `/dashboard/listings/[id]/stats` → `ListingStatsView.tsx` + `DailyStatsChart.tsx` (2026-11-05)
+- `/dashboard/import` → `ImportListingsView.tsx` (bulk import, 2026-11-05); `MyListingsView.tsx` also has the
+  "Qaralama" tab, row selection and the bulk bar (`BulkPriceModal.tsx`)
 - `/dashboard/account` → dealer's own account settings (name + optional email **only** — no
   salon fields, see §3; the password section was removed 2026-11-05, sign-in is OTP only)
 - `/dealers`, `/dealers/[slug]` → `DealersListView.tsx`, `DealerDetailView.tsx` — the public salon

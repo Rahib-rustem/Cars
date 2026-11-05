@@ -6,7 +6,10 @@ import type {
   DealerSalon, SalonProfileData,
   BusinessApplication,
 } from '@cars/types';
-import type { DealerStats, DealerStatsPeriod, ListingDailyStats } from '@cars/types';
+import type {
+  DealerStats, DealerStatsPeriod, ListingDailyStats,
+  ImportPreview, ImportCommitResult, BulkListingRequest, BulkListingResult,
+} from '@cars/types';
 
 let salonRequest: Promise<DealerSalon> | null = null;
 /**
@@ -44,6 +47,30 @@ export const dashboardApi = {
   // ── My listings ──────────────────────────────────────────────
   getMyListings(params: Record<string, string | number> = {}): Promise<Page<Car>> {
     return apiClient.get<Page<Car>>('/dashboard/listings', { params }).then((r) => r.data);
+  },
+
+  // ── Bulk import / bulk actions ───────────────────────────────
+  /** The import template as a file (through the client, so an expired session refreshes first). */
+  downloadImportTemplate(format: 'xlsx' | 'csv'): Promise<Blob> {
+    return apiClient
+      .get<Blob>('/dashboard/import/template', { params: { format }, responseType: 'blob' })
+      .then((r) => r.data);
+  },
+
+  previewImport(file: File): Promise<ImportPreview> {
+    const form = new FormData();
+    form.append('file', file);
+    return apiClient
+      .post<ImportPreview>('/dashboard/import/preview', form, { headers: { 'Content-Type': 'multipart/form-data' } })
+      .then((r) => r.data);
+  },
+
+  commitImport(previewToken: string): Promise<ImportCommitResult> {
+    return apiClient.post<ImportCommitResult>('/dashboard/import/commit', { previewToken }).then((r) => r.data);
+  },
+
+  bulkListings(request: BulkListingRequest): Promise<BulkListingResult> {
+    return apiClient.post<BulkListingResult>('/dashboard/listings/bulk', request).then((r) => r.data);
   },
 
   createListing(data: CreateCarRequest): Promise<Car> {

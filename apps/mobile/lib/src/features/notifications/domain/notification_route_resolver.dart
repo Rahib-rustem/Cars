@@ -43,6 +43,7 @@ final class NotificationRouteResolver {
     'CAR_REJECTED',
     'CAR_SOLD',
     'LISTING_SUBMITTED',
+    'LISTING_DRAFT_EXPIRING',
   }.contains(value?.toUpperCase());
 
   bool _isBusiness(String? value) => const {

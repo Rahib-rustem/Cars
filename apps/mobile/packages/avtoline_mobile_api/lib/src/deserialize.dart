@@ -1,6 +1,10 @@
 import 'package:avtoline_mobile_api/src/model/account_profile_update_request.dart';
 import 'package:avtoline_mobile_api/src/model/account_summary_response.dart';
 import 'package:avtoline_mobile_api/src/model/auth_response.dart';
+import 'package:avtoline_mobile_api/src/model/bulk_listing_item.dart';
+import 'package:avtoline_mobile_api/src/model/bulk_listing_request.dart';
+import 'package:avtoline_mobile_api/src/model/bulk_listing_response.dart';
+import 'package:avtoline_mobile_api/src/model/bulk_price_change.dart';
 import 'package:avtoline_mobile_api/src/model/business_application_request.dart';
 import 'package:avtoline_mobile_api/src/model/business_application_response.dart';
 import 'package:avtoline_mobile_api/src/model/car_response.dart';
@@ -109,6 +113,18 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AuthResponse':
       return AuthResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'BulkListingItem':
+      return BulkListingItem.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'BulkListingRequest':
+      return BulkListingRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'BulkListingResponse':
+      return BulkListingResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'BulkPriceChange':
+      return BulkPriceChange.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'BusinessApplicationRequest':
       return BusinessApplicationRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;

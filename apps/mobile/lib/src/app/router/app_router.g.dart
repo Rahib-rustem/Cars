@@ -708,6 +708,13 @@ RouteBase get $editListingRoute => GoRouteData.$route(
 mixin $EditListingRoute on GoRouteData {
   static EditListingRoute _fromState(GoRouterState state) => EditListingRoute(
     listingId: int.parse(state.pathParameters['listingId']!),
+    publish:
+        _$convertMapValue(
+          'publish',
+          state.uri.queryParameters,
+          _$boolConverter,
+        ) ??
+        false,
   );
 
   EditListingRoute get _self => this as EditListingRoute;
@@ -715,6 +722,9 @@ mixin $EditListingRoute on GoRouteData {
   @override
   String get location => GoRouteData.$location(
     '/listings/${Uri.encodeComponent(_self.listingId.toString())}/edit',
+    queryParams: {
+      if (_self.publish != false) 'publish': _self.publish.toString(),
+    },
   );
 
   @override
@@ -729,4 +739,24 @@ mixin $EditListingRoute on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+T? _$convertMapValue<T>(
+  String key,
+  Map<String, String> map,
+  T? Function(String) converter,
+) {
+  final value = map[key];
+  return value == null ? null : converter(value);
+}
+
+bool _$boolConverter(String value) {
+  switch (value) {
+    case 'true':
+      return true;
+    case 'false':
+      return false;
+    default:
+      throw UnsupportedError('Cannot convert "$value" into a bool.');
+  }
 }

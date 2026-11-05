@@ -467,4 +467,10 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             LIMIT :limit
             """, nativeQuery = true)
     List<Object[]> searchModelsFuzzy(@Param("q") String query, @Param("limit") int limit);
+
+    java.util.List<Car> findByStatusAndUpdatedAtBetween(CarStatus status, java.time.LocalDateTime from, java.time.LocalDateTime to);
+
+    @Query("SELECT c.id FROM Car c WHERE c.status = :status AND c.updatedAt < :cutoff")
+    java.util.List<Long> findIdsByStatusAndUpdatedAtBefore(@Param("status") CarStatus status,
+                                                           @Param("cutoff") java.time.LocalDateTime cutoff);
 }

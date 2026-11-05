@@ -78,7 +78,9 @@ enum PreferenceCategoryEnum {
   @JsonValue(r'CUSTOMS_RATE_CHANGE')
   CUSTOMS_RATE_CHANGE(r'CUSTOMS_RATE_CHANGE'),
   @JsonValue(r'WEEKLY_REPORT')
-  WEEKLY_REPORT(r'WEEKLY_REPORT');
+  WEEKLY_REPORT(r'WEEKLY_REPORT'),
+  @JsonValue(r'LISTING_DRAFT_EXPIRING')
+  LISTING_DRAFT_EXPIRING(r'LISTING_DRAFT_EXPIRING');
 
   const PreferenceCategoryEnum(this.value);
 

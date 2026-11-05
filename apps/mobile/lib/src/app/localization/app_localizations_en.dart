@@ -1341,6 +1341,106 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get managedListingStatusDraft => 'Draft';
+
+  @override
+  String get managedListingDraftHint => 'Draft — nobody sees it yet.';
+
+  @override
+  String get managedListingPublishDraft => 'Add photos and publish';
+
+  @override
+  String get managedListingsImportHint =>
+      'Bulk upload (Excel/CSV) on a computer: avtoline.az → Dashboard → Bulk upload';
+
+  @override
+  String get listingEditDraftBanner =>
+      'This listing is a draft: add photos and press \"Publish\" to send it to review.';
+
+  @override
+  String get listingEditPublishDraft => 'Publish';
+
+  @override
+  String bulkSelected(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get bulkSelect => 'Select';
+
+  @override
+  String get bulkMarkSold => 'Sold';
+
+  @override
+  String get bulkBump => 'Bump';
+
+  @override
+  String get bulkChangePrice => 'Change price';
+
+  @override
+  String get bulkDelete => 'Delete';
+
+  @override
+  String bulkDeleteConfirm(int count) {
+    return 'Delete $count listings? This cannot be undone.';
+  }
+
+  @override
+  String get bulkCancel => 'Cancel';
+
+  @override
+  String get bulkPriceTitle => 'Price of the selected listings';
+
+  @override
+  String get bulkPricePercent => 'By percent (%)';
+
+  @override
+  String get bulkPriceAmount => 'By amount';
+
+  @override
+  String get bulkPriceValue => 'Change';
+
+  @override
+  String get bulkPriceHint => 'A negative number lowers it: -5 (%) or -500';
+
+  @override
+  String get bulkPriceReview =>
+      'Live listings whose price changes go back to review (drafts do not).';
+
+  @override
+  String get bulkPriceBelowZero => 'The new price must be above zero.';
+
+  @override
+  String get bulkApply => 'Apply';
+
+  @override
+  String bulkDone(int count) {
+    return '$count listings updated';
+  }
+
+  @override
+  String get bulkFailedTitle => 'These listings failed';
+
+  @override
+  String bulkFailedItem(String title, String reason) {
+    return '$title: $reason';
+  }
+
+  @override
+  String get bulkReasonNotApplicable =>
+      'the action does not fit the listing\'s current status';
+
+  @override
+  String get bulkReasonPriceInvalid => 'the new price must be above zero';
+
+  @override
+  String get bulkReasonBumpCooldown =>
+      '24 hours have not passed — it cannot be bumped yet';
+
+  @override
+  String get bulkReasonNotOwned => 'the listing is not yours';
+
+  @override
   String get listingStatsTitle => 'Listing statistics';
 
   @override

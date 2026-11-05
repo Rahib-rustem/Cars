@@ -1,6 +1,8 @@
 import 'package:avtoline_mobile/src/features/dashboard/domain/listing_stats.dart';
 
 enum ManagedListingStatus {
+  /// A dealer's bulk-import draft — owner-only until published with photos.
+  draft,
   pendingReview,
   active,
   sold,

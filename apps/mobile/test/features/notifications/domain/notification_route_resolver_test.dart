@@ -79,4 +79,11 @@ void main() {
     expect(result, isA<DashboardNotificationDestination>());
     expect(result!.requiresAuthentication, isTrue);
   });
+
+  test('drafts about to be deleted open my listings', () {
+    expect(
+      const NotificationRouteResolver().resolve({'category': 'LISTING_DRAFT_EXPIRING'}),
+      isA<ManagedListingsNotificationDestination>(),
+    );
+  });
 }

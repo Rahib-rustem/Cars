@@ -24,7 +24,7 @@
 | Telefon açılması (`ContactPhoneRevealService.reveal`) bazada **saxlanmır**, yalnız sürət limiti (`ContactRevealRateLimiter`) üçün sayılır | Analitika üçün yeni sayğac lazımdır (Task 1.1) |
 | `Car.viewCount` yalnız ümumi saydır, gün üzrə bölgü yoxdur | Gündəlik cədvəl lazımdır (Task 1.1) |
 | `DealerStatsResponse` yalnız 4 cəm rəqəmdir | Genişlənir (Task 1.2) |
-| `docs/LIMITS.md`-dəki diler limitləri (Tier 1: 5 aktiv elan, Tier 2: 50) **kodda tətbiq olunmur** — `DealerTier` yalnız enum-dur, heç bir yoxlama yoxdur | İdxal üçün yalnız fayl başına sətir limiti qoyulur (Task 2.1). `LIMITS.md`-nin köhnəldiyi Task 0.2-də düzəldilir |
+| `docs/LIMITS.md`-dəki diler limitləri (Tier 1: 5 aktiv elan, Tier 2: 50) **kodda tətbiq olunmur** — `DealerTier` yalnız enum-dur, heç bir yoxlama yoxdur | İdxal üçün fayl başına sətir limiti qoyulur (Task 2.1). `LIMITS.md`-nin köhnəldiyi Task 0.2-də düzəldilir. **İcrada əlavə (2026-11-05):** `ListingAbuseGuard` hər satıcıya (dilerə də) saatda 5 / gündə 10 / gözləmədə 5 yeni elan qoyur — sahibin qərarı ilə aktiv salona 50 / 200 / 50 verildi, qaralamanın yayımı bu kvotaya sayılır |
 | `CarStatus`-da qaralama (`DRAFT`) yoxdur: `PENDING_REVIEW, ACTIVE, SOLD, REJECTED, ARCHIVED, EXPIRED` | İdxal üçün yeni `DRAFT` statusu (Task 2.2) |
 | Elan redaktəsi kontenti dəyişəndə elan `PENDING_REVIEW`-a qayıdır və yenidən moderasiyaya gedir (`CarService` ~482) | Toplu qiymət dəyişikliyi eyni qaydaya tabedir (Task 2.4) |
 | Bildiriş ayarları (kateqoriya üzrə söndürmə) **yoxdur** | Həftəlik hesabat üçün ilk bildiriş ayarı yaradılır (Task 1.4) |
@@ -252,7 +252,7 @@ Sevimlilər və sorğular üçün sayğac **yazılmır** — hesabat `favorites.
 **Endpoint-lər:**
 - `POST /api/dashboard/import/commit { previewToken }` → yalnız `ok` sətirləri `DRAFT` kimi yaradır; cavab: yaradılan elan id-ləri. Bir sətir DB-də uğursuz olsa, digərləri yaranır, uğursuz olan səbəbi ilə qaytarılır (hamısı-ya-heç-biri yox — 200 sətirdə biri üçün hamısını itirmək pis UX-dir).
 - Eyni token iki dəfə təsdiqlənə bilməz (idempotent: ikinci çağırış eyni nəticəni qaytarır, dublikat yaratmır).
-- `POST /api/cars/{id}/publish` — `DRAFT` → mövcud yaratma yoxlamaları (minimum foto sayı və bütün media qaydaları **dəyişmədən**) → `PENDING_REVIEW` → adi moderasiya axını.
+- ~~`POST /api/cars/{id}/publish`~~ → **icrada dəyişdi (2026-11-05):** ayrıca endpoint yoxdur; qaralama adi redaktə formu ilə (`PUT /api/cars/{id}`, mobil `PUT /api/mobile/v1/listings/{id}`) saxlananda yayımlanır — beləliklə foto və media qaydaları formun öz validasiyasıdır, iki ayrı yol yaranmır. `DRAFT` → `PENDING_REVIEW` keçidində `ListingAbuseGuard.assertCanPublishDraft` kvotanı yoxlayır.
 
 **Testlər:** qaralama heç bir ictimai endpoint-də (siyahı, slug, sitemap, diler səhifəsi, mobil kataloq) görünmür; foto olmadan publish → mövcud media xətası; publish → moderasiya çağırılır; token təkrarı → dublikat yoxdur; 60 gün silmə + 7 gün əvvəl bildiriş; başqa dilerin qaralaması → 404.
 
@@ -279,10 +279,11 @@ Xətalı sətirləri düzəltmək üçün "Xətaları CSV kimi yüklə" (yalnız
 
 **Endpoint:** `POST /api/dashboard/listings/bulk`
 ```json
-{ "action": "ARCHIVE | REACTIVATE | MARK_SOLD | BUMP | CHANGE_PRICE | DELETE_DRAFT",
+{ "action": "MARK_SOLD | BUMP | CHANGE_PRICE | DELETE",
   "ids": [1,2,3],
   "price": { "mode": "PERCENT | AMOUNT", "value": -5 } }
 ```
+- **İcrada dəyişdi (2026-11-05):** `ARCHIVE` / `REACTIVATE` / `DELETE_DRAFT` yerinə `MARK_SOLD`, `BUMP`, `CHANGE_PRICE`, `DELETE` — sahibin arxivləmə əməliyyatı kodda heç vaxt olmayıb (yalnız admin), müddəti bitmiş elanı "irəli çək" (`BUMP`) qaytarır, `DELETE` hər statusa (qaralama daxil) işləyir.
 - Maks 100 id bir sorğuda.
 - Hər elan üçün **mövcud tək əməliyyat metodu** çağırılır (`bumpListing`, satıldı, arxiv və s.) — yeni qayda yazılmır, eyni yoxlamalar (sahiblik, status keçidi, 24 saatlıq irəli çəkmə qaydası).
 - `CHANGE_PRICE`: yeni qiymət yuvarlaqlaşdırılır (AZN/USD/EUR üçün tam ədəd), ≤ 0 olarsa həmin elan üçün xəta. Qiymət dəyişikliyi elanı mövcud redaktə qaydası ilə `PENDING_REVIEW`-a qaytarır — UI bunu təsdiqdən **əvvəl** açıq deyir.

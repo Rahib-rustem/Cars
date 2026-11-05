@@ -1336,6 +1336,106 @@ class AppLocalizationsAz extends AppLocalizations {
   }
 
   @override
+  String get managedListingStatusDraft => 'Qaralama';
+
+  @override
+  String get managedListingDraftHint => 'Qaralama — hələ heç kim görmür.';
+
+  @override
+  String get managedListingPublishDraft => 'Foto əlavə et və yayımla';
+
+  @override
+  String get managedListingsImportHint =>
+      'Toplu yükləmə (Excel/CSV) kompüterdən: avtoline.az → Panel → Toplu yüklə';
+
+  @override
+  String get listingEditDraftBanner =>
+      'Bu elan qaralamadır: foto əlavə edib \"Yayımla\" basanda yoxlamaya gedəcək.';
+
+  @override
+  String get listingEditPublishDraft => 'Yayımla';
+
+  @override
+  String bulkSelected(int count) {
+    return '$count seçildi';
+  }
+
+  @override
+  String get bulkSelect => 'Seç';
+
+  @override
+  String get bulkMarkSold => 'Satıldı';
+
+  @override
+  String get bulkBump => 'İrəli çək';
+
+  @override
+  String get bulkChangePrice => 'Qiyməti dəyiş';
+
+  @override
+  String get bulkDelete => 'Sil';
+
+  @override
+  String bulkDeleteConfirm(int count) {
+    return '$count elan silinsin? Bu geri qaytarılmır.';
+  }
+
+  @override
+  String get bulkCancel => 'Ləğv et';
+
+  @override
+  String get bulkPriceTitle => 'Seçilmiş elanların qiyməti';
+
+  @override
+  String get bulkPricePercent => 'Faizlə (%)';
+
+  @override
+  String get bulkPriceAmount => 'Məbləğlə';
+
+  @override
+  String get bulkPriceValue => 'Dəyişiklik';
+
+  @override
+  String get bulkPriceHint => 'Mənfi rəqəm ucuzlaşdırır: -5 (%) və ya -500';
+
+  @override
+  String get bulkPriceReview =>
+      'Qiyməti dəyişən aktiv elanlar yenidən yoxlamaya gedəcək (qaralamalar getmir).';
+
+  @override
+  String get bulkPriceBelowZero => 'Yeni qiymət sıfırdan böyük olmalıdır.';
+
+  @override
+  String get bulkApply => 'Tətbiq et';
+
+  @override
+  String bulkDone(int count) {
+    return '$count elan yeniləndi';
+  }
+
+  @override
+  String get bulkFailedTitle => 'Bu elanlarda alınmadı';
+
+  @override
+  String bulkFailedItem(String title, String reason) {
+    return '$title: $reason';
+  }
+
+  @override
+  String get bulkReasonNotApplicable =>
+      'əməliyyat elanın indiki statusuna uyğun deyil';
+
+  @override
+  String get bulkReasonPriceInvalid => 'yeni qiymət sıfırdan böyük olmalıdır';
+
+  @override
+  String get bulkReasonBumpCooldown =>
+      '24 saat keçməyib, irəli çəkmək hələ olmur';
+
+  @override
+  String get bulkReasonNotOwned => 'elan sizin deyil';
+
+  @override
   String get listingStatsTitle => 'Elan statistikası';
 
   @override

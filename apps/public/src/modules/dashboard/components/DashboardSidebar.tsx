@@ -11,7 +11,7 @@ import { useSalonCompanyName } from '../hooks/useSalonCompanyName';
 import { dashboardApi } from '../services/dashboardApi';
 import type { DealerBusinessType } from '@cars/types';
 import {
-  BadgeCheckIcon, BarChartIcon, CarIcon, ChatBubbleIcon, UserIcon, PlusIcon,
+  BadgeCheckIcon, BarChartIcon, CarIcon, ChatBubbleIcon, UserIcon, PlusIcon, UploadIcon,
 } from '@cars/ui/icons';
 import type { ComponentType, SVGProps } from 'react';
 
@@ -29,6 +29,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard', labelKey: 'dash.overview', Icon: BarChartIcon, exact: true },
   { href: '/dashboard/listings', labelKey: 'dash.listings', Icon: CarIcon },
+  { href: '/dashboard/import', labelKey: 'dash.import.nav', Icon: UploadIcon },
   { href: '/dashboard/inquiries', labelKey: 'dash.inquiries', Icon: ChatBubbleIcon },
   { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon },
   { href: '/dashboard/account', labelKey: 'dash.account', Icon: UserIcon },

@@ -51,6 +51,7 @@ public class MobileListingController {
     private final PriceOutlierService priceOutlierService;
     private final com.cars.customs.CustomsDutyService customsDutyService;
     private final com.cars.dashboard.DashboardService dashboardService;
+    private final com.cars.dashboard.BulkListingService bulkListingService;
 
     @GetMapping("/policy")
     public ResponseEntity<MobileListingPolicyResponse> policy(
@@ -103,6 +104,20 @@ public class MobileListingController {
                 // Same page as the web dashboard, each listing with its last-30-days activity.
                 : dashboardService.getMyListings(authenticated.getId(), status, pageable);
         return ResponseEntity.ok(MobileListingPageResponse.from(result));
+    }
+
+    /** Dealer bulk actions — same service and rules as web's POST /api/dashboard/listings/bulk. */
+    @PostMapping("/bulk")
+    public ResponseEntity<com.cars.dashboard.BulkListingResponse> bulk(
+            @AuthenticationPrincipal User user,
+            @jakarta.validation.Valid @org.springframework.web.bind.annotation.RequestBody
+            com.cars.dashboard.BulkListingRequest request
+    ) {
+        User authenticated = requireUser(user);
+        if (authenticated.getDealer() == null) {
+            throw com.cars.common.ApiErrors.forbidden(com.cars.common.ErrorCode.AUTH_FORBIDDEN);
+        }
+        return ResponseEntity.ok(bulkListingService.apply(authenticated.getId(), request));
     }
 
     @GetMapping("/{id}")

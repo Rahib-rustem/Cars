@@ -48,7 +48,7 @@
           "required" : true,
           "schema" : {
             "type" : "string",
-            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT" ]
+            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT", "LISTING_DRAFT_EXPIRING" ]
           }
         } ],
         "requestBody" : {
@@ -465,7 +465,7 @@
           "required" : false,
           "schema" : {
             "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
+            "enum" : [ "DRAFT", "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
           }
         }, {
           "name" : "page",
@@ -625,6 +625,37 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/CustomsDutyEstimate"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/listings/bulk" : {
+      "post" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "bulk",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BulkListingRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BulkListingResponse"
                 }
               }
             }
@@ -2491,7 +2522,7 @@
         "properties" : {
           "category" : {
             "type" : "string",
-            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT" ]
+            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT", "LISTING_DRAFT_EXPIRING" ]
           },
           "enabled" : {
             "type" : "boolean"
@@ -2964,7 +2995,7 @@
           },
           "status" : {
             "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
+            "enum" : [ "DRAFT", "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
           },
           "transmission" : {
             "type" : "string",
@@ -3634,6 +3665,83 @@
           },
           "usdCourse" : {
             "type" : "number"
+          }
+        }
+      },
+      "BulkListingRequest" : {
+        "required" : [ "action", "ids" ],
+        "type" : "object",
+        "properties" : {
+          "action" : {
+            "type" : "string",
+            "enum" : [ "MARK_SOLD", "BUMP", "CHANGE_PRICE", "DELETE" ]
+          },
+          "ids" : {
+            "minItems" : 1,
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          },
+          "price" : {
+            "$ref" : "#/components/schemas/BulkPriceChange"
+          }
+        }
+      },
+      "BulkPriceChange" : {
+        "required" : [ "mode", "value" ],
+        "type" : "object",
+        "properties" : {
+          "mode" : {
+            "type" : "string",
+            "enum" : [ "PERCENT", "AMOUNT" ]
+          },
+          "value" : {
+            "type" : "number"
+          }
+        }
+      },
+      "BulkListingItem" : {
+        "type" : "object",
+        "properties" : {
+          "errorCode" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "newPrice" : {
+            "type" : "number"
+          },
+          "ok" : {
+            "type" : "boolean"
+          },
+          "params" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "object"
+            }
+          }
+        }
+      },
+      "BulkListingResponse" : {
+        "type" : "object",
+        "properties" : {
+          "failedCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "okCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "results" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/BulkListingItem"
+            }
           }
         }
       },
@@ -4707,7 +4815,7 @@
           },
           "status" : {
             "type" : "string",
-            "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
+            "enum" : [ "DRAFT", "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
           },
           "year" : {
             "type" : "integer",

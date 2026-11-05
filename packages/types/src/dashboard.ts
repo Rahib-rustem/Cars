@@ -3,6 +3,7 @@
 /** Filter tabs on My Listings page */
 export enum MyListingsFilter {
   ALL            = '',
+  DRAFT          = 'DRAFT',
   ACTIVE         = 'ACTIVE',
   PENDING_REVIEW = 'PENDING_REVIEW',
   REJECTED       = 'REJECTED',
@@ -62,4 +63,42 @@ export interface ListingDailyStats {
   to:     string;
   days:   ListingDayStats[];
   totals: ListingStatsTotals;
+}
+
+/** One cell of one bulk-import row that cannot become a listing. `code` → `dash.import.err.*`. */
+export interface ImportRowError {
+  column?: string;
+  code: string;
+  value?: string;
+  suggestion?: string;
+}
+
+/** POST /dashboard/import/preview — nothing is created yet. */
+export interface ImportPreview {
+  /** Confirm with this within 30 minutes; null when no row is usable. */
+  previewToken: string | null;
+  okCount: number;
+  errorCount: number;
+  rows: { row: number; ok: boolean; summary?: string; errors?: ImportRowError[] }[];
+}
+
+/** POST /dashboard/import/commit — one draft per usable row. */
+export interface ImportCommitResult {
+  createdCount: number;
+  failedCount: number;
+  rows: { row: number; carId?: number; errorCode?: string }[];
+}
+
+export type BulkListingAction = 'MARK_SOLD' | 'BUMP' | 'CHANGE_PRICE' | 'DELETE';
+
+export interface BulkListingRequest {
+  action: BulkListingAction;
+  ids: number[];
+  price?: { mode: 'PERCENT' | 'AMOUNT'; value: number };
+}
+
+export interface BulkListingResult {
+  okCount: number;
+  failedCount: number;
+  results: { id: number; ok: boolean; errorCode?: string; params?: Record<string, unknown>; newPrice?: number }[];
 }

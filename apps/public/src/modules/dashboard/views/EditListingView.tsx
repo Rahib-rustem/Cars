@@ -99,6 +99,8 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
   const [submitError, setSubmitError] = useState('');
   const [loadError, setLoadError] = useState(false);
   const [submitResult, setSubmitResult] = useState<Car | null>(null);
+  /** A bulk-import draft: saving it with photos publishes it (→ review). */
+  const [isDraft, setIsDraft] = useState(false);
 
   // Editing an existing listing always requires being signed in — uploads here are always
   // userId-scoped, so Step3Media never actually needs a draftId.
@@ -114,6 +116,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
     apiClient
       .get<Car>(`/cars/${listingId}`)
       .then(async (r) => {
+        setIsDraft(r.data.status === 'DRAFT');
         const base = carToForm(r.data);
         const hydrated = await hydrateListingCatalog(base);
         setForm(hydrated);
@@ -181,6 +184,8 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
         </h1>
         <p className="mt-1 text-sm text-gray-500">{t('listing.edit.subtitle')}</p>
       </div>
+
+      {isDraft && <Alert variant="info"><span data-testid="draft-banner">{t('listing.edit.draftBanner')}</span></Alert>}
 
       {/* Vehicle identity — read-only summary */}
       <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
@@ -275,7 +280,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
           onClick={() => void handleSubmit()}
           isLoading={submitStatus === AsyncStatus.LOADING}
         >
-          {t('action.save')}
+          {isDraft ? t('listing.edit.publishDraft') : t('action.save')}
         </Button>
       </div>
 

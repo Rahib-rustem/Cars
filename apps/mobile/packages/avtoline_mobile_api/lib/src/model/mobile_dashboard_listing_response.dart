@@ -139,6 +139,8 @@ enum MobileDashboardListingResponsePriceCurrencyEnum {
 }
 
 enum MobileDashboardListingResponseStatusEnum {
+  @JsonValue(r'DRAFT')
+  DRAFT(r'DRAFT'),
   @JsonValue(r'PENDING_REVIEW')
   PENDING_REVIEW(r'PENDING_REVIEW'),
   @JsonValue(r'ACTIVE')

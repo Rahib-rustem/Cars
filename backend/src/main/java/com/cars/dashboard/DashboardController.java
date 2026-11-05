@@ -27,6 +27,7 @@ import java.time.LocalDate;
 public class DashboardController {
 
     private final DashboardService dashboardService;
+    private final BulkListingService bulkListingService;
 
     @GetMapping("/stats")
     public ResponseEntity<DealerStatsResponse> stats(
@@ -34,6 +35,14 @@ public class DashboardController {
             @RequestParam(required = false) String period
     ) {
         return ResponseEntity.ok(dashboardService.getStats(user.getId(), StatsPeriod.parse(period)));
+    }
+
+    @PostMapping("/listings/bulk")
+    public ResponseEntity<BulkListingResponse> bulk(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody BulkListingRequest request
+    ) {
+        return ResponseEntity.ok(bulkListingService.apply(user.getId(), request));
     }
 
     @GetMapping("/listings/{id}/stats")

@@ -133,6 +133,9 @@ boşdursa (indiki hal), kod dev-dəki kimi email-i log-a yazır, sistem sınmır
   (`NotificationPreferenceService.CONFIGURABLE`) — hazırda dilerin `WEEKLY_REPORT`-u. Məcburi
   bildirişlər (elan rədd edildi, yeni sorğu və s.) söndürülmür → 400.
 - E-poçtla hesabat yoxdur (sahibin defoltu; `docs/planning/dealer-growth-tasks.md` açıq sual 1).
+- `LISTING_DRAFT_EXPIRING` (xəbərdarlıq): toplu idxalın qaralaması 53 gün toxunulmayıbsa, sahibinə bir
+  dəfə "N qaralama 7 gün sonra silinəcək" (keçid `/dashboard/listings?status=DRAFT`; mobil → Elanlarım) —
+  [`flows/dealer-import/FLOW.md`](./flows/dealer-import/FLOW.md).
 
 Ətraflı: [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md).
 

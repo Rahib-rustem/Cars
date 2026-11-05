@@ -52,10 +52,21 @@ tam DB-dən silir (əvvəlcə media obyektlərini S3/local-dan təmizləyir).
 
 ## 2. Status state machine
 
-`CarStatus`: `PENDING_REVIEW` · `ACTIVE` · `SOLD` · `REJECTED` · `ARCHIVED`
+`CarStatus`: `DRAFT` · `PENDING_REVIEW` · `ACTIVE` · `SOLD` · `REJECTED` · `ARCHIVED` · `EXPIRED`
+
+**2026-11-05 — `DRAFT` (əvvəl yox idi):** dilerin toplu idxalından yaranan qaralama. Yalnız sahib
+görür (heç bir ictimai sorğu — siyahı, slug, salon səhifəsi, sitemap, mobil kataloq — `DRAFT`
+qaytarmır, çünki hamısı `ACTIVE`/`SOLD` süzür), moderasiyaya getmir, bildiriş göndərmir. Adi
+redaktə formu ilə (fotolarla, `CreateCarRequest`-in öz validasiyası) saxlananda yayımlanır →
+`PENDING_REVIEW`; bu an satıcının yaratma kvotasına sayılır (`ListingAbuseGuard.assertCanPublishDraft`).
+60 gün toxunulmayan qaralama silinir, 7 gün əvvəl `LISTING_DRAFT_EXPIRING` bildirişi gedir
+(`CarService.purgeStaleDrafts`, gündəlik 03:30). Bax [`flows/dealer-import/FLOW.md`](./flows/dealer-import/FLOW.md).
 
 | Keçid | Necə | Kim |
 |---|---|---|
+| (idxal) → `DRAFT` | Toplu idxal təsdiqi (`ListingImportService.commit`) | Diler |
+| `DRAFT` → `PENDING_REVIEW` | Redaktə formu ilə saxlamaq (foto məcburi) | Diler |
+| `DRAFT` → silinib | Sahib silir və ya 60 gün toxunulmayıb | Diler / sistem |
 | (yeni) → `PENDING_REVIEW` | Adi yaratma | İstifadəçi/dealer |
 | (yeni) → `ACTIVE` birbaşa | Admin-created (`POST /admin/cars`) — **moderasiyanı keçir** | Admin |
 | istənilən → `PENDING_REVIEW` | **Hər edit statusu sıfırlayır**, yenidən moderasiyaya göndərir | Sahib/admin |
@@ -207,7 +218,8 @@ olmayan) ayrı, ölü xüsusiyyətdir.
 ## 9. Sui-istifadə qoruması (`ListingAbuseGuard`)
 
 **Yaratmadan əvvəl** (`assertCanCreate`): hesab söndürülübsə (403), saatda ≤5/gündə ≤10 yeni elan
-(429), eyni anda ≤5 gözləyən elan (429), **eyni satıcının** VIN təkrarı və ya
+(429), eyni anda ≤5 gözləyən elan (429) — **aktiv salon üçün 50 / 200 / 50** (2026-11-05, toplu
+idxal; əvvəl dilerlər də 5/10/5 idi; `app.listing.create.salon.*`), **eyni satıcının** VIN təkrarı və ya
 make+model+il+kilometraj təkrarı (409 `LISTING_DUPLICATE` — **yalnız eyni satıcı daxilində**,
 fərqli satıcılar arası VIN yoxlaması YOXDUR).
 

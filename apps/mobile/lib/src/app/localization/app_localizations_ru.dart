@@ -1345,6 +1345,106 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get managedListingStatusDraft => 'Черновик';
+
+  @override
+  String get managedListingDraftHint => 'Черновик — пока его никто не видит.';
+
+  @override
+  String get managedListingPublishDraft => 'Добавить фото и опубликовать';
+
+  @override
+  String get managedListingsImportHint =>
+      'Массовая загрузка (Excel/CSV) — на компьютере: avtoline.az → Панель → Массовая загрузка';
+
+  @override
+  String get listingEditDraftBanner =>
+      'Это черновик: добавьте фото и нажмите «Опубликовать», чтобы отправить на проверку.';
+
+  @override
+  String get listingEditPublishDraft => 'Опубликовать';
+
+  @override
+  String bulkSelected(int count) {
+    return 'Выбрано: $count';
+  }
+
+  @override
+  String get bulkSelect => 'Выбрать';
+
+  @override
+  String get bulkMarkSold => 'Продано';
+
+  @override
+  String get bulkBump => 'Поднять';
+
+  @override
+  String get bulkChangePrice => 'Изменить цену';
+
+  @override
+  String get bulkDelete => 'Удалить';
+
+  @override
+  String bulkDeleteConfirm(int count) {
+    return 'Удалить объявлений: $count? Это нельзя отменить.';
+  }
+
+  @override
+  String get bulkCancel => 'Отмена';
+
+  @override
+  String get bulkPriceTitle => 'Цена выбранных объявлений';
+
+  @override
+  String get bulkPricePercent => 'В процентах (%)';
+
+  @override
+  String get bulkPriceAmount => 'Суммой';
+
+  @override
+  String get bulkPriceValue => 'Изменение';
+
+  @override
+  String get bulkPriceHint => 'Отрицательное число снижает: -5 (%) или -500';
+
+  @override
+  String get bulkPriceReview =>
+      'Опубликованные объявления с новой ценой снова уйдут на проверку (черновики — нет).';
+
+  @override
+  String get bulkPriceBelowZero => 'Новая цена должна быть больше нуля.';
+
+  @override
+  String get bulkApply => 'Применить';
+
+  @override
+  String bulkDone(int count) {
+    return 'Обновлено объявлений: $count';
+  }
+
+  @override
+  String get bulkFailedTitle => 'Не удалось для этих объявлений';
+
+  @override
+  String bulkFailedItem(String title, String reason) {
+    return '$title: $reason';
+  }
+
+  @override
+  String get bulkReasonNotApplicable =>
+      'действие не подходит к текущему статусу объявления';
+
+  @override
+  String get bulkReasonPriceInvalid => 'новая цена должна быть больше нуля';
+
+  @override
+  String get bulkReasonBumpCooldown =>
+      'не прошло 24 часа — поднять пока нельзя';
+
+  @override
+  String get bulkReasonNotOwned => 'объявление не ваше';
+
+  @override
   String get listingStatsTitle => 'Статистика объявления';
 
   @override

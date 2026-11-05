@@ -47,7 +47,8 @@ export enum DealerVerificationFilter {
 
 export type Role = 'BUYER' | 'DEALER' | 'ADMIN';
 
-export type CarStatus = 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED' | 'EXPIRED';
+/** DRAFT: a dealer's bulk-import draft — owner-only, never public (2026-11-05). */
+export type CarStatus = 'DRAFT' | 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED' | 'EXPIRED';
 
 export type FuelType = 'GASOLINE' | 'DIESEL' | 'ELECTRIC' | 'HYBRID' | 'PLUG_IN_HYBRID' | 'LPG' | 'CNG';
 
@@ -89,7 +90,8 @@ export type NotificationCategory =
   | 'BUSINESS_APPROVED'
   | 'BUSINESS_REJECTED'
   | 'CUSTOMS_RATE_CHANGE'
-  | 'WEEKLY_REPORT';
+  | 'WEEKLY_REPORT'
+  | 'LISTING_DRAFT_EXPIRING';
 
 export type MediaType = 'IMAGE' | 'VIDEO';
 

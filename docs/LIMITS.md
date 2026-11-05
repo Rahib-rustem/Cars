@@ -34,13 +34,19 @@ All services are free. Limits exist to prevent spam and protect infrastructure.
 
 | Rule | Default | Property | Enforced by |
 |---|---|---|---|
-| New listings per hour | 5 | `app.listing.create.max-per-hour` | `ListingAbuseGuard.assertCanCreate` → 429 `LISTING_CREATE_RATE_LIMIT` |
-| New listings per day | 10 | `app.listing.create.max-per-day` | same |
-| Listings waiting for review at once | 5 | `app.listing.create.max-pending` | same → 429 `LISTING_PENDING_LIMIT` |
+| New listings per hour | 5 · **active salon 50** | `app.listing.create.max-per-hour` · `…salon.max-per-hour` | `ListingAbuseGuard.assertCanCreate` / `assertCanPublishDraft` → 429 `LISTING_CREATE_RATE_LIMIT` |
+| New listings per day | 10 · **active salon 200** | `app.listing.create.max-per-day` · `…salon.max-per-day` | same |
+| Listings waiting for review at once | 5 · **active salon 50** | `app.listing.create.max-pending` · `…salon.max-pending` | same → 429 `LISTING_PENDING_LIMIT` |
 | Duplicate (same VIN, or same make/model/year/mileage by the same seller) | refused | — | same → 409 `LISTING_DUPLICATE` |
 | Abuse strikes before the account is disabled | 3 within 48 h | `app.listing.abuse.max-strikes`, `strike-window-hours` | `ListingAbuseGuard.onModerationReject` (only junk/abuse reject codes count, never form mistakes) |
 
 There is **no cap on the number of active listings**, for buyers or dealers.
+
+**2026-11-05:** an active salon (`salonStatus = ACTIVE`) got its own volume quota (50 / 200 / 50)
+so bulk import is usable — before, every seller had 5 / 10 / 5. Publishing a bulk-import draft
+counts like creating a listing. Bulk import itself: one file ≤ 2 MB and ≤ 200 rows, ≤ 20 file
+checks per hour per dealer (`ListingImportService`); bulk actions ≤ 100 listings per request
+(`BulkListingService`).
 
 ---
 

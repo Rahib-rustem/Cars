@@ -97,6 +97,8 @@ final class DashboardRepositoryImpl implements DashboardRepository {
   ManagedListingStatus _mapStatus(
     MobileDashboardListingResponseStatusEnum? status,
   ) => switch (status) {
+    MobileDashboardListingResponseStatusEnum.DRAFT =>
+      ManagedListingStatus.draft,
     MobileDashboardListingResponseStatusEnum.ACTIVE =>
       ManagedListingStatus.active,
     MobileDashboardListingResponseStatusEnum.SOLD => ManagedListingStatus.sold,

@@ -29,9 +29,12 @@ import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listi
 /// the view auto-scrolls down to bring newly revealed content into frame,
 /// mirroring how the web app's create-listing form behaves.
 class ListingFormScreen extends ConsumerStatefulWidget {
-  const ListingFormScreen({this.listingId, super.key});
+  const ListingFormScreen({this.listingId, this.publishDraft = false, super.key});
 
   final int? listingId;
+
+  /// Editing a bulk-import draft: saving it publishes it (→ review).
+  final bool publishDraft;
 
   @override
   ConsumerState<ListingFormScreen> createState() => _ListingFormScreenState();
@@ -352,6 +355,15 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                 AppSpacing.lg,
               ),
               children: [
+                if (widget.publishDraft)
+                  Card(
+                    key: const Key('draftBanner'),
+                    color: AppColors.brandSoft,
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.sm),
+                      child: Text(context.l10n.listingEditDraftBanner),
+                    ),
+                  ),
                 ListingVehicleSection(
                   showIntroduction: false,
                   controller: controller,
@@ -411,6 +423,7 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                   KeyedSubtree(
                     key: _reviewKey,
                     child: ListingReviewSection(
+                      publishDraft: widget.publishDraft,
                       draft: draft,
                       submit: ref.watch(listingSubmitControllerProvider(scope)),
                       onSuccess: () => Navigator.of(context).pop(),
