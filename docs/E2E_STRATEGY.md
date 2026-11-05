@@ -16,6 +16,8 @@
 ## Arxitektura
 - **Təcrid olunmuş stend** (`scripts/e2e/stack.sh up|down|status|logs`): ayrıca Postgres (təmiz, tmpfs), backend `:18080` (`target-e2e`), public `:13000` (`.next-e2e`), admin `:13001` (ayrı vite cache). İşlək dev serverlərə və dev bazasına **toxunmur**.
 - **Seed** (Playwright `globalSetup`): admin bootstrap, test dilerləri, sabit kataloq (classpath JSON).
+- **İkinci stend (2026-11-05):** `stack.sh` portları və konteyner adı env ilə dəyişir (`E2E_PG_CONTAINER`, `E2E_PG_PORT`, `E2E_BACKEND_PORT`, `E2E_PUBLIC_PORT`, `E2E_ADMIN_PORT`). Əvvəl sabit idi, ona görə ikinci worktree-dən stend qaldırmaq birincini söndürməyi tələb edirdi. Nümunə (diler demo stendi): `E2E_PG_CONTAINER=cars-demo-dealer-postgres E2E_PG_PORT=25433 E2E_BACKEND_PORT=28080 E2E_PUBLIC_PORT=23000 E2E_ADMIN_PORT=23001 scripts/e2e/stack.sh up`.
+- **Əl ilə yoxlama üçün test dileri** (`scripts/seed/test-dealer.py`): tam fəaliyyətli salon (canlı/gözləyən/rədd/satılmış/müddəti bitmiş elanlar, qaralamalar, 60 günlük statistika, seçilmişlər, hər mərhələdə sorğu, şablonlar, komanda, gözləyən dəvət, bildirişlər) və bazar qiymətini göstərmək üçün ikinci salon. Təkrar işə salınanda öz sətirlərini silib yenidən yaradır, başqa heç nəyə toxunmur. `--print-sql` əvvəlcə SQL-i göstərir. Hesablar skriptin başındadır.
 - **Fixture kitabxanası** (`apps/e2e/fixtures/media`, ffmpeg ilə yaradılır, ölçüləri məlum): JPG/PNG/WebP/HEIC, EXIF fırlanma, minimum altı, limit üstü, saxta (uzantı jpg, içi mətn), video: 4 s / 30 s / 120 s, mp4/mov, səssiz/səsli.
 - **Köməkçilər:** rol üzrə login (OTP API), elan yaratma axını, admin moderasiya, API ilə vəziyyət yoxlaması.
 

@@ -36,7 +36,7 @@
 
 - `image`: loqo + bütün örtük şəkilləri, təkrarsız. Bir şəkil olanda sətir, bir neçə olanda massiv.
 - `brand`: stokdakı markalar (`Brand`). `amenityFeature`: xidmətlər (`LocationFeatureSpecification`, `value: true`).
-- **`openingHours` qəsdən yoxdur:** profildəki iş saatı sərbəst mətndir ("B.e.–Cümə 09:00–19:00"). schema.org isə `Mo-Fr 09:00-19:00` formatı tələb edir, səhv dəyər yazmaqdansa sahəni buraxırıq. Plan ünvanlar siyahısını (`addresses`) da istəyirdi. Salonda belə sahə yoxdur, tək `address` istifadə olunur.
+- **`openingHours` qəsdən yoxdur:** profildəki iş saatı sərbəst mətndir ("B.e.–Cümə 09:00–19:00"). schema.org isə `Mo-Fr 09:00-19:00` formatı tələb edir, səhv dəyər yazmaqdansa sahəni buraxırıq. Plan ünvanlar siyahısını (`addresses`) da istəyirdi. Bu sahə salonda var (`dealers.addresses`), amma ictimai cavab (`DealerPublicResponse`) onu vermir, ona görə schema hələ tək `address`-lə qalır. Filialları schema-ya çıxarmaq ayrıca kiçik işdir (DTO + tip + schema). (Əvvəlki redaktədə "sahə yoxdur" yazılmışdı — bu səhv idi.)
 
 ## 4. Hələ edilməyənlər
 
