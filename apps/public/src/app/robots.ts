@@ -21,8 +21,6 @@ export default function robots(): MetadataRoute.Robots {
           '/dashboard/',
           '/account/',
           '/login',
-          '/forgot-password',
-          '/reset-password',
           '/api/',
           // Showroom program paused — keep out of crawl queues
           '/avtosalonlar',

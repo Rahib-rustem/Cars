@@ -14,7 +14,7 @@ const BACKEND_AUTH_CODES = [
   // ErrorCode.java AUTH_* + the ones auth endpoints answer with (FLOW.md §6)
   'auth.invalid_credentials', 'auth.account_disabled', 'auth.unauthorized', 'auth.forbidden',
   'auth.email_in_use', 'auth.reset_token_invalid', 'auth.reset_token_expired',
-  'auth.current_password_incorrect', 'auth.otp_invalid', 'auth.otp_expired',
+  'auth.password_login_admin_only', 'auth.otp_invalid', 'auth.otp_expired',
   'auth.otp_limit_exceeded', 'auth.otp_rate_limit', 'auth.login_rate_limit',
   'auth.refresh_invalid', 'auth.refresh_expired', 'auth.refresh_reused',
   'auth.admin_register_forbidden', 'auth.admin_bootstrap_closed',

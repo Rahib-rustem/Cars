@@ -6,7 +6,7 @@
 >
 > | Bu faylda (əvvəl) | Kodda (indi) |
 > |---|---|
-> | Dilerlər email + parolla qeydiyyat/giriş | Web-də **hamı** (alıcı, diler) yalnız telefon OTP ilə girir; diler alıcı hesabından biznes müraciəti ilə olur. Parol səhifələri köhnə qalıqdır, qərar gözləyir (FLOW §3.10) |
+> | Dilerlər email + parolla qeydiyyat/giriş | Web-də **hamı** (alıcı, diler) yalnız telefon OTP ilə girir; diler alıcı hesabından biznes müraciəti ilə olur. Parol səhifələri 2026-11-05-də silindi; parolla giriş yalnız admin paneli üçündür (FLOW §3.10) |
 > | NextAuth.js, `getToken` middleware | NextAuth yoxdur: backend-in HttpOnly `ACCESS_TOKEN`/`REFRESH_TOKEN` cookie-ləri + `AuthContext` + `src/middleware.ts` yumşaq qapısı (FLOW §2.2, §3.5) |
 > | Token ömrü 7 gün / 24 saat / 8 saat, admin refreshsiz | Access JWT hamı üçün 15 dəq, refresh 30 gün, admin də refresh alır (FLOW §5) |
 > | OTP 2 dəq, gündə 10 sorğu | OTP 5 dəq, 3 cəhd, nömrə 3/10 dəq, IP 10/10 dəq (FLOW §5) |

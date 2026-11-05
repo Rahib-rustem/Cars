@@ -86,10 +86,6 @@ export const dashboardApi = {
     return apiClient.put<Dealer>('/dashboard/profile', data).then((r) => r.data);
   },
 
-  changePassword(data: { currentPassword: string; newPassword: string }): Promise<void> {
-    return apiClient.post('/dashboard/change-password', data).then(() => undefined);
-  },
-
   requestVerification(data: DealerVerificationRequest): Promise<DealerVerificationStatus> {
     return apiClient
       .post<DealerVerificationStatus>('/dealers/me/verify', data)

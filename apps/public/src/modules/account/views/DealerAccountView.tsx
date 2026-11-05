@@ -4,12 +4,11 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { z } from 'zod';
 import { Button, Input, Alert } from '@/design-system';
-import { LockIcon, UserIcon } from '@cars/ui/icons';
+import { UserIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { AsyncStatus } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
-import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
 import { accountApi } from '@/modules/account/services/accountApi';
 import { isValidOptionalEmail } from '@/modules/dashboard/components/create-listing/listingFormSchema';
 
@@ -18,8 +17,8 @@ interface Props {
 }
 
 /**
- * Login credentials: name, email + password. The mobile phone (login identity, OTP) is
- * read-only here — shown in the banner, changed nowhere in-app. Company/contact/salon
+ * Account identity: name + optional email. Sign-in is phone + OTP only (no passwords — owner
+ * decision 2026-11-05); the mobile phone is read-only here — shown in the banner, changed nowhere in-app. Company/contact/salon
  * fields live on the Salon profile page (/dashboard/verification) — that's the
  * customer-facing data with its own review/publish lifecycle, not account identity.
  */
@@ -33,10 +32,6 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
   const [profileStatus, setProfileStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [profileError, setProfileError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-
-  const [pwStatus, setPwStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
-  const [pwError, setPwError] = useState('');
-  const [pw, setPw] = useState({ current: '', next: '', confirm: '' });
 
   useEffect(() => {
     setFirstName(user?.firstName ?? '');
@@ -98,31 +93,6 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
     } catch (err: unknown) {
       setProfileError(getApiErrorMessage(err, t('common.error'), t));
       setProfileStatus(AsyncStatus.ERROR);
-    }
-  }
-
-  async function handleChangePassword(e: React.FormEvent) {
-    e.preventDefault();
-    if (pw.next !== pw.confirm) {
-      setPwError(t('auth.error.password.match'));
-      return;
-    }
-    if (pw.next.length < 8) {
-      setPwError(t('auth.error.password.min'));
-      return;
-    }
-    setPwStatus(AsyncStatus.LOADING);
-    setPwError('');
-    try {
-      await dashboardApi.changePassword({
-        currentPassword: pw.current,
-        newPassword: pw.next,
-      });
-      setPwStatus(AsyncStatus.SUCCESS);
-      setPw({ current: '', next: '', confirm: '' });
-    } catch (err: unknown) {
-      setPwError(getApiErrorMessage(err, t('common.error'), t));
-      setPwStatus(AsyncStatus.ERROR);
     }
   }
 
@@ -226,59 +196,6 @@ export function DealerAccountView({ showDashboardBreadcrumb = false }: Props) {
         </form>
       </section>
 
-      {/* Security */}
-      <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-        <form noValidate onSubmit={handleChangePassword} className="space-y-4 p-5 sm:p-6">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-500">
-              <LockIcon size={18} />
-            </span>
-            <div>
-              <h2 className="text-sm font-semibold text-gray-900">{t('account.section.security')}</h2>
-              <p className="mt-0.5 text-sm text-gray-500">{t('account.changePassword')}</p>
-            </div>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <Input
-              label={t('account.currentPassword')}
-              type="password"
-              value={pw.current}
-              onChange={(e) => setPw((p) => ({ ...p, current: e.target.value }))}
-              required
-              autoComplete="current-password"
-            />
-            <Input
-              label={t('auth.password')}
-              type="password"
-              value={pw.next}
-              onChange={(e) => setPw((p) => ({ ...p, next: e.target.value }))}
-              required
-              autoComplete="new-password"
-            />
-            <Input
-              label={t('auth.confirm.password')}
-              type="password"
-              value={pw.confirm}
-              onChange={(e) => setPw((p) => ({ ...p, confirm: e.target.value }))}
-              required
-              autoComplete="new-password"
-            />
-          </div>
-          {pwError && <Alert variant="error">{pwError}</Alert>}
-          {pwStatus === AsyncStatus.SUCCESS && (
-            <Alert variant="success">{t('account.passwordSaved')}</Alert>
-          )}
-          <div className="flex justify-end">
-            <Button
-              type="submit"
-              variant="secondary"
-              isLoading={pwStatus === AsyncStatus.LOADING}
-            >
-              {t('account.changePassword')}
-            </Button>
-          </div>
-        </form>
-      </section>
     </div>
   );
 }

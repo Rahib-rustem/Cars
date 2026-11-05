@@ -88,7 +88,7 @@ Bütün əməliyyat bir transaction-dadır.
 | `views/BuyerAccountView.tsx` | `/account` — əsas "mənim elanlarım" görünüşü (status filtri, görüntü sayı) |
 | `views/BuyerProfileView.tsx` | `/account/profile` — şəxsi məlumat formu, Telegram statusu |
 | `views/BuyerInquiriesView.tsx` | `/account` mesajlar tabı — bax `INQUIRY.md` |
-| `views/DealerAccountView.tsx` | Dealer-in **yalnız login məlumatı** (email+parol) — salon sahələri burada DEYİL, bax `DEALERS.md` |
+| `views/DealerAccountView.tsx` | Dealer-in hesab məlumatı: ad, soyad, istəyə bağlı email (parol bölməsi 2026-11-05-də silindi — giriş yalnız OTP); salon sahələri burada DEYİL, bax `DEALERS.md` |
 | `components/AccountTabs.tsx` | Naviqasiya tabları (elanlar/mesajlar/sevimlilər/biznes/profil) |
 | `components/AccountShell.tsx` | Paylaşılan səhifə çərçivəsi |
 | `hooks/useBusinessTabAttention.ts` | Admin biznes ərizəsini təsdiq/rədd edəndə "Biznes" tabında qırmızı nöqtə |

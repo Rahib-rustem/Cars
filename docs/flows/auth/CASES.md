@@ -221,11 +221,12 @@
 | AUTH-LOGIN-003 | Naməlum email → eyni 401 (hesab mövcudluğu açılmır) | təhlükəsizlik | BE | inteqrasiya | `HTTP#login_success_setsBothCookies_failure401_disabled401` | ✅ |
 | AUTH-LOGIN-004 | Deaktiv → 401 `account_disabled` | təhlükəsizlik | BE | inteqrasiya | `HTTP#login_success_setsBothCookies_failure401_disabled401`, `FLOWIT#login_disabledAccount_rejected` | ✅ |
 | AUTH-LOGIN-005 | OTP hesabı (boş parol) heç bir parolla girmir | təhlükəsizlik | BE | inteqrasiya | `HTTP#login_otpOnlyAccountHasNoPassword_anyPasswordIsRejected` | ✅ |
+| AUTH-LOGIN-011 | Diler/alıcı düzgün parolla → 403 `password_login_admin_only`, cookie yoxdur | təhlükəsizlik | BE | inteqrasiya | `HTTP#login_dealerOrBuyerWithAPassword_isRefused_otpIsTheirOnlySignIn` | 🧪 |
 | AUTH-LOGIN-006 | Bir email-ə 10 uğursuzluq → düzgün parol da 429; böyük hərflə də | limit | BE | inteqrasiya | `HTTP#login_tenFailuresForOneEmail_thenEvenTheRightPasswordIs429` | 🧪 |
 | AUTH-LOGIN-007 | Bir IP-dən 10 uğursuzluq (müxtəlif email) → başqa email də 429; başqa IP-dən 200 | limit | BE | inteqrasiya | `HTTP#login_tenFailuresFromOneIp_blockAnotherEmailFromThatIp` | 🧪 |
 | AUTH-LOGIN-008 | Uğur email sayğacını sıfırlayır, IP sayğacını yox | limit | BE | unit | `RL#login_successClearsTheEmailButNotTheIpCounter` | ✅ |
 | AUTH-LOGIN-009 | Validasiya (boş, səhv email) + CSRF-siz 403 | mənfi | BE | inteqrasiya + unit | `HTTP#login_validationAndCsrf`, `VAL#login_withInvalidBody_returnsValidationErrors` | ✅ |
-| AUTH-LOGIN-010 | Admin panel: ADMIN olmayan düzgün login → "yanlış email/parol", amma backend cookie-ləri artıq yazıb | səhv rol | ADMIN | komponent | — | ❌ |
+| AUTH-LOGIN-010 | Admin panel: ADMIN olmayan düzgün login → backend 403, cookie yazılmır (2026-11-05-dən əvvəl cookie-lər yazılırdı) | səhv rol | BE | inteqrasiya | `HTTP#login_dealerOrBuyerWithAPassword_isRefused_otpIsTheirOnlySignIn` | 🧪 |
 | AUTH-LOGIN-011 | Admin panel bootstrap: `/me` ADMIN deyilsə credentials silinir | səhv rol | ADMIN | komponent | — | ❌ |
 | AUTH-LOGIN-012 | Admin panel 401 → bir səssiz refresh → `/login` (auth səhifələrində yox) | UI-vəziyyət | ADMIN | unit | — | ❌ |
 | AUTH-LOGIN-013 | Admin login ekranı: yüklənir/xəta/429 mətni, 1280 + 390 | vizual | ADMIN | vizual | — | ❌ |
@@ -248,7 +249,7 @@
 | AUTH-RATE-007 | Redis store (prod) ilə limitlər çox instansiyada | limit | BE | inteqrasiya | — (testlər in-memory store ilə) | ❌ |
 | AUTH-RATE-008 | Prod proxy (ALB/CloudFront) arxasında real müştəri IP-si | təhlükəsizlik | BE | e2e | — | ❌ |
 
-## Köhnə parol axınları (qərar gözləyir)
+## Parol axınları (yalnız admin, 2026-11-05)
 
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
@@ -257,9 +258,10 @@
 | AUTH-RESET-003 | Email söndürülü: qeyri-prod `devResetUrl` var, prod-da heç vaxt | təhlükəsizlik | BE | unit | `RESET#forgotPassword_emailDisabled_notProd_includesDevResetUrl`, `RESET#forgotPassword_emailDisabled_prodProfile_neverLeaksResetUrl` | ✅ |
 | AUTH-RESET-004 | Kanal seçimi: Telegram / admin həmişə email / fallback | müsbət | BE | unit | `RESET#forgotPassword_telegramLinkedAndEnabled_sendsViaTelegram_notEmail`, `RESET#forgotPassword_adminClient_alwaysEmail_evenIfTelegramLinked`, `RESET#forgotPassword_telegramSendFails_fallsBackToEmail`, `RESET#forgotPassword_noTelegramLinked_sendsEmail` | ✅ |
 | AUTH-RESET-005 | Uğurlu reset: refresh-lər ləğv; access tokenlər ≤15 dəq işləyir (`sessions_revoked_at` yoxdur) | təhlükəsizlik | BE | inteqrasiya | — | ❌ |
-| AUTH-RESET-006 | Diler "Şifrəni dəyiş": OTP hesabında həmişə `current_password_incorrect` | kənar | BE | inteqrasiya | — | ❌ |
+| AUTH-RESET-006 | Diler "Şifrəni dəyiş" endpoint-i silinib → 404 | təhlükəsizlik | BE | inteqrasiya | `HTTP#changePassword_endpointIsGone` | 🧪 |
 | AUTH-RESET-007 | `/forgot-password`-ə IP limiti (yoxdur) | limit | BE | inteqrasiya | — | ❌ |
-| AUTH-RESET-008 | Web `/forgot-password`, `/reset-password` səhifələri (UI) | UI-vəziyyət | WEB | komponent | — (qərar gözləyən köhnə səhifələr) | 🚫 |
+| AUTH-RESET-008 | Web `/forgot-password`, `/reset-password` səhifələri silinib; diler hesabında parol forması yoxdur | UI-vəziyyət | WEB | komponent | `DealerAccountView.test#has no password section` | 🧪 |
+| AUTH-RESET-009 | Diler/alıcı email-i ilə forgot-password → generic cavab, token yaranmır, email getmir | təhlükəsizlik | BE | unit | `AuthServicePasswordResetTest#forgotPassword_nonAdmin_getsTheSameAnswer_butNoTokenIsIssued` | 🧪 |
 
 ## Hesab silmə — auth tərəfi
 
@@ -319,7 +321,7 @@
 | AUTH-WEB-070 | Bootstrap `/me` CSRF almır | müsbət | WEB | komponent | `CTX#bootstrap does not fetch a CSRF token for its GET /auth/me` | ✅ |
 | AUTH-WEB-071 | `login(response)` istifadəçini yazır, `cars_auth`, yüklənmə bitir | müsbət | WEB | komponent | `CTXS#login(response) stores the user, sets the hint cookie and ends loading at once` | ✅ |
 | AUTH-WEB-072 | `onUnauthorized` qorunan səhifədə → `auth_user` silinir, `/login` | müsbət | WEB | unit | `UNAUTH#on a protected page: drops the cached user and goes to /login` | ✅ |
-| AUTH-WEB-073 | `onUnauthorized` `/login`, `/forgot-password`, `/reset-password`-da → yönləndirmə yox | kənar | WEB | unit | `UNAUTH#on %s: no redirect loop` | 🧪 |
+| AUTH-WEB-073 | `onUnauthorized` `/login`-də → yönləndirmə yox | kənar | WEB | unit | `UNAUTH#on %s: no redirect loop` | 🧪 |
 
 ## Mobil — sessiya
 

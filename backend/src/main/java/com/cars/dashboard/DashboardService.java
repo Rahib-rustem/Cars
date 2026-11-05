@@ -1,7 +1,5 @@
 package com.cars.dashboard;
 
-import com.cars.auth.AuthService;
-import com.cars.auth.dto.ChangePasswordRequest;
 import com.cars.car.*;
 import com.cars.dealer.*;
 import com.cars.dealer.dto.DealerProfileResponse;
@@ -28,7 +26,6 @@ public class DashboardService {
     private final DealerService dealerService;
     private final DealerSalonService dealerSalonService;
     private final InquiryRepository inquiryRepository;
-    private final AuthService authService;
 
     public DealerStatsResponse getStats(Long userId) {
         Dealer dealer = dealerService.getDealerByUserId(userId);
@@ -69,10 +66,6 @@ public class DashboardService {
 
     public DealerProfileResponse updateProfile(Long userId, DealerProfileUpdateRequest request) {
         return DealerProfileResponse.from(dealerService.updateProfile(userId, request));
-    }
-
-    public void changePassword(Long userId, ChangePasswordRequest request) {
-        authService.changePassword(userId, request);
     }
 
     @Transactional

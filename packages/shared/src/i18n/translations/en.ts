@@ -96,8 +96,6 @@ const en: TranslationDictionary = {
   'auth.login.description':  'Sign in to your Avtoline account',
   'auth.login.phone.title':  'Sign in with mobile number',
   'auth.login.phone.hint':   'We will send an SMS code to your number',
-  'auth.login.dealer.title': 'Business login',
-  'auth.login.dealer.hint':  'Sign in with your email and password',
 
   'auth.forgot.password':  'Forgot password',
   'auth.forgot.desc':      'Enter your registered email address and we will send a reset link.',
@@ -1099,7 +1097,6 @@ const en: TranslationDictionary = {
   'account.dealer.subtitle': 'Login details, contact info and security',
   'account.section.identity': 'Account',
   'account.section.contact': 'Contact details',
-  'account.section.security': 'Security',
   'account.identity.hint': 'Name cannot be changed here. Email is optional — add it if you want.',
   'account.email.optional': 'E-mail',
   'account.email.hint': 'For notifications.',
@@ -1141,9 +1138,6 @@ const en: TranslationDictionary = {
   'account.security.logoutAll.confirmTitle': 'Sign out of all devices?',
   'account.security.logoutAll.confirmMessage': 'Phone, tablet, computer — you will be signed out everywhere your account is open. Signing in again needs an SMS code.',
   'account.security.logoutAll.success': 'Signed out of all devices',
-  'account.changePassword': 'Change password',
-  'account.currentPassword':'Current password',
-  'account.passwordSaved':  'Password changed',
   'account.noListings.title': 'No listings yet',
   'account.noListings.desc':  'Post your first listing — it\'s completely free.',
 

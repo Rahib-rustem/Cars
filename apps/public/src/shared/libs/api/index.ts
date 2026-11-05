@@ -9,7 +9,7 @@ import { storage } from '@cars/shared';
  */
 const API_URL = '/api';
 
-const AUTH_PAGE_PREFIXES = ['/login', '/forgot-password', '/reset-password'];
+const AUTH_PAGE_PREFIXES = ['/login'];
 
 function isAuthPage(pathname: string): boolean {
   return AUTH_PAGE_PREFIXES.some(

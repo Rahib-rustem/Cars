@@ -15,7 +15,7 @@ Elan yarat / redaktə / sil / satıldı / irəli çək · axtarış (backend fil
 | 4 | Kömək səhifələri (FAQ, elan qaydaları, təhlükəsizlik, diler yardımı, blog, haqqımızda, əlaqə) | ✅ | ✅ | **Düzəldildi (2026-10-24)** — aşağıda |
 | 5 | E-poçt təsdiqi | ✅ | ❌ | növbədə |
 | 6 | Telegram bildiriş bağlantısı | söndürülüb | yoxdur | **Söndürülüb (2026-10-24, sahibin qərarı)** — webhook gizli açar yoxlamadan açılmayacaq; `docs/TELEGRAM.md` |
-| 7 | Giriş | yalnız OTP (+ qalıq şifrə səhifələri) | yalnız OTP | **Giriş eynidir (düzəliş 2026-10-24)**; web-dəki qalıqlar üçün qərar gözləyir — aşağıda |
+| 7 | Giriş | yalnız OTP | yalnız OTP | **Eynidir.** Web-dəki qalıq şifrə səhifələri 2026-11-05-də silindi — aşağıda |
 | 8 | Qiymət qiymətləndirməsi | ✅ | ✅ | **Düzəldildi (2026-10-24)** — `docs/LISTINGS.md` §8 |
 | 9 | Bütün cihazlardan çıxış | ✅ | ✅ | **Düzəldildi (2026-10-24)** — Şəxsi məlumatlar / Tənzimləmələr → Təhlükəsizlik; aşağıda |
 
@@ -37,7 +37,7 @@ Elan yarat / redaktə / sil / satıldı / irəli çək · axtarış (backend fil
 ### 7. Giriş — eynidir, web-də qalıqlar var
 - **Əvvəl (bu sənəddə):** "web-də şifrə ilə giriş / bərpa / dəyişmə var" yazılmışdı.
 - **Əslində:** web-in giriş səhifəsi (`LoginView`) yalnız OTP ilə işləyir. Diler üçün şifrə ilə giriş forması (`DealerLoginForm`) 2026-07-25-də (`6595a18c` "temporarily hide Diller") gizlədilib, heç yerdə istifadə olunmur. Mobil də yalnız OTP. Giriş baxımından fərq yoxdur.
-- **Qalıqlar (qərar gözləyir):** web-də `/forgot-password` və `/reset-password` səhifələri birbaşa URL ilə açılır, diler hesabında (`DealerAccountView`) "şifrəni dəyiş" forması var — amma bu şifrə ilə web-də giriş etmək mümkün deyil. Backend-də `POST /api/auth/login` (şifrə) açıqdır (admin paneli də onu istifadə edir). Seçim: ya diler şifrə girişini geri qaytarmaq (onda mobilə də əlavə olunmalıdır), ya da web-dəki qalıq şifrə səhifələrini və formasını silmək.
+- **Qalıqlar — həll olundu (2026-11-05, sahibin qərarı: şifrə ilə giriş olmayacaq):** əvvəl web-də `/forgot-password`, `/reset-password` səhifələri və diler hesabında "şifrəni dəyiş" forması var idi, backend `POST /api/auth/login` istənilən rola sessiya verirdi. İndi səhifələr, forma və `POST /api/dashboard/change-password` silinib; parolla giriş və parol bərpası yalnız ADMIN üçündür (admin paneli), digər rollara 403 `auth.password_login_admin_only` (`docs/flows/auth/FLOW.md` §3.10).
 
 ### 9. Bütün cihazlardan çıxış
 - **Əvvəl (bu sənəddə):** "mobildə var, web-də yox" yazılmışdı.

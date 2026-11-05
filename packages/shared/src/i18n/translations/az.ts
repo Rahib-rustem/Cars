@@ -102,8 +102,6 @@ const az = {
   'auth.login.description':  'Avtoline hesabınıza daxil olun',
   'auth.login.phone.title':  'Mobil nömrə ilə daxil ol',
   'auth.login.phone.hint':   'Nömrənizə SMS kod göndəriləcək',
-  'auth.login.dealer.title': 'Biznes girişi',
-  'auth.login.dealer.hint':  'Email və şifrənizlə daxil olun',
 
   'auth.forgot.password':  'Şifrəni unutmuşam',
   'auth.forgot.desc':      'Qeydiyyatlı e-poçt ünvanınızı daxil edin. Şifrə sıfırlama linki göndərəcəyik.',
@@ -1117,7 +1115,6 @@ const az = {
   'account.dealer.subtitle': 'Giriş məlumatları, əlaqə və təhlükəsizlik',
   'account.section.identity': 'Hesab',
   'account.section.contact': 'Əlaqə məlumatları',
-  'account.section.security': 'Təhlükəsizlik',
   'account.identity.hint': 'Ad dəyişdirilmir. E-poçt istəyə bağlıdır — istəsəniz əlavə edin.',
   'account.email.optional': 'E-poçt',
   'account.email.hint': 'Bildirişlər üçün.',
@@ -1159,9 +1156,6 @@ const az = {
   'account.security.logoutAll.confirmTitle': 'Bütün cihazlardan çıxılsın?',
   'account.security.logoutAll.confirmMessage': 'Telefon, planşet, kompüter — hesabınız açıq olan hər yerdə çıxış ediləcək. Yenidən daxil olmaq üçün SMS kodu lazım olacaq.',
   'account.security.logoutAll.success': 'Bütün cihazlardan çıxış edildi',
-  'account.changePassword': 'Şifrəni dəyiş',
-  'account.currentPassword':'Cari şifrə',
-  'account.passwordSaved':  'Şifrə dəyişdirildi',
   'account.noListings.title': 'Hələ elan yoxdur',
   'account.noListings.desc':  'İlk elanınızı yerləşdirin — tamamilə pulsuzdur.',
 

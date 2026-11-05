@@ -7,7 +7,7 @@ export const ERROR_I18N_KEYS = {
   'auth.email_in_use': 'error.auth.email_in_use',
   'auth.reset_token_invalid': 'error.auth.reset_token_invalid',
   'auth.reset_token_expired': 'error.auth.reset_token_expired',
-  'auth.current_password_incorrect': 'error.auth.current_password_incorrect',
+  'auth.password_login_admin_only': 'error.auth.password_login_admin_only',
   'auth.otp_invalid': 'error.auth.otp_invalid',
   'auth.otp_expired': 'error.auth.otp_expired',
   'auth.otp_limit_exceeded': 'error.auth.otp_limit_exceeded',

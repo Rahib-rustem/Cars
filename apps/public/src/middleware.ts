@@ -47,9 +47,7 @@ function shouldSkipLocale(pathname: string): boolean {
     pathname === '/manifest.webmanifest' ||
     pathname.startsWith('/dashboard') ||
     pathname.startsWith('/account') ||
-    pathname === '/login' ||
-    pathname === '/forgot-password' ||
-    pathname === '/reset-password'
+    pathname === '/login'
   ) {
     return true;
   }

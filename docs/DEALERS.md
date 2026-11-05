@@ -369,8 +369,8 @@ rather than half-converting it.
   Media → About → Contact & location → Services, in that order)
 - `/dashboard/verification/preview` → `SalonPreviewView.tsx` / `SalonPreviewCard.tsx` — live
   preview mirroring the real public dealer page's layout; renders full-width, sidebar-free
-- `/dashboard/account` → dealer's own account settings (login email + password **only** — no
-  salon fields; see §3 for why that split exists)
+- `/dashboard/account` → dealer's own account settings (name + optional email **only** — no
+  salon fields, see §3; the password section was removed 2026-11-05, sign-in is OTP only)
 - `/dealers`, `/dealers/[slug]` → `DealersListView.tsx`, `DealerDetailView.tsx` — the public salon
   page, `DealerContactCard.tsx` for the sticky contact panel
 

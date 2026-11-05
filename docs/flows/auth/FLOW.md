@@ -67,7 +67,6 @@ bərpası/yenilənməsi/çıxışı.
 | GET | `/api/mobile/v1/auth/me` | `MAC:81` | authenticated | yox | — |
 | * | `/api/mobile/**` (qaydasız) | — | **denyAll** (`SC:169`) | — | — |
 | POST | `/api/mobile/v1/account/deletion/otp`, `DELETE /api/mobile/v1/account` | `mobile/MobileAccountController.java:52,61` | authenticated | yox | OTP limitləri |
-| POST | `/api/dashboard/change-password` (köhnə) | `dashboard/DashboardController.java:65` | DEALER | tələb | — |
 
 Bütün digər domenlərin endpoint-ləri `JAF`-in qurduğu identikliyə və `SC`-nin qaydalarına əsaslanır.
 
@@ -83,7 +82,7 @@ Bütün digər domenlərin endpoint-ləri `JAF`-in qurduğu identikliyə və `SC
 | HTTP klient | `APC` + `PUBAPI` | CSRF on-demand, səssiz refresh, `onUnauthorized` |
 | Çıxış | `shared/components/layouts/Navbar.tsx:221-224` (Hesab menyusu → Çıxış) | |
 | Bütün cihazlardan çıx | `modules/account/views/BuyerProfileView.tsx` → "Təhlükəsizlik" | `/account/profile` |
-| Köhnə (qərar gözləyir) | `/forgot-password`, `/reset-password` (`modules/auth/views/*`), `DealerLoginForm.tsx` (heç yerdə istifadə olunmur), diler "Şifrəni dəyiş" (`modules/account/views/DealerAccountView.tsx:104`) | §9 |
+| Silindi (2026-11-05) | `/forgot-password`, `/reset-password` səhifələri, `DealerLoginForm.tsx`, diler "Şifrəni dəyiş" forması — web-də parolla bağlı heç nə qalmayıb | §3.10 |
 
 ### 2.3 Mobil (apps/mobile)
 
@@ -163,8 +162,8 @@ Anonim sorğu qorunan yola gəlsə `JsonAuthenticationEntryPoint` → 401 `auth.
 4. Köhnəsi `revoked_at=now`, eyni `session_id`/cihaz ilə yenisi verilir, yeni access JWT.
 Web: `POST /api/auth/refresh` cookie-dən oxuyur, iki cookie yazır, body `{"message":"Refreshed"}` (`AC:66-74`). Mobil: body-də `refreshToken`, cavab `MobileTokenResponse`.
 
-**Klient (web):** `APC:107-140` — 401 alan sorğu (credential URL-ləri xaric: `login|register|otp/|forgot-password|reset-password|refresh|csrf`, `APC:39-41`) → **bir** paylaşılan `POST /auth/refresh` (`APC:77-91`; CSRF cookie yoxdursa əvvəl `GET /auth/csrf`) → uğurda sorğu bir dəfə təkrarlanır; refresh uğursuz və ya təkrar sorğu yenə 401 → `onUnauthorized`.
-`PUBAPI:19-27`: auth səhifələrində (`/login`, `/forgot-password`, `/reset-password`) heç nə etmir; qalan hər yerdə `auth_user`-i silir və `window.location.href='/login'` (**public səhifələrdə də** — 🐞 AUTH-WEB-061).
+**Klient (web):** `APC:107-140` — 401 alan sorğu (credential URL-ləri xaric: `login|register|otp/|forgot-password|reset-password|refresh|csrf` — admin paneli də eyni klientdən istifadə etdiyi üçün siyahı qalır, `APC:39-41`) → **bir** paylaşılan `POST /auth/refresh` (`APC:77-91`; CSRF cookie yoxdursa əvvəl `GET /auth/csrf`) → uğurda sorğu bir dəfə təkrarlanır; refresh uğursuz və ya təkrar sorğu yenə 401 → `onUnauthorized`.
+`PUBAPI:19-27`: auth səhifəsində (`/login`; 2026-11-05-dən parol səhifələri yoxdur) heç nə etmir; qalan hər yerdə `auth_user`-i silir və `window.location.href='/login'` (**public səhifələrdə də** — 🐞 AUTH-WEB-061).
 403 + mutasiya → CSRF tokeni məcburi yenilənir və sorğu bir dəfə təkrarlanır (`APC:111-117`).
 **Mobil:** `SessionRefreshInterceptor` (`session_refresh_interceptor.dart:13-40`) 401 alan sorğunu bir dəfə refresh + replay edir; **`/api/mobile/v1/auth/` yolları istisnadır** — `/auth/me` daxil (🐞 AUTH-MOB-020). `SessionRefreshCoordinator` paralel refresh-ləri birləşdirir; **istənilən** xətada (şəbəkə də) tokenləri silir (`session_refresh_coordinator.dart:31-48`, 🐞 AUTH-MOB-021).
 
@@ -197,17 +196,23 @@ Klient: `APC:64-75` — mutasiyada cookie yoxdursa bir dəfə `GET /auth/csrf`; 
 
 ### 3.9 Admin girişi və bootstrap
 
-- `POST /api/auth/login` (`AS:140-163`): `LoginRateLimiter.isBlocked(email,IP)` → 429 `auth.login_rate_limit`; istifadəçi yoxdur və ya BCrypt uyğun deyil → uğursuzluq sayılır, 401 `auth.invalid_credentials` (eyni cavab — hesab mövcudluğu açılmır); deaktiv → 401 `auth.account_disabled` (parol düz olandan sonra); uğurda email sayğacı silinir (IP qalır), refresh ilə sessiya. **Rol yoxlanmır** — istənilən parollu hesab girə bilər; admin panel ADMIN olmayanı klientdə rədd edir, amma cookie-lər artıq yazılıb (§9).
+- `POST /api/auth/login` (`AS:140-163`): `LoginRateLimiter.isBlocked(email,IP)` → 429 `auth.login_rate_limit`; istifadəçi yoxdur və ya BCrypt uyğun deyil → uğursuzluq sayılır, 401 `auth.invalid_credentials` (eyni cavab — hesab mövcudluğu açılmır); deaktiv → 401 `auth.account_disabled` (parol düz olandan sonra); parol düz və hesab aktivdirsə, **rol ADMIN deyilsə 403 `auth.password_login_admin_only`**, cookie yazılmır (2026-11-05; əvvəl: rol yoxlanmırdı, istənilən parollu hesab girə bilirdi); uğurda email sayğacı silinir (IP qalır), refresh ilə sessiya.
 - OTP ilə yaranan hesabların parolu `""`-dir → heç bir parolla girə bilməz (BCrypt boş hash-i qəbul etmir).
 - Bootstrap: `GET /admin/setup-status` → `registrationAllowed` = admin yoxdur və (prod deyil və ya `app.admin.bootstrap-secret` təyin olunub); `requiresBootstrapSecret`. `POST /admin/register` (`AS:71-100`): DB bootstrap kilidi, admin varsa/bağlıdırsa 403 `auth.admin_bootstrap_closed`, sirr təyin olunubsa sabit-zamanlı müqayisə → 403 `auth.admin_bootstrap_secret_invalid`, email təkrarı → 400 `auth.email_in_use`; super admin profili yaradılır; cavab 201, access cookie (refresh yox).
 
-### 3.10 Köhnə parol axınları (qərar gözləyir)
+### 3.10 Parol axınları — yalnız admin paneli (2026-11-05)
 
-Web girişi yalnız OTP-dir. Aşağıdakılar kodda qalır, istifadəçi axınında yeri yoxdur:
-- `/forgot-password` → `POST /api/auth/forgot-password {email, clientApp}`: email tapılmasa da eyni cavab; token hash kimi saxlanır, 1 saat; çatdırılma Telegram (söndürülü) → WhatsApp → email (admin klienti həmişə email) (`AS:195-264`). Email söndürülü **və** prod deyilsə link cavabda `devResetUrl` kimi qaytarılır (`AS:273-275`).
-- `/reset-password` → `validate` + `POST /reset-password`: parol dəyişir, refresh-lər ləğv olunur (`AS:293-312`) — **`sessions_revoked_at` qoyulmur**, mövcud access tokenlər ≤15 dəq işləyir.
-- Diler "Şifrəni dəyiş" (`POST /api/dashboard/change-password` → `AS.changePassword`, `AS:336-347`): OTP hesablarının parolu boşdur → həmişə 401 `auth.current_password_incorrect`; uğurda digər sessiyalar ləğv olunmur.
-- `DealerLoginForm.tsx` heç yerdə render olunmur.
+Sahibin qərarı: **şifrə ilə giriş yalnız adminlər üçündür**, dilerlər və alıcılar yalnız telefon + OTP ilə girir.
+
+| | Əvvəl | İndi |
+|---|---|---|
+| Web `/forgot-password`, `/reset-password`, `DealerLoginForm.tsx` | birbaşa URL ilə açılırdı, istifadəçi axınında yeri yox idi | **silindi** |
+| Diler "Şifrəni dəyiş" (`DealerAccountView`) + `POST /api/dashboard/change-password` + `AS.changePassword` + `ChangePasswordRequest` + `auth.current_password_incorrect` | OTP hesabında həmişə 401 qaytarırdı | **silindi** (endpoint 404) |
+| `POST /api/auth/login` | rol yoxlanmırdı | ADMIN olmayana 403 `auth.password_login_admin_only` |
+| `POST /api/auth/forgot-password` | istənilən hesaba link | yalnız ADMIN-ə link; qalanlarına eyni generic cavab, token yaranmır |
+| `POST /api/auth/reset-password` | istənilən hesabın parolunu dəyişirdi | token ADMIN-ə aid deyilsə 401 `auth.reset_token_invalid` |
+
+Admin panelinin giriş və parol bərpası (`apps/admin` `LoginView`, `ForgotPasswordView`, `ResetPasswordView`) dəyişmir. Reset linki 1 saat; çatdırılma admin klienti üçün həmişə email (`AS.forgotPassword`). Email söndürülü **və** prod deyilsə link cavabda `devResetUrl` kimi qaytarılır. Reset refresh-ləri ləğv edir, `sessions_revoked_at` qoymur — mövcud access tokenlər ≤15 dəq işləyir.
 
 ### 3.11 Telegram / WhatsApp kanalları — hazırkı vəziyyət
 
@@ -367,7 +372,7 @@ Qeyd: rate limit OTP-də **409**, login-də **429** — eyni məna, fərqli stat
 **Qərarlar:**
 - 2026-10-24 (owner): Telegram OTP/link söndürülür — webhook gizli açarla yoxlanana qədər.
 - 2026-10-24 (owner): "Bütün cihazlardan çıx" web + mobil; `/me` yalnız canlı refresh ilə uzadır.
-- Web girişi yalnız OTP; parol səhifələri (forgot/reset/change, `DealerLoginForm`) **qərar gözləyir** (saxla / sil).
+- Web girişi yalnız OTP; parol səhifələri 2026-11-05-də silindi, parol girişi yalnız admin üçündür (§3.10).
 
 **Açıq (🐞 — CASES.md, FLOW-HEALTH.md):**
 

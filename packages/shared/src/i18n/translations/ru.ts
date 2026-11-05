@@ -61,8 +61,6 @@ const ru: TranslationDictionary = {
   'auth.login.description':  'Войдите в аккаунт Avtoline',
   'auth.login.phone.title':  'Войти по мобильному номеру',
   'auth.login.phone.hint':   'Мы отправим SMS-код на ваш номер',
-  'auth.login.dealer.title': 'Вход для бизнеса',
-  'auth.login.dealer.hint':  'Войдите с помощью email и пароля',
 
   'auth.forgot.password':  'Забыли пароль',
   'auth.forgot.desc':      'Введите зарегистрированный email — мы отправим ссылку для сброса.',
@@ -1064,7 +1062,6 @@ const ru: TranslationDictionary = {
   'account.dealer.subtitle': 'Данные входа, контакты и безопасность',
   'account.section.identity': 'Аккаунт',
   'account.section.contact': 'Контакты',
-  'account.section.security': 'Безопасность',
   'account.identity.hint': 'Имя здесь не меняется. Email необязателен — добавьте при желании.',
   'account.email.optional': 'E-mail',
   'account.email.hint': 'Для уведомлений.',
@@ -1106,9 +1103,6 @@ const ru: TranslationDictionary = {
   'account.security.logoutAll.confirmTitle': 'Выйти на всех устройствах?',
   'account.security.logoutAll.confirmMessage': 'Телефон, планшет, компьютер — выход будет выполнен везде, где открыт аккаунт. Для повторного входа понадобится SMS-код.',
   'account.security.logoutAll.success': 'Выход выполнен на всех устройствах',
-  'account.changePassword': 'Сменить пароль',
-  'account.currentPassword':'Текущий пароль',
-  'account.passwordSaved':  'Пароль изменён',
   'account.noListings.title': 'Объявлений пока нет',
   'account.noListings.desc':  'Разместите первое объявление — это полностью бесплатно.',
 

@@ -1,6 +1,5 @@
 package com.cars.dashboard;
 
-import com.cars.auth.dto.ChangePasswordRequest;
 import com.cars.car.CarResponse;
 import com.cars.car.CarStatus;
 import com.cars.dealer.dto.DealerProfileUpdateRequest;
@@ -60,15 +59,6 @@ public class DashboardController {
             @Valid @RequestBody DealerProfileUpdateRequest request
     ) {
         return ResponseEntity.ok(dashboardService.updateProfile(user.getId(), request));
-    }
-
-    @PostMapping("/change-password")
-    public ResponseEntity<Void> changePassword(
-            @AuthenticationPrincipal User user,
-            @Valid @RequestBody ChangePasswordRequest request
-    ) {
-        dashboardService.changePassword(user.getId(), request);
-        return ResponseEntity.ok().build();
     }
 
     @PostMapping("/verification-request")
