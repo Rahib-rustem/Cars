@@ -1445,6 +1445,121 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bulkReasonNotOwned => 'объявление не ваше';
 
   @override
+  String get inquiryStageNew => 'Новый';
+
+  @override
+  String get inquiryStageContacted => 'Связались';
+
+  @override
+  String get inquiryStageNegotiating => 'Переговоры';
+
+  @override
+  String get inquiryStageSold => 'Продано';
+
+  @override
+  String get inquiryStageClosed => 'Закрыт';
+
+  @override
+  String get inquiryStageAll => 'Все';
+
+  @override
+  String inquiryStageWithCount(String stage, int count) {
+    return '$stage · $count';
+  }
+
+  @override
+  String get inquiryDealerSheetTitle => 'Этап и заметка';
+
+  @override
+  String get inquiryDealerNote => 'Заметка';
+
+  @override
+  String get inquiryDealerNoteHint => 'Видите только вы — покупатель не видит.';
+
+  @override
+  String get inquiryDealerSave => 'Сохранить';
+
+  @override
+  String get inquiryDealerSaved => 'Сохранено';
+
+  @override
+  String inquiryDealerSaveFailed(String reason) {
+    return 'Не сохранено: $reason';
+  }
+
+  @override
+  String get inquiryMarkCarSoldTitle => 'Отметить объявление проданным?';
+
+  @override
+  String get inquiryMarkCarSoldBody =>
+      'Этот запрос закончился продажей. Отметить и объявление как проданное?';
+
+  @override
+  String get inquiryMarkCarSoldYes => 'Да, отметить проданным';
+
+  @override
+  String get inquiryInsertTemplate => 'Шаблон';
+
+  @override
+  String get inquiryNoTemplates => 'Шаблонов пока нет.';
+
+  @override
+  String get replyTemplatesTitle => 'Шаблоны быстрых ответов';
+
+  @override
+  String get replyTemplatesIntro =>
+      'Ответы, которые вы пишете часто. Вставляются кнопкой «Шаблон» — можно изменить перед отправкой.';
+
+  @override
+  String get replyTemplatesAdd => 'Добавить шаблон';
+
+  @override
+  String get replyTemplatesName => 'Название';
+
+  @override
+  String get replyTemplatesText => 'Текст';
+
+  @override
+  String get replyTemplatesDelete => 'Удалить';
+
+  @override
+  String replyTemplatesDeleteConfirm(String title) {
+    return 'Удалить шаблон «$title»?';
+  }
+
+  @override
+  String replyTemplatesCount(int count) {
+    return '$count / 20';
+  }
+
+  @override
+  String get replyTemplatesEmpty => 'Шаблонов пока нет. Начните с примера:';
+
+  @override
+  String get replyTemplatesSampleAvailableTitle => 'В продаже';
+
+  @override
+  String get replyTemplatesSampleAvailableBody =>
+      'Здравствуйте! Машина ещё продаётся. Приезжайте посмотреть.';
+
+  @override
+  String get replyTemplatesSampleAddressTitle => 'Адрес';
+
+  @override
+  String get replyTemplatesSampleAddressBody =>
+      'Адрес салона: … Работаем 10:00–19:00.';
+
+  @override
+  String get replyTemplatesSampleCreditTitle => 'Кредит';
+
+  @override
+  String get replyTemplatesSampleCreditBody =>
+      'Эту машину можно купить и в кредит. Позвоните, чтобы узнать условия.';
+
+  @override
+  String get replyTemplatesManage => 'Управлять шаблонами';
+
+  @override
   String get listingStatsTitle => 'Статистика объявления';
 
   @override

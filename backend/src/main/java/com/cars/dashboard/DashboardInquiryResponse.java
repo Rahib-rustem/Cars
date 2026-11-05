@@ -28,6 +28,8 @@ public class DashboardInquiryResponse {
     private LocalDateTime createdAt;
     private LocalDateTime lastMessageAt;
     private List<InquiryMessageResponse> messages;
+    private com.cars.inquiry.InquiryDealerStatus dealerStatus;
+    private String dealerNote;
 
     public static DashboardInquiryResponse from(Inquiry inquiry) {
         InquiryResponse src = InquiryResponse.preview(inquiry, InquirySender.SELLER);
@@ -47,6 +49,8 @@ public class DashboardInquiryResponse {
                 .createdAt(src.getCreatedAt())
                 .lastMessageAt(src.getLastMessageAt())
                 .messages(List.of())
+                .dealerStatus(inquiry.getDealerStatus())
+                .dealerNote(inquiry.getDealerNote())
                 .build();
     }
 }

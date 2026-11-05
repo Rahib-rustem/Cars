@@ -24,6 +24,7 @@ import 'package:avtoline_mobile/src/features/salon/presentation/salon_screen.dar
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_preview_screen.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/listing_stats_screen.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/reply_templates_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_directory_screen.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_screen.dart';
@@ -228,6 +229,14 @@ class InquiriesRoute extends GoRouteData with $InquiriesRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const InquiriesScreen();
+}
+
+@TypedGoRoute<ReplyTemplatesRoute>(path: '/reply-templates')
+class ReplyTemplatesRoute extends GoRouteData with $ReplyTemplatesRoute {
+  const ReplyTemplatesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const ReplyTemplatesScreen();
 }
 
 @TypedGoRoute<InquiryDetailRoute>(path: '/inquiries/:inquiryId')

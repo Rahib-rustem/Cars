@@ -54,6 +54,19 @@ public class Inquiry {
     @Column(name = "last_sender", length = 16)
     private InquirySender lastSender;
 
+    /** Dealer's pipeline stage (V118) — never in a buyer-facing response. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "dealer_status", nullable = false, length = 20)
+    @Builder.Default
+    private InquiryDealerStatus dealerStatus = InquiryDealerStatus.NEW;
+
+    /** Dealer's private note (≤ 2000) — never in a buyer-facing response. */
+    @Column(name = "dealer_note", length = 2000)
+    private String dealerNote;
+
+    @Column(name = "dealer_status_changed_at")
+    private LocalDateTime dealerStatusChangedAt;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "car_id", nullable = false)
     private Car car;

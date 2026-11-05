@@ -1,5 +1,35 @@
 enum InquiryRole { buyer, seller }
 
+/// The salon's own stage for an inquiry — dealer only, never shown to the
+/// buyer (backend `InquiryDealerStatus`, web `inquiry.dealerStatus.*`).
+enum InquiryDealerStage {
+  newLead('NEW'),
+  contacted('CONTACTED'),
+  negotiating('NEGOTIATING'),
+  sold('SOLD'),
+  closed('CLOSED');
+
+  const InquiryDealerStage(this.code);
+
+  final String code;
+
+  static InquiryDealerStage? fromCode(String? code) {
+    for (final stage in values) {
+      if (stage.code == code) return stage;
+    }
+    return null;
+  }
+}
+
+/// A salon's quick reply, inserted into the message box (never sent alone).
+final class ReplyTemplate {
+  const ReplyTemplate({required this.id, required this.title, required this.body});
+
+  final int id;
+  final String title;
+  final String body;
+}
+
 final class InquiryMessage {
   const InquiryMessage({
     required this.id,
@@ -29,6 +59,8 @@ final class InquiryThread {
     this.listingTitle = '',
     this.listingImageUrl,
     this.lastMessageAt,
+    this.dealerStage,
+    this.dealerNote,
   });
 
   final int id;
@@ -49,7 +81,16 @@ final class InquiryThread {
   final String? listingImageUrl;
   final DateTime? lastMessageAt;
 
-  InquiryThread copyWith({bool? read, List<InquiryMessage>? messages}) =>
+  /// Salon's seller side only; `null` for buyers and private sellers.
+  final InquiryDealerStage? dealerStage;
+  final String? dealerNote;
+
+  InquiryThread copyWith({
+    bool? read,
+    List<InquiryMessage>? messages,
+    InquiryDealerStage? dealerStage,
+    String? dealerNote,
+  }) =>
       InquiryThread(
         id: id,
         role: role,
@@ -64,6 +105,8 @@ final class InquiryThread {
         listingTitle: listingTitle,
         listingImageUrl: listingImageUrl,
         lastMessageAt: lastMessageAt,
+        dealerStage: dealerStage ?? this.dealerStage,
+        dealerNote: dealerNote ?? this.dealerNote,
       );
 }
 

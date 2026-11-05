@@ -28,6 +28,7 @@ public class DashboardController {
 
     private final DashboardService dashboardService;
     private final BulkListingService bulkListingService;
+    private final DealerInquiryService dealerInquiryService;
 
     @GetMapping("/stats")
     public ResponseEntity<DealerStatsResponse> stats(
@@ -69,10 +70,56 @@ public class DashboardController {
     public ResponseEntity<Page<DashboardInquiryResponse>> inquiries(
             @AuthenticationPrincipal User user,
             @RequestParam(required = false) Boolean read,
+            @RequestParam(required = false) com.cars.inquiry.InquiryDealerStatus status,
             @PageableDefault(size = 20, sort = "lastMessageAt") Pageable pageable
     ) {
-        return ResponseEntity.ok(dashboardService.getMyInquiries(user.getId(), read, pageable));
+        return ResponseEntity.ok(dashboardService.getMyInquiries(user.getId(), read, status, pageable));
     }
+
+    @PatchMapping("/inquiries/{id}")
+    public ResponseEntity<DashboardInquiryResponse> updateInquiry(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateDealerInquiryRequest request
+    ) {
+        return ResponseEntity.ok(dealerInquiryService.update(user.getId(), id, request));
+    }
+
+    @GetMapping("/inquiries/status-counts")
+    public ResponseEntity<java.util.Map<com.cars.inquiry.InquiryDealerStatus, Long>> inquiryStatusCounts(
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(dealerInquiryService.statusCounts(user.getId()));
+    }
+
+    @GetMapping("/reply-templates")
+    public ResponseEntity<java.util.List<ReplyTemplateResponse>> replyTemplates(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(dealerInquiryService.templates(user.getId()));
+    }
+
+    @PostMapping("/reply-templates")
+    public ResponseEntity<ReplyTemplateResponse> createReplyTemplate(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody ReplyTemplateRequest request
+    ) {
+        return ResponseEntity.ok(dealerInquiryService.create(user.getId(), request));
+    }
+
+    @PutMapping("/reply-templates/{id}")
+    public ResponseEntity<ReplyTemplateResponse> updateReplyTemplate(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id,
+            @Valid @RequestBody ReplyTemplateRequest request
+    ) {
+        return ResponseEntity.ok(dealerInquiryService.update(user.getId(), id, request));
+    }
+
+    @DeleteMapping("/reply-templates/{id}")
+    public ResponseEntity<Void> deleteReplyTemplate(@AuthenticationPrincipal User user, @PathVariable Long id) {
+        dealerInquiryService.delete(user.getId(), id);
+        return ResponseEntity.noContent().build();
+    }
+
 
     @GetMapping("/profile")
     public ResponseEntity<DealerProfileResponse> profile(@AuthenticationPrincipal User user) {

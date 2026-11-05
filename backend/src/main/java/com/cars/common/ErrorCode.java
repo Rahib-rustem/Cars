@@ -100,6 +100,8 @@ public enum ErrorCode {
     IMPORT_RATE_LIMIT("import.rate_limit"),
     LISTING_BULK_TOO_MANY("listing.bulk_too_many"),
     LISTING_BULK_NOT_APPLICABLE("listing.bulk_not_applicable"),
+    REPLY_TEMPLATE_LIMIT_REACHED("reply_template.limit_reached"),
+    REPLY_TEMPLATE_NOT_FOUND("reply_template.not_found"),
     NOTIFICATION_PREFERENCE_NOT_CONFIGURABLE("notification.preference_not_configurable"),
     /** “Sifarişlə” only for active verified salons */
     LISTING_ORDER_REQUIRES_SALON("listing.order_requires_salon"),

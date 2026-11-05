@@ -117,7 +117,18 @@ public class DashboardService {
 
     @Transactional(readOnly = true)
     public Page<DashboardInquiryResponse> getMyInquiries(Long userId, Boolean read, Pageable pageable) {
+        return getMyInquiries(userId, read, null, pageable);
+    }
+
+    /** {@code status} filters by the dealer's own pipeline stage (and wins over {@code read}). */
+    @Transactional(readOnly = true)
+    public Page<DashboardInquiryResponse> getMyInquiries(Long userId, Boolean read,
+                                                         com.cars.inquiry.InquiryDealerStatus status, Pageable pageable) {
         Dealer dealer = dealerService.getDealerByUserId(userId);
+        if (status != null) {
+            return inquiryRepository.findByCarDealerIdAndDealerStatus(dealer.getId(), status, pageable)
+                    .map(DashboardInquiryResponse::from);
+        }
         Page<Inquiry> page = read == null
                 ? inquiryRepository.findByCarDealerId(dealer.getId(), pageable)
                 : inquiryRepository.findByCarDealerIdAndRead(dealer.getId(), read, pageable);

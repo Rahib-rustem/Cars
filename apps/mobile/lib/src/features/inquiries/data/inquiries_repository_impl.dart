@@ -61,7 +61,10 @@ final class InquiriesRepositoryImpl implements InquiriesRepository {
     }
   }
 
-  InquiryThread _thread(InquiryResponse source) {
+  /// Also used by the salon's stage-filtered list ([DealerInquiryRepositoryImpl]).
+  static InquiryThread mapThread(InquiryResponse source) => _thread(source);
+
+  static InquiryThread _thread(InquiryResponse source) {
     final id = source.id;
     if (id == null) throw const FormatException('Inquiry id is missing');
     final role = source.viewerRole == InquiryResponseViewerRoleEnum.SELLER
@@ -81,10 +84,12 @@ final class InquiriesRepositoryImpl implements InquiriesRepository {
       listingTitle: source.carTitle?.trim() ?? '',
       listingImageUrl: source.carImageUrl,
       lastMessageAt: source.lastMessageAt,
+      dealerStage: InquiryDealerStage.fromCode(source.dealerStatus?.value),
+      dealerNote: source.dealerNote,
     );
   }
 
-  InquiryMessage _message(InquiryMessageResponse source) {
+  static InquiryMessage _message(InquiryMessageResponse source) {
     final id = source.id;
     if (id == null) {
       throw const FormatException('Inquiry message id is missing');

@@ -8,7 +8,11 @@ import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/config/environment_provider.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/inquiries/domain/dealer_inquiry_repository.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_stage_label.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiry_detail_controller.dart';
 import 'package:avtoline_mobile/src/features/inquiries/realtime/inquiry_realtime_client.dart';
@@ -58,14 +62,121 @@ class _InquiryDetailScreenState extends ConsumerState<InquiryDetailScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(
-        _controller.thread?.listingTitle ?? context.l10n.inquiriesTitle,
+  Widget build(BuildContext context) {
+    final thread = _controller.thread;
+    // The salon's own tools — seller side of a dealer listing only.
+    final salon = thread != null && thread.role == InquiryRole.seller && thread.dealerStage != null;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(thread?.listingTitle ?? context.l10n.inquiriesTitle),
+        actions: [
+          if (salon) ...[
+            IconButton(
+              key: const Key('inquiryInsertTemplate'),
+              onPressed: _pickTemplate,
+              icon: const Icon(Icons.quickreply_outlined),
+              tooltip: context.l10n.inquiryInsertTemplate,
+            ),
+            IconButton(
+              key: const Key('inquiryDealerSheet'),
+              onPressed: () => _openDealerSheet(thread),
+              icon: const Icon(Icons.flag_outlined),
+              tooltip: context.l10n.inquiryDealerSheetTitle,
+            ),
+          ],
+        ],
       ),
-    ),
-    body: SafeArea(child: _body()),
-  );
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (salon)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, 0),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: InquiryStageChip(key: const Key('inquiryDetailStage'), stage: thread.dealerStage!),
+                ),
+              ),
+            Expanded(child: _body()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _pickTemplate() async {
+    final l10n = context.l10n;
+    final result = await ref.read(dealerInquiryRepositoryProvider).templates();
+    if (!mounted) return;
+    final templates = switch (result) {
+      Success(value: final v) => v,
+      Failure() => const <ReplyTemplate>[],
+    };
+    final picked = await showModalBottomSheet<ReplyTemplate>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            if (templates.isEmpty) ListTile(title: Text(l10n.inquiryNoTemplates)),
+            for (final t in templates)
+              ListTile(
+                title: Text(t.title),
+                subtitle: Text(t.body, maxLines: 2, overflow: TextOverflow.ellipsis),
+                onTap: () => Navigator.of(context).pop(t),
+              ),
+            ListTile(
+              leading: const Icon(Icons.edit_note),
+              title: Text(l10n.replyTemplatesManage),
+              onTap: () {
+                Navigator.of(context).pop();
+                const ReplyTemplatesRoute().push<void>(this.context);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+    if (picked == null) return;
+    // Inserted, never sent — the dealer can still edit it.
+    final current = _message.text.trimRight();
+    _message.text = current.isEmpty ? picked.body : '$current\n${picked.body}';
+  }
+
+  Future<void> _openDealerSheet(InquiryThread thread) async {
+    final l10n = context.l10n;
+    final saved = await showModalBottomSheet<({InquiryDealerStage? stage, String? note})>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => DealerInquirySheet(thread: thread, repository: ref.read(dealerInquiryRepositoryProvider)),
+    );
+    if (saved == null || !mounted) return;
+    final becameSold = saved.stage == InquiryDealerStage.sold && thread.dealerStage != InquiryDealerStage.sold;
+    _controller.applyDealerFields(saved.stage, saved.note);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.inquiryDealerSaved)));
+    final listingId = thread.listingId;
+    if (!becameSold || listingId == null) return;
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.inquiryMarkCarSoldTitle),
+        content: Text(l10n.inquiryMarkCarSoldBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l10n.bulkCancel)),
+          FilledButton(onPressed: () => Navigator.of(context).pop(true), child: Text(l10n.inquiryMarkCarSoldYes)),
+        ],
+      ),
+    );
+    if (yes == true) {
+      final result = await ref.read(listingManagementRepositoryProvider).markSold(listingId);
+      if (!mounted) return;
+      if (result case Failure(failure: final f)) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.inquiryDealerSaveFailed(f.code))),
+        );
+      }
+    }
+  }
 
   Widget _body() {
     if (_controller.loading && _controller.thread == null) {
@@ -319,3 +430,103 @@ class _Composer extends StatelessWidget {
     ),
   );
 }
+
+/// Stage + private note for one conversation — web's `DealerInquiryBar`.
+/// Pops with what the server saved, or nothing when the dealer closes it.
+class DealerInquirySheet extends StatefulWidget {
+  const DealerInquirySheet({required this.thread, required this.repository, super.key});
+
+  final InquiryThread thread;
+  final DealerInquiryRepository repository;
+
+  @override
+  State<DealerInquirySheet> createState() => _DealerInquirySheetState();
+}
+
+class _DealerInquirySheetState extends State<DealerInquirySheet> {
+  late InquiryDealerStage _stage = widget.thread.dealerStage ?? InquiryDealerStage.newLead;
+  late final _note = TextEditingController(text: widget.thread.dealerNote ?? '');
+  bool _saving = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _note.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    final result = await widget.repository.update(widget.thread.id, stage: _stage, note: _note.text);
+    if (!mounted) return;
+    switch (result) {
+      case Success(value: final saved):
+        Navigator.of(context).pop(saved);
+      case Failure(failure: final f):
+        setState(() {
+          _saving = false;
+          _error = f.code;
+        });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: EdgeInsets.only(
+        left: AppSpacing.lg,
+        right: AppSpacing.lg,
+        top: AppSpacing.lg,
+        bottom: MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.inquiryDealerSheetTitle, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: [
+              for (final s in InquiryDealerStage.values)
+                ChoiceChip(
+                  key: Key('stage-${s.code}'),
+                  label: Text(inquiryStageLabel(context, s)),
+                  selected: _stage == s,
+                  onSelected: (_) => setState(() => _stage = s),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          TextField(
+            key: const Key('dealerNote'),
+            controller: _note,
+            maxLength: 2000,
+            minLines: 2,
+            maxLines: 5,
+            decoration: InputDecoration(
+              labelText: l10n.inquiryDealerNote,
+              helperText: l10n.inquiryDealerNoteHint,
+            ),
+          ),
+          if (_error != null)
+            Text(
+              l10n.inquiryDealerSaveFailed(_error!),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          const SizedBox(height: AppSpacing.sm),
+          FilledButton(
+            onPressed: _saving ? null : _save,
+            child: Text(l10n.inquiryDealerSave),
+          ),
+        ],
+      ),
+    );
+  }
+}
+

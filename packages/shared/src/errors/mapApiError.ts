@@ -22,6 +22,8 @@ export const ERROR_I18N_KEYS = {
   'listing.bulk_too_many': 'error.listing.bulk_too_many',
   'listing.bulk_not_applicable': 'error.listing.bulk_not_applicable',
   'listing.bulk_price_invalid': 'error.listing.bulk_price_invalid',
+  'reply_template.limit_reached': 'error.reply_template.limit_reached',
+  'reply_template.not_found': 'error.reply_template.not_found',
   'notification.preference_not_configurable': 'error.notification.preference_not_configurable',
   'auth.otp_invalid': 'error.auth.otp_invalid',
   'auth.otp_expired': 'error.auth.otp_expired',

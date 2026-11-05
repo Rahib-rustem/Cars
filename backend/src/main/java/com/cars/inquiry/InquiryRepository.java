@@ -53,6 +53,11 @@ public interface InquiryRepository extends JpaRepository<Inquiry, Long> {
             "OR (du.id = :userId AND i.read = false)")
     long countMobileUnreadByUserId(@Param("userId") Long userId);
     Page<Inquiry> findByCarDealerIdAndRead(Long dealerId, boolean read, Pageable pageable);
+
+    Page<Inquiry> findByCarDealerIdAndDealerStatus(Long dealerId, InquiryDealerStatus status, Pageable pageable);
+
+    @Query("SELECT i.dealerStatus, COUNT(i) FROM Inquiry i WHERE i.car.dealer.id = :dealerId GROUP BY i.dealerStatus")
+    java.util.List<Object[]> countByDealerStatus(@Param("dealerId") Long dealerId);
     long countByCarDealerIdAndReadFalse(Long dealerId);
     long countByCarDealerIdAndCreatedAtAfter(Long dealerId, java.time.LocalDateTime after);
 

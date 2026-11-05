@@ -43,7 +43,7 @@ class MobileDashboardControllerTest {
     @BeforeEach
     void setUp() {
         dashboardService = mock(DashboardService.class);
-        controller = new MobileDashboardController(dashboardService);
+        controller = new MobileDashboardController(dashboardService, mock(com.cars.dashboard.DealerInquiryService.class));
         user = User.builder().id(3572L).phone("+994123612964").role(Role.DEALER).build();
     }
 

@@ -13,6 +13,8 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_controller.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/inquiries_providers.dart';
+import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_stage_label.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_thread_tile.dart';
 import 'package:avtoline_mobile/src/features/inquiries/realtime/inquiry_realtime_client.dart';
 
@@ -26,12 +28,15 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
   late final InquiriesController _controller;
   late final InquiryRealtimeClient _realtime;
   SessionStatus? _lastKnownStatus;
+  bool _countsRequested = false;
 
   @override
   void initState() {
     super.initState();
-    _controller = InquiriesController(ref.read(inquiriesRepositoryProvider))
-      ..addListener(_refresh);
+    _controller = InquiriesController(
+      ref.read(inquiriesRepositoryProvider),
+      ref.read(dealerInquiryRepositoryProvider),
+    )..addListener(_refresh);
     _realtime = InquiryRealtimeClient(
       ref.read(inquiriesRepositoryProvider),
       ref.read(appEnvironmentProvider).apiBaseUri,
@@ -83,10 +88,31 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
     }
     _lastKnownStatus = status;
     final authenticated = status == SessionStatus.authenticated;
+    final dealer = authenticated &&
+        ref.watch(sessionControllerProvider.select((s) => s.user?.role)) == 'DEALER';
+    if (dealer && !_countsRequested) {
+      _countsRequested = true;
+      Future<void>.microtask(_controller.loadStageCounts);
+    }
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.inquiriesTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.inquiriesTitle),
+        actions: [
+          if (dealer)
+            IconButton(
+              onPressed: () => const ReplyTemplatesRoute().push<void>(context),
+              icon: const Icon(Icons.quickreply_outlined),
+              tooltip: context.l10n.replyTemplatesManage,
+            ),
+        ],
+      ),
       body: authenticated
-          ? _body()
+          ? Column(
+              children: [
+                if (dealer) _StageFilter(controller: _controller),
+                Expanded(child: _body()),
+              ],
+            )
           : SignInRequiredView(
               onSignIn: () => const OtpRoute().push<void>(context),
             ),
@@ -147,6 +173,11 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
                 inquiryId: thread.id,
               ).push<void>(context);
               _controller.markThreadRead(thread.id);
+              // The salon may have changed the stage in the thread.
+              if (thread.dealerStage != null) {
+                await _controller.load();
+                await _controller.loadStageCounts();
+              }
             },
           );
         },
@@ -195,4 +226,42 @@ class _InquiriesSkeleton extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// The salon's stage filter with counts — web's inquiry tabs.
+class _StageFilter extends StatelessWidget {
+  const _StageFilter({required this.controller});
+
+  final InquiriesController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final counts = controller.stageCounts;
+    String label(InquiryDealerStage s) => counts == null
+        ? inquiryStageLabel(context, s)
+        : context.l10n.inquiryStageWithCount(inquiryStageLabel(context, s), counts[s] ?? 0);
+    return SizedBox(
+      height: 48,
+      child: ListView(
+        key: const Key('inquiryStageFilter'),
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+        children: [
+          ChoiceChip(
+            label: Text(context.l10n.inquiryStageAll),
+            selected: controller.stage == null,
+            onSelected: (_) => controller.selectStage(null),
+          ),
+          for (final s in InquiryDealerStage.values) ...[
+            const SizedBox(width: AppSpacing.xs),
+            ChoiceChip(
+              label: Text(label(s)),
+              selected: controller.stage == s,
+              onSelected: (_) => controller.selectStage(s),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }

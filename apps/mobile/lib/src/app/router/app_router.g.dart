@@ -12,6 +12,7 @@ List<RouteBase> get $appRoutes => [
   $dealerDetailRoute,
   $dealerDirectoryRoute,
   $otpRoute,
+  $replyTemplatesRoute,
   $inquiryDetailRoute,
   $personalProfileRoute,
   $settingsRoute,
@@ -326,6 +327,33 @@ mixin $OtpRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/auth/otp');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $replyTemplatesRoute => GoRouteData.$route(
+  path: '/reply-templates',
+  hasOverriddenOnExit: false,
+  factory: $ReplyTemplatesRoute._fromState,
+);
+
+mixin $ReplyTemplatesRoute on GoRouteData {
+  static ReplyTemplatesRoute _fromState(GoRouterState state) =>
+      const ReplyTemplatesRoute();
+
+  @override
+  String get location => GoRouteData.$location('/reply-templates');
 
   @override
   void go(BuildContext context) => context.go(location);

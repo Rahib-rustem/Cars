@@ -62,6 +62,8 @@ import 'package:avtoline_mobile_api/src/model/presign_response.dart';
 import 'package:avtoline_mobile_api/src/model/price_assessment_request.dart';
 import 'package:avtoline_mobile_api/src/model/price_outlier_assessment.dart';
 import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
+import 'package:avtoline_mobile_api/src/model/reply_template_request.dart';
+import 'package:avtoline_mobile_api/src/model/reply_template_response.dart';
 import 'package:avtoline_mobile_api/src/model/report_listing_request.dart';
 import 'package:avtoline_mobile_api/src/model/salon_profile_data.dart';
 import 'package:avtoline_mobile_api/src/model/salon_profile_request.dart';
@@ -69,6 +71,7 @@ import 'package:avtoline_mobile_api/src/model/search_suggestion.dart';
 import 'package:avtoline_mobile_api/src/model/send_inquiry_request.dart';
 import 'package:avtoline_mobile_api/src/model/sort_object.dart';
 import 'package:avtoline_mobile_api/src/model/stats_totals.dart';
+import 'package:avtoline_mobile_api/src/model/update_dealer_inquiry_request.dart';
 import 'package:avtoline_mobile_api/src/model/update_notification_preference_request.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_fuel_type_response.dart';
@@ -302,6 +305,12 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'RegisterDeviceRequest':
       return RegisterDeviceRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'ReplyTemplateRequest':
+      return ReplyTemplateRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'ReplyTemplateResponse':
+      return ReplyTemplateResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'ReportListingRequest':
       return ReportListingRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -321,6 +330,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return SortObject.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'StatsTotals':
       return StatsTotals.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'UpdateDealerInquiryRequest':
+      return UpdateDealerInquiryRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'UpdateNotificationPreferenceRequest':
       return UpdateNotificationPreferenceRequest.fromJson(
             value as Map<String, dynamic>,

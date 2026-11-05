@@ -1441,6 +1441,122 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulkReasonNotOwned => 'the listing is not yours';
 
   @override
+  String get inquiryStageNew => 'New';
+
+  @override
+  String get inquiryStageContacted => 'Contacted';
+
+  @override
+  String get inquiryStageNegotiating => 'Negotiating';
+
+  @override
+  String get inquiryStageSold => 'Sold';
+
+  @override
+  String get inquiryStageClosed => 'Closed';
+
+  @override
+  String get inquiryStageAll => 'All';
+
+  @override
+  String inquiryStageWithCount(String stage, int count) {
+    return '$stage · $count';
+  }
+
+  @override
+  String get inquiryDealerSheetTitle => 'Stage and note';
+
+  @override
+  String get inquiryDealerNote => 'Note';
+
+  @override
+  String get inquiryDealerNoteHint =>
+      'Only you see this — the buyer never does.';
+
+  @override
+  String get inquiryDealerSave => 'Save';
+
+  @override
+  String get inquiryDealerSaved => 'Saved';
+
+  @override
+  String inquiryDealerSaveFailed(String reason) {
+    return 'Not saved: $reason';
+  }
+
+  @override
+  String get inquiryMarkCarSoldTitle => 'Mark the listing sold too?';
+
+  @override
+  String get inquiryMarkCarSoldBody =>
+      'This inquiry ended in a sale. Mark the listing as sold as well?';
+
+  @override
+  String get inquiryMarkCarSoldYes => 'Yes, mark the listing sold';
+
+  @override
+  String get inquiryInsertTemplate => 'Template';
+
+  @override
+  String get inquiryNoTemplates => 'No templates yet.';
+
+  @override
+  String get replyTemplatesTitle => 'Quick-reply templates';
+
+  @override
+  String get replyTemplatesIntro =>
+      'Answers you write often. Insert one with \"Template\" while writing — you can change it before sending.';
+
+  @override
+  String get replyTemplatesAdd => 'Add template';
+
+  @override
+  String get replyTemplatesName => 'Name';
+
+  @override
+  String get replyTemplatesText => 'Text';
+
+  @override
+  String get replyTemplatesDelete => 'Delete';
+
+  @override
+  String replyTemplatesDeleteConfirm(String title) {
+    return 'Delete the \"$title\" template?';
+  }
+
+  @override
+  String replyTemplatesCount(int count) {
+    return '$count / 20';
+  }
+
+  @override
+  String get replyTemplatesEmpty => 'No templates yet. Start from an example:';
+
+  @override
+  String get replyTemplatesSampleAvailableTitle => 'Still for sale';
+
+  @override
+  String get replyTemplatesSampleAvailableBody =>
+      'Hello! The car is still for sale. You are welcome to come and see it.';
+
+  @override
+  String get replyTemplatesSampleAddressTitle => 'Address';
+
+  @override
+  String get replyTemplatesSampleAddressBody =>
+      'Our showroom address: … Open 10:00–19:00.';
+
+  @override
+  String get replyTemplatesSampleCreditTitle => 'Credit';
+
+  @override
+  String get replyTemplatesSampleCreditBody =>
+      'You can also buy this car on credit. Call us for the terms.';
+
+  @override
+  String get replyTemplatesManage => 'Manage templates';
+
+  @override
   String get listingStatsTitle => 'Listing statistics';
 
   @override

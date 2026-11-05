@@ -27,6 +27,12 @@ abstract class _$DashboardInquiryResponseCWProxy {
 
   DashboardInquiryResponse createdAt(DateTime? createdAt);
 
+  DashboardInquiryResponse dealerNote(String? dealerNote);
+
+  DashboardInquiryResponse dealerStatus(
+    DashboardInquiryResponseDealerStatusEnum? dealerStatus,
+  );
+
   DashboardInquiryResponse id(int? id);
 
   DashboardInquiryResponse lastMessageAt(DateTime? lastMessageAt);
@@ -54,6 +60,8 @@ abstract class _$DashboardInquiryResponseCWProxy {
     String? contactName,
     String? contactPhone,
     DateTime? createdAt,
+    String? dealerNote,
+    DashboardInquiryResponseDealerStatusEnum? dealerStatus,
     int? id,
     DateTime? lastMessageAt,
     String? message,
@@ -107,6 +115,15 @@ class _$DashboardInquiryResponseCWProxyImpl
       this(createdAt: createdAt);
 
   @override
+  DashboardInquiryResponse dealerNote(String? dealerNote) =>
+      this(dealerNote: dealerNote);
+
+  @override
+  DashboardInquiryResponse dealerStatus(
+    DashboardInquiryResponseDealerStatusEnum? dealerStatus,
+  ) => this(dealerStatus: dealerStatus);
+
+  @override
   DashboardInquiryResponse id(int? id) => this(id: id);
 
   @override
@@ -141,6 +158,8 @@ class _$DashboardInquiryResponseCWProxyImpl
     Object? contactName = const $CopyWithPlaceholder(),
     Object? contactPhone = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
+    Object? dealerNote = const $CopyWithPlaceholder(),
+    Object? dealerStatus = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),
     Object? lastMessageAt = const $CopyWithPlaceholder(),
     Object? message = const $CopyWithPlaceholder(),
@@ -188,6 +207,14 @@ class _$DashboardInquiryResponseCWProxyImpl
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
           : createdAt as DateTime?,
+      dealerNote: dealerNote == const $CopyWithPlaceholder()
+          ? _value.dealerNote
+          // ignore: cast_nullable_to_non_nullable
+          : dealerNote as String?,
+      dealerStatus: dealerStatus == const $CopyWithPlaceholder()
+          ? _value.dealerStatus
+          // ignore: cast_nullable_to_non_nullable
+          : dealerStatus as DashboardInquiryResponseDealerStatusEnum?,
       id: id == const $CopyWithPlaceholder()
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
@@ -240,6 +267,14 @@ DashboardInquiryResponse _$DashboardInquiryResponseFromJson(
       'createdAt',
       (v) => v == null ? null : DateTime.parse(v as String),
     ),
+    dealerNote: $checkedConvert('dealerNote', (v) => v as String?),
+    dealerStatus: $checkedConvert(
+      'dealerStatus',
+      (v) => $enumDecodeNullable(
+        _$DashboardInquiryResponseDealerStatusEnumEnumMap,
+        v,
+      ),
+    ),
     id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
     lastMessageAt: $checkedConvert(
       'lastMessageAt',
@@ -272,9 +307,20 @@ Map<String, dynamic> _$DashboardInquiryResponseToJson(
   'contactName': ?instance.contactName,
   'contactPhone': ?instance.contactPhone,
   'createdAt': ?instance.createdAt?.toIso8601String(),
+  'dealerNote': ?instance.dealerNote,
+  'dealerStatus':
+      ?_$DashboardInquiryResponseDealerStatusEnumEnumMap[instance.dealerStatus],
   'id': ?instance.id,
   'lastMessageAt': ?instance.lastMessageAt?.toIso8601String(),
   'message': ?instance.message,
   'messages': ?instance.messages?.map((e) => e.toJson()).toList(),
   'read': ?instance.read,
+};
+
+const _$DashboardInquiryResponseDealerStatusEnumEnumMap = {
+  DashboardInquiryResponseDealerStatusEnum.NEW: 'NEW',
+  DashboardInquiryResponseDealerStatusEnum.CONTACTED: 'CONTACTED',
+  DashboardInquiryResponseDealerStatusEnum.NEGOTIATING: 'NEGOTIATING',
+  DashboardInquiryResponseDealerStatusEnum.SOLD: 'SOLD',
+  DashboardInquiryResponseDealerStatusEnum.CLOSED: 'CLOSED',
 };

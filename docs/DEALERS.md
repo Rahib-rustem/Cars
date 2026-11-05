@@ -328,6 +328,9 @@ against this path; use `/admin/salon-reviews`.
 | GET | `/listings` | Own listings, each with `stats30d` (2026-11-05) |
 | GET | `/listings/{id}/stats?days=1..90` (or `from`/`to`) | One listing's activity per Baku day (2026-11-05) |
 | POST | `/listings/bulk` | Sold / bump / change price / delete on ≤ 100 own listings (2026-11-05) |
+| PATCH | `/inquiries/{id}` | Salon stage + private note (2026-11-05) |
+| GET | `/inquiries?status=`, `/inquiries/status-counts` | Stage filter and counts (2026-11-05) |
+| GET/POST/PUT/DELETE | `/reply-templates[/{id}]` | Quick replies, ≤ 20 — [`flows/dealer-inquiries`](./flows/dealer-inquiries/FLOW.md) |
 | GET | `/import/template?format=xlsx\|csv` | Bulk-import template (2026-11-05) |
 | POST | `/import/preview` (multipart), `/import/commit` | Check a file row by row, then create DRAFT listings — [`flows/dealer-import`](./flows/dealer-import/FLOW.md) |
 | GET | `/inquiries` | Own inquiries |

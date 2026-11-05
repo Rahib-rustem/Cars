@@ -31,11 +31,11 @@
     "name" : "Mobile devices",
     "description" : "Authenticated push subscription lifecycle"
   }, {
-    "name" : "Mobile bootstrap",
-    "description" : "Version gate and maintenance state before authentication"
-  }, {
     "name" : "Mobile dashboard",
     "description" : "Dealer KPI overview: stats, recent listings, recent inquiries"
+  }, {
+    "name" : "Mobile bootstrap",
+    "description" : "Version gate and maintenance state before authentication"
   } ],
   "paths" : {
     "/api/mobile/v1/notifications/preferences/{category}" : {
@@ -262,6 +262,67 @@
                 }
               }
             }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dashboard/reply-templates/{id}" : {
+      "put" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "updateReplyTemplate",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReplyTemplateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ReplyTemplateResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      },
+      "delete" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "deleteReplyTemplate",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
           }
         },
         "security" : [ {
@@ -919,6 +980,59 @@
         } ]
       }
     },
+    "/api/mobile/v1/dashboard/reply-templates" : {
+      "get" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "replyTemplates",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ReplyTemplateResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      },
+      "post" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "createReplyTemplate",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ReplyTemplateRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ReplyTemplateResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/catalog/listings/{id}/view" : {
       "post" : {
         "tags" : [ "mobile-catalog-controller" ],
@@ -1223,6 +1337,46 @@
         }
       }
     },
+    "/api/mobile/v1/dashboard/inquiries/{id}" : {
+      "patch" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "updateInquiry",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateDealerInquiryRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DashboardInquiryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/search/suggest" : {
       "get" : {
         "tags" : [ "mobile-search-controller" ],
@@ -1403,6 +1557,14 @@
             "type" : "integer",
             "format" : "int32",
             "default" : 20
+          }
+        }, {
+          "name" : "dealerStatus",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "NEW", "CONTACTED", "NEGOTIATING", "SOLD", "CLOSED" ]
           }
         } ],
         "responses" : {
@@ -1756,6 +1918,31 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/PageDashboardInquiryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dashboard/inquiries/status-counts" : {
+      "get" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "inquiryStatusCounts",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "object",
+                  "additionalProperties" : {
+                    "type" : "integer",
+                    "format" : "int64"
+                  }
                 }
               }
             }
@@ -3334,6 +3521,45 @@
           }
         }
       },
+      "ReplyTemplateRequest" : {
+        "required" : [ "body", "title" ],
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "maxLength" : 1000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "title" : {
+            "maxLength" : 60,
+            "minLength" : 0,
+            "type" : "string"
+          }
+        }
+      },
+      "ReplyTemplateResponse" : {
+        "type" : "object",
+        "properties" : {
+          "body" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "sortOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        }
+      },
       "AccountProfileUpdateRequest" : {
         "type" : "object",
         "properties" : {
@@ -3811,6 +4037,13 @@
             "type" : "string",
             "format" : "date-time"
           },
+          "dealerNote" : {
+            "type" : "string"
+          },
+          "dealerStatus" : {
+            "type" : "string",
+            "enum" : [ "NEW", "CONTACTED", "NEGOTIATING", "SOLD", "CLOSED" ]
+          },
           "id" : {
             "type" : "integer",
             "format" : "int64"
@@ -4280,6 +4513,84 @@
           },
           "message" : {
             "type" : "string"
+          }
+        }
+      },
+      "UpdateDealerInquiryRequest" : {
+        "type" : "object",
+        "properties" : {
+          "dealerNote" : {
+            "maxLength" : 2000,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "dealerStatus" : {
+            "type" : "string",
+            "enum" : [ "NEW", "CONTACTED", "NEGOTIATING", "SOLD", "CLOSED" ]
+          }
+        }
+      },
+      "DashboardInquiryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "awaitingYourReply" : {
+            "type" : "boolean"
+          },
+          "canSend" : {
+            "type" : "boolean"
+          },
+          "carId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "carImageUrl" : {
+            "type" : "string"
+          },
+          "carSlug" : {
+            "type" : "string"
+          },
+          "carTitle" : {
+            "type" : "string"
+          },
+          "contactEmail" : {
+            "type" : "string"
+          },
+          "contactName" : {
+            "type" : "string"
+          },
+          "contactPhone" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "dealerNote" : {
+            "type" : "string"
+          },
+          "dealerStatus" : {
+            "type" : "string",
+            "enum" : [ "NEW", "CONTACTED", "NEGOTIATING", "SOLD", "CLOSED" ]
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "lastMessageAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "messages" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/InquiryMessageResponse"
+            }
+          },
+          "read" : {
+            "type" : "boolean"
           }
         }
       },
@@ -4960,63 +5271,6 @@
           },
           "totals" : {
             "$ref" : "#/components/schemas/StatsTotals"
-          }
-        }
-      },
-      "DashboardInquiryResponse" : {
-        "type" : "object",
-        "properties" : {
-          "awaitingYourReply" : {
-            "type" : "boolean"
-          },
-          "canSend" : {
-            "type" : "boolean"
-          },
-          "carId" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "carImageUrl" : {
-            "type" : "string"
-          },
-          "carSlug" : {
-            "type" : "string"
-          },
-          "carTitle" : {
-            "type" : "string"
-          },
-          "contactEmail" : {
-            "type" : "string"
-          },
-          "contactName" : {
-            "type" : "string"
-          },
-          "contactPhone" : {
-            "type" : "string"
-          },
-          "createdAt" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "id" : {
-            "type" : "integer",
-            "format" : "int64"
-          },
-          "lastMessageAt" : {
-            "type" : "string",
-            "format" : "date-time"
-          },
-          "message" : {
-            "type" : "string"
-          },
-          "messages" : {
-            "type" : "array",
-            "items" : {
-              "$ref" : "#/components/schemas/InquiryMessageResponse"
-            }
-          },
-          "read" : {
-            "type" : "boolean"
           }
         }
       },

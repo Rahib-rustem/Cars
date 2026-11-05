@@ -2758,6 +2758,210 @@ abstract class AppLocalizations {
   /// **'elan sizin deyil'**
   String get bulkReasonNotOwned;
 
+  /// No description provided for @inquiryStageNew.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni'**
+  String get inquiryStageNew;
+
+  /// No description provided for @inquiryStageContacted.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqə saxlanıldı'**
+  String get inquiryStageContacted;
+
+  /// No description provided for @inquiryStageNegotiating.
+  ///
+  /// In az, this message translates to:
+  /// **'Danışıqda'**
+  String get inquiryStageNegotiating;
+
+  /// No description provided for @inquiryStageSold.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıldı'**
+  String get inquiryStageSold;
+
+  /// No description provided for @inquiryStageClosed.
+  ///
+  /// In az, this message translates to:
+  /// **'Bağlandı'**
+  String get inquiryStageClosed;
+
+  /// No description provided for @inquiryStageAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get inquiryStageAll;
+
+  /// No description provided for @inquiryStageWithCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{stage} · {count}'**
+  String inquiryStageWithCount(String stage, int count);
+
+  /// No description provided for @inquiryDealerSheetTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Mərhələ və qeyd'**
+  String get inquiryDealerSheetTitle;
+
+  /// No description provided for @inquiryDealerNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeyd'**
+  String get inquiryDealerNote;
+
+  /// No description provided for @inquiryDealerNoteHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız siz görürsünüz — alıcıya göstərilmir.'**
+  String get inquiryDealerNoteHint;
+
+  /// No description provided for @inquiryDealerSave.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla'**
+  String get inquiryDealerSave;
+
+  /// No description provided for @inquiryDealerSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Saxlanıldı'**
+  String get inquiryDealerSaved;
+
+  /// No description provided for @inquiryDealerSaveFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Saxlanılmadı: {reason}'**
+  String inquiryDealerSaveFailed(String reason);
+
+  /// No description provided for @inquiryMarkCarSoldTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı da \"Satıldı\" edək?'**
+  String get inquiryMarkCarSoldTitle;
+
+  /// No description provided for @inquiryMarkCarSoldBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu sorğu satışla bitdi. Elan da \"Satıldı\" kimi qeyd olunsun?'**
+  String get inquiryMarkCarSoldBody;
+
+  /// No description provided for @inquiryMarkCarSoldYes.
+  ///
+  /// In az, this message translates to:
+  /// **'Bəli, elanı satıldı et'**
+  String get inquiryMarkCarSoldYes;
+
+  /// No description provided for @inquiryInsertTemplate.
+  ///
+  /// In az, this message translates to:
+  /// **'Şablon'**
+  String get inquiryInsertTemplate;
+
+  /// No description provided for @inquiryNoTemplates.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ şablon yoxdur.'**
+  String get inquiryNoTemplates;
+
+  /// No description provided for @replyTemplatesTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Tez cavab şablonları'**
+  String get replyTemplatesTitle;
+
+  /// No description provided for @replyTemplatesIntro.
+  ///
+  /// In az, this message translates to:
+  /// **'Tez-tez yazdığınız cavablar. Mesaj yazarkən \"Şablon\" ilə daxil olur — göndərməzdən əvvəl dəyişə bilərsiniz.'**
+  String get replyTemplatesIntro;
+
+  /// No description provided for @replyTemplatesAdd.
+  ///
+  /// In az, this message translates to:
+  /// **'Şablon əlavə et'**
+  String get replyTemplatesAdd;
+
+  /// No description provided for @replyTemplatesName.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad'**
+  String get replyTemplatesName;
+
+  /// No description provided for @replyTemplatesText.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətn'**
+  String get replyTemplatesText;
+
+  /// No description provided for @replyTemplatesDelete.
+  ///
+  /// In az, this message translates to:
+  /// **'Sil'**
+  String get replyTemplatesDelete;
+
+  /// No description provided for @replyTemplatesDeleteConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'\"{title}\" şablonu silinsin?'**
+  String replyTemplatesDeleteConfirm(String title);
+
+  /// No description provided for @replyTemplatesCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} / 20'**
+  String replyTemplatesCount(int count);
+
+  /// No description provided for @replyTemplatesEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ şablon yoxdur. Nümunə ilə başlayın:'**
+  String get replyTemplatesEmpty;
+
+  /// No description provided for @replyTemplatesSampleAvailableTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Satışdadır'**
+  String get replyTemplatesSampleAvailableTitle;
+
+  /// No description provided for @replyTemplatesSampleAvailableBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Salam! Maşın hələ satışdadır. Baxmaq üçün gəlməyinizi gözləyirik.'**
+  String get replyTemplatesSampleAvailableBody;
+
+  /// No description provided for @replyTemplatesSampleAddressTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Ünvan'**
+  String get replyTemplatesSampleAddressTitle;
+
+  /// No description provided for @replyTemplatesSampleAddressBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Salonumuzun ünvanı: … İş saatları: 10:00–19:00.'**
+  String get replyTemplatesSampleAddressBody;
+
+  /// No description provided for @replyTemplatesSampleCreditTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Kredit'**
+  String get replyTemplatesSampleCreditTitle;
+
+  /// No description provided for @replyTemplatesSampleCreditBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu maşını kreditlə də ala bilərsiniz. Şərtlər üçün zəng edin.'**
+  String get replyTemplatesSampleCreditBody;
+
+  /// No description provided for @replyTemplatesManage.
+  ///
+  /// In az, this message translates to:
+  /// **'Şablonları idarə et'**
+  String get replyTemplatesManage;
+
   /// No description provided for @listingStatsTitle.
   ///
   /// In az, this message translates to:

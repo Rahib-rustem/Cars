@@ -40,12 +40,20 @@ public class MobileInquiryController {
     public ResponseEntity<MobileInquiryPageResponse> list(
             @AuthenticationPrincipal User user,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(required = false) com.cars.inquiry.InquiryDealerStatus dealerStatus
     ) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), MAX_PAGE_SIZE);
         var pageable = PageRequest.of(safePage, safeSize, Sort.by(Sort.Order.desc("lastMessageAt")));
-        var response = inquiryService.getMobileInquiries(user.getId(), pageable)
+        // dealerStatus: the salon's own stage filter (web's /dashboard/inquiries?status=); a
+        // non-dealer has no such inquiries → empty page.
+        var inquiries = dealerStatus == null
+                ? inquiryService.getMobileInquiries(user.getId(), pageable)
+                : user.getDealer() == null
+                ? org.springframework.data.domain.Page.<com.cars.inquiry.Inquiry>empty(pageable)
+                : inquiryService.getDealerInquiriesByStatus(user.getDealer().getId(), dealerStatus, pageable);
+        var response = inquiries
                 .map(inquiry -> InquiryResponse.preview(inquiry, inquiryService.viewerRole(inquiry, user)));
         return ResponseEntity.ok(MobileInquiryPageResponse.from(response));
     }

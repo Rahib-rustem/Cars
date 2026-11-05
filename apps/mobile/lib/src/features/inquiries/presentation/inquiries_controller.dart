@@ -2,12 +2,45 @@ import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/inquiries/domain/dealer_inquiry_repository.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiries_repository.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
 
 final class InquiriesController extends ChangeNotifier {
-  InquiriesController(this._repository);
+  InquiriesController(this._repository, [this._dealer]);
   final InquiriesRepository _repository;
+
+  /// Salon only: the stage filter's source. `null` for everyone else.
+  final DealerInquiryRepository? _dealer;
+
+  /// The salon's stage filter; `null` = the whole inbox.
+  InquiryDealerStage? stage;
+  Map<InquiryDealerStage, int>? stageCounts;
+
+  Future<void> selectStage(InquiryDealerStage? next) async {
+    if (next == stage) return;
+    stage = next;
+    page = null;
+    await load();
+  }
+
+  Future<void> loadStageCounts() async {
+    final dealer = _dealer;
+    if (dealer == null) return;
+    final result = await dealer.stageCounts();
+    if (result case Success(value: final counts)) {
+      stageCounts = counts;
+      notifyListeners();
+    }
+  }
+
+  Future<Result<InquiryPage>> _fetch(int pageNumber) {
+    final selected = stage;
+    final dealer = _dealer;
+    return selected == null || dealer == null
+        ? _repository.getInquiries(page: pageNumber)
+        : dealer.byStage(selected, page: pageNumber);
+  }
 
   InquiryPage? page;
   AppFailure? failure;
@@ -19,7 +52,7 @@ final class InquiriesController extends ChangeNotifier {
     loading = true;
     failure = null;
     notifyListeners();
-    final result = await _repository.getInquiries();
+    final result = await _fetch(0);
     loading = false;
     switch (result) {
       case Success(value: final value):
@@ -55,7 +88,7 @@ final class InquiriesController extends ChangeNotifier {
     if (current == null || !current.hasNextPage || loadingMore) return;
     loadingMore = true;
     notifyListeners();
-    final result = await _repository.getInquiries(page: current.page + 1);
+    final result = await _fetch(current.page + 1);
     loadingMore = false;
     switch (result) {
       case Success(value: final value):

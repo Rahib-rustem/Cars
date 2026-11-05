@@ -7,6 +7,7 @@ import com.cars.dashboard.DealerStatsResponse;
 import com.cars.dashboard.ListingDailyStatsResponse;
 import com.cars.dashboard.StatsPeriod;
 import com.cars.user.User;
+import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +19,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -40,6 +46,7 @@ import java.time.LocalDate;
 public class MobileDashboardController {
 
     private final DashboardService dashboardService;
+    private final com.cars.dashboard.DealerInquiryService dealerInquiryService;
 
     @GetMapping("/stats")
     public ResponseEntity<DealerStatsResponse> stats(
@@ -79,5 +86,49 @@ public class MobileDashboardController {
             @PageableDefault(size = 3, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
     ) {
         return ResponseEntity.ok(dashboardService.getMyInquiries(user.getId(), null, pageable));
+    }
+
+    @PatchMapping("/inquiries/{id}")
+    public ResponseEntity<com.cars.dashboard.DashboardInquiryResponse> updateInquiry(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id,
+            @Valid @RequestBody com.cars.dashboard.UpdateDealerInquiryRequest request
+    ) {
+        return ResponseEntity.ok(dealerInquiryService.update(user.getId(), id, request));
+    }
+
+    @GetMapping("/inquiries/status-counts")
+    public ResponseEntity<java.util.Map<com.cars.inquiry.InquiryDealerStatus, Long>> inquiryStatusCounts(
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(dealerInquiryService.statusCounts(user.getId()));
+    }
+
+    @GetMapping("/reply-templates")
+    public ResponseEntity<java.util.List<com.cars.dashboard.ReplyTemplateResponse>> replyTemplates(@AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(dealerInquiryService.templates(user.getId()));
+    }
+
+    @PostMapping("/reply-templates")
+    public ResponseEntity<com.cars.dashboard.ReplyTemplateResponse> createReplyTemplate(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody com.cars.dashboard.ReplyTemplateRequest request
+    ) {
+        return ResponseEntity.ok(dealerInquiryService.create(user.getId(), request));
+    }
+
+    @PutMapping("/reply-templates/{id}")
+    public ResponseEntity<com.cars.dashboard.ReplyTemplateResponse> updateReplyTemplate(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id,
+            @Valid @RequestBody com.cars.dashboard.ReplyTemplateRequest request
+    ) {
+        return ResponseEntity.ok(dealerInquiryService.update(user.getId(), id, request));
+    }
+
+    @DeleteMapping("/reply-templates/{id}")
+    public ResponseEntity<Void> deleteReplyTemplate(@AuthenticationPrincipal User user, @PathVariable Long id) {
+        dealerInquiryService.delete(user.getId(), id);
+        return ResponseEntity.noContent().build();
     }
 }

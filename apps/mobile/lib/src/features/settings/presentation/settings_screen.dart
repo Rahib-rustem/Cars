@@ -14,7 +14,6 @@ import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/notification_preferences_repository.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_providers.dart';
-import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -43,7 +42,7 @@ class SettingsScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.xs),
             const _NotificationsCard(),
             if (authed &&
-                ref.watch(profileControllerProvider).profile?.role ==
+                ref.watch(sessionControllerProvider.select((s) => s.user?.role)) ==
                     'DEALER') ...[
               const SizedBox(height: AppSpacing.xs),
               const _WeeklyReportCard(),

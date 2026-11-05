@@ -39,6 +39,10 @@ class InquiryResponse {
 
     this.createdAt,
 
+    this.dealerNote,
+
+    this.dealerStatus,
+
     this.id,
 
     this.lastMessageAt,
@@ -82,6 +86,12 @@ class InquiryResponse {
   @JsonKey(name: r'createdAt', required: false, includeIfNull: false)
   final DateTime? createdAt;
 
+  @JsonKey(name: r'dealerNote', required: false, includeIfNull: false)
+  final String? dealerNote;
+
+  @JsonKey(name: r'dealerStatus', required: false, includeIfNull: false)
+  final InquiryResponseDealerStatusEnum? dealerStatus;
+
   @JsonKey(name: r'id', required: false, includeIfNull: false)
   final int? id;
 
@@ -114,6 +124,8 @@ class InquiryResponse {
           other.contactName == contactName &&
           other.contactPhone == contactPhone &&
           other.createdAt == createdAt &&
+          other.dealerNote == dealerNote &&
+          other.dealerStatus == dealerStatus &&
           other.id == id &&
           other.lastMessageAt == lastMessageAt &&
           other.message == message &&
@@ -133,6 +145,8 @@ class InquiryResponse {
       contactName.hashCode +
       contactPhone.hashCode +
       createdAt.hashCode +
+      dealerNote.hashCode +
+      dealerStatus.hashCode +
       id.hashCode +
       lastMessageAt.hashCode +
       message.hashCode +
@@ -149,6 +163,26 @@ class InquiryResponse {
   String toString() {
     return toJson().toString();
   }
+}
+
+enum InquiryResponseDealerStatusEnum {
+  @JsonValue(r'NEW')
+  NEW(r'NEW'),
+  @JsonValue(r'CONTACTED')
+  CONTACTED(r'CONTACTED'),
+  @JsonValue(r'NEGOTIATING')
+  NEGOTIATING(r'NEGOTIATING'),
+  @JsonValue(r'SOLD')
+  SOLD(r'SOLD'),
+  @JsonValue(r'CLOSED')
+  CLOSED(r'CLOSED');
+
+  const InquiryResponseDealerStatusEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
 }
 
 enum InquiryResponseViewerRoleEnum {

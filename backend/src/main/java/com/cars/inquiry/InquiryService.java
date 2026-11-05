@@ -139,6 +139,12 @@ public class InquiryService {
         return inquiryRepository.findMyInquiries(userId, pageable);
     }
 
+    /** A salon's inquiries at one stage of its own pipeline (mobile inbox filter). */
+    @Transactional(readOnly = true)
+    public Page<Inquiry> getDealerInquiriesByStatus(Long dealerId, InquiryDealerStatus status, Pageable pageable) {
+        return inquiryRepository.findByCarDealerIdAndDealerStatus(dealerId, status, pageable);
+    }
+
     @Transactional(readOnly = true)
     public Page<Inquiry> getMobileInquiries(Long userId, Pageable pageable) {
         return inquiryRepository.findMobileInquiries(userId, pageable);
@@ -227,6 +233,12 @@ public class InquiryService {
         // party's side unread — symmetric for buyer and seller.
         thread.setRead(sender == InquirySender.SELLER);
         thread.setBuyerRead(sender == InquirySender.BUYER);
+        // The salon's first answer moves its own pipeline past "new" (only from NEW — a stage the
+        // dealer set by hand is never overwritten by a message).
+        if (sender == InquirySender.SELLER && thread.getDealerStatus() == InquiryDealerStatus.NEW) {
+            thread.setDealerStatus(InquiryDealerStatus.CONTACTED);
+            thread.setDealerStatusChangedAt(now);
+        }
         inquiryRepository.save(thread);
 
         var car = thread.getCar();

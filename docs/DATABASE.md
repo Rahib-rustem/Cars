@@ -287,6 +287,16 @@ yazıla bilər (hazırda yalnız dilerin `WEEKLY_REPORT`-u).
 `dealer_id` FK→dealers CASCADE, `week_start` DATE, `sent_at`; PK `(dealer_id, week_start)` — həftəlik
 hesabatın bir dilerə həftədə bir dəfə getməsi üçün (bir neçə backend instansı eyni anda işləsə də).
 
+### `inquiries` — salon sahələri (V118, 2026-11-05)
+`dealer_status` VARCHAR(20) default `NEW` (NEW/CONTACTED/NEGOTIATING/SOLD/CLOSED), `dealer_note` ≤ 2000,
+`dealer_status_changed_at`; indeks `dealer_status`. Yalnız salona görünür.
+
+### `dealer_reply_templates` (V118)
+`id`, `dealer_id` FK→dealers CASCADE, `title` ≤ 60, `body` ≤ 1000, `sort_order`, `created_at`, `updated_at`; salon başına ≤ 20.
+
+### `listing_import_previews` (V117)
+`token` UUID PK, `user_id` FK→users CASCADE, `rows_json` JSONB, `created_at`, `committed_at`, `result_json` JSONB — toplu idxalın yoxlanmış sətirləri (30 dəq).
+
 ### `listing_daily_stats` (V115, 2026-11-05)
 `car_id` FK→cars CASCADE, `day` DATE (Asia/Baku günü), `views`, `phone_reveals` INT; PK `(car_id, day)`,
 indeks `day`. Dilerin analitikası üçün — bax [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md).

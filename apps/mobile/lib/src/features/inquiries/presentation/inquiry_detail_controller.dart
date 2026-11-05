@@ -39,6 +39,30 @@ final class InquiryDetailController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The salon saved its stage / note — reflect it without a reload.
+  void applyDealerFields(InquiryDealerStage? stage, String? note) {
+    final current = thread;
+    if (current == null) return;
+    thread = InquiryThread(
+      id: current.id,
+      role: current.role,
+      messages: current.messages,
+      read: current.read,
+      canSend: current.canSend,
+      awaitingYourReply: current.awaitingYourReply,
+      preview: current.preview,
+      contactName: current.contactName,
+      contactPhone: current.contactPhone,
+      listingId: current.listingId,
+      listingTitle: current.listingTitle,
+      listingImageUrl: current.listingImageUrl,
+      lastMessageAt: current.lastMessageAt,
+      dealerStage: stage ?? current.dealerStage,
+      dealerNote: note,
+    );
+    notifyListeners();
+  }
+
   Future<bool> send(String body) async {
     final text = body.trim();
     if (text.isEmpty || text.length > 2000 || sending) return false;

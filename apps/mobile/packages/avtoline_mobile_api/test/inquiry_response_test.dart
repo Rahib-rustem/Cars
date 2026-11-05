@@ -57,6 +57,16 @@ void main() {
       // TODO
     });
 
+    // String dealerNote
+    test('to test the property `dealerNote`', () async {
+      // TODO
+    });
+
+    // String dealerStatus
+    test('to test the property `dealerStatus`', () async {
+      // TODO
+    });
+
     // int id
     test('to test the property `id`', () async {
       // TODO

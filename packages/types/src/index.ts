@@ -608,6 +608,21 @@ export interface Inquiry {
   createdAt: string;
   lastMessageAt?: string | null;
   messages?: InquiryMessage[];
+  /** Salon only (seller side of a dealer listing) — never sent to the buyer. */
+  dealerStatus?: InquiryDealerStatus;
+  dealerNote?: string | null;
+}
+
+export type InquiryDealerStatus = 'NEW' | 'CONTACTED' | 'NEGOTIATING' | 'SOLD' | 'CLOSED';
+
+export const INQUIRY_DEALER_STATUSES: InquiryDealerStatus[] = ['NEW', 'CONTACTED', 'NEGOTIATING', 'SOLD', 'CLOSED'];
+
+/** A salon's quick reply, inserted into the message box. */
+export interface ReplyTemplate {
+  id: number;
+  title: string;
+  body: string;
+  sortOrder: number;
 }
 
 export type InquirySender = 'BUYER' | 'SELLER';

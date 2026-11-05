@@ -9,6 +9,7 @@ import type {
 import type {
   DealerStats, DealerStatsPeriod, ListingDailyStats,
   ImportPreview, ImportCommitResult, BulkListingRequest, BulkListingResult,
+  InquiryDealerStatus, ReplyTemplate,
 } from '@cars/types';
 
 let salonRequest: Promise<DealerSalon> | null = null;
@@ -92,6 +93,33 @@ export const dashboardApi = {
   // ── Inquiries ────────────────────────────────────────────────
   getMyInquiries(params: Record<string, string | number> = {}): Promise<Page<Inquiry & { carTitle: string; carSlug: string }>> {
     return apiClient.get('/dashboard/inquiries', { params }).then((r) => r.data);
+  },
+
+  updateInquiry(
+    id: number,
+    data: { dealerStatus?: InquiryDealerStatus; dealerNote?: string },
+  ): Promise<Inquiry & { carTitle: string; carSlug: string }> {
+    return apiClient.patch(`/dashboard/inquiries/${id}`, data).then((r) => r.data);
+  },
+
+  getInquiryStatusCounts(): Promise<Record<InquiryDealerStatus, number>> {
+    return apiClient.get('/dashboard/inquiries/status-counts').then((r) => r.data);
+  },
+
+  getReplyTemplates(): Promise<ReplyTemplate[]> {
+    return apiClient.get<ReplyTemplate[]>('/dashboard/reply-templates').then((r) => r.data);
+  },
+
+  createReplyTemplate(data: { title: string; body: string }): Promise<ReplyTemplate> {
+    return apiClient.post<ReplyTemplate>('/dashboard/reply-templates', data).then((r) => r.data);
+  },
+
+  updateReplyTemplate(id: number, data: { title: string; body: string }): Promise<ReplyTemplate> {
+    return apiClient.put<ReplyTemplate>(`/dashboard/reply-templates/${id}`, data).then((r) => r.data);
+  },
+
+  deleteReplyTemplate(id: number): Promise<void> {
+    return apiClient.delete(`/dashboard/reply-templates/${id}`).then(() => undefined);
   },
 
   markInquiryRead(id: number): Promise<void> {

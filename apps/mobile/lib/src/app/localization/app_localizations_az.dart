@@ -1436,6 +1436,122 @@ class AppLocalizationsAz extends AppLocalizations {
   String get bulkReasonNotOwned => 'elan sizin deyil';
 
   @override
+  String get inquiryStageNew => 'Yeni';
+
+  @override
+  String get inquiryStageContacted => 'Əlaqə saxlanıldı';
+
+  @override
+  String get inquiryStageNegotiating => 'Danışıqda';
+
+  @override
+  String get inquiryStageSold => 'Satıldı';
+
+  @override
+  String get inquiryStageClosed => 'Bağlandı';
+
+  @override
+  String get inquiryStageAll => 'Hamısı';
+
+  @override
+  String inquiryStageWithCount(String stage, int count) {
+    return '$stage · $count';
+  }
+
+  @override
+  String get inquiryDealerSheetTitle => 'Mərhələ və qeyd';
+
+  @override
+  String get inquiryDealerNote => 'Qeyd';
+
+  @override
+  String get inquiryDealerNoteHint =>
+      'Yalnız siz görürsünüz — alıcıya göstərilmir.';
+
+  @override
+  String get inquiryDealerSave => 'Yadda saxla';
+
+  @override
+  String get inquiryDealerSaved => 'Saxlanıldı';
+
+  @override
+  String inquiryDealerSaveFailed(String reason) {
+    return 'Saxlanılmadı: $reason';
+  }
+
+  @override
+  String get inquiryMarkCarSoldTitle => 'Elanı da \"Satıldı\" edək?';
+
+  @override
+  String get inquiryMarkCarSoldBody =>
+      'Bu sorğu satışla bitdi. Elan da \"Satıldı\" kimi qeyd olunsun?';
+
+  @override
+  String get inquiryMarkCarSoldYes => 'Bəli, elanı satıldı et';
+
+  @override
+  String get inquiryInsertTemplate => 'Şablon';
+
+  @override
+  String get inquiryNoTemplates => 'Hələ şablon yoxdur.';
+
+  @override
+  String get replyTemplatesTitle => 'Tez cavab şablonları';
+
+  @override
+  String get replyTemplatesIntro =>
+      'Tez-tez yazdığınız cavablar. Mesaj yazarkən \"Şablon\" ilə daxil olur — göndərməzdən əvvəl dəyişə bilərsiniz.';
+
+  @override
+  String get replyTemplatesAdd => 'Şablon əlavə et';
+
+  @override
+  String get replyTemplatesName => 'Ad';
+
+  @override
+  String get replyTemplatesText => 'Mətn';
+
+  @override
+  String get replyTemplatesDelete => 'Sil';
+
+  @override
+  String replyTemplatesDeleteConfirm(String title) {
+    return '\"$title\" şablonu silinsin?';
+  }
+
+  @override
+  String replyTemplatesCount(int count) {
+    return '$count / 20';
+  }
+
+  @override
+  String get replyTemplatesEmpty => 'Hələ şablon yoxdur. Nümunə ilə başlayın:';
+
+  @override
+  String get replyTemplatesSampleAvailableTitle => 'Satışdadır';
+
+  @override
+  String get replyTemplatesSampleAvailableBody =>
+      'Salam! Maşın hələ satışdadır. Baxmaq üçün gəlməyinizi gözləyirik.';
+
+  @override
+  String get replyTemplatesSampleAddressTitle => 'Ünvan';
+
+  @override
+  String get replyTemplatesSampleAddressBody =>
+      'Salonumuzun ünvanı: … İş saatları: 10:00–19:00.';
+
+  @override
+  String get replyTemplatesSampleCreditTitle => 'Kredit';
+
+  @override
+  String get replyTemplatesSampleCreditBody =>
+      'Bu maşını kreditlə də ala bilərsiniz. Şərtlər üçün zəng edin.';
+
+  @override
+  String get replyTemplatesManage => 'Şablonları idarə et';
+
+  @override
   String get listingStatsTitle => 'Elan statistikası';
 
   @override
