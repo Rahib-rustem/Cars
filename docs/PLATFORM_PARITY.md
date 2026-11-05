@@ -20,6 +20,7 @@ Elan yarat / redaktə / sil / satıldı / irəli çək · axtarış (backend fil
 | 9 | Bütün cihazlardan çıxış | ✅ | ✅ | **Düzəldildi (2026-10-24)** — Şəxsi məlumatlar / Tənzimləmələr → Təhlükəsizlik; aşağıda |
 | 11 | Toplu idxal (Excel/CSV → qaralama) | ✅ | ❌ | **Qəsdən fərq (2026-11-05)** — masaüstü işi; mobildə qaralamaları yayımlamaq və toplu əməliyyatlar var — [`flows/dealer-import/FLOW.md`](./flows/dealer-import/FLOW.md) §7 |
 | 12 | Salonun sorğu idarəsi (mərhələ, qeyd, süzgəc, şablonlar) | ✅ | ✅ | **Eyni (2026-11-05)** — [`flows/dealer-inquiries/FLOW.md`](./flows/dealer-inquiries/FLOW.md) |
+| 13 | Diler komandası (dəvət, rollar, qəbul, çıxarma, "Yaradan", cavab verən) | ✅ | ✅ | **Eyni (2026-11-05)** — [`flows/dealer-team/FLOW.md`](./flows/dealer-team/FLOW.md) |
 | 10 | Diler analitikası (7/30 gün kartları, elanda 30 günlük rəqəmlər, elan statistikası, həftəlik hesabat açarı) | ✅ | ✅ | **Eyni, birlikdə quruldu (2026-11-05)** — [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md) §7 |
 
 ### 1. Elan baxışlarının sayılması

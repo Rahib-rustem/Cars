@@ -17,6 +17,7 @@ import 'package:avtoline_mobile_api/src/model/dashboard_inquiry_response.dart';
 import 'package:avtoline_mobile_api/src/model/day_stats.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_salon_response.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
+import 'package:avtoline_mobile_api/src/model/dealer_team.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 import 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/duty_line_item.dart';
@@ -50,6 +51,7 @@ import 'package:avtoline_mobile_api/src/model/mobile_refresh_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_token_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_unread_count_response.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_web_socket_ticket_response.dart';
+import 'package:avtoline_mobile_api/src/model/my_team_invitation.dart';
 import 'package:avtoline_mobile_api/src/model/otp_request.dart';
 import 'package:avtoline_mobile_api/src/model/otp_send_response.dart';
 import 'package:avtoline_mobile_api/src/model/page_dashboard_inquiry_response.dart';
@@ -71,6 +73,10 @@ import 'package:avtoline_mobile_api/src/model/search_suggestion.dart';
 import 'package:avtoline_mobile_api/src/model/send_inquiry_request.dart';
 import 'package:avtoline_mobile_api/src/model/sort_object.dart';
 import 'package:avtoline_mobile_api/src/model/stats_totals.dart';
+import 'package:avtoline_mobile_api/src/model/team_invitation.dart';
+import 'package:avtoline_mobile_api/src/model/team_invite_request.dart';
+import 'package:avtoline_mobile_api/src/model/team_member.dart';
+import 'package:avtoline_mobile_api/src/model/team_role_change_request.dart';
 import 'package:avtoline_mobile_api/src/model/update_dealer_inquiry_request.dart';
 import 'package:avtoline_mobile_api/src/model/update_notification_preference_request.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';
@@ -161,6 +167,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'DealerStatsResponse':
       return DealerStatsResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'DealerTeam':
+      return DealerTeam.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'DeviceRegistrationResponse':
       return DeviceRegistrationResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -268,6 +276,9 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'MyTeamInvitation':
+      return MyTeamInvitation.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'OtpRequest':
       return OtpRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'OtpSendResponse':
@@ -330,6 +341,17 @@ ReturnType deserialize<ReturnType, BaseType>(
       return SortObject.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'StatsTotals':
       return StatsTotals.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'TeamInvitation':
+      return TeamInvitation.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'TeamInviteRequest':
+      return TeamInviteRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'TeamMember':
+      return TeamMember.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'TeamRoleChangeRequest':
+      return TeamRoleChangeRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'UpdateDealerInquiryRequest':
       return UpdateDealerInquiryRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;

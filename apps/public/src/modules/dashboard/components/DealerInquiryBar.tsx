@@ -8,6 +8,7 @@ import { getApiErrorMessage } from '@cars/shared/errors';
 import { INQUIRY_DEALER_STATUSES } from '@cars/types';
 import type { Inquiry, InquiryDealerStatus, ReplyTemplate } from '@cars/types';
 import { dashboardApi } from '../services/dashboardApi';
+import { canManage, useDealerRole } from '../hooks/useDealerRole';
 
 interface Props {
   inquiry: Inquiry;
@@ -29,6 +30,7 @@ export function DealerInquiryBar({ inquiry, templates, onUpdated, onInsertTempla
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
   const lastSaved = useRef(inquiry.dealerNote ?? '');
+  const role = useDealerRole();
 
   useEffect(() => {
     setNote(inquiry.dealerNote ?? '');
@@ -118,9 +120,11 @@ export function DealerInquiryBar({ inquiry, templates, onUpdated, onInsertTempla
             ...(templates.length === 0 ? [{ key: 'none', label: t('dash.inq.noTemplates'), onClick: () => undefined, disabled: true }] : []),
           ]}
         />
-        <Link href="/dashboard/inquiries/templates" className="ml-2 self-center text-xs font-medium text-primary-600 hover:underline">
-          {t('dash.inq.manageTemplates')}
-        </Link>
+        {canManage(role) && (
+          <Link href="/dashboard/inquiries/templates" className="ml-2 self-center text-xs font-medium text-primary-600 hover:underline">
+            {t('dash.inq.manageTemplates')}
+          </Link>
+        )}
       </div>
     </div>
   );

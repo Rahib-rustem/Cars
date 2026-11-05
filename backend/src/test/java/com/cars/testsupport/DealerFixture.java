@@ -108,6 +108,8 @@ public class DealerFixture {
             jdbc.update("DELETE FROM inquiries WHERE buyer_id = ? OR car_id IN (" + carsOfUser + ")", userId, userId, userId);
             jdbc.update("DELETE FROM favorites WHERE user_id = ? OR car_id IN (" + carsOfUser + ")", userId, userId, userId);
             jdbc.update("DELETE FROM notifications WHERE user_id = ?", userId);
+            jdbc.update("DELETE FROM dealer_operators WHERE user_id = ? OR dealer_id IN (SELECT id FROM dealers WHERE user_id = ?)", userId, userId);
+            jdbc.update("DELETE FROM dealer_invitations WHERE dealer_id IN (SELECT id FROM dealers WHERE user_id = ?)", userId);
             jdbc.update("DELETE FROM refresh_tokens WHERE user_id = ?", userId);
             jdbc.update("DELETE FROM cars WHERE owner_id = ? OR dealer_id IN (SELECT id FROM dealers WHERE user_id = ?)", userId, userId);
         }

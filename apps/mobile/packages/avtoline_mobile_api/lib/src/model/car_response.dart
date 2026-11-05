@@ -49,6 +49,8 @@ class CarResponse {
 
     this.createdAt,
 
+    this.createdByName,
+
     this.creditAvailable,
 
     this.creditRate,
@@ -223,6 +225,9 @@ class CarResponse {
 
   @JsonKey(name: r'createdAt', required: false, includeIfNull: false)
   final DateTime? createdAt;
+
+  @JsonKey(name: r'createdByName', required: false, includeIfNull: false)
+  final String? createdByName;
 
   @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
   final bool? creditAvailable;
@@ -446,6 +451,7 @@ class CarResponse {
           other.contactPhone == contactPhone &&
           other.country == country &&
           other.createdAt == createdAt &&
+          other.createdByName == createdByName &&
           other.creditAvailable == creditAvailable &&
           other.creditRate == creditRate &&
           other.customsDutyBreakdown == customsDutyBreakdown &&
@@ -527,6 +533,7 @@ class CarResponse {
       contactPhone.hashCode +
       country.hashCode +
       createdAt.hashCode +
+      createdByName.hashCode +
       creditAvailable.hashCode +
       creditRate.hashCode +
       customsDutyBreakdown.hashCode +

@@ -36,12 +36,16 @@ final class InquiryMessage {
     required this.role,
     required this.body,
     required this.createdAt,
+    this.sentByName,
   });
 
   final int id;
   final InquiryRole role;
   final String body;
   final DateTime? createdAt;
+
+  /// Salon side only: the team member who wrote a salon message.
+  final String? sentByName;
 }
 
 final class InquiryThread {

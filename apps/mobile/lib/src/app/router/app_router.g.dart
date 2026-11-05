@@ -12,6 +12,8 @@ List<RouteBase> get $appRoutes => [
   $dealerDetailRoute,
   $dealerDirectoryRoute,
   $otpRoute,
+  $teamRoute,
+  $teamInvitationsRoute,
   $replyTemplatesRoute,
   $inquiryDetailRoute,
   $personalProfileRoute,
@@ -327,6 +329,59 @@ mixin $OtpRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/auth/otp');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $teamRoute => GoRouteData.$route(
+  path: '/team',
+  hasOverriddenOnExit: false,
+  factory: $TeamRoute._fromState,
+);
+
+mixin $TeamRoute on GoRouteData {
+  static TeamRoute _fromState(GoRouterState state) => const TeamRoute();
+
+  @override
+  String get location => GoRouteData.$location('/team');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $teamInvitationsRoute => GoRouteData.$route(
+  path: '/team-invitations',
+  hasOverriddenOnExit: false,
+  factory: $TeamInvitationsRoute._fromState,
+);
+
+mixin $TeamInvitationsRoute on GoRouteData {
+  static TeamInvitationsRoute _fromState(GoRouterState state) =>
+      const TeamInvitationsRoute();
+
+  @override
+  String get location => GoRouteData.$location('/team-invitations');
 
   @override
   void go(BuildContext context) => context.go(location);

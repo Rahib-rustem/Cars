@@ -14,6 +14,7 @@ import { localizeModerationReason } from '@cars/shared/i18n/moderationReason';
 import { dashboardApi } from '../services/dashboardApi';
 import { ListingActionsMenu } from '../components/ListingActionsMenu';
 import { BulkPriceModal } from '../components/BulkPriceModal';
+import { canManage, useDealerRole } from '../hooks/useDealerRole';
 import { BumpListingButton } from '@/shared/components/BumpListingButton';
 import { MyListingsFilter } from '@cars/types';
 import type { BulkListingAction, BulkListingResult, Car, Page } from '@cars/types';
@@ -54,6 +55,8 @@ export function MyListingsView() {
   const [bulkBusy, setBulkBusy] = useState(false);
   const [priceOpen, setPriceOpen] = useState(false);
   const [bulkFailures, setBulkFailures] = useState<string[]>([]);
+  // STAFF works listing by listing — no bulk tools (the server refuses them too).
+  const bulkAllowed = canManage(useDealerRole());
 
   // "?status=DRAFT" (import result, draft-expiry notice) opens on that tab. Read once on mount —
   // useSearchParams would force a Suspense boundary on the page.
@@ -218,24 +221,24 @@ export function MyListingsView() {
               </Alert>
             </div>
           )}
-          <div className="flex items-center gap-3 border-b border-gray-100 px-4 py-2.5">
+          {bulkAllowed && <div className="flex items-center gap-3 border-b border-gray-100 px-4 py-2.5">
             <Checkbox
               checked={allSelected}
               indeterminate={selectedCars.length > 0 && !allSelected}
               onChange={() => setSelected(allSelected ? new Set() : new Set(pageCars.map((c) => c.id)))}
               label={<span className="text-sm text-gray-600">{t('dash.bulk.selectAll')}</span>}
             />
-          </div>
+          </div>}
           <ul className="divide-y divide-gray-50">
             {page.content.map((car) => (
               <li key={car.id} className="relative flex flex-wrap items-start gap-4 p-4" data-testid={`listing-row-${car.id}`}>
-                <div className="relative z-20 pt-5">
+                {bulkAllowed && <div className="relative z-20 pt-5">
                   <Checkbox
                     checked={selected.has(car.id)}
                     onChange={() => toggle(car.id)}
                     aria-label={`${t('dash.bulk.select')}: ${car.make} ${car.model} ${car.year}`}
                   />
-                </div>
+                </div>}
                 <Link
                   href={car.status === 'DRAFT' ? `/dashboard/listings/${car.id}/edit` : `/elanlar/${carListingSlug(car)}`}
                   className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100"
@@ -285,6 +288,11 @@ export function MyListingsView() {
                       <Link href={`/dashboard/listings/${car.id}/stats`} className="relative z-20 inline-flex items-center gap-1 font-medium text-primary-600 hover:underline">
                         <BarChartIcon size={13} aria-hidden /> {t('dash.stats.open')}
                       </Link>
+                    </p>
+                  )}
+                  {car.createdByName && (
+                    <p className="mt-0.5 text-xs text-gray-400" data-testid={`created-by-${car.id}`}>
+                      {T('dash.listing.createdBy', { name: car.createdByName })}
                     </p>
                   )}
                   {car.status === 'DRAFT' && (
@@ -347,7 +355,7 @@ export function MyListingsView() {
         </div>
       )}
 
-      {selectedCars.length > 0 && (
+      {bulkAllowed && selectedCars.length > 0 && (
         <div
           className="sticky bottom-4 z-30 flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-white p-3 shadow-lg"
           role="toolbar"

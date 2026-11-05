@@ -107,6 +107,14 @@ class ManagedListingCard extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: ManagedListingStatusChip(status: listing.status),
           ),
+          if (listing.createdByName case final name?) ...[
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              context.l10n.teamCreatedBy(name),
+              key: Key('managedListingCreatedBy-${listing.id}'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
           if (listing.status == ManagedListingStatus.draft) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(

@@ -55,6 +55,12 @@ class DashboardScreen extends ConsumerWidget {
               ),
         actions: [
           IconButton(
+            key: const Key('dashboardTeam'),
+            onPressed: () => const TeamRoute().push<void>(context),
+            icon: const Icon(Icons.groups_outlined),
+            tooltip: context.l10n.teamTitle,
+          ),
+          IconButton(
             onPressed: () => const CreateListingRoute().push<void>(context),
             icon: const Icon(Icons.add),
             tooltip: context.l10n.listingCreateTitle,

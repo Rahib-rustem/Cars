@@ -31,6 +31,9 @@
     "name" : "Mobile devices",
     "description" : "Authenticated push subscription lifecycle"
   }, {
+    "name" : "Mobile team",
+    "description" : "Dealer team: members, invitations, accepting an invitation"
+  }, {
     "name" : "Mobile dashboard",
     "description" : "Dealer KPI overview: stats, recent listings, recent inquiries"
   }, {
@@ -48,7 +51,7 @@
           "required" : true,
           "schema" : {
             "type" : "string",
-            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT", "LISTING_DRAFT_EXPIRING" ]
+            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT", "LISTING_DRAFT_EXPIRING", "TEAM_INVITATION" ]
           }
         } ],
         "requestBody" : {
@@ -370,6 +373,59 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/AccountSummaryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/team/invitations/{id}/decline" : {
+      "post" : {
+        "tags" : [ "Mobile team" ],
+        "operationId" : "declineInvitation",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/team/invitations/{id}/accept" : {
+      "post" : {
+        "tags" : [ "Mobile team" ],
+        "operationId" : "acceptInvitation",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MyTeamInvitation"
                 }
               }
             }
@@ -980,6 +1036,67 @@
         } ]
       }
     },
+    "/api/mobile/v1/dashboard/team/invitations" : {
+      "post" : {
+        "tags" : [ "Mobile team" ],
+        "operationId" : "invite",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TeamInviteRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TeamInvitation"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dashboard/team/invitations/{id}/resend" : {
+      "post" : {
+        "tags" : [ "Mobile team" ],
+        "operationId" : "resendInvitation",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TeamInvitation"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/dashboard/reply-templates" : {
       "get" : {
         "tags" : [ "Mobile dashboard" ],
@@ -1337,6 +1454,67 @@
         }
       }
     },
+    "/api/mobile/v1/dashboard/team/members/{userId}" : {
+      "delete" : {
+        "tags" : [ "Mobile team" ],
+        "operationId" : "removeMember",
+        "parameters" : [ {
+          "name" : "userId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      },
+      "patch" : {
+        "tags" : [ "Mobile team" ],
+        "operationId" : "changeMemberRole",
+        "parameters" : [ {
+          "name" : "userId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TeamRoleChangeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/TeamMember"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/dashboard/inquiries/{id}" : {
       "patch" : {
         "tags" : [ "Mobile dashboard" ],
@@ -1367,6 +1545,30 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/DashboardInquiryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/team/invitations" : {
+      "get" : {
+        "tags" : [ "Mobile team" ],
+        "operationId" : "myInvitations",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/MyTeamInvitation"
+                  }
                 }
               }
             }
@@ -1777,6 +1979,27 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/MobileDealerProfileResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dashboard/team" : {
+      "get" : {
+        "tags" : [ "Mobile team" ],
+        "operationId" : "team",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DealerTeam"
                 }
               }
             }
@@ -2668,6 +2891,29 @@
         } ]
       }
     },
+    "/api/mobile/v1/dashboard/team/invitations/{id}" : {
+      "delete" : {
+        "tags" : [ "Mobile team" ],
+        "operationId" : "cancelInvitation",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/account" : {
       "delete" : {
         "tags" : [ "Mobile account" ],
@@ -2709,7 +2955,7 @@
         "properties" : {
           "category" : {
             "type" : "string",
-            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT", "LISTING_DRAFT_EXPIRING" ]
+            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT", "LISTING_DRAFT_EXPIRING", "TEAM_INVITATION" ]
           },
           "enabled" : {
             "type" : "boolean"
@@ -2980,6 +3226,9 @@
           "createdAt" : {
             "type" : "string",
             "format" : "date-time"
+          },
+          "createdByName" : {
+            "type" : "string"
           },
           "creditAvailable" : {
             "type" : "boolean"
@@ -3637,6 +3886,30 @@
           }
         }
       },
+      "MyTeamInvitation" : {
+        "type" : "object",
+        "properties" : {
+          "dealerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "OWNER", "MANAGER", "STAFF" ]
+          },
+          "salonName" : {
+            "type" : "string"
+          }
+        }
+      },
       "PresignRequest" : {
         "required" : [ "contentType", "fileSize", "filename", "mediaType" ],
         "type" : "object",
@@ -3999,6 +4272,9 @@
           "sender" : {
             "type" : "string",
             "enum" : [ "BUYER", "SELLER" ]
+          },
+          "sentByName" : {
+            "type" : "string"
           }
         }
       },
@@ -4390,6 +4666,47 @@
           }
         }
       },
+      "TeamInviteRequest" : {
+        "required" : [ "phone", "role" ],
+        "type" : "object",
+        "properties" : {
+          "phone" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "OWNER", "MANAGER", "STAFF" ]
+          }
+        }
+      },
+      "TeamInvitation" : {
+        "type" : "object",
+        "properties" : {
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "expiresAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "OWNER", "MANAGER", "STAFF" ]
+          },
+          "smsSent" : {
+            "type" : "boolean"
+          }
+        }
+      },
       "MobileRefreshRequest" : {
         "required" : [ "refreshToken" ],
         "type" : "object",
@@ -4513,6 +4830,39 @@
           },
           "message" : {
             "type" : "string"
+          }
+        }
+      },
+      "TeamRoleChangeRequest" : {
+        "required" : [ "role" ],
+        "type" : "object",
+        "properties" : {
+          "role" : {
+            "type" : "string",
+            "enum" : [ "OWNER", "MANAGER", "STAFF" ]
+          }
+        }
+      },
+      "TeamMember" : {
+        "type" : "object",
+        "properties" : {
+          "joinedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "phone" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "OWNER", "MANAGER", "STAFF" ]
+          },
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
           }
         }
       },
@@ -5060,6 +5410,31 @@
           },
           "workingHours" : {
             "type" : "string"
+          }
+        }
+      },
+      "DealerTeam" : {
+        "type" : "object",
+        "properties" : {
+          "invitations" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TeamInvitation"
+            }
+          },
+          "maxMembers" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "members" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/TeamMember"
+            }
+          },
+          "myRole" : {
+            "type" : "string",
+            "enum" : [ "OWNER", "MANAGER", "STAFF" ]
           }
         }
       },

@@ -25,6 +25,7 @@ final class ManagedListing {
     this.createdAt,
     this.bumpedAt,
     this.stats30d,
+    this.createdByName,
   });
 
   final int id;
@@ -41,6 +42,9 @@ final class ManagedListing {
 
   /// Dealer listings only: the last 30 days' activity.
   final ListingStatsTotals? stats30d;
+
+  /// Salon with a team: who created it.
+  final String? createdByName;
 
   String get title =>
       [make, model].where((value) => value.isNotEmpty).join(' ');

@@ -248,6 +248,7 @@ final class ListingRepositoryImpl implements ListingRepository {
       createdAt: source.createdAt,
       bumpedAt: source.bumpedAt,
       stats30d: mapStatsTotals(source.stats30d),
+      createdByName: source.createdByName,
     );
   }
 

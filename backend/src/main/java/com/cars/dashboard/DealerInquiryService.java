@@ -29,6 +29,7 @@ public class DealerInquiryService {
     private final DealerService dealerService;
     private final InquiryRepository inquiryRepository;
     private final DealerReplyTemplateRepository templateRepository;
+    private final com.cars.dealer.DealerAccessService dealerAccessService;
 
     @Transactional
     public DashboardInquiryResponse update(Long userId, Long inquiryId, UpdateDealerInquiryRequest request) {
@@ -72,7 +73,7 @@ public class DealerInquiryService {
 
     @Transactional
     public ReplyTemplateResponse create(Long userId, ReplyTemplateRequest request) {
-        Dealer dealer = dealerService.getDealerByUserId(userId);
+        Dealer dealer = dealerAccessService.require(userId, com.cars.dealer.DealerPermission.MANAGE);
         long count = templateRepository.countByDealerId(dealer.getId());
         if (count >= MAX_TEMPLATES) {
             throw ApiErrors.conflict(ErrorCode.REPLY_TEMPLATE_LIMIT_REACHED);
@@ -102,8 +103,9 @@ public class DealerInquiryService {
         templateRepository.delete(owned(userId, id));
     }
 
+    /** Editing or deleting a template is a manager's job (STAFF only uses them). */
     private DealerReplyTemplate owned(Long userId, Long id) {
-        Dealer dealer = dealerService.getDealerByUserId(userId);
+        Dealer dealer = dealerAccessService.require(userId, com.cars.dealer.DealerPermission.MANAGE);
         return templateRepository.findByIdAndDealerId(id, dealer.getId())
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.REPLY_TEMPLATE_NOT_FOUND, "id", id));
     }

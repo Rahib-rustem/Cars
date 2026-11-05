@@ -101,6 +101,13 @@ DealerBrandAuthorizationStatus: PENDING | ACTIVE | REVOKED
 
 ---
 
+## 2b. Team (2026-11-05)
+
+**Before:** one user per salon (`dealers.user_id`). **Now:** the owner (still `dealers.user_id`) brings
+in MANAGERs and STAFF (`dealer_operators`) by phone invitation; `DealerRepository.findByUserId` returns
+the salon a user owns **or works in**; permissions per role are in `DealerPermission` and checked by
+`DealerAccessService` on every request. Full flow and matrix: [`flows/dealer-team/FLOW.md`](./flows/dealer-team/FLOW.md).
+
 ## 3. Login identity vs. salon identity — the contact-field rules
 
 This is the single most important rule in the whole system, and the one most likely to regress
@@ -331,6 +338,7 @@ against this path; use `/admin/salon-reviews`.
 | PATCH | `/inquiries/{id}` | Salon stage + private note (2026-11-05) |
 | GET | `/inquiries?status=`, `/inquiries/status-counts` | Stage filter and counts (2026-11-05) |
 | GET/POST/PUT/DELETE | `/reply-templates[/{id}]` | Quick replies, ≤ 20 — [`flows/dealer-inquiries`](./flows/dealer-inquiries/FLOW.md) |
+| GET/POST/PATCH/DELETE | `/team`, `/team/invitations[/{id}[/resend]]`, `/team/members/{userId}` | Team (2026-11-05) — invitee side under `/api/team/invitations` — [`flows/dealer-team`](./flows/dealer-team/FLOW.md) |
 | GET | `/import/template?format=xlsx\|csv` | Bulk-import template (2026-11-05) |
 | POST | `/import/preview` (multipart), `/import/commit` | Check a file row by row, then create DRAFT listings — [`flows/dealer-import`](./flows/dealer-import/FLOW.md) |
 | GET | `/inquiries` | Own inquiries |
@@ -392,6 +400,7 @@ rather than half-converting it.
 - `/dashboard` → `DashboardView.tsx` + `ActivityStats.tsx` (7/30-day activity cards, 2026-11-05)
 - `/dashboard/listings` → `MyListingsView.tsx` (each row: last-30-days views / phone reveals / inquiries + "Statistika")
 - `/dashboard/listings/[id]/stats` → `ListingStatsView.tsx` + `DailyStatsChart.tsx` (2026-11-05)
+- `/dashboard/team` → `TeamView.tsx`; `/devet` → `TeamInvitationsView.tsx` (2026-11-05); `useDealerRole` hides what a role cannot use
 - `/dashboard/import` → `ImportListingsView.tsx` (bulk import, 2026-11-05); `MyListingsView.tsx` also has the
   "Qaralama" tab, row selection and the bulk bar (`BulkPriceModal.tsx`)
 - `/dashboard/account` → dealer's own account settings (name + optional email **only** — no

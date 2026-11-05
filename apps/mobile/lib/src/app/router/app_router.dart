@@ -25,6 +25,8 @@ import 'package:avtoline_mobile/src/features/salon/presentation/salon_preview_sc
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/listing_stats_screen.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/reply_templates_screen.dart';
+import 'package:avtoline_mobile/src/features/team/presentation/team_invitations_screen.dart';
+import 'package:avtoline_mobile/src/features/team/presentation/team_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_directory_screen.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_screen.dart';
@@ -229,6 +231,22 @@ class InquiriesRoute extends GoRouteData with $InquiriesRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const InquiriesScreen();
+}
+
+@TypedGoRoute<TeamRoute>(path: '/team')
+class TeamRoute extends GoRouteData with $TeamRoute {
+  const TeamRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const TeamScreen();
+}
+
+@TypedGoRoute<TeamInvitationsRoute>(path: '/team-invitations')
+class TeamInvitationsRoute extends GoRouteData with $TeamInvitationsRoute {
+  const TeamInvitationsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const TeamInvitationsScreen();
 }
 
 @TypedGoRoute<ReplyTemplatesRoute>(path: '/reply-templates')

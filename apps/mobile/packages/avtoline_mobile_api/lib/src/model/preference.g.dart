@@ -105,4 +105,5 @@ const _$PreferenceCategoryEnumEnumMap = {
   PreferenceCategoryEnum.CUSTOMS_RATE_CHANGE: 'CUSTOMS_RATE_CHANGE',
   PreferenceCategoryEnum.WEEKLY_REPORT: 'WEEKLY_REPORT',
   PreferenceCategoryEnum.LISTING_DRAFT_EXPIRING: 'LISTING_DRAFT_EXPIRING',
+  PreferenceCategoryEnum.TEAM_INVITATION: 'TEAM_INVITATION',
 };

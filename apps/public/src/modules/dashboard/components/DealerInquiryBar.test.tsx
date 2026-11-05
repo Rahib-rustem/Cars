@@ -12,6 +12,13 @@ vi.mock('next/link', () => ({
   default: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
 
+const dealerRole = { current: 'OWNER' as 'OWNER' | 'MANAGER' | 'STAFF' | null };
+vi.mock('../hooks/useDealerRole', () => ({
+  useDealerRole: () => dealerRole.current,
+  canManage: (r: string | null) => r === 'OWNER' || r === 'MANAGER',
+  invalidateDealerRole: () => undefined,
+}));
+
 const updateInquiry = vi.fn();
 const markSold = vi.fn();
 vi.mock('../services/dashboardApi', () => ({

@@ -102,3 +102,13 @@ export interface BulkListingResult {
   failedCount: number;
   results: { id: number; ok: boolean; errorCode?: string; params?: Record<string, unknown>; newPrice?: number }[];
 }
+
+export type DealerTeamRole = 'OWNER' | 'MANAGER' | 'STAFF';
+
+export interface TeamMember { userId: number; name: string; phone: string; role: DealerTeamRole; joinedAt: string | null }
+export interface TeamInvitation { id: number; phone: string; role: DealerTeamRole; smsSent: boolean; expiresAt: string; createdAt: string }
+/** GET /dashboard/team — `myRole` decides which buttons this person gets. */
+export interface DealerTeam { myRole: DealerTeamRole; maxMembers: number; members: TeamMember[]; invitations: TeamInvitation[] }
+/** An invitation waiting for the signed-in user. */
+export interface MyTeamInvitation { id: number; dealerId: number; salonName: string; role: DealerTeamRole; expiresAt: string }
+

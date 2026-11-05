@@ -407,3 +407,11 @@ Qeyd: rate limit OTP-də **409**, login-də **429** — eyni məna, fərqli stat
 | 2026-10-25 | Paralel OTP verify-lər 3 cəhd limitini keçir, bir kod 10 sessiya açırdı → hər müqayisə atomik "cəhd yeri" tutur (`claimAttempt`, REQUIRES_NEW), kod `UPDATE … WHERE used=false` ilə bir dəfə işlənir (AUTH-CONC-001/002); nömrə hər yazılışda ayrıca limit/hesab idi → `AzPhone.normalize` (+994XXXXXXXXX) send/verify girişində (AUTH-OTP-030) | `769192d7` |
 | 2026-10-25 | Web: sessiyası bitmiş ziyarətçi public səhifədən `/login`-ə atılırdı → yalnız `isSessionGatedPath` səhifələrində yönləndirmə (AUTH-WEB-061); verify-də şəbəkə xətası "Kod yanlışdır" + kodu silirdi → bağlantı mesajı, kod qalır (AUTH-WEB-040); OTP xanaları adsız, SMS avto-doldurmasız idi → `aria-label` (az/en/ru) + `autocomplete="one-time-code"` (AUTH-WEB-053/054) | `e0c2467b` |
 | 2026-10-25 | Mobil: 15 dəq+ arxa fondan sonra `/me` refresh olunmurdu → interceptor yalnız `otp/`, `refresh`, `logout`-u ötürür (AUTH-MOB-020); offline/5xx soyuq start və resume sessiyanı silirdi → yalnız server rəddi (400/401/403) silir (AUTH-MOB-021/022); `account_disabled`/`sms_unavailable` ümumi xəta göstərirdi → real səbəb, web ilə eyni mətn (AUTH-MOB-030) | `6f7a32f2` |
+
+## Diler komandası və sessiya (2026-11-05)
+
+**Əvvəl:** sessiyadakı `dealerId` yalnız salonun sahibinə verilirdi (`dealerRepository.findByUserId` = `dealers.user_id`).
+**İndi:** salonun aktiv üzvü (MANAGER/STAFF) də həmin salonun `dealerId`-ni alır; dəvəti qəbul edəndə
+`users.role` BUYER → DEALER, çıxarılanda (öz salonu yoxdursa) DEALER → BUYER. Rol JWT-də deyil, DB-dən
+oxunur, ona görə dəyişiklik növbəti sorğuda qüvvəyə minir. Bax [`flows/dealer-team/FLOW.md`](../dealer-team/FLOW.md).
+

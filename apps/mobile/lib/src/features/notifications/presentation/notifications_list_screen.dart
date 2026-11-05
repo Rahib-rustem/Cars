@@ -110,6 +110,8 @@ class _NotificationsListScreenState
         await const ProfileRoute().push<void>(context);
       case DashboardNotificationDestination():
         await const DashboardRoute().push<void>(context);
+      case TeamInvitationsNotificationDestination():
+        await const TeamInvitationsRoute().push<void>(context);
     }
   }
 

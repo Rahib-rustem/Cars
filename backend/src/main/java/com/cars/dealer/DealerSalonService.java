@@ -32,6 +32,7 @@ public class DealerSalonService {
     private final SlugService slugService;
     private final NotificationService notificationService;
     private final com.cars.media.MediaService mediaService;
+    private final DealerAccessService dealerAccessService;
 
     @Transactional(readOnly = true)
     public DealerSalonResponse getSalon(Long userId) {
@@ -56,7 +57,7 @@ public class DealerSalonService {
 
     @Transactional
     public DealerSalonResponse saveDraft(Long userId, SalonProfileRequest request) {
-        Dealer dealer = requireDealer(userId);
+        Dealer dealer = dealerAccessService.require(userId, DealerPermission.MANAGE);
         assertCanEdit(dealer);
 
         SalonProfileData pending = mergeRequest(dealer.getPendingProfile(), request, dealer);
@@ -79,7 +80,7 @@ public class DealerSalonService {
 
     @Transactional
     public DealerSalonResponse submit(Long userId, SalonProfileRequest request) {
-        Dealer dealer = requireDealer(userId);
+        Dealer dealer = dealerAccessService.require(userId, DealerPermission.MANAGE);
         assertCanEdit(dealer);
 
         SalonProfileData pending = mergeRequest(dealer.getPendingProfile(), request, dealer);
@@ -110,7 +111,7 @@ public class DealerSalonService {
 
     @Transactional
     public DealerSalonResponse activate(Long userId) {
-        Dealer dealer = requireDealer(userId);
+        Dealer dealer = dealerAccessService.require(userId, DealerPermission.MANAGE);
         if (dealer.getSalonStatus() != SalonStatus.READY) {
             throw ApiErrors.conflict(ErrorCode.SALON_NOT_READY);
         }
@@ -160,7 +161,8 @@ public class DealerSalonService {
 
     @Transactional
     public DealerSalonResponse deactivate(Long userId) {
-        Dealer dealer = requireDealer(userId);
+        // Taking the salon offline is the owner's call only (team permissions, 2026-11-05).
+        Dealer dealer = dealerAccessService.require(userId, DealerPermission.OWN);
         if (dealer.getSalonStatus() != SalonStatus.ACTIVE) {
             throw ApiErrors.conflict(ErrorCode.SALON_NOT_ACTIVE);
         }

@@ -28,12 +28,14 @@ class ListingAbuseGuardSalonQuotaTest {
     private RateLimitStore store;
     private CarRepository cars;
     private ListingAbuseGuard guard;
+    private com.cars.dealer.DealerRepository dealers;
 
     @BeforeEach
     void setUp() {
         store = mock(RateLimitStore.class);
         cars = mock(CarRepository.class);
-        guard = new ListingAbuseGuard(store, cars, mock(UserRepository.class), mock(RefreshTokenService.class));
+        dealers = mock(com.cars.dealer.DealerRepository.class);
+        guard = new ListingAbuseGuard(store, cars, mock(UserRepository.class), mock(RefreshTokenService.class), dealers);
         ReflectionTestUtils.setField(guard, "maxPerHour", 5);
         ReflectionTestUtils.setField(guard, "maxPerDay", 10);
         ReflectionTestUtils.setField(guard, "maxPending", 5);
@@ -42,11 +44,11 @@ class ListingAbuseGuardSalonQuotaTest {
         ReflectionTestUtils.setField(guard, "salonMaxPending", 50);
     }
 
-    private static User seller(SalonStatus salon) {
+    private User seller(SalonStatus salon) {
         User user = User.builder().id(7L).role(salon == null ? Role.BUYER : Role.DEALER).enabled(true).build();
-        if (salon != null) {
-            user.setDealer(Dealer.builder().id(70L).salonStatus(salon).build());
-        }
+        when(dealers.findByUserId(7L)).thenReturn(salon == null
+                ? java.util.Optional.empty()
+                : java.util.Optional.of(Dealer.builder().id(70L).salonStatus(salon).build()));
         return user;
     }
 

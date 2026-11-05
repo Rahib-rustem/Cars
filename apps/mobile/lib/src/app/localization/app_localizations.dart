@@ -2962,6 +2962,180 @@ abstract class AppLocalizations {
   /// **'Şablonları idarə et'**
   String get replyTemplatesManage;
 
+  /// No description provided for @teamTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Komanda'**
+  String get teamTitle;
+
+  /// No description provided for @teamIntro.
+  ///
+  /// In az, this message translates to:
+  /// **'Salonunuzda işləyən insanlar. Hər kəs öz telefonu ilə daxil olur.'**
+  String get teamIntro;
+
+  /// No description provided for @teamRoleOwner.
+  ///
+  /// In az, this message translates to:
+  /// **'Sahib'**
+  String get teamRoleOwner;
+
+  /// No description provided for @teamRoleManager.
+  ///
+  /// In az, this message translates to:
+  /// **'Menecer'**
+  String get teamRoleManager;
+
+  /// No description provided for @teamRoleStaff.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıcı'**
+  String get teamRoleStaff;
+
+  /// No description provided for @teamRoleManagerHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanları silə, toplu işləyə, satıcı dəvət edə bilər'**
+  String get teamRoleManagerHint;
+
+  /// No description provided for @teamRoleStaffHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yaradır və redaktə edir, sorğulara cavab verir'**
+  String get teamRoleStaffHint;
+
+  /// No description provided for @teamCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} / {max}'**
+  String teamCount(int count, int max);
+
+  /// No description provided for @teamInvitations.
+  ///
+  /// In az, this message translates to:
+  /// **'Gözləyən dəvətlər'**
+  String get teamInvitations;
+
+  /// No description provided for @teamInvite.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəvət et'**
+  String get teamInvite;
+
+  /// No description provided for @teamPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon nömrəsi'**
+  String get teamPhone;
+
+  /// No description provided for @teamSend.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəvət göndər'**
+  String get teamSend;
+
+  /// No description provided for @teamSmsFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'SMS göndərilmədi'**
+  String get teamSmsFailed;
+
+  /// No description provided for @teamResend.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən göndər'**
+  String get teamResend;
+
+  /// No description provided for @teamCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get teamCancel;
+
+  /// No description provided for @teamRemove.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandadan çıxar'**
+  String get teamRemove;
+
+  /// No description provided for @teamRemoveConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'{name} komandadan çıxarılsın? Salona girişi dərhal bağlanır.'**
+  String teamRemoveConfirm(String name);
+
+  /// No description provided for @teamLeave.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandadan çıx'**
+  String get teamLeave;
+
+  /// No description provided for @teamLeaveConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'Salonun komandasından çıxırsınız? Girişiniz dərhal bağlanır.'**
+  String get teamLeaveConfirm;
+
+  /// No description provided for @teamInvited.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəvət göndərildi'**
+  String get teamInvited;
+
+  /// No description provided for @teamActionFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Alınmadı: {reason}'**
+  String teamActionFailed(String reason);
+
+  /// No description provided for @teamYou.
+  ///
+  /// In az, this message translates to:
+  /// **'siz'**
+  String get teamYou;
+
+  /// No description provided for @teamCreatedBy.
+  ///
+  /// In az, this message translates to:
+  /// **'Yaradan: {name}'**
+  String teamCreatedBy(String name);
+
+  /// No description provided for @teamMyInvitationsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandaya dəvətlər'**
+  String get teamMyInvitationsTitle;
+
+  /// No description provided for @teamMyInvitationsNone.
+  ///
+  /// In az, this message translates to:
+  /// **'Sizə açıq dəvət yoxdur.'**
+  String get teamMyInvitationsNone;
+
+  /// No description provided for @teamMyInvitationAs.
+  ///
+  /// In az, this message translates to:
+  /// **'{salon} — {role}'**
+  String teamMyInvitationAs(String salon, String role);
+
+  /// No description provided for @teamAccept.
+  ///
+  /// In az, this message translates to:
+  /// **'Qəbul et'**
+  String get teamAccept;
+
+  /// No description provided for @teamDecline.
+  ///
+  /// In az, this message translates to:
+  /// **'İmtina et'**
+  String get teamDecline;
+
+  /// No description provided for @teamAccepted.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandaya qoşuldunuz.'**
+  String get teamAccepted;
+
   /// No description provided for @listingStatsTitle.
   ///
   /// In az, this message translates to:

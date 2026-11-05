@@ -58,6 +58,7 @@ public class ListingAbuseGuard {
     private final CarRepository carRepository;
     private final UserRepository userRepository;
     private final RefreshTokenService refreshTokenService;
+    private final com.cars.dealer.DealerRepository dealerRepository;
 
     @Value("${app.listing.create.max-per-hour:5}")
     private int maxPerHour;
@@ -130,7 +131,8 @@ public class ListingAbuseGuard {
 
     private void assertVolumeQuota(User seller) {
         Long userId = seller.getId();
-        boolean salon = seller.getDealer() != null && seller.getDealer().isSalonActive();
+        // The salon the seller works in — as owner or team member.
+        boolean salon = dealerRepository.findByUserId(userId).map(com.cars.dealer.Dealer::isSalonActive).orElse(false);
         int perHour = salon ? salonMaxPerHour : maxPerHour;
         int perDay = salon ? salonMaxPerDay : maxPerDay;
         int pending = salon ? salonMaxPending : maxPending;

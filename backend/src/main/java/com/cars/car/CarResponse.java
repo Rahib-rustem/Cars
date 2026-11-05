@@ -18,6 +18,9 @@ public class CarResponse {
     /** Last 30 Baku days' activity — only on the owner's dashboard list, absent everywhere else. */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private ListingStatsService.StatsTotals stats30d;
+    /** Dealer list only, when the salon has a team: who created it. */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private String createdByName;
     private String make;
     private String model;
     private String makeId;

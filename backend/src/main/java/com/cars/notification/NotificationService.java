@@ -131,6 +131,15 @@ public class NotificationService {
                 Map.of("count", count));
     }
 
+    /** Invitation to a salon's team for someone who already has an account. */
+    public void teamInvitation(Long userId, String salonName, Long invitationId) {
+        send(userId, NotificationType.INFO, NotificationCategory.TEAM_INVITATION,
+                "Komandaya dəvət",
+                "\"" + salonName + "\" sizi komandasına dəvət edir.",
+                "/devet",
+                Map.of("invitationId", invitationId));
+    }
+
     public void dealerVerified(Long userId, String companyName) {
         send(userId, NotificationType.SUCCESS, NotificationCategory.DEALER_VERIFIED,
                 "Hesabınız doğrulandı",

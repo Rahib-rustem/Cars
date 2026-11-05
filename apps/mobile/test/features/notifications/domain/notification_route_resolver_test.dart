@@ -86,4 +86,11 @@ void main() {
       isA<ManagedListingsNotificationDestination>(),
     );
   });
+
+  test('a team invitation opens my invitations', () {
+    expect(
+      const NotificationRouteResolver().resolve({'category': 'TEAM_INVITATION'}),
+      isA<TeamInvitationsNotificationDestination>(),
+    );
+  });
 }

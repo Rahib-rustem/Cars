@@ -1552,6 +1552,107 @@ class AppLocalizationsAz extends AppLocalizations {
   String get replyTemplatesManage => 'Şablonları idarə et';
 
   @override
+  String get teamTitle => 'Komanda';
+
+  @override
+  String get teamIntro =>
+      'Salonunuzda işləyən insanlar. Hər kəs öz telefonu ilə daxil olur.';
+
+  @override
+  String get teamRoleOwner => 'Sahib';
+
+  @override
+  String get teamRoleManager => 'Menecer';
+
+  @override
+  String get teamRoleStaff => 'Satıcı';
+
+  @override
+  String get teamRoleManagerHint =>
+      'Elanları silə, toplu işləyə, satıcı dəvət edə bilər';
+
+  @override
+  String get teamRoleStaffHint =>
+      'Elan yaradır və redaktə edir, sorğulara cavab verir';
+
+  @override
+  String teamCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get teamInvitations => 'Gözləyən dəvətlər';
+
+  @override
+  String get teamInvite => 'Dəvət et';
+
+  @override
+  String get teamPhone => 'Telefon nömrəsi';
+
+  @override
+  String get teamSend => 'Dəvət göndər';
+
+  @override
+  String get teamSmsFailed => 'SMS göndərilmədi';
+
+  @override
+  String get teamResend => 'Yenidən göndər';
+
+  @override
+  String get teamCancel => 'Ləğv et';
+
+  @override
+  String get teamRemove => 'Komandadan çıxar';
+
+  @override
+  String teamRemoveConfirm(String name) {
+    return '$name komandadan çıxarılsın? Salona girişi dərhal bağlanır.';
+  }
+
+  @override
+  String get teamLeave => 'Komandadan çıx';
+
+  @override
+  String get teamLeaveConfirm =>
+      'Salonun komandasından çıxırsınız? Girişiniz dərhal bağlanır.';
+
+  @override
+  String get teamInvited => 'Dəvət göndərildi';
+
+  @override
+  String teamActionFailed(String reason) {
+    return 'Alınmadı: $reason';
+  }
+
+  @override
+  String get teamYou => 'siz';
+
+  @override
+  String teamCreatedBy(String name) {
+    return 'Yaradan: $name';
+  }
+
+  @override
+  String get teamMyInvitationsTitle => 'Komandaya dəvətlər';
+
+  @override
+  String get teamMyInvitationsNone => 'Sizə açıq dəvət yoxdur.';
+
+  @override
+  String teamMyInvitationAs(String salon, String role) {
+    return '$salon — $role';
+  }
+
+  @override
+  String get teamAccept => 'Qəbul et';
+
+  @override
+  String get teamDecline => 'İmtina et';
+
+  @override
+  String get teamAccepted => 'Komandaya qoşuldunuz.';
+
+  @override
   String get listingStatsTitle => 'Elan statistikası';
 
   @override

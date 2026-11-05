@@ -36,3 +36,10 @@ final class DashboardNotificationDestination extends NotificationDestination {
   @override
   bool get requiresAuthentication => true;
 }
+
+/// Invitations to a salon's team for the signed-in user.
+final class TeamInvitationsNotificationDestination extends NotificationDestination {
+  const TeamInvitationsNotificationDestination();
+  @override
+  bool get requiresAuthentication => true;
+}

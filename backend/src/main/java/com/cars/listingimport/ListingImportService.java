@@ -12,7 +12,8 @@ import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
 import com.cars.common.ratelimit.RateLimitStore;
 import com.cars.dealer.Dealer;
-import com.cars.dealer.DealerService;
+import com.cars.dealer.DealerAccessService;
+import com.cars.dealer.DealerPermission;
 import com.cars.vehicle.VehicleCatalogService;
 import com.cars.vehicle.VehicleCatalogService.CatalogNameMatch;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -55,7 +56,7 @@ public class ListingImportService {
     static final int PREVIEWS_PER_HOUR = 20;
 
     private final CarService carService;
-    private final DealerService dealerService;
+    private final DealerAccessService dealerAccessService;
     private final VehicleCatalogService catalog;
     private final Validator validator;
     private final JdbcTemplate jdbc;
@@ -69,7 +70,7 @@ public class ListingImportService {
     // ─── preview ────────────────────────────────────────────────────────────
 
     public ImportPreviewResponse preview(Long userId, byte[] bytes, String filename) {
-        Dealer dealer = dealerService.getDealerByUserId(userId);
+        Dealer dealer = dealerAccessService.require(userId, DealerPermission.MANAGE);
         if (bytes != null && bytes.length > MAX_FILE_BYTES) {
             throw ApiErrors.of(ErrorCode.IMPORT_FILE_TOO_LARGE, HttpStatus.BAD_REQUEST, Map.of("maxMb", 2));
         }
@@ -134,7 +135,7 @@ public class ListingImportService {
      * creates nothing. Each row in its own transaction — one bad row never loses the others.
      */
     public ImportCommitResponse commit(Long userId, UUID token) {
-        Dealer dealer = dealerService.getDealerByUserId(userId);
+        Dealer dealer = dealerAccessService.require(userId, DealerPermission.MANAGE);
         List<Map<String, Object>> found = jdbc.queryForList(
                 "SELECT rows_json::text AS rows_json, created_at, committed_at, result_json::text AS result_json "
                         + "FROM listing_import_previews WHERE token = ? AND user_id = ?", token, userId);
@@ -162,7 +163,7 @@ public class ListingImportService {
         int createdCount = 0;
         for (StagedRow row : staged) {
             try {
-                CarResponse car = carService.createImportDraft(row.request(), dealer);
+                CarResponse car = carService.createImportDraft(row.request(), dealer, userId);
                 results.add(new ImportCommitResponse.Row(row.row(), car.getId(), null));
                 createdCount++;
             } catch (ApiException e) {

@@ -63,7 +63,7 @@ class DraftLifecycleIntegrationTest {
     @Test
     void draft_isSilent_andPublishingItGoesToReview_andCountsTowardTheQuota() {
         Dealer dealer = fx.dealer("Lifecycle");
-        CarResponse draft = carService.createImportDraft(request(dealer), dealer);
+        CarResponse draft = carService.createImportDraft(request(dealer), dealer, dealer.getUser().getId());
         assertEquals(CarStatus.DRAFT, draft.getStatus());
 
         CarResponse published = carService.updateCar(draft.getId(), request(dealer), dealer.getUser().getId());
@@ -77,7 +77,7 @@ class DraftLifecycleIntegrationTest {
     @Test
     void changePrice_draftKeepsBeingADraft_liveListingGoesBackToReview() {
         Dealer dealer = fx.dealer("Price");
-        CarResponse draft = carService.createImportDraft(request(dealer), dealer);
+        CarResponse draft = carService.createImportDraft(request(dealer), dealer, dealer.getUser().getId());
         Car live = fx.listing(dealer, CarStatus.ACTIVE);
 
         CarResponse d = carService.changePrice(draft.getId(), BigDecimal.valueOf(9500), dealer.getUser().getId());
@@ -91,9 +91,9 @@ class DraftLifecycleIntegrationTest {
     @Test
     void cleanup_deletesDraftsUntouchedFor60Days_andWarnsSevenDaysAhead() {
         Dealer dealer = fx.dealer("Cleanup");
-        CarResponse old = carService.createImportDraft(request(dealer), dealer);
-        CarResponse soon = carService.createImportDraft(request(dealer), dealer);
-        CarResponse fresh = carService.createImportDraft(request(dealer), dealer);
+        CarResponse old = carService.createImportDraft(request(dealer), dealer, dealer.getUser().getId());
+        CarResponse soon = carService.createImportDraft(request(dealer), dealer, dealer.getUser().getId());
+        CarResponse fresh = carService.createImportDraft(request(dealer), dealer, dealer.getUser().getId());
         Car liveOld = fx.listing(dealer, CarStatus.ACTIVE);
         LocalDateTime now = LocalDateTime.now();
         jdbc.update("UPDATE cars SET updated_at = ? WHERE id IN (?, ?)", now.minusDays(61), old.getId(), liveOld.getId());

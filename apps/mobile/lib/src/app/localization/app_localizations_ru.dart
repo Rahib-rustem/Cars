@@ -1560,6 +1560,107 @@ class AppLocalizationsRu extends AppLocalizations {
   String get replyTemplatesManage => 'Управлять шаблонами';
 
   @override
+  String get teamTitle => 'Команда';
+
+  @override
+  String get teamIntro =>
+      'Люди, работающие в вашем салоне. Каждый входит со своего телефона.';
+
+  @override
+  String get teamRoleOwner => 'Владелец';
+
+  @override
+  String get teamRoleManager => 'Менеджер';
+
+  @override
+  String get teamRoleStaff => 'Продавец';
+
+  @override
+  String get teamRoleManagerHint =>
+      'Может удалять объявления, массовые действия, приглашать продавцов';
+
+  @override
+  String get teamRoleStaffHint =>
+      'Создаёт и редактирует объявления, отвечает на запросы';
+
+  @override
+  String teamCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get teamInvitations => 'Ожидающие приглашения';
+
+  @override
+  String get teamInvite => 'Пригласить';
+
+  @override
+  String get teamPhone => 'Номер телефона';
+
+  @override
+  String get teamSend => 'Отправить приглашение';
+
+  @override
+  String get teamSmsFailed => 'SMS не отправлено';
+
+  @override
+  String get teamResend => 'Отправить снова';
+
+  @override
+  String get teamCancel => 'Отменить';
+
+  @override
+  String get teamRemove => 'Удалить из команды';
+
+  @override
+  String teamRemoveConfirm(String name) {
+    return 'Удалить $name из команды? Доступ к салону закроется сразу.';
+  }
+
+  @override
+  String get teamLeave => 'Выйти из команды';
+
+  @override
+  String get teamLeaveConfirm =>
+      'Выйти из команды салона? Доступ закроется сразу.';
+
+  @override
+  String get teamInvited => 'Приглашение отправлено';
+
+  @override
+  String teamActionFailed(String reason) {
+    return 'Не удалось: $reason';
+  }
+
+  @override
+  String get teamYou => 'вы';
+
+  @override
+  String teamCreatedBy(String name) {
+    return 'Создал: $name';
+  }
+
+  @override
+  String get teamMyInvitationsTitle => 'Приглашения в команду';
+
+  @override
+  String get teamMyInvitationsNone => 'Открытых приглашений нет.';
+
+  @override
+  String teamMyInvitationAs(String salon, String role) {
+    return '$salon — $role';
+  }
+
+  @override
+  String get teamAccept => 'Принять';
+
+  @override
+  String get teamDecline => 'Отклонить';
+
+  @override
+  String get teamAccepted => 'Вы в команде.';
+
+  @override
   String get listingStatsTitle => 'Статистика объявления';
 
   @override

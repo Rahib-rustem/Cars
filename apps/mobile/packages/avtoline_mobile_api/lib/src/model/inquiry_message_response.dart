@@ -17,7 +17,17 @@ part 'inquiry_message_response.g.dart';
 )
 class InquiryMessageResponse {
   /// Returns a new [InquiryMessageResponse] instance.
-  InquiryMessageResponse({this.body, this.createdAt, this.id, this.sender});
+  InquiryMessageResponse({
+    this.body,
+
+    this.createdAt,
+
+    this.id,
+
+    this.sender,
+
+    this.sentByName,
+  });
 
   @JsonKey(name: r'body', required: false, includeIfNull: false)
   final String? body;
@@ -31,6 +41,9 @@ class InquiryMessageResponse {
   @JsonKey(name: r'sender', required: false, includeIfNull: false)
   final InquiryMessageResponseSenderEnum? sender;
 
+  @JsonKey(name: r'sentByName', required: false, includeIfNull: false)
+  final String? sentByName;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -38,11 +51,16 @@ class InquiryMessageResponse {
           other.body == body &&
           other.createdAt == createdAt &&
           other.id == id &&
-          other.sender == sender;
+          other.sender == sender &&
+          other.sentByName == sentByName;
 
   @override
   int get hashCode =>
-      body.hashCode + createdAt.hashCode + id.hashCode + sender.hashCode;
+      body.hashCode +
+      createdAt.hashCode +
+      id.hashCode +
+      sender.hashCode +
+      sentByName.hashCode;
 
   factory InquiryMessageResponse.fromJson(Map<String, dynamic> json) =>
       _$InquiryMessageResponseFromJson(json);

@@ -10,6 +10,8 @@ import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dar
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/managed_listing_card.dart';
+import 'package:avtoline_mobile/src/features/team/domain/team_models.dart';
+import 'package:avtoline_mobile/src/features/team/presentation/team_providers.dart';
 
 class ManagedListingsScreen extends ConsumerWidget {
   const ManagedListingsScreen({super.key});
@@ -17,6 +19,7 @@ class ManagedListingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(managedListingsControllerProvider);
+    final staff = ref.watch(myTeamRoleProvider).valueOrNull == TeamRole.staff;
     if (controller.selecting) {
       return Scaffold(
         appBar: AppBar(
@@ -27,7 +30,7 @@ class ManagedListingsScreen extends ConsumerWidget {
           ),
           title: Text(context.l10n.bulkSelected(controller.selected.length)),
         ),
-        body: SafeArea(child: _body(context, controller)),
+        body: SafeArea(child: _body(context, controller, staff: staff)),
         bottomNavigationBar: _BulkBar(controller: controller),
       );
     }
@@ -48,13 +51,13 @@ class ManagedListingsScreen extends ConsumerWidget {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.load,
-          child: _body(context, controller),
+          child: _body(context, controller, staff: staff),
         ),
       ),
     );
   }
 
-  Widget _body(BuildContext context, ManagedListingsController controller) {
+  Widget _body(BuildContext context, ManagedListingsController controller, {bool staff = false}) {
     if (controller.loading && controller.items.isEmpty) {
       return const _ManagedListingsSkeleton();
     }
@@ -106,8 +109,9 @@ class ManagedListingsScreen extends ConsumerWidget {
         }
         if (index <= controller.items.length) {
           final listing = controller.items[index - 1];
-          // Dealer listings (they carry stats) can be long-pressed into bulk selection.
-          final selectable = listing.stats30d != null;
+          // Dealer listings (they carry stats) can be long-pressed into bulk selection —
+          // not by a salon's STAFF (no bulk tools, no delete; the server refuses them too).
+          final selectable = listing.stats30d != null && !staff;
           return ManagedListingCard(
             listing: listing,
             busy: controller.actionListingId == listing.id,
@@ -132,7 +136,7 @@ class ManagedListingsScreen extends ConsumerWidget {
             onMarkSold: listing.status == ManagedListingStatus.active
                 ? () => _markSold(context, controller, listing.id)
                 : null,
-            onDelete: () => _delete(context, controller, listing.id),
+            onDelete: staff ? null : () => _delete(context, controller, listing.id),
             onStats: listing.stats30d == null
                 ? null
                 : () => ListingStatsRoute(listingId: listing.id).push<void>(context),

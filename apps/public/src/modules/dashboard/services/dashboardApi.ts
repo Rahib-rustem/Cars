@@ -10,6 +10,7 @@ import type {
   DealerStats, DealerStatsPeriod, ListingDailyStats,
   ImportPreview, ImportCommitResult, BulkListingRequest, BulkListingResult,
   InquiryDealerStatus, ReplyTemplate,
+  DealerTeam, DealerTeamRole, TeamInvitation, MyTeamInvitation,
 } from '@cars/types';
 
 let salonRequest: Promise<DealerSalon> | null = null;
@@ -120,6 +121,43 @@ export const dashboardApi = {
 
   deleteReplyTemplate(id: number): Promise<void> {
     return apiClient.delete(`/dashboard/reply-templates/${id}`).then(() => undefined);
+  },
+
+  // ── Team ─────────────────────────────────────────────────────
+  getTeam(): Promise<DealerTeam> {
+    return apiClient.get<DealerTeam>('/dashboard/team').then((r) => r.data);
+  },
+
+  inviteToTeam(data: { phone: string; role: DealerTeamRole }): Promise<TeamInvitation> {
+    return apiClient.post<TeamInvitation>('/dashboard/team/invitations', data).then((r) => r.data);
+  },
+
+  resendTeamInvitation(id: number): Promise<TeamInvitation> {
+    return apiClient.post<TeamInvitation>(`/dashboard/team/invitations/${id}/resend`).then((r) => r.data);
+  },
+
+  cancelTeamInvitation(id: number): Promise<void> {
+    return apiClient.delete(`/dashboard/team/invitations/${id}`).then(() => undefined);
+  },
+
+  changeTeamRole(userId: number, role: DealerTeamRole): Promise<void> {
+    return apiClient.patch(`/dashboard/team/members/${userId}`, { role }).then(() => undefined);
+  },
+
+  removeTeamMember(userId: number): Promise<void> {
+    return apiClient.delete(`/dashboard/team/members/${userId}`).then(() => undefined);
+  },
+
+  getMyTeamInvitations(): Promise<MyTeamInvitation[]> {
+    return apiClient.get<MyTeamInvitation[]>('/team/invitations').then((r) => r.data);
+  },
+
+  acceptTeamInvitation(id: number): Promise<MyTeamInvitation> {
+    return apiClient.post<MyTeamInvitation>(`/team/invitations/${id}/accept`).then((r) => r.data);
+  },
+
+  declineTeamInvitation(id: number): Promise<void> {
+    return apiClient.post(`/team/invitations/${id}/decline`).then(() => undefined);
   },
 
   markInquiryRead(id: number): Promise<void> {

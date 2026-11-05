@@ -27,6 +27,9 @@ final class NotificationRouteResolver {
     if (type?.toUpperCase() == 'WEEKLY_REPORT') {
       return const DashboardNotificationDestination();
     }
+    if (type?.toUpperCase() == 'TEAM_INVITATION') {
+      return const TeamInvitationsNotificationDestination();
+    }
     return null;
   }
 

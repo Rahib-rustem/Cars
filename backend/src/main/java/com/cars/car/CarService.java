@@ -50,6 +50,7 @@ public class CarService {
     private final VehicleCatalogService vehicleCatalogService;
     private final com.cars.customs.CustomsDutyRecalculator customsDutyRecalculator;
     private final com.cars.analytics.ListingStatsRecorder listingStatsRecorder;
+    private final com.cars.dealer.DealerAccessService dealerAccessService;
 
     /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
     @Value("${app.product.order-listings-enabled:false}")
@@ -115,7 +116,7 @@ public class CarService {
         requirePubliclyVisible(car);
         ensureCanonicalSlug(car);
         boolean privileged = viewer != null
-                && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
+                && (dealerAccessService.canWorkOn(car, viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
         // View counting happens via a separate client-fired call (recordView) instead of
         // here — this fetch is cached server-side for up to 60s (see serverApiGet), so
         // counting on every call to this method would silently stop working (and did)
@@ -133,7 +134,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
         boolean privileged = viewer != null
-                && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
+                && (dealerAccessService.canWorkOn(car, viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
         if (!isPubliclyVisible(car.getStatus()) && !privileged) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
         }
@@ -184,7 +185,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
         boolean privileged = viewer != null
-                && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
+                && (dealerAccessService.canWorkOn(car, viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
         if (!isPubliclyVisible(car.getStatus()) && !privileged) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
         }
@@ -267,8 +268,8 @@ public class CarService {
         listingAbuseGuard.assertCanCreate(user, request);
         Dealer dealer = dealerRepository.findByUserId(userId).orElse(null);
         CarResponse created = dealer != null
-                ? saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey)
-                : saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey);
+                ? saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey, userId)
+                : saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey, userId);
         listingAbuseGuard.recordCreate(userId);
         return created;
     }
@@ -284,7 +285,7 @@ public class CarService {
             CarStatus status,
             boolean notifyReview
     ) {
-        return saveNewCar(request, dealer, owner, status, notifyReview, null, null);
+        return saveNewCar(request, dealer, owner, status, notifyReview, null, null, null);
     }
 
     private CarResponse saveNewCar(
@@ -294,7 +295,8 @@ public class CarService {
             CarStatus status,
             boolean notifyReview,
             Long mobileSubmissionUserId,
-            String mobileSubmissionKey
+            String mobileSubmissionKey,
+            Long createdByUserId
     ) {
         boolean byOrder = effectiveAvailableByOrder(request, dealer);
         validateConditionFlags(request);
@@ -343,6 +345,7 @@ public class CarService {
                 .contactEmail(trimToNull(request.getContactEmail()))
                 .mobileSubmissionUserId(mobileSubmissionUserId)
                 .mobileSubmissionKey(mobileSubmissionKey)
+                .createdByUserId(createdByUserId)
                 .isOfficial(isOfficialDealerListing(dealer, byOrder))
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
@@ -421,7 +424,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
 
-        if (!car.isOwnedBy(userId)) {
+        if (!dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
 
@@ -666,8 +669,12 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
 
-        if (!isAdmin && !car.isOwnedBy(userId)) {
+        if (!isAdmin && !dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
+        }
+        // A salon's STAFF may edit, not delete (dealer team permissions, 2026-11-05).
+        if (!isAdmin && !dealerAccessService.canDo(car, userId, com.cars.dealer.DealerPermission.MANAGE)) {
+            throw ApiErrors.forbidden(ErrorCode.DEALER_PERMISSION_DENIED);
         }
 
         purgeStoredMedia(id);
@@ -704,7 +711,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
 
-        if (!car.isOwnedBy(userId)) {
+        if (!dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
 
@@ -726,7 +733,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
 
-        if (!car.isOwnedBy(userId)) {
+        if (!dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
         // Live or expired listings are worth pushing to the top — not sold/pending/rejected.
@@ -755,8 +762,8 @@ public class CarService {
      * moderation, no notification). Publishing happens later through the edit form.
      */
     @Transactional
-    public CarResponse createImportDraft(CreateCarRequest request, Dealer dealer) {
-        return saveNewCar(request, dealer, null, CarStatus.DRAFT, false);
+    public CarResponse createImportDraft(CreateCarRequest request, Dealer dealer, Long createdByUserId) {
+        return saveNewCar(request, dealer, null, CarStatus.DRAFT, false, null, null, createdByUserId);
     }
 
     /**
@@ -768,7 +775,7 @@ public class CarService {
     public CarResponse changePrice(Long id, java.math.BigDecimal newPrice, Long userId) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
-        if (!car.isOwnedBy(userId)) {
+        if (!dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
         if (newPrice == null || newPrice.signum() <= 0) {

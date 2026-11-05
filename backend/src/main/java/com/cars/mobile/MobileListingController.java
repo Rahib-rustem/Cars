@@ -52,6 +52,7 @@ public class MobileListingController {
     private final com.cars.customs.CustomsDutyService customsDutyService;
     private final com.cars.dashboard.DashboardService dashboardService;
     private final com.cars.dashboard.BulkListingService bulkListingService;
+    private final com.cars.dealer.DealerRepository dealerRepository;
 
     @GetMapping("/policy")
     public ResponseEntity<MobileListingPolicyResponse> policy(
@@ -99,7 +100,9 @@ public class MobileListingController {
                 Math.min(Math.max(1, size), MAX_PAGE_SIZE),
                 Sort.by(Sort.Order.desc("createdAt"))
         );
-        Page<CarResponse> result = authenticated.getDealer() == null
+        // Owner or team member of a salon → the salon's listings (with stats), else their own.
+        boolean salon = dealerRepository.findByUserId(authenticated.getId()).isPresent();
+        Page<CarResponse> result = !salon
                 ? carService.getOwnerCars(authenticated.getId(), status, pageable)
                 // Same page as the web dashboard, each listing with its last-30-days activity.
                 : dashboardService.getMyListings(authenticated.getId(), status, pageable);
@@ -114,7 +117,7 @@ public class MobileListingController {
             com.cars.dashboard.BulkListingRequest request
     ) {
         User authenticated = requireUser(user);
-        if (authenticated.getDealer() == null) {
+        if (dealerRepository.findByUserId(authenticated.getId()).isEmpty()) {
             throw com.cars.common.ApiErrors.forbidden(com.cars.common.ErrorCode.AUTH_FORBIDDEN);
         }
         return ResponseEntity.ok(bulkListingService.apply(authenticated.getId(), request));

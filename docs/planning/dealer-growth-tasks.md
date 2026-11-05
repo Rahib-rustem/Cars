@@ -371,6 +371,12 @@ Statuslar: `NEW` (Yeni), `CONTACTED` (Əlaqə saxlanıldı), `NEGOTIATING` (Dan�
 
 ### Task 4.1 — Operator modeli və icazə yoxlaması
 
+> **İcrada dəyişdi (2026-11-05):** sahib `dealer_operators`-a köçürülmədi — `dealers.user_id` olaraq qalır,
+> cədvəldə yalnız MANAGER/STAFF var (sahibin iki mənbəyi olmasın). 8 `findByUserId` çağırışı tək-tək
+> dəyişdirilmədi: `DealerRepository.findByUserId`-in özü üzvlüyü də daxil edir, icazə isə ayrıca
+> `DealerAccessService.require(userId, permission)` ilə yoxlanır. Dəvətin vaxtı ayrıca gündəlik job ilə
+> deyil, oxunanda (`expires_at`) yoxlanır.
+
 **DB:**
 ```sql
 CREATE TABLE dealer_operators (

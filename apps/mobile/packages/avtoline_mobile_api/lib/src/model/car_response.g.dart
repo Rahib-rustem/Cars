@@ -37,6 +37,8 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse createdAt(DateTime? createdAt);
 
+  CarResponse createdByName(String? createdByName);
+
   CarResponse creditAvailable(bool? creditAvailable);
 
   CarResponse creditRate(num? creditRate);
@@ -186,6 +188,7 @@ abstract class _$CarResponseCWProxy {
     String? contactPhone,
     String? country,
     DateTime? createdAt,
+    String? createdByName,
     bool? creditAvailable,
     num? creditRate,
     List<DutyLineItem>? customsDutyBreakdown,
@@ -310,6 +313,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
 
   @override
   CarResponse createdAt(DateTime? createdAt) => this(createdAt: createdAt);
+
+  @override
+  CarResponse createdByName(String? createdByName) =>
+      this(createdByName: createdByName);
 
   @override
   CarResponse creditAvailable(bool? creditAvailable) =>
@@ -554,6 +561,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? contactPhone = const $CopyWithPlaceholder(),
     Object? country = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
+    Object? createdByName = const $CopyWithPlaceholder(),
     Object? creditAvailable = const $CopyWithPlaceholder(),
     Object? creditRate = const $CopyWithPlaceholder(),
     Object? customsDutyBreakdown = const $CopyWithPlaceholder(),
@@ -678,6 +686,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
           : createdAt as DateTime?,
+      createdByName: createdByName == const $CopyWithPlaceholder()
+          ? _value.createdByName
+          // ignore: cast_nullable_to_non_nullable
+          : createdByName as String?,
       creditAvailable: creditAvailable == const $CopyWithPlaceholder()
           ? _value.creditAvailable
           // ignore: cast_nullable_to_non_nullable
@@ -984,6 +996,7 @@ CarResponse _$CarResponseFromJson(
       'createdAt',
       (v) => v == null ? null : DateTime.parse(v as String),
     ),
+    createdByName: $checkedConvert('createdByName', (v) => v as String?),
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
     creditRate: $checkedConvert('creditRate', (v) => v as num?),
     customsDutyBreakdown: $checkedConvert(
@@ -1126,6 +1139,7 @@ Map<String, dynamic> _$CarResponseToJson(
   'contactPhone': ?instance.contactPhone,
   'country': ?instance.country,
   'createdAt': ?instance.createdAt?.toIso8601String(),
+  'createdByName': ?instance.createdByName,
   'creditAvailable': ?instance.creditAvailable,
   'creditRate': ?instance.creditRate,
   'customsDutyBreakdown': ?instance.customsDutyBreakdown

@@ -77,6 +77,11 @@ void main() {
       // TODO
     });
 
+    // String createdByName
+    test('to test the property `createdByName`', () async {
+      // TODO
+    });
+
     // bool creditAvailable
     test('to test the property `creditAvailable`', () async {
       // TODO

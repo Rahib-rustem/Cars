@@ -22,6 +22,7 @@ doc/DashboardInquiryResponse.md
 doc/DayStats.md
 doc/DealerSalonResponse.md
 doc/DealerStatsResponse.md
+doc/DealerTeam.md
 doc/DeviceRegistrationResponse.md
 doc/DiscardUploadRequest.md
 doc/DutyLineItem.md
@@ -66,9 +67,11 @@ doc/MobileNotificationsApi.md
 doc/MobileOtpVerifyRequest.md
 doc/MobileRefreshRequest.md
 doc/MobileSearchControllerApi.md
+doc/MobileTeamApi.md
 doc/MobileTokenResponse.md
 doc/MobileUnreadCountResponse.md
 doc/MobileWebSocketTicketResponse.md
+doc/MyTeamInvitation.md
 doc/OtpRequest.md
 doc/OtpSendResponse.md
 doc/PageDashboardInquiryResponse.md
@@ -90,6 +93,10 @@ doc/SearchSuggestion.md
 doc/SendInquiryRequest.md
 doc/SortObject.md
 doc/StatsTotals.md
+doc/TeamInvitation.md
+doc/TeamInviteRequest.md
+doc/TeamMember.md
+doc/TeamRoleChangeRequest.md
 doc/UpdateDealerInquiryRequest.md
 doc/UpdateNotificationPreferenceRequest.md
 doc/VehicleColorResponse.md
@@ -120,6 +127,7 @@ lib/src/api/mobile_listings_api.dart
 lib/src/api/mobile_media_api.dart
 lib/src/api/mobile_notifications_api.dart
 lib/src/api/mobile_search_controller_api.dart
+lib/src/api/mobile_team_api.dart
 lib/src/auth/api_key_auth.dart
 lib/src/auth/auth.dart
 lib/src/auth/basic_auth.dart
@@ -145,6 +153,7 @@ lib/src/model/dashboard_inquiry_response.dart
 lib/src/model/day_stats.dart
 lib/src/model/dealer_salon_response.dart
 lib/src/model/dealer_stats_response.dart
+lib/src/model/dealer_team.dart
 lib/src/model/device_registration_response.dart
 lib/src/model/discard_upload_request.dart
 lib/src/model/duty_line_item.dart
@@ -178,6 +187,7 @@ lib/src/model/mobile_refresh_request.dart
 lib/src/model/mobile_token_response.dart
 lib/src/model/mobile_unread_count_response.dart
 lib/src/model/mobile_web_socket_ticket_response.dart
+lib/src/model/my_team_invitation.dart
 lib/src/model/otp_request.dart
 lib/src/model/otp_send_response.dart
 lib/src/model/page_dashboard_inquiry_response.dart
@@ -199,6 +209,10 @@ lib/src/model/search_suggestion.dart
 lib/src/model/send_inquiry_request.dart
 lib/src/model/sort_object.dart
 lib/src/model/stats_totals.dart
+lib/src/model/team_invitation.dart
+lib/src/model/team_invite_request.dart
+lib/src/model/team_member.dart
+lib/src/model/team_role_change_request.dart
 lib/src/model/update_dealer_inquiry_request.dart
 lib/src/model/update_notification_preference_request.dart
 lib/src/model/vehicle_color_response.dart
@@ -233,6 +247,7 @@ test/dashboard_inquiry_response_test.dart
 test/day_stats_test.dart
 test/dealer_salon_response_test.dart
 test/dealer_stats_response_test.dart
+test/dealer_team_test.dart
 test/device_registration_response_test.dart
 test/discard_upload_request_test.dart
 test/duty_line_item_test.dart
@@ -277,9 +292,11 @@ test/mobile_notifications_api_test.dart
 test/mobile_otp_verify_request_test.dart
 test/mobile_refresh_request_test.dart
 test/mobile_search_controller_api_test.dart
+test/mobile_team_api_test.dart
 test/mobile_token_response_test.dart
 test/mobile_unread_count_response_test.dart
 test/mobile_web_socket_ticket_response_test.dart
+test/my_team_invitation_test.dart
 test/otp_request_test.dart
 test/otp_send_response_test.dart
 test/page_dashboard_inquiry_response_test.dart
@@ -301,6 +318,10 @@ test/search_suggestion_test.dart
 test/send_inquiry_request_test.dart
 test/sort_object_test.dart
 test/stats_totals_test.dart
+test/team_invitation_test.dart
+test/team_invite_request_test.dart
+test/team_member_test.dart
+test/team_role_change_request_test.dart
 test/update_dealer_inquiry_request_test.dart
 test/update_notification_preference_request_test.dart
 test/vehicle_color_response_test.dart

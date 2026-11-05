@@ -15,6 +15,8 @@ abstract class _$InquiryMessageResponseCWProxy {
 
   InquiryMessageResponse sender(InquiryMessageResponseSenderEnum? sender);
 
+  InquiryMessageResponse sentByName(String? sentByName);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `InquiryMessageResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -26,6 +28,7 @@ abstract class _$InquiryMessageResponseCWProxy {
     DateTime? createdAt,
     int? id,
     InquiryMessageResponseSenderEnum? sender,
+    String? sentByName,
   });
 }
 
@@ -51,6 +54,10 @@ class _$InquiryMessageResponseCWProxyImpl
       this(sender: sender);
 
   @override
+  InquiryMessageResponse sentByName(String? sentByName) =>
+      this(sentByName: sentByName);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `InquiryMessageResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -62,6 +69,7 @@ class _$InquiryMessageResponseCWProxyImpl
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),
     Object? sender = const $CopyWithPlaceholder(),
+    Object? sentByName = const $CopyWithPlaceholder(),
   }) {
     return InquiryMessageResponse(
       body: body == const $CopyWithPlaceholder()
@@ -80,6 +88,10 @@ class _$InquiryMessageResponseCWProxyImpl
           ? _value.sender
           // ignore: cast_nullable_to_non_nullable
           : sender as InquiryMessageResponseSenderEnum?,
+      sentByName: sentByName == const $CopyWithPlaceholder()
+          ? _value.sentByName
+          // ignore: cast_nullable_to_non_nullable
+          : sentByName as String?,
     );
   }
 }
@@ -109,6 +121,7 @@ InquiryMessageResponse _$InquiryMessageResponseFromJson(
       'sender',
       (v) => $enumDecodeNullable(_$InquiryMessageResponseSenderEnumEnumMap, v),
     ),
+    sentByName: $checkedConvert('sentByName', (v) => v as String?),
   );
   return val;
 });
@@ -120,6 +133,7 @@ Map<String, dynamic> _$InquiryMessageResponseToJson(
   'createdAt': ?instance.createdAt?.toIso8601String(),
   'id': ?instance.id,
   'sender': ?_$InquiryMessageResponseSenderEnumEnumMap[instance.sender],
+  'sentByName': ?instance.sentByName,
 };
 
 const _$InquiryMessageResponseSenderEnumEnumMap = {

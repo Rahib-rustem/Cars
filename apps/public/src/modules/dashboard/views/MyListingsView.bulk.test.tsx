@@ -19,6 +19,13 @@ vi.mock('next/link', () => ({
 vi.mock('next/image', () => ({ default: () => null }));
 vi.mock('@/shared/contexts/NotificationsContext', () => ({ useNotifications: () => ({ items: [] }) }));
 
+const dealerRole = { current: 'OWNER' as 'OWNER' | 'MANAGER' | 'STAFF' | null };
+vi.mock('../hooks/useDealerRole', () => ({
+  useDealerRole: () => dealerRole.current,
+  canManage: (r: string | null) => r === 'OWNER' || r === 'MANAGER',
+  invalidateDealerRole: () => undefined,
+}));
+
 const getMyListings = vi.fn();
 const bulkListings = vi.fn();
 vi.mock('../services/dashboardApi', () => ({
@@ -52,6 +59,7 @@ function renderView() {
 
 describe('MyListingsView — drafts and bulk actions', () => {
   beforeEach(() => {
+    mockDealerRole.current = 'OWNER';
     getMyListings.mockReset();
     bulkListings.mockReset();
     window.history.replaceState(null, '', '/dashboard/listings');
@@ -121,6 +129,23 @@ describe('MyListingsView — drafts and bulk actions', () => {
     await user.click(screen.getByRole('button', { name: az['dash.bulk.apply'] }));
 
     expect(bulkListings).toHaveBeenCalledWith({ action: 'CHANGE_PRICE', ids: [1], price: { mode: 'PERCENT', value: -5 } });
+  });
+});
+
+describe('MyListingsView — team', () => {
+  beforeEach(() => {
+    getMyListings.mockReset();
+    window.history.replaceState(null, '', '/dashboard/listings');
+  });
+
+  it('STAFF gets no bulk selection; the creator is named when the salon has a team', async () => {
+    mockDealerRole.current = 'STAFF';
+    getMyListings.mockResolvedValue(page([{ ...car(1, 'ACTIVE'), createdByName: 'Rauf Satıcı' } as Car]));
+    renderView();
+
+    expect(await screen.findByTestId('created-by-1')).toHaveTextContent('Yaradan: Rauf Satıcı');
+    expect(screen.queryByLabelText(az['dash.bulk.selectAll'])).toBeNull();
+    expect(screen.queryByLabelText('Seç: Kia M1 2020')).toBeNull();
   });
 });
 

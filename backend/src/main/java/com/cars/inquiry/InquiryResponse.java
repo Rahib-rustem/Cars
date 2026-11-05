@@ -72,7 +72,7 @@ public class InquiryResponse {
                 .carImageUrl(carMeta.imageUrl())
                 .createdAt(inquiry.getCreatedAt())
                 .lastMessageAt(inquiry.getLastMessageAt())
-                .messages(msgs.stream().map(InquiryMessageResponse::from).toList())
+                .messages(msgs.stream().map(m -> InquiryMessageResponse.from(m, viewerRole)).toList())
                 .dealerStatus(dealerOnly(inquiry, viewerRole) ? inquiry.getDealerStatus() : null)
                 .dealerNote(dealerOnly(inquiry, viewerRole) ? inquiry.getDealerNote() : null)
                 .build();

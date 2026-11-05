@@ -35,6 +35,8 @@ public class DashboardService {
     private final DealerSalonService dealerSalonService;
     private final InquiryRepository inquiryRepository;
     private final ListingStatsService listingStatsService;
+    private final DealerOperatorRepository operatorRepository;
+    private final com.cars.user.UserRepository userRepository;
 
     /** Longest range one listing's daily stats can be asked for. */
     static final int MAX_RANGE_DAYS = 90;
@@ -71,6 +73,7 @@ public class DashboardService {
     }
 
     /** The dealer's listings, each carrying its last-30-days activity (three batched queries per page). */
+    @Transactional(readOnly = true)
     public Page<CarResponse> getMyListings(Long userId, CarStatus status, Pageable pageable) {
         Dealer dealer = dealerService.getDealerByUserId(userId);
         Page<CarResponse> page = carService.getMyDealerCars(dealer.getId(), status, pageable);
@@ -78,6 +81,17 @@ public class DashboardService {
         LocalDate today = LocalDate.now(AnalyticsDays.BAKU);
         Map<Long, StatsTotals> totals = listingStatsService.totalsForCars(ids, today.minusDays(29), today);
         page.getContent().forEach(car -> car.setStats30d(totals.getOrDefault(car.getId(), StatsTotals.ZERO)));
+        // With a team, say who created each listing (no creator = before teams = the owner).
+        if (operatorRepository.countByDealerIdAndStatus(dealer.getId(), DealerOperator.Status.ACTIVE) > 0) {
+            Map<Long, Long> creators = carRepository.findAllById(ids).stream()
+                    .collect(java.util.stream.Collectors.toMap(Car::getId,
+                            c -> c.getCreatedByUserId() != null ? c.getCreatedByUserId() : dealer.getUser().getId()));
+            Map<Long, String> names = userRepository.findAllById(new java.util.HashSet<>(creators.values())).stream()
+                    .collect(java.util.stream.Collectors.toMap(com.cars.user.User::getId, u ->
+                            java.util.stream.Stream.of(u.getFirstName(), u.getLastName()).filter(x -> x != null && !x.isBlank())
+                                    .reduce((a, b) -> a + " " + b).orElse(u.getPhone())));
+            page.getContent().forEach(car -> car.setCreatedByName(names.get(creators.get(car.getId()))));
+        }
         return page;
     }
 

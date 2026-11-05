@@ -1557,6 +1557,107 @@ class AppLocalizationsEn extends AppLocalizations {
   String get replyTemplatesManage => 'Manage templates';
 
   @override
+  String get teamTitle => 'Team';
+
+  @override
+  String get teamIntro =>
+      'People working in your salon. Everyone signs in with their own phone.';
+
+  @override
+  String get teamRoleOwner => 'Owner';
+
+  @override
+  String get teamRoleManager => 'Manager';
+
+  @override
+  String get teamRoleStaff => 'Sales';
+
+  @override
+  String get teamRoleManagerHint =>
+      'Can delete listings, use bulk tools, invite sales staff';
+
+  @override
+  String get teamRoleStaffHint =>
+      'Creates and edits listings, answers inquiries';
+
+  @override
+  String teamCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get teamInvitations => 'Pending invitations';
+
+  @override
+  String get teamInvite => 'Invite';
+
+  @override
+  String get teamPhone => 'Phone number';
+
+  @override
+  String get teamSend => 'Send invitation';
+
+  @override
+  String get teamSmsFailed => 'SMS not sent';
+
+  @override
+  String get teamResend => 'Resend';
+
+  @override
+  String get teamCancel => 'Cancel';
+
+  @override
+  String get teamRemove => 'Remove from team';
+
+  @override
+  String teamRemoveConfirm(String name) {
+    return 'Remove $name from the team? Their salon access ends at once.';
+  }
+
+  @override
+  String get teamLeave => 'Leave the team';
+
+  @override
+  String get teamLeaveConfirm =>
+      'Leave the salon\'s team? Your access ends at once.';
+
+  @override
+  String get teamInvited => 'Invitation sent';
+
+  @override
+  String teamActionFailed(String reason) {
+    return 'Failed: $reason';
+  }
+
+  @override
+  String get teamYou => 'you';
+
+  @override
+  String teamCreatedBy(String name) {
+    return 'Created by: $name';
+  }
+
+  @override
+  String get teamMyInvitationsTitle => 'Team invitations';
+
+  @override
+  String get teamMyInvitationsNone => 'You have no open invitations.';
+
+  @override
+  String teamMyInvitationAs(String salon, String role) {
+    return '$salon — $role';
+  }
+
+  @override
+  String get teamAccept => 'Accept';
+
+  @override
+  String get teamDecline => 'Decline';
+
+  @override
+  String get teamAccepted => 'You joined the team.';
+
+  @override
   String get listingStatsTitle => 'Listing statistics';
 
   @override

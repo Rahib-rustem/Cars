@@ -189,7 +189,7 @@ public class BusinessApplicationService {
         User user = application.getUser();
         Dealer dealer = application.getDealer();
         if (dealer == null) {
-            dealer = dealerRepository.findByUserId(user.getId()).orElseGet(() -> {
+            dealer = dealerRepository.findOwnedByUserId(user.getId()).orElseGet(() -> {
                 Dealer created = Dealer.builder()
                         .companyName(application.getCompanyName())
                         .user(user)

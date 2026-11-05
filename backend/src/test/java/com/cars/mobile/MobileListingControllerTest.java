@@ -47,7 +47,8 @@ class MobileListingControllerTest {
         dashboardService = mock(com.cars.dashboard.DashboardService.class);
         controller = new MobileListingController(
                 carService, submissionService, policyService, listingReportService, priceOutlierService,
-                customsDutyService, dashboardService, mock(com.cars.dashboard.BulkListingService.class));
+                customsDutyService, dashboardService, mock(com.cars.dashboard.BulkListingService.class),
+                mock(com.cars.dealer.DealerRepository.class));
         buyer = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 

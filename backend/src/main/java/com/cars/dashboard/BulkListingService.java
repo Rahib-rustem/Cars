@@ -32,8 +32,11 @@ public class BulkListingService {
 
     private final CarService carService;
     private final CarRepository carRepository;
+    private final com.cars.dealer.DealerAccessService dealerAccessService;
 
     public BulkListingResponse apply(Long userId, BulkListingRequest request) {
+        // Bulk actions are a manager's tool — STAFF works listing by listing (team permissions).
+        dealerAccessService.require(userId, com.cars.dealer.DealerPermission.MANAGE);
         List<Long> ids = new ArrayList<>(new LinkedHashSet<>(request.ids()));
         if (ids.size() > MAX_IDS) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_BULK_TOO_MANY);
@@ -96,7 +99,7 @@ public class BulkListingService {
     private Car owned(Long userId, Long id) {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
-        if (!car.isOwnedBy(userId)) {
+        if (!dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
         return car;

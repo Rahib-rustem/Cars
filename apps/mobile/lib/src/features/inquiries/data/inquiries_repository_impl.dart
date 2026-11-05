@@ -101,6 +101,7 @@ final class InquiriesRepositoryImpl implements InquiriesRepository {
           : InquiryRole.buyer,
       body: source.body?.trim() ?? '',
       createdAt: source.createdAt,
+      sentByName: source.sentByName,
     );
   }
 }

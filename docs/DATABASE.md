@@ -287,6 +287,12 @@ yazıla bilər (hazırda yalnız dilerin `WEEKLY_REPORT`-u).
 `dealer_id` FK→dealers CASCADE, `week_start` DATE, `sent_at`; PK `(dealer_id, week_start)` — həftəlik
 hesabatın bir dilerə həftədə bir dəfə getməsi üçün (bir neçə backend instansı eyni anda işləsə də).
 
+### `dealer_operators` / `dealer_invitations` (V119, 2026-11-05)
+Salonun komandası (MANAGER/STAFF; sahib `dealers.user_id` olaraq qalır) və telefonla dəvətlər. Aktiv
+üzvlük istifadəçi başına bir (`uq_dealer_operators_one_salon`), açıq dəvət salon+nömrə başına bir.
+`cars.created_by_user_id`, `inquiry_messages.sent_by_user_id` — komandada kim yaratdı / kim yazdı.
+Bax [`flows/dealer-team/FLOW.md`](./flows/dealer-team/FLOW.md).
+
 ### `inquiries` — salon sahələri (V118, 2026-11-05)
 `dealer_status` VARCHAR(20) default `NEW` (NEW/CONTACTED/NEGOTIATING/SOLD/CLOSED), `dealer_note` ≤ 2000,
 `dealer_status_changed_at`; indeks `dealer_status`. Yalnız salona görünür.

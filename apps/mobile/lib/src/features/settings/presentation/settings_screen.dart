@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:avtoline_mobile/src/app/localization/localization.dart';
+import 'package:avtoline_mobile/src/app/router/app_router.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/settings/app_settings_controller.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
@@ -49,6 +50,16 @@ class SettingsScreen extends ConsumerWidget {
             ],
             const SizedBox(height: AppSpacing.lg),
             if (authed) ...[
+              Card(
+                child: ListTile(
+                  key: const Key('teamInvitationsTile'),
+                  leading: const Icon(Icons.group_add_outlined),
+                  title: Text(context.l10n.teamMyInvitationsTitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => const TeamInvitationsRoute().push<void>(context),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
               _SectionLabel(context.l10n.settingsSecuritySection),
               const SizedBox(height: AppSpacing.xs),
               const _SecurityCard(),

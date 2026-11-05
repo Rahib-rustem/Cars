@@ -91,7 +91,8 @@ export type NotificationCategory =
   | 'BUSINESS_REJECTED'
   | 'CUSTOMS_RATE_CHANGE'
   | 'WEEKLY_REPORT'
-  | 'LISTING_DRAFT_EXPIRING';
+  | 'LISTING_DRAFT_EXPIRING'
+  | 'TEAM_INVITATION';
 
 export type MediaType = 'IMAGE' | 'VIDEO';
 
@@ -324,6 +325,8 @@ export interface Car {
   createdAt: string;
   /** Owner's dashboard list only: the last 30 days' activity. */
   stats30d?: ListingStatsTotals;
+  /** Owner's dashboard list, when the salon has a team. */
+  createdByName?: string;
 }
 
 export interface CreateCarRequest {
@@ -632,6 +635,8 @@ export interface InquiryMessage {
   sender: InquirySender;
   body: string;
   createdAt: string;
+  /** Salon side only: which team member wrote it. */
+  sentByName?: string;
 }
 
 export interface CreateInquiryRequest {

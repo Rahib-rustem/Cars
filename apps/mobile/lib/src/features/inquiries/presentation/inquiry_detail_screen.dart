@@ -378,7 +378,20 @@ class _MessageBubble extends StatelessWidget {
             : Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(AppRadii.md),
       ),
-      child: Text(message.body),
+      child: message.sentByName == null
+          ? Text(message.body)
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  message.sentByName!,
+                  key: Key('sentBy-${message.id}'),
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+                Text(message.body),
+              ],
+            ),
     ),
   );
 }

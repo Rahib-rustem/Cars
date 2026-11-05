@@ -38,6 +38,14 @@ public class InquiryMessage {
     @Column(name = "mobile_submission_user_id")
     private Long mobileSubmissionUserId;
 
+    /** Who wrote it (V119) — on a salon's side, which team member answered. */
+    @Column(name = "sent_by_user_id")
+    private Long sentByUserId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sent_by_user_id", insertable = false, updatable = false)
+    private com.cars.user.User sentBy;
+
     @CreatedDate
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
