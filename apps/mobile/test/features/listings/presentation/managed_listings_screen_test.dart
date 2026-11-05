@@ -15,7 +15,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_pag
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_screen.dart';
-import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart' hide BulkPriceChange;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

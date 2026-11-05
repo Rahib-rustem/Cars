@@ -22,9 +22,9 @@ UI-ı. Başqasınındır: mesaj göndərmə, oxunma, bildirişlər, real vaxt (`
 | BE | `GET /api/dashboard/inquiries/status-counts` | DEALER | hər mərhələ, sıfırlar daxil |
 | BE | `GET/POST /api/dashboard/reply-templates`, `PUT/DELETE …/{id}` | DEALER | ≤ 20 (21-ci → 409) |
 | BE | mobil: `/api/mobile/v1/dashboard/inquiries/{id}`, `…/status-counts`, `…/reply-templates`; `GET /api/mobile/v1/inquiries?dealerStatus=` | Bearer | eyni `DealerInquiryService` |
-| WEB | `/dashboard/inquiries` → `InquiriesView` + `DealerInquiryBar` | | süzgəc tab-ları saylarla, siyahıda mərhələ nişanı, söhbət üstündə mərhələ/qeyd/şablon |
+| WEB | `/dashboard/inquiries` → `InquiriesView` + `DealerInquiryBar` / `DealerTemplateBar` | | süzgəc tab-ları saylarla, siyahıda mərhələ nişanı; mərhələ/qeyd alıcı başlığının **altında**, "Şablon" mesaj sahəsinin üstündə (`InquiryChatPanel` `belowHeader` / `aboveComposer` slotları) |
 | WEB | `/dashboard/inquiries/templates` → `ReplyTemplatesView` | | boşdursa 3 nümunə |
-| MOB | `InquiriesScreen` (`_StageFilter`), `InquiryThreadTile` (`InquiryStageChip`), `InquiryDetailScreen` (`DealerInquirySheet`, şablon seçimi), `ReplyTemplatesRoute` `/reply-templates` | | yalnız `role == DEALER` sessiyası |
+| MOB | `InquiriesScreen` (`_StageFilter`, yazılı "Şablonlar" düyməsi), `InquiryThreadTile` (`InquiryStageChip`), `InquiryDetailScreen` (`_DealerStageBar`: mərhələ + qeyd + "Dəyiş" → `DealerInquirySheet`; mesaj sahəsinin üstündə "Şablon"), `ReplyTemplatesRoute` `/reply-templates` | | yalnız `role == DEALER` sessiyası |
 
 ## 3. Axınlar
 
@@ -53,6 +53,16 @@ Web xəta mesajını toast/alert ilə, mobil "Saxlanılmadı: <kod>" ilə göst�
 ## 7. Web ↔ mobil
 
 Hər şey ikisində də var: süzgəc + saylar, nişan, mərhələ/qeyd, "Satıldı"-da elanı satıldı etmək təklifi, şablon daxil etmək, şablonları idarə etmək.
+
+### UI düzəlişi (2026-11-06, ekranda yoxlanaraq)
+
+| Əvvəl | İndi |
+|---|---|
+| Web masaüstü: sorğu siyahısında sətirlər bir-birinin üstünə düşürdü — `Button`-un `sm:h-10` hündürlüyü `h-auto`-nu üstələyirdi (komponentin öz şərhində təsvir olunan tələ), 3–4 sətirlik məzmun 40px-ə sıxılırdı | Sətir düyməsi `size="auto"` — hündürlük məzmundan |
+| Web: mərhələ/qeyd/şablon zolağı söhbətin **üstündə**, mobil webdə alıcı başlığından və "geri" düyməsindən də yuxarıda; qeyd sahəsi bir sətir, yer tutucu kəsilirdi | Mərhələ + qeyd alıcı başlığının altında (masaüstü yan-yana, qeyd 2 sətir); telefonda mərhələ + "Qeyd əlavə et" bir sətirdə, qeyd toxunanda açılır (qeyd varsa açıq); "Şablon" mesaj sahəsinin üstündə |
+| Mobil tətbiq: mərhələ/qeyd və şablon yalnız AppBar-da **ikon + tooltip** idi (toxunma ekranında tapılmır), qeyd söhbətdə görünmürdü; siyahıda şablonlar ikonu | Söhbətdə başlığın altında mərhələ çipi + qeyd mətni (yoxdursa "Qeyd yoxdur") + yazılı "Dəyiş"; mesaj sahəsinin üstündə yazılı "Şablon"; siyahıda yazılı "Şablonlar" |
+
+Yoxlama: web 1440 / 1024 / 390 px ekran görüntüləri (stend, test dileri), mobil — iOS simulyatorunda real render (preview giriş nöqtəsi ilə; toxunma avtomatlaşdırması yoxdur, yalnız görünüş yoxlanıb).
 
 ## 8. Təhlükəsizlik
 

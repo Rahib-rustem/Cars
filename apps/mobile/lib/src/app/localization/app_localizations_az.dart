@@ -1479,6 +1479,15 @@ class AppLocalizationsAz extends AppLocalizations {
   String get inquiryDealerSheetTitle => 'Mərhələ və qeyd';
 
   @override
+  String get inquiryDealerNoNote => 'Qeyd yoxdur';
+
+  @override
+  String get inquiryDealerEdit => 'Dəyiş';
+
+  @override
+  String get replyTemplatesShort => 'Şablonlar';
+
+  @override
   String get inquiryDealerNote => 'Qeyd';
 
   @override

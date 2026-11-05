@@ -1,9 +1,14 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import az from '@cars/shared/i18n/translations/az';
 import type { ListingMarketPrice } from '@cars/types';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { MarketPriceBadge } from './MarketPriceBadge';
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn(), push: vi.fn() }),
+  usePathname: () => '/',
+}));
 
 // Case IDs: docs/flows/dealer-market-price/CASES.md (MP-UI-*).
 function renderBadge(marketPrice?: ListingMarketPrice) {

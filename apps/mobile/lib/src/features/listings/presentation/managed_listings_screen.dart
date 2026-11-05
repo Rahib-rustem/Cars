@@ -19,7 +19,7 @@ class ManagedListingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(managedListingsControllerProvider);
-    final staff = ref.watch(myTeamRoleProvider).valueOrNull == TeamRole.staff;
+    final staff = ref.watch(myTeamRoleProvider).value == TeamRole.staff;
     if (controller.selecting) {
       return Scaffold(
         appBar: AppBar(

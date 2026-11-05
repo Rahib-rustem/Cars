@@ -64,39 +64,13 @@ class _InquiryDetailScreenState extends ConsumerState<InquiryDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final thread = _controller.thread;
-    // The salon's own tools — seller side of a dealer listing only.
-    final salon = thread != null && thread.role == InquiryRole.seller && thread.dealerStage != null;
     return Scaffold(
       appBar: AppBar(
         title: Text(thread?.listingTitle ?? context.l10n.inquiriesTitle),
-        actions: [
-          if (salon) ...[
-            IconButton(
-              key: const Key('inquiryInsertTemplate'),
-              onPressed: _pickTemplate,
-              icon: const Icon(Icons.quickreply_outlined),
-              tooltip: context.l10n.inquiryInsertTemplate,
-            ),
-            IconButton(
-              key: const Key('inquiryDealerSheet'),
-              onPressed: () => _openDealerSheet(thread),
-              icon: const Icon(Icons.flag_outlined),
-              tooltip: context.l10n.inquiryDealerSheetTitle,
-            ),
-          ],
-        ],
       ),
       body: SafeArea(
         child: Column(
           children: [
-            if (salon)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, 0),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: InquiryStageChip(key: const Key('inquiryDetailStage'), stage: thread.dealerStage!),
-                ),
-              ),
             Expanded(child: _body()),
           ],
         ),
@@ -191,12 +165,17 @@ class _InquiryDetailScreenState extends ConsumerState<InquiryDetailScreen> {
         ),
       );
     }
+    final salon = thread.role == InquiryRole.seller && thread.dealerStage != null;
     return Column(
       children: [
         _InquiryHeader(
           thread: thread,
           phoneDialer: ref.read(phoneDialerProvider),
         ),
+        // The salon's own tools, written out (no icon-only actions) — web's
+        // DealerInquiryBar under the buyer header.
+        if (salon)
+          _DealerStageBar(thread: thread, onEdit: () => _openDealerSheet(thread)),
         Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.all(AppSpacing.md),
@@ -213,6 +192,19 @@ class _InquiryDetailScreenState extends ConsumerState<InquiryDetailScreen> {
             child: Text(
               context.l10n.inquiriesSendError,
               style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ),
+        if (salon && thread.canSend)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, 0),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton.icon(
+                key: const Key('inquiryInsertTemplate'),
+                onPressed: _pickTemplate,
+                icon: const Icon(Icons.quickreply_outlined, size: 18),
+                label: Text(context.l10n.inquiryInsertTemplate),
+              ),
             ),
           ),
         _Composer(
@@ -442,6 +434,52 @@ class _Composer extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Stage and private note at a glance under the buyer header, with a
+/// written-out "Edit" — opens [DealerInquirySheet].
+class _DealerStageBar extends StatelessWidget {
+  const _DealerStageBar({required this.thread, required this.onEdit});
+
+  final InquiryThread thread;
+  final VoidCallback onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final note = thread.dealerNote?.trim() ?? '';
+    return Material(
+      color: theme.colorScheme.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.xs, AppSpacing.sm),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            InquiryStageChip(key: const Key('inquiryDetailStage'), stage: thread.dealerStage!),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                note.isEmpty ? l10n.inquiryDealerNoNote : note,
+                key: const Key('inquiryDetailNote'),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: note.isEmpty ? theme.colorScheme.onSurfaceVariant : null,
+                  fontStyle: note.isEmpty ? FontStyle.italic : null,
+                ),
+              ),
+            ),
+            TextButton(
+              key: const Key('inquiryDealerSheet'),
+              onPressed: onEdit,
+              child: Text(l10n.inquiryDealerEdit),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Stage + private note for one conversation — web's `DealerInquiryBar`.

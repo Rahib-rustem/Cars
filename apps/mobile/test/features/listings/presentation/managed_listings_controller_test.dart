@@ -1,4 +1,4 @@
-import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart' hide BulkPriceChange;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';

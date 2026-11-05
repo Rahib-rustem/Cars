@@ -1488,6 +1488,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get inquiryDealerSheetTitle => 'Этап и заметка';
 
   @override
+  String get inquiryDealerNoNote => 'Без заметки';
+
+  @override
+  String get inquiryDealerEdit => 'Изменить';
+
+  @override
+  String get replyTemplatesShort => 'Шаблоны';
+
+  @override
   String get inquiryDealerNote => 'Заметка';
 
   @override

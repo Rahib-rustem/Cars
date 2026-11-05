@@ -1107,6 +1107,7 @@ const ru: TranslationDictionary = {
   'inquiry.dealerStatus.CLOSED': 'Закрыт',
   'dash.inq.stage': 'Этап',
   'dash.inq.note': 'Заметка',
+  'dash.inq.addNote': 'Добавить заметку',
   'dash.inq.notePrivate': 'Видите только вы — покупатель не видит.',
   'dash.inq.notePlaceholder': 'Напр. придёт посмотреть в пятницу',
   'dash.inq.noteSaved': 'Сохранено',

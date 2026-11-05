@@ -99,10 +99,11 @@ class _InquiriesScreenState extends ConsumerState<InquiriesScreen> {
         title: Text(context.l10n.inquiriesTitle),
         actions: [
           if (dealer)
-            IconButton(
+            TextButton.icon(
+              key: const Key('inquiriesReplyTemplates'),
               onPressed: () => const ReplyTemplatesRoute().push<void>(context),
-              icon: const Icon(Icons.quickreply_outlined),
-              tooltip: context.l10n.replyTemplatesManage,
+              icon: const Icon(Icons.quickreply_outlined, size: 18),
+              label: Text(context.l10n.replyTemplatesShort),
             ),
         ],
       ),

@@ -7,16 +7,21 @@ import { ConfirmProvider, ToastProvider } from '@cars/ui/overlays';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { ReplyTemplatesView } from './ReplyTemplatesView';
 
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn(), push: vi.fn() }),
+  usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock('next/link', () => ({
   default: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
 
-const api = {
+const api = vi.hoisted(() => ({
   getReplyTemplates: vi.fn(),
   createReplyTemplate: vi.fn(),
   updateReplyTemplate: vi.fn(),
   deleteReplyTemplate: vi.fn(),
-};
+}));
 vi.mock('../services/dashboardApi', () => ({ dashboardApi: api }));
 
 function renderView() {

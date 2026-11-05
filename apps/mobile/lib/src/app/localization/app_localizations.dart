@@ -2836,6 +2836,24 @@ abstract class AppLocalizations {
   /// **'Mərhələ və qeyd'**
   String get inquiryDealerSheetTitle;
 
+  /// No description provided for @inquiryDealerNoNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeyd yoxdur'**
+  String get inquiryDealerNoNote;
+
+  /// No description provided for @inquiryDealerEdit.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyiş'**
+  String get inquiryDealerEdit;
+
+  /// No description provided for @replyTemplatesShort.
+  ///
+  /// In az, this message translates to:
+  /// **'Şablonlar'**
+  String get replyTemplatesShort;
+
   /// No description provided for @inquiryDealerNote.
   ///
   /// In az, this message translates to:

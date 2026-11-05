@@ -15,7 +15,7 @@ import { getApiErrorMessage } from '@cars/shared/errors';
 import { InquiryChatPanel } from '@/shared/components/InquiryChatPanel';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { dashboardApi } from '../services/dashboardApi';
-import { DealerInquiryBar } from '../components/DealerInquiryBar';
+import { DealerInquiryBar, DealerTemplateBar } from '../components/DealerInquiryBar';
 import { AsyncStatus, InquiryFilter, INQUIRY_DEALER_STATUSES } from '@cars/types';
 import type { Inquiry, InquiryDealerStatus, Page, ReplyTemplate } from '@cars/types';
 import type { FilterOption } from '@/design-system';
@@ -249,8 +249,9 @@ export function InquiriesView() {
                     <Button
                       type="button"
                       variant="ghost"
+                      size="auto"
                       onClick={() => setSelectedId(inq.id)}
-                      className={`flex h-auto w-full items-center gap-3 rounded-none px-3 py-3 text-left ${
+                      className={`flex w-full items-center gap-3 rounded-none px-3 py-3 text-left ${
                         active ? 'bg-gray-100 hover:bg-gray-100' : ''
                       }`}
                     >
@@ -364,22 +365,6 @@ export function InquiriesView() {
                 </p>
               </div>
             ) : (
-              <div className="flex h-full min-h-0 w-full flex-col">
-              <DealerInquiryBar
-                inquiry={selectedPreview}
-                templates={templates}
-                onInsertTemplate={(body) => setDraft((d) => (d.trim() ? `${d.trimEnd()}\n${body}` : body))}
-                onUpdated={(updated) => {
-                  setPage((prev) => prev && ({
-                    ...prev,
-                    content: prev.content.map((i) => (i.id === updated.id
-                      ? { ...i, dealerStatus: updated.dealerStatus, dealerNote: updated.dealerNote }
-                      : i)),
-                  }));
-                  refreshCounts();
-                }}
-              />
-              <div className="relative min-h-0 flex-1">
               <InquiryChatPanel
                 viewer="SELLER"
                 counterpartName={selectedPreview.contactName}
@@ -399,9 +384,27 @@ export function InquiriesView() {
                 onBack={() => setSelectedId(null)}
                 variant="page"
                 className="absolute inset-0 h-auto max-h-none min-h-0"
+                belowHeader={
+                  <DealerInquiryBar
+                    inquiry={selectedPreview}
+                    onUpdated={(updated) => {
+                      setPage((prev) => prev && ({
+                        ...prev,
+                        content: prev.content.map((i) => (i.id === updated.id
+                          ? { ...i, dealerStatus: updated.dealerStatus, dealerNote: updated.dealerNote }
+                          : i)),
+                      }));
+                      refreshCounts();
+                    }}
+                  />
+                }
+                aboveComposer={
+                  <DealerTemplateBar
+                    templates={templates}
+                    onInsertTemplate={(body) => setDraft((d) => (d.trim() ? `${d.trimEnd()}\n${body}` : body))}
+                  />
+                }
               />
-              </div>
-              </div>
             )}
           </section>
         </div>

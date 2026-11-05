@@ -6,8 +6,13 @@ import az from '@cars/shared/i18n/translations/az';
 import type { Inquiry } from '@cars/types';
 import { ConfirmProvider, ToastProvider } from '@cars/ui/overlays';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
-import { DealerInquiryBar } from './DealerInquiryBar';
+import { DealerInquiryBar, DealerTemplateBar } from './DealerInquiryBar';
 
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn(), push: vi.fn() }),
+  usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock('next/link', () => ({
   default: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
@@ -36,10 +41,9 @@ function renderBar(onUpdated = vi.fn(), onInsert = vi.fn()) {
     <I18nProvider initialDictionary={az}>
       <ToastProvider>
         <ConfirmProvider>
-          <DealerInquiryBar
-            inquiry={inquiry}
+          <DealerInquiryBar inquiry={inquiry} onUpdated={onUpdated} />
+          <DealerTemplateBar
             templates={[{ id: 1, title: 'Satışdadır', body: 'Maşın satışdadır.', sortOrder: 0 }]}
-            onUpdated={onUpdated}
             onInsertTemplate={onInsert}
           />
         </ConfirmProvider>
@@ -100,6 +104,15 @@ describe('DealerInquiryBar', () => {
     await user.click(await screen.findByText('Satışdadır'));
 
     expect(onInsert).toHaveBeenCalledWith('Maşın satışdadır.');
+  });
+
+  it('the note toggle opens the note field and an existing note starts open', async () => {
+    const user = userEvent.setup();
+    renderBar();
+    const toggle = screen.getByRole('button', { name: az['dash.inq.addNote'] });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('a refused save shows the server reason', async () => {

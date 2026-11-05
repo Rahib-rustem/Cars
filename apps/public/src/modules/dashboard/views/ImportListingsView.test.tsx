@@ -15,11 +15,11 @@ vi.mock('next/link', () => ({
   default: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>,
 }));
 
-const api = {
+const api = vi.hoisted(() => ({
   downloadImportTemplate: vi.fn(),
   previewImport: vi.fn(),
   commitImport: vi.fn(),
-};
+}));
 vi.mock('../services/dashboardApi', () => ({ dashboardApi: api }));
 
 const saveBlob = vi.fn();

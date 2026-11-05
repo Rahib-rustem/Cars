@@ -8,16 +8,21 @@ import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { TeamView } from './TeamView';
 
 const mockUser = { current: { id: 1 } };
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn(), push: vi.fn() }),
+  usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock('@/shared/contexts/AuthContext', () => ({ useAuth: () => ({ user: mockUser.current }) }));
 
-const api = {
+const api = vi.hoisted(() => ({
   getTeam: vi.fn(),
   inviteToTeam: vi.fn(),
   resendTeamInvitation: vi.fn(),
   cancelTeamInvitation: vi.fn(),
   changeTeamRole: vi.fn(),
   removeTeamMember: vi.fn(),
-};
+}));
 vi.mock('../services/dashboardApi', () => ({ dashboardApi: api }));
 
 function team(myRole: DealerTeam['myRole']): DealerTeam {
@@ -65,7 +70,7 @@ describe('TeamView', () => {
     expect(api.changeTeamRole).toHaveBeenCalledWith(3, 'MANAGER');
 
     await user.type(screen.getByLabelText(az['dash.team.phone']), '0505555555');
-    await user.click(screen.getByLabelText(new RegExp(az['dash.team.role.MANAGER'])));
+    await user.click(screen.getByRole('radio', { name: new RegExp(az['dash.team.role.MANAGER']) }));
     await user.click(screen.getByRole('button', { name: az['dash.team.send'] }));
     expect(api.inviteToTeam).toHaveBeenCalledWith({ phone: '0505555555', role: 'MANAGER' });
   });

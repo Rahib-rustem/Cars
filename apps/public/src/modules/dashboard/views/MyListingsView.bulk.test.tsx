@@ -59,7 +59,7 @@ function renderView() {
 
 describe('MyListingsView — drafts and bulk actions', () => {
   beforeEach(() => {
-    mockDealerRole.current = 'OWNER';
+    dealerRole.current = 'OWNER';
     getMyListings.mockReset();
     bulkListings.mockReset();
     window.history.replaceState(null, '', '/dashboard/listings');
@@ -110,7 +110,7 @@ describe('MyListingsView — drafts and bulk actions', () => {
     await user.click(await screen.findByLabelText(az['dash.bulk.selectAll']));
     await user.click(within(screen.getByTestId('bulk-bar')).getByRole('button', { name: az['dash.bulk.delete'] }));
     expect(bulkListings).not.toHaveBeenCalled();
-    await user.click(await screen.findByRole('button', { name: az['action.delete'] }));
+    await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: az['action.delete'] }));
 
     expect(bulkListings).toHaveBeenCalledWith({ action: 'DELETE', ids: [1, 2], price: undefined });
   });
@@ -139,7 +139,7 @@ describe('MyListingsView — team', () => {
   });
 
   it('STAFF gets no bulk selection; the creator is named when the salon has a team', async () => {
-    mockDealerRole.current = 'STAFF';
+    dealerRole.current = 'STAFF';
     getMyListings.mockResolvedValue(page([{ ...car(1, 'ACTIVE'), createdByName: 'Rauf Satıcı' } as Car]));
     renderView();
 

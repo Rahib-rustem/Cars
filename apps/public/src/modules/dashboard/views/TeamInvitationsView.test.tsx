@@ -5,12 +5,17 @@ import az from '@cars/shared/i18n/translations/az';
 import { I18nProvider } from '@/shared/contexts/I18nContext';
 import { TeamInvitationsView } from './TeamInvitationsView';
 
-const login = vi.fn();
+const login = vi.hoisted(() => (vi.fn()));
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: vi.fn(), refresh: vi.fn(), push: vi.fn() }),
+  usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock('@/shared/contexts/AuthContext', () => ({ useAuth: () => ({ login }) }));
 const me = vi.fn();
 vi.mock('@/modules/auth/services/authApi', () => ({ authApi: { me: () => me() } }));
 
-const api = { getMyTeamInvitations: vi.fn(), acceptTeamInvitation: vi.fn(), declineTeamInvitation: vi.fn() };
+const api = vi.hoisted(() => ({ getMyTeamInvitations: vi.fn(), acceptTeamInvitation: vi.fn(), declineTeamInvitation: vi.fn() }));
 vi.mock('../services/dashboardApi', () => ({ dashboardApi: api }));
 
 function renderView() {

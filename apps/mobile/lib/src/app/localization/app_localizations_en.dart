@@ -1484,6 +1484,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inquiryDealerSheetTitle => 'Stage and note';
 
   @override
+  String get inquiryDealerNoNote => 'No note';
+
+  @override
+  String get inquiryDealerEdit => 'Edit';
+
+  @override
+  String get replyTemplatesShort => 'Templates';
+
+  @override
   String get inquiryDealerNote => 'Note';
 
   @override

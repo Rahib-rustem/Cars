@@ -1142,6 +1142,7 @@ const en: TranslationDictionary = {
   'inquiry.dealerStatus.CLOSED': 'Closed',
   'dash.inq.stage': 'Stage',
   'dash.inq.note': 'Note',
+  'dash.inq.addNote': 'Add note',
   'dash.inq.notePrivate': 'Only you see this — the buyer never does.',
   'dash.inq.notePlaceholder': 'E.g. coming to see it on Friday',
   'dash.inq.noteSaved': 'Saved',

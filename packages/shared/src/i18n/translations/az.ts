@@ -1160,6 +1160,7 @@ const az = {
   'inquiry.dealerStatus.CLOSED': 'Bağlandı',
   'dash.inq.stage': 'Mərhələ',
   'dash.inq.note': 'Qeyd',
+  'dash.inq.addNote': 'Qeyd əlavə et',
   'dash.inq.notePrivate': 'Yalnız siz görürsünüz — alıcıya göstərilmir.',
   'dash.inq.notePlaceholder': 'Məs. cümə günü baxmağa gələcək',
   'dash.inq.noteSaved': 'Saxlanıldı',
