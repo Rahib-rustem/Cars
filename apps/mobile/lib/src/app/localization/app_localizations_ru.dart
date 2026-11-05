@@ -1301,6 +1301,75 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dashboardNoResults => 'Нет результатов.';
 
   @override
+  String get dashboardActivityTitle => 'Активность ваших объявлений';
+
+  @override
+  String get dashboardPeriod7d => 'Последние 7 дней';
+
+  @override
+  String get dashboardPeriod30d => 'Последние 30 дней';
+
+  @override
+  String get dashboardPeriod90d => 'Последние 90 дней';
+
+  @override
+  String get dashboardStatViews => 'Просмотры';
+
+  @override
+  String get dashboardStatPhoneReveals => 'Показы телефона';
+
+  @override
+  String get dashboardStatFavorites => 'В избранном';
+
+  @override
+  String get dashboardStatInquiries => 'Запросы';
+
+  @override
+  String get dashboardStatNew => 'новое';
+
+  @override
+  String get dashboardStatNoChange => 'без изменений';
+
+  @override
+  String get dashboardStatVsPrevious => 'к прошлому периоду';
+
+  @override
+  String get dashboardStatsLast30 => 'Последние 30 дней';
+
+  @override
+  String get dashboardStatsOpen => 'Статистика';
+
+  @override
+  String dashboardStatsLoadFailed(String reason) {
+    return 'Статистика не загрузилась: $reason';
+  }
+
+  @override
+  String get listingStatsTitle => 'Статистика объявления';
+
+  @override
+  String get listingStatsEmpty =>
+      'За этот период активности пока нет. Просмотры и звонки появятся здесь, пока объявление опубликовано.';
+
+  @override
+  String get listingStatsChartLabel => 'Просмотры и показы телефона по дням';
+
+  @override
+  String get listingStatsDay => 'День';
+
+  @override
+  String get notificationPrefWeeklyReport => 'Еженедельный отчёт';
+
+  @override
+  String get notificationPrefWeeklyReportHint =>
+      'Каждый понедельник: просмотры, звонки и запросы за прошлую неделю';
+
+  @override
+  String notificationPrefSaveFailed(String reason) {
+    return 'Настройка не сохранена: $reason';
+  }
+
+  @override
   String get profileEmailInvalid =>
       'Введите корректный адрес электронной почты.';
 

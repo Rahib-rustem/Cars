@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:avtoline_mobile_api/src/model/duty_line_item.dart';
 import 'package:avtoline_mobile_api/src/model/media_item.dart';
+import 'package:avtoline_mobile_api/src/model/stats_totals.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -159,6 +160,8 @@ class CarResponse {
     this.seats,
 
     this.slug,
+
+    this.stats30d,
 
     this.status,
 
@@ -401,6 +404,9 @@ class CarResponse {
   @JsonKey(name: r'slug', required: false, includeIfNull: false)
   final String? slug;
 
+  @JsonKey(name: r'stats30d', required: false, includeIfNull: false)
+  final StatsTotals? stats30d;
+
   @JsonKey(name: r'status', required: false, includeIfNull: false)
   final CarResponseStatusEnum? status;
 
@@ -496,6 +502,7 @@ class CarResponse {
           other.rejectionReason == rejectionReason &&
           other.seats == seats &&
           other.slug == slug &&
+          other.stats30d == stats30d &&
           other.status == status &&
           other.transmission == transmission &&
           other.transportIncluded == transportIncluded &&
@@ -576,6 +583,7 @@ class CarResponse {
       rejectionReason.hashCode +
       seats.hashCode +
       slug.hashCode +
+      stats30d.hashCode +
       status.hashCode +
       transmission.hashCode +
       transportIncluded.hashCode +

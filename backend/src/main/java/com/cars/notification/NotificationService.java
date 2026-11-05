@@ -112,6 +112,16 @@ public class NotificationService {
                 Map.of("inquiryId", inquiryId));
     }
 
+    /** Monday report for a dealer — the numbers the dashboard shows for last week. */
+    public void weeklyDealerReport(Long userId, long views, long phoneReveals, long inquiries) {
+        send(userId, NotificationType.INFO, NotificationCategory.WEEKLY_REPORT,
+                "Həftəlik hesabat",
+                "Keçən həftə elanlarınız " + views + " baxış, " + phoneReveals + " telefon açılışı və "
+                        + inquiries + " sorğu topladı.",
+                "/dashboard",
+                Map.of("views", views, "phoneReveals", phoneReveals, "inquiries", inquiries));
+    }
+
     public void dealerVerified(Long userId, String companyName) {
         send(userId, NotificationType.SUCCESS, NotificationCategory.DEALER_VERIFIED,
                 "Hesabınız doğrulandı",

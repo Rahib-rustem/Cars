@@ -1,4 +1,5 @@
 export * from './dashboard';
+import type { ListingStatsTotals } from './dashboard';
 export * from './vehicle';
 export * from './content';
 
@@ -87,7 +88,8 @@ export type NotificationCategory =
   | 'LISTING_SUBMITTED'
   | 'BUSINESS_APPROVED'
   | 'BUSINESS_REJECTED'
-  | 'CUSTOMS_RATE_CHANGE';
+  | 'CUSTOMS_RATE_CHANGE'
+  | 'WEEKLY_REPORT';
 
 export type MediaType = 'IMAGE' | 'VIDEO';
 
@@ -318,6 +320,8 @@ export interface Car {
   primaryImageUrl: string | null;
   media: CarMediaItem[];
   createdAt: string;
+  /** Owner's dashboard list only: the last 30 days' activity. */
+  stats30d?: ListingStatsTotals;
 }
 
 export interface CreateCarRequest {

@@ -50,6 +50,7 @@ public class MobileListingController {
     private final ListingReportService listingReportService;
     private final PriceOutlierService priceOutlierService;
     private final com.cars.customs.CustomsDutyService customsDutyService;
+    private final com.cars.dashboard.DashboardService dashboardService;
 
     @GetMapping("/policy")
     public ResponseEntity<MobileListingPolicyResponse> policy(
@@ -99,7 +100,8 @@ public class MobileListingController {
         );
         Page<CarResponse> result = authenticated.getDealer() == null
                 ? carService.getOwnerCars(authenticated.getId(), status, pageable)
-                : carService.getMyDealerCars(authenticated.getDealer().getId(), status, pageable);
+                // Same page as the web dashboard, each listing with its last-30-days activity.
+                : dashboardService.getMyListings(authenticated.getId(), status, pageable);
         return ResponseEntity.ok(MobileListingPageResponse.from(result));
     }
 

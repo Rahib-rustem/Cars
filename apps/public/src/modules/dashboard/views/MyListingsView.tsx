@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button, Badge, FilterPills, EmptyState, Alert, ListingRowsSkeleton } from '@/design-system';
-import { CarIcon, PlusIcon } from '@cars/ui/icons';
+import { CarIcon, PlusIcon, EyeIcon, PhoneIcon, ChatBubbleIcon, BarChartIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useNotifications } from '@/shared/contexts/NotificationsContext';
 import { formatPrice, formatMileage, formatShortDate, carListingSlug } from '@cars/shared';
@@ -169,6 +169,26 @@ export function MyListingsView() {
                     {formatPrice(car.price, car.priceCurrency ?? 'AZN')} · {formatMileage(car.mileage, locale, car.mileageUnit ?? 'km')} · {car.viewCount}{' '}
                     {t('car.views')} · {formatShortDate(car.createdAt)}
                   </p>
+                  {car.stats30d && (
+                    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500" data-testid={`listing-stats30d-${car.id}`}>
+                      <span className="text-gray-400">{t('dash.stats.last30')}:</span>
+                      <span className="inline-flex items-center gap-1" title={t('dash.stats.views')}>
+                        <EyeIcon size={13} aria-hidden /> <span className="tabular-nums">{car.stats30d.views}</span>
+                        <span className="sr-only">{t('dash.stats.views')}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1" title={t('dash.stats.phoneReveals')}>
+                        <PhoneIcon size={13} aria-hidden /> <span className="tabular-nums">{car.stats30d.phoneReveals}</span>
+                        <span className="sr-only">{t('dash.stats.phoneReveals')}</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1" title={t('dash.stats.inquiries')}>
+                        <ChatBubbleIcon size={13} aria-hidden /> <span className="tabular-nums">{car.stats30d.inquiries}</span>
+                        <span className="sr-only">{t('dash.stats.inquiries')}</span>
+                      </span>
+                      <Link href={`/dashboard/listings/${car.id}/stats`} className="relative z-20 inline-flex items-center gap-1 font-medium text-primary-600 hover:underline">
+                        <BarChartIcon size={13} aria-hidden /> {t('dash.stats.open')}
+                      </Link>
+                    </p>
+                  )}
                   {car.status === 'REJECTED' && car.rejectionReason && (
                     <p className="mt-1 text-xs text-red-500">
                       {localizeModerationReason(car.rejectionReason, t)}

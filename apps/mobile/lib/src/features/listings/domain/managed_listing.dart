@@ -1,3 +1,5 @@
+import 'package:avtoline_mobile/src/features/dashboard/domain/listing_stats.dart';
+
 enum ManagedListingStatus {
   pendingReview,
   active,
@@ -20,6 +22,7 @@ final class ManagedListing {
     this.rejectionReason,
     this.createdAt,
     this.bumpedAt,
+    this.stats30d,
   });
 
   final int id;
@@ -33,6 +36,9 @@ final class ManagedListing {
   final String? rejectionReason;
   final DateTime? createdAt;
   final DateTime? bumpedAt;
+
+  /// Dealer listings only: the last 30 days' activity.
+  final ListingStatsTotals? stats30d;
 
   String get title =>
       [make, model].where((value) => value.isNotEmpty).join(' ');

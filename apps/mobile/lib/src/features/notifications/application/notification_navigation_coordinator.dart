@@ -57,6 +57,8 @@ final class NotificationNavigationCoordinator {
           _router.go(const ManagedListingsRoute().location);
         case ProfileNotificationDestination():
           _router.go(const ProfileRoute().location);
+        case DashboardNotificationDestination():
+          _router.go(const DashboardRoute().location);
       }
     } finally {
       _handling = false;

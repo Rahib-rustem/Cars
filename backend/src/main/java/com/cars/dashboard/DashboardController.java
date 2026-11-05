@@ -12,10 +12,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/api/dashboard")
@@ -26,8 +29,22 @@ public class DashboardController {
     private final DashboardService dashboardService;
 
     @GetMapping("/stats")
-    public ResponseEntity<DealerStatsResponse> stats(@AuthenticationPrincipal User user) {
-        return ResponseEntity.ok(dashboardService.getStats(user.getId()));
+    public ResponseEntity<DealerStatsResponse> stats(
+            @AuthenticationPrincipal User user,
+            @RequestParam(required = false) String period
+    ) {
+        return ResponseEntity.ok(dashboardService.getStats(user.getId(), StatsPeriod.parse(period)));
+    }
+
+    @GetMapping("/listings/{id}/stats")
+    public ResponseEntity<ListingDailyStatsResponse> listingStats(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            @RequestParam(required = false) Integer days
+    ) {
+        return ResponseEntity.ok(dashboardService.getListingStats(user.getId(), id, from, to, days));
     }
 
     @GetMapping("/listings")

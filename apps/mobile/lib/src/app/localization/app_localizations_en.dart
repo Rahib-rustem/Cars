@@ -1297,6 +1297,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardNoResults => 'No results.';
 
   @override
+  String get dashboardActivityTitle => 'Your listings\' activity';
+
+  @override
+  String get dashboardPeriod7d => 'Last 7 days';
+
+  @override
+  String get dashboardPeriod30d => 'Last 30 days';
+
+  @override
+  String get dashboardPeriod90d => 'Last 90 days';
+
+  @override
+  String get dashboardStatViews => 'Views';
+
+  @override
+  String get dashboardStatPhoneReveals => 'Phone reveals';
+
+  @override
+  String get dashboardStatFavorites => 'Saved';
+
+  @override
+  String get dashboardStatInquiries => 'Inquiries';
+
+  @override
+  String get dashboardStatNew => 'new';
+
+  @override
+  String get dashboardStatNoChange => 'no change';
+
+  @override
+  String get dashboardStatVsPrevious => 'vs previous period';
+
+  @override
+  String get dashboardStatsLast30 => 'Last 30 days';
+
+  @override
+  String get dashboardStatsOpen => 'Statistics';
+
+  @override
+  String dashboardStatsLoadFailed(String reason) {
+    return 'Statistics did not load: $reason';
+  }
+
+  @override
+  String get listingStatsTitle => 'Listing statistics';
+
+  @override
+  String get listingStatsEmpty =>
+      'No activity in this period yet. Views and calls show up here while the listing is live.';
+
+  @override
+  String get listingStatsChartLabel => 'Views and phone reveals per day';
+
+  @override
+  String get listingStatsDay => 'Day';
+
+  @override
+  String get notificationPrefWeeklyReport => 'Weekly report';
+
+  @override
+  String get notificationPrefWeeklyReportHint =>
+      'Every Monday: last week\'s views, calls and inquiries';
+
+  @override
+  String notificationPrefSaveFailed(String reason) {
+    return 'Setting not saved: $reason';
+  }
+
+  @override
   String get profileEmailInvalid => 'Enter a valid email address.';
 
   @override

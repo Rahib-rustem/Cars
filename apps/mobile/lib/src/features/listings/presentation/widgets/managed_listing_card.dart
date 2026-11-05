@@ -5,6 +5,7 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/app/widgets/managed_listing_status_chip.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
+import 'package:avtoline_mobile/src/features/dashboard/domain/listing_stats.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 
 class ManagedListingCard extends StatelessWidget {
@@ -14,6 +15,7 @@ class ManagedListingCard extends StatelessWidget {
     this.onMarkSold,
     this.onDelete,
     this.onBump,
+    this.onStats,
     this.busy = false,
     super.key,
   });
@@ -23,6 +25,10 @@ class ManagedListingCard extends StatelessWidget {
   final VoidCallback? onMarkSold;
   final VoidCallback? onDelete;
   final VoidCallback? onBump;
+
+  /// Opens the listing's statistics — dealer listings only (they carry
+  /// [ManagedListing.stats30d]).
+  final VoidCallback? onStats;
   final bool busy;
 
   @override
@@ -73,6 +79,10 @@ class ManagedListingCard extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: ManagedListingStatusChip(status: listing.status),
           ),
+          if (listing.stats30d case final stats?) ...[
+            const SizedBox(height: AppSpacing.xs),
+            _Stats30d(stats: stats, onStats: onStats),
+          ],
           if (listing.status == ManagedListingStatus.rejected &&
               listing.rejectionReason?.isNotEmpty == true) ...[
             const SizedBox(height: AppSpacing.sm),
@@ -135,6 +145,51 @@ class ManagedListingCard extends StatelessWidget {
       ? context.l10n.catalogPriceOnRequest
       : '${NumberFormat.decimalPattern(context.l10n.localeName).format(listing.price)} ${listing.currency ?? ''}'
             .trim();
+}
+
+/// Last 30 days: views · phone reveals · inquiries, and the way into the
+/// listing's statistics — web's `listing-stats30d` line.
+class _Stats30d extends StatelessWidget {
+  const _Stats30d({required this.stats, this.onStats});
+
+  final ListingStatsTotals stats;
+  final VoidCallback? onStats;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final style = Theme.of(context).textTheme.bodySmall;
+    Widget figure(IconData icon, int value, String label) => Semantics(
+      label: '$label: $value',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: style?.color),
+          const SizedBox(width: 2),
+          Text('$value', style: style),
+        ],
+      ),
+    );
+    return Wrap(
+      key: const Key('managedListingStats30d'),
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
+      children: [
+        Text('${l10n.dashboardStatsLast30}:', style: style),
+        figure(Icons.visibility_outlined, stats.views, l10n.dashboardStatViews),
+        figure(Icons.phone_outlined, stats.phoneReveals, l10n.dashboardStatPhoneReveals),
+        figure(Icons.chat_bubble_outline, stats.inquiries, l10n.dashboardStatInquiries),
+        if (onStats != null)
+          TextButton.icon(
+            onPressed: onStats,
+            icon: const Icon(Icons.bar_chart, size: 16),
+            label: Text(l10n.dashboardStatsOpen),
+          ),
+      ],
+    );
+  }
 }
 
 // Deterministic dd.MM.yyyy HH:mm — matches web's formatDateTime, never the

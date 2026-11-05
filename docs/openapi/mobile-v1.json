@@ -38,6 +38,46 @@
     "description" : "Dealer KPI overview: stats, recent listings, recent inquiries"
   } ],
   "paths" : {
+    "/api/mobile/v1/notifications/preferences/{category}" : {
+      "put" : {
+        "tags" : [ "Mobile notifications" ],
+        "operationId" : "updatePreference",
+        "parameters" : [ {
+          "name" : "category",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT" ]
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateNotificationPreferenceRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Preference"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/listings/{id}" : {
       "get" : {
         "tags" : [ "Mobile listings" ],
@@ -1236,6 +1276,30 @@
         } ]
       }
     },
+    "/api/mobile/v1/notifications/preferences" : {
+      "get" : {
+        "tags" : [ "Mobile notifications" ],
+        "operationId" : "getPreferences",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Preference"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/listings/{id}/reports/me" : {
       "get" : {
         "tags" : [ "Mobile listings" ],
@@ -1534,6 +1598,14 @@
       "get" : {
         "tags" : [ "Mobile dashboard" ],
         "operationId" : "stats",
+        "parameters" : [ {
+          "name" : "period",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
         "responses" : {
           "200" : {
             "description" : "OK",
@@ -1570,6 +1642,60 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/PageMobileDashboardListingResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/dashboard/listings/{id}/stats" : {
+      "get" : {
+        "tags" : [ "Mobile dashboard" ],
+        "operationId" : "listingStats",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "from",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "to",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "days",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ListingDailyStatsResponse"
                 }
               }
             }
@@ -2351,6 +2477,27 @@
   },
   "components" : {
     "schemas" : {
+      "UpdateNotificationPreferenceRequest" : {
+        "required" : [ "enabled" ],
+        "type" : "object",
+        "properties" : {
+          "enabled" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "Preference" : {
+        "type" : "object",
+        "properties" : {
+          "category" : {
+            "type" : "string",
+            "enum" : [ "CAR_APPROVED", "CAR_REJECTED", "CAR_SOLD", "INQUIRY_RECEIVED", "INQUIRY_REPLIED", "DEALER_VERIFIED", "DEALER_PROFILE_CHANGE_APPROVED", "DEALER_VERIFICATION_REJECTED", "DEALER_DISABLED", "SYSTEM", "MODERATION", "LISTING_SUBMITTED", "BUSINESS_APPROVED", "BUSINESS_REJECTED", "CUSTOMS_RATE_CHANGE", "WEEKLY_REPORT" ]
+          },
+          "enabled" : {
+            "type" : "boolean"
+          }
+        }
+      },
       "CreateCarRequest" : {
         "required" : [ "color", "condition", "contactName", "contactPhone", "fuelType", "imageUrls", "make", "mileage", "model", "price", "transmission", "year" ],
         "type" : "object",
@@ -2812,6 +2959,9 @@
           "slug" : {
             "type" : "string"
           },
+          "stats30d" : {
+            "$ref" : "#/components/schemas/StatsTotals"
+          },
           "status" : {
             "type" : "string",
             "enum" : [ "PENDING_REVIEW", "ACTIVE", "SOLD", "REJECTED", "ARCHIVED", "EXPIRED" ]
@@ -2881,6 +3031,27 @@
           "width" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "StatsTotals" : {
+        "type" : "object",
+        "properties" : {
+          "favorites" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "inquiries" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "phoneReveals" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "views" : {
+            "type" : "integer",
+            "format" : "int64"
           }
         }
       },
@@ -4480,6 +4651,9 @@
             "type" : "integer",
             "format" : "int64"
           },
+          "current" : {
+            "$ref" : "#/components/schemas/StatsTotals"
+          },
           "inquiriesThisMonth" : {
             "type" : "integer",
             "format" : "int64"
@@ -4487,6 +4661,12 @@
           "pendingListings" : {
             "type" : "integer",
             "format" : "int64"
+          },
+          "period" : {
+            "type" : "string"
+          },
+          "previous" : {
+            "$ref" : "#/components/schemas/StatsTotals"
           },
           "totalViews" : {
             "type" : "integer",
@@ -4618,6 +4798,60 @@
           },
           "unsorted" : {
             "type" : "boolean"
+          }
+        }
+      },
+      "DayStats" : {
+        "type" : "object",
+        "properties" : {
+          "day" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "favorites" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "inquiries" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "phoneReveals" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "views" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ListingDailyStatsResponse" : {
+        "type" : "object",
+        "properties" : {
+          "carId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "carTitle" : {
+            "type" : "string"
+          },
+          "days" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DayStats"
+            }
+          },
+          "from" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "to" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "totals" : {
+            "$ref" : "#/components/schemas/StatsTotals"
           }
         }
       },

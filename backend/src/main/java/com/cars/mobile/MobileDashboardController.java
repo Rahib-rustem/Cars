@@ -4,6 +4,8 @@ import com.cars.config.MobileOpenApiConfig;
 import com.cars.dashboard.DashboardInquiryResponse;
 import com.cars.dashboard.DashboardService;
 import com.cars.dashboard.DealerStatsResponse;
+import com.cars.dashboard.ListingDailyStatsResponse;
+import com.cars.dashboard.StatsPeriod;
 import com.cars.user.User;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -14,9 +16,14 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.time.LocalDate;
 
 /**
  * Same underlying {@link DashboardService} the web dealer dashboard uses at
@@ -35,8 +42,22 @@ public class MobileDashboardController {
     private final DashboardService dashboardService;
 
     @GetMapping("/stats")
-    public ResponseEntity<DealerStatsResponse> stats(@AuthenticationPrincipal User user) {
-        return ResponseEntity.ok(dashboardService.getStats(user.getId()));
+    public ResponseEntity<DealerStatsResponse> stats(
+            @AuthenticationPrincipal User user,
+            @RequestParam(required = false) String period
+    ) {
+        return ResponseEntity.ok(dashboardService.getStats(user.getId(), StatsPeriod.parse(period)));
+    }
+
+    @GetMapping("/listings/{id}/stats")
+    public ResponseEntity<ListingDailyStatsResponse> listingStats(
+            @AuthenticationPrincipal User user,
+            @PathVariable Long id,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            @RequestParam(required = false) Integer days
+    ) {
+        return ResponseEntity.ok(dashboardService.getListingStats(user.getId(), id, from, to, days));
     }
 
     // Named recentListings/recentInquiries (not listings/inquiries) to avoid an OpenAPI

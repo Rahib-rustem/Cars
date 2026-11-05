@@ -2500,6 +2500,132 @@ abstract class AppLocalizations {
   /// **'Nəticə yoxdur.'**
   String get dashboardNoResults;
 
+  /// No description provided for @dashboardActivityTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanlarınızın fəaliyyəti'**
+  String get dashboardActivityTitle;
+
+  /// No description provided for @dashboardPeriod7d.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 7 gün'**
+  String get dashboardPeriod7d;
+
+  /// No description provided for @dashboardPeriod30d.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 30 gün'**
+  String get dashboardPeriod30d;
+
+  /// No description provided for @dashboardPeriod90d.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 90 gün'**
+  String get dashboardPeriod90d;
+
+  /// No description provided for @dashboardStatViews.
+  ///
+  /// In az, this message translates to:
+  /// **'Baxış'**
+  String get dashboardStatViews;
+
+  /// No description provided for @dashboardStatPhoneReveals.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon açılışı'**
+  String get dashboardStatPhoneReveals;
+
+  /// No description provided for @dashboardStatFavorites.
+  ///
+  /// In az, this message translates to:
+  /// **'Sevimlilərə əlavə'**
+  String get dashboardStatFavorites;
+
+  /// No description provided for @dashboardStatInquiries.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğu'**
+  String get dashboardStatInquiries;
+
+  /// No description provided for @dashboardStatNew.
+  ///
+  /// In az, this message translates to:
+  /// **'yeni'**
+  String get dashboardStatNew;
+
+  /// No description provided for @dashboardStatNoChange.
+  ///
+  /// In az, this message translates to:
+  /// **'dəyişməyib'**
+  String get dashboardStatNoChange;
+
+  /// No description provided for @dashboardStatVsPrevious.
+  ///
+  /// In az, this message translates to:
+  /// **'əvvəlki dövrə görə'**
+  String get dashboardStatVsPrevious;
+
+  /// No description provided for @dashboardStatsLast30.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 30 gün'**
+  String get dashboardStatsLast30;
+
+  /// No description provided for @dashboardStatsOpen.
+  ///
+  /// In az, this message translates to:
+  /// **'Statistika'**
+  String get dashboardStatsOpen;
+
+  /// No description provided for @dashboardStatsLoadFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Statistika yüklənmədi: {reason}'**
+  String dashboardStatsLoadFailed(String reason);
+
+  /// No description provided for @listingStatsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan statistikası'**
+  String get listingStatsTitle;
+
+  /// No description provided for @listingStatsEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu dövrdə hələ fəaliyyət yoxdur. Elan yayımda olduqca baxışlar və zənglər burada görünəcək.'**
+  String get listingStatsEmpty;
+
+  /// No description provided for @listingStatsChartLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Gün üzrə baxış və telefon açılışı'**
+  String get listingStatsChartLabel;
+
+  /// No description provided for @listingStatsDay.
+  ///
+  /// In az, this message translates to:
+  /// **'Gün'**
+  String get listingStatsDay;
+
+  /// No description provided for @notificationPrefWeeklyReport.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftəlik hesabat'**
+  String get notificationPrefWeeklyReport;
+
+  /// No description provided for @notificationPrefWeeklyReportHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər bazar ertəsi keçən həftənin baxış, zəng və sorğu sayı'**
+  String get notificationPrefWeeklyReportHint;
+
+  /// No description provided for @notificationPrefSaveFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Ayar yadda saxlanılmadı: {reason}'**
+  String notificationPrefSaveFailed(String reason);
+
   /// No description provided for @profileEmailInvalid.
   ///
   /// In az, this message translates to:

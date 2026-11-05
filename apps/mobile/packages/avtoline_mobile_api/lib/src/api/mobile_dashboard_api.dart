@@ -10,6 +10,7 @@ import 'package:avtoline_mobile_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
+import 'package:avtoline_mobile_api/src/model/listing_daily_stats_response.dart';
 import 'package:avtoline_mobile_api/src/model/page_dashboard_inquiry_response.dart';
 import 'package:avtoline_mobile_api/src/model/page_mobile_dashboard_listing_response.dart';
 import 'package:avtoline_mobile_api/src/model/pageable.dart';
@@ -18,6 +19,101 @@ class MobileDashboardApi {
   final Dio _dio;
 
   const MobileDashboardApi(this._dio);
+
+  /// listingStats
+  ///
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [from]
+  /// * [to]
+  /// * [days]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ListingDailyStatsResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ListingDailyStatsResponse>> listingStats({
+    required int id,
+    DateTime? from,
+    DateTime? to,
+    int? days,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/mobile/v1/dashboard/listings/{id}/stats'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      id.toString(),
+    );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{...?headers},
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {'type': 'http', 'scheme': 'bearer', 'name': 'mobileBearerAuth'},
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (from != null) r'from': from,
+      if (to != null) r'to': to,
+      if (days != null) r'days': days,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ListingDailyStatsResponse? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<ListingDailyStatsResponse, ListingDailyStatsResponse>(
+              rawData,
+              'ListingDailyStatsResponse',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ListingDailyStatsResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// recentInquiries
   ///
@@ -181,6 +277,7 @@ class MobileDashboardApi {
   ///
   ///
   /// Parameters:
+  /// * [period]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -191,6 +288,7 @@ class MobileDashboardApi {
   /// Returns a [Future] containing a [Response] with a [DealerStatsResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<DealerStatsResponse>> stats({
+    String? period,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -211,9 +309,14 @@ class MobileDashboardApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (period != null) r'period': period,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,

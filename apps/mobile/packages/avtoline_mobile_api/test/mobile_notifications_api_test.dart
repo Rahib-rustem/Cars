@@ -11,6 +11,11 @@ void main() {
       // TODO
     });
 
+    //Future<List<Preference>> getPreferences() async
+    test('test getPreferences', () async {
+      // TODO
+    });
+
     //Future<Map<String, int>> getUnreadCount() async
     test('test getUnreadCount', () async {
       // TODO
@@ -23,6 +28,11 @@ void main() {
 
     //Future markNotificationRead(String id) async
     test('test markNotificationRead', () async {
+      // TODO
+    });
+
+    //Future<Preference> updatePreference(String category, UpdateNotificationPreferenceRequest updateNotificationPreferenceRequest) async
+    test('test updatePreference', () async {
       // TODO
     });
   });

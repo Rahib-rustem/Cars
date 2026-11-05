@@ -86,6 +86,8 @@ public enum ErrorCode {
 
     // Listings / media
     LISTING_NOT_OWNED("listing.not_owned"),
+    ANALYTICS_RANGE_INVALID("analytics.range_invalid"),
+    NOTIFICATION_PREFERENCE_NOT_CONFIGURABLE("notification.preference_not_configurable"),
     /** “Sifarişlə” only for active verified salons */
     LISTING_ORDER_REQUIRES_SALON("listing.order_requires_salon"),
     LISTING_ORDER_NOT_AUTHORIZED("listing.order_not_authorized"),

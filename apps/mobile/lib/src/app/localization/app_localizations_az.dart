@@ -1292,6 +1292,75 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dashboardNoResults => 'Nəticə yoxdur.';
 
   @override
+  String get dashboardActivityTitle => 'Elanlarınızın fəaliyyəti';
+
+  @override
+  String get dashboardPeriod7d => 'Son 7 gün';
+
+  @override
+  String get dashboardPeriod30d => 'Son 30 gün';
+
+  @override
+  String get dashboardPeriod90d => 'Son 90 gün';
+
+  @override
+  String get dashboardStatViews => 'Baxış';
+
+  @override
+  String get dashboardStatPhoneReveals => 'Telefon açılışı';
+
+  @override
+  String get dashboardStatFavorites => 'Sevimlilərə əlavə';
+
+  @override
+  String get dashboardStatInquiries => 'Sorğu';
+
+  @override
+  String get dashboardStatNew => 'yeni';
+
+  @override
+  String get dashboardStatNoChange => 'dəyişməyib';
+
+  @override
+  String get dashboardStatVsPrevious => 'əvvəlki dövrə görə';
+
+  @override
+  String get dashboardStatsLast30 => 'Son 30 gün';
+
+  @override
+  String get dashboardStatsOpen => 'Statistika';
+
+  @override
+  String dashboardStatsLoadFailed(String reason) {
+    return 'Statistika yüklənmədi: $reason';
+  }
+
+  @override
+  String get listingStatsTitle => 'Elan statistikası';
+
+  @override
+  String get listingStatsEmpty =>
+      'Bu dövrdə hələ fəaliyyət yoxdur. Elan yayımda olduqca baxışlar və zənglər burada görünəcək.';
+
+  @override
+  String get listingStatsChartLabel => 'Gün üzrə baxış və telefon açılışı';
+
+  @override
+  String get listingStatsDay => 'Gün';
+
+  @override
+  String get notificationPrefWeeklyReport => 'Həftəlik hesabat';
+
+  @override
+  String get notificationPrefWeeklyReportHint =>
+      'Hər bazar ertəsi keçən həftənin baxış, zəng və sorğu sayı';
+
+  @override
+  String notificationPrefSaveFailed(String reason) {
+    return 'Ayar yadda saxlanılmadı: $reason';
+  }
+
+  @override
   String get profileEmailInvalid => 'Düzgün e-poçt ünvanı daxil edin.';
 
   @override

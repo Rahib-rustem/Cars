@@ -108,6 +108,8 @@ class _NotificationsListScreenState
         await const ManagedListingsRoute().push<void>(context);
       case ProfileNotificationDestination():
         await const ProfileRoute().push<void>(context);
+      case DashboardNotificationDestination():
+        await const DashboardRoute().push<void>(context);
     }
   }
 

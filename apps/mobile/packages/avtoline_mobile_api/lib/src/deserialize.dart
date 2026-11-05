@@ -10,6 +10,7 @@ import 'package:avtoline_mobile_api/src/model/create_car_request.dart';
 import 'package:avtoline_mobile_api/src/model/customs_duty_estimate.dart';
 import 'package:avtoline_mobile_api/src/model/customs_duty_request.dart';
 import 'package:avtoline_mobile_api/src/model/dashboard_inquiry_response.dart';
+import 'package:avtoline_mobile_api/src/model/day_stats.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_salon_response.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
@@ -20,6 +21,7 @@ import 'package:avtoline_mobile_api/src/model/has_reported_response.dart';
 import 'package:avtoline_mobile_api/src/model/image_dimension.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
+import 'package:avtoline_mobile_api/src/model/listing_daily_stats_response.dart';
 import 'package:avtoline_mobile_api/src/model/media_draft_response.dart';
 import 'package:avtoline_mobile_api/src/model/media_item.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_account_delete_request.dart';
@@ -50,6 +52,7 @@ import 'package:avtoline_mobile_api/src/model/page_dashboard_inquiry_response.da
 import 'package:avtoline_mobile_api/src/model/page_mobile_dashboard_listing_response.dart';
 import 'package:avtoline_mobile_api/src/model/pageable.dart';
 import 'package:avtoline_mobile_api/src/model/pageable_object.dart';
+import 'package:avtoline_mobile_api/src/model/preference.dart';
 import 'package:avtoline_mobile_api/src/model/presign_request.dart';
 import 'package:avtoline_mobile_api/src/model/presign_response.dart';
 import 'package:avtoline_mobile_api/src/model/price_assessment_request.dart';
@@ -61,6 +64,8 @@ import 'package:avtoline_mobile_api/src/model/salon_profile_request.dart';
 import 'package:avtoline_mobile_api/src/model/search_suggestion.dart';
 import 'package:avtoline_mobile_api/src/model/send_inquiry_request.dart';
 import 'package:avtoline_mobile_api/src/model/sort_object.dart';
+import 'package:avtoline_mobile_api/src/model/stats_totals.dart';
+import 'package:avtoline_mobile_api/src/model/update_notification_preference_request.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_color_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_fuel_type_response.dart';
 import 'package:avtoline_mobile_api/src/model/vehicle_generation_response.dart';
@@ -129,6 +134,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'DashboardInquiryResponse':
       return DashboardInquiryResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'DayStats':
+      return DayStats.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'DealerSalonResponse':
       return DealerSalonResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -157,6 +164,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'InquiryResponse':
       return InquiryResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'ListingDailyStatsResponse':
+      return ListingDailyStatsResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MediaDraftResponse':
       return MediaDraftResponse.fromJson(value as Map<String, dynamic>)
@@ -259,6 +269,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'PageableObject':
       return PageableObject.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'Preference':
+      return Preference.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'PresignRequest':
       return PresignRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -291,6 +303,13 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'SortObject':
       return SortObject.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'StatsTotals':
+      return StatsTotals.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'UpdateNotificationPreferenceRequest':
+      return UpdateNotificationPreferenceRequest.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'VehicleColorResponse':
       return VehicleColorResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;

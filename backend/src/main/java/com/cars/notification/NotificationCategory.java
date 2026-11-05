@@ -20,5 +20,7 @@ public enum NotificationCategory {
     /** Buyer/dealer: business application rejected */
     BUSINESS_REJECTED,
     /** Admin: government customs calculator rates changed, or its API went down / recovered */
-    CUSTOMS_RATE_CHANGE
+    CUSTOMS_RATE_CHANGE,
+    /** Dealer: last week's views / phone reveals / inquiries (Monday morning, can be switched off) */
+    WEEKLY_REPORT
 }

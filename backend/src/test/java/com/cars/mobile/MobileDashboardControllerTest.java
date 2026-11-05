@@ -52,9 +52,9 @@ class MobileDashboardControllerTest {
         var expected = DealerStatsResponse.builder()
                 .activeListings(3).pendingListings(0).totalViews(8).inquiriesThisMonth(0)
                 .build();
-        when(dashboardService.getStats(3572L)).thenReturn(expected);
+        when(dashboardService.getStats(3572L, com.cars.dashboard.StatsPeriod.D30)).thenReturn(expected);
 
-        var result = controller.stats(user);
+        var result = controller.stats(user, "30d");
 
         assertEquals(HttpStatus.OK, result.getStatusCode());
         assertEquals(expected, result.getBody());

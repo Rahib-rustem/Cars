@@ -17,7 +17,7 @@
 | Status | `status` (default `PENDING_REVIEW`) |
 | Spesifikasiya | `bodyType`, `engineSize`, `horsepower`, `doors`, `seats`, `generationId`, `modificationId`, `drivetrain`, `marketId`, `extras`, `description`, `vin`, `location`, `country` |
 | Əlaqə | `contactName`, `contactPhone`, `contactEmail` — **hesab profilindən fərqli ola bilər** |
-| **Görüntü** | `viewCount` (default 0) |
+| **Görüntü** | `viewCount` (default 0) — ümumi sayğac. 2026-11-05-dən hər sayılan baxış və alıcının telefon açması həm də gün üzrə `listing_daily_stats`-a yazılır (dilerin analitikası, [`flows/dealer-analytics`](./flows/dealer-analytics/FLOW.md)) |
 | **Bump** | `bumpedAt` (nullable) — uyğunluq `max(createdAt, bumpedAt) + 24saat` ilə hesablanır |
 | Nişanlar | `isOfficial`, `hasShowroom`, `vinVerified`, `availableByOrder`, `creditAvailable`, `creditRate`, `barterPossible` — **`hasShowroom` (Salon) və `availableByOrder` (Sifarişlə) qarşılıqlı-istisnadır, bax aşağı** |
 | Tarixçə | `hasHit`, `painted`, `forParts` |

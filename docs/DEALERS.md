@@ -320,6 +320,19 @@ against this path; use `/admin/salon-reviews`.
 | POST | `/me/salon/activate` \| `/deactivate` | Go live / pull down |
 | POST | `/me/verify`, GET `/me/verify/status` | **Legacy** wrapper around the salon flow — kept for old clients |
 
+### Dealer dashboard (`DashboardController`, `/api/dashboard`, DEALER only)
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/stats?period=7d\|30d` | KPI + activity: `current` vs `previous` window (2026-11-05; before: only 4 totals) |
+| GET | `/listings` | Own listings, each with `stats30d` (2026-11-05) |
+| GET | `/listings/{id}/stats?days=1..90` (or `from`/`to`) | One listing's activity per Baku day (2026-11-05) |
+| GET | `/inquiries` | Own inquiries |
+| GET/PUT | `/profile` | Dealer profile |
+| ~~POST~~ | ~~`/change-password`~~ | **Removed 2026-11-05** — sign-in is OTP only |
+
+Mobile mirrors these under `/api/mobile/v1/dashboard`. Details: [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md).
+
 ### Admin (`AdminController`, `/api/admin`) — dealer-related subset
 
 | Method | Path | Purpose |
@@ -350,6 +363,7 @@ against this path; use `/admin/salon-reviews`.
 | Salon profile approved — first time | `DEALER_VERIFIED` | Success ("Hesabınız doğrulandı") | `DealerSalonService.approve()`, first-submit branch |
 | Salon profile edit approved — already verified | `DEALER_PROFILE_CHANGE_APPROVED` | Success ("Dəyişikliklər təsdiqləndi") — **not** the verified claim | `DealerSalonService.approve()`, edit branch |
 | Salon profile / edit rejected | `DEALER_VERIFICATION_REJECTED` | Error, includes reason | `DealerSalonService.reject()` |
+| Monday report: last week's views, phone reveals, inquiries (2026-11-05; switchable) | `WEEKLY_REPORT` | Info | `DealerWeeklyReportJob` |
 
 All bodies are hardcoded Azerbaijani strings (`NotificationService.java`) — this area is
 deliberately not internationalized yet; keep new notifications consistent with that pattern
@@ -369,6 +383,9 @@ rather than half-converting it.
   Media → About → Contact & location → Services, in that order)
 - `/dashboard/verification/preview` → `SalonPreviewView.tsx` / `SalonPreviewCard.tsx` — live
   preview mirroring the real public dealer page's layout; renders full-width, sidebar-free
+- `/dashboard` → `DashboardView.tsx` + `ActivityStats.tsx` (7/30-day activity cards, 2026-11-05)
+- `/dashboard/listings` → `MyListingsView.tsx` (each row: last-30-days views / phone reveals / inquiries + "Statistika")
+- `/dashboard/listings/[id]/stats` → `ListingStatsView.tsx` + `DailyStatsChart.tsx` (2026-11-05)
 - `/dashboard/account` → dealer's own account settings (name + optional email **only** — no
   salon fields, see §3; the password section was removed 2026-11-05, sign-in is OTP only)
 - `/dealers`, `/dealers/[slug]` → `DealersListView.tsx`, `DealerDetailView.tsx` — the public salon

@@ -24,6 +24,9 @@ final class NotificationRouteResolver {
       return const ManagedListingsNotificationDestination();
     }
     if (_isBusiness(type)) return const ProfileNotificationDestination();
+    if (type?.toUpperCase() == 'WEEKLY_REPORT') {
+      return const DashboardNotificationDestination();
+    }
     return null;
   }
 

@@ -18,6 +18,7 @@ Elan yarat / redaktə / sil / satıldı / irəli çək · axtarış (backend fil
 | 7 | Giriş | yalnız OTP | yalnız OTP | **Eynidir.** Web-dəki qalıq şifrə səhifələri 2026-11-05-də silindi — aşağıda |
 | 8 | Qiymət qiymətləndirməsi | ✅ | ✅ | **Düzəldildi (2026-10-24)** — `docs/LISTINGS.md` §8 |
 | 9 | Bütün cihazlardan çıxış | ✅ | ✅ | **Düzəldildi (2026-10-24)** — Şəxsi məlumatlar / Tənzimləmələr → Təhlükəsizlik; aşağıda |
+| 10 | Diler analitikası (7/30 gün kartları, elanda 30 günlük rəqəmlər, elan statistikası, həftəlik hesabat açarı) | ✅ | ✅ | **Eyni, birlikdə quruldu (2026-11-05)** — [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md) §7 |
 
 ### 1. Elan baxışlarının sayılması
 - **Əvvəl:** yalnız web sayırdı (`ViewCountBeacon` → `POST /api/cars/{id}/view`). Tətbiqdə açılan elan dilerin baxış statistikasına düşmürdü.

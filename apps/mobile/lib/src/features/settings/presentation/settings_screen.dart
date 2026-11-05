@@ -10,7 +10,11 @@ import 'package:avtoline_mobile/src/core/settings/settings_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/push_permission.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/notifications/domain/notification_preferences_repository.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notification_providers.dart';
+import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_providers.dart';
+import 'package:avtoline_mobile/src/features/profile/presentation/profile_providers.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -38,6 +42,12 @@ class SettingsScreen extends ConsumerWidget {
             _SectionLabel(context.l10n.notificationsListTitle),
             const SizedBox(height: AppSpacing.xs),
             const _NotificationsCard(),
+            if (authed &&
+                ref.watch(profileControllerProvider).profile?.role ==
+                    'DEALER') ...[
+              const SizedBox(height: AppSpacing.xs),
+              const _WeeklyReportCard(),
+            ],
             const SizedBox(height: AppSpacing.lg),
             if (authed) ...[
               _SectionLabel(context.l10n.settingsSecuritySection),
@@ -132,6 +142,72 @@ class _ThemeCard extends StatelessWidget {
 /// Same three-state branching as the home screen's quick-action tile
 /// (not-yet-asked / authorized / denied) — relocated here as a settings row
 /// instead of a home-grid tile, same underlying PushLifecycleCoordinator.
+/// Dealer-only switch for the Monday weekly report — web's account
+/// notification setting. Optimistic: flips at once, flips back with the
+/// reason if the server refuses.
+class _WeeklyReportCard extends ConsumerStatefulWidget {
+  const _WeeklyReportCard();
+
+  @override
+  ConsumerState<_WeeklyReportCard> createState() => _WeeklyReportCardState();
+}
+
+class _WeeklyReportCardState extends ConsumerState<_WeeklyReportCard> {
+  bool? _enabled;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.read(notificationPreferencesRepositoryProvider).list().then((result) {
+      if (!mounted) return;
+      if (result case Success(value: final prefs)) {
+        setState(() {
+          _enabled = prefs
+              .where((p) => p.category == NotificationPreferenceCategory.weeklyReport)
+              .map((p) => p.enabled)
+              .firstOrNull;
+        });
+      }
+    });
+  }
+
+  Future<void> _toggle(bool next) async {
+    final before = _enabled;
+    setState(() {
+      _enabled = next;
+      _saving = true;
+    });
+    final result = await ref
+        .read(notificationPreferencesRepositoryProvider)
+        .set(NotificationPreferenceCategory.weeklyReport, enabled: next);
+    if (!mounted) return;
+    setState(() => _saving = false);
+    if (result case Failure(failure: final failure)) {
+      setState(() => _enabled = before);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.notificationPrefSaveFailed(failure.code))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = _enabled;
+    if (enabled == null) return const SizedBox.shrink();
+    return Card(
+      child: SwitchListTile(
+        key: const Key('weeklyReportSwitch'),
+        secondary: const Icon(Icons.insights_outlined),
+        title: Text(context.l10n.notificationPrefWeeklyReport),
+        subtitle: Text(context.l10n.notificationPrefWeeklyReportHint),
+        value: enabled,
+        onChanged: _saving ? null : _toggle,
+      ),
+    );
+  }
+}
+
 class _NotificationsCard extends ConsumerWidget {
   const _NotificationsCard();
 

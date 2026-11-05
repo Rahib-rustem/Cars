@@ -278,6 +278,20 @@ tam yoxdur (`REPORTS.md` §3, `MASTER.md` TODO-15).
 
 Qismən indeks `(user_id, read) WHERE read=false` — oxunmamışları sürətli saymaq üçün.
 
+### `notification_preferences` (V116, 2026-11-05)
+`user_id` FK→users CASCADE, `category` VARCHAR(40), `enabled` BOOLEAN, `updated_at`; PK `(user_id, category)`.
+Sətir yoxdursa kateqoriya **açıqdır**. Yalnız `NotificationPreferenceService.CONFIGURABLE` kateqoriyaları
+yazıla bilər (hazırda yalnız dilerin `WEEKLY_REPORT`-u).
+
+### `dealer_weekly_reports` (V116)
+`dealer_id` FK→dealers CASCADE, `week_start` DATE, `sent_at`; PK `(dealer_id, week_start)` — həftəlik
+hesabatın bir dilerə həftədə bir dəfə getməsi üçün (bir neçə backend instansı eyni anda işləsə də).
+
+### `listing_daily_stats` (V115, 2026-11-05)
+`car_id` FK→cars CASCADE, `day` DATE (Asia/Baku günü), `views`, `phone_reveals` INT; PK `(car_id, day)`,
+indeks `day`. Dilerin analitikası üçün — bax [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md).
+Sevimli və sorğu burada saxlanmır (öz cədvəllərindən sayılır).
+
 ---
 
 ## 9. Content (CMS)

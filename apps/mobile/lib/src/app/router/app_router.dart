@@ -23,6 +23,7 @@ import 'package:avtoline_mobile/src/features/business/presentation/business_appl
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_screen.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_preview_screen.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:avtoline_mobile/src/features/dashboard/presentation/listing_stats_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_directory_screen.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_screen.dart';
@@ -352,6 +353,17 @@ class DashboardRoute extends GoRouteData with $DashboardRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const DashboardScreen();
+}
+
+@TypedGoRoute<ListingStatsRoute>(path: '/listings/:listingId/stats')
+class ListingStatsRoute extends GoRouteData with $ListingStatsRoute {
+  const ListingStatsRoute({required this.listingId});
+
+  final int listingId;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      ListingStatsScreen(listingId: listingId);
 }
 
 @TypedGoRoute<EditListingRoute>(path: '/listings/:listingId/edit')

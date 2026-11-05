@@ -2,6 +2,8 @@ package com.cars.car;
 
 import com.cars.media.CarMedia;
 import com.cars.media.MediaType;
+import com.cars.analytics.ListingStatsService;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Builder;
 import lombok.Data;
 
@@ -13,6 +15,9 @@ import java.util.List;
 @Builder
 public class CarResponse {
     private Long id;
+    /** Last 30 Baku days' activity — only on the owner's dashboard list, absent everywhere else. */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private ListingStatsService.StatsTotals stats30d;
     private String make;
     private String model;
     private String makeId;

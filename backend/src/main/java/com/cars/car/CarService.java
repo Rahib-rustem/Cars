@@ -49,6 +49,7 @@ public class CarService {
     private final ListingAbuseGuard listingAbuseGuard;
     private final VehicleCatalogService vehicleCatalogService;
     private final com.cars.customs.CustomsDutyRecalculator customsDutyRecalculator;
+    private final com.cars.analytics.ListingStatsRecorder listingStatsRecorder;
 
     /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
     @Value("${app.product.order-listings-enabled:false}")
@@ -136,6 +137,15 @@ public class CarService {
         if (!isPubliclyVisible(car.getStatus()) && !privileged) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
         }
+        String phone = contactPhoneOf(car);
+        // The dealer's analytics count buyers asking for the number — not the owner or an admin.
+        if (phone != null && !privileged) {
+            listingStatsRecorder.phoneReveal(id);
+        }
+        return phone;
+    }
+
+    private static String contactPhoneOf(Car car) {
         if (car.getContactPhone() != null && !car.getContactPhone().isBlank()) {
             return car.getContactPhone();
         }
@@ -157,6 +167,7 @@ public class CarService {
             return;
         }
         carRepository.incrementViewCount(id);
+        listingStatsRecorder.view(id);
     }
 
     @Transactional
@@ -185,6 +196,7 @@ public class CarService {
         boolean viewCounted = isPubliclyVisible(car.getStatus()) && !privileged;
         if (viewCounted) {
             carRepository.incrementViewCount(id);
+            listingStatsRecorder.view(id);
         }
         ensureCanonicalSlug(car);
         // Same bulk-UPDATE staleness as getCarBySlug — see comment there.

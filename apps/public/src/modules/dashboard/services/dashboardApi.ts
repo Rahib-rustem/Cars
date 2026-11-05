@@ -6,7 +6,7 @@ import type {
   DealerSalon, SalonProfileData,
   BusinessApplication,
 } from '@cars/types';
-import type { DealerStats } from '@cars/types';
+import type { DealerStats, DealerStatsPeriod, ListingDailyStats } from '@cars/types';
 
 let salonRequest: Promise<DealerSalon> | null = null;
 /**
@@ -32,8 +32,13 @@ function salonWrite<T extends DealerSalon>(p: Promise<T>): Promise<T> {
 
 export const dashboardApi = {
   // ── Stats ────────────────────────────────────────────────────
-  getStats(): Promise<DealerStats> {
-    return apiClient.get<DealerStats>('/dashboard/stats').then((r) => r.data);
+  getStats(period: DealerStatsPeriod = '7d'): Promise<DealerStats> {
+    return apiClient.get<DealerStats>('/dashboard/stats', { params: { period } }).then((r) => r.data);
+  },
+
+  /** One listing's activity per day for the last `days` (1–90) Baku days, today included. */
+  getListingStats(id: number, days = 30): Promise<ListingDailyStats> {
+    return apiClient.get<ListingDailyStats>(`/dashboard/listings/${id}/stats`, { params: { days } }).then((r) => r.data);
   },
 
   // ── My listings ──────────────────────────────────────────────

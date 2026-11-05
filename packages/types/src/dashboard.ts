@@ -25,10 +25,41 @@ export enum InquiryFilter {
   READ   = 'READ',
 }
 
+/** Views, phone reveals, favorites and inquiries over one window (Baku days). */
+export interface ListingStatsTotals {
+  views:        number;
+  phoneReveals: number;
+  favorites:    number;
+  inquiries:    number;
+}
+
+export type DealerStatsPeriod = '7d' | '30d';
+
 /** Dealer dashboard KPI stats */
 export interface DealerStats {
   activeListings:      number;
   pendingListings:     number;
   totalViews:          number;
   inquiriesThisMonth:  number;
+  /** Window `current` covers, ending today. */
+  period:   DealerStatsPeriod;
+  current:  ListingStatsTotals;
+  /** The same-length window just before `current`. */
+  previous: ListingStatsTotals;
+}
+
+/** One Baku day of a listing's activity. */
+export interface ListingDayStats extends ListingStatsTotals {
+  day: string;
+}
+
+/** GET /dashboard/listings/{id}/stats — every day in [from, to] is present. */
+export interface ListingDailyStats {
+  carId:  number;
+  /** "Make Model Year" */
+  carTitle: string;
+  from:   string;
+  to:     string;
+  days:   ListingDayStats[];
+  totals: ListingStatsTotals;
 }

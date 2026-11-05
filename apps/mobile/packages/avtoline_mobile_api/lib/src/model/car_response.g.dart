@@ -149,6 +149,8 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse slug(String? slug);
 
+  CarResponse stats30d(StatsTotals? stats30d);
+
   CarResponse status(CarResponseStatusEnum? status);
 
   CarResponse transmission(CarResponseTransmissionEnum? transmission);
@@ -240,6 +242,7 @@ abstract class _$CarResponseCWProxy {
     String? rejectionReason,
     int? seats,
     String? slug,
+    StatsTotals? stats30d,
     CarResponseStatusEnum? status,
     CarResponseTransmissionEnum? transmission,
     bool? transportIncluded,
@@ -504,6 +507,9 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   CarResponse slug(String? slug) => this(slug: slug);
 
   @override
+  CarResponse stats30d(StatsTotals? stats30d) => this(stats30d: stats30d);
+
+  @override
   CarResponse status(CarResponseStatusEnum? status) => this(status: status);
 
   @override
@@ -604,6 +610,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? rejectionReason = const $CopyWithPlaceholder(),
     Object? seats = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
+    Object? stats30d = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
     Object? transmission = const $CopyWithPlaceholder(),
     Object? transportIncluded = const $CopyWithPlaceholder(),
@@ -898,6 +905,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String?,
+      stats30d: stats30d == const $CopyWithPlaceholder()
+          ? _value.stats30d
+          // ignore: cast_nullable_to_non_nullable
+          : stats30d as StatsTotals?,
       status: status == const $CopyWithPlaceholder()
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
@@ -1075,6 +1086,10 @@ CarResponse _$CarResponseFromJson(
     rejectionReason: $checkedConvert('rejectionReason', (v) => v as String?),
     seats: $checkedConvert('seats', (v) => (v as num?)?.toInt()),
     slug: $checkedConvert('slug', (v) => v as String?),
+    stats30d: $checkedConvert(
+      'stats30d',
+      (v) => v == null ? null : StatsTotals.fromJson(v as Map<String, dynamic>),
+    ),
     status: $checkedConvert(
       'status',
       (v) => $enumDecodeNullable(_$CarResponseStatusEnumEnumMap, v),
@@ -1172,6 +1187,7 @@ Map<String, dynamic> _$CarResponseToJson(
   'rejectionReason': ?instance.rejectionReason,
   'seats': ?instance.seats,
   'slug': ?instance.slug,
+  'stats30d': ?instance.stats30d?.toJson(),
   'status': ?_$CarResponseStatusEnumEnumMap[instance.status],
   'transmission': ?_$CarResponseTransmissionEnumEnumMap[instance.transmission],
   'transportIncluded': ?instance.transportIncluded,

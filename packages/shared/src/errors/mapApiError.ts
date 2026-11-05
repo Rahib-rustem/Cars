@@ -8,6 +8,8 @@ export const ERROR_I18N_KEYS = {
   'auth.reset_token_invalid': 'error.auth.reset_token_invalid',
   'auth.reset_token_expired': 'error.auth.reset_token_expired',
   'auth.password_login_admin_only': 'error.auth.password_login_admin_only',
+  'analytics.range_invalid': 'error.analytics.range_invalid',
+  'notification.preference_not_configurable': 'error.notification.preference_not_configurable',
   'auth.otp_invalid': 'error.auth.otp_invalid',
   'auth.otp_expired': 'error.auth.otp_expired',
   'auth.otp_limit_exceeded': 'error.auth.otp_limit_exceeded',

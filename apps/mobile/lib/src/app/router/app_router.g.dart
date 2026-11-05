@@ -24,6 +24,7 @@ List<RouteBase> get $appRoutes => [
   $salonRoute,
   $salonPreviewRoute,
   $dashboardRoute,
+  $listingStatsRoute,
   $editListingRoute,
 ];
 
@@ -651,6 +652,38 @@ mixin $DashboardRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/dashboard');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $listingStatsRoute => GoRouteData.$route(
+  path: '/listings/:listingId/stats',
+  hasOverriddenOnExit: false,
+  factory: $ListingStatsRoute._fromState,
+);
+
+mixin $ListingStatsRoute on GoRouteData {
+  static ListingStatsRoute _fromState(GoRouterState state) => ListingStatsRoute(
+    listingId: int.parse(state.pathParameters['listingId']!),
+  );
+
+  ListingStatsRoute get _self => this as ListingStatsRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/listings/${Uri.encodeComponent(_self.listingId.toString())}/stats',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

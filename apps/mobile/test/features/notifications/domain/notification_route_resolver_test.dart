@@ -69,4 +69,14 @@ void main() {
       isNull,
     );
   });
+
+  test('the weekly report opens the dealer dashboard', () {
+    final result = const NotificationRouteResolver().resolve({
+      'category': 'WEEKLY_REPORT',
+      'link': '/dashboard',
+    });
+
+    expect(result, isA<DashboardNotificationDestination>());
+    expect(result!.requiresAuthentication, isTrue);
+  });
 }

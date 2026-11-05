@@ -357,6 +357,11 @@ void main() {
       // TODO
     });
 
+    // StatsTotals stats30d
+    test('to test the property `stats30d`', () async {
+      // TODO
+    });
+
     // String status
     test('to test the property `status`', () async {
       // TODO

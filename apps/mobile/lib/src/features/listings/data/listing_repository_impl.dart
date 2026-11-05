@@ -2,6 +2,7 @@ import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/dashboard/data/stats_mapping.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
@@ -245,6 +246,7 @@ final class ListingRepositoryImpl implements ListingRepository {
       rejectionReason: source.rejectionReason?.trim(),
       createdAt: source.createdAt,
       bumpedAt: source.bumpedAt,
+      stats30d: mapStatsTotals(source.stats30d),
     );
   }
 

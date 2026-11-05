@@ -39,7 +39,8 @@ class MobileNotificationControllerTest {
     @BeforeEach
     void setUp() {
         notificationService = mock(NotificationService.class);
-        controller = new MobileNotificationController(notificationService);
+        controller = new MobileNotificationController(notificationService,
+                org.mockito.Mockito.mock(com.cars.notification.NotificationPreferenceService.class));
         user = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 

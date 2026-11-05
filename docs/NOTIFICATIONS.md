@@ -121,6 +121,23 @@ boşdursa (indiki hal), kod dev-dəki kimi email-i log-a yazır, sistem sınmır
 
 ---
 
+## 7. Dilerin həftəlik hesabatı və bildiriş ayarları (2026-11-05)
+
+**Əvvəl:** heç bir bildirişi söndürmək olmurdu, dilerə dövri hesabat getmirdi.
+**İndi:**
+- Hər bazar ertəsi 09:00 (Bakı) `DealerWeeklyReportJob` hər dilerə keçən həftənin baxış, telefon
+  açılışı və sorğu sayını göndərir (in-app + push, kateqoriya `WEEKLY_REPORT`, keçid `/dashboard`).
+  Heç bir fəaliyyət yoxdursa göndərilmir. `app.dealer.weekly-report.enabled` (prod-da açıq).
+- İlk bildiriş ayarı: `GET/PUT /api/notifications/preferences[/{category}]` (mobil:
+  `/api/mobile/v1/notifications/preferences`). Yalnız konfiqurasiya olunan kateqoriyalar
+  (`NotificationPreferenceService.CONFIGURABLE`) — hazırda dilerin `WEEKLY_REPORT`-u. Məcburi
+  bildirişlər (elan rədd edildi, yeni sorğu və s.) söndürülmür → 400.
+- E-poçtla hesabat yoxdur (sahibin defoltu; `docs/planning/dealer-growth-tasks.md` açıq sual 1).
+
+Ətraflı: [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md).
+
+---
+
 ## TODO — hələ görülməyib
 
 - [x] ~~`EmailService`-i SES-dən ZeptoMail-ə keçir~~ — kod tərəfi tamamlandı (2026-07-31),

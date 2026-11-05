@@ -90,6 +90,9 @@ class ManagedListingsScreen extends ConsumerWidget {
                 ? () => _markSold(context, controller, listing.id)
                 : null,
             onDelete: () => _delete(context, controller, listing.id),
+            onStats: listing.stats30d == null
+                ? null
+                : () => ListingStatsRoute(listingId: listing.id).push<void>(context),
             onBump: listing.status == ManagedListingStatus.active
                 ? () => _bump(context, controller, listing.id)
                 : null,

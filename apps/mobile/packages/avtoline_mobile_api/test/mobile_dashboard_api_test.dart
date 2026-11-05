@@ -6,6 +6,11 @@ void main() {
   final instance = AvtolineMobileApi().getMobileDashboardApi();
 
   group(MobileDashboardApi, () {
+    //Future<ListingDailyStatsResponse> listingStats(int id, { DateTime from, DateTime to, int days }) async
+    test('test listingStats', () async {
+      // TODO
+    });
+
     //Future<PageDashboardInquiryResponse> recentInquiries(Pageable pageable) async
     test('test recentInquiries', () async {
       // TODO
@@ -16,7 +21,7 @@ void main() {
       // TODO
     });
 
-    //Future<DealerStatsResponse> stats() async
+    //Future<DealerStatsResponse> stats({ String period }) async
     test('test stats', () async {
       // TODO
     });

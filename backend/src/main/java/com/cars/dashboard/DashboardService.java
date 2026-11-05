@@ -1,6 +1,11 @@
 package com.cars.dashboard;
 
+import com.cars.analytics.AnalyticsDays;
+import com.cars.analytics.ListingStatsService;
+import com.cars.analytics.ListingStatsService.StatsTotals;
 import com.cars.car.*;
+import com.cars.common.ApiErrors;
+import com.cars.common.ErrorCode;
 import com.cars.dealer.*;
 import com.cars.dealer.dto.DealerProfileResponse;
 import com.cars.dealer.dto.DealerProfileUpdateRequest;
@@ -16,6 +21,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -26,8 +34,16 @@ public class DashboardService {
     private final DealerService dealerService;
     private final DealerSalonService dealerSalonService;
     private final InquiryRepository inquiryRepository;
+    private final ListingStatsService listingStatsService;
+
+    /** Longest range one listing's daily stats can be asked for. */
+    static final int MAX_RANGE_DAYS = 90;
 
     public DealerStatsResponse getStats(Long userId) {
+        return getStats(userId, StatsPeriod.D7);
+    }
+
+    public DealerStatsResponse getStats(Long userId, StatsPeriod period) {
         Dealer dealer = dealerService.getDealerByUserId(userId);
         Long dealerId = dealer.getId();
 
@@ -38,17 +54,65 @@ public class DashboardService {
                 dealerId, LocalDate.now().withDayOfMonth(1).atStartOfDay()
         );
 
+        LocalDate today = LocalDate.now(AnalyticsDays.BAKU);
+        LocalDate currentFrom = today.minusDays(period.days - 1L);
+        LocalDate previousTo = currentFrom.minusDays(1);
+        LocalDate previousFrom = previousTo.minusDays(period.days - 1L);
+
         return DealerStatsResponse.builder()
                 .activeListings(active)
                 .pendingListings(pending)
                 .totalViews(views)
                 .inquiriesThisMonth(inquiries)
+                .period(period.code)
+                .current(listingStatsService.totalsForDealer(dealerId, currentFrom, today))
+                .previous(listingStatsService.totalsForDealer(dealerId, previousFrom, previousTo))
                 .build();
     }
 
+    /** The dealer's listings, each carrying its last-30-days activity (three batched queries per page). */
     public Page<CarResponse> getMyListings(Long userId, CarStatus status, Pageable pageable) {
         Dealer dealer = dealerService.getDealerByUserId(userId);
-        return carService.getMyDealerCars(dealer.getId(), status, pageable);
+        Page<CarResponse> page = carService.getMyDealerCars(dealer.getId(), status, pageable);
+        List<Long> ids = page.getContent().stream().map(CarResponse::getId).toList();
+        LocalDate today = LocalDate.now(AnalyticsDays.BAKU);
+        Map<Long, StatsTotals> totals = listingStatsService.totalsForCars(ids, today.minusDays(29), today);
+        page.getContent().forEach(car -> car.setStats30d(totals.getOrDefault(car.getId(), StatsTotals.ZERO)));
+        return page;
+    }
+
+    /**
+     * One listing's activity per day. A listing that is not this dealer's answers exactly like a
+     * missing one (404), so ids of other dealers' listings are not confirmed. {@code days} (1–90) means
+     * "the last N days ending today in Baku" and wins over {@code from}/{@code to}; with neither, the
+     * last 30 days.
+     */
+    @Transactional(readOnly = true)
+    public ListingDailyStatsResponse getListingStats(Long userId, Long carId, LocalDate from, LocalDate to,
+                                                     Integer days) {
+        Dealer dealer = dealerService.getDealerByUserId(userId);
+        Car car = carRepository.findById(carId)
+                .filter(c -> c.getDealer() != null && dealer.getId().equals(c.getDealer().getId()))
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
+        LocalDate today = LocalDate.now(AnalyticsDays.BAKU);
+        if (days != null && (days < 1 || days > MAX_RANGE_DAYS)) {
+            throw ApiErrors.badRequest(ErrorCode.ANALYTICS_RANGE_INVALID);
+        }
+        LocalDate end = days != null ? today : (to != null ? to : today);
+        LocalDate start = days != null ? today.minusDays(days - 1L) : (from != null ? from : end.minusDays(29));
+        if (start.isAfter(end) || ChronoUnit.DAYS.between(start, end) + 1 > MAX_RANGE_DAYS) {
+            throw ApiErrors.badRequest(ErrorCode.ANALYTICS_RANGE_INVALID);
+        }
+        List<ListingStatsService.DayStats> daily = listingStatsService.dailyForCar(car.getId(), start, end);
+        StatsTotals totals = new StatsTotals(
+                daily.stream().mapToLong(ListingStatsService.DayStats::views).sum(),
+                daily.stream().mapToLong(ListingStatsService.DayStats::phoneReveals).sum(),
+                daily.stream().mapToLong(ListingStatsService.DayStats::favorites).sum(),
+                daily.stream().mapToLong(ListingStatsService.DayStats::inquiries).sum());
+        String title = String.join(" ", java.util.stream.Stream.of(car.getMake(), car.getModel(),
+                car.getYear() == null ? null : String.valueOf(car.getYear()))
+                .filter(java.util.Objects::nonNull).toList());
+        return new ListingDailyStatsResponse(car.getId(), title, start, end, daily, totals);
     }
 
     @Transactional(readOnly = true)

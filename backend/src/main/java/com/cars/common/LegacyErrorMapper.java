@@ -23,7 +23,6 @@ final class LegacyErrorMapper {
             case "Email already in use" -> ErrorCode.AUTH_EMAIL_IN_USE;
             case "Reset token has expired" -> ErrorCode.AUTH_RESET_TOKEN_EXPIRED;
             case "Invalid or expired reset token" -> ErrorCode.AUTH_RESET_TOKEN_INVALID;
-            case "Current password is incorrect" -> ErrorCode.AUTH_CURRENT_PASSWORD_INCORRECT;
             case "User not found" -> ErrorCode.AUTH_USER_NOT_FOUND;
             case "OTP expired or not found" -> ErrorCode.AUTH_OTP_EXPIRED;
             case "OTP attempt limit exceeded. Please request a new code." -> ErrorCode.AUTH_OTP_LIMIT_EXCEEDED;
