@@ -262,6 +262,11 @@ void main() {
       // TODO
     });
 
+    // MarketPrice marketPrice
+    test('to test the property `marketPrice`', () async {
+      // TODO
+    });
+
     // List<MediaItem> media
     test('to test the property `media`', () async {
       // TODO

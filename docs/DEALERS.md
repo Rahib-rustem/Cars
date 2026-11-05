@@ -279,6 +279,11 @@ changing the listing limits.
   all gated by `requireActive()`: **`salonStatus != ACTIVE` → 404, unconditionally.** An importer
   (`salonStatus` always `NONE`) can never appear here, by construction — there is no separate
   "hide importers" check because they structurally never satisfy the gate.
+- **Salon SEO (2026-11-05):** `GET /api/cars/dealer/{id}/makes` (live makes with counts) and
+  `GET /api/cars/dealer/{id}?make=` back the brand chips and the salon×make page
+  `/avtosalonlar/{slug}/{make}` (404 for a make with no live listing). Live salons with stock are in
+  the sitemap; `robots.txt` no longer blocks salon pages while the program is on — before, both were
+  off. See [`flows/dealer-seo/FLOW.md`](./flows/dealer-seo/FLOW.md).
 - `DealerPublicResponse.contactEmail` is only populated on the **detail** endpoints
   (`detail=true`); the list endpoint never includes it, regardless of what's set.
 - The buyer-facing inquiry contact card (`InquiryResponse.contactMeta()`) resolves a dealer
@@ -332,7 +337,7 @@ against this path; use `/admin/salon-reviews`.
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/stats?period=7d\|30d` | KPI + activity: `current` vs `previous` window (2026-11-05; before: only 4 totals) |
-| GET | `/listings` | Own listings, each with `stats30d` (2026-11-05) |
+| GET | `/listings` | Own listings, each with `stats30d` (2026-11-05) and, when live, `marketPrice` — below / at / above market vs the median of similar live listings (2026-11-05, dealer-only, [`flows/dealer-market-price`](./flows/dealer-market-price/FLOW.md)) |
 | GET | `/listings/{id}/stats?days=1..90` (or `from`/`to`) | One listing's activity per Baku day (2026-11-05) |
 | POST | `/listings/bulk` | Sold / bump / change price / delete on ≤ 100 own listings (2026-11-05) |
 | PATCH | `/inquiries/{id}` | Salon stage + private note (2026-11-05) |

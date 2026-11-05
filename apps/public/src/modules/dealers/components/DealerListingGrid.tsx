@@ -10,9 +10,11 @@ import { LISTING_CARD_GRID_CLASS } from '@/modules/cars/components/listingCardGr
 interface Props {
   dealerId: number;
   page?: number;
+  /** Only this make (the salon × make page). */
+  make?: string;
 }
 
-export async function DealerListingGrid({ dealerId, page = 0 }: Props) {
+export async function DealerListingGrid({ dealerId, page = 0, make }: Props) {
   const t = await getServerT();
 
   let result: Page<Car> = {
@@ -27,6 +29,7 @@ export async function DealerListingGrid({ dealerId, page = 0 }: Props) {
       size: '12',
       sort: 'createdAt,desc',
     });
+    if (make) qs.set('make', make);
     result = await serverApiGet<Page<Car>>(`/cars/dealer/${dealerId}?${qs.toString()}`);
   } catch { /* empty state below */ }
 

@@ -3,6 +3,7 @@ import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/dealer/data/dealer_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/dealer/data/dealer_repository_impl.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_make.dart';
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -185,6 +186,33 @@ void main() {
       expect(result, isA<Failure>());
       expect((result as Failure).failure, isA<NetworkFailure>());
     });
+
+    test('getDealerListings passes the make filter through', () async {
+      final remote = _FakeDealerRemote(
+        listingsPage: MobileCatalogPageResponse(items: const []),
+      );
+      final repository = DealerRepositoryImpl(remote, const FailureMapper());
+
+      await repository.getDealerListings(dealerId: 7, make: 'Kia');
+
+      expect(remote.lastMake, 'Kia');
+    });
+
+    test('getDealerMakes maps rows and drops blank makes', () async {
+      final remote = _FakeDealerRemote()
+        ..makes = [
+          DealerMakeCount(make: 'Kia', count: 3),
+          DealerMakeCount(make: '  ', count: 1),
+          DealerMakeCount(make: 'Toyota', count: 1),
+        ];
+      final repository = DealerRepositoryImpl(remote, const FailureMapper());
+
+      final result = await repository.getDealerMakes(7);
+
+      final makes = (result as Success<List<DealerMake>>).value;
+      expect(makes.map((m) => '${m.make}:${m.count}'), ['Kia:3', 'Toyota:1']);
+      expect(remote.lastDealerId, 7);
+    });
   });
 }
 
@@ -218,11 +246,23 @@ final class _FakeDealerRemote implements DealerRemoteDataSource {
   @override
   Future<MobileCatalogPageResponse> getDealerListings({
     required int dealerId,
+    String? make,
     required int page,
     required int size,
   }) async {
     lastDealerId = dealerId;
+    lastMake = make;
     if (error != null) throw error!;
     return listingsPage!;
+  }
+
+  String? lastMake;
+  List<DealerMakeCount>? makes;
+
+  @override
+  Future<List<DealerMakeCount>> getDealerMakes(int dealerId) async {
+    lastDealerId = dealerId;
+    if (error != null) throw error!;
+    return makes!;
   }
 }

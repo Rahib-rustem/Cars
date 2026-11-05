@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Button, Badge, FilterPills, EmptyState, Alert, ListingRowsSkeleton, Checkbox } from '@/design-system';
 import { useConfirm, useToast } from '@cars/ui/overlays';
 import { CarIcon, PlusIcon, EyeIcon, PhoneIcon, ChatBubbleIcon, BarChartIcon } from '@cars/ui/icons';
+import { MarketPriceBadge } from '../components/MarketPriceBadge';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useNotifications } from '@/shared/contexts/NotificationsContext';
 import { formatPrice, formatMileage, formatShortDate, carListingSlug } from '@cars/shared';
@@ -290,6 +291,7 @@ export function MyListingsView() {
                       </Link>
                     </p>
                   )}
+                  <MarketPriceBadge carId={car.id} marketPrice={car.marketPrice} />
                   {car.createdByName && (
                     <p className="mt-0.5 text-xs text-gray-400" data-testid={`created-by-${car.id}`}>
                       {T('dash.listing.createdBy', { name: car.createdByName })}

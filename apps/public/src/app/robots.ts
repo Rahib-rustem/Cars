@@ -1,5 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { getSiteUrl } from '@cars/shared/seo';
+import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
+
+// Salon pages are crawlable only while the showroom program is on. Before 2026-11-05 they were
+// blocked unconditionally ("program paused") even though the program was live.
+const SHOWROOM_PATHS = ['/avtosalonlar', '/dealers', '/komek/avtosalonlar'];
 
 // AI-model TRAINING crawlers only — they harvest the whole catalog to build a base model and
 // send us nothing back (no referral traffic). Blocked entirely, unlike the search/citation bots
@@ -22,10 +27,7 @@ export default function robots(): MetadataRoute.Robots {
           '/account/',
           '/login',
           '/api/',
-          // Showroom program paused — keep out of crawl queues
-          '/avtosalonlar',
-          '/dealers',
-          '/komek/avtosalonlar',
+          ...(PUBLIC_SHOWROOM_PROGRAM_ENABLED ? [] : SHOWROOM_PATHS),
           '/elanlar/yarat',
           '/en/elanlar/yarat',
           '/ru/elanlar/yarat',

@@ -6,6 +6,7 @@
 import 'package:avtoline_mobile_api/src/model/duty_line_item.dart';
 import 'package:avtoline_mobile_api/src/model/media_item.dart';
 import 'package:avtoline_mobile_api/src/model/stats_totals.dart';
+import 'package:avtoline_mobile_api/src/model/market_price.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -122,6 +123,8 @@ class CarResponse {
     this.marketId,
 
     this.marketName,
+
+    this.marketPrice,
 
     this.media,
 
@@ -345,6 +348,9 @@ class CarResponse {
   @JsonKey(name: r'marketName', required: false, includeIfNull: false)
   final String? marketName;
 
+  @JsonKey(name: r'marketPrice', required: false, includeIfNull: false)
+  final MarketPrice? marketPrice;
+
   @JsonKey(name: r'media', required: false, includeIfNull: false)
   final List<MediaItem>? media;
 
@@ -488,6 +494,7 @@ class CarResponse {
           other.makeId == makeId &&
           other.marketId == marketId &&
           other.marketName == marketName &&
+          other.marketPrice == marketPrice &&
           other.media == media &&
           other.mileage == mileage &&
           other.mileageUnit == mileageUnit &&
@@ -570,6 +577,7 @@ class CarResponse {
       makeId.hashCode +
       marketId.hashCode +
       marketName.hashCode +
+      marketPrice.hashCode +
       media.hashCode +
       mileage.hashCode +
       mileageUnit.hashCode +

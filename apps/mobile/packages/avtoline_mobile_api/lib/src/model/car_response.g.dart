@@ -111,6 +111,8 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse marketName(String? marketName);
 
+  CarResponse marketPrice(MarketPrice? marketPrice);
+
   CarResponse media(List<MediaItem>? media);
 
   CarResponse mileage(int? mileage);
@@ -225,6 +227,7 @@ abstract class _$CarResponseCWProxy {
     String? makeId,
     String? marketId,
     String? marketName,
+    MarketPrice? marketPrice,
     List<MediaItem>? media,
     int? mileage,
     CarResponseMileageUnitEnum? mileageUnit,
@@ -445,6 +448,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   CarResponse marketName(String? marketName) => this(marketName: marketName);
 
   @override
+  CarResponse marketPrice(MarketPrice? marketPrice) =>
+      this(marketPrice: marketPrice);
+
+  @override
   CarResponse media(List<MediaItem>? media) => this(media: media);
 
   @override
@@ -598,6 +605,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? makeId = const $CopyWithPlaceholder(),
     Object? marketId = const $CopyWithPlaceholder(),
     Object? marketName = const $CopyWithPlaceholder(),
+    Object? marketPrice = const $CopyWithPlaceholder(),
     Object? media = const $CopyWithPlaceholder(),
     Object? mileage = const $CopyWithPlaceholder(),
     Object? mileageUnit = const $CopyWithPlaceholder(),
@@ -836,6 +844,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.marketName
           // ignore: cast_nullable_to_non_nullable
           : marketName as String?,
+      marketPrice: marketPrice == const $CopyWithPlaceholder()
+          ? _value.marketPrice
+          // ignore: cast_nullable_to_non_nullable
+          : marketPrice as MarketPrice?,
       media: media == const $CopyWithPlaceholder()
           ? _value.media
           // ignore: cast_nullable_to_non_nullable
@@ -1059,6 +1071,10 @@ CarResponse _$CarResponseFromJson(
     makeId: $checkedConvert('makeId', (v) => v as String?),
     marketId: $checkedConvert('marketId', (v) => v as String?),
     marketName: $checkedConvert('marketName', (v) => v as String?),
+    marketPrice: $checkedConvert(
+      'marketPrice',
+      (v) => v == null ? null : MarketPrice.fromJson(v as Map<String, dynamic>),
+    ),
     media: $checkedConvert(
       'media',
       (v) => (v as List<dynamic>?)
@@ -1180,6 +1196,7 @@ Map<String, dynamic> _$CarResponseToJson(
   'makeId': ?instance.makeId,
   'marketId': ?instance.marketId,
   'marketName': ?instance.marketName,
+  'marketPrice': ?instance.marketPrice?.toJson(),
   'media': ?instance.media?.map((e) => e.toJson()).toList(),
   'mileage': ?instance.mileage,
   'mileageUnit': ?_$CarResponseMileageUnitEnumEnumMap[instance.mileageUnit],

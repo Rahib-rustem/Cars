@@ -468,6 +468,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dealerListingsSectionTitle => 'Listings';
 
   @override
+  String get dealerMakesAll => 'All';
+
+  @override
   String get dealerListingsLoadError => 'Unable to load listings';
 
   @override
@@ -1334,6 +1337,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardStatsOpen => 'Statistics';
+
+  @override
+  String get marketPriceBelow => 'Below market';
+
+  @override
+  String get marketPriceMarket => 'At market price';
+
+  @override
+  String get marketPriceAbove => 'Above market';
+
+  @override
+  String marketPriceMedian(int count, String price) {
+    return 'Median of $count similar listings: $price';
+  }
 
   @override
   String dashboardStatsLoadFailed(String reason) {

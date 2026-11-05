@@ -466,6 +466,8 @@ Komanda ekranı, dəvətin qəbulu (push bildiriş + "Dəvətlər" ekranı), rol
 - **Schema:** `dealerSchema`-ya mövcud sahələrdən `openingHours` (`workingHours`-dan), `address` (bütün `addresses`), `telephone`, `image` (loqo/örtük), `makesOffer` əvəzinə `hasOfferCatalog` (marka siyahısı); xidmətlər (`offersFinancing/TradeIn/Warranty/TestDrive`) `amenityFeature` kimi. Google Rich Results Test ilə yoxlanır.
 - **Sürət:** salon səhifəsi və marka səhifələri üçün Lighthouse (mobil): LCP < 2.5 s, CLS < 0.1; örtük şəkli `priority`, aşağıdakı kartlar lazy. Ölçmələr əvvəl/sonra sənədə yazılır.
 
+- **İcrada dəyişdi (2026-11-05):** `openingHours` əlavə edilmədi — `workingHours` sərbəst mətndir, schema.org formatı deyil, səhv dəyər yazılmır. `addresses` sahəsi salonda yoxdur — tək `address` qalır. `hasOfferCatalog` əvəzinə `brand[]` (stokdakı markalar). Əlavə tapıntı: `robots.txt` salon yollarını şərtsiz bağlayırdı və backend sitemap-də salon siyahısı boş idi — hər ikisi düzəldildi. Lighthouse ölçməsi yekun test fazasına qaldı. Axın: [`flows/dealer-seo`](../flows/dealer-seo/FLOW.md).
+
 **Testlər:** `structured-data` unit testləri (yeni sahələr, boş sahələrin buraxılması); marka səhifəsi 0 elanla 404; sitemap-də yalnız ≥1 elanlı marka; kanonik URL-lər.
 
 **Sənəd:** `docs/SEO.md`, `docs/SEO_TODO.md`.
@@ -473,6 +475,8 @@ Komanda ekranı, dəvətin qəbulu (push bildiriş + "Dəvətlər" ekranı), rol
 ### Task 5.2 — Mövcud elanlarda bazar qiyməti göstəricisi
 
 **Backend:** `GET /api/dashboard/listings` cavabına hər aktiv elan üçün `priceAssessment` — mövcud `PriceOutlierService.assess(Car)` (yeni alqoritm yox): `{ available, position: "BELOW | MARKET | ABOVE", median, comparableCount }`. `position` hədləri mövcud `lowerBound/upperBound`-dan. `available=false` (müqayisə elanı az) → UI heç nə göstərmir, təxmin uydurulmur. Səhifə başına hesablama keşlənir (elan qiyməti dəyişməyibsə 6 saat).
+
+- **İcrada dəyişdi (2026-11-05):** `position` `lowerBound/upperBound`-dan **götürülmədi** — onlar fırıldaq hədləridir (median×0.35 / ×3), demək olar ki, hər elan "bazar qiymətində" çıxardı. Əvəzinə eyni median ±10%. Sahə adı `priceAssessment` deyil, `marketPrice` (yaratma formasının `/price-assessment` cavabı ilə qarışmasın). Keş yaddaşdadır (instans daxilində). Axın: [`flows/dealer-market-price`](../flows/dealer-market-price/FLOW.md).
 
 **Web/mobil:** "Elanlarım"-da kiçik etiket: "Bazardan ucuz" / "Bazar qiymətində" / "Bazardan baha"; üzərinə gələndə/toxunanda: "Oxşar 34 elanın median qiyməti: 31 000 USD". **Yalnız dilerə** — ictimai elan səhifəsinə və alıcı API-sinə düşmür (testlə yoxlanır).
 

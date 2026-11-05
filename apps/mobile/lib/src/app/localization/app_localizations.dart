@@ -982,6 +982,12 @@ abstract class AppLocalizations {
   /// **'Elanlar'**
   String get dealerListingsSectionTitle;
 
+  /// No description provided for @dealerMakesAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get dealerMakesAll;
+
   /// No description provided for @dealerListingsLoadError.
   ///
   /// In az, this message translates to:
@@ -2577,6 +2583,30 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Statistika'**
   String get dashboardStatsOpen;
+
+  /// No description provided for @marketPriceBelow.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazardan ucuz'**
+  String get marketPriceBelow;
+
+  /// No description provided for @marketPriceMarket.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazar qiymətində'**
+  String get marketPriceMarket;
+
+  /// No description provided for @marketPriceAbove.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazardan baha'**
+  String get marketPriceAbove;
+
+  /// No description provided for @marketPriceMedian.
+  ///
+  /// In az, this message translates to:
+  /// **'Oxşar {count} elanın median qiyməti: {price}'**
+  String marketPriceMedian(int count, String price);
 
   /// No description provided for @dashboardStatsLoadFailed.
   ///

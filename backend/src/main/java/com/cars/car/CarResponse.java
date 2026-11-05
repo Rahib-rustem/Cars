@@ -21,6 +21,9 @@ public class CarResponse {
     /** Dealer list only, when the salon has a team: who created it. */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private String createdByName;
+    /** Dealer list only: the listing's price against similar live listings (MarketPriceService). */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private com.cars.ai.MarketPriceService.MarketPrice marketPrice;
     private String make;
     private String model;
     private String makeId;

@@ -170,6 +170,7 @@ public class SecurityConfig {
                 auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer").permitAll();
                 // Public dealer listings grid — same visibility as web's own dealer page.
                 auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer/*/listings").permitAll();
+                auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/dealer/*/makes").permitAll();
                 auth.requestMatchers("/api/mobile/v1/dashboard/**").hasRole("DEALER");
                 // Fail closed: every future mobile endpoint needs an explicit rule.
                 auth.requestMatchers("/api/mobile/**").denyAll();

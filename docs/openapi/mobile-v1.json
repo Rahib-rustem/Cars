@@ -1923,6 +1923,39 @@
         } ]
       }
     },
+    "/api/mobile/v1/dealer/{dealerId}/makes" : {
+      "get" : {
+        "tags" : [ "Mobile dealer" ],
+        "operationId" : "getDealerMakes",
+        "parameters" : [ {
+          "name" : "dealerId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DealerMakeCount"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/dealer/{dealerId}/listings" : {
       "get" : {
         "tags" : [ "Mobile dealer" ],
@@ -1934,6 +1967,13 @@
           "schema" : {
             "type" : "integer",
             "format" : "int64"
+          }
+        }, {
+          "name" : "make",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
           }
         }, {
           "name" : "pageable",
@@ -3355,6 +3395,9 @@
           "marketName" : {
             "type" : "string"
           },
+          "marketPrice" : {
+            "$ref" : "#/components/schemas/MarketPrice"
+          },
           "media" : {
             "type" : "array",
             "items" : {
@@ -3467,6 +3510,29 @@
           },
           "value" : {
             "type" : "number"
+          }
+        }
+      },
+      "MarketPrice" : {
+        "type" : "object",
+        "properties" : {
+          "available" : {
+            "type" : "boolean"
+          },
+          "comparableCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "currency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "median" : {
+            "type" : "number"
+          },
+          "position" : {
+            "type" : "string",
+            "enum" : [ "BELOW", "MARKET", "ABOVE" ]
           }
         }
       },
@@ -5352,6 +5418,18 @@
           },
           "verified" : {
             "type" : "boolean"
+          }
+        }
+      },
+      "DealerMakeCount" : {
+        "type" : "object",
+        "properties" : {
+          "count" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "make" : {
+            "type" : "string"
           }
         }
       },

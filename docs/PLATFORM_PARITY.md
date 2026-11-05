@@ -21,6 +21,8 @@ Elan yarat / redaktə / sil / satıldı / irəli çək · axtarış (backend fil
 | 11 | Toplu idxal (Excel/CSV → qaralama) | ✅ | ❌ | **Qəsdən fərq (2026-11-05)** — masaüstü işi; mobildə qaralamaları yayımlamaq və toplu əməliyyatlar var — [`flows/dealer-import/FLOW.md`](./flows/dealer-import/FLOW.md) §7 |
 | 12 | Salonun sorğu idarəsi (mərhələ, qeyd, süzgəc, şablonlar) | ✅ | ✅ | **Eyni (2026-11-05)** — [`flows/dealer-inquiries/FLOW.md`](./flows/dealer-inquiries/FLOW.md) |
 | 13 | Diler komandası (dəvət, rollar, qəbul, çıxarma, "Yaradan", cavab verən) | ✅ | ✅ | **Eyni (2026-11-05)** — [`flows/dealer-team/FLOW.md`](./flows/dealer-team/FLOW.md) |
+| 14 | Elanlarımda bazar qiyməti (ucuz / bazar / baha + median) | ✅ | ✅ | **Eyni (2026-11-05)** — [`flows/dealer-market-price/FLOW.md`](./flows/dealer-market-price/FLOW.md) §3 |
+| 15 | Salon ekranında marka çipləri (web-də həm də salon×marka SEO səhifəsi) | ✅ | ✅ | **Eyni (2026-11-05)** — əvvəl tətbiqin salon ekranında marka filtri yox idi — [`flows/dealer-seo/FLOW.md`](./flows/dealer-seo/FLOW.md) §1b |
 | 10 | Diler analitikası (7/30 gün kartları, elanda 30 günlük rəqəmlər, elan statistikası, həftəlik hesabat açarı) | ✅ | ✅ | **Eyni, birlikdə quruldu (2026-11-05)** — [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md) §7 |
 
 ### 1. Elan baxışlarının sayılması

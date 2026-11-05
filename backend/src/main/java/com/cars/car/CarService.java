@@ -865,12 +865,28 @@ public class CarService {
      * treatment as any other public listing view. */
     @Transactional(readOnly = true)
     public Page<CarResponse> getDealerCars(Long dealerId, CarStatus status, Pageable pageable) {
+        return getDealerCars(dealerId, status, null, pageable);
+    }
+
+    /** Public storefront, optionally one make only (case-insensitive) — the salon×make SEO page. */
+    public Page<CarResponse> getDealerCars(Long dealerId, CarStatus status, String make, Pageable pageable) {
         CarStatus effective = status != null && isPubliclyVisible(status) ? status : CarStatus.ACTIVE;
         Specification<Car> spec = CarSpecification.dealerPublicStorefront(
-                dealerId, effective, orderListingsEnabled);
+                dealerId, effective, orderListingsEnabled, make);
         return carRepository.findAll(spec, pageable)
                 .map(car -> CarResponse.from(car).maskContactPhones());
     }
+
+    /** Makes in a dealer's public storefront (live listings only), most stocked first. */
+    @Transactional(readOnly = true)
+    public java.util.List<DealerMakeCount> getDealerMakes(Long dealerId) {
+        return carRepository.countActiveMakesForDealer(dealerId, orderListingsEnabled).stream()
+                .filter(row -> row[0] != null)
+                .map(row -> new DealerMakeCount(row[0].toString(), ((Number) row[1]).longValue()))
+                .toList();
+    }
+
+    public record DealerMakeCount(String make, long count) {}
 
     /** Dealer's own "my listings" dashboard — real phone, they own this data. Same
      * any-status-included shape as getOwnerCars (their dashboard needs to show

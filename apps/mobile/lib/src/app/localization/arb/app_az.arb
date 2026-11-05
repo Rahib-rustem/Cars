@@ -154,6 +154,7 @@
   "dealerActiveListingsCount": "{count} aktiv elan",
   "@dealerActiveListingsCount": {"placeholders": {"count": {"type": "int"}}},
   "dealerListingsSectionTitle": "Elanlar",
+  "dealerMakesAll": "Hamısı",
   "dealerListingsLoadError": "Elanları yükləmək mümkün olmadı",
   "dealerNoListings": "Hazırda aktiv elan yoxdur",
   "detailYear": "Buraxılış ili",
@@ -434,6 +435,16 @@
   "dashboardStatVsPrevious": "əvvəlki dövrə görə",
   "dashboardStatsLast30": "Son 30 gün",
   "dashboardStatsOpen": "Statistika",
+  "marketPriceBelow": "Bazardan ucuz",
+  "marketPriceMarket": "Bazar qiymətində",
+  "marketPriceAbove": "Bazardan baha",
+  "marketPriceMedian": "Oxşar {count} elanın median qiyməti: {price}",
+  "@marketPriceMedian": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "price": {"type": "String"}
+    }
+  },
   "dashboardStatsLoadFailed": "Statistika yüklənmədi: {reason}",
   "managedListingStatusDraft": "Qaralama",
   "managedListingDraftHint": "Qaralama — hələ heç kim görmür.",

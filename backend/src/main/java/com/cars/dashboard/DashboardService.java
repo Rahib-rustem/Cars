@@ -37,6 +37,7 @@ public class DashboardService {
     private final ListingStatsService listingStatsService;
     private final DealerOperatorRepository operatorRepository;
     private final com.cars.user.UserRepository userRepository;
+    private final com.cars.ai.MarketPriceService marketPriceService;
 
     /** Longest range one listing's daily stats can be asked for. */
     static final int MAX_RANGE_DAYS = 90;
@@ -72,7 +73,8 @@ public class DashboardService {
                 .build();
     }
 
-    /** The dealer's listings, each carrying its last-30-days activity (three batched queries per page). */
+    /** The dealer's listings, each carrying its last-30-days activity (three batched queries per page) and,
+     * when live, its market position (cached per listing, see MarketPriceService). */
     @Transactional(readOnly = true)
     public Page<CarResponse> getMyListings(Long userId, CarStatus status, Pageable pageable) {
         Dealer dealer = dealerService.getDealerByUserId(userId);
@@ -81,9 +83,12 @@ public class DashboardService {
         LocalDate today = LocalDate.now(AnalyticsDays.BAKU);
         Map<Long, StatsTotals> totals = listingStatsService.totalsForCars(ids, today.minusDays(29), today);
         page.getContent().forEach(car -> car.setStats30d(totals.getOrDefault(car.getId(), StatsTotals.ZERO)));
+        Map<Long, Car> entities = carRepository.findAllById(ids).stream()
+                .collect(java.util.stream.Collectors.toMap(Car::getId, c -> c));
+        page.getContent().forEach(car -> car.setMarketPrice(marketPriceService.forListing(entities.get(car.getId()))));
         // With a team, say who created each listing (no creator = before teams = the owner).
         if (operatorRepository.countByDealerIdAndStatus(dealer.getId(), DealerOperator.Status.ACTIVE) > 0) {
-            Map<Long, Long> creators = carRepository.findAllById(ids).stream()
+            Map<Long, Long> creators = entities.values().stream()
                     .collect(java.util.stream.Collectors.toMap(Car::getId,
                             c -> c.getCreatedByUserId() != null ? c.getCreatedByUserId() : dealer.getUser().getId()));
             Map<Long, String> names = userRepository.findAllById(new java.util.HashSet<>(creators.values())).stream()

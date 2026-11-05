@@ -468,6 +468,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dealerListingsSectionTitle => 'Elanlar';
 
   @override
+  String get dealerMakesAll => 'Hamısı';
+
+  @override
   String get dealerListingsLoadError => 'Elanları yükləmək mümkün olmadı';
 
   @override
@@ -1329,6 +1332,20 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get dashboardStatsOpen => 'Statistika';
+
+  @override
+  String get marketPriceBelow => 'Bazardan ucuz';
+
+  @override
+  String get marketPriceMarket => 'Bazar qiymətində';
+
+  @override
+  String get marketPriceAbove => 'Bazardan baha';
+
+  @override
+  String marketPriceMedian(int count, String price) {
+    return 'Oxşar $count elanın median qiyməti: $price';
+  }
 
   @override
   String dashboardStatsLoadFailed(String reason) {

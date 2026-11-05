@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -48,14 +49,45 @@ public class SeoService {
                         .build())
                 .toList();
 
-        // Dealer catalog temporarily off in public app — keep empty for sitemap consumers.
-        List<SitemapEntryDto> dealers = List.of();
+        List<SitemapEntryDto> dealers = buildDealerEntries();
 
         return SitemapResponse.builder()
                 .cars(cars)
                 .dealers(dealers)
                 .landings(buildLandings())
                 .build();
+    }
+
+    /**
+     * Live salons with at least one live listing: the salon page plus one page per make it stocks
+     * ({@code /avtosalonlar/{slug}/{makeSlug}}). Before 2026-11-05 this list was always empty.
+     */
+    private List<SitemapEntryDto> buildDealerEntries() {
+        Map<String, LocalDateTime> salons = new LinkedHashMap<>();
+        Map<String, LocalDateTime> salonMakes = new LinkedHashMap<>();
+        for (Object[] row : carRepository.findSalonSitemapRows(orderListingsEnabled)) {
+            String slug = row[0].toString();
+            LocalDateTime modified = asLocalDateTime(row[2]);
+            salons.merge(slug, modified, SeoService::latest);
+            if (row[1] != null) {
+                String makeSlug = slugService.toSlug(row[1].toString());
+                if (!makeSlug.isBlank()) {
+                    salonMakes.merge("/avtosalonlar/" + slug + "/" + makeSlug, modified, SeoService::latest);
+                }
+            }
+        }
+        List<SitemapEntryDto> out = new ArrayList<>();
+        salons.forEach((slug, modified) -> out.add(SitemapEntryDto.builder()
+                .path("/avtosalonlar/" + slug).lastModified(modified).build()));
+        salonMakes.forEach((path, modified) -> out.add(SitemapEntryDto.builder()
+                .path(path).lastModified(modified).build()));
+        return out;
+    }
+
+    private static LocalDateTime latest(LocalDateTime a, LocalDateTime b) {
+        if (a == null) return b;
+        if (b == null) return a;
+        return a.isAfter(b) ? a : b;
     }
 
     @Transactional(readOnly = true)

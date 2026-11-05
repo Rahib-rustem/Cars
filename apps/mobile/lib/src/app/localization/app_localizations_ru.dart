@@ -469,6 +469,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dealerListingsSectionTitle => 'Объявления';
 
   @override
+  String get dealerMakesAll => 'Все';
+
+  @override
   String get dealerListingsLoadError => 'Не удалось загрузить объявления';
 
   @override
@@ -1338,6 +1341,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dashboardStatsOpen => 'Статистика';
+
+  @override
+  String get marketPriceBelow => 'Дешевле рынка';
+
+  @override
+  String get marketPriceMarket => 'По рыночной цене';
+
+  @override
+  String get marketPriceAbove => 'Дороже рынка';
+
+  @override
+  String marketPriceMedian(int count, String price) {
+    return 'Медиана $count похожих объявлений: $price';
+  }
 
   @override
   String dashboardStatsLoadFailed(String reason) {

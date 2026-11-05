@@ -327,6 +327,20 @@ export interface Car {
   stats30d?: ListingStatsTotals;
   /** Owner's dashboard list, when the salon has a team. */
   createdByName?: string;
+  /** Dealer's own list only, live listings only: price against similar live listings. */
+  marketPrice?: ListingMarketPrice;
+}
+
+/** Where a live listing's price sits against the median of similar live listings (±10%). */
+export type MarketPosition = 'BELOW' | 'MARKET' | 'ABOVE';
+
+export interface ListingMarketPrice {
+  /** false → fewer than 5 similar listings; nothing is shown, no guess is made. */
+  available: boolean;
+  position?: MarketPosition;
+  median?: number;
+  comparableCount?: number;
+  currency?: 'AZN' | 'USD' | 'EUR';
 }
 
 export interface CreateCarRequest {
@@ -445,6 +459,12 @@ export interface Dealer {
 }
 
 /** Public dealer profile — includes listing count; email only on detail */
+/** One make in a salon's public storefront (GET /cars/dealer/{id}/makes). */
+export interface DealerMakeCount {
+  make: string;
+  count: number;
+}
+
 export interface DealerPublic extends Dealer {
   activeListingCount: number;
   contactEmail?: string | null;

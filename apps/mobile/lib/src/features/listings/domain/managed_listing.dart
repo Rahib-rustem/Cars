@@ -26,6 +26,7 @@ final class ManagedListing {
     this.bumpedAt,
     this.stats30d,
     this.createdByName,
+    this.marketPrice,
   });
 
   final int id;
@@ -46,6 +47,9 @@ final class ManagedListing {
   /// Salon with a team: who created it.
   final String? createdByName;
 
+  /// Dealer's live listings only, and only with enough similar listings.
+  final ListingMarketPrice? marketPrice;
+
   String get title =>
       [make, model].where((value) => value.isNotEmpty).join(' ');
 
@@ -61,4 +65,22 @@ final class ManagedListing {
 
   DateTime get nextBumpEligibleAt =>
       (bumpedAt ?? createdAt ?? DateTime.now()).add(bumpCooldown);
+}
+
+/// Where a live listing's price sits against the median of similar live
+/// listings (±10%) — backend `MarketPriceService`.
+enum MarketPosition { below, market, above }
+
+final class ListingMarketPrice {
+  const ListingMarketPrice({
+    required this.position,
+    required this.median,
+    required this.comparableCount,
+    this.currency,
+  });
+
+  final MarketPosition position;
+  final num median;
+  final int comparableCount;
+  final String? currency;
 }

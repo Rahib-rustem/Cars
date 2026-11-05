@@ -136,6 +136,10 @@ class ManagedListingCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             _Stats30d(stats: stats, onStats: onStats),
           ],
+          if (listing.marketPrice case final market?) ...[
+            const SizedBox(height: AppSpacing.xs),
+            MarketPriceLine(market: market),
+          ],
           if (listing.status == ManagedListingStatus.rejected &&
               listing.rejectionReason?.isNotEmpty == true) ...[
             const SizedBox(height: AppSpacing.sm),
@@ -242,6 +246,66 @@ class _Stats30d extends StatelessWidget {
             icon: const Icon(Icons.bar_chart, size: 16),
             label: Text(l10n.dashboardStatsOpen),
           ),
+      ],
+    );
+  }
+}
+
+/// Dealer-only market position chip plus the median it was measured
+/// against, written out (no tap-only tooltip) — web's `MarketPriceBadge`.
+class MarketPriceLine extends StatelessWidget {
+  const MarketPriceLine({super.key, required this.market});
+
+  final ListingMarketPrice market;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final style = Theme.of(context).textTheme.bodySmall;
+    final (label, background, foreground) = switch (market.position) {
+      MarketPosition.below => (
+        l10n.marketPriceBelow,
+        const Color(0xFFECFDF5),
+        const Color(0xFF047857),
+      ),
+      MarketPosition.market => (
+        l10n.marketPriceMarket,
+        const Color(0xFFF0F9FF),
+        const Color(0xFF0369A1),
+      ),
+      MarketPosition.above => (
+        l10n.marketPriceAbove,
+        const Color(0xFFFFFBEB),
+        const Color(0xFF92400E),
+      ),
+    };
+    final median =
+        '${NumberFormat.decimalPattern(l10n.localeName).format(market.median)} '
+                '${market.currency ?? ''}'
+            .trim();
+    return Wrap(
+      key: const Key('managedListingMarketPrice'),
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: background,
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            child: Text(
+              label,
+              style: style?.copyWith(
+                color: foreground,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+        Text(l10n.marketPriceMedian(market.comparableCount, median), style: style),
       ],
     );
   }

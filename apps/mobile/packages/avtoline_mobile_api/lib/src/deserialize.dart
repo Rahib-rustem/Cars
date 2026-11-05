@@ -15,6 +15,7 @@ import 'package:avtoline_mobile_api/src/model/customs_duty_estimate.dart';
 import 'package:avtoline_mobile_api/src/model/customs_duty_request.dart';
 import 'package:avtoline_mobile_api/src/model/dashboard_inquiry_response.dart';
 import 'package:avtoline_mobile_api/src/model/day_stats.dart';
+import 'package:avtoline_mobile_api/src/model/dealer_make_count.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_salon_response.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_team.dart';
@@ -27,6 +28,7 @@ import 'package:avtoline_mobile_api/src/model/image_dimension.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
 import 'package:avtoline_mobile_api/src/model/listing_daily_stats_response.dart';
+import 'package:avtoline_mobile_api/src/model/market_price.dart';
 import 'package:avtoline_mobile_api/src/model/media_draft_response.dart';
 import 'package:avtoline_mobile_api/src/model/media_item.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_account_delete_request.dart';
@@ -161,6 +163,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'DayStats':
       return DayStats.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'DealerMakeCount':
+      return DealerMakeCount.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'DealerSalonResponse':
       return DealerSalonResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -195,6 +200,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'ListingDailyStatsResponse':
       return ListingDailyStatsResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'MarketPrice':
+      return MarketPrice.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'MediaDraftResponse':
       return MediaDraftResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;

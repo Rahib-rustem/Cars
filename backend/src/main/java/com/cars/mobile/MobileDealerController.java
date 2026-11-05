@@ -93,6 +93,7 @@ public class MobileDealerController {
     @GetMapping("/{dealerId}/listings")
     public ResponseEntity<MobileCatalogPageResponse> getDealerListings(
             @PathVariable Long dealerId,
+            @RequestParam(required = false) String make,
             @PageableDefault(size = 12, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
     ) {
         Pageable effectivePageable = PageRequest.of(
@@ -101,7 +102,13 @@ public class MobileDealerController {
                 CatalogSort.withBumpPriority(pageable.getSort())
         );
         return ResponseEntity.ok(
-                MobileCatalogPageResponse.from(carService.getDealerCars(dealerId, null, effectivePageable))
+                MobileCatalogPageResponse.from(carService.getDealerCars(dealerId, null, make, effectivePageable))
         );
+    }
+
+    /** The salon's live makes with counts — web's brand chips ({@code GET /api/cars/dealer/{id}/makes}). */
+    @GetMapping("/{dealerId}/makes")
+    public ResponseEntity<java.util.List<CarService.DealerMakeCount>> getDealerMakes(@PathVariable Long dealerId) {
+        return ResponseEntity.ok(carService.getDealerMakes(dealerId));
     }
 }

@@ -249,6 +249,26 @@ final class ListingRepositoryImpl implements ListingRepository {
       bumpedAt: source.bumpedAt,
       stats30d: mapStatsTotals(source.stats30d),
       createdByName: source.createdByName,
+      marketPrice: mapMarketPrice(source.marketPrice),
+    );
+  }
+
+  /// `available=false` (too few similar listings) maps to nothing at all.
+  static ListingMarketPrice? mapMarketPrice(MarketPrice? source) {
+    if (source == null || source.available != true) return null;
+    final median = source.median;
+    final position = switch (source.position) {
+      MarketPricePositionEnum.BELOW => MarketPosition.below,
+      MarketPricePositionEnum.MARKET => MarketPosition.market,
+      MarketPricePositionEnum.ABOVE => MarketPosition.above,
+      _ => null,
+    };
+    if (median == null || position == null) return null;
+    return ListingMarketPrice(
+      position: position,
+      median: median,
+      comparableCount: source.comparableCount ?? 0,
+      currency: source.currency?.value,
     );
   }
 
