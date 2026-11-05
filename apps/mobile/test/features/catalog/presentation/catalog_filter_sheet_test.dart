@@ -496,4 +496,7 @@ final class _FakeCatalogRepository
         VehicleOption(id: 'Bakı', name: 'Bakı'),
         VehicleOption(id: 'Gəncə', name: 'Gəncə'),
       ]);
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }

@@ -4,7 +4,9 @@ enum ListingMileageUnit { km, mi }
 
 enum ListingCondition { newVehicle, used, certifiedPreOwned }
 
-const Object _unset = Object();
+/// By-order: where the car is made in / shipped from — the dealer's only
+/// customs input. Other countries (import duty applies) is the default.
+enum ListingCustomsOrigin { other, freeTrade }
 
 final class ListingCommercialDetails {
   const ListingCommercialDetails({
@@ -14,7 +16,7 @@ final class ListingCommercialDetails {
     this.mileageUnit = ListingMileageUnit.km,
     this.condition,
     this.availableByOrder = false,
-    this.customsIncluded,
+    this.customsOrigin = ListingCustomsOrigin.other,
     this.barterPossible = false,
     this.creditAvailable = false,
   });
@@ -24,15 +26,19 @@ final class ListingCommercialDetails {
   final String mileage;
   final ListingMileageUnit mileageUnit;
   final ListingCondition? condition;
+
+  /// By-order: the price is the delivered-to-Baku price and the system
+  /// computes customs (2026-11-04) — nothing else to ask the dealer.
   final bool availableByOrder;
-  final bool? customsIncluded;
+
+  /// By-order: feeds the system's customs estimate.
+  final ListingCustomsOrigin customsOrigin;
   final bool barterPossible;
   final bool creditAvailable;
 
   bool get isValid {
     final parsedPrice = double.tryParse(price.replaceAll(',', '.'));
     final parsedMileage = int.tryParse(mileage);
-    if (availableByOrder && customsIncluded == null) return false;
     return parsedPrice != null &&
         parsedPrice > 0 &&
         parsedMileage != null &&
@@ -47,7 +53,7 @@ final class ListingCommercialDetails {
     ListingMileageUnit? mileageUnit,
     ListingCondition? condition,
     bool? availableByOrder,
-    Object? customsIncluded = _unset,
+    ListingCustomsOrigin? customsOrigin,
     bool? barterPossible,
     bool? creditAvailable,
   }) => ListingCommercialDetails(
@@ -57,9 +63,7 @@ final class ListingCommercialDetails {
     mileageUnit: mileageUnit ?? this.mileageUnit,
     condition: condition ?? this.condition,
     availableByOrder: availableByOrder ?? this.availableByOrder,
-    customsIncluded: identical(customsIncluded, _unset)
-        ? this.customsIncluded
-        : customsIncluded as bool?,
+    customsOrigin: customsOrigin ?? this.customsOrigin,
     barterPossible: barterPossible ?? this.barterPossible,
     creditAvailable: creditAvailable ?? this.creditAvailable,
   );
@@ -71,7 +75,7 @@ final class ListingCommercialDetails {
     'mileageUnit': mileageUnit.name,
     'condition': condition?.name,
     'availableByOrder': availableByOrder,
-    'customsIncluded': customsIncluded,
+    'customsOrigin': customsOrigin.name,
     'barterPossible': barterPossible,
     'creditAvailable': creditAvailable,
   };
@@ -91,7 +95,10 @@ final class ListingCommercialDetails {
           _ => null,
         },
         availableByOrder: json['availableByOrder'] as bool? ?? false,
-        customsIncluded: json['customsIncluded'] as bool?,
+        customsOrigin:
+            json['customsOrigin'] == ListingCustomsOrigin.freeTrade.name
+            ? ListingCustomsOrigin.freeTrade
+            : ListingCustomsOrigin.other,
         barterPossible: json['barterPossible'] as bool? ?? false,
         creditAvailable: json['creditAvailable'] as bool? ?? false,
       );

@@ -70,6 +70,16 @@ final class CatalogRepositoryImpl implements CatalogRepository {
   }
 
   @override
+  Future<Result<void>> recordView(int id) async {
+    try {
+      await _remote.recordView(id);
+      return const Success(null);
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  @override
   Future<Result<void>> reportListing(
     int id,
     ListingReportReason reason,
@@ -269,7 +279,7 @@ final class CatalogRepositoryImpl implements CatalogRepository {
       forParts: source.forParts ?? false,
       vinVerified: source.vinVerified ?? false,
       availableByOrder: source.availableByOrder ?? false,
-      customsIncluded: source.customsIncluded,
+      customsDutyEstimate: source.customsDutyEstimate,
       creditAvailable: source.creditAvailable ?? false,
       barterPossible: source.barterPossible ?? false,
       sellerType: source.sellerType,

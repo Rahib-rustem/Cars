@@ -48,6 +48,7 @@ public class CarService {
     private final FrontendRevalidateService frontendRevalidateService;
     private final ListingAbuseGuard listingAbuseGuard;
     private final VehicleCatalogService vehicleCatalogService;
+    private final com.cars.customs.CustomsDutyRecalculator customsDutyRecalculator;
 
     /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
     @Value("${app.product.order-listings-enabled:false}")
@@ -332,7 +333,6 @@ public class CarService {
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
                 .availableByOrder(byOrder)
-                .customsIncluded(byOrder ? request.getCustomsIncluded() : null)
                 .creditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()))
                 .creditRate(request.getCreditRate())
                 .barterPossible(Boolean.TRUE.equals(request.getBarterPossible()))
@@ -343,6 +343,7 @@ public class CarService {
                 .owner(owner)
                 .status(status)
                 .build();
+        applyOrderExtraCosts(car, request, byOrder);
 
         // Save first to get the ID, then generate the slug with it
         // Flush the mobile idempotency constraint before media/storage side effects.
@@ -353,6 +354,9 @@ public class CarService {
         car = carRepository.save(car);
         attachMedia(car, request.getImageUrls(), request.getVideoUrl(), request.getImageDimensions());
         car = carRepository.findById(car.getId()).orElse(car);
+        if (byOrder) {
+            scheduleCustomsDutyRecalculation(car.getId());
+        }
         // Only for a private seller — a dealer's own User.firstName/lastName must never be
         // overwritten with fragments of its company name.
         if (dealer == null) {
@@ -456,7 +460,13 @@ public class CarService {
         car.setHasShowroom(salonShowroomFlag(dealer, byOrder));
         // Ignore client vinVerified — sellers cannot self-assert; keep existing admin/system flag.
         car.setAvailableByOrder(byOrder);
-        car.setCustomsIncluded(byOrder ? request.getCustomsIncluded() : null);
+        applyOrderExtraCosts(car, request, byOrder);
+        // Price/engine/fuel/year may have changed — drop the old snapshot so a stale figure is
+        // never shown; by-order listings get a fresh one after commit.
+        car.setCustomsDutyEstimate(null);
+        car.setCustomsDutyBreakdown(null);
+        car.setCustomsDutyUsdCourse(null);
+        car.setCustomsDutyCalculatedAt(null);
         car.setCreditAvailable(Boolean.TRUE.equals(request.getCreditAvailable()));
         // Public clients omit creditRate; only overwrite when a value is sent (admin).
         if (request.getCreditRate() != null) {
@@ -475,6 +485,9 @@ public class CarService {
         car = carRepository.save(car);
         replaceMedia(car, request.getImageUrls(), request.getVideoUrl(), request.getImageDimensions());
         car = carRepository.findById(car.getId()).orElse(car);
+        if (byOrder) {
+            scheduleCustomsDutyRecalculation(car.getId());
+        }
         notificationService.listingSubmittedForSeller(car);
         scheduleAsyncModeration(car.getId());
         // Was possibly ACTIVE — clear public caches while pending review
@@ -524,9 +537,32 @@ public class CarService {
         if (request.getImageUrls() == null || request.getImageUrls().size() < 7) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_MIN_PHOTOS);
         }
-        if (request.getCustomsIncluded() == null) {
-            throw ApiErrors.badRequest(ErrorCode.LISTING_CUSTOMS_REQUIRED);
+        // The costs block is optional ("add customs and shipping to the price?"), so nothing
+        // customs-related is required here.
+    }
+
+    /**
+     * By-order, as on the source (2026-11-04, simplified): the price is always the delivered-to-Baku
+     * price ("Bakı təhvili") — shipping in it, customs not. There is no dealer choice: the system
+     * computes customs for customsOrigin (default OTHER) and buyers see ≈ price + customs as the
+     * headline. In-stock: nothing.
+     */
+    static void applyOrderExtraCosts(Car car, CreateCarRequest request, boolean byOrder) {
+        if (!byOrder) {
+            car.setCustomsIncluded(null);
+            car.setCustomsOrigin(null);
+            car.setTransportIncluded(null);
+            car.setBakuDeliveryPrice(null);
+            car.setBakuDeliveryPriceCurrency(null);
+            return;
         }
+        // 2026-11-04: no dealer choice any more — the price is the delivered-to-Baku price, the
+        // system computes customs (CustomsDutyRecalculator) and buyers see ≈ price + customs.
+        car.setCustomsIncluded(false);
+        car.setTransportIncluded(true);
+        car.setCustomsOrigin(com.cars.customs.CustomsOrigin.orDefault(request.getCustomsOrigin()));
+        car.setBakuDeliveryPrice(null);
+        car.setBakuDeliveryPriceCurrency(null);
     }
 
     /** dealers.phone (business contact) when set, else the dealer's own login phone. */
@@ -543,6 +579,20 @@ public class CarService {
     }
 
     /** Ensure the listing row + media are committed before background AI runs. */
+    /** Runs after commit so the background thread sees the saved row (same shape as moderation). */
+    private void scheduleCustomsDutyRecalculation(Long carId) {
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    customsDutyRecalculator.recalculateAsync(carId);
+                }
+            });
+        } else {
+            customsDutyRecalculator.recalculateAsync(carId);
+        }
+    }
+
     private void scheduleAsyncModeration(Long carId) {
         if (TransactionSynchronizationManager.isSynchronizationActive()) {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
@@ -559,8 +609,13 @@ public class CarService {
     /** Deletes every stored (S3/local) media object for a listing — best-effort, called by
      * every path that permanently removes a car row, so none of them orphan storage. */
     private void purgeStoredMedia(Long carId) {
+        Long ownerId = carRepository.findById(carId)
+                .map(Car::getSellerUser).map(com.cars.user.User::getId).orElse(null);
         for (CarMedia media : carMediaRepository.findByCarIdOrderByDisplayOrderAsc(carId)) {
-            if (media.getS3Key() != null && !media.getS3Key().isBlank()) {
+            // only this listing's own files — a URL of someone else's must never take their file
+            // with it (MEDIA-SEC-004)
+            if (media.getS3Key() != null && !media.getS3Key().isBlank()
+                    && mediaService.belongsToListing(media.getS3Key(), ownerId, carId)) {
                 mediaService.deleteStoredObject(media.getS3Key());
             }
         }
@@ -747,11 +802,13 @@ public class CarService {
             imageUrls = imageUrls.stream().distinct().toList();
             for (int i = 0; i < imageUrls.size(); i++) {
                 String url = imageUrls.get(i);
-                // Cheap path/ownership check only — /media/confirm already fully validated this
-                // exact object moments ago; re-downloading + re-analyzing it here was the real
-                // cause of a reported publish timeout (nothing about it can have changed since).
-                mediaService.assertOwnedStorageUrl(url);
                 CarMedia previous = previousMediaByUrl.get(url);
+                // already this listing's photo (an edit re-sending it), or a confirmed upload of
+                // the listing's owner — never someone else's or an unvalidated one (MEDIA-SEC-004/005).
+                // Not re-downloaded: re-analysing here caused a publish timeout before.
+                if (previous == null) {
+                    mediaService.claimForListing(url, ownerIdOf(car), actingUserId(), car.getId());
+                }
                 Integer width;
                 Integer height;
                 if (previous != null) {
@@ -783,7 +840,9 @@ public class CarService {
             }
         }
         if (videoUrl != null && !videoUrl.isBlank()) {
-            mediaService.assertOwnedStorageUrl(videoUrl);
+            if (!previousMediaByUrl.containsKey(videoUrl)) {
+                mediaService.claimForListing(videoUrl, ownerIdOf(car), actingUserId(), car.getId());
+            }
             CarMedia video = CarMedia.builder()
                     .url(videoUrl)
                     .s3Key(mediaService.extractS3Key(videoUrl))
@@ -796,6 +855,19 @@ public class CarService {
         }
     }
 
+    /** The account that publishes the listing (a dealer's user, or the private seller); null for
+     * an admin-created listing with neither. */
+    private static Long ownerIdOf(Car car) {
+        com.cars.user.User seller = car.getSellerUser();
+        return seller != null ? seller.getId() : null;
+    }
+
+    /** The signed-in user saving the listing (owner, or an admin acting for someone); null off-request. */
+    private static Long actingUserId() {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        return auth != null && auth.getPrincipal() instanceof User user ? user.getId() : null;
+    }
+
     private void replaceMedia(
             Car car,
             java.util.List<String> imageUrls,
@@ -805,8 +877,8 @@ public class CarService {
         if (imageUrls == null && (videoUrl == null || videoUrl.isBlank())) {
             return;
         }
+        // images AND the video: re-sending this listing's own video on an edit is not a new claim
         java.util.Map<String, CarMedia> previousMediaByUrl = car.getMedia().stream()
-                .filter(m -> m.getMediaType() == MediaType.IMAGE)
                 .collect(java.util.stream.Collectors.toMap(
                         CarMedia::getUrl, java.util.function.Function.identity(), (a, b) -> a));
         carMediaRepository.deleteByCarId(car.getId());

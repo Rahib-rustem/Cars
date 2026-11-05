@@ -25,6 +25,7 @@ public class AuthController {
     private final AuthService authService;
     private final OtpService otpService;
     private final AuthCookieService authCookieService;
+    private final RefreshTokenService refreshTokenService;
     private final WsTicketStore wsTicketStore;
 
     @GetMapping("/csrf")
@@ -82,16 +83,35 @@ public class AuthController {
         return ResponseEntity.ok(Map.of("message", "Logged out"));
     }
 
-    @GetMapping("/me")
-    public ResponseEntity<AuthResponse> me(
+    /** Every session of this user on every device — web and app — ends, this browser included. */
+    @PostMapping("/logout-all")
+    public ResponseEntity<Map<String, String>> logoutAll(
             @AuthenticationPrincipal User user,
             HttpServletResponse response
     ) {
         if (user == null) {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
         }
+        authService.logoutAll(user.getId());
+        authCookieService.clearSessionCookies(response);
+        return ResponseEntity.ok(Map.of("message", "All sessions logged out"));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<AuthResponse> me(
+            @AuthenticationPrincipal User user,
+            HttpServletRequest request,
+            HttpServletResponse response
+    ) {
+        if (user == null) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
         AuthSession session = authService.me(user);
-        authCookieService.setAccessToken(response, session.accessToken());
+        // A fresh access JWT only for a live session: without this check an access cookie alone
+        // (stolen, or left over after logout) renewed itself on every /me and never expired.
+        if (refreshTokenService.isActiveForUser(authCookieService.readRefreshToken(request), user.getId())) {
+            authCookieService.setAccessToken(response, session.accessToken());
+        }
         return ResponseEntity.ok(session.body());
     }
 

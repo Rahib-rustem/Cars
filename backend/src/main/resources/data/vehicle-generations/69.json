@@ -1351,7 +1351,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1997,
                   "powerHp": 136,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d98fae59609796ff2c34.jpg",
                   "thumbnailUrl": "catalog/thumbs/f3fbe974a596877d678f.jpg"
@@ -1940,7 +1940,7 @@
                   "engineCapacityLiters": 1.2,
                   "engineVolumeCc": 1242,
                   "powerHp": 60,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/b5c286b8caf948587b35.jpg",
                   "thumbnailUrl": "catalog/thumbs/0465ff91306de7e0b2d6.jpg"
@@ -2072,7 +2072,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1997,
                   "powerHp": 136,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/88018433d93824e5b28e.jpg",
                   "thumbnailUrl": "catalog/thumbs/76121dbd990fa5e1f029.jpg"

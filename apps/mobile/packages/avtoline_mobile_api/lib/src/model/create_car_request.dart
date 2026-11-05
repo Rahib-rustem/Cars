@@ -21,6 +21,10 @@ class CreateCarRequest {
   CreateCarRequest({
     this.availableByOrder,
 
+    this.bakuDeliveryPrice,
+
+    this.bakuDeliveryPriceCurrency,
+
     this.barterPossible,
 
     this.batteryCapacity,
@@ -44,6 +48,8 @@ class CreateCarRequest {
     this.creditRate,
 
     this.customsIncluded,
+
+    this.customsOrigin,
 
     this.description,
 
@@ -97,6 +103,8 @@ class CreateCarRequest {
 
     required this.transmission,
 
+    this.transportIncluded,
+
     this.videoUrl,
 
     this.vin,
@@ -108,6 +116,18 @@ class CreateCarRequest {
 
   @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
   final bool? availableByOrder;
+
+  // minimum: 0.01
+  @JsonKey(name: r'bakuDeliveryPrice', required: false, includeIfNull: false)
+  final num? bakuDeliveryPrice;
+
+  @JsonKey(
+    name: r'bakuDeliveryPriceCurrency',
+    required: false,
+    includeIfNull: false,
+  )
+  final CreateCarRequestBakuDeliveryPriceCurrencyEnum?
+  bakuDeliveryPriceCurrency;
 
   @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
   final bool? barterPossible;
@@ -147,6 +167,9 @@ class CreateCarRequest {
 
   @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
   final bool? customsIncluded;
+
+  @JsonKey(name: r'customsOrigin', required: false, includeIfNull: false)
+  final CreateCarRequestCustomsOriginEnum? customsOrigin;
 
   @JsonKey(name: r'description', required: false, includeIfNull: false)
   final String? description;
@@ -228,6 +251,9 @@ class CreateCarRequest {
   @JsonKey(name: r'transmission', required: true, includeIfNull: false)
   final CreateCarRequestTransmissionEnum transmission;
 
+  @JsonKey(name: r'transportIncluded', required: false, includeIfNull: false)
+  final bool? transportIncluded;
+
   @JsonKey(name: r'videoUrl', required: false, includeIfNull: false)
   final String? videoUrl;
 
@@ -247,6 +273,8 @@ class CreateCarRequest {
       identical(this, other) ||
       other is CreateCarRequest &&
           other.availableByOrder == availableByOrder &&
+          other.bakuDeliveryPrice == bakuDeliveryPrice &&
+          other.bakuDeliveryPriceCurrency == bakuDeliveryPriceCurrency &&
           other.barterPossible == barterPossible &&
           other.batteryCapacity == batteryCapacity &&
           other.bodyType == bodyType &&
@@ -259,6 +287,7 @@ class CreateCarRequest {
           other.creditAvailable == creditAvailable &&
           other.creditRate == creditRate &&
           other.customsIncluded == customsIncluded &&
+          other.customsOrigin == customsOrigin &&
           other.description == description &&
           other.doors == doors &&
           other.drivetrain == drivetrain &&
@@ -285,6 +314,7 @@ class CreateCarRequest {
           other.priceCurrency == priceCurrency &&
           other.seats == seats &&
           other.transmission == transmission &&
+          other.transportIncluded == transportIncluded &&
           other.videoUrl == videoUrl &&
           other.vin == vin &&
           other.vinVerified == vinVerified &&
@@ -293,6 +323,8 @@ class CreateCarRequest {
   @override
   int get hashCode =>
       availableByOrder.hashCode +
+      bakuDeliveryPrice.hashCode +
+      bakuDeliveryPriceCurrency.hashCode +
       barterPossible.hashCode +
       batteryCapacity.hashCode +
       bodyType.hashCode +
@@ -305,6 +337,7 @@ class CreateCarRequest {
       creditAvailable.hashCode +
       creditRate.hashCode +
       customsIncluded.hashCode +
+      customsOrigin.hashCode +
       description.hashCode +
       doors.hashCode +
       drivetrain.hashCode +
@@ -331,6 +364,7 @@ class CreateCarRequest {
       priceCurrency.hashCode +
       seats.hashCode +
       transmission.hashCode +
+      transportIncluded.hashCode +
       videoUrl.hashCode +
       vin.hashCode +
       vinVerified.hashCode +
@@ -347,6 +381,22 @@ class CreateCarRequest {
   }
 }
 
+enum CreateCarRequestBakuDeliveryPriceCurrencyEnum {
+  @JsonValue(r'AZN')
+  AZN(r'AZN'),
+  @JsonValue(r'USD')
+  USD(r'USD'),
+  @JsonValue(r'EUR')
+  EUR(r'EUR');
+
+  const CreateCarRequestBakuDeliveryPriceCurrencyEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
 enum CreateCarRequestConditionEnum {
   @JsonValue(r'NEW')
   NEW(r'NEW'),
@@ -356,6 +406,20 @@ enum CreateCarRequestConditionEnum {
   CERTIFIED_PRE_OWNED(r'CERTIFIED_PRE_OWNED');
 
   const CreateCarRequestConditionEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
+}
+
+enum CreateCarRequestCustomsOriginEnum {
+  @JsonValue(r'OTHER')
+  OTHER(r'OTHER'),
+  @JsonValue(r'FREE_TRADE')
+  FREE_TRADE(r'FREE_TRADE');
+
+  const CreateCarRequestCustomsOriginEnum(this.value);
 
   final String value;
 

@@ -96,6 +96,12 @@ public enum ErrorCode {
     /** Too many listing creates in the hourly/daily window */
     LISTING_CREATE_RATE_LIMIT("listing.create_rate_limit"),
     CONTACT_REVEAL_RATE_LIMIT("car.contact_reveal_rate_limit"),
+    /** Too many public customs-calculator requests from one IP */
+    CUSTOMS_CALCULATOR_RATE_LIMIT("customs.calculator_rate_limit"),
+    /** Customs estimates are switched off (app.customs.enabled=false) */
+    CUSTOMS_CALCULATOR_DISABLED("customs.calculator_disabled"),
+    /** Government calculator unreachable, rate-limited, or rejected the inputs */
+    CUSTOMS_CALCULATOR_UNAVAILABLE("customs.calculator_unavailable"),
     /** Too many listings still pending moderation */
     LISTING_PENDING_LIMIT("listing.pending_limit"),
     /** Same seller already has a near-duplicate listing (make/model/year/mileage or VIN) */
@@ -114,11 +120,21 @@ public enum ErrorCode {
     MEDIA_VIDEO_TOO_LARGE("media.video_too_large"),
     MEDIA_IMAGE_TOO_LARGE("media.image_too_large"),
     MEDIA_COVER_DIMENSIONS("media.cover_dimensions"),
+    MEDIA_COVER_RATIO("media.cover_ratio"),
     MEDIA_IMAGE_DIMENSIONS("media.image_dimensions"),
     MEDIA_IMAGE_BLURRY("media.image_blurry"),
     MEDIA_IMAGE_FRAMED("media.image_framed"),
     MEDIA_IMAGE_SCREENSHOT("media.image_screenshot"),
     MEDIA_VIDEO_DURATION("media.video_duration"),
+    /** Source video is longer than MAX_VIDEO_SECONDS but within the trim-eligible ceiling, and
+     * no trimStart/trimEnd was sent — client must show the trim UI and resubmit with a range. */
+    MEDIA_VIDEO_TRIM_REQUIRED("media.video_trim_required"),
+    /** trimStart/trimEnd were sent but don't satisfy the duration/range rules. */
+    MEDIA_VIDEO_TRIM_INVALID("media.video_trim_invalid"),
+    /** A valid trim range was accepted but ffmpeg itself failed (or compression is disabled) —
+     * unlike a plain re-encode, trimming changes visible content, so there is no safe
+     * "keep the untrimmed original" fallback here; the upload must be retried. */
+    MEDIA_VIDEO_TRIM_FAILED("media.video_trim_failed"),
     MEDIA_DOCUMENT_TOO_LARGE("media.document_too_large"),
     MEDIA_NOT_AUTHORIZED("media.not_authorized"),
     MEDIA_PATH_FORBIDDEN("media.path_forbidden"),
@@ -126,6 +142,13 @@ public enum ErrorCode {
     MEDIA_URL_INVALID("media.url_invalid"),
     MEDIA_URL_FETCH_FAILED("media.url_fetch_failed"),
     MEDIA_URL_FORBIDDEN_HOST("media.url_forbidden_host"),
+    /** Too many /media/presign calls in the hourly window — caps storage-abuse burst rate. */
+    MEDIA_PRESIGN_RATE_LIMIT("media.presign_rate_limit"),
+    /** An anonymous (not-yet-signed-in) presign/confirm call arrived with no draftId, or one
+     * that doesn't look like a UUID — /media/draft must be called first. */
+    MEDIA_DRAFT_REQUIRED("media.draft_required"),
+    /** Too many /media/draft calls from this IP in the window — caps anonymous-draft minting. */
+    MEDIA_DRAFT_RATE_LIMIT("media.draft_rate_limit"),
 
     // Admin / roles
     ADMIN_MANAGE_VIA_ADMIN_USERS("admin.manage_via_admin_users"),

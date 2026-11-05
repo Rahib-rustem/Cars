@@ -21,6 +21,9 @@
 | **Bump** | `bumpedAt` (nullable) — uyğunluq `max(createdAt, bumpedAt) + 24saat` ilə hesablanır |
 | Nişanlar | `isOfficial`, `hasShowroom`, `vinVerified`, `availableByOrder`, `creditAvailable`, `creditRate`, `barterPossible` — **`hasShowroom` (Salon) və `availableByOrder` (Sifarişlə) qarşılıqlı-istisnadır, bax aşağı** |
 | Tarixçə | `hasHit`, `painted`, `forParts` |
+| **Gömrük təxmini** (2026-10-18) | `customsDutyEstimate`, `customsDutyBreakdown` (jsonb), `customsDutyUsdCourse`, `customsDutyCalculatedAt` — **yalnız sifarişlə elanlarda, yalnız serverdə hesablanır** (client-dən qəbul olunmur), redaktədə silinib yenidən hesablanır. Bax [`CUSTOMS.md`](./CUSTOMS.md) |
+| **Sifarişlə: qiymətə nə daxildir** (2026-10-18, V98–V103) | **Əvvəl:** `customsIncluded` — "nəqliyyat və gömrük daxildir?" tək bəli/xeyr, sifarişlədə məcburi. **Sonra:** iki müstəqil, istəyə bağlı bayraq — `customsIncluded` (gömrük qiymətə daxildir), `transportIncluded` (nəqliyyat/karqo daxildir) + `customsOrigin` (OTHER/FREE_TRADE, gömrük təxmininin mənşəyi). Gömrük təxmini hər sifarişlə elan üçün hesablanır. Sifarişlə yalnız gömrük sahələri (il/yanacaq/mühərrik/qiymət) dolu olanda seçilə bilir. Bax [`CUSTOMS.md`](./CUSTOMS.md) |
+| **Sifarişlə: mənbə ilə eyni** (2026-11-03, V113) | **Əvvəl:** iki checkbox (gömrük, nəqliyyat). **Sonra:** qiymət həmişə Bakıya çatdırılmış qiymətdir (`transportIncluded` həmişə true); bir seçim — gömrük daxildir (defolt) / yox; daxildirsə istəyə bağlı `bakuDeliveryPrice` (+valyuta), qiymətdən çox ola bilməz; sifarişlədə şəhər soruşulmur, "Xaricdən gətirilir" göstərilir. Bax [`CUSTOMS.md`](./CUSTOMS.md) §1a |
 | **Qiymət intellekti** | `priceBadge`, `estimatedFairPrice`, `priceBadgeUpdatedAt` — **"gecə hesablanır" şərhi var, AMMA heç bir scheduled job onları çağırmır (bax §9) — hazırda ölü sütunlardır** |
 | SEO/moderasiya | `slug` (unikal), `rejectionReason` |
 | **Moderasiya audit** | `moderationDecision`, `moderationProvider`, `moderationConfidence`, `moderationCheckedAt`, `moderationRawJson` (jsonb) |
@@ -172,11 +175,28 @@ sahibin telefonu. `PhoneMask` maskalama məntiqi frontend-in `obfuscatePhone()`-
 
 ## 8. Qiymət qiymətləndirməsi
 
-`POST /api/cars/price-assessment` — açıq, tövsiyə xarakterlidir, elanı bloklamır. Median × 0.35–3.0
-aralığından kənara çıxanda `outlier=true` qaytarır (§4-dəki eyni `PriceOutlierService`).
+`POST /api/cars/price-assessment` (web) və `POST /api/mobile/v1/listings/price-assessment` (mobil) —
+**giriş tələb edir** (web: `SecurityConfig`-də ayrıca icazə yoxdur → `anyRequest().authenticated()`;
+anonim satıcıda sorğu alınmır, xəbərdarlıq görünmür), tövsiyə xarakterlidir, elanı bloklamır. Median ×
+0.35–3.0 aralığından kənara çıxanda `outlier=true` qaytarır (§4-dəki eyni `PriceOutlierService`; iki
+endpoint eyni servisi çağırır).
 
-**Frontend-də UI göstərilmir:** `PUBLIC_AI_FEATURES_ENABLED=false` olduğu üçün
-`Step2Specs.tsx`-dəki AI-təklif paneli gizlədilib (endpoint özü işləkdir, sadəcə UI söndürülüb).
+**Formada xəbərdarlıq** ("Qiymət bənzər elanların {min}–{max} aralığından kənardadır…"):
+- **Əvvəl (2026-10-24-ə qədər):** yalnız web-in **redaktə** formasında (`Step2Specs.tsx`); web-in elan
+  **yaratma** formasında və mobil tətbiqdə yox idi. (Bu bölmə əvvəl "UI göstərilmir" deyirdi — səhv idi:
+  `PUBLIC_AI_FEATURES_ENABLED=false` yalnız AI-təklif panelini gizlədir, qiymət xəbərdarlığını yox.)
+- **İndi:** web yaratma + redaktə forması eyni `usePriceAssessment` hook-u və `PriceOutlierWarning`
+  komponentini işlədir; mobil `ListingFormController` eyni girişlərlə (marka, model, il, qiymət, valyuta,
+  yürüşdən vəziyyət, şəhər, vurulub/rənglənib/ehtiyat hissə üçün), eyni 450 ms gecikmə ilə soruşur və
+  `ListingCommercialSection`-da eyni mətni (az/en/ru) eyni formatda ("60 000 AZN") göstərir. Köhnəlmiş
+  cavab yeni girişin üstünə yazılmır; xəta xəbərdarlıq göstərmir.
+- **Düzəliş (2026-10-25, MEDIA-X-001):** web yaratma formasına qoşulduqdan sonra hook **qonaq** üçün də
+  sorğu göndərirdi → 401 → refresh 401 → `/login`-ə yönləndirmə, doldurulmuş forma itirdi (qonaq axını
+  dev-də işləmirdi). **İndi:** sorğu yalnız `isSessionReady` olanda gedir; qonaq xəbərdarlıq görmür
+  (endpoint giriş tələb edir; mobil yaratma onsuz da giriş tələb edir). Real brauzerdə yoxlanıb:
+  `create-listing-edge-cases.spec.ts` qonaq testi yenidən keçir.
+- **Testlər:** `usePriceAssessment.test.tsx` (web), `MobileListingControllerTest`,
+  `listing_price_assessment_test.dart` (mobil — mutasiya ilə yoxlanıb).
 
 **§1-dəki `priceBadge`/`estimatedFairPrice` ilə QARIŞDIRILMASIN** — bu tamam fərqli, canlı işləyən
 bir advisory endpoint-dir; `priceBadge` isə (gecə hesablanmalı olan, amma heç bir scheduled job-u
@@ -262,7 +282,7 @@ daxilində dolayı əhatə var.
 | GET | `/api/cars/{id}` | açıq (+ opsional principal) | ID ilə detal |
 | GET | `/api/cars/{id}/contact-phone` | açıq, IP rate-limit | Telefonu aç |
 | POST | `/api/cars/{id}/view` | açıq | Görüntü sayğacı (beacon) |
-| POST | `/api/cars/price-assessment` | açıq | Qiymət kənarlaşması yoxlaması |
+| POST | `/api/cars/price-assessment` | giriş tələb edir | Qiymət kənarlaşması yoxlaması (mobil: `/api/mobile/v1/listings/price-assessment`) |
 | POST | `/api/cars` | `DEALER`/`BUYER`/`ADMIN` | Elan yarat |
 | PUT | `/api/cars/{id}` | eyni, sahib | Redaktə (→ `PENDING_REVIEW`) |
 | DELETE | `/api/cars/{id}` | eyni, sahib/admin | Hard delete |

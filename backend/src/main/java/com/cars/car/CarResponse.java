@@ -61,7 +61,20 @@ public class CarResponse {
     private Boolean hasShowroom;
     private Boolean vinVerified;
     private Boolean availableByOrder;
+    /** By-order: customs duty is included in the price. */
     private Boolean customsIncluded;
+    /** By-order: OTHER / FREE_TRADE — what the customs estimate was computed for. */
+    private com.cars.customs.CustomsOrigin customsOrigin;
+    /** By-order: shipping is in the price (always true for by-order). */
+    private Boolean transportIncluded;
+    /** By-order, customs included: price delivered to Baku before customs; null = not given. */
+    private BigDecimal bakuDeliveryPrice;
+    private PriceCurrency bakuDeliveryPriceCurrency;
+    /** Server-computed AZN customs-duty estimate (by-order listings only); null if not computed. */
+    private BigDecimal customsDutyEstimate;
+    /** AZN breakdown from the government calculator, in its own order. */
+    private List<com.cars.customs.DutyLineItem> customsDutyBreakdown;
+    private LocalDateTime customsDutyCalculatedAt;
     private Boolean creditAvailable;
     private java.math.BigDecimal creditRate;
     private Boolean barterPossible;
@@ -179,6 +192,13 @@ public class CarResponse {
                 .vinVerified(car.getVinVerified())
                 .availableByOrder(car.getAvailableByOrder())
                 .customsIncluded(car.getCustomsIncluded())
+                .customsOrigin(car.getCustomsOrigin())
+                .transportIncluded(car.getTransportIncluded())
+                .bakuDeliveryPrice(car.getBakuDeliveryPrice())
+                .bakuDeliveryPriceCurrency(car.getBakuDeliveryPriceCurrency())
+                .customsDutyEstimate(car.getCustomsDutyEstimate())
+                .customsDutyBreakdown(com.cars.customs.DutyLineItem.listFrom(car.getCustomsDutyBreakdown()))
+                .customsDutyCalculatedAt(car.getCustomsDutyCalculatedAt())
                 .creditAvailable(car.getCreditAvailable())
                 .creditRate(car.getCreditRate())
                 .barterPossible(car.getBarterPossible())

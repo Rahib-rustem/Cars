@@ -68,7 +68,7 @@ void main() {
 
     // “Sifarişlə” appears only once on the photo; the footer is reserved
     // for the full publication date.
-    expect(find.text('Sifarişlə'), findsOneWidget);
+    expect(find.text('Sifarişlə'), findsNWidgets(2)); // photo badge + the place line (no date here)
     expect(find.text('Qəzalı'), findsNothing);
   });
 
@@ -79,7 +79,7 @@ void main() {
     );
 
     expect(find.text('Qəzalı'), findsOneWidget);
-    expect(find.text('Sifarişlə'), findsOneWidget);
+    expect(find.text('Sifarişlə'), findsNWidgets(2)); // photo badge + the place line (no date here)
   });
 
   testWidgets('a live salon listing shows the Salon badge', (tester) async {
@@ -98,7 +98,7 @@ void main() {
       );
 
       expect(find.text('Salon'), findsNothing);
-      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('Sifarişlə'), findsNWidgets(2)); // photo badge + the place line (no date here)
     },
   );
 
@@ -128,7 +128,7 @@ void main() {
         ),
       );
 
-      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('Sifarişlə'), findsNWidgets(2)); // photo badge + the place line (no date here)
       expect(find.text('Rəsmi'), findsNothing);
       expect(find.text('Salon'), findsNothing);
     },
@@ -232,7 +232,7 @@ void main() {
   });
 
   testWidgets(
-    'a by-order listing reserves the footer for the full publish date',
+    'a by-order listing: "Sifarişlə, <full date>" instead of the city',
     (tester) async {
       await pumpCard(
         tester,
@@ -246,15 +246,16 @@ void main() {
         ),
       );
 
-      expect(find.text('Sifarişlə'), findsOneWidget);
+      expect(find.text('Sifarişlə'), findsOneWidget); // photo badge
       expect(find.textContaining('Bakı'), findsNothing);
-      expect(find.text('15.03.2026 11:30'), findsOneWidget);
+      // The place reads "Sifarişlə" (no city yet), as on the source and web.
+      expect(find.text('Sifarişlə, 15.03.2026 11:30'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
 
   testWidgets(
-    'a by-order foreign-price card fits while keeping the full date',
+    'a by-order foreign-price card fits "Sifarişlə, <full date>"',
     (tester) async {
       await pumpCard(
         tester,
@@ -271,8 +272,30 @@ void main() {
         ),
       );
 
-      expect(find.text('Sifarişlə'), findsOneWidget);
-      expect(find.text('30.08.2026 12:50'), findsOneWidget);
+      expect(find.text('Sifarişlə'), findsOneWidget); // photo badge
+      expect(find.text('Sifarişlə, 30.08.2026 12:50'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'a by-order listing shows the ≈ total (price + computed customs) as its price',
+    (tester) async {
+      await pumpCard(
+        tester,
+        const CatalogListing(
+          id: 7,
+          make: 'Toyota',
+          model: 'Prius',
+          price: 12800,
+          currency: 'USD',
+          availableByOrder: true,
+          customsDutyEstimate: 7332,
+        ),
+      );
+
+      expect(find.textContaining('29.092'), findsOneWidget);
+      expect(find.textContaining('21.760'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

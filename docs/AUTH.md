@@ -1,5 +1,23 @@
 # Authentication Guide
 
+> **Aktual həqiqət: [`docs/flows/auth/FLOW.md`](flows/auth/FLOW.md)** (koddan yoxlanmış, 2026-10-24) və
+> bütün test halları: [`docs/flows/auth/CASES.md`](flows/auth/CASES.md). Bu fayl **dizayn tarixçəsidir**;
+> ziddiyyət olarsa FLOW.md düzdür. Aşağıdakı ilkin dizayn qeydləri kodla üst-üstə düşmür:
+>
+> | Bu faylda (əvvəl) | Kodda (indi) |
+> |---|---|
+> | Dilerlər email + parolla qeydiyyat/giriş | Web-də **hamı** (alıcı, diler) yalnız telefon OTP ilə girir; diler alıcı hesabından biznes müraciəti ilə olur. Parol səhifələri köhnə qalıqdır, qərar gözləyir (FLOW §3.10) |
+> | NextAuth.js, `getToken` middleware | NextAuth yoxdur: backend-in HttpOnly `ACCESS_TOKEN`/`REFRESH_TOKEN` cookie-ləri + `AuthContext` + `src/middleware.ts` yumşaq qapısı (FLOW §2.2, §3.5) |
+> | Token ömrü 7 gün / 24 saat / 8 saat, admin refreshsiz | Access JWT hamı üçün 15 dəq, refresh 30 gün, admin də refresh alır (FLOW §5) |
+> | OTP 2 dəq, gündə 10 sorğu | OTP 5 dəq, 3 cəhd, nömrə 3/10 dəq, IP 10/10 dəq (FLOW §5) |
+> | `POST /api/auth/otp/request`, `/register`, `/verify-email`, `/verify-phone` | `/api/auth/otp/send`, `/otp/verify`; qalanları yoxdur (FLOW §2.1) |
+> | JWT RS256, tokendə rol/icazələr/tokenVersion | HMAC (HS256/384), tokendə yalnız `sub`, `uid`, `iat`, `iat_ms`, `exp`; rol DB-dən oxunur (FLOW §4) |
+> | Admin token `localStorage`-da, 8 saat | Admin də HttpOnly cookie istifadə edir (FLOW §2.4) |
+> | Üç ayrı Spring filter chain | Bir `SecurityFilterChain`, yol qaydaları + fail-closed `/api/auth/**`, `/api/mobile/**` (FLOW §2.1) |
+> | Login 10/saat/IP + 5/saat/email, 30 dəq kilid | 10 uğursuzluq / 15 dəq, email və ya IP üzrə; 429 (FLOW §5) |
+> | `auth_audit_log` cədvəli | Belə cədvəl yoxdur |
+> | BCrypt strength 12 | `BCryptPasswordEncoder()` defolt (10) |
+
 Three user types, three different login flows. Buyers use phone OTP, dealers use email + password, admins use email + password on a separate login page.
 
 ---
@@ -235,10 +253,37 @@ POST /api/auth/verify-phone     body: { code }   (dealer phone OTP)
 ### Common Endpoints
 
 ```
-GET  /api/auth/me             → current user (all roles)
+GET  /api/auth/me             → current user (all roles); renews the ACCESS_TOKEN cookie only
+                                 while the REFRESH_TOKEN cookie is live (not revoked/expired, same user)
 POST /api/auth/refresh        → exchange refresh token for new access token
-POST /api/auth/logout         → invalidate refresh token
+POST /api/auth/logout         → invalidate refresh token (this session)
+POST /api/auth/logout-all     → every session on every device ends (web + app), cookies cleared; CSRF
+POST /api/mobile/v1/auth/logout-all → the same, from the app (Bearer)
 ```
+
+### Ending sessions (2026-10-24)
+
+Access JWT lives 15 min (`app.jwt.expiration-ms`), refresh 30 days.
+
+- **Before:** `GET /api/auth/me` minted a fresh access cookie from the access cookie alone. A stolen or
+  left-over access cookie renewed itself forever by calling `/me` every <15 min — logout and
+  logout-all only revoked refresh tokens, so they did not end such a session.
+  "Log out of all devices" left already-issued access tokens working for up to 15 min.
+- **Now:** `/me` renews only with a live refresh cookie of the same user. `logout-all` also stamps
+  `users.sessions_revoked_at` (V109); `JwtAuthFilter` rejects every access token issued at or before
+  it (cookie and Bearer alike) and clears the cookie. Access tokens carry `iat_ms` (millisecond
+  issue time) so a sign-in right after — even in the same second — works; older tokens without it
+  fall back to the whole-second `iat`. `logout-all` also revokes every push subscription of the
+  account, so no signed-out phone keeps receiving its notifications.
+- **Where the user finds it:** web — Şəxsi məlumatlar (`/account/profile`) → "Təhlükəsizlik" →
+  "Bütün cihazlardan çıx" (confirm dialog); app — Tənzimləmələr → "Təhlükəsizlik" (signed-in only).
+  Before: neither platform had a button (the app's `logoutAll` was never called by any screen).
+  If the server does not confirm, both keep the user signed in and say why (network vs error code)
+  — the app used to clear its tokens even on failure, leaving the other devices signed in.
+- **Tests:** `SessionRevocationIntegrationTest` (10; mutation-checked — with the `/me` check or the
+  filter check removed, 5 fail), web `BuyerProfileView.test.tsx` + `AuthContext.test.tsx`, app
+  `settings_screen_test.dart` + `auth_repository_impl_test.dart` (mutation-checked), e2e
+  `logout-all-devices.spec.ts` (two browsers + the app's Bearer, real stand).
 
 ---
 

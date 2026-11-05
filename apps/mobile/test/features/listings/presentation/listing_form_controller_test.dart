@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
+import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_option.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_repository.dart';
@@ -15,6 +16,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 
 void main() {
   const bmw = ListingCatalogOption(id: 'bmw', name: 'BMW');
@@ -996,6 +998,17 @@ final class _UnreachableListings implements ListingRepository {
     required String submissionKey,
     int? listingId,
   }) => throw UnimplementedError();
+
+  @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
+  Future<Result<ListingPriceAssessment>> assessPrice(
+    ListingPriceAssessmentQuery query,
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _Listings implements ListingRepository {
@@ -1029,6 +1042,17 @@ final class _Listings implements ListingRepository {
     required String submissionKey,
     int? listingId,
   }) => throw UnimplementedError();
+
+  @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
+  Future<Result<ListingPriceAssessment>> assessPrice(
+    ListingPriceAssessmentQuery query,
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _Catalog implements ListingCatalogRepository {

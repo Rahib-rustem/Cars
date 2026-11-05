@@ -3,7 +3,9 @@
   "source": "cars-catalog",
   "makeId": "175",
   "makeName": "GAC",
-  "fetchedAt": "2026-07-12T16:26:31.489877+00:00",
+  "fetchedAt": "2026-10-16T18:28:52.843849+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
   "modelCount": 45,
   "models": [
     {
@@ -139,6 +141,30 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 204,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/61bb9e617438fe18480d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/bd8e59353fecf6e3ae96.jpg"
+                },
+                {
+                  "id": "83352",
+                  "optionName": "PHEV",
+                  "modelId": "9133",
+                  "modelName": "Aion I60",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1498,
+                  "powerHp": 245,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/61bb9e617438fe18480d.jpg",
@@ -448,8 +474,8 @@
           "yearsLabel": "2023 – i.z.",
           "yearFrom": 2023,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/4e74d973cff0276c5422.jpg",
-          "thumbnailUrl": "catalog/thumbs/983a47bce8bc3b50457e.jpg",
+          "photoUrl": "catalog/photos/db90cb9074f3c6976447.jpg",
+          "thumbnailUrl": "catalog/thumbs/26baa05b75cabf31c666.jpg",
           "categories": [
             {
               "id": "5",
@@ -477,8 +503,32 @@
                   "powerHp": 322,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/4e74d973cff0276c5422.jpg",
-                  "thumbnailUrl": "catalog/thumbs/983a47bce8bc3b50457e.jpg"
+                  "photoUrl": "catalog/photos/db90cb9074f3c6976447.jpg",
+                  "thumbnailUrl": "catalog/thumbs/26baa05b75cabf31c666.jpg"
+                },
+                {
+                  "id": "79051",
+                  "optionName": "",
+                  "modelId": "5227",
+                  "modelName": "E8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1999,
+                  "powerHp": 322,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/db90cb9074f3c6976447.jpg",
+                  "thumbnailUrl": "catalog/thumbs/26baa05b75cabf31c666.jpg"
                 }
               ]
             }
@@ -523,6 +573,30 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1497,
                   "powerHp": 177,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/7ad4ed29ae9f34bf9bca.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d55fa2c4dc10008c60e4.jpg"
+                },
+                {
+                  "id": "79049",
+                  "optionName": "",
+                  "modelId": "5224",
+                  "modelName": "Emkoo",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1991,
+                  "powerHp": 238,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7ad4ed29ae9f34bf9bca.jpg",
@@ -575,6 +649,120 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/51912e7404251e2b7e89.jpg",
                   "thumbnailUrl": "catalog/thumbs/6867ac6cc7605a0374a6.jpg"
+                },
+                {
+                  "id": "79062",
+                  "optionName": "",
+                  "modelId": "8075",
+                  "modelName": "Empow",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1999,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/51912e7404251e2b7e89.jpg",
+                  "thumbnailUrl": "catalog/thumbs/6867ac6cc7605a0374a6.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9474",
+      "modelName": "GM8",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2017 – 2021",
+          "yearFrom": 2017,
+          "yearTo": 2021,
+          "photoUrl": "catalog/photos/380d1dd8e23cb0cca5b9.jpg",
+          "thumbnailUrl": "catalog/thumbs/996ed76d41a714e0baaf.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "modifications": [
+                {
+                  "id": "83835",
+                  "optionName": "2.0T AT 320T",
+                  "modelId": "9474",
+                  "modelName": "GM8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1991,
+                  "powerHp": 201,
+                  "seats": 6,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/380d1dd8e23cb0cca5b9.jpg",
+                  "thumbnailUrl": "catalog/thumbs/996ed76d41a714e0baaf.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2020 – 2023",
+          "yearFrom": 2020,
+          "yearTo": 2023,
+          "photoUrl": "catalog/photos/c1ec7a6e46e521d240bd.jpg",
+          "thumbnailUrl": "catalog/thumbs/c7dc3e5f9cf46c7e1af0.jpg",
+          "categories": [
+            {
+              "id": "5",
+              "name": "Minivan",
+              "icon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+              "modifications": [
+                {
+                  "id": "83834",
+                  "optionName": "",
+                  "modelId": "9474",
+                  "modelName": "GM8",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1991,
+                  "powerHp": 190,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c1ec7a6e46e521d240bd.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c7dc3e5f9cf46c7e1af0.jpg"
                 }
               ]
             }
@@ -860,7 +1048,7 @@
               "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
               "modifications": [
                 {
-                  "id": "75403",
+                  "id": "75402",
                   "optionName": "",
                   "modelId": "5195",
                   "modelName": "iA5",
@@ -1064,6 +1252,30 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1991,
                   "powerHp": 231,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/371617dfb2559d8f51f2.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5617bc2a557a919aee54.jpg"
+                },
+                {
+                  "id": "71882",
+                  "optionName": "HEV 2.0T CVT 2WD Grandmaster Dual Engine Flagship 7 seats",
+                  "modelId": "4415",
+                  "modelName": "M8",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1991,
+                  "powerHp": 190,
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/371617dfb2559d8f51f2.jpg",
@@ -1308,6 +1520,30 @@
                   "doors": null,
                   "photoUrl": "catalog/photos/c6002b1d5d26f8d649d0.jpg",
                   "thumbnailUrl": "catalog/thumbs/12198d4c0b7473d7621c.jpg"
+                },
+                {
+                  "id": "82203",
+                  "optionName": "",
+                  "modelId": "2114",
+                  "modelName": "Trumpchi GA5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.0,
+                  "engineVolumeCc": 1000,
+                  "powerHp": 61,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c6002b1d5d26f8d649d0.jpg",
+                  "thumbnailUrl": "catalog/thumbs/12198d4c0b7473d7621c.jpg"
                 }
               ]
             }
@@ -1463,8 +1699,8 @@
           "yearsLabel": "2015 – 2018",
           "yearFrom": 2015,
           "yearTo": 2018,
-          "photoUrl": "catalog/photos/801170098b01295e057c.jpg",
-          "thumbnailUrl": "catalog/thumbs/35822eb50b685621e0cf.jpg",
+          "photoUrl": "catalog/photos/ed505d72f54615118a45.jpg",
+          "thumbnailUrl": "catalog/thumbs/5d18dfd5a40501656c50.jpg",
           "categories": [
             {
               "id": "21",
@@ -1492,8 +1728,8 @@
                   "powerHp": 137,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/801170098b01295e057c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/35822eb50b685621e0cf.jpg"
+                  "photoUrl": "catalog/photos/ed505d72f54615118a45.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5d18dfd5a40501656c50.jpg"
                 }
               ]
             }
@@ -1505,8 +1741,8 @@
           "yearsLabel": "2018 – 2019",
           "yearFrom": 2018,
           "yearTo": 2019,
-          "photoUrl": "catalog/photos/edc0078afd0124fd05f0.jpg",
-          "thumbnailUrl": "catalog/thumbs/0f51fa6b1290345a3d17.jpg",
+          "photoUrl": "catalog/photos/b5d7a37c0482565eaa8c.jpg",
+          "thumbnailUrl": "catalog/thumbs/e6e22ef9fe9a99e26b14.jpg",
           "categories": [
             {
               "id": "21",
@@ -1532,10 +1768,10 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1495,
                   "powerHp": 169,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/edc0078afd0124fd05f0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0f51fa6b1290345a3d17.jpg"
+                  "photoUrl": "catalog/photos/b5d7a37c0482565eaa8c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e6e22ef9fe9a99e26b14.jpg"
                 }
               ]
             }
@@ -1589,8 +1825,8 @@
           "yearsLabel": "2022 – i.z.",
           "yearFrom": 2022,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/0fe6adb6c5c938d54531.jpg",
-          "thumbnailUrl": "catalog/thumbs/f523c92e4d9cc410102b.jpg",
+          "photoUrl": "catalog/photos/6541bf5f7c4af2209542.jpg",
+          "thumbnailUrl": "catalog/thumbs/6d782e2642d0ad7e9c76.jpg",
           "categories": [
             {
               "id": "21",
@@ -1618,8 +1854,8 @@
                   "powerHp": 169,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/0fe6adb6c5c938d54531.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f523c92e4d9cc410102b.jpg"
+                  "photoUrl": "catalog/photos/6541bf5f7c4af2209542.jpg",
+                  "thumbnailUrl": "catalog/thumbs/6d782e2642d0ad7e9c76.jpg"
                 }
               ]
             }
@@ -2844,8 +3080,8 @@
           "id": "32",
           "name": "I",
           "yearsLabel": "2023 – 2026",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F08%2F12%2F20%2F29%2F22%2F18afa673-6b7e-47dc-9e1a-7d1794b4cc38%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F08%2F12%2F20%2F29%2F22%2F18afa673-6b7e-47dc-9e1a-7d1794b4cc38%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
+          "photoUrl": "catalog/photos/92b7990db5729f5e32dc.jpg",
+          "thumbnailUrl": "catalog/photos/92b7990db5729f5e32dc.jpg",
           "categories": [
             {
               "id": "5",
@@ -2868,8 +3104,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F08%2F12%2F20%2F29%2F22%2F18afa673-6b7e-47dc-9e1a-7d1794b4cc38%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F08%2F12%2F20%2F29%2F22%2F18afa673-6b7e-47dc-9e1a-7d1794b4cc38%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
+                  "photoUrl": "catalog/photos/92b7990db5729f5e32dc.jpg",
+                  "thumbnailUrl": "catalog/photos/92b7990db5729f5e32dc.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
                   "batteryCapacity": 25.57,
@@ -2877,135 +3113,9 @@
                 }
               ]
             }
-          ]
-        }
-      ]
-    },
-    {
-      "modelId": "9474",
-      "modelName": "GM8",
-      "generations": [
-        {
-          "id": "44",
-          "name": "I Restaylinq",
-          "yearsLabel": "2020 – 2023",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F05%2F36%2F2ae3852c-e14c-4e7c-a186-6245838470a7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F05%2F36%2F2ae3852c-e14c-4e7c-a186-6245838470a7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "categories": [
-            {
-              "id": "5",
-              "name": "Minivan",
-              "modifications": [
-                {
-                  "id": "83834",
-                  "optionName": "2.0 l / 190 a.g.",
-                  "modelId": "9474",
-                  "modelName": "GM8",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "5",
-                  "categoryName": "Minivan",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "seats": 7,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F05%2F36%2F2ae3852c-e14c-4e7c-a186-6245838470a7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F05%2F36%2F2ae3852c-e14c-4e7c-a186-6245838470a7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "engineCapacityLiters": 2.0,
-                  "engineVolumeCc": 2000,
-                  "powerHp": 190
-                },
-                {
-                  "id": "83833",
-                  "optionName": "2.0 l / 252 a.g.",
-                  "modelId": "9474",
-                  "modelName": "GM8",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "5",
-                  "categoryName": "Minivan",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "seats": 4,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F05%2F36%2F2ae3852c-e14c-4e7c-a186-6245838470a7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F05%2F36%2F2ae3852c-e14c-4e7c-a186-6245838470a7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "engineCapacityLiters": 2.0,
-                  "engineVolumeCc": 2000,
-                  "powerHp": 252
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "32",
-          "name": "I",
-          "yearsLabel": "2017 – 2021",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F23%2F11%2F53%2F32%2Ffaae6b80-acf9-4616-9f6c-9eeac5adec6a%2F38960_x4ePBC-3OaVG1RXx4O4H7w.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F23%2F11%2F53%2F32%2Ffaae6b80-acf9-4616-9f6c-9eeac5adec6a%2F38960_x4ePBC-3OaVG1RXx4O4H7w.jpg",
-          "categories": [
-            {
-              "id": "5",
-              "name": "Minivan",
-              "modifications": [
-                {
-                  "id": "83835",
-                  "optionName": "2.0 l / 201 a.g.",
-                  "modelId": "9474",
-                  "modelName": "GM8",
-                  "generationId": "32",
-                  "generationName": "I",
-                  "categoryId": "5",
-                  "categoryName": "Minivan",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "seats": 6,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F23%2F11%2F53%2F32%2Ffaae6b80-acf9-4616-9f6c-9eeac5adec6a%2F38960_x4ePBC-3OaVG1RXx4O4H7w.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F23%2F11%2F53%2F32%2Ffaae6b80-acf9-4616-9f6c-9eeac5adec6a%2F38960_x4ePBC-3OaVG1RXx4O4H7w.jpg",
-                  "engineCapacityLiters": 2.0,
-                  "engineVolumeCc": 2000,
-                  "powerHp": 201
-                },
-                {
-                  "id": "83836",
-                  "optionName": "2.0 l / 252 a.g.",
-                  "modelId": "9474",
-                  "modelName": "GM8",
-                  "generationId": "32",
-                  "generationName": "I",
-                  "categoryId": "5",
-                  "categoryName": "Minivan",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "seats": 6,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F23%2F11%2F53%2F32%2Ffaae6b80-acf9-4616-9f6c-9eeac5adec6a%2F38960_x4ePBC-3OaVG1RXx4O4H7w.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F23%2F11%2F53%2F32%2Ffaae6b80-acf9-4616-9f6c-9eeac5adec6a%2F38960_x4ePBC-3OaVG1RXx4O4H7w.jpg",
-                  "engineCapacityLiters": 2.0,
-                  "engineVolumeCc": 2000,
-                  "powerHp": 252
-                }
-              ]
-            }
-          ]
+          ],
+          "yearFrom": 2023,
+          "yearTo": 2026
         }
       ]
     }

@@ -1,4 +1,4 @@
-import type { CreateCarRequest, FuelType, Transmission, CarCondition, PriceCurrency } from '@cars/types';
+import type { CreateCarRequest, CustomsOrigin, FuelType, Transmission, CarCondition, PriceCurrency } from '@cars/types';
 import { LISTING_MEDIA } from '@cars/shared/media';
 import { containsProfanePersonName } from '@cars/shared';
 import { getUploadedImageDimensions } from '@/shared/hooks/useMediaUpload';
@@ -59,7 +59,12 @@ export interface ListingFormState {
   hasShowroom:      boolean;
   vinVerified:      boolean;
   availableByOrder: boolean;
-  customsIncluded: boolean | null;
+  /**
+   * By-order: made in / shipped from — feeds the system's customs estimate. Defaults to OTHER
+   * (by-order imports are almost all non-CIS). The price is always the delivered-to-Baku price;
+   * customs is always computed (2026-11-04, no dealer choice).
+   */
+  customsOrigin: CustomsOrigin | '';
   creditAvailable:  boolean;
   barterPossible:   boolean;
 
@@ -78,7 +83,8 @@ export const EMPTY_FORM: ListingFormState = {
   hasHit: false, painted: false, forParts: false,
   contactName: '', contactPhone: '', contactEmail: '',
   isOfficial: false, hasShowroom: false, vinVerified: false,
-  availableByOrder: false, customsIncluded: null, creditAvailable: false, barterPossible: false,
+  availableByOrder: false, customsOrigin: 'OTHER',
+  creditAvailable: false, barterPossible: false,
   imageUrls: [], videoUrl: '',
 };
 
@@ -114,7 +120,8 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     marketId:     f.marketId || undefined,
     extras:       f.extras.length > 0 ? f.extras : undefined,
     vin:          vin || undefined,
-    location:     f.location   || undefined,
+    // By-order cars are not in a city yet — shown as "Xaricdən gətirilir", no city asked.
+    location:     f.availableByOrder ? undefined : f.location || undefined,
     description:  f.description || undefined,
     contactName:  f.contactName.trim(),
     contactPhone: normalizeAzPhone(f.contactPhone),
@@ -123,7 +130,9 @@ export function formToRequest(f: ListingFormState): CreateCarRequest {
     hasShowroom:      f.hasShowroom,
     vinVerified:      false,
     availableByOrder: f.availableByOrder,
-    customsIncluded:  f.availableByOrder ? f.customsIncluded : null,
+    customsIncluded:  f.availableByOrder ? false : null,
+    // Estimated for every by-order listing (buyers see it either way) — OTHER unless chosen.
+    customsOrigin:    f.availableByOrder ? f.customsOrigin || 'OTHER' : null,
     creditAvailable:  f.creditAvailable,
     barterPossible:   f.barterPossible,
     hasHit:   f.hasHit,
@@ -212,7 +221,7 @@ export function validateStep2(f: ListingFormState): string[] {
   ) {
     errors.push('condition');
   }
-  if (!f.location.trim()) errors.push('location');
+  if (!f.availableByOrder && !f.location.trim()) errors.push('location');
   if (!isValidOptionalVin(f.vin)) errors.push('vin');
   if (!f.contactName.trim()) {
     errors.push('contactName');
@@ -220,8 +229,30 @@ export function validateStep2(f: ListingFormState): string[] {
     errors.push('contactNameProfane');
   }
   if (!normalizeAzPhone(f.contactPhone)) errors.push('contactPhone');
-  if (f.availableByOrder && f.customsIncluded == null) errors.push('customs');
+  if (f.availableByOrder && orderListingMissingFields(f).length > 0) errors.push('orderSpecs');
+  if (f.availableByOrder && !f.customsOrigin) errors.push('customsOrigin');
   return errors;
+}
+
+export type OrderListingField = 'year' | 'fuelType' | 'engineSize' | 'price';
+
+/**
+ * Fields the customs calculator needs before a listing can be marked Sifarişlə (by-order).
+ * Engine size is optional only for electric cars — same rule as the government calculator.
+ */
+export function orderListingMissingFields(
+  f: Pick<ListingFormState, 'year' | 'fuelType' | 'engineSize' | 'price'>,
+): OrderListingField[] {
+  const missing: OrderListingField[] = [];
+  const year = Number(f.year);
+  if (!f.year || !Number.isInteger(year) || year <= 0) missing.push('year');
+  if (!f.fuelType) missing.push('fuelType');
+  const litres = Number(f.engineSize);
+  const hasEngine = Boolean(f.engineSize) && Number.isFinite(litres) && litres > 0;
+  if (!hasEngine && f.fuelType !== 'ELECTRIC') missing.push('engineSize');
+  const price = Number(f.price);
+  if (!f.price || !Number.isFinite(price) || price <= 0) missing.push('price');
+  return missing;
 }
 
 /** Uppercase VIN without spaces/dashes. Empty string stays empty. */

@@ -78,7 +78,9 @@ function carToForm(car: Car): ListingFormState {
     hasShowroom: car.hasShowroom,
     vinVerified: car.vinVerified,
     availableByOrder: car.availableByOrder,
-    customsIncluded: car.customsIncluded ?? null,
+    // A listing turned by-order while editing starts "customs included", as a new one does.
+    // No origin stored (pre-V101) → OTHER, which is also how those rows were computed.
+    customsOrigin: car.customsOrigin ?? 'OTHER',
     creditAvailable: car.creditAvailable,
     barterPossible: car.barterPossible,
     imageUrls: car.media.filter((m) => m.mediaType === 'IMAGE').map((m) => m.url),
@@ -96,9 +98,13 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
   const [submitStatus, setSubmitStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [submitError, setSubmitError] = useState('');
   const [loadError, setLoadError] = useState(false);
-  const [pendingImages, setPendingImages] = useState<File[]>([]);
-  const [pendingVideo, setPendingVideo] = useState<File | null>(null);
   const [submitResult, setSubmitResult] = useState<Car | null>(null);
+
+  // Editing an existing listing always requires being signed in — uploads here are always
+  // userId-scoped, so Step3Media never actually needs a draftId.
+  async function ensureDraftId(): Promise<string | undefined> {
+    return undefined;
+  }
 
   useEffect(() => {
     vehicleCatalogApi.meta().then((res) => setMeta(res.data)).catch(() => setMeta(null));
@@ -243,10 +249,7 @@ export function EditListingView({ listingId, successPath = '/dashboard/listings'
           form={form}
           errors={fieldErrors}
           onChange={patch}
-          pendingImages={pendingImages}
-          pendingVideo={pendingVideo}
-          onPendingImagesChange={setPendingImages}
-          onPendingVideoChange={setPendingVideo}
+          ensureDraftId={ensureDraftId}
         />
       </section>
 

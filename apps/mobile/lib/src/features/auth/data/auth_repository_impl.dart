@@ -76,17 +76,19 @@ final class AuthRepositoryImpl implements AuthRepository {
       if (accessToken == null) return const Success(null);
       return Success(_mapUser(await _remote.me()));
     } on Object catch (error) {
-      await _sessionStore.clear();
+      if (sessionRejectedByServer(error)) await _sessionStore.clear();
       return Failure(_failureMapper.from(error));
     }
   }
 
+  /// Offline or a 5xx on resume keeps the session — only a server refusal
+  /// (after the interceptor's one refresh) signs the user out (AUTH-MOB-022).
   @override
   Future<Result<AuthUser>> validateSession() async {
     try {
       return Success(_mapUser(await _remote.me()));
     } on Object catch (error) {
-      await _sessionStore.clear();
+      if (sessionRejectedByServer(error)) await _sessionStore.clear();
       return Failure(_failureMapper.from(error));
     }
   }
@@ -109,19 +111,17 @@ final class AuthRepositoryImpl implements AuthRepository {
         : Failure(_failureMapper.from(error));
   }
 
+  /// Unlike [logout], a failure keeps this device signed in: the other devices were not
+  /// signed out, so the user must see that and be able to retry.
   @override
   Future<Result<void>> logoutAll() async {
-    Object? error;
     try {
       await _remote.logoutAll();
     } on Object catch (caught) {
-      error = caught;
-    } finally {
-      await _sessionStore.clear();
+      return Failure(_failureMapper.from(caught));
     }
-    return error == null
-        ? const Success(null)
-        : Failure(_failureMapper.from(error));
+    await _sessionStore.clear();
+    return const Success(null);
   }
 
   @override

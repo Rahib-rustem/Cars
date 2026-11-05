@@ -4,7 +4,7 @@
   "makeId": "59",
   "makeName": "SEAT",
   "fetchedAt": "2026-07-12T16:28:28.786996+00:00",
-  "modelCount": 22,
+  "modelCount": 23,
   "models": [
     {
       "modelId": "8181",
@@ -139,7 +139,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1781,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0648937eea8940e6a77e.jpg",
                   "thumbnailUrl": "catalog/thumbs/81e3864a74bd388e8d89.jpg"
@@ -181,7 +181,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1781,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9d13a9520ee081a1462e.jpg",
                   "thumbnailUrl": "catalog/thumbs/bd2feb029bed69d38769.jpg"
@@ -223,7 +223,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1390,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/010a2f32a403815b7589.jpg",
                   "thumbnailUrl": "catalog/thumbs/b6268d03fe2ad94f4cd8.jpg"
@@ -265,7 +265,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1395,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/32bf59150f0e70253cdc.jpg",
                   "thumbnailUrl": "catalog/thumbs/55c365ed19a903673f35.jpg"
@@ -777,7 +777,7 @@
                   "engineCapacityLiters": 1.0,
                   "engineVolumeCc": 999,
                   "powerHp": 50,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/b8077082f8d6b692a4dd.jpg",
                   "thumbnailUrl": "catalog/thumbs/83c26b512203304d5e70.jpg"
@@ -3021,7 +3021,7 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1498,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4703ec488084bce76816.jpg",
                   "thumbnailUrl": "catalog/thumbs/8d5bccd93bc3e48887cd.jpg"

@@ -9,6 +9,8 @@ part of 'presign_request.dart';
 abstract class _$PresignRequestCWProxy {
   PresignRequest contentType(String contentType);
 
+  PresignRequest draftId(String? draftId);
+
   PresignRequest fileSize(int fileSize);
 
   PresignRequest filename(String filename);
@@ -25,6 +27,7 @@ abstract class _$PresignRequestCWProxy {
   /// ````
   PresignRequest call({
     String contentType,
+    String? draftId,
     int fileSize,
     String filename,
     String mediaType,
@@ -41,6 +44,9 @@ class _$PresignRequestCWProxyImpl implements _$PresignRequestCWProxy {
   @override
   PresignRequest contentType(String contentType) =>
       this(contentType: contentType);
+
+  @override
+  PresignRequest draftId(String? draftId) => this(draftId: draftId);
 
   @override
   PresignRequest fileSize(int fileSize) => this(fileSize: fileSize);
@@ -63,6 +69,7 @@ class _$PresignRequestCWProxyImpl implements _$PresignRequestCWProxy {
   /// ````
   PresignRequest call({
     Object? contentType = const $CopyWithPlaceholder(),
+    Object? draftId = const $CopyWithPlaceholder(),
     Object? fileSize = const $CopyWithPlaceholder(),
     Object? filename = const $CopyWithPlaceholder(),
     Object? mediaType = const $CopyWithPlaceholder(),
@@ -73,6 +80,10 @@ class _$PresignRequestCWProxyImpl implements _$PresignRequestCWProxy {
           ? _value.contentType
           // ignore: cast_nullable_to_non_nullable
           : contentType as String,
+      draftId: draftId == const $CopyWithPlaceholder()
+          ? _value.draftId
+          // ignore: cast_nullable_to_non_nullable
+          : draftId as String?,
       fileSize: fileSize == const $CopyWithPlaceholder()
           ? _value.fileSize
           // ignore: cast_nullable_to_non_nullable
@@ -116,6 +127,7 @@ PresignRequest _$PresignRequestFromJson(Map<String, dynamic> json) =>
       );
       final val = PresignRequest(
         contentType: $checkedConvert('contentType', (v) => v as String),
+        draftId: $checkedConvert('draftId', (v) => v as String?),
         fileSize: $checkedConvert('fileSize', (v) => (v as num).toInt()),
         filename: $checkedConvert('filename', (v) => v as String),
         mediaType: $checkedConvert('mediaType', (v) => v as String),
@@ -127,6 +139,7 @@ PresignRequest _$PresignRequestFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$PresignRequestToJson(PresignRequest instance) =>
     <String, dynamic>{
       'contentType': instance.contentType,
+      'draftId': ?instance.draftId,
       'fileSize': instance.fileSize,
       'filename': instance.filename,
       'mediaType': instance.mediaType,

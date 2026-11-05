@@ -28,6 +28,16 @@ void main() {
       // TODO
     });
 
+    // num customsDutyEstimate
+    test('to test the property `customsDutyEstimate`', () async {
+      // TODO
+    });
+
+    // bool customsIncluded
+    test('to test the property `customsIncluded`', () async {
+      // TODO
+    });
+
     // String dealerName
     test('to test the property `dealerName`', () async {
       // TODO

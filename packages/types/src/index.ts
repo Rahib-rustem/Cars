@@ -86,9 +86,46 @@ export type NotificationCategory =
   | 'MODERATION'
   | 'LISTING_SUBMITTED'
   | 'BUSINESS_APPROVED'
-  | 'BUSINESS_REJECTED';
+  | 'BUSINESS_REJECTED'
+  | 'CUSTOMS_RATE_CHANGE';
 
 export type MediaType = 'IMAGE' | 'VIDEO';
+
+/** One row of the government customs calculator's breakdown, e.g. { code: '32', name: 'ƏDV', value: 6233.4 } (AZN). */
+export interface CustomsDutyLineItem {
+  code: string;
+  /** Azerbaijani label as returned by the government; translate via `customs.line.<code>` where available. */
+  name: string;
+  value: number;
+}
+
+/** Response of POST /customs/preview and /customs/calculate. All money in AZN. */
+export interface CustomsDutyEstimate {
+  totalAzn: number;
+  /** Customs value the duties are based on (price converted to AZN by the government). */
+  customsValueAzn: number;
+  usdCourse: number;
+  lineItems: CustomsDutyLineItem[];
+  calculatedAt: string;
+  /** True when the manufacture date was approximated from the model year — show as an estimate. */
+  approximateYear: boolean;
+}
+
+/** Body of POST /customs/preview and /customs/calculate. engineSize in cc (optional only for ELECTRIC). */
+export interface CustomsDutyRequest {
+  fuelType: FuelType;
+  engineSize?: number | null;
+  year: number;
+  price: number;
+  priceCurrency?: PriceCurrency;
+  /**
+   * Made in and shipped from: OTHER (default — import duty applies) or FREE_TRADE (a CIS
+   * free-trade country: Russia, Georgia, Ukraine, Kazakhstan, … — import duty is 0).
+   */
+  origin?: CustomsOrigin | null;
+}
+
+export type CustomsOrigin = 'OTHER' | 'FREE_TRADE';
 
 // ─────────────────────────────────────────────
 // API Pagination
@@ -228,8 +265,23 @@ export interface Car {
   hasShowroom: boolean;
   vinVerified: boolean;
   availableByOrder: boolean;
-  /** True when a by-order price includes transport and customs; false when extra. Null if not by-order. */
+  /** By-order: customs duty is included in the price (dealer checkbox). */
   customsIncluded: boolean | null;
+  /** By-order: made in / shipped from — what the customs estimate is computed for. Null on legacy rows (= OTHER). */
+  customsOrigin?: CustomsOrigin | null;
+  /** By-order: shipping is in the price — always true for by-order since 2026-11-03. */
+  transportIncluded?: boolean | null;
+  /** By-order, customs included: the price delivered to Baku before customs ("Bakı təhvili"); null = not given. */
+  bakuDeliveryPrice?: number | null;
+  bakuDeliveryPriceCurrency?: PriceCurrency | null;
+  /**
+   * Estimated Azerbaijan import duty (AZN) from the State Customs Committee calculator,
+   * computed server-side for by-order listings. Null when not by-order or not yet computed
+   * (e.g. the government API was down at save time — retried hourly).
+   */
+  customsDutyEstimate: number | null;
+  customsDutyBreakdown: CustomsDutyLineItem[] | null;
+  customsDutyCalculatedAt: string | null;
   creditAvailable: boolean;
   creditRate: number | null;
   barterPossible: boolean;
@@ -303,8 +355,15 @@ export interface CreateCarRequest {
   hasShowroom?: boolean;
   vinVerified?: boolean;
   availableByOrder?: boolean;
-  /** Required when availableByOrder is true. Cleared for in-stock listings. */
+  /** By-order: customs duty is included in the price (dealer checkbox). */
   customsIncluded?: boolean | null;
+  /** By-order: made in / shipped from — the customs estimate's origin; absent → OTHER. */
+  customsOrigin?: CustomsOrigin | null;
+  /** Ignored by the server since 2026-11-03 — a by-order price always includes shipping. */
+  transportIncluded?: boolean | null;
+  /** By-order, customs included: the price delivered to Baku before customs; optional. */
+  bakuDeliveryPrice?: number | null;
+  bakuDeliveryPriceCurrency?: PriceCurrency | null;
   creditAvailable?: boolean;
   creditRate?: number;
   barterPossible?: boolean;

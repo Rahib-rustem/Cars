@@ -11,6 +11,11 @@ void main() {
       // TODO
     });
 
+    //Future<MediaDraftResponse> createDraft() async
+    test('test createDraft', () async {
+      // TODO
+    });
+
     //Future discard(DiscardUploadRequest discardUploadRequest) async
     test('test discard', () async {
       // TODO
@@ -18,6 +23,11 @@ void main() {
 
     //Future<PresignResponse> presign(PresignRequest presignRequest) async
     test('test presign', () async {
+      // TODO
+    });
+
+    //Future<PresignResponse> uploadPhoto({ String draftId }) async
+    test('test uploadPhoto', () async {
       // TODO
     });
   });

@@ -31,9 +31,9 @@ import { AsyncStatus, type DealerSalon, type SalonProfileData } from '@cars/type
 import { getApiErrorMessage } from '@cars/shared/errors';
 import type { TranslationKey } from '@cars/shared/i18n';
 import { dashboardApi } from '@/modules/dashboard/services/dashboardApi';
-import { importMediaFromUrl, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
+import { importMediaFromUrl, resolveMediaUploadErrorMessage, uploadFileViaPresign } from '@/shared/hooks/useMediaUpload';
 import { fileContentHash, isDuplicateImageHash } from '@/shared/utils/fileHash';
-import { validateImageFile } from '@cars/shared/media';
+import { validateDealerImageFile } from '@cars/shared/media';
 import { writeSalonPreviewDraft } from '@/modules/dashboard/services/salonPreviewDraft';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import {
@@ -256,11 +256,19 @@ export function SalonVerificationView() {
     if (fieldErrors[key]) setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
   }
 
-  async function handleUploadFile(file: File, mediaType: 'IMAGE' | 'LOGO' | 'COVER' = 'IMAGE'): Promise<string> {
-    const check = validateImageFile(file);
-    if (!check.ok) {
-      throw new Error(t('dash.verify.error.image'));
+  /** The logo/cover rule before anything is sent (a picked file, and a pasted link the browser
+   * could download) — before 2026-10-31 only type/size were checked here, a cover of the wrong
+   * shape went up and came back refused (UPLOAD-INVENTORY INV-008). */
+  async function validateDealerImage(file: File, mediaType: 'LOGO' | 'COVER'): Promise<void> {
+    try {
+      await validateDealerImageFile(file, mediaType);
+    } catch (err: unknown) {
+      throw new Error(resolveMediaUploadErrorMessage(err, t('common.error'), t));
     }
+  }
+
+  async function handleUploadFile(file: File, mediaType: 'LOGO' | 'COVER'): Promise<string> {
+    await validateDealerImage(file, mediaType);
     const hash = await fileContentHash(file);
     const isDuplicate = isDuplicateImageHash(hash, {
       logoHash: logoHashRef.current,
@@ -272,18 +280,22 @@ export function SalonVerificationView() {
     try {
       const url = await uploadFileViaPresign(file, mediaType);
       if (mediaType === 'LOGO') logoHashRef.current = hash;
-      else if (mediaType === 'COVER') coverHashesRef.current.set(url, hash);
+      else coverHashesRef.current.set(url, hash);
       return url;
+    } catch (err: unknown) {
+      throw new Error(resolveMediaUploadErrorMessage(err, t('common.error'), t));
     } finally {
       setMediaBusy(false);
     }
   }
 
-  async function handleImportUrl(url: string, mediaType: 'IMAGE' | 'LOGO' | 'COVER' = 'IMAGE'): Promise<string> {
+  async function handleImportUrl(url: string, mediaType: 'LOGO' | 'COVER'): Promise<string> {
     setMediaBusy(true);
     setActionError('');
     try {
       return await importMediaFromUrl(url, mediaType);
+    } catch (err: unknown) {
+      throw new Error(resolveMediaUploadErrorMessage(err, t('common.error'), t));
     } finally {
       setMediaBusy(false);
     }
@@ -602,6 +614,7 @@ export function SalonVerificationView() {
                     ref={logoUploadRef}
                     deferUpload
                     variant="avatar"
+                    validateFile={(file) => validateDealerImage(file, 'LOGO')}
                     value={form.logoUrl}
                     onChange={(v) => {
                       const next = typeof v === 'string' ? v : v[0] ?? '';
@@ -636,6 +649,7 @@ export function SalonVerificationView() {
                     ref={coverUploadRef}
                     deferUpload
                     variant="cover"
+                    validateFile={(file) => validateDealerImage(file, 'COVER')}
                     multiple
                     maxFiles={MAX_COVERS}
                     value={form.coverPhotoUrls}

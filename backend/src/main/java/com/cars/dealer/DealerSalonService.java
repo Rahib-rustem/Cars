@@ -431,6 +431,15 @@ public class DealerSalonService {
             if (!trustedCovers.contains(cover)) mediaService.confirmUpload(dealer.getUser().getId(), cover, "COVER");
         }
 
+        // the logo was stored as a free string — any URL, another user's file (MEDIA-SEC-007);
+        // a new one must be this dealer's own confirmed upload
+        Long ownerId = dealer.getUser().getId();
+        String newLogo = request.getLogoUrl() == null ? null : request.getLogoUrl().trim();
+        if (newLogo != null && !newLogo.isEmpty()
+                && !newLogo.equals(base.getLogoUrl()) && !newLogo.equals(dealer.getLogoUrl())) {
+            mediaService.requireOwnConfirmedUpload(ownerId, newLogo, java.util.Set.of("LOGO"));
+        }
+
         List<String> addresses;
         if (request.getAddresses() != null) {
             addresses = DealerSalonResponse.resolveAddressList(request.getAddresses(), null);
@@ -472,6 +481,12 @@ public class DealerSalonService {
 
         List<String> docs;
         if (request.getDocuments() != null && !request.getDocuments().isEmpty()) {
+            List<String> knownDocs = base.getDocuments() == null ? List.of() : base.getDocuments();
+            for (String doc : request.getDocuments()) {
+                if (doc != null && !doc.isBlank() && !knownDocs.contains(doc)) {
+                    mediaService.requireOwnConfirmedUpload(ownerId, doc.trim(), java.util.Set.of("DOCUMENT"));
+                }
+            }
             docs = new ArrayList<>(request.getDocuments());
         } else if (base.getDocuments() != null && !base.getDocuments().isEmpty()) {
             // Keep prior verification docs when client omits/empties by accident

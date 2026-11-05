@@ -182,6 +182,8 @@ export function Step4Review({ form, showGuestHint }: Props) {
               current: String(current),
               total: String(total),
             }),
+          play: t('listing.media.trim.play'),
+          pause: t('listing.media.trim.pause'),
         }}
       />
     </div>

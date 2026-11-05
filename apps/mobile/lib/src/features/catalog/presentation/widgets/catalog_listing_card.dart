@@ -169,6 +169,7 @@ class CatalogListingCard extends ConsumerWidget {
       orderListingsEnabled: config.effectiveOrderListingsEnabled,
       approxAzn: l10n.catalogPriceApproxAzn,
       onRequestLabel: l10n.catalogPriceOnRequest,
+      orderTotalAzn: listing.orderTotalAzn,
     );
     if (row == null) {
       return Text(
@@ -191,6 +192,7 @@ class CatalogListingCard extends ConsumerWidget {
       availableByOrder: listing.availableByOrder,
       orderListingsEnabled: config.effectiveOrderListingsEnabled,
       approxAzn: context.l10n.catalogPriceApproxAzn,
+      orderTotalAzn: listing.orderTotalAzn,
     );
     if (row == null) return context.l10n.catalogPriceOnRequest;
     if (row.foreignAmount == null || row.foreignCurrency == null) {
@@ -225,10 +227,10 @@ class CatalogListingCard extends ConsumerWidget {
   }
 
   String _place(BuildContext context, CatalogConfig config) {
-    // The photo already carries the “Sifarişlə” badge. Repeating it here
-    // steals the only line available for the full publication date.
+    // By-order cars are not in a city yet — "Sifarişlə, bugün 21:31", as the
+    // source and web write it (2026-11-03; it used to be left empty here).
     if (config.effectiveOrderListingsEnabled && listing.availableByOrder) {
-      return '';
+      return context.l10n.catalogBadgeAvailableByOrder;
     }
     final location = listing.location?.trim();
     return location != null && location.isNotEmpty ? location : '';

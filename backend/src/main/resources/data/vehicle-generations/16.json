@@ -274,7 +274,7 @@
                   "engineCapacityLiters": 1.0,
                   "engineVolumeCc": 998,
                   "powerHp": 68,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/89faf20897fae2d2ac5a.jpg",
                   "thumbnailUrl": "catalog/thumbs/a96fdc94460358590b9f.jpg"
@@ -305,7 +305,7 @@
                   "engineCapacityLiters": 1.0,
                   "engineVolumeCc": 998,
                   "powerHp": 68,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1eafd0416989c485f184.jpg",
                   "thumbnailUrl": "catalog/thumbs/15c152ba63e736bdb771.jpg"
@@ -3407,7 +3407,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1587,
                   "powerHp": 109,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/642414f2d8f25c859636.jpg",
                   "thumbnailUrl": "catalog/thumbs/b3dccfd5c2172ad1736f.jpg"
@@ -3972,7 +3972,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1397,
                   "powerHp": 95,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cb20594486adb1f25a0f.jpg",
                   "thumbnailUrl": "catalog/thumbs/6d18ed345742685f1607.jpg"
@@ -5730,7 +5730,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 120,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b2ad7cbd4614551eea87.jpg",
                   "thumbnailUrl": "catalog/thumbs/78e7319d9063ca208741.jpg"
@@ -5772,7 +5772,7 @@
                   "engineCapacityLiters": 1.2,
                   "engineVolumeCc": 1199,
                   "powerHp": 130,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8b79b4129b694adef9ba.jpg",
                   "thumbnailUrl": "catalog/thumbs/de7a221129bccc42356f.jpg"
@@ -5822,6 +5822,48 @@
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1199,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "id": "31580",
+                  "modelId": "1687",
+                  "modelName": "5008",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/1fb883cbf1db4cca1eef.jpg",
+                  "powerHp": 130,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/334c49db14c40bcdefbf.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "46",
+          "name": "II Restaylinq",
+          "photoUrl": "catalog/photos/1fb883cbf1db4cca1eef.jpg",
+          "thumbnailUrl": "catalog/thumbs/334c49db14c40bcdefbf.jpg",
+          "yearFrom": 2020,
+          "yearTo": 2024,
+          "yearsLabel": "2020 – 2024"
         },
         {
           "id": "17",
@@ -7902,7 +7944,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1598,
                   "powerHp": 98,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c5dc31120fe572792a95.jpg",
                   "thumbnailUrl": "catalog/thumbs/fd764d64865551b41ef8.jpg"
@@ -7986,7 +8028,7 @@
                   "engineCapacityLiters": 1.2,
                   "engineVolumeCc": 1200,
                   "powerHp": 110,
-                  "seats": null,
+                  "seats": 2,
                   "doors": null,
                   "photoUrl": "catalog/photos/3c176fe0716e3ca30bc5.jpg",
                   "thumbnailUrl": "catalog/thumbs/54952afaa5962ec6f747.jpg"
@@ -8640,8 +8682,8 @@
           "id": "32",
           "name": "I",
           "yearsLabel": "1983 – 1998",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
+          "thumbnailUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
           "categories": [
             {
               "id": "63",
@@ -8664,8 +8706,8 @@
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
+                  "thumbnailUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1600,
                   "powerHp": 103
@@ -8687,8 +8729,8 @@
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
+                  "thumbnailUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1600,
                   "powerHp": 115
@@ -8710,8 +8752,8 @@
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
+                  "thumbnailUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
                   "engineCapacityLiters": 1.9,
                   "engineVolumeCc": 1900,
                   "powerHp": 102
@@ -8733,8 +8775,8 @@
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
+                  "thumbnailUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
                   "engineCapacityLiters": 1.9,
                   "engineVolumeCc": 1900,
                   "powerHp": 120
@@ -8756,8 +8798,8 @@
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
+                  "thumbnailUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
                   "engineCapacityLiters": 1.9,
                   "engineVolumeCc": 1900,
                   "powerHp": 128
@@ -8779,15 +8821,17 @@
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F10%2F04%2F6b0e2f11-4d3f-4c18-8c4e-f35a73790f77%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
+                  "thumbnailUrl": "catalog/photos/a5a3aa1f741669912f5a.jpg",
                   "engineCapacityLiters": 1.9,
                   "engineVolumeCc": 1900,
                   "powerHp": 132
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 1983,
+          "yearTo": 1998
         }
       ]
     }

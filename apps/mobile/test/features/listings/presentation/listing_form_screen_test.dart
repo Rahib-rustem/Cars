@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/theme/app_theme.dart';
 import 'package:avtoline_mobile/src/core/config/app_environment.dart';
@@ -29,6 +30,7 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_media
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 
 void main() {
   for (final width in [320.0, 390.0]) {
@@ -294,10 +296,19 @@ void main() {
       // native gallery picker UI the same way tapping the gallery
       // button would (it calls the exact same coordinator method).
       await _tap(tester, find.text('Qalereyadan seç'));
+      // A guest's photos upload for real the instant they're picked, same
+      // as a signed-in author's (see ListingMediaCoordinator) — the
+      // "upload all" action is only ever a retry for something still
+      // pending, so once every picked photo has already landed as
+      // uploaded it renders disabled rather than hidden outright.
       expect(
-        find.text('Hamısını yüklə'),
-        findsNothing,
-        reason: 'upload is deferred to submit while anonymous',
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, 'Hamısını yüklə'),
+            )
+            .onPressed,
+        isNull,
+        reason: 'every picked photo already finished uploading for real',
       );
 
       // ── Commercial section (price/location), revealed once media is
@@ -758,6 +769,9 @@ final class _Uploader implements ListingMediaUploader {
   Future<void> discard(String publicUrl) async {}
 
   @override
+  Future<bool> isStored(String publicUrl) async => true;
+
+  @override
   Future<UploadedListingMedia> upload(
     ListingMediaAsset asset, {
     required void Function(double progress) onProgress,
@@ -790,6 +804,17 @@ final class _Repo implements ListingRepository {
     lastRequest = request;
     return Success(CarResponse(id: 1));
   }
+
+  @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
+  Future<Result<ListingPriceAssessment>> assessPrice(
+    ListingPriceAssessmentQuery query,
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _FakeAuth implements AuthRepository {

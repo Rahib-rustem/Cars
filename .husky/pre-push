@@ -8,6 +8,7 @@ echo "── pre-push: frontend tests ──────────────
 npm run test || exit 1
 
 echo "── pre-push: backend tests ─────────────────────"
-mvn -f backend/pom.xml -q test || exit 1
+# Own clean build dir: never reuse classes an IDE may be rewriting in backend/target.
+mvn -f backend/pom.xml -q -Dcars.build.dir=target-verify clean test || exit 1
 
 echo "── pre-push: all checks passed ─────────────────"

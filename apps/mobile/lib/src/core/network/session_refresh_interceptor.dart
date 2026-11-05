@@ -7,6 +7,15 @@ final class SessionRefreshInterceptor extends Interceptor {
 
   static const _replayed = 'sessionRefreshReplayed';
 
+  /// Credential calls answer 401 for a wrong code or a dead refresh token —
+  /// refreshing those would loop. Every other auth call (/me on resume,
+  /// logout-all) is an ordinary signed-in call and must refresh like any
+  /// other: skipping all of /auth/ signed users out after 15 minutes in the
+  /// background (AUTH-MOB-020).
+  static final _credentialCall = RegExp(
+    r'/api/mobile/v1/auth/(otp/|refresh$|logout$)',
+  );
+
   final Dio _dio;
   final SessionRefreshCoordinator _coordinator;
 
@@ -18,7 +27,7 @@ final class SessionRefreshInterceptor extends Interceptor {
     final request = err.requestOptions;
     if (err.response?.statusCode != 401 ||
         request.extra[_replayed] == true ||
-        request.path.contains('/api/mobile/v1/auth/')) {
+        _credentialCall.hasMatch(request.path)) {
       handler.next(err);
       return;
     }

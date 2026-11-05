@@ -2078,7 +2078,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1798,
                   "powerHp": 115,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cbbec9be4c8862571a62.jpg",
                   "thumbnailUrl": "catalog/thumbs/9f46b2f4e2d8bc7781e9.jpg"
@@ -2120,7 +2120,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1798,
                   "powerHp": 115,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/340962fd74014f2aead2.jpg",
                   "thumbnailUrl": "catalog/thumbs/5dea09645770d38b5531.jpg"
@@ -9961,7 +9961,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1991,
                   "powerHp": 122,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c5609c976e83e97e0df9.jpg",
                   "thumbnailUrl": "catalog/thumbs/55d21e8abe491af76e56.jpg"
@@ -10003,7 +10003,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1999,
                   "powerHp": 141,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/999fe80ce33ed409ecd7.jpg",
                   "thumbnailUrl": "catalog/thumbs/1207e1f133ae12b019f8.jpg"
@@ -10591,7 +10591,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1840,
                   "powerHp": 100,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/02667da4e0744067faa2.jpg",
                   "thumbnailUrl": "catalog/thumbs/5ed2687a9cbb3e3ef434.jpg"
@@ -10633,7 +10633,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1839,
                   "powerHp": 130,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/5b27ebc70926e4714114.jpg",
                   "thumbnailUrl": "catalog/thumbs/1f2defab8fbaedcb54b8.jpg"
@@ -11811,6 +11811,37 @@
                   "thumbnailUrl": "catalog/thumbs/c11a44a7eb81977df17a.jpg"
                 }
               ]
+            },
+            {
+              "icon": "catalog/icons/d255e5595afb8d5a03be.png",
+              "id": "8",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/d255e5595afb8d5a03be.png",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "doors": 2,
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1496,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "id": "28410",
+                  "modelId": "6357",
+                  "modelName": "Roadster",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/a7a1a497a1c1707fdec4.jpg",
+                  "powerHp": 131,
+                  "seats": 2,
+                  "thumbnailUrl": "catalog/thumbs/42dd70d1399df7c3b949.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Rodster"
             }
           ]
         }
@@ -12940,8 +12971,8 @@
           "id": "32",
           "name": "I",
           "yearsLabel": "1991 – 1998",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
+          "thumbnailUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
           "categories": [
             {
               "id": "3",
@@ -12963,11 +12994,11 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
-                  "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
+                  "thumbnailUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
                   "engineCapacityLiters": 1.5,
-                  "engineVolumeCc": 1500,
+                  "engineVolumeCc": 1498,
                   "powerHp": 115
                 },
                 {
@@ -12987,8 +13018,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
+                  "thumbnailUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1800,
                   "powerHp": 140
@@ -13010,8 +13041,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
+                  "thumbnailUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1800,
                   "powerHp": 145
@@ -13033,8 +13064,8 @@
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
+                  "thumbnailUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1500,
                   "powerHp": 120
@@ -13056,8 +13087,8 @@
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
+                  "thumbnailUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1800,
                   "powerHp": 140
@@ -13079,15 +13110,17 @@
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F36%2F31%2Fd1cc106e-111c-4bfb-a4bb-42c2cc4aca14%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
+                  "thumbnailUrl": "catalog/photos/ca5d4bf2db5c7ca52af2.jpg",
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1800,
                   "powerHp": 145
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 1991,
+          "yearTo": 1998
         }
       ]
     }

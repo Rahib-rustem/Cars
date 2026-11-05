@@ -1,8 +1,12 @@
 package com.cars.mobile;
 
+import com.cars.ai.PriceOutlierService;
+import com.cars.car.CarCondition;
 import com.cars.car.CarResponse;
 import com.cars.car.CarService;
 import com.cars.car.CreateCarRequest;
+import com.cars.car.PriceAssessmentRequest;
+import com.cars.car.PriceCurrency;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
 import com.cars.report.ListingReportReason;
@@ -27,6 +31,8 @@ class MobileListingControllerTest {
     private MobileListingSubmissionService submissionService;
     private MobileListingPolicyService policyService;
     private ListingReportService listingReportService;
+    private PriceOutlierService priceOutlierService;
+    private com.cars.customs.CustomsDutyService customsDutyService;
     private User buyer;
 
     @BeforeEach
@@ -35,9 +41,57 @@ class MobileListingControllerTest {
         submissionService = mock(MobileListingSubmissionService.class);
         policyService = mock(MobileListingPolicyService.class);
         listingReportService = mock(ListingReportService.class);
+        priceOutlierService = mock(PriceOutlierService.class);
+        customsDutyService = mock(com.cars.customs.CustomsDutyService.class);
         controller = new MobileListingController(
-                carService, submissionService, policyService, listingReportService);
+                carService, submissionService, policyService, listingReportService, priceOutlierService,
+                customsDutyService);
         buyer = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
+    }
+
+    /** Web/mobile parity (2026-10-24): the app's price warning comes from the very same service call
+     * as the web form's POST /api/cars/price-assessment — same request in, same answer out. */
+    @Test
+    void priceAssessmentReturnsTheWebServicesAnswerUnchanged() {
+        var request = new PriceAssessmentRequest("Hyundai", "Palisade", 2022, CarCondition.USED,
+                new java.math.BigDecimal("9000"), PriceCurrency.AZN, "Bakı", false, false, false);
+        var answer = new PriceOutlierService.PriceOutlierAssessment(true, true, 12,
+                new java.math.BigDecimal("75000"), new java.math.BigDecimal("60000"),
+                new java.math.BigDecimal("90000"), PriceCurrency.AZN, false);
+        when(priceOutlierService.assess(request)).thenReturn(answer);
+
+        assertEquals(answer, controller.assessPrice(buyer, request).getBody());
+        verify(priceOutlierService).assess(request);
+    }
+
+    @Test
+    void priceAssessmentRequiresASignedInUser() {
+        var request = new PriceAssessmentRequest("Hyundai", "Palisade", 2022, CarCondition.USED,
+                java.math.BigDecimal.TEN, PriceCurrency.AZN, null, null, null, null);
+        assertThrows(ApiException.class, () -> controller.assessPrice(null, request));
+    }
+
+    /** By-order form (2026-11-04): the app's live customs figure is the web form's estimate. */
+    @Test
+    void customsPreviewReturnsTheWebEstimateForADealer() {
+        var request = new com.cars.customs.CustomsDutyRequest(com.cars.car.FuelType.GASOLINE, 2000, 2020,
+                new java.math.BigDecimal("27000"), PriceCurrency.USD, com.cars.customs.CustomsOrigin.OTHER);
+        var answer = new com.cars.customs.CustomsDutyEstimate(new java.math.BigDecimal("11000"),
+                new java.math.BigDecimal("45900"), new java.math.BigDecimal("1.7"), java.util.List.of(),
+                java.time.LocalDateTime.now(), true);
+        when(customsDutyService.estimateOrFail(request)).thenReturn(answer);
+        User dealer = User.builder().id(7L).role(Role.DEALER).build();
+
+        assertEquals(answer, controller.customsPreview(dealer, request).getBody());
+    }
+
+    @Test
+    void customsPreviewIsForDealersOnly() {
+        var request = new com.cars.customs.CustomsDutyRequest(com.cars.car.FuelType.GASOLINE, 2000, 2020,
+                java.math.BigDecimal.TEN, PriceCurrency.USD, null);
+        ApiException forbidden = assertThrows(ApiException.class, () -> controller.customsPreview(buyer, request));
+        assertEquals(ErrorCode.AUTH_FORBIDDEN, forbidden.getErrorCode());
+        assertThrows(ApiException.class, () -> controller.customsPreview(null, request));
     }
 
     @Test

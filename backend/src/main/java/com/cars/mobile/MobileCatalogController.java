@@ -5,6 +5,7 @@ import com.cars.car.CarService;
 import com.cars.car.CatalogSort;
 import com.cars.car.ContactPhoneRevealService;
 import com.cars.car.EngineSizeCc;
+import com.cars.car.ListingViewRecorder;
 import com.cars.car.FuelType;
 import com.cars.car.Transmission;
 import com.cars.location.CityResponse;
@@ -25,6 +26,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -41,6 +43,7 @@ public class MobileCatalogController {
     private static final int MAX_PAGE_SIZE = 50;
 
     private final CarService carService;
+    private final ListingViewRecorder listingViewRecorder;
     private final ContactPhoneRevealService contactPhoneRevealService;
     private final VehicleCatalogService vehicleCatalogService;
     private final CityService cityService;
@@ -182,6 +185,14 @@ public class MobileCatalogController {
     @GetMapping("/listings/{id}")
     public ResponseEntity<MobileCatalogDetailResponse> listing(@PathVariable Long id) {
         return ResponseEntity.ok(MobileCatalogDetailResponse.from(carService.getCarById(id)));
+    }
+
+    /** The app opened this listing's detail screen — counted exactly like the web page's beacon
+     * (once per IP and listing within the dedupe window, public listings only). Always 204. */
+    @PostMapping("/listings/{id}/view")
+    public ResponseEntity<Void> recordView(@PathVariable Long id, HttpServletRequest request) {
+        listingViewRecorder.record(id, request);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/listings/{id}/contact-phone")

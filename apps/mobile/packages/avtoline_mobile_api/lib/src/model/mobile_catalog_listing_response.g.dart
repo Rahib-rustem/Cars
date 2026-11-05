@@ -15,6 +15,10 @@ abstract class _$MobileCatalogListingResponseCWProxy {
 
   MobileCatalogListingResponse creditAvailable(bool? creditAvailable);
 
+  MobileCatalogListingResponse customsDutyEstimate(num? customsDutyEstimate);
+
+  MobileCatalogListingResponse customsIncluded(bool? customsIncluded);
+
   MobileCatalogListingResponse dealerName(String? dealerName);
 
   MobileCatalogListingResponse dealerVerified(bool? dealerVerified);
@@ -68,6 +72,8 @@ abstract class _$MobileCatalogListingResponseCWProxy {
     bool? barterPossible,
     DateTime? createdAt,
     bool? creditAvailable,
+    num? customsDutyEstimate,
+    bool? customsIncluded,
     String? dealerName,
     bool? dealerVerified,
     String? description,
@@ -113,6 +119,14 @@ class _$MobileCatalogListingResponseCWProxyImpl
   @override
   MobileCatalogListingResponse creditAvailable(bool? creditAvailable) =>
       this(creditAvailable: creditAvailable);
+
+  @override
+  MobileCatalogListingResponse customsDutyEstimate(num? customsDutyEstimate) =>
+      this(customsDutyEstimate: customsDutyEstimate);
+
+  @override
+  MobileCatalogListingResponse customsIncluded(bool? customsIncluded) =>
+      this(customsIncluded: customsIncluded);
 
   @override
   MobileCatalogListingResponse dealerName(String? dealerName) =>
@@ -199,6 +213,8 @@ class _$MobileCatalogListingResponseCWProxyImpl
     Object? barterPossible = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? creditAvailable = const $CopyWithPlaceholder(),
+    Object? customsDutyEstimate = const $CopyWithPlaceholder(),
+    Object? customsIncluded = const $CopyWithPlaceholder(),
     Object? dealerName = const $CopyWithPlaceholder(),
     Object? dealerVerified = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),
@@ -237,6 +253,14 @@ class _$MobileCatalogListingResponseCWProxyImpl
           ? _value.creditAvailable
           // ignore: cast_nullable_to_non_nullable
           : creditAvailable as bool?,
+      customsDutyEstimate: customsDutyEstimate == const $CopyWithPlaceholder()
+          ? _value.customsDutyEstimate
+          // ignore: cast_nullable_to_non_nullable
+          : customsDutyEstimate as num?,
+      customsIncluded: customsIncluded == const $CopyWithPlaceholder()
+          ? _value.customsIncluded
+          // ignore: cast_nullable_to_non_nullable
+          : customsIncluded as bool?,
       dealerName: dealerName == const $CopyWithPlaceholder()
           ? _value.dealerName
           // ignore: cast_nullable_to_non_nullable
@@ -344,6 +368,11 @@ MobileCatalogListingResponse _$MobileCatalogListingResponseFromJson(
       (v) => v == null ? null : DateTime.parse(v as String),
     ),
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
+    customsDutyEstimate: $checkedConvert(
+      'customsDutyEstimate',
+      (v) => v as num?,
+    ),
+    customsIncluded: $checkedConvert('customsIncluded', (v) => v as bool?),
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
     dealerVerified: $checkedConvert('dealerVerified', (v) => v as bool?),
     description: $checkedConvert('description', (v) => v as String?),
@@ -381,6 +410,8 @@ Map<String, dynamic> _$MobileCatalogListingResponseToJson(
   'barterPossible': ?instance.barterPossible,
   'createdAt': ?instance.createdAt?.toIso8601String(),
   'creditAvailable': ?instance.creditAvailable,
+  'customsDutyEstimate': ?instance.customsDutyEstimate,
+  'customsIncluded': ?instance.customsIncluded,
   'dealerName': ?instance.dealerName,
   'dealerVerified': ?instance.dealerVerified,
   'description': ?instance.description,

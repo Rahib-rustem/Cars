@@ -1,4 +1,4 @@
-import { BUSINESS_DOCUMENT_MEDIA, LISTING_MEDIA } from './constants';
+import { LISTING_MEDIA } from './constants';
 import { inspectImageQuality } from './imageQuality';
 import { readFileHeader, sniffImageContentType, sniffVideoContentType } from './sniffMedia';
 
@@ -10,11 +10,20 @@ export type MediaValidationError =
   | 'duration'
   | 'blur'
   | 'framed'
-  | 'screenshot';
+  | 'screenshot'
+  /** Not a rejection — the video exceeds maxVideoSeconds but is still within
+   * maxRawVideoSecondsBeforeTrim. The caller should open the trim UI, not show an error. */
+  | 'needsTrim';
 
 export interface MediaValidationResult {
   ok: boolean;
   error?: MediaValidationError;
+}
+
+export interface VideoValidationResult extends MediaValidationResult {
+  /** Set whenever the duration probe actually ran (success or 'duration'/'needsTrim') — lets
+   * the trim UI open pre-seeded with the real duration without re-probing the file. */
+  durationSeconds?: number;
 }
 
 export function validateImageFile(file: File): MediaValidationResult {
@@ -43,20 +52,12 @@ export function validateVideoFile(file: File): MediaValidationResult {
   return { ok: true };
 }
 
-export function validateBusinessDocumentFile(file: File): MediaValidationResult {
-  if (!file || file.size <= 0) {
-    return { ok: false, error: 'empty' };
-  }
-  if (!BUSINESS_DOCUMENT_MEDIA.types.includes(file.type as (typeof BUSINESS_DOCUMENT_MEDIA.types)[number])) {
-    return { ok: false, error: 'type' };
-  }
-  if (file.size > BUSINESS_DOCUMENT_MEDIA.maxBytes) {
-    return { ok: false, error: 'size' };
-  }
-  return { ok: true };
-}
-
-/** Listing photos: size + magic bytes + dimensions + blur/frame/screenshot heuristics. */
+/**
+ * Listing photos: size + magic bytes + dimensions (incl. the 40 MP cap) + blur/frame/screenshot
+ * heuristics. Size and type are checked first, from the file's metadata and header only — a file
+ * over 10 MB is refused before it is ever decoded, so a huge pick cannot freeze a phone. The photo
+ * is decoded once.
+ */
 export async function validateListingImageFile(file: File): Promise<MediaValidationResult> {
   if (!file || file.size <= 0) {
     return { ok: false, error: 'empty' };
@@ -87,7 +88,8 @@ export async function validateListingImageFile(file: File): Promise<MediaValidat
       const maxEdge = Math.max(bitmap.width, bitmap.height);
       if (
         minEdge < LISTING_MEDIA.minImageEdgePx ||
-        maxEdge > LISTING_MEDIA.maxImageEdgePx
+        maxEdge > LISTING_MEDIA.maxImageEdgePx ||
+        bitmap.width * bitmap.height > LISTING_MEDIA.maxImagePixels
       ) {
         return { ok: false, error: 'dimensions' };
       }
@@ -137,7 +139,7 @@ function probeVideoDurationSeconds(file: File): Promise<number> {
 }
 
 /** Listing video: size + magic bytes (+ optional MIME) + duration bounds. */
-export async function validateListingVideoFile(file: File): Promise<MediaValidationResult> {
+export async function validateListingVideoFile(file: File): Promise<VideoValidationResult> {
   if (!file || file.size <= 0) {
     return { ok: false, error: 'empty' };
   }
@@ -170,16 +172,27 @@ export async function validateListingVideoFile(file: File): Promise<MediaValidat
 
   try {
     const duration = await probeVideoDurationSeconds(file);
-    if (
-      duration < LISTING_MEDIA.minVideoSeconds ||
-      duration > LISTING_MEDIA.maxVideoSeconds
-    ) {
-      return { ok: false, error: 'duration' };
-    }
+    return { ...classifyVideoDuration(duration), durationSeconds: duration };
   } catch {
     return { ok: false, error: 'type' };
   }
+}
 
+/**
+ * Pure duration-threshold decision, split out from validateListingVideoFile so it's testable
+ * without mocking an HTMLVideoElement (jsdom has no real media pipeline — probeVideoDurationSeconds
+ * itself isn't practically unit-testable, but the actual rule it feeds into is).
+ */
+export function classifyVideoDuration(durationSeconds: number): Pick<VideoValidationResult, 'ok' | 'error'> {
+  if (
+    durationSeconds < LISTING_MEDIA.minVideoSeconds ||
+    durationSeconds > LISTING_MEDIA.maxRawVideoSecondsBeforeTrim
+  ) {
+    return { ok: false, error: 'duration' };
+  }
+  if (durationSeconds > LISTING_MEDIA.maxVideoSeconds) {
+    return { ok: false, error: 'needsTrim' };
+  }
   return { ok: true };
 }
 

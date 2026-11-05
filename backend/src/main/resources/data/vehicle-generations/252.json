@@ -3,55 +3,15 @@
   "source": "cars-catalog",
   "makeId": "252",
   "makeName": "Mercedes-Maybach",
-  "fetchedAt": "2026-07-12T16:27:40.680001+00:00",
+  "fetchedAt": "2026-10-16T09:14:20.687988+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
   "modelCount": 18,
   "models": [
     {
       "modelId": "9002",
       "modelName": "57",
       "generations": [
-        {
-          "id": "32",
-          "name": "I",
-          "yearsLabel": "2002 – 2010",
-          "yearFrom": 2002,
-          "yearTo": 2010,
-          "photoUrl": "catalog/photos/a575cacbf956ebe84343.jpg",
-          "thumbnailUrl": "catalog/thumbs/b3d79a0cde3c8dc8baea.jpg",
-          "categories": [
-            {
-              "id": "1",
-              "name": "Sedan",
-              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
-              "modifications": [
-                {
-                  "id": "1201",
-                  "optionName": "",
-                  "modelId": "9002",
-                  "modelName": "57",
-                  "generationId": "32",
-                  "generationName": "I",
-                  "categoryId": "1",
-                  "categoryName": "Sedan",
-                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "1",
-                  "gearName": "Arxa",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
-                  "engineCapacityLiters": 5.5,
-                  "engineVolumeCc": 5513,
-                  "powerHp": 550,
-                  "seats": 4,
-                  "doors": 4,
-                  "photoUrl": "catalog/photos/a575cacbf956ebe84343.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b3d79a0cde3c8dc8baea.jpg"
-                }
-              ]
-            }
-          ]
-        },
         {
           "id": "45",
           "name": "II",
@@ -100,6 +60,48 @@
       "modelId": "9003",
       "modelName": "62",
       "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2002 – 2010",
+          "yearFrom": 2002,
+          "yearTo": 2010,
+          "photoUrl": "catalog/photos/d28159c40636b0d685b1.jpg",
+          "thumbnailUrl": "catalog/thumbs/1f3f9cc1b066acb3799b.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "icon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+              "modifications": [
+                {
+                  "id": "1205",
+                  "optionName": "",
+                  "modelId": "9003",
+                  "modelName": "62",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 5.5,
+                  "engineVolumeCc": 5513,
+                  "powerHp": 550,
+                  "seats": 4,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/d28159c40636b0d685b1.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1f3f9cc1b066acb3799b.jpg"
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "44",
           "name": "I Restaylinq",
@@ -333,6 +335,48 @@
               ]
             }
           ]
+        },
+        {
+          "id": "46",
+          "name": "II Restaylinq",
+          "yearsLabel": "2023 – i.z.",
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/2fd8a819aa36896461f1.jpg",
+          "thumbnailUrl": "catalog/thumbs/7b055435adf68fcfda1f.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "84037",
+                  "optionName": "GLS 600 4MATIC",
+                  "modelId": "4018",
+                  "modelName": "GLS 600 4MATIC",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3982,
+                  "powerHp": 557,
+                  "seats": 4,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2fd8a819aa36896461f1.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7b055435adf68fcfda1f.jpg"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -394,8 +438,8 @@
           "yearsLabel": "2017 – 2019",
           "yearFrom": 2017,
           "yearTo": 2019,
-          "photoUrl": "catalog/photos/fde806b04162928cd54e.jpg",
-          "thumbnailUrl": "catalog/thumbs/0882c0597f602959a90e.jpg",
+          "photoUrl": "catalog/photos/60306c1e89400e9ba201.jpg",
+          "thumbnailUrl": "catalog/thumbs/5789ba894642912883c4.jpg",
           "categories": [
             {
               "id": "1",
@@ -423,8 +467,8 @@
                   "powerHp": 367,
                   "seats": 4,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/fde806b04162928cd54e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0882c0597f602959a90e.jpg"
+                  "photoUrl": "catalog/photos/60306c1e89400e9ba201.jpg",
+                  "thumbnailUrl": "catalog/thumbs/5789ba894642912883c4.jpg"
                 }
               ]
             }
@@ -478,8 +522,8 @@
           "yearsLabel": "2020 – i.z.",
           "yearFrom": 2020,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/4e53d91f46af717887ac.jpg",
-          "thumbnailUrl": "catalog/thumbs/c368f96268771b831030.jpg",
+          "photoUrl": "catalog/photos/e52fbfc1cfeb77ecdffc.jpg",
+          "thumbnailUrl": "catalog/thumbs/f6ab7b599700e1ce45d2.jpg",
           "categories": [
             {
               "id": "1",
@@ -507,8 +551,8 @@
                   "powerHp": 367,
                   "seats": 4,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/4e53d91f46af717887ac.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c368f96268771b831030.jpg"
+                  "photoUrl": "catalog/photos/e52fbfc1cfeb77ecdffc.jpg",
+                  "thumbnailUrl": "catalog/thumbs/f6ab7b599700e1ce45d2.jpg"
                 }
               ]
             }
@@ -574,8 +618,8 @@
           "yearsLabel": "2017 – 2019",
           "yearFrom": 2017,
           "yearTo": 2019,
-          "photoUrl": "catalog/photos/215b33671f6cfa23eb4f.jpg",
-          "thumbnailUrl": "catalog/thumbs/1017d69f3b9eb81bd173.jpg",
+          "photoUrl": "catalog/photos/9aee54807f57d4dfb8af.jpg",
+          "thumbnailUrl": "catalog/thumbs/e179fe0c0f85c38320eb.jpg",
           "categories": [
             {
               "id": "11",
@@ -603,8 +647,8 @@
                   "powerHp": 630,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/215b33671f6cfa23eb4f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1017d69f3b9eb81bd173.jpg"
+                  "photoUrl": "catalog/photos/9aee54807f57d4dfb8af.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e179fe0c0f85c38320eb.jpg"
                 }
               ]
             }
@@ -668,8 +712,8 @@
           "id": "20",
           "name": "VI (X222)",
           "yearsLabel": "2014 – 2017",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F53%2F1eeb7151-45fd-4def-b85c-2fb90d77d2c3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F53%2F1eeb7151-45fd-4def-b85c-2fb90d77d2c3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/5dd22b21cf73081ba0a2.jpg",
+          "thumbnailUrl": "catalog/photos/5dd22b21cf73081ba0a2.jpg",
           "categories": [
             {
               "id": "1",
@@ -692,15 +736,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F53%2F1eeb7151-45fd-4def-b85c-2fb90d77d2c3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F53%2F1eeb7151-45fd-4def-b85c-2fb90d77d2c3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "photoUrl": "catalog/photos/5dd22b21cf73081ba0a2.jpg",
+                  "thumbnailUrl": "catalog/photos/5dd22b21cf73081ba0a2.jpg",
                   "engineCapacityLiters": 4.7,
                   "engineVolumeCc": 4700,
                   "powerHp": 455
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2014,
+          "yearTo": 2017
         }
       ]
     },
@@ -712,8 +758,8 @@
           "id": "22",
           "name": "VII (Z223)",
           "yearsLabel": "2020 – 2026",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/a536c772b9241658336e.jpg",
+          "thumbnailUrl": "catalog/photos/a536c772b9241658336e.jpg",
           "categories": [
             {
               "id": "1",
@@ -736,22 +782,24 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "photoUrl": "catalog/photos/a536c772b9241658336e.jpg",
+                  "thumbnailUrl": "catalog/photos/a536c772b9241658336e.jpg",
                   "engineCapacityLiters": 4.0,
                   "engineVolumeCc": 4000,
                   "powerHp": 503
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2020,
+          "yearTo": 2026
         },
         {
           "id": "2235",
           "name": "VI Restaylinq 2 (X222)",
           "yearsLabel": "2018 – 2020",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2F04aeedb8-2c48-4469-bdcd-ebae2cfae2e5%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2F04aeedb8-2c48-4469-bdcd-ebae2cfae2e5%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/bf4cc1bc141b29da01ff.jpg",
+          "thumbnailUrl": "catalog/photos/bf4cc1bc141b29da01ff.jpg",
           "categories": [
             {
               "id": "1",
@@ -774,15 +822,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2F04aeedb8-2c48-4469-bdcd-ebae2cfae2e5%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2F04aeedb8-2c48-4469-bdcd-ebae2cfae2e5%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "photoUrl": "catalog/photos/bf4cc1bc141b29da01ff.jpg",
+                  "thumbnailUrl": "catalog/photos/bf4cc1bc141b29da01ff.jpg",
                   "engineCapacityLiters": 4.0,
                   "engineVolumeCc": 4000,
                   "powerHp": 469
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2018,
+          "yearTo": 2020
         }
       ]
     },
@@ -794,8 +844,8 @@
           "id": "22",
           "name": "VII (Z223)",
           "yearsLabel": "2020 – 2026",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/a536c772b9241658336e.jpg",
+          "thumbnailUrl": "catalog/photos/a536c772b9241658336e.jpg",
           "categories": [
             {
               "id": "1",
@@ -818,15 +868,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "photoUrl": "catalog/photos/a536c772b9241658336e.jpg",
+                  "thumbnailUrl": "catalog/photos/a536c772b9241658336e.jpg",
                   "engineCapacityLiters": 6.0,
                   "engineVolumeCc": 6000,
                   "powerHp": 612
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2020,
+          "yearTo": 2026
         }
       ]
     },
@@ -838,8 +890,8 @@
           "id": "21",
           "name": "VI Restaylinq (X222)",
           "yearsLabel": "2017 – 2019",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F09%2F14%2F12%2F19%2F53%2Fd168fe4b-8ec1-4731-b291-16b62690965a%2F70713_ms_J2T9hoRrcObfVQA1c9w.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F09%2F14%2F12%2F19%2F53%2Fd168fe4b-8ec1-4731-b291-16b62690965a%2F70713_ms_J2T9hoRrcObfVQA1c9w.jpg",
+          "photoUrl": "catalog/photos/d9bd9d64886e3a72cf3f.jpg",
+          "thumbnailUrl": "catalog/photos/d9bd9d64886e3a72cf3f.jpg",
           "categories": [
             {
               "id": "1",
@@ -862,15 +914,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F09%2F14%2F12%2F19%2F53%2Fd168fe4b-8ec1-4731-b291-16b62690965a%2F70713_ms_J2T9hoRrcObfVQA1c9w.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F09%2F14%2F12%2F19%2F53%2Fd168fe4b-8ec1-4731-b291-16b62690965a%2F70713_ms_J2T9hoRrcObfVQA1c9w.jpg",
+                  "photoUrl": "catalog/photos/d9bd9d64886e3a72cf3f.jpg",
+                  "thumbnailUrl": "catalog/photos/d9bd9d64886e3a72cf3f.jpg",
                   "engineCapacityLiters": 4.0,
                   "engineVolumeCc": 4000,
                   "powerHp": 469
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2017,
+          "yearTo": 2019
         }
       ]
     },
@@ -882,8 +936,8 @@
           "id": "22",
           "name": "VII (Z223)",
           "yearsLabel": "2020 – 2026",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/a536c772b9241658336e.jpg",
+          "thumbnailUrl": "catalog/photos/a536c772b9241658336e.jpg",
           "categories": [
             {
               "id": "1",
@@ -906,15 +960,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "photoUrl": "catalog/photos/a536c772b9241658336e.jpg",
+                  "thumbnailUrl": "catalog/photos/a536c772b9241658336e.jpg",
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 3000,
                   "powerHp": 380
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2020,
+          "yearTo": 2026
         }
       ]
     },
@@ -926,8 +982,8 @@
           "id": "22",
           "name": "VII (Z223)",
           "yearsLabel": "2020 – 2026",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/a536c772b9241658336e.jpg",
+          "thumbnailUrl": "catalog/photos/a536c772b9241658336e.jpg",
           "categories": [
             {
               "id": "1",
@@ -950,8 +1006,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F48%2Ff69469b5-c2df-4f26-8359-3f8dd86d4909%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "photoUrl": "catalog/photos/a536c772b9241658336e.jpg",
+                  "thumbnailUrl": "catalog/photos/a536c772b9241658336e.jpg",
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 3000,
                   "batteryCapacity": 28.6,
@@ -959,7 +1015,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2020,
+          "yearTo": 2026
         }
       ]
     },
@@ -971,8 +1029,8 @@
           "id": "20",
           "name": "VI (X222)",
           "yearsLabel": "2014 – 2017",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F53%2F1eeb7151-45fd-4def-b85c-2fb90d77d2c3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F53%2F1eeb7151-45fd-4def-b85c-2fb90d77d2c3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+          "photoUrl": "catalog/photos/5dd22b21cf73081ba0a2.jpg",
+          "thumbnailUrl": "catalog/photos/5dd22b21cf73081ba0a2.jpg",
           "categories": [
             {
               "id": "1",
@@ -995,15 +1053,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F53%2F1eeb7151-45fd-4def-b85c-2fb90d77d2c3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F03%2F53%2F1eeb7151-45fd-4def-b85c-2fb90d77d2c3%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
+                  "photoUrl": "catalog/photos/5dd22b21cf73081ba0a2.jpg",
+                  "thumbnailUrl": "catalog/photos/5dd22b21cf73081ba0a2.jpg",
                   "engineCapacityLiters": 4.7,
                   "engineVolumeCc": 4700,
                   "powerHp": 455
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2014,
+          "yearTo": 2017
         }
       ]
     }

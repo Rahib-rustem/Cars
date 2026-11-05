@@ -9,6 +9,13 @@ part of 'mobile_catalog_detail_response.dart';
 abstract class _$MobileCatalogDetailResponseCWProxy {
   MobileCatalogDetailResponse availableByOrder(bool? availableByOrder);
 
+  MobileCatalogDetailResponse bakuDeliveryPrice(num? bakuDeliveryPrice);
+
+  MobileCatalogDetailResponse bakuDeliveryPriceCurrency(
+    MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum?
+    bakuDeliveryPriceCurrency,
+  );
+
   MobileCatalogDetailResponse barterPossible(bool? barterPossible);
 
   MobileCatalogDetailResponse bodyType(String? bodyType);
@@ -22,6 +29,8 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
   MobileCatalogDetailResponse createdAt(DateTime? createdAt);
 
   MobileCatalogDetailResponse creditAvailable(bool? creditAvailable);
+
+  MobileCatalogDetailResponse customsDutyEstimate(num? customsDutyEstimate);
 
   MobileCatalogDetailResponse customsIncluded(bool? customsIncluded);
 
@@ -117,6 +126,9 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
   /// ````
   MobileCatalogDetailResponse call({
     bool? availableByOrder,
+    num? bakuDeliveryPrice,
+    MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum?
+    bakuDeliveryPriceCurrency,
     bool? barterPossible,
     String? bodyType,
     String? color,
@@ -124,6 +136,7 @@ abstract class _$MobileCatalogDetailResponseCWProxy {
     String? contactName,
     DateTime? createdAt,
     bool? creditAvailable,
+    num? customsDutyEstimate,
     bool? customsIncluded,
     String? dealerName,
     bool? dealerOfficialRepresentative,
@@ -179,6 +192,16 @@ class _$MobileCatalogDetailResponseCWProxyImpl
       this(availableByOrder: availableByOrder);
 
   @override
+  MobileCatalogDetailResponse bakuDeliveryPrice(num? bakuDeliveryPrice) =>
+      this(bakuDeliveryPrice: bakuDeliveryPrice);
+
+  @override
+  MobileCatalogDetailResponse bakuDeliveryPriceCurrency(
+    MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum?
+    bakuDeliveryPriceCurrency,
+  ) => this(bakuDeliveryPriceCurrency: bakuDeliveryPriceCurrency);
+
+  @override
   MobileCatalogDetailResponse barterPossible(bool? barterPossible) =>
       this(barterPossible: barterPossible);
 
@@ -204,6 +227,10 @@ class _$MobileCatalogDetailResponseCWProxyImpl
   @override
   MobileCatalogDetailResponse creditAvailable(bool? creditAvailable) =>
       this(creditAvailable: creditAvailable);
+
+  @override
+  MobileCatalogDetailResponse customsDutyEstimate(num? customsDutyEstimate) =>
+      this(customsDutyEstimate: customsDutyEstimate);
 
   @override
   MobileCatalogDetailResponse customsIncluded(bool? customsIncluded) =>
@@ -364,6 +391,8 @@ class _$MobileCatalogDetailResponseCWProxyImpl
   /// ````
   MobileCatalogDetailResponse call({
     Object? availableByOrder = const $CopyWithPlaceholder(),
+    Object? bakuDeliveryPrice = const $CopyWithPlaceholder(),
+    Object? bakuDeliveryPriceCurrency = const $CopyWithPlaceholder(),
     Object? barterPossible = const $CopyWithPlaceholder(),
     Object? bodyType = const $CopyWithPlaceholder(),
     Object? color = const $CopyWithPlaceholder(),
@@ -371,6 +400,7 @@ class _$MobileCatalogDetailResponseCWProxyImpl
     Object? contactName = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? creditAvailable = const $CopyWithPlaceholder(),
+    Object? customsDutyEstimate = const $CopyWithPlaceholder(),
     Object? customsIncluded = const $CopyWithPlaceholder(),
     Object? dealerName = const $CopyWithPlaceholder(),
     Object? dealerOfficialRepresentative = const $CopyWithPlaceholder(),
@@ -417,6 +447,16 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.availableByOrder
           // ignore: cast_nullable_to_non_nullable
           : availableByOrder as bool?,
+      bakuDeliveryPrice: bakuDeliveryPrice == const $CopyWithPlaceholder()
+          ? _value.bakuDeliveryPrice
+          // ignore: cast_nullable_to_non_nullable
+          : bakuDeliveryPrice as num?,
+      bakuDeliveryPriceCurrency:
+          bakuDeliveryPriceCurrency == const $CopyWithPlaceholder()
+          ? _value.bakuDeliveryPriceCurrency
+          // ignore: cast_nullable_to_non_nullable
+          : bakuDeliveryPriceCurrency
+                as MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum?,
       barterPossible: barterPossible == const $CopyWithPlaceholder()
           ? _value.barterPossible
           // ignore: cast_nullable_to_non_nullable
@@ -445,6 +485,10 @@ class _$MobileCatalogDetailResponseCWProxyImpl
           ? _value.creditAvailable
           // ignore: cast_nullable_to_non_nullable
           : creditAvailable as bool?,
+      customsDutyEstimate: customsDutyEstimate == const $CopyWithPlaceholder()
+          ? _value.customsDutyEstimate
+          // ignore: cast_nullable_to_non_nullable
+          : customsDutyEstimate as num?,
       customsIncluded: customsIncluded == const $CopyWithPlaceholder()
           ? _value.customsIncluded
           // ignore: cast_nullable_to_non_nullable
@@ -627,6 +671,14 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
 ) => $checkedCreate('MobileCatalogDetailResponse', json, ($checkedConvert) {
   final val = MobileCatalogDetailResponse(
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
+    bakuDeliveryPrice: $checkedConvert('bakuDeliveryPrice', (v) => v as num?),
+    bakuDeliveryPriceCurrency: $checkedConvert(
+      'bakuDeliveryPriceCurrency',
+      (v) => $enumDecodeNullable(
+        _$MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnumEnumMap,
+        v,
+      ),
+    ),
     barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
     bodyType: $checkedConvert('bodyType', (v) => v as String?),
     color: $checkedConvert('color', (v) => v as String?),
@@ -637,6 +689,10 @@ MobileCatalogDetailResponse _$MobileCatalogDetailResponseFromJson(
       (v) => v == null ? null : DateTime.parse(v as String),
     ),
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
+    customsDutyEstimate: $checkedConvert(
+      'customsDutyEstimate',
+      (v) => v as num?,
+    ),
     customsIncluded: $checkedConvert('customsIncluded', (v) => v as bool?),
     dealerName: $checkedConvert('dealerName', (v) => v as String?),
     dealerOfficialRepresentative: $checkedConvert(
@@ -711,6 +767,10 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   MobileCatalogDetailResponse instance,
 ) => <String, dynamic>{
   'availableByOrder': ?instance.availableByOrder,
+  'bakuDeliveryPrice': ?instance.bakuDeliveryPrice,
+  'bakuDeliveryPriceCurrency':
+      ?_$MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnumEnumMap[instance
+          .bakuDeliveryPriceCurrency],
   'barterPossible': ?instance.barterPossible,
   'bodyType': ?instance.bodyType,
   'color': ?instance.color,
@@ -718,6 +778,7 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'contactName': ?instance.contactName,
   'createdAt': ?instance.createdAt?.toIso8601String(),
   'creditAvailable': ?instance.creditAvailable,
+  'customsDutyEstimate': ?instance.customsDutyEstimate,
   'customsIncluded': ?instance.customsIncluded,
   'dealerName': ?instance.dealerName,
   'dealerOfficialRepresentative': ?instance.dealerOfficialRepresentative,
@@ -760,6 +821,12 @@ Map<String, dynamic> _$MobileCatalogDetailResponseToJson(
   'viewCount': ?instance.viewCount,
   'vinVerified': ?instance.vinVerified,
   'year': ?instance.year,
+};
+
+const _$MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnumEnumMap = {
+  MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum.AZN: 'AZN',
+  MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum.USD: 'USD',
+  MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum.EUR: 'EUR',
 };
 
 const _$MobileCatalogDetailResponsePriceCurrencyEnumEnumMap = {

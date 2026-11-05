@@ -7,6 +7,8 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
+  // e2e stand (scripts/e2e/stack.sh): its own dep-optimizer cache, never the dev server's
+  cacheDir: process.env.VITE_CACHE_DIR?.trim() || 'node_modules/.vite',
   resolve: {
     alias: {
       '@': path.resolve(rootDir, './src'),

@@ -43,7 +43,7 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1497,
                   "powerHp": 748,
-                  "seats": null,
+                  "seats": 5,
                   "doors": null,
                   "photoUrl": "catalog/photos/1814181ab75415552b21.jpg",
                   "thumbnailUrl": "catalog/thumbs/173be1503a5aa6eb73a4.jpg"

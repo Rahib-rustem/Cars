@@ -86,8 +86,10 @@ public class SecurityConfig {
                     // Low-stakes fire-and-forget view counter — anonymous visitors may not
                     // have a CSRF cookie yet on a cold first visit; not worth the fragility.
                     // Telegram/WhatsApp call their webhooks directly — no session/CSRF cookie at all.
+                    // The public customs calculator is a stateless read (nothing is written for the
+                    // caller) and is usually a cold visitor's first API call, before any cookie.
                     .ignoringRequestMatchers("/ws/**", "/api/cars/*/view", "/api/telegram/webhook",
-                            "/api/whatsapp/webhook", "/api/mobile/**")
+                            "/api/whatsapp/webhook", "/api/mobile/**", "/api/customs/calculate")
             )
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -119,7 +121,7 @@ public class SecurityConfig {
                                 "/api/auth/admin/setup-status", "/api/auth/admin/register")
                         .permitAll();
                 auth.requestMatchers("/api/auth/logout", "/api/auth/refresh").permitAll();
-                auth.requestMatchers("/api/auth/me", "/api/auth/ws-ticket").authenticated();
+                auth.requestMatchers("/api/auth/me", "/api/auth/ws-ticket", "/api/auth/logout-all").authenticated();
                 // Fail closed: adding a new auth endpoint must include an explicit access rule.
                 auth.requestMatchers("/api/auth/**").denyAll();
                 auth.requestMatchers("/api/mobile/v1/auth/otp/send", "/api/mobile/v1/auth/otp/verify",
@@ -127,11 +129,19 @@ public class SecurityConfig {
                                 "/api/mobile/v1/app-config")
                         .permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/catalog/**").permitAll();
+                // view beacon — public like the web's POST /api/cars/*/view
+                auth.requestMatchers(HttpMethod.POST, "/api/mobile/v1/catalog/listings/*/view").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/mobile/v1/search/**").permitAll();
                 auth.requestMatchers("/api/mobile/v1/auth/me", "/api/mobile/v1/auth/logout-all")
                         .authenticated();
                 auth.requestMatchers("/api/mobile/v1/devices", "/api/mobile/v1/devices/**")
                         .authenticated();
+                // Same as /api/media: a not-yet-signed-in app user uploads scoped to an anonymous
+                // draftId — MediaService enforces the scoping, kinds (IMAGE/VIDEO) and rate limits.
+                auth.requestMatchers("/api/mobile/v1/media/draft", "/api/mobile/v1/media/presign",
+                                "/api/mobile/v1/media/confirm", "/api/mobile/v1/media/photos",
+                                "/api/mobile/v1/media/discard")
+                        .permitAll();
                 auth.requestMatchers("/api/mobile/v1/media/**").authenticated();
                 auth.requestMatchers("/api/mobile/v1/favorites", "/api/mobile/v1/favorites/**")
                         .authenticated();
@@ -175,12 +185,19 @@ public class SecurityConfig {
                 auth.requestMatchers(HttpMethod.GET, "/api/seo/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/search/**").permitAll();
                 auth.requestMatchers(HttpMethod.GET, "/api/content/**").permitAll();
+                // Anonymous calculator page; per-IP throttled in CustomsDutyController.
+                auth.requestMatchers(HttpMethod.POST, "/api/customs/calculate").permitAll();
+                auth.requestMatchers(HttpMethod.POST, "/api/customs/preview").hasAnyRole("DEALER", "ADMIN");
                 auth.requestMatchers(HttpMethod.GET, "/media/files/**").permitAll();
                 auth.requestMatchers(HttpMethod.HEAD, "/media/files/**").permitAll();
                 auth.requestMatchers("/api/dashboard/**").hasRole("DEALER");
                 auth.requestMatchers("/api/account/**").hasAnyRole("BUYER", "DEALER", "ADMIN");
-                auth.requestMatchers("/api/media/presign").hasAnyRole("DEALER", "BUYER", "ADMIN");
-                auth.requestMatchers(HttpMethod.PUT, "/api/media/local/**").hasAnyRole("DEALER", "BUYER", "ADMIN");
+                // Presign/confirm/draft are open to anonymous guests filling out create-listing
+                // before the publish-time OTP step — MediaService itself enforces the real
+                // scoping (userId- or draftId-prefixed storage keys, IP rate limiting on draft
+                // minting) rather than a role check here. See MediaPresignController.
+                auth.requestMatchers("/api/media/draft", "/api/media/presign", "/api/media/confirm", "/api/media/photos", "/api/media/discard").permitAll();
+                auth.requestMatchers(HttpMethod.PUT, "/api/media/local/**").permitAll();
                 if (prod) {
                     auth.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").denyAll();
                 } else {

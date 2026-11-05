@@ -44,6 +44,13 @@ void main() {
     await tester.tap(find.text('Məxfilik siyasəti'));
     await tester.pump();
     expect(opener.opened?.path, '/sehifeler/mexfilik');
+
+    // the web footer's legal group also links the useful-legislation page
+    await tester.scrollUntilVisible(find.text('Faydalı qanunlar'), 100);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Faydalı qanunlar'));
+    await tester.pump();
+    expect(opener.opened?.path, '/sehifeler/qanunlar');
   });
 }
 

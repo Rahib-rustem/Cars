@@ -106,8 +106,9 @@ void main() {
     );
   });
 
-  test('a guest author (no session yet) gets a brief simulated preloader on '
-      'pick instead of a real upload, matching web', () async {
+  test('a guest author (no session yet) auto-uploads a photo for real too — '
+      'draftId-scoped uploading replaced the old simulated preloader, '
+      'matching web', () async {
     final form = ListingFormController(
       ownerId: 42,
       catalog: const _Catalog(),
@@ -123,24 +124,178 @@ void main() {
     );
     await coordinator.initialize();
 
-    final pick = coordinator.pickGallery();
-    // Mid-flight, before the simulated delay elapses: already showing
-    // the same preloader a real upload would use.
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await coordinator.pickGallery();
+
+    // Settles to uploaded with a real publicUrl — a guest's upload is no
+    // longer deferred or faked; it goes through the exact same real
+    // upload() call an authenticated pick does (see ApiListingMediaUploader
+    // threading a draftId through presign/confirm when isAnonymous).
     expect(
       coordinator.uploads.items.single.status,
-      ListingMediaUploadStatus.uploading,
+      ListingMediaUploadStatus.uploaded,
     );
-
-    await pick;
-
-    // Settles back to queued — nothing was actually sent anywhere, so
-    // there's no auth to upload against yet.
     expect(
-      coordinator.uploads.items.single.status,
-      ListingMediaUploadStatus.queued,
+      coordinator.uploads.items.single.uploaded?.publicUrl,
+      'https://media/1.jpg',
     );
-    expect(coordinator.uploads.items.single.uploaded, isNull);
+  });
+
+  test('a picked video never uploads straight away — it always surfaces as '
+      'a trim candidate first, matching web always opening VideoTrimModal',
+      () async {
+    final form = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    final uploader = _Uploader();
+    final coordinator = ListingMediaCoordinator(
+      ownerId: 42,
+      form: form,
+      uploads: ListingMediaController(uploader),
+      picker: _Picker([_overLengthVideo]),
+      files: _Files(),
+      isAnonymous: false,
+    );
+    await coordinator.initialize();
+
+    await coordinator.pickVideo();
+
+    expect(coordinator.trimCandidate?.localId, _overLengthVideo.localId);
+    expect(coordinator.uploads.items, isEmpty);
+    expect(uploader.lastUploaded, isNull);
+  });
+
+  test('a video outside the raw-eligible duration window is rejected '
+      'outright, never surfacing as a trim candidate', () async {
+    final form = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    final tooLong = _overLengthVideo.copyWithTrim(
+      durationSeconds: ListingMediaAsset.maxRawVideoSecondsBeforeTrim + 1,
+    );
+    final coordinator = ListingMediaCoordinator(
+      ownerId: 42,
+      form: form,
+      uploads: ListingMediaController(_Uploader()),
+      picker: _Picker([tooLong]),
+      files: _Files(),
+      isAnonymous: false,
+    );
+    await coordinator.initialize();
+
+    await coordinator.pickVideo();
+
+    expect(coordinator.trimCandidate, isNull);
+    expect(coordinator.addFailure, ListingMediaAddFailure.badDuration);
+  });
+
+  test('confirming a genuine sub-range persists, adds, and uploads the '
+      'video with that trim range threaded through', () async {
+    final form = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    final uploader = _Uploader();
+    final coordinator = ListingMediaCoordinator(
+      ownerId: 42,
+      form: form,
+      uploads: ListingMediaController(uploader),
+      picker: _Picker([_overLengthVideo]),
+      files: _Files(),
+      isAnonymous: false,
+    );
+    await coordinator.initialize();
+    await coordinator.pickVideo();
+
+    final ok = await coordinator.confirmTrim(10, 70);
+
+    expect(ok, isTrue);
+    expect(coordinator.trimCandidate, isNull);
+    expect(coordinator.uploads.items.single.status, ListingMediaUploadStatus.uploaded);
+    expect(uploader.lastUploaded?.trimStartSeconds, 10);
+    expect(uploader.lastUploaded?.trimEndSeconds, 70);
+  });
+
+  test('confirming the full range of a clip that already fits uploads the '
+      'untouched source — no trim params sent, matching web\'s safety guard',
+      () async {
+    final form = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    final uploader = _Uploader();
+    final coordinator = ListingMediaCoordinator(
+      ownerId: 42,
+      form: form,
+      uploads: ListingMediaController(uploader),
+      picker: _Picker([_inRangeVideo]),
+      files: _Files(),
+      isAnonymous: false,
+    );
+    await coordinator.initialize();
+    await coordinator.pickVideo();
+
+    final ok = await coordinator.confirmTrim(0, _inRangeVideo.durationSeconds!);
+
+    expect(ok, isTrue);
+    expect(uploader.lastUploaded?.trimStartSeconds, isNull);
+    expect(uploader.lastUploaded?.trimEndSeconds, isNull);
+  });
+
+  test('a failed confirm leaves the trim candidate in place for a retry, '
+      'instead of silently losing the pick', () async {
+    final form = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    final coordinator = ListingMediaCoordinator(
+      ownerId: 42,
+      form: form,
+      uploads: ListingMediaController(_Uploader(fail: true)),
+      picker: _Picker([_overLengthVideo]),
+      files: _Files(),
+      isAnonymous: false,
+    );
+    await coordinator.initialize();
+    await coordinator.pickVideo();
+
+    final ok = await coordinator.confirmTrim(10, 70);
+
+    expect(ok, isFalse);
+    expect(coordinator.trimCandidate?.localId, _overLengthVideo.localId);
+    expect(coordinator.trimSubmitFailed, isTrue);
+  });
+
+  test('cancelling a trim candidate discards the pick without adding or '
+      'uploading anything', () async {
+    final form = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+    );
+    final uploader = _Uploader();
+    final coordinator = ListingMediaCoordinator(
+      ownerId: 42,
+      form: form,
+      uploads: ListingMediaController(uploader),
+      picker: _Picker([_overLengthVideo]),
+      files: _Files(),
+      isAnonymous: false,
+    );
+    await coordinator.initialize();
+    await coordinator.pickVideo();
+
+    coordinator.cancelTrim();
+
+    expect(coordinator.trimCandidate, isNull);
+    expect(coordinator.uploads.items, isEmpty);
+    expect(uploader.lastUploaded, isNull);
   });
 
   testWidgets('media controls and queue render without overflow at 320px', (
@@ -478,6 +633,32 @@ const _secondAsset = ListingMediaAsset(
   type: ListingMediaType.image,
 );
 
+/// Longer than maxVideoSeconds (90) but within the raw ceiling (600) —
+/// exactly the shape that must surface as [ListingMediaCoordinator.
+/// trimCandidate] rather than uploading straight away.
+const _overLengthVideo = ListingMediaAsset(
+  localId: 'v1',
+  path: '/temporary/v1.mp4',
+  filename: 'v1.mp4',
+  contentType: 'video/mp4',
+  sizeBytes: 2048,
+  type: ListingMediaType.video,
+  durationSeconds: 300,
+);
+
+/// Already within [minVideoSeconds, maxVideoSeconds] — still always offers
+/// the trim screen (matches web's VideoTrimModal always opening), but a
+/// confirmed full-range selection must skip sending trim params.
+const _inRangeVideo = ListingMediaAsset(
+  localId: 'v2',
+  path: '/temporary/v2.mp4',
+  filename: 'v2.mp4',
+  contentType: 'video/mp4',
+  sizeBytes: 2048,
+  type: ListingMediaType.video,
+  durationSeconds: 40,
+);
+
 final class _Picker implements ListingMediaPicker {
   _Picker(this.values, {this.error});
   final List<ListingMediaAsset> values;
@@ -520,19 +701,36 @@ final class _Files implements ListingMediaFileStore {
     contentType: asset.contentType,
     sizeBytes: asset.sizeBytes,
     type: asset.type,
+    durationSeconds: asset.durationSeconds,
+    trimStartSeconds: asset.trimStartSeconds,
+    trimEndSeconds: asset.trimEndSeconds,
   );
 }
 
 final class _Uploader implements ListingMediaUploader {
+  _Uploader({this.fail = false});
+
+  final bool fail;
+
+  /// The asset [upload] was last called with — lets a test assert what
+  /// trim range (if any) actually made it through to the uploader.
+  ListingMediaAsset? lastUploaded;
+
   @override
   Future<void> discard(String publicUrl) async {}
+
+  @override
+  Future<bool> isStored(String publicUrl) async => true;
   @override
   Future<UploadedListingMedia> upload(
     ListingMediaAsset asset, {
     required void Function(double progress) onProgress,
     required ListingUploadCancellation cancellation,
-  }) async =>
-      UploadedListingMedia(publicUrl: 'https://media/${asset.localId}.jpg');
+  }) async {
+    lastUploaded = asset;
+    if (fail) throw Exception('upload failed');
+    return UploadedListingMedia(publicUrl: 'https://media/${asset.localId}.jpg');
+  }
 }
 
 final class _Drafts implements ListingDraftStore {

@@ -37,9 +37,11 @@ export const LISTING_BADGE_KEYS: ListingBadgeKey[] = [
 /** Keys dealers can toggle on a listing — Salon comes from verification, not a checkbox. */
 export const LISTING_BADGE_PICKER_KEYS: ListingBadgeKey[] = [
   'vinVerified',
-  'availableByOrder',
-  'barterPossible',
+  // Kreditlə first, Sifarişlə last (istifadəçi, 2026-10-18): Sifarişlə opens the costs block
+  // right under the grid, so it sits next to it.
   'creditAvailable',
+  'barterPossible',
+  'availableByOrder',
 ];
 
 /** Listing-card “Rəsmi” chip — official dealer + in stock.

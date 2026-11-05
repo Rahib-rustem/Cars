@@ -47,7 +47,18 @@ class BusinessApplicationServiceTest {
         var target = java.nio.file.Path.of(mediaPath, userId.toString(), "photos", "cover.png");
         java.nio.file.Files.createDirectories(target.getParent());
         javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(1010,323,java.awt.image.BufferedImage.TYPE_INT_RGB), "png", target.toFile());
+        uploadRegistry.registerPending(userId + "/photos/cover.png", userId, null, "COVER"); // as presign does
         return mediaUrl + "/" + userId + "/photos/cover.png";
+    }
+
+    @Autowired private com.cars.media.MediaUploadRegistry uploadRegistry;
+
+    /** The applicant's own confirmed logo upload (MEDIA-SEC-006), as the upload flow leaves it. */
+    private String ownLogo(Long userId) {
+        String key = userId + "/photos/logo-" + java.util.UUID.randomUUID() + ".png";
+        uploadRegistry.registerPending(key, userId, null, "LOGO");
+        uploadRegistry.markConfirmed(key, "LOGO", 300, 300);
+        return mediaUrl + "/" + key;
     }
 
     private final List<Long> createdUserIds = new ArrayList<>();
@@ -132,13 +143,14 @@ class BusinessApplicationServiceTest {
         User buyer = newBuyer("fullprofile");
         User admin = newAdmin("a-full");
         String cover = testCover(buyer.getId());
+        String logo = ownLogo(buyer.getId());
         BusinessApplicationRequest request = new BusinessApplicationRequest(
                 null, null, null, "Rəşad Məmmədov",
                 co, "1112223", null, "https://fullsalon.az", "Xarici avtomobil idxalı",
                 "Bakıda premium avtomobil salonu.",
                 List.of(), List.of(), false, "+994501234567",
                 "+994122223344", List.of("Nizami küç. 10", "Nizami küç. 12"), "Bakı", "B.e - Şənbə: 10:00 - 19:00",
-                "https://cdn/logo.png", List.of(cover),
+                logo, List.of(cover),
                 true, false, true, true, "salon@prime.az");
 
         BusinessApplicationResponse submitted = businessApplicationService.submit(buyer.getId(), request);
@@ -147,7 +159,7 @@ class BusinessApplicationServiceTest {
         assertEquals("Nizami küç. 10", submitted.address(), "legacy single address mirrors addresses[0]");
         assertEquals("Bakı", submitted.city());
         assertEquals("B.e - Şənbə: 10:00 - 19:00", submitted.workingHours());
-        assertEquals("https://cdn/logo.png", submitted.logoUrl());
+        assertEquals(logo, submitted.logoUrl());
         assertEquals(List.of(cover), submitted.coverPhotoUrls());
         assertTrue(submitted.offersFinancing());
         assertFalse(submitted.offersTradeIn());
@@ -162,7 +174,7 @@ class BusinessApplicationServiceTest {
         assertEquals("Nizami küç. 10", dealer.getAddress());
         assertEquals("Bakı", dealer.getCity());
         assertEquals("B.e - Şənbə: 10:00 - 19:00", dealer.getWorkingHours());
-        assertEquals("https://cdn/logo.png", dealer.getLogoUrl());
+        assertEquals(logo, dealer.getLogoUrl());
         assertEquals(List.of(cover), dealer.getCoverPhotoUrls());
         assertEquals(cover, dealer.getCoverPhotoUrl(), "primary cover mirrors the first list entry");
         assertEquals(Boolean.TRUE, dealer.getOffersFinancing());

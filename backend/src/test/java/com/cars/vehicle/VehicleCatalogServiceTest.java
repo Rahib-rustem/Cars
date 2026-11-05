@@ -119,6 +119,30 @@ class VehicleCatalogServiceTest {
         );
     }
 
+    /**
+     * Regression (2026-10-18): model-wide listing specs were fanned into every generation, so the
+     * 2012 Sorento offered the 2020+ generation's Hybrid / Plug-in Hybrid. A generation with real
+     * catalog modifications must offer exactly its own fuel types (here: Benzin, Dizel, Qaz).
+     */
+    @Test
+    void modelProfile_generationWithRealMods_offersOnlyItsOwnFuelTypes() {
+        var gen2012 = vehicleCatalogService.modelProfile("8", "122",
+                VehicleProfileFilter.builder().year(2012).generationId("45").build());
+        var fuels = gen2012.getFuelTypes().stream().map(f -> f.getName()).toList();
+        assertEquals(java.util.Set.of("Benzin", "Dizel", "Qaz"), java.util.Set.copyOf(fuels), fuels.toString());
+
+        var restyle = vehicleCatalogService.modelProfile("8", "122",
+                VehicleProfileFilter.builder().year(2012).generationId("46").build());
+        assertTrue(restyle.getFuelTypes().stream().noneMatch(f -> f.getName().contains("Hibrid")),
+                restyle.getFuelTypes().toString());
+
+        // The newest generation still has its hybrids — they are its own real modifications.
+        var gen2023 = vehicleCatalogService.modelProfile("8", "122",
+                VehicleProfileFilter.builder().year(2023).generationId("232").build());
+        assertTrue(gen2023.getFuelTypes().stream().anyMatch(f -> f.getName().equals("Hibrid")),
+                gen2023.getFuelTypes().toString());
+    }
+
     @Test
     void modelProfile_returnsBmw116CascadeData() {
         var profile = vehicleCatalogService.modelProfile("3", "23", "116");
@@ -333,5 +357,43 @@ class VehicleCatalogServiceTest {
                 "Mercedes", "E-Class", "32", null, null, List.of());
         assertEquals("4", display.makeId());
         assertNotNull(display.generationName());
+    }
+
+    /**
+     * The source names one Kia K3 generation (id 45) by the body picked before it (V112): sedan
+     * "II (China Market) (2019 – 2022)", 5-door hatchback "II (BD) (2018 – 2021)".
+     */
+    @Test
+    void modelProfile_k3GenerationNameAndYearsFollowTheChosenBody() {
+        var hatch = vehicleCatalogService.modelProfile("8", "3952",
+                VehicleProfileFilter.builder().year(2020).categoryId("2").build());
+        var hatchGen = hatch.getGenerations().stream().filter(g -> "45".equals(g.getId())).findFirst().orElseThrow();
+        assertEquals("II (BD)", hatchGen.getName());
+        assertEquals("2018 – 2021", hatchGen.getYearsLabel());
+
+        var sedan = vehicleCatalogService.modelProfile("8", "3952",
+                VehicleProfileFilter.builder().year(2020).categoryId("1").build());
+        var sedanGen = sedan.getGenerations().stream().filter(g -> "45".equals(g.getId())).findFirst().orElseThrow();
+        assertEquals("II (China Market)", sedanGen.getName());
+        assertEquals("2019 – 2022", sedanGen.getYearsLabel());
+
+        // the body chosen by name (old clients) resolves the same way
+        var byName = vehicleCatalogService.modelProfile("8", "3952",
+                VehicleProfileFilter.builder().year(2020).categoryName("Hetçbek, 5 qapı").build());
+        assertTrue(byName.getGenerations().stream().anyMatch(g -> "II (BD)".equals(g.getName())));
+    }
+
+    /** A listing shows the generation name of the body its modification was posted under (V112). */
+    @Test
+    void resolveListingCatalogDisplay_generationNameFollowsTheListingsBody() {
+        assertEquals("II (BD)", vehicleCatalogService.resolveListingCatalogDisplay(
+                "Kia", "K3", "45", "77138", null, List.of()).generationName());
+        assertEquals("II (China Market)", vehicleCatalogService.resolveListingCatalogDisplay(
+                "Kia", "K3", "45", "75539", null, List.of()).generationName());
+        assertEquals("I", vehicleCatalogService.resolveListingCatalogDisplay(
+                "Kia", "Forte", "32", "24997", null, List.of()).generationName());
+        // generation only, no modification → its own name
+        assertEquals("II (China Market)", vehicleCatalogService.resolveListingCatalogDisplay(
+                "Kia", "K3", "45", null, null, List.of()).generationName());
     }
 }

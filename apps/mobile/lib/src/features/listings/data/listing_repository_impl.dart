@@ -3,6 +3,7 @@ import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_remote_data_source.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
@@ -11,6 +12,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_det
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 
 final class ListingRepositoryImpl implements ListingRepository {
@@ -18,6 +20,76 @@ final class ListingRepositoryImpl implements ListingRepository {
 
   final ListingRemoteDataSource _remote;
   final FailureMapper _failureMapper;
+
+  @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async {
+    try {
+      final answer = await _remote.customsPreview(
+        CustomsDutyRequest(
+          fuelType: CustomsDutyRequestFuelTypeEnum.values.byName(
+            query.fuelType,
+          ),
+          engineSize: query.engineSizeCc,
+          year: query.year,
+          price: query.price,
+          priceCurrency: switch (query.currency) {
+            ListingCurrency.azn => CustomsDutyRequestPriceCurrencyEnum.AZN,
+            ListingCurrency.usd => CustomsDutyRequestPriceCurrencyEnum.USD,
+            ListingCurrency.eur => CustomsDutyRequestPriceCurrencyEnum.EUR,
+          },
+          origin: switch (query.origin) {
+            ListingCustomsOrigin.other => CustomsDutyRequestOriginEnum.OTHER,
+            ListingCustomsOrigin.freeTrade =>
+              CustomsDutyRequestOriginEnum.FREE_TRADE,
+          },
+        ),
+      );
+      return Success(ListingCustomsPreview(totalAzn: answer.totalAzn!));
+    } catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  @override
+  Future<Result<ListingPriceAssessment>> assessPrice(
+    ListingPriceAssessmentQuery query,
+  ) async {
+    try {
+      final answer = await _remote.assessPrice(
+        PriceAssessmentRequest(
+          make: query.make,
+          model: query.model,
+          year: query.year,
+          condition: query.isNew
+              ? PriceAssessmentRequestConditionEnum.NEW
+              : PriceAssessmentRequestConditionEnum.USED,
+          price: query.price,
+          priceCurrency: switch (query.currency) {
+            ListingCurrency.azn => PriceAssessmentRequestPriceCurrencyEnum.AZN,
+            ListingCurrency.usd => PriceAssessmentRequestPriceCurrencyEnum.USD,
+            ListingCurrency.eur => PriceAssessmentRequestPriceCurrencyEnum.EUR,
+          },
+          location: query.location,
+          hasHit: query.hasHit,
+          painted: query.painted,
+          forParts: query.forParts,
+        ),
+      );
+      return Success(
+        ListingPriceAssessment(
+          available: answer.available ?? false,
+          outlier: answer.outlier ?? false,
+          lowerBound: answer.lowerBound,
+          upperBound: answer.upperBound,
+          currency: answer.currency?.value,
+        ),
+      );
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
 
   @override
   Future<Result<ListingDraft>> editDraft(int listingId) async {
@@ -73,7 +145,10 @@ final class ListingRepositoryImpl implements ListingRepository {
           null => null,
         },
         availableByOrder: source.availableByOrder ?? false,
-        customsIncluded: source.customsIncluded,
+        customsOrigin:
+            source.customsOrigin == CarResponseCustomsOriginEnum.FREE_TRADE
+            ? ListingCustomsOrigin.freeTrade
+            : ListingCustomsOrigin.other,
       ),
       contact: ListingContactDetails(
         colorName: source.color,

@@ -1,3 +1,4 @@
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
@@ -147,6 +148,39 @@ void main() {
       () => const ListingRequestMapper().map(draft, minimumImages: 7),
       throwsFormatException,
     );
+  });
+
+  test('by-order: customs never in the price, no delivered price, no city', () {
+    final draft = ListingDraft(
+      makeName: 'Changan',
+      modelName: 'Oshan X5 Plus',
+      year: 2026,
+      vehicle: const ListingVehicleSelection(
+        fuelTypeName: 'Benzin',
+        transmissionName: 'Avtomat (AT)',
+      ),
+      commercial: const ListingCommercialDetails(
+        price: '27000',
+        currency: ListingCurrency.usd,
+        mileage: '0',
+        condition: ListingCondition.newVehicle,
+        availableByOrder: true,
+      ),
+      contact: const ListingContactDetails(
+        colorName: 'Qara',
+        contactName: 'Rahib',
+        contactPhone: '+994501112233',
+        location: 'Bakı',
+      ),
+      media: [for (var i = 1; i <= 7; i++) _image('$i')],
+    );
+
+    final request = const ListingRequestMapper().map(draft, minimumImages: 7);
+    expect(request.customsIncluded, isFalse);
+    expect(request.customsOrigin, CreateCarRequestCustomsOriginEnum.OTHER);
+    expect(request.bakuDeliveryPrice, isNull);
+    expect(request.bakuDeliveryPriceCurrency, isNull);
+    expect(request.location, isNull);
   });
 
   test('rejects fewer than three confirmed images', () {

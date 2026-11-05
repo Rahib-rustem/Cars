@@ -6,7 +6,7 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 
 /** Sifarişlə is only for active verified salons. */
 export function useSalonActive(): boolean {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isSessionReady: isAuthenticated } = useAuth(); // wait for the confirmed session
   const [active, setActive] = useState(false);
   const isDealer = user?.role === 'DEALER';
 

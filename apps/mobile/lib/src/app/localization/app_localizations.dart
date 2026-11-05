@@ -1576,6 +1576,18 @@ abstract class AppLocalizations {
   /// **'Giriş zamanı xəta baş verdi. Yenidən yoxlayın.'**
   String get authUnexpectedError;
 
+  /// No description provided for @authAccountDisabled.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab deaktiv edilib'**
+  String get authAccountDisabled;
+
+  /// No description provided for @authSmsUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'SMS göndərilmədi. Bir az sonra cəhd edin.'**
+  String get authSmsUnavailable;
+
   /// No description provided for @authDismiss.
   ///
   /// In az, this message translates to:
@@ -2001,6 +2013,42 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bu adla artıq bir səhifə var. Başqa ad seçin.'**
   String get businessCompanyNameTaken;
+
+  /// No description provided for @mediaImageTooLargeError.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çox böyükdür (maks. 10MB).'**
+  String get mediaImageTooLargeError;
+
+  /// No description provided for @mediaUnsupportedTypeError.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız PNG, JPG və WEBP qəbul edilir.'**
+  String get mediaUnsupportedTypeError;
+
+  /// No description provided for @mediaDecodeFailedError.
+  ///
+  /// In az, this message translates to:
+  /// **'Boş və ya zədələnmiş şəkil faylı.'**
+  String get mediaDecodeFailedError;
+
+  /// No description provided for @mediaLogoDimensionsError.
+  ///
+  /// In az, this message translates to:
+  /// **'Loqo ən az 120 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.'**
+  String get mediaLogoDimensionsError;
+
+  /// No description provided for @mediaCoverDimensionsError.
+  ///
+  /// In az, this message translates to:
+  /// **'Örtük ən az 1010×323 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.'**
+  String get mediaCoverDimensionsError;
+
+  /// No description provided for @mediaCoverRatioError.
+  ///
+  /// In az, this message translates to:
+  /// **'Örtük enli banner olmalıdır: eni hündürlüyündən təxminən 3,1 dəfə böyük (məsələn 2020×646 px).'**
+  String get mediaCoverRatioError;
 
   /// No description provided for @mediaDuplicateImageError.
   ///
@@ -2572,6 +2620,96 @@ abstract class AppLocalizations {
   /// **'Kuki siyasəti'**
   String get legalCookies;
 
+  /// No description provided for @legalLaw.
+  ///
+  /// In az, this message translates to:
+  /// **'Faydalı qanunlar'**
+  String get legalLaw;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Kömək'**
+  String get helpTitle;
+
+  /// No description provided for @helpGroupHelp.
+  ///
+  /// In az, this message translates to:
+  /// **'Kömək'**
+  String get helpGroupHelp;
+
+  /// No description provided for @helpGroupCompany.
+  ///
+  /// In az, this message translates to:
+  /// **'Şirkət'**
+  String get helpGroupCompany;
+
+  /// No description provided for @helpGroupShowroom.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalon'**
+  String get helpGroupShowroom;
+
+  /// No description provided for @helpAbout.
+  ///
+  /// In az, this message translates to:
+  /// **'Haqqımızda'**
+  String get helpAbout;
+
+  /// No description provided for @helpContact.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqə'**
+  String get helpContact;
+
+  /// No description provided for @helpBlog.
+  ///
+  /// In az, this message translates to:
+  /// **'Bloq'**
+  String get helpBlog;
+
+  /// No description provided for @helpResources.
+  ///
+  /// In az, this message translates to:
+  /// **'Xarici resurslar'**
+  String get helpResources;
+
+  /// No description provided for @helpFaq.
+  ///
+  /// In az, this message translates to:
+  /// **'Tez-tez verilən suallar'**
+  String get helpFaq;
+
+  /// No description provided for @helpSafety.
+  ///
+  /// In az, this message translates to:
+  /// **'Alıcı təhlükəsizliyi'**
+  String get helpSafety;
+
+  /// No description provided for @helpPostingRules.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaydalar'**
+  String get helpPostingRules;
+
+  /// No description provided for @helpCustomsCalculator.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük kalkulyatoru'**
+  String get helpCustomsCalculator;
+
+  /// No description provided for @helpDealersHelp.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtosalonlar üçün'**
+  String get helpDealersHelp;
+
+  /// No description provided for @helpCanonicalNotice.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu səhifələr Avtoline saytında yayımlanır və həmişə ən son versiyası brauzerdə açılır.'**
+  String get helpCanonicalNotice;
+
   /// No description provided for @legalOpenError.
   ///
   /// In az, this message translates to:
@@ -2697,6 +2835,54 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Versiya'**
   String get settingsAppVersion;
+
+  /// No description provided for @settingsSecuritySection.
+  ///
+  /// In az, this message translates to:
+  /// **'Təhlükəsizlik'**
+  String get settingsSecuritySection;
+
+  /// No description provided for @settingsLogoutAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün cihazlardan çıx'**
+  String get settingsLogoutAll;
+
+  /// No description provided for @settingsLogoutAllDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabınıza daxil olunmuş bütün cihazlardan — bu cihaz da daxil — çıxış edin. Telefonunuz və ya kompüteriniz itibsə, ya başqasının əlinə keçibsə, bundan istifadə edin.'**
+  String get settingsLogoutAllDescription;
+
+  /// No description provided for @settingsLogoutAllConfirmTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün cihazlardan çıxılsın?'**
+  String get settingsLogoutAllConfirmTitle;
+
+  /// No description provided for @settingsLogoutAllConfirmMessage.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon, planşet, kompüter — hesabınız açıq olan hər yerdə çıxış ediləcək. Yenidən daxil olmaq üçün SMS kodu lazım olacaq.'**
+  String get settingsLogoutAllConfirmMessage;
+
+  /// No description provided for @settingsLogoutAllDone.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün cihazlardan çıxış edildi'**
+  String get settingsLogoutAllDone;
+
+  /// No description provided for @settingsLogoutAllNetworkError.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəbəkə yoxdur — heç bir cihazdan çıxış edilmədi. Bağlantını yoxlayıb yenidən cəhd edin.'**
+  String get settingsLogoutAllNetworkError;
+
+  /// No description provided for @settingsLogoutAllError.
+  ///
+  /// In az, this message translates to:
+  /// **'Çıxış alınmadı, hələ daxil olmusunuz. Yenidən cəhd edin. (xəta: {code})'**
+  String settingsLogoutAllError(String code);
 
   /// No description provided for @telemetryConsentTitle.
   ///
@@ -3046,6 +3232,12 @@ abstract class AppLocalizations {
   /// **'Qiymət'**
   String get listingPrice;
 
+  /// No description provided for @listingPriceOutlierWarning.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət bənzər elanların {min}–{max} aralığından kənardadır. Elan moderasiyaya göndəriləcək.'**
+  String listingPriceOutlierWarning(String min, String max);
+
   /// No description provided for @listingCurrency.
   ///
   /// In az, this message translates to:
@@ -3316,6 +3508,89 @@ abstract class AppLocalizations {
   /// **'Yükləmə alınmadı — yenidən cəhd edin'**
   String get listingMediaFailed;
 
+  /// No description provided for @listingMediaErrorUnsupportedType.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəstəklənməyən fayl formatı'**
+  String get listingMediaErrorUnsupportedType;
+
+  /// No description provided for @listingMediaErrorImageTooLarge.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çox böyükdür (maks. 10 MB)'**
+  String get listingMediaErrorImageTooLarge;
+
+  /// No description provided for @listingMediaErrorVideoTooLarge.
+  ///
+  /// In az, this message translates to:
+  /// **'Video çox böyükdür (maks. 200 MB)'**
+  String get listingMediaErrorVideoTooLarge;
+
+  /// No description provided for @listingMediaErrorImageDimensions.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəklin ölçüsü {width}×{height}px — tələb olunan aralıq: {min}px - {max}px (ən qısa/uzun kənar)'**
+  String listingMediaErrorImageDimensions(
+    String width,
+    String height,
+    String min,
+    String max,
+  );
+
+  /// No description provided for @listingMediaErrorImageBlurry.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkil çox bulanıqdır — daha aydın şəkil yükləyin'**
+  String get listingMediaErrorImageBlurry;
+
+  /// No description provided for @listingMediaErrorImageFramed.
+  ///
+  /// In az, this message translates to:
+  /// **'Çərçivəli və ya bəzəkli şəkillər qəbul edilmir'**
+  String get listingMediaErrorImageFramed;
+
+  /// No description provided for @listingMediaErrorImageScreenshot.
+  ///
+  /// In az, this message translates to:
+  /// **'Skrinşot və ekran şəkilləri qəbul edilmir'**
+  String get listingMediaErrorImageScreenshot;
+
+  /// No description provided for @listingMediaErrorDecodeFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Fayl oxuna bilmədi — zədəli ola bilər. Başqa fayl sınayın.'**
+  String get listingMediaErrorDecodeFailed;
+
+  /// No description provided for @listingMediaErrorStorageReadFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Fayl yoxlanıla bilmədi. Bir az sonra yenidən cəhd edin.'**
+  String get listingMediaErrorStorageReadFailed;
+
+  /// No description provided for @listingMediaErrorProbeFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Faylın keyfiyyəti yoxlanıla bilmədi. Başqa fayl sınayın.'**
+  String get listingMediaErrorProbeFailed;
+
+  /// No description provided for @listingMediaErrorNotFound.
+  ///
+  /// In az, this message translates to:
+  /// **'Media tapılmadı'**
+  String get listingMediaErrorNotFound;
+
+  /// No description provided for @listingMediaErrorRateLimit.
+  ///
+  /// In az, this message translates to:
+  /// **'Qısa müddətdə çox sayda fayl yükləmə sorğusu göndərdiniz. Bir qədər gözləyib yenidən cəhd edin.'**
+  String get listingMediaErrorRateLimit;
+
+  /// No description provided for @listingMediaErrorNetwork.
+  ///
+  /// In az, this message translates to:
+  /// **'İnternet bağlantısı kəsildi. Bağlantınızı yoxlayıb yenidən cəhd edin.'**
+  String get listingMediaErrorNetwork;
+
   /// No description provided for @listingMediaCancelled.
   ///
   /// In az, this message translates to:
@@ -3345,6 +3620,84 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Dayandır'**
   String get listingMediaCancel;
+
+  /// No description provided for @listingMediaDurationError.
+  ///
+  /// In az, this message translates to:
+  /// **'Video 5-600 saniyə aralığında olmalıdır.'**
+  String get listingMediaDurationError;
+
+  /// No description provided for @listingMediaTrimTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Videonu kəsin'**
+  String get listingMediaTrimTitle;
+
+  /// No description provided for @listingMediaTrimDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanda istifadə olunacaq hissəni seçin (maksimum {max} san.). Heç nə dəyişməsəniz, tam video yüklənəcək.'**
+  String listingMediaTrimDescription(String max);
+
+  /// No description provided for @listingMediaTrimSelected.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilib: {seconds}s / {max}s maks.'**
+  String listingMediaTrimSelected(String seconds, String max);
+
+  /// No description provided for @listingMediaTrimStart.
+  ///
+  /// In az, this message translates to:
+  /// **'Başlanğıc'**
+  String get listingMediaTrimStart;
+
+  /// No description provided for @listingMediaTrimEnd.
+  ///
+  /// In az, this message translates to:
+  /// **'Son'**
+  String get listingMediaTrimEnd;
+
+  /// No description provided for @listingMediaTrimPlay.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmiş hissəni oynat'**
+  String get listingMediaTrimPlay;
+
+  /// No description provided for @listingMediaTrimPause.
+  ///
+  /// In az, this message translates to:
+  /// **'Dayandır'**
+  String get listingMediaTrimPause;
+
+  /// No description provided for @listingMediaTrimConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiqlə və yüklə'**
+  String get listingMediaTrimConfirm;
+
+  /// No description provided for @listingMediaTrimCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get listingMediaTrimCancel;
+
+  /// No description provided for @listingMediaTrimProcessing.
+  ///
+  /// In az, this message translates to:
+  /// **'Kəsilir...'**
+  String get listingMediaTrimProcessing;
+
+  /// No description provided for @listingMediaTrimProcessingHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Video kəsilir və yüklənir — bu bir neçə saniyə çəkə bilər, səhifəni tərk etməyin.'**
+  String get listingMediaTrimProcessingHint;
+
+  /// No description provided for @listingMediaTrimFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Video kəsilərkən xəta baş verdi. Yenidən cəhd edin.'**
+  String get listingMediaTrimFailed;
 
   /// No description provided for @listingReviewTitle.
   ///
@@ -3601,26 +3954,122 @@ abstract class AppLocalizations {
   /// No description provided for @listingCustomsTitle.
   ///
   /// In az, this message translates to:
-  /// **'Gömrük və nəqliyyat'**
+  /// **'Gömrük avtomatik hesablanır'**
   String get listingCustomsTitle;
 
   /// No description provided for @listingCustomsHint.
   ///
   /// In az, this message translates to:
-  /// **'Alıcı qiymətə nə daxil olduğunu bilsin. Ətraflı şərtləri elan təsvirində yaza bilərsiniz.'**
+  /// **'Qiymət sahəsinə avtomobilin Bakıya çatdırılmış qiymətini (Bakı təhvili, gömrüksüz) yazın. Gömrük rüsumunu sistem özü hesablayır — sizdən yalnız avtomobilin haradan gətirildiyini seçmək tələb olunur.'**
   String get listingCustomsHint;
 
-  /// No description provided for @listingCustomsIncluded.
+  /// No description provided for @listingCustomsInfo.
   ///
   /// In az, this message translates to:
-  /// **'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir'**
-  String get listingCustomsIncluded;
+  /// **'Gömrük rüsumu Dövlət Gömrük Komitəsinin rəsmi kalkulyatoru ilə hesablanır: buraxılış ili, yanacaq növü, mühərrik həcmi, qiymət və avtomobilin haradan gətirildiyi nəzərə alınır. Elan yadda saxlananda məbləğ serverdə yenidən hesablanır. Alıcı elanda «Qiymət nədən ibarətdir» blokunda Bakı təhvilini və gömrüyü, böyük qiymət kimi isə ≈ Bakı təhvili + gömrük görür.'**
+  String get listingCustomsInfo;
 
-  /// No description provided for @listingCustomsNotIncluded.
+  /// No description provided for @listingCustomsOriginOtherDesc.
   ///
   /// In az, this message translates to:
-  /// **'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxil deyil'**
-  String get listingCustomsNotIncluded;
+  /// **'Avropa, ABŞ, Koreya, Çin, Yaponiya, BƏƏ və s. İdxal rüsumu tətbiq olunur — sifarişlə avtomobillərin əksəriyyəti bu qrupdadır.'**
+  String get listingCustomsOriginOtherDesc;
+
+  /// No description provided for @listingCustomsOriginFreeTradeDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobil həm azad ticarət ölkəsində istehsal olunub, həm də oradan gətirilirsə idxal rüsumu tutulmur.'**
+  String get listingCustomsOriginFreeTradeDesc;
+
+  /// No description provided for @listingCustomsBuyerSees.
+  ///
+  /// In az, this message translates to:
+  /// **'Alıcı elanda görəcək'**
+  String get listingCustomsBuyerSees;
+
+  /// No description provided for @listingCustomsHeadline.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanın qiyməti'**
+  String get listingCustomsHeadline;
+
+  /// No description provided for @listingCustomsFreeTradeCountries.
+  ///
+  /// In az, this message translates to:
+  /// **'Azad ticarət sazişi olan ölkələr: Rusiya, Gürcüstan, Moldova, Ukrayna, Özbəkistan, Türkmənistan, Qazaxıstan, Qırğızıstan, Tacikistan. Avtomobil həm bu ölkədə istehsal olunubsa, həm də oradan gətirilirsə idxal rüsumu tutulmur.'**
+  String get listingCustomsFreeTradeCountries;
+
+  /// No description provided for @listingCustomsInfoTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Necə hesablanır'**
+  String get listingCustomsInfoTitle;
+
+  /// No description provided for @listingCustomsOriginLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Avtomobil haradan gətirilir?'**
+  String get listingCustomsOriginLabel;
+
+  /// No description provided for @listingCustomsOriginOther.
+  ///
+  /// In az, this message translates to:
+  /// **'Digər ölkələr'**
+  String get listingCustomsOriginOther;
+
+  /// No description provided for @listingCustomsOriginFreeTrade.
+  ///
+  /// In az, this message translates to:
+  /// **'Azad ticarət ölkəsi'**
+  String get listingCustomsOriginFreeTrade;
+
+  /// No description provided for @listingCustomsNeedsSpecs.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrüyü görmək üçün il, yanacaq növü, mühərrik həcmi və qiyməti doldurun.'**
+  String get listingCustomsNeedsSpecs;
+
+  /// No description provided for @listingCustomsLoading.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük hesablanır…'**
+  String get listingCustomsLoading;
+
+  /// No description provided for @listingCustomsUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük kalkulyatoru hazırda cavab vermir — məbləğ elan dərc olunduqdan sonra avtomatik hesablanacaq.'**
+  String get listingCustomsUnavailable;
+
+  /// No description provided for @orderPriceTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət nədən ibarətdir'**
+  String get orderPriceTitle;
+
+  /// No description provided for @orderPriceDelivery.
+  ///
+  /// In az, this message translates to:
+  /// **'Bakı təhvili'**
+  String get orderPriceDelivery;
+
+  /// No description provided for @orderPriceCustoms.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük xərcləri'**
+  String get orderPriceCustoms;
+
+  /// No description provided for @orderPriceCustomsPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Gömrük xərcləri hesablanır…'**
+  String get orderPriceCustomsPending;
+
+  /// No description provided for @orderPriceCityAbroad.
+  ///
+  /// In az, this message translates to:
+  /// **'Xaricdən gətirilir'**
+  String get orderPriceCityAbroad;
 
   /// No description provided for @listingOrderRequiredTitle.
   ///

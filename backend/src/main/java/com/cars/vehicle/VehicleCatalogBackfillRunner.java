@@ -99,9 +99,12 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
 
         // generation legacy ids are only unique within a model (small reused ordinals like "32" = "I"),
         // so the dedup/resume key has to be the (modelDbId, legacyId) pair, not the legacy id alone.
+        // Keys: "model:sourceId:name" for each generation, plus "model:sourceId" to know a source
+        // id is already taken in that model (K2 — the source reuses one id for two generations).
         Set<String> existingGenerationKeys = new HashSet<>();
-        for (Object[] pair : generationRepository.findAllModelIdAndLegacySourceIdPairs()) {
-            existingGenerationKeys.add(pair[0] + ":" + pair[1]);
+        for (Object[] row : generationRepository.findAllModelIdLegacySourceIdNamesAndYears()) {
+            existingGenerationKeys.add(row[0] + ":" + row[1] + ":" + row[2] + ":" + row[3]);
+            existingGenerationKeys.add(row[0] + ":" + row[1]);
         }
         Set<String> existingModificationIds = new HashSet<>(modificationRepository.findAllLegacySourceIds());
 
@@ -358,22 +361,33 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
                 if (!StringUtils.hasText(genEntry.getId())) {
                     continue;
                 }
-                String generationKey = model.getId() + ":" + genEntry.getId();
+                String idKey = model.getId() + ":" + genEntry.getId();
+                String generationKey = idKey + ":" + genEntry.getName() + ":" + genEntry.getYearsLabel();
                 boolean generationExisted = existingGenerationKeys.contains(generationKey);
+                // Same source id, different generation: keep both, the newcomer gets its own id.
+                String publicId = !generationExisted && existingGenerationKeys.contains(idKey)
+                        ? genEntry.getId() + "-" + (genEntry.getYearFrom() != null ? genEntry.getYearFrom() : "2")
+                        : null;
                 VehicleGeneration generation = generationExisted
-                        ? generationRepository.findByModelIdAndLegacySourceId(model.getId(), genEntry.getId())
+                        ? generationRepository.findFirstByModelIdAndLegacySourceIdAndNameAndYearsLabelOrderByIdAsc(
+                                        model.getId(), genEntry.getId(), genEntry.getName(), genEntry.getYearsLabel())
                                 .orElseThrow()
                         : generationRepository.save(VehicleGeneration.builder()
                                 .legacySourceId(genEntry.getId())
+                                .publicId(publicId)
                                 .model(model)
                                 .name(genEntry.getName())
                                 .yearsLabel(genEntry.getYearsLabel())
                                 .yearFrom(genEntry.getYearFrom())
                                 .yearTo(genEntry.getYearTo())
+                                .offeredYears(genEntry.getOfferedYears())
+                                .yearsLabelByCategory(genEntry.getYearsLabelByCategory())
+                                .nameByCategory(genEntry.getNameByCategory())
                                 .photoUrl(genEntry.getPhotoUrl())
                                 .thumbnailUrl(genEntry.getThumbnailUrl())
                                 .build());
                 existingGenerationKeys.add(generationKey);
+                existingGenerationKeys.add(idKey);
 
                 if (genEntry.getCategories() == null) {
                     continue;
@@ -413,6 +427,8 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
                                 .engineVolumeCc(modEntry.getEngineVolumeCc())
                                 .powerHp(modEntry.getPowerHp())
                                 .seats(modEntry.getSeats())
+                                .seatsOptions(modEntry.getSeatsOptions())
+                                .offeredYears(modEntry.getOfferedYears())
                                 .doors(modEntry.getDoors())
                                 .photoUrl(modEntry.getPhotoUrl())
                                 .thumbnailUrl(modEntry.getThumbnailUrl())

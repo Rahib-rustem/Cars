@@ -14,6 +14,11 @@ interface Props {
   onPriceChange: (price: string) => void;
   onCurrencyChange: (currency: PriceCurrency) => void;
   className?: string;
+  /** Defaults to the listing price label; reused for other amounts (e.g. shipping cost). */
+  label?: string;
+  /** Keep the label for screen readers only, when the surrounding UI already names the field. */
+  hideLabel?: boolean;
+  placeholder?: string;
 }
 
 /** Price input with currency control overlaid on the right side of the field. */
@@ -24,17 +29,21 @@ export function PriceCurrencyField({
   onPriceChange,
   onCurrencyChange,
   className,
+  label,
+  hideLabel = false,
+  placeholder = '25000',
 }: Props) {
   const { t } = useI18n();
 
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <p className="text-sm font-medium text-gray-700">{t('car.price')}</p>
+      <p className={hideLabel ? 'sr-only' : 'text-sm font-medium text-gray-700'}>{label ?? t('car.price')}</p>
       <div className="relative">
         <Input
           type="text"
           inputMode="numeric"
-          placeholder={formatGroupedDigits('25000')}
+          placeholder={formatGroupedDigits(placeholder)}
+          aria-label={label ?? t('car.price')}
           value={formatGroupedDigits(price)}
           onChange={(e) => onPriceChange(parseGroupedDigits(e.target.value))}
           error={error}

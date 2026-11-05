@@ -27,7 +27,13 @@ class CatalogDetailSpecifications extends StatelessWidget {
       ),
       (context.l10n.detailHorsepower, detail.horsepower?.toString()),
       (context.l10n.detailColor, detail.color),
-      (context.l10n.detailLocation, detail.location),
+      // By-order cars are not in a city yet — "Xaricdən gətirilir", as on web and the source.
+      (
+        context.l10n.detailLocation,
+        detail.availableByOrder
+            ? context.l10n.orderPriceCityAbroad
+            : detail.location,
+      ),
       (context.l10n.detailCondition, detail.condition),
       (context.l10n.detailDrivetrain, detail.drivetrain),
       (context.l10n.detailDoors, detail.doors?.toString()),

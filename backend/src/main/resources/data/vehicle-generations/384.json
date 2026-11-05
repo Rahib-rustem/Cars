@@ -3,8 +3,10 @@
   "source": "cars-catalog",
   "makeId": "384",
   "makeName": "JETOUR",
-  "fetchedAt": "2026-07-12T16:27:06.058266+00:00",
-  "modelCount": 13,
+  "fetchedAt": "2026-10-16T08:19:10.052993+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
+  "modelCount": 18,
   "models": [
     {
       "modelId": "4786",
@@ -16,8 +18,8 @@
           "yearsLabel": "2022 – i.z.",
           "yearFrom": 2022,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/ff124c862526f47d2bf7.jpg",
-          "thumbnailUrl": "catalog/thumbs/a2f208838cc494a34618.jpg",
+          "photoUrl": "catalog/photos/9475f5109d3a16e3eab8.jpg",
+          "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg",
           "categories": [
             {
               "id": "21",
@@ -45,8 +47,56 @@
                   "powerHp": 147,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/ff124c862526f47d2bf7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a2f208838cc494a34618.jpg"
+                  "photoUrl": "catalog/photos/9475f5109d3a16e3eab8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg"
+                },
+                {
+                  "id": "72476",
+                  "optionName": "1.5T i-DM DHT Lightning 01",
+                  "modelId": "4786",
+                  "modelName": "Dashing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1498,
+                  "powerHp": 156,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9475f5109d3a16e3eab8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg"
+                },
+                {
+                  "id": "75522",
+                  "optionName": "",
+                  "modelId": "4786",
+                  "modelName": "Dashing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1498,
+                  "powerHp": 326,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9475f5109d3a16e3eab8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg"
                 }
               ]
             }
@@ -143,6 +193,78 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/77cb9fc2b5eadb32b20b.jpg",
                   "thumbnailUrl": "catalog/thumbs/2c6d042376ac58ae45d1.jpg"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "8287",
+      "modelName": "T1",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/faf82714c73dbb68d3ed.jpg",
+          "thumbnailUrl": "catalog/thumbs/e557bc929aa0c021b01d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
+                  "id": "83954",
+                  "optionName": "",
+                  "modelId": "8287",
+                  "modelName": "T1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1998,
+                  "powerHp": 245,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/faf82714c73dbb68d3ed.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e557bc929aa0c021b01d.jpg"
+                },
+                {
+                  "id": "79808",
+                  "optionName": "",
+                  "modelId": "8287",
+                  "modelName": "T1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1499,
+                  "powerHp": 375,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/3f76626167ae6e6c2da5.jpg",
+                  "thumbnailUrl": "catalog/thumbs/f4d3be3740d1ad2b7344.jpg"
                 }
               ]
             }
@@ -256,8 +378,8 @@
           "yearsLabel": "2018 – 2023",
           "yearFrom": 2018,
           "yearTo": 2023,
-          "photoUrl": "catalog/photos/8a37fbe9df027a176303.jpg",
-          "thumbnailUrl": "catalog/thumbs/4a527e6c199bf1cd5b6e.jpg",
+          "photoUrl": "catalog/photos/2e97a486312f357f1c96.jpg",
+          "thumbnailUrl": "catalog/thumbs/ef21f516ca7739848085.jpg",
           "categories": [
             {
               "id": "21",
@@ -283,10 +405,10 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1498,
                   "powerHp": 147,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/8a37fbe9df027a176303.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4a527e6c199bf1cd5b6e.jpg"
+                  "photoUrl": "catalog/photos/2e97a486312f357f1c96.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ef21f516ca7739848085.jpg"
                 }
               ]
             }
@@ -394,8 +516,8 @@
           "yearsLabel": "2018 – 2022",
           "yearFrom": 2018,
           "yearTo": 2022,
-          "photoUrl": "catalog/photos/7e5f1bfc76502572b390.jpg",
-          "thumbnailUrl": "catalog/thumbs/46d7932f2d24932d70d2.jpg",
+          "photoUrl": "catalog/photos/a71a867791a9e565e04b.jpg",
+          "thumbnailUrl": "catalog/thumbs/439b5ba71eebd9c767ba.jpg",
           "categories": [
             {
               "id": "21",
@@ -423,8 +545,8 @@
                   "powerHp": 156,
                   "seats": null,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/7e5f1bfc76502572b390.jpg",
-                  "thumbnailUrl": "catalog/thumbs/46d7932f2d24932d70d2.jpg"
+                  "photoUrl": "catalog/photos/a71a867791a9e565e04b.jpg",
+                  "thumbnailUrl": "catalog/thumbs/439b5ba71eebd9c767ba.jpg"
                 }
               ]
             }
@@ -436,8 +558,8 @@
           "yearsLabel": "2023 – i.z.",
           "yearFrom": 2023,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/63be4e410e312eb4a069.jpg",
-          "thumbnailUrl": "catalog/thumbs/e0f5c286134cd855fad2.jpg",
+          "photoUrl": "catalog/photos/4b8e74994a386afa8d51.jpg",
+          "thumbnailUrl": "catalog/thumbs/2cf04fdbffa95d429f8f.jpg",
           "categories": [
             {
               "id": "21",
@@ -465,8 +587,8 @@
                   "powerHp": 190,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/63be4e410e312eb4a069.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e0f5c286134cd855fad2.jpg"
+                  "photoUrl": "catalog/photos/4b8e74994a386afa8d51.jpg",
+                  "thumbnailUrl": "catalog/thumbs/2cf04fdbffa95d429f8f.jpg"
                 }
               ]
             }
@@ -712,8 +834,8 @@
           "yearsLabel": "2021 – i.z.",
           "yearFrom": 2021,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/81dd4735dafe4c57d20a.jpg",
-          "thumbnailUrl": "catalog/thumbs/f5739cf7a46fdd616e8b.jpg",
+          "photoUrl": "catalog/photos/5f48ddd7d68a840b8a3b.jpg",
+          "thumbnailUrl": "catalog/thumbs/d9151d0cfe78fa7d6891.jpg",
           "categories": [
             {
               "id": "21",
@@ -741,8 +863,8 @@
                   "powerHp": 156,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/81dd4735dafe4c57d20a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f5739cf7a46fdd616e8b.jpg"
+                  "photoUrl": "catalog/photos/5f48ddd7d68a840b8a3b.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d9151d0cfe78fa7d6891.jpg"
                 }
               ]
             }
@@ -760,8 +882,8 @@
           "yearsLabel": "2019 – 2025",
           "yearFrom": 2019,
           "yearTo": 2025,
-          "photoUrl": "catalog/photos/568cbe81bbac30902b9b.jpg",
-          "thumbnailUrl": "catalog/thumbs/d7c2cd6daf78434afcec.jpg",
+          "photoUrl": "catalog/photos/7d57387d51953ab3ada3.jpg",
+          "thumbnailUrl": "catalog/thumbs/54eeff5e5b61fa23a0ec.jpg",
           "categories": [
             {
               "id": "21",
@@ -789,8 +911,8 @@
                   "powerHp": 156,
                   "seats": null,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/568cbe81bbac30902b9b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d7c2cd6daf78434afcec.jpg"
+                  "photoUrl": "catalog/photos/7d57387d51953ab3ada3.jpg",
+                  "thumbnailUrl": "catalog/thumbs/54eeff5e5b61fa23a0ec.jpg"
                 }
               ]
             }

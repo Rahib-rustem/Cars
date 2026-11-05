@@ -39,6 +39,22 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
 
     boolean existsBySlug(String slug);
 
+    /**
+     * Live by-order listings whose customs snapshot is missing (government was down at save
+     * time) or predates the last detected government rate change. Oldest ids first so a
+     * backlog drains in order across runs.
+     */
+    @Query(value = """
+            SELECT id FROM cars
+            WHERE available_by_order = TRUE
+              AND status IN ('ACTIVE', 'PENDING_REVIEW')
+              AND (customs_duty_calculated_at IS NULL OR customs_duty_calculated_at < :staleBefore)
+            ORDER BY id
+            LIMIT :limit
+            """, nativeQuery = true)
+    List<Long> findByOrderIdsNeedingCustomsDuty(@Param("staleBefore") java.time.LocalDateTime staleBefore,
+                                                @Param("limit") int limit);
+
     @Modifying
     @Query("UPDATE Car c SET c.viewCount = c.viewCount + 1 WHERE c.id = :id")
     void incrementViewCount(@Param("id") Long id);

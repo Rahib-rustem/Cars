@@ -2,7 +2,7 @@
   "version": 1,
   "source": "cars-catalog",
   "fetchedAt": "2026-07-12T18:29:51.501140+00:00",
-  "specCount": 1646,
+  "specCount": 1645,
   "specs": {
     "3:23": {
       "makeId": "3",
@@ -6076,34 +6076,6 @@
         {
           "id": "21",
           "name": "Offroader / SUV, 5 qapı"
-        }
-      ]
-    },
-    "163:8336": {
-      "makeId": "163",
-      "makeName": "Changan",
-      "modelId": "8336",
-      "modelName": "Peak View RV",
-      "years": [
-        2025
-      ],
-      "variants": [
-        {
-          "sourceFuelTypeId": "1",
-          "sourceFuelTypeName": "Benzin",
-          "fuelType": "GASOLINE",
-          "engineVolume": 2000,
-          "power": 211,
-          "batteryCapacity": null,
-          "sourceTransmissionId": "2",
-          "sourceTransmissionName": "Avtomat (AT)",
-          "transmission": "AUTOMATIC"
-        }
-      ],
-      "categories": [
-        {
-          "id": "26",
-          "name": "Karvan"
         }
       ]
     },
@@ -52841,34 +52813,6 @@
         {
           "id": "65",
           "name": "Kompakt-Van"
-        }
-      ]
-    },
-    "5:1824": {
-      "makeId": "5",
-      "makeName": "LADA (VAZ)",
-      "modelId": "1824",
-      "modelName": "21103",
-      "years": [
-        2004
-      ],
-      "variants": [
-        {
-          "sourceFuelTypeId": "1",
-          "sourceFuelTypeName": "Benzin",
-          "fuelType": "GASOLINE",
-          "engineVolume": 1500,
-          "power": 81,
-          "batteryCapacity": null,
-          "sourceTransmissionId": "1",
-          "sourceTransmissionName": "Mexaniki (MT)",
-          "transmission": "MANUAL"
-        }
-      ],
-      "categories": [
-        {
-          "id": "1",
-          "name": "Sedan"
         }
       ]
     },

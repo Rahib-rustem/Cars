@@ -137,6 +137,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/fb71330ae95e30fdb8a8.jpg",
                   "thumbnailUrl": "catalog/thumbs/261620c77320cebfccca.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "83961",
+                  "modelId": "5213",
+                  "modelName": "007",
+                  "optionName": "EV",
+                  "photoUrl": "catalog/photos/fb71330ae95e30fdb8a8.jpg",
+                  "powerHp": 422,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/261620c77320cebfccca.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -323,10 +347,76 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/182320de7ebea126da8b.jpg",
                   "thumbnailUrl": "catalog/thumbs/13f3b011624cc4bf077e.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "79181",
+                  "modelId": "8228",
+                  "modelName": "7X",
+                  "optionName": "100 kWh RWD",
+                  "photoUrl": "catalog/photos/182320de7ebea126da8b.jpg",
+                  "powerHp": 422,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/13f3b011624cc4bf077e.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
           ]
+        },
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "id": "84033",
+                  "modelId": "8228",
+                  "modelName": "7X",
+                  "optionName": "Max 103 kWh",
+                  "photoUrl": "catalog/photos/94bfd4b4db085af812dc.jpg",
+                  "powerHp": 503,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/212fd31a7a4367943b41.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "44",
+          "name": "I Restaylinq",
+          "photoUrl": "catalog/photos/94bfd4b4db085af812dc.jpg",
+          "thumbnailUrl": "catalog/thumbs/212fd31a7a4367943b41.jpg",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "yearsLabel": "2025 – i.z."
         }
       ]
     },
@@ -371,6 +461,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/b6e5fc74f703ad880c7b.jpg",
                   "thumbnailUrl": "catalog/thumbs/296e7caae061ade5a87a.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1974,
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "83762",
+                  "modelId": "9134",
+                  "modelName": "8X",
+                  "optionName": "2.0 DHT 70 kWh Ultra+",
+                  "photoUrl": "catalog/photos/b6e5fc74f703ad880c7b.jpg",
+                  "powerHp": 898,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/296e7caae061ade5a87a.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -419,6 +533,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/e6929fbb00fedeaa489b.jpg",
                   "thumbnailUrl": "catalog/thumbs/0df45f45d56bf2fd53cc.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 1974,
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "83914",
+                  "modelId": "8908",
+                  "modelName": "9X",
+                  "optionName": "Ultra 70 kWh",
+                  "photoUrl": "catalog/photos/56fc5ea39c16846136f2.jpg",
+                  "powerHp": 897,
+                  "seats": 6,
+                  "thumbnailUrl": "catalog/thumbs/6af56e2469c089ab8eb4.jpg",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)"
                 }
               ]
             }
@@ -467,6 +605,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/10ae502ab92dc44f5961.jpg",
                   "thumbnailUrl": "catalog/thumbs/e361d6d7bceed2e4242e.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "80015",
+                  "modelId": "8305",
+                  "modelName": "Mix",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/10ae502ab92dc44f5961.jpg",
+                  "powerHp": 422,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/e361d6d7bceed2e4242e.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }

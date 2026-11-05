@@ -89,6 +89,62 @@ void main() {
     expect(withModification.seats, '5');
   });
 
+  // Source form parity (2026-10-24): the source offers some modifications
+  // with more than one seat count (Palisade 3.5: 7 or 8) and asks the seller.
+  test('a modification the source offers with several seat counts leaves '
+      'seats empty for the seller to pick — never guesses the first', () {
+    const selection = ListingVehicleSelection(seats: '5');
+
+    final withModification = selection.selectModification(
+      const ListingCatalogOption(
+        id: '32607',
+        name: '3.5 l / 277 a.g.',
+        seats: 7,
+        seatsOptions: [7, 8],
+      ),
+    );
+
+    expect(withModification.seats, '');
+  });
+
+  test('a modification with exactly one seat option fills it in', () {
+    const selection = ListingVehicleSelection();
+
+    final withModification = selection.selectModification(
+      const ListingCatalogOption(
+        id: '81602',
+        name: '2.5 l / 165.0 kWh / 334 a.g.',
+        seats: 8,
+        seatsOptions: [8],
+      ),
+    );
+
+    expect(withModification.seats, '8');
+  });
+
+  test(
+    'seatChoices: the source list, else the single seats value, else none',
+    () {
+      expect(
+        const ListingCatalogOption(
+          id: 'a',
+          name: 'a',
+          seats: 7,
+          seatsOptions: [7, 8],
+        ).seatChoices,
+        [7, 8],
+      );
+      expect(
+        const ListingCatalogOption(id: 'b', name: 'b', seats: 5).seatChoices,
+        [5],
+      );
+      expect(
+        const ListingCatalogOption(id: 'c', name: 'c').seatChoices,
+        isEmpty,
+      );
+    },
+  );
+
   test('a modification with a fractional engine size formats with one '
       'decimal place, same as web', () {
     const selection = ListingVehicleSelection();

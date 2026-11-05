@@ -4,7 +4,7 @@
   "makeId": "51",
   "makeName": "BYD",
   "fetchedAt": "2026-07-17T14:46:56.284846+00:00",
-  "modelCount": 48,
+  "modelCount": 66,
   "models": [
     {
       "modelId": "8736",
@@ -139,7 +139,7 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 134,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ca917686935add38a6c8.jpg",
                   "thumbnailUrl": "catalog/thumbs/f80fb19f081c18be42d4.jpg"
@@ -545,6 +545,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/ac46900f1a9985c5a872.jpg",
                   "thumbnailUrl": "catalog/thumbs/da5bf6c817098517fce3.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "81200",
+                  "modelId": "8744",
+                  "modelName": "E7",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/ac46900f1a9985c5a872.jpg",
+                  "powerHp": 136,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/da5bf6c817098517fce3.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -1903,6 +1927,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/54856af3a3f2e135c647.jpg",
                   "thumbnailUrl": "catalog/thumbs/836eb86168f43ae64617.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "doors": 4,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "id": "80992",
+                  "modelId": "4804",
+                  "modelName": "Qin Plus",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/54856af3a3f2e135c647.jpg",
+                  "powerHp": 204,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/836eb86168f43ae64617.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -3465,7 +3513,7 @@
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
                   "powerHp": 228,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/19bda8d144f1175ff32a.jpg",
                   "thumbnailUrl": "catalog/thumbs/dcc83510c0b3d2291fe5.jpg"
@@ -3763,50 +3811,9 @@
       "modelName": "Yuan Plus",
       "generations": [
         {
-          "id": "44",
-          "name": "I Restaylinq",
-          "yearsLabel": "2025 – 2026",
-          "yearFrom": 2025,
-          "yearTo": 2026,
-          "photoUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
-          "thumbnailUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
-          "categories": [
-            {
-              "id": "21",
-              "name": "Offroader / SUV, 5 qapı",
-              "icon": null,
-              "modifications": [
-                {
-                  "id": "81206",
-                  "optionName": "49.92 kWh / 204 a.g.",
-                  "modelId": "4704",
-                  "modelName": "Yuan Plus",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "fuelTypeId": "4",
-                  "fuelTypeName": "Elektro",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "6",
-                  "transmissionName": "Avtomat (Reduktor)",
-                  "engineCapacityLiters": null,
-                  "engineVolumeCc": null,
-                  "powerHp": 204,
-                  "seats": 5,
-                  "doors": null,
-                  "photoUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
-                  "thumbnailUrl": "catalog/photos/044c998b980f1a975c5c.jpg"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – 2026",
+          "yearsLabel": "2021 – i.z.",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/cef71d9811f241cd8678.jpg",
@@ -3859,9 +3866,50 @@
                   "engineVolumeCc": null,
                   "powerHp": 204,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/cef71d9811f241cd8678.jpg",
                   "thumbnailUrl": "catalog/photos/cef71d9811f241cd8678.jpg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
+          "thumbnailUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "81206",
+                  "optionName": "49.92 kWh / 204 a.g.",
+                  "modelId": "4704",
+                  "modelName": "Yuan Plus",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "powerHp": 204,
+                  "seats": 5,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
+                  "thumbnailUrl": "catalog/photos/044c998b980f1a975c5c.jpg"
                 }
               ]
             }
@@ -5096,6 +5144,54 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "modelId": "9548",
+      "modelName": "Ti 7",
+      "generations": [
+        {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "id": "83987",
+                  "modelId": "9548",
+                  "modelName": "Ti 7",
+                  "optionName": "92 kWh",
+                  "photoUrl": "catalog/photos/a8a677c5c9fffc3b7055.jpg",
+                  "powerHp": 408,
+                  "seats": 5,
+                  "thumbnailUrl": "catalog/thumbs/e5690a0faf38301d8750.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "32",
+          "name": "I",
+          "photoUrl": "catalog/photos/a8a677c5c9fffc3b7055.jpg",
+          "thumbnailUrl": "catalog/thumbs/e5690a0faf38301d8750.jpg",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "yearsLabel": "2026 – i.z."
         }
       ]
     }

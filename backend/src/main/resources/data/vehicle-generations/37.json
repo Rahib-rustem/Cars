@@ -4,7 +4,7 @@
   "makeId": "37",
   "makeName": "Fiat",
   "fetchedAt": "2026-07-12T16:26:25.310787+00:00",
-  "modelCount": 57,
+  "modelCount": 58,
   "models": [
     {
       "modelId": "6527",
@@ -2273,7 +2273,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1368,
                   "powerHp": 95,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/10fafcbf1c6423ef4ff5.jpg",
                   "thumbnailUrl": "catalog/thumbs/3d44e5952ee64c8dea50.jpg"
@@ -4299,7 +4299,7 @@
                   "engineCapacityLiters": 1.2,
                   "engineVolumeCc": 1242,
                   "powerHp": 60,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/89e12135381d92d628d3.jpg",
                   "thumbnailUrl": "catalog/thumbs/99f6a4e0f72aa27fff22.jpg"
@@ -4851,7 +4851,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1581,
                   "powerHp": 80,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/34538151f76d0d556615.jpg",
                   "thumbnailUrl": "catalog/thumbs/44e49954453d2d42caa9.jpg"
@@ -5001,6 +5001,30 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/ae63f307a62a797f18d8.jpg",
                   "thumbnailUrl": "catalog/thumbs/38905b0533231c29994d.jpg"
+                },
+                {
+                  "categoryIcon": "catalog/icons/b876fc1f4b0d8b2553ac.png",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "doors": 4,
+                  "engineCapacityLiters": null,
+                  "engineVolumeCc": null,
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "id": "81437",
+                  "modelId": "3352",
+                  "modelName": "Scudo",
+                  "optionName": "",
+                  "photoUrl": "catalog/photos/ae63f307a62a797f18d8.jpg",
+                  "powerHp": 136,
+                  "seats": 9,
+                  "thumbnailUrl": "catalog/thumbs/38905b0533231c29994d.jpg",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)"
                 }
               ]
             }
@@ -6128,7 +6152,7 @@
                   "engineCapacityLiters": 1.8,
                   "engineVolumeCc": 1761,
                   "powerHp": 99,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e11f473cdf3d56bc33d9.jpg",
                   "thumbnailUrl": "catalog/thumbs/c8fd94e723f871dc4814.jpg"
@@ -6212,7 +6236,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1997,
                   "powerHp": 136,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/98f0d52025c3557486c2.jpg",
                   "thumbnailUrl": "catalog/thumbs/e13f910e69e678d4d488.jpg"

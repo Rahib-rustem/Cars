@@ -792,6 +792,12 @@ class AppLocalizationsAz extends AppLocalizations {
       'Giriş zamanı xəta baş verdi. Yenidən yoxlayın.';
 
   @override
+  String get authAccountDisabled => 'Hesab deaktiv edilib';
+
+  @override
+  String get authSmsUnavailable => 'SMS göndərilmədi. Bir az sonra cəhd edin.';
+
+  @override
   String get authDismiss => 'Bağla';
 
   @override
@@ -1021,6 +1027,28 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get businessCompanyNameTaken =>
       'Bu adla artıq bir səhifə var. Başqa ad seçin.';
+
+  @override
+  String get mediaImageTooLargeError => 'Şəkil çox böyükdür (maks. 10MB).';
+
+  @override
+  String get mediaUnsupportedTypeError =>
+      'Yalnız PNG, JPG və WEBP qəbul edilir.';
+
+  @override
+  String get mediaDecodeFailedError => 'Boş və ya zədələnmiş şəkil faylı.';
+
+  @override
+  String get mediaLogoDimensionsError =>
+      'Loqo ən az 120 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.';
+
+  @override
+  String get mediaCoverDimensionsError =>
+      'Örtük ən az 1010×323 px, hər tərəfi ən çox 10000 px və ümumilikdə ən çox 40 meqapiksel olmalıdır.';
+
+  @override
+  String get mediaCoverRatioError =>
+      'Örtük enli banner olmalıdır: eni hündürlüyündən təxminən 3,1 dəfə böyük (məsələn 2020×646 px).';
 
   @override
   String get mediaDuplicateImageError =>
@@ -1328,6 +1356,52 @@ class AppLocalizationsAz extends AppLocalizations {
   String get legalCookies => 'Kuki siyasəti';
 
   @override
+  String get legalLaw => 'Faydalı qanunlar';
+
+  @override
+  String get helpTitle => 'Kömək';
+
+  @override
+  String get helpGroupHelp => 'Kömək';
+
+  @override
+  String get helpGroupCompany => 'Şirkət';
+
+  @override
+  String get helpGroupShowroom => 'Avtosalon';
+
+  @override
+  String get helpAbout => 'Haqqımızda';
+
+  @override
+  String get helpContact => 'Əlaqə';
+
+  @override
+  String get helpBlog => 'Bloq';
+
+  @override
+  String get helpResources => 'Xarici resurslar';
+
+  @override
+  String get helpFaq => 'Tez-tez verilən suallar';
+
+  @override
+  String get helpSafety => 'Alıcı təhlükəsizliyi';
+
+  @override
+  String get helpPostingRules => 'Qaydalar';
+
+  @override
+  String get helpCustomsCalculator => 'Gömrük kalkulyatoru';
+
+  @override
+  String get helpDealersHelp => 'Avtosalonlar üçün';
+
+  @override
+  String get helpCanonicalNotice =>
+      'Bu səhifələr Avtoline saytında yayımlanır və həmişə ən son versiyası brauzerdə açılır.';
+
+  @override
   String get legalOpenError => 'Sənədi brauzerdə açmaq mümkün olmadı.';
 
   @override
@@ -1394,6 +1468,35 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get settingsAppVersion => 'Versiya';
+
+  @override
+  String get settingsSecuritySection => 'Təhlükəsizlik';
+
+  @override
+  String get settingsLogoutAll => 'Bütün cihazlardan çıx';
+
+  @override
+  String get settingsLogoutAllDescription =>
+      'Hesabınıza daxil olunmuş bütün cihazlardan — bu cihaz da daxil — çıxış edin. Telefonunuz və ya kompüteriniz itibsə, ya başqasının əlinə keçibsə, bundan istifadə edin.';
+
+  @override
+  String get settingsLogoutAllConfirmTitle => 'Bütün cihazlardan çıxılsın?';
+
+  @override
+  String get settingsLogoutAllConfirmMessage =>
+      'Telefon, planşet, kompüter — hesabınız açıq olan hər yerdə çıxış ediləcək. Yenidən daxil olmaq üçün SMS kodu lazım olacaq.';
+
+  @override
+  String get settingsLogoutAllDone => 'Bütün cihazlardan çıxış edildi';
+
+  @override
+  String get settingsLogoutAllNetworkError =>
+      'Şəbəkə yoxdur — heç bir cihazdan çıxış edilmədi. Bağlantını yoxlayıb yenidən cəhd edin.';
+
+  @override
+  String settingsLogoutAllError(String code) {
+    return 'Çıxış alınmadı, hələ daxil olmusunuz. Yenidən cəhd edin. (xəta: $code)';
+  }
 
   @override
   String get telemetryConsentTitle => 'Diaqnostika məlumatlarını paylaş';
@@ -1586,6 +1689,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingPrice => 'Qiymət';
 
   @override
+  String listingPriceOutlierWarning(String min, String max) {
+    return 'Qiymət bənzər elanların $min–$max aralığından kənardadır. Elan moderasiyaya göndəriləcək.';
+  }
+
+  @override
   String get listingCurrency => 'Valyuta';
 
   @override
@@ -1730,6 +1838,62 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingMediaFailed => 'Yükləmə alınmadı — yenidən cəhd edin';
 
   @override
+  String get listingMediaErrorUnsupportedType => 'Dəstəklənməyən fayl formatı';
+
+  @override
+  String get listingMediaErrorImageTooLarge =>
+      'Şəkil çox böyükdür (maks. 10 MB)';
+
+  @override
+  String get listingMediaErrorVideoTooLarge =>
+      'Video çox böyükdür (maks. 200 MB)';
+
+  @override
+  String listingMediaErrorImageDimensions(
+    String width,
+    String height,
+    String min,
+    String max,
+  ) {
+    return 'Şəklin ölçüsü $width×${height}px — tələb olunan aralıq: ${min}px - ${max}px (ən qısa/uzun kənar)';
+  }
+
+  @override
+  String get listingMediaErrorImageBlurry =>
+      'Şəkil çox bulanıqdır — daha aydın şəkil yükləyin';
+
+  @override
+  String get listingMediaErrorImageFramed =>
+      'Çərçivəli və ya bəzəkli şəkillər qəbul edilmir';
+
+  @override
+  String get listingMediaErrorImageScreenshot =>
+      'Skrinşot və ekran şəkilləri qəbul edilmir';
+
+  @override
+  String get listingMediaErrorDecodeFailed =>
+      'Fayl oxuna bilmədi — zədəli ola bilər. Başqa fayl sınayın.';
+
+  @override
+  String get listingMediaErrorStorageReadFailed =>
+      'Fayl yoxlanıla bilmədi. Bir az sonra yenidən cəhd edin.';
+
+  @override
+  String get listingMediaErrorProbeFailed =>
+      'Faylın keyfiyyəti yoxlanıla bilmədi. Başqa fayl sınayın.';
+
+  @override
+  String get listingMediaErrorNotFound => 'Media tapılmadı';
+
+  @override
+  String get listingMediaErrorRateLimit =>
+      'Qısa müddətdə çox sayda fayl yükləmə sorğusu göndərdiniz. Bir qədər gözləyib yenidən cəhd edin.';
+
+  @override
+  String get listingMediaErrorNetwork =>
+      'İnternet bağlantısı kəsildi. Bağlantınızı yoxlayıb yenidən cəhd edin.';
+
+  @override
   String get listingMediaCancelled => 'Yükləmə dayandırıldı';
 
   @override
@@ -1743,6 +1907,52 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get listingMediaCancel => 'Dayandır';
+
+  @override
+  String get listingMediaDurationError =>
+      'Video 5-600 saniyə aralığında olmalıdır.';
+
+  @override
+  String get listingMediaTrimTitle => 'Videonu kəsin';
+
+  @override
+  String listingMediaTrimDescription(String max) {
+    return 'Elanda istifadə olunacaq hissəni seçin (maksimum $max san.). Heç nə dəyişməsəniz, tam video yüklənəcək.';
+  }
+
+  @override
+  String listingMediaTrimSelected(String seconds, String max) {
+    return 'Seçilib: ${seconds}s / ${max}s maks.';
+  }
+
+  @override
+  String get listingMediaTrimStart => 'Başlanğıc';
+
+  @override
+  String get listingMediaTrimEnd => 'Son';
+
+  @override
+  String get listingMediaTrimPlay => 'Seçilmiş hissəni oynat';
+
+  @override
+  String get listingMediaTrimPause => 'Dayandır';
+
+  @override
+  String get listingMediaTrimConfirm => 'Təsdiqlə və yüklə';
+
+  @override
+  String get listingMediaTrimCancel => 'Ləğv et';
+
+  @override
+  String get listingMediaTrimProcessing => 'Kəsilir...';
+
+  @override
+  String get listingMediaTrimProcessingHint =>
+      'Video kəsilir və yüklənir — bu bir neçə saniyə çəkə bilər, səhifəni tərk etməyin.';
+
+  @override
+  String get listingMediaTrimFailed =>
+      'Video kəsilərkən xəta baş verdi. Yenidən cəhd edin.';
 
   @override
   String get listingReviewTitle => 'Elanı yoxlayın';
@@ -1886,19 +2096,71 @@ class AppLocalizationsAz extends AppLocalizations {
       'Bu marka üzrə sifarişlə satış icazəniz var.';
 
   @override
-  String get listingCustomsTitle => 'Gömrük və nəqliyyat';
+  String get listingCustomsTitle => 'Gömrük avtomatik hesablanır';
 
   @override
   String get listingCustomsHint =>
-      'Alıcı qiymətə nə daxil olduğunu bilsin. Ətraflı şərtləri elan təsvirində yaza bilərsiniz.';
+      'Qiymət sahəsinə avtomobilin Bakıya çatdırılmış qiymətini (Bakı təhvili, gömrüksüz) yazın. Gömrük rüsumunu sistem özü hesablayır — sizdən yalnız avtomobilin haradan gətirildiyini seçmək tələb olunur.';
 
   @override
-  String get listingCustomsIncluded =>
-      'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir';
+  String get listingCustomsInfo =>
+      'Gömrük rüsumu Dövlət Gömrük Komitəsinin rəsmi kalkulyatoru ilə hesablanır: buraxılış ili, yanacaq növü, mühərrik həcmi, qiymət və avtomobilin haradan gətirildiyi nəzərə alınır. Elan yadda saxlananda məbləğ serverdə yenidən hesablanır. Alıcı elanda «Qiymət nədən ibarətdir» blokunda Bakı təhvilini və gömrüyü, böyük qiymət kimi isə ≈ Bakı təhvili + gömrük görür.';
 
   @override
-  String get listingCustomsNotIncluded =>
-      'Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxil deyil';
+  String get listingCustomsOriginOtherDesc =>
+      'Avropa, ABŞ, Koreya, Çin, Yaponiya, BƏƏ və s. İdxal rüsumu tətbiq olunur — sifarişlə avtomobillərin əksəriyyəti bu qrupdadır.';
+
+  @override
+  String get listingCustomsOriginFreeTradeDesc =>
+      'Avtomobil həm azad ticarət ölkəsində istehsal olunub, həm də oradan gətirilirsə idxal rüsumu tutulmur.';
+
+  @override
+  String get listingCustomsBuyerSees => 'Alıcı elanda görəcək';
+
+  @override
+  String get listingCustomsHeadline => 'Elanın qiyməti';
+
+  @override
+  String get listingCustomsFreeTradeCountries =>
+      'Azad ticarət sazişi olan ölkələr: Rusiya, Gürcüstan, Moldova, Ukrayna, Özbəkistan, Türkmənistan, Qazaxıstan, Qırğızıstan, Tacikistan. Avtomobil həm bu ölkədə istehsal olunubsa, həm də oradan gətirilirsə idxal rüsumu tutulmur.';
+
+  @override
+  String get listingCustomsInfoTitle => 'Necə hesablanır';
+
+  @override
+  String get listingCustomsOriginLabel => 'Avtomobil haradan gətirilir?';
+
+  @override
+  String get listingCustomsOriginOther => 'Digər ölkələr';
+
+  @override
+  String get listingCustomsOriginFreeTrade => 'Azad ticarət ölkəsi';
+
+  @override
+  String get listingCustomsNeedsSpecs =>
+      'Gömrüyü görmək üçün il, yanacaq növü, mühərrik həcmi və qiyməti doldurun.';
+
+  @override
+  String get listingCustomsLoading => 'Gömrük hesablanır…';
+
+  @override
+  String get listingCustomsUnavailable =>
+      'Gömrük kalkulyatoru hazırda cavab vermir — məbləğ elan dərc olunduqdan sonra avtomatik hesablanacaq.';
+
+  @override
+  String get orderPriceTitle => 'Qiymət nədən ibarətdir';
+
+  @override
+  String get orderPriceDelivery => 'Bakı təhvili';
+
+  @override
+  String get orderPriceCustoms => 'Gömrük xərcləri';
+
+  @override
+  String get orderPriceCustomsPending => 'Gömrük xərcləri hesablanır…';
+
+  @override
+  String get orderPriceCityAbroad => 'Xaricdən gətirilir';
 
   @override
   String get listingOrderRequiredTitle => 'Sifarişlə elan';

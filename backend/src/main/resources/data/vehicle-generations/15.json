@@ -3,7 +3,9 @@
   "source": "cars-catalog",
   "makeId": "15",
   "makeName": "Infiniti",
-  "fetchedAt": "2026-07-12T16:26:56.599962+00:00",
+  "fetchedAt": "2026-10-16T18:12:41.037620+00:00",
+  "fetchStatus": "ok",
+  "note": "Full autocatalog tree with modification discovery.",
   "modelCount": 38,
   "models": [
     {
@@ -16,8 +18,8 @@
           "yearsLabel": "2007 – 2013",
           "yearFrom": 2007,
           "yearTo": 2013,
-          "photoUrl": "catalog/photos/cb0f232a7551e5c29163.jpg",
-          "thumbnailUrl": "catalog/thumbs/077607c58999a248994b.jpg",
+          "photoUrl": "catalog/photos/ee48d6f97228691ba11e.jpg",
+          "thumbnailUrl": "catalog/thumbs/d3587106a48a231cf800.jpg",
           "categories": [
             {
               "id": "21",
@@ -45,8 +47,32 @@
                   "powerHp": 222,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/cb0f232a7551e5c29163.jpg",
-                  "thumbnailUrl": "catalog/thumbs/077607c58999a248994b.jpg"
+                  "photoUrl": "catalog/photos/ee48d6f97228691ba11e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d3587106a48a231cf800.jpg"
+                },
+                {
+                  "id": "82452",
+                  "optionName": "",
+                  "modelId": "2311",
+                  "modelName": "EX25",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2993,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ee48d6f97228691ba11e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d3587106a48a231cf800.jpg"
                 }
               ]
             }
@@ -497,8 +523,8 @@
           "yearsLabel": "2008 – 2014",
           "yearFrom": 2008,
           "yearTo": 2014,
-          "photoUrl": "catalog/photos/bc97b7a0e6f7009c7ad0.jpg",
-          "thumbnailUrl": "catalog/thumbs/ca8bef54929794fbed65.jpg",
+          "photoUrl": "catalog/photos/1aed8d803d141a6840c9.jpg",
+          "thumbnailUrl": "catalog/thumbs/8c2dbaa1ba6a504368c4.jpg",
           "categories": [
             {
               "id": "11",
@@ -526,8 +552,8 @@
                   "powerHp": 333,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/514643d34628f409efeb.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fa14a56b9e7db09ca9e2.jpg"
+                  "photoUrl": "catalog/photos/c95ea056b9786a2349ea.jpg",
+                  "thumbnailUrl": "catalog/thumbs/38afc60ef6c3411d1538.jpg"
                 }
               ]
             },
@@ -557,8 +583,8 @@
                   "powerHp": 333,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/a6ea762a0928fb63288e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ca09d825f9d2a617764b.jpg"
+                  "photoUrl": "catalog/photos/682e3f20a1c3e4bd4197.jpg",
+                  "thumbnailUrl": "catalog/thumbs/50c51acb792b956adbc8.jpg"
                 }
               ]
             },
@@ -588,8 +614,8 @@
                   "powerHp": 330,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/bc97b7a0e6f7009c7ad0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ca8bef54929794fbed65.jpg"
+                  "photoUrl": "catalog/photos/1aed8d803d141a6840c9.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8c2dbaa1ba6a504368c4.jpg"
                 }
               ]
             }
@@ -607,8 +633,8 @@
           "yearsLabel": "2008 – 2014",
           "yearFrom": 2008,
           "yearTo": 2014,
-          "photoUrl": "catalog/photos/bc97b7a0e6f7009c7ad0.jpg",
-          "thumbnailUrl": "catalog/thumbs/ca8bef54929794fbed65.jpg",
+          "photoUrl": "catalog/photos/1aed8d803d141a6840c9.jpg",
+          "thumbnailUrl": "catalog/thumbs/8c2dbaa1ba6a504368c4.jpg",
           "categories": [
             {
               "id": "3",
@@ -636,8 +662,8 @@
                   "powerHp": 333,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/a6ea762a0928fb63288e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ca09d825f9d2a617764b.jpg"
+                  "photoUrl": "catalog/photos/682e3f20a1c3e4bd4197.jpg",
+                  "thumbnailUrl": "catalog/thumbs/50c51acb792b956adbc8.jpg"
                 }
               ]
             },
@@ -667,8 +693,8 @@
                   "powerHp": 330,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/bc97b7a0e6f7009c7ad0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ca8bef54929794fbed65.jpg"
+                  "photoUrl": "catalog/photos/1aed8d803d141a6840c9.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8c2dbaa1ba6a504368c4.jpg"
                 }
               ]
             }
@@ -872,8 +898,8 @@
           "yearsLabel": "2012 – 2014",
           "yearFrom": 2012,
           "yearTo": 2014,
-          "photoUrl": "catalog/photos/3abd43a85f820bca89d7.jpg",
-          "thumbnailUrl": "catalog/thumbs/88878382252087d69a78.jpg",
+          "photoUrl": "catalog/photos/9b940fbda1a25d236a45.jpg",
+          "thumbnailUrl": "catalog/thumbs/b1010cdfc0628399eb47.jpg",
           "categories": [
             {
               "id": "21",
@@ -901,8 +927,8 @@
                   "powerHp": 262,
                   "seats": 7,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/3abd43a85f820bca89d7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/88878382252087d69a78.jpg"
+                  "photoUrl": "catalog/photos/9b940fbda1a25d236a45.jpg",
+                  "thumbnailUrl": "catalog/thumbs/b1010cdfc0628399eb47.jpg"
                 }
               ]
             }
@@ -968,8 +994,8 @@
           "yearsLabel": "2004 – 2008",
           "yearFrom": 2004,
           "yearTo": 2008,
-          "photoUrl": "catalog/photos/e2552ae74661c4ec341c.jpg",
-          "thumbnailUrl": "catalog/thumbs/28b3070e184668c14a47.jpg",
+          "photoUrl": "catalog/photos/3b9b777c166bf0ff032c.jpg",
+          "thumbnailUrl": "catalog/thumbs/85d772d34a0c59b12d47.jpg",
           "categories": [
             {
               "id": "1",
@@ -997,8 +1023,8 @@
                   "powerHp": 280,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/e2552ae74661c4ec341c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/28b3070e184668c14a47.jpg"
+                  "photoUrl": "catalog/photos/3b9b777c166bf0ff032c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/85d772d34a0c59b12d47.jpg"
                 }
               ]
             }
@@ -1106,8 +1132,8 @@
           "yearsLabel": "2015 – 2019",
           "yearFrom": 2015,
           "yearTo": 2019,
-          "photoUrl": "catalog/photos/c57c6e2d8bb314b3f0b0.jpg",
-          "thumbnailUrl": "catalog/thumbs/b83161a89b6dd1168c0d.jpg",
+          "photoUrl": "catalog/photos/c4936a78522b001a7b4e.jpg",
+          "thumbnailUrl": "catalog/thumbs/8e768570c45bcf1c27b7.jpg",
           "categories": [
             {
               "id": "2",
@@ -1135,8 +1161,56 @@
                   "powerHp": 122,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/c57c6e2d8bb314b3f0b0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b83161a89b6dd1168c0d.jpg"
+                  "photoUrl": "catalog/photos/c4936a78522b001a7b4e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8e768570c45bcf1c27b7.jpg"
+                },
+                {
+                  "id": "17156",
+                  "optionName": "",
+                  "modelId": "2962",
+                  "modelName": "Q30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "catalog/icons/92dcf5ec383e39f87c84.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1461,
+                  "powerHp": 109,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c4936a78522b001a7b4e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8e768570c45bcf1c27b7.jpg"
+                },
+                {
+                  "id": "17152",
+                  "optionName": "",
+                  "modelId": "2962",
+                  "modelName": "Q30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "categoryIcon": "catalog/icons/92dcf5ec383e39f87c84.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1461,
+                  "powerHp": 109,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c4936a78522b001a7b4e.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8e768570c45bcf1c27b7.jpg"
                 }
               ]
             }
@@ -1202,8 +1276,8 @@
           "yearsLabel": "1989 – 1993",
           "yearFrom": 1989,
           "yearTo": 1993,
-          "photoUrl": "catalog/photos/51f1d873d0a108bdefce.jpg",
-          "thumbnailUrl": "catalog/thumbs/f8afd4d6205b6b80928c.jpg",
+          "photoUrl": "catalog/photos/4685243fc30428f2ab8a.jpg",
+          "thumbnailUrl": "catalog/thumbs/c0d852bc20ef7b9ef2a2.jpg",
           "categories": [
             {
               "id": "1",
@@ -1231,8 +1305,8 @@
                   "powerHp": 280,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/51f1d873d0a108bdefce.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f8afd4d6205b6b80928c.jpg"
+                  "photoUrl": "catalog/photos/4685243fc30428f2ab8a.jpg",
+                  "thumbnailUrl": "catalog/thumbs/c0d852bc20ef7b9ef2a2.jpg"
                 }
               ]
             }
@@ -1328,8 +1402,8 @@
           "yearsLabel": "2001 – 2004",
           "yearFrom": 2001,
           "yearTo": 2004,
-          "photoUrl": "catalog/photos/1bc1449f16052e810a30.jpg",
-          "thumbnailUrl": "catalog/thumbs/2643f46830b2fd2937f3.jpg",
+          "photoUrl": "catalog/photos/3d53b1901197358e525c.jpg",
+          "thumbnailUrl": "catalog/thumbs/8dfb5ca76c619214f9e4.jpg",
           "categories": [
             {
               "id": "1",
@@ -1357,8 +1431,8 @@
                   "powerHp": 340,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/1bc1449f16052e810a30.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2643f46830b2fd2937f3.jpg"
+                  "photoUrl": "catalog/photos/3d53b1901197358e525c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/8dfb5ca76c619214f9e4.jpg"
                 }
               ]
             }
@@ -1370,8 +1444,8 @@
           "yearsLabel": "2004 – 2006",
           "yearFrom": 2004,
           "yearTo": 2006,
-          "photoUrl": "catalog/photos/0e455acff0adea2553c5.jpg",
-          "thumbnailUrl": "catalog/thumbs/42d14f8ec9e65707552c.jpg",
+          "photoUrl": "catalog/photos/5628880e537fe12e4592.jpg",
+          "thumbnailUrl": "catalog/thumbs/773aea8ac2999cacd164.jpg",
           "categories": [
             {
               "id": "1",
@@ -1399,8 +1473,8 @@
                   "powerHp": 340,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/0e455acff0adea2553c5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/42d14f8ec9e65707552c.jpg"
+                  "photoUrl": "catalog/photos/5628880e537fe12e4592.jpg",
+                  "thumbnailUrl": "catalog/thumbs/773aea8ac2999cacd164.jpg"
                 }
               ]
             }
@@ -1449,6 +1523,54 @@
                   "doors": 4,
                   "photoUrl": "catalog/photos/aa943e743d0e5204f43c.jpg",
                   "thumbnailUrl": "catalog/thumbs/7e44913e659469379bb3.jpg"
+                },
+                {
+                  "id": "23626",
+                  "optionName": "",
+                  "modelId": "2724",
+                  "modelName": "Q50",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 364,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/aa943e743d0e5204f43c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7e44913e659469379bb3.jpg"
+                },
+                {
+                  "id": "54102",
+                  "optionName": "",
+                  "modelId": "2724",
+                  "modelName": "Q50",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.1,
+                  "engineVolumeCc": 2143,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/aa943e743d0e5204f43c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7e44913e659469379bb3.jpg"
                 }
               ]
             }
@@ -1487,6 +1609,78 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1991,
                   "powerHp": 211,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/1bfb68841bc5609869af.jpg",
+                  "thumbnailUrl": "catalog/thumbs/92e5661334ffd6ab02ad.jpg"
+                },
+                {
+                  "id": "23632",
+                  "optionName": "",
+                  "modelId": "2724",
+                  "modelName": "Q50",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 2.1,
+                  "engineVolumeCc": 2143,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/1bfb68841bc5609869af.jpg",
+                  "thumbnailUrl": "catalog/thumbs/92e5661334ffd6ab02ad.jpg"
+                },
+                {
+                  "id": "23637",
+                  "optionName": "",
+                  "modelId": "2724",
+                  "modelName": "Q50",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 306,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/1bfb68841bc5609869af.jpg",
+                  "thumbnailUrl": "catalog/thumbs/92e5661334ffd6ab02ad.jpg"
+                },
+                {
+                  "id": "23631",
+                  "optionName": "",
+                  "modelId": "2724",
+                  "modelName": "Q50",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.1,
+                  "engineVolumeCc": 2143,
+                  "powerHp": 170,
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1bfb68841bc5609869af.jpg",
@@ -1585,8 +1779,8 @@
                   "powerHp": 333,
                   "seats": 4,
                   "doors": 2,
-                  "photoUrl": "catalog/photos/83fef7ccc85cb2efc0c6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9624d0a81fa261509487.jpg"
+                  "photoUrl": "catalog/photos/34eb34ca7a4275ff8d42.jpg",
+                  "thumbnailUrl": "catalog/thumbs/cd3e35aa2f484f177553.jpg"
                 }
               ]
             },
@@ -1677,8 +1871,8 @@
           "yearsLabel": "2013 – 2014",
           "yearFrom": 2013,
           "yearTo": 2014,
-          "photoUrl": "catalog/photos/6d6802607614587eec19.jpg",
-          "thumbnailUrl": "catalog/thumbs/9a56a6c92985639806da.jpg",
+          "photoUrl": "catalog/photos/5d1e01189410b2963fac.jpg",
+          "thumbnailUrl": "catalog/thumbs/7d5510af6f417a1ec793.jpg",
           "categories": [
             {
               "id": "1",
@@ -1706,8 +1900,32 @@
                   "powerHp": 222,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/6d6802607614587eec19.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9a56a6c92985639806da.jpg"
+                  "photoUrl": "catalog/photos/5d1e01189410b2963fac.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7d5510af6f417a1ec793.jpg"
+                },
+                {
+                  "id": "23655",
+                  "optionName": "",
+                  "modelId": "2499",
+                  "modelName": "Q70",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.1,
+                  "engineVolumeCc": 2143,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/5d1e01189410b2963fac.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7d5510af6f417a1ec793.jpg"
                 }
               ]
             }
@@ -1719,8 +1937,8 @@
           "yearsLabel": "2014 – 2019",
           "yearFrom": 2014,
           "yearTo": 2019,
-          "photoUrl": "catalog/photos/124ffac1227c7a6d33fb.jpg",
-          "thumbnailUrl": "catalog/thumbs/63dc6354fdf4bd815190.jpg",
+          "photoUrl": "catalog/photos/ff44f2dc8381b628f563.jpg",
+          "thumbnailUrl": "catalog/thumbs/9a7ed08734cc354d31a1.jpg",
           "categories": [
             {
               "id": "1",
@@ -1748,8 +1966,56 @@
                   "powerHp": 221,
                   "seats": 5,
                   "doors": 4,
-                  "photoUrl": "catalog/photos/124ffac1227c7a6d33fb.jpg",
-                  "thumbnailUrl": "catalog/thumbs/63dc6354fdf4bd815190.jpg"
+                  "photoUrl": "catalog/photos/ff44f2dc8381b628f563.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9a7ed08734cc354d31a1.jpg"
+                },
+                {
+                  "id": "54184",
+                  "optionName": "",
+                  "modelId": "2499",
+                  "modelName": "Q70",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 2.1,
+                  "engineVolumeCc": 2143,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/ff44f2dc8381b628f563.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9a7ed08734cc354d31a1.jpg"
+                },
+                {
+                  "id": "23665",
+                  "optionName": "",
+                  "modelId": "2499",
+                  "modelName": "Q70",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3498,
+                  "powerHp": 364,
+                  "seats": 5,
+                  "doors": 4,
+                  "photoUrl": "catalog/photos/ff44f2dc8381b628f563.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9a7ed08734cc354d31a1.jpg"
                 }
               ]
             }
@@ -1798,6 +2064,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/be8145a8343e50184b5c.jpg",
                   "thumbnailUrl": "catalog/thumbs/4f19e5e40248de203060.jpg"
+                },
+                {
+                  "id": "8153",
+                  "optionName": "",
+                  "modelId": "3469",
+                  "modelName": "QX30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 2.1,
+                  "engineVolumeCc": 2143,
+                  "powerHp": 170,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/be8145a8343e50184b5c.jpg",
+                  "thumbnailUrl": "catalog/thumbs/4f19e5e40248de203060.jpg"
                 }
               ]
             }
@@ -1815,8 +2105,8 @@
           "yearsLabel": "1996 – 2003",
           "yearFrom": 1996,
           "yearTo": 2003,
-          "photoUrl": "catalog/photos/3de4de5c37ee08dbe2b0.jpg",
-          "thumbnailUrl": "catalog/thumbs/c8fbb92463ec3d6ee73c.jpg",
+          "photoUrl": "catalog/photos/ba58a1346c5e80e60783.jpg",
+          "thumbnailUrl": "catalog/thumbs/204ef70c38a11c46c4b2.jpg",
           "categories": [
             {
               "id": "21",
@@ -1844,8 +2134,8 @@
                   "powerHp": 168,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/3de4de5c37ee08dbe2b0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c8fbb92463ec3d6ee73c.jpg"
+                  "photoUrl": "catalog/photos/ba58a1346c5e80e60783.jpg",
+                  "thumbnailUrl": "catalog/thumbs/204ef70c38a11c46c4b2.jpg"
                 }
               ]
             }
@@ -1857,8 +2147,8 @@
           "yearsLabel": "2000 – 2003",
           "yearFrom": 2000,
           "yearTo": 2003,
-          "photoUrl": "catalog/photos/18f87a81a9704c404d53.jpg",
-          "thumbnailUrl": "catalog/thumbs/cd713dca35af9d6a0f10.jpg",
+          "photoUrl": "catalog/photos/2220cbd2863ca0766107.jpg",
+          "thumbnailUrl": "catalog/thumbs/e0580e2bf06e3aaeb633.jpg",
           "categories": [
             {
               "id": "21",
@@ -1886,8 +2176,8 @@
                   "powerHp": 168,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/18f87a81a9704c404d53.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cd713dca35af9d6a0f10.jpg"
+                  "photoUrl": "catalog/photos/2220cbd2863ca0766107.jpg",
+                  "thumbnailUrl": "catalog/thumbs/e0580e2bf06e3aaeb633.jpg"
                 }
               ]
             }
@@ -1905,8 +2195,8 @@
           "yearsLabel": "2013 – 2015",
           "yearFrom": 2013,
           "yearTo": 2015,
-          "photoUrl": "catalog/photos/e15e739e508deb69d41e.jpg",
-          "thumbnailUrl": "catalog/thumbs/45cc354a7c1be7522f78.jpg",
+          "photoUrl": "catalog/photos/b7809f87d9b957ff9839.jpg",
+          "thumbnailUrl": "catalog/thumbs/44f4505984a64001f62a.jpg",
           "categories": [
             {
               "id": "21",
@@ -1934,8 +2224,32 @@
                   "powerHp": 222,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/e15e739e508deb69d41e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/45cc354a7c1be7522f78.jpg"
+                  "photoUrl": "catalog/photos/b7809f87d9b957ff9839.jpg",
+                  "thumbnailUrl": "catalog/thumbs/44f4505984a64001f62a.jpg"
+                },
+                {
+                  "id": "23681",
+                  "optionName": "",
+                  "modelId": "2726",
+                  "modelName": "QX50",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2993,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b7809f87d9b957ff9839.jpg",
+                  "thumbnailUrl": "catalog/thumbs/44f4505984a64001f62a.jpg"
                 }
               ]
             }
@@ -1947,8 +2261,8 @@
           "yearsLabel": "2015 – 2017",
           "yearFrom": 2015,
           "yearTo": 2017,
-          "photoUrl": "catalog/photos/1a7451a6cd4373ed1a51.jpg",
-          "thumbnailUrl": "catalog/thumbs/a9445de65b7733d04fa1.jpg",
+          "photoUrl": "catalog/photos/02c742d7b30b92dc0bfa.jpg",
+          "thumbnailUrl": "catalog/thumbs/d5ac300e78c17fefddc1.jpg",
           "categories": [
             {
               "id": "21",
@@ -1976,8 +2290,8 @@
                   "powerHp": 222,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/1a7451a6cd4373ed1a51.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a9445de65b7733d04fa1.jpg"
+                  "photoUrl": "catalog/photos/02c742d7b30b92dc0bfa.jpg",
+                  "thumbnailUrl": "catalog/thumbs/d5ac300e78c17fefddc1.jpg"
                 }
               ]
             }
@@ -2037,8 +2351,8 @@
           "yearsLabel": "2020 – i.z.",
           "yearFrom": 2020,
           "yearTo": 2026,
-          "photoUrl": "catalog/photos/fe191fe21fea0040152b.jpg",
-          "thumbnailUrl": "catalog/thumbs/fe0d3cc9dbae54411d55.jpg",
+          "photoUrl": "catalog/photos/8d61aedb948ee3f16904.jpg",
+          "thumbnailUrl": "catalog/thumbs/a471cda09da0535d1004.jpg",
           "categories": [
             {
               "id": "72",
@@ -2066,8 +2380,8 @@
                   "powerHp": 249,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/fe191fe21fea0040152b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fe0d3cc9dbae54411d55.jpg"
+                  "photoUrl": "catalog/photos/8d61aedb948ee3f16904.jpg",
+                  "thumbnailUrl": "catalog/thumbs/a471cda09da0535d1004.jpg"
                 }
               ]
             }
@@ -2248,6 +2562,30 @@
                   "doors": 5,
                   "photoUrl": "catalog/photos/0c64409ed55927ae066d.jpg",
                   "thumbnailUrl": "catalog/thumbs/3b38ac7c081ce9c6b8f0.jpg"
+                },
+                {
+                  "id": "83605",
+                  "optionName": "",
+                  "modelId": "2512",
+                  "modelName": "QX60",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2488,
+                  "powerHp": 231,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0c64409ed55927ae066d.jpg",
+                  "thumbnailUrl": "catalog/thumbs/3b38ac7c081ce9c6b8f0.jpg"
                 }
               ]
             }
@@ -2286,6 +2624,30 @@
                   "engineCapacityLiters": 3.5,
                   "engineVolumeCc": 3498,
                   "powerHp": 262,
+                  "seats": 7,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/65018297bc6631fdabdb.jpg",
+                  "thumbnailUrl": "catalog/thumbs/9859980a562c0c74d6a1.jpg"
+                },
+                {
+                  "id": "54232",
+                  "optionName": "",
+                  "modelId": "2512",
+                  "modelName": "QX60",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2488,
+                  "powerHp": 231,
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/65018297bc6631fdabdb.jpg",
@@ -2349,8 +2711,8 @@
           "yearsLabel": "2013 – 2017",
           "yearFrom": 2013,
           "yearTo": 2017,
-          "photoUrl": "catalog/photos/ad7a01573e491937569b.jpg",
-          "thumbnailUrl": "catalog/thumbs/81844e105cd3e3aa3400.jpg",
+          "photoUrl": "catalog/photos/2b4642a2f49b8cbda04a.jpg",
+          "thumbnailUrl": "catalog/thumbs/7608a5f0cb122a30a7d2.jpg",
           "categories": [
             {
               "id": "21",
@@ -2378,8 +2740,32 @@
                   "powerHp": 333,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/ad7a01573e491937569b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/81844e105cd3e3aa3400.jpg"
+                  "photoUrl": "catalog/photos/2b4642a2f49b8cbda04a.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7608a5f0cb122a30a7d2.jpg"
+                },
+                {
+                  "id": "54234",
+                  "optionName": "",
+                  "modelId": "2177",
+                  "modelName": "QX70",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 2993,
+                  "powerHp": 238,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2b4642a2f49b8cbda04a.jpg",
+                  "thumbnailUrl": "catalog/thumbs/7608a5f0cb122a30a7d2.jpg"
                 }
               ]
             }
@@ -2397,8 +2783,8 @@
           "yearsLabel": "2013 – 2019",
           "yearFrom": 2013,
           "yearTo": 2019,
-          "photoUrl": "catalog/photos/51256b30ee5c1d26bfd4.jpg",
-          "thumbnailUrl": "catalog/thumbs/df09fd56cefe73ac62fc.jpg",
+          "photoUrl": "catalog/photos/33474a2e6e13d3dda5b8.jpg",
+          "thumbnailUrl": "catalog/thumbs/ea506091216e210fb06d.jpg",
           "categories": [
             {
               "id": "21",
@@ -2426,8 +2812,8 @@
                   "powerHp": 333,
                   "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/51256b30ee5c1d26bfd4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/df09fd56cefe73ac62fc.jpg"
+                  "photoUrl": "catalog/photos/33474a2e6e13d3dda5b8.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ea506091216e210fb06d.jpg"
                 }
               ]
             }
@@ -2445,8 +2831,8 @@
           "yearsLabel": "2013 – 2014",
           "yearFrom": 2013,
           "yearTo": 2014,
-          "photoUrl": "catalog/photos/260dbc7aca136ee9cdac.jpg",
-          "thumbnailUrl": "catalog/thumbs/5d9bbbfe8ac6f70e092f.jpg",
+          "photoUrl": "catalog/photos/cafb9ea3c9ab03c3224f.jpg",
+          "thumbnailUrl": "catalog/thumbs/1230154964b956fa3883.jpg",
           "categories": [
             {
               "id": "21",
@@ -2472,10 +2858,10 @@
                   "engineCapacityLiters": 5.6,
                   "engineVolumeCc": 5552,
                   "powerHp": 405,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/260dbc7aca136ee9cdac.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5d9bbbfe8ac6f70e092f.jpg"
+                  "photoUrl": "catalog/photos/cafb9ea3c9ab03c3224f.jpg",
+                  "thumbnailUrl": "catalog/thumbs/1230154964b956fa3883.jpg"
                 }
               ]
             }
@@ -2514,7 +2900,7 @@
                   "engineCapacityLiters": 5.6,
                   "engineVolumeCc": 5552,
                   "powerHp": 405,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0a4845f3ae9eb85415be.jpg",
                   "thumbnailUrl": "catalog/thumbs/ce878f4d98cad1d260a3.jpg"
@@ -2529,8 +2915,8 @@
           "yearsLabel": "2017 – 2020",
           "yearFrom": 2017,
           "yearTo": 2020,
-          "photoUrl": "catalog/photos/08a204a8ff81aedd53cd.jpg",
-          "thumbnailUrl": "catalog/thumbs/9c4352c5df3c00a74495.jpg",
+          "photoUrl": "catalog/photos/c6d54382fbc60404fffd.jpg",
+          "thumbnailUrl": "catalog/thumbs/0ea9a7d64502ccc01b86.jpg",
           "categories": [
             {
               "id": "21",
@@ -2556,10 +2942,10 @@
                   "engineCapacityLiters": 5.6,
                   "engineVolumeCc": 5552,
                   "powerHp": 405,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
-                  "photoUrl": "catalog/photos/08a204a8ff81aedd53cd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9c4352c5df3c00a74495.jpg"
+                  "photoUrl": "catalog/photos/c6d54382fbc60404fffd.jpg",
+                  "thumbnailUrl": "catalog/thumbs/0ea9a7d64502ccc01b86.jpg"
                 }
               ]
             }
@@ -3048,8 +3434,8 @@
           "id": "46",
           "name": "II Restaylinq (S51)",
           "yearsLabel": "2012 – 2013",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/f0b672330571333e20e9.jpg",
+          "thumbnailUrl": "catalog/photos/f0b672330571333e20e9.jpg",
           "categories": [
             {
               "id": "21",
@@ -3072,8 +3458,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/f0b672330571333e20e9.jpg",
+                  "thumbnailUrl": "catalog/photos/f0b672330571333e20e9.jpg",
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3700,
                   "powerHp": 320
@@ -3095,22 +3481,24 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/f0b672330571333e20e9.jpg",
+                  "thumbnailUrl": "catalog/photos/f0b672330571333e20e9.jpg",
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3700,
                   "powerHp": 333
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2012,
+          "yearTo": 2013
         },
         {
           "id": "45",
           "name": "II (S51)",
           "yearsLabel": "2008 – 2011",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "photoUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
+          "thumbnailUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
           "categories": [
             {
               "id": "21",
@@ -3133,8 +3521,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "photoUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
+                  "thumbnailUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3700,
                   "powerHp": 320
@@ -3156,15 +3544,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "photoUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
+                  "thumbnailUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3700,
                   "powerHp": 333
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2008,
+          "yearTo": 2011
         }
       ]
     },
@@ -3176,8 +3566,8 @@
           "id": "44",
           "name": "I Restaylinq (S50)",
           "yearsLabel": "2006 – 2009",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+          "photoUrl": "catalog/photos/50db254b924f397d32ce.jpg",
+          "thumbnailUrl": "catalog/photos/50db254b924f397d32ce.jpg",
           "categories": [
             {
               "id": "21",
@@ -3200,8 +3590,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "photoUrl": "catalog/photos/50db254b924f397d32ce.jpg",
+                  "thumbnailUrl": "catalog/photos/50db254b924f397d32ce.jpg",
                   "engineCapacityLiters": 4.5,
                   "engineVolumeCc": 4500,
                   "powerHp": 320
@@ -3223,22 +3613,24 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F60ef9526-a056-47dd-a027-7676bd65534f%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
+                  "photoUrl": "catalog/photos/50db254b924f397d32ce.jpg",
+                  "thumbnailUrl": "catalog/photos/50db254b924f397d32ce.jpg",
                   "engineCapacityLiters": 4.5,
                   "engineVolumeCc": 4500,
                   "powerHp": 328
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2006,
+          "yearTo": 2009
         },
         {
           "id": "32",
           "name": "I (S50)",
           "yearsLabel": "2002 – 2005",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F76b8c458-4325-4e45-b05f-8dee46aa1d1a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F76b8c458-4325-4e45-b05f-8dee46aa1d1a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/d58c89a73f981f0360a5.jpg",
+          "thumbnailUrl": "catalog/photos/d58c89a73f981f0360a5.jpg",
           "categories": [
             {
               "id": "21",
@@ -3261,15 +3653,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F76b8c458-4325-4e45-b05f-8dee46aa1d1a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F44%2F76b8c458-4325-4e45-b05f-8dee46aa1d1a%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/d58c89a73f981f0360a5.jpg",
+                  "thumbnailUrl": "catalog/photos/d58c89a73f981f0360a5.jpg",
                   "engineCapacityLiters": 4.5,
                   "engineVolumeCc": 4500,
                   "powerHp": 315
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2002,
+          "yearTo": 2005
         }
       ]
     },
@@ -3281,8 +3675,8 @@
           "id": "46",
           "name": "II Restaylinq (S51)",
           "yearsLabel": "2012 – 2013",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/f0b672330571333e20e9.jpg",
+          "thumbnailUrl": "catalog/photos/f0b672330571333e20e9.jpg",
           "categories": [
             {
               "id": "21",
@@ -3305,22 +3699,24 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/f0b672330571333e20e9.jpg",
+                  "thumbnailUrl": "catalog/photos/f0b672330571333e20e9.jpg",
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 3000,
                   "powerHp": 238
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2012,
+          "yearTo": 2013
         },
         {
           "id": "45",
           "name": "II (S51)",
           "yearsLabel": "2008 – 2011",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "photoUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
+          "thumbnailUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
           "categories": [
             {
               "id": "21",
@@ -3343,15 +3739,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "photoUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
+                  "thumbnailUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 3000,
                   "powerHp": 238
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2008,
+          "yearTo": 2011
         }
       ]
     },
@@ -3363,8 +3761,8 @@
           "id": "32",
           "name": "I (J50)",
           "yearsLabel": "2007 – 2013",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
+          "photoUrl": "catalog/photos/32a5923129a2131aed68.jpg",
+          "thumbnailUrl": "catalog/photos/32a5923129a2131aed68.jpg",
           "categories": [
             {
               "id": "21",
@@ -3387,8 +3785,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
+                  "photoUrl": "catalog/photos/32a5923129a2131aed68.jpg",
+                  "thumbnailUrl": "catalog/photos/32a5923129a2131aed68.jpg",
                   "engineCapacityLiters": 3.5,
                   "engineVolumeCc": 3500,
                   "powerHp": 302
@@ -3410,15 +3808,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F31%2F15%2F06%2F36%2Fc230ea34-5722-43de-868d-cfa63bb325f1%2F37315_uQw4LxqbwAxYNNJmIRGOTw.jpg",
+                  "photoUrl": "catalog/photos/32a5923129a2131aed68.jpg",
+                  "thumbnailUrl": "catalog/photos/32a5923129a2131aed68.jpg",
                   "engineCapacityLiters": 3.5,
                   "engineVolumeCc": 3500,
                   "powerHp": 302
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2007,
+          "yearTo": 2013
         }
       ]
     },
@@ -3430,8 +3830,8 @@
           "id": "46",
           "name": "II Restaylinq (S51)",
           "yearsLabel": "2012 – 2013",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+          "photoUrl": "catalog/photos/f0b672330571333e20e9.jpg",
+          "thumbnailUrl": "catalog/photos/f0b672330571333e20e9.jpg",
           "categories": [
             {
               "id": "21",
@@ -3454,8 +3854,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/f0b672330571333e20e9.jpg",
+                  "thumbnailUrl": "catalog/photos/f0b672330571333e20e9.jpg",
                   "engineCapacityLiters": 5.0,
                   "engineVolumeCc": 5000,
                   "powerHp": 390
@@ -3477,22 +3877,24 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F32%2F37%2F6fc4e8f5-70eb-4cde-a5d6-7857346b65fc%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
+                  "photoUrl": "catalog/photos/f0b672330571333e20e9.jpg",
+                  "thumbnailUrl": "catalog/photos/f0b672330571333e20e9.jpg",
                   "engineCapacityLiters": 5.0,
                   "engineVolumeCc": 5000,
                   "powerHp": 400
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2012,
+          "yearTo": 2013
         },
         {
           "id": "45",
           "name": "II (S51)",
           "yearsLabel": "2008 – 2011",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+          "photoUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
+          "thumbnailUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
           "categories": [
             {
               "id": "21",
@@ -3515,8 +3917,8 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "photoUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
+                  "thumbnailUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
                   "engineCapacityLiters": 5.0,
                   "engineVolumeCc": 5000,
                   "powerHp": 390
@@ -3538,15 +3940,17 @@
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F17%2F15%2F51%2F23%2F52743d4a-66f5-4f5f-9de3-995d6b382c5b%2F44175_RAl-4zr1y4Ej5naJQBp9DA.jpg",
+                  "photoUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
+                  "thumbnailUrl": "catalog/photos/30c73f5715651b4f88d9.jpg",
                   "engineCapacityLiters": 5.0,
                   "engineVolumeCc": 5000,
                   "powerHp": 400
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2008,
+          "yearTo": 2011
         }
       ]
     }

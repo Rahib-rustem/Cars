@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button, Alert, Input } from '@/design-system';
-import { getApiErrorMessage } from '@cars/shared/errors';
+import { getApiErrorMessage, isNetworkOrTimeoutError } from '@cars/shared/errors';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import {
   formatAzPhoneDisplay,
@@ -12,11 +12,14 @@ import {
 import { authApi } from '../services/authApi';
 import { OtpInput } from './OtpInput';
 import { OtpStep, type AuthResponse } from '@cars/types';
+import { PUBLIC_TELEGRAM_ENABLED } from '@cars/shared/product';
 
 // Same value as the backend's TELEGRAM_BOT_USERNAME — see .env.local. The bot accepts any
 // /start + self contact-share with no token needed (TelegramWebhookController), so this can be
-// a plain static link: no backend call required to build it.
-const TELEGRAM_BOT_USERNAME = process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME;
+// a plain static link: no backend call required to build it. Hidden while Telegram is off.
+const TELEGRAM_BOT_USERNAME = PUBLIC_TELEGRAM_ENABLED
+  ? process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME
+  : undefined;
 
 interface Props {
   onSuccess: (response: AuthResponse) => void | Promise<void>;
@@ -71,8 +74,13 @@ export function OtpAuthFlow({ onSuccess, disabled }: Props) {
       const res = await authApi.verifyOtp({ phone, code: otp });
       await onSuccess(res.data);
     } catch (err: unknown) {
-      setError(getApiErrorMessage(err, t('auth.error.otp.invalid'), t));
-      setOtp('');
+      if (isNetworkOrTimeoutError(err)) {
+        // the code may well be right — say it's the connection and keep it for a retry (AUTH-WEB-040)
+        setError(t('common.error.network'));
+      } else {
+        setError(getApiErrorMessage(err, t('auth.error.otp.invalid'), t));
+        setOtp('');
+      }
     } finally {
       setLoading(false);
     }

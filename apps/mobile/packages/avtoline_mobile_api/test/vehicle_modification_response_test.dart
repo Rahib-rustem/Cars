@@ -93,6 +93,11 @@ void main() {
       // TODO
     });
 
+    // List<int> seatsOptions
+    test('to test the property `seatsOptions`', () async {
+      // TODO
+    });
+
     // String transmission
     test('to test the property `transmission`', () async {
       // TODO

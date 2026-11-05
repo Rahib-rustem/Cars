@@ -12,19 +12,7 @@ import {
 } from '@cars/shared/seo/localeUrl';
 import { safeInternalPath } from '@cars/shared/security';
 import { ACCESS_TOKEN_COOKIE, AUTH_HINT_COOKIE } from '@/shared/auth/constants';
-
-/** Private app surfaces — require a session cookie before the page shell loads.
- * `/account/favorites` is exempt: it already supports an anonymous localStorage-backed
- * "local" mode (see FavoritesContext/docs/FAVORITES.md) and must stay reachable without a
- * session, same as favoriting a listing from a car card works without logging in. */
-function isSessionGatedPath(pathname: string): boolean {
-  return (
-    pathname === '/account' ||
-    (pathname.startsWith('/account/') && pathname !== '/account/favorites') ||
-    pathname === '/dashboard' ||
-    pathname.startsWith('/dashboard/')
-  );
-}
+import { isSessionGatedPath } from '@/shared/auth/sessionGatedPath';
 
 /**
  * Soft session gate: ACCESS_TOKEN (real JWT) or cars_auth hint (survives brief access expiry

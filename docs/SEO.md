@@ -144,6 +144,16 @@ Implementation: `apps/public/src/app/sitemap.xml/route.ts` + `sitemaps/*`, helpe
 
 ---
 
+### Sitemap-in boş qalması — insident (2026-10-19)
+
+| | Əvvəl | Sonra |
+|---|---|---|
+| `GET /api/seo/sitemap` | **500** hər sorğuda — `SeoService` native sorğunun `COALESCE(updated_at, created_at)` nəticəsini (`java.sql.Timestamp`) `(LocalDateTime)` kimi cast edirdi (`ClassCastException`); commit `90457f1f`, 2026-07-25-dən | 200; bütün 9 tarix sahəsi `SeoService.asLocalDateTime` ilə çevrilir (Timestamp / LocalDateTime / OffsetDateTime / Instant) |
+| `sitemaps/listings/*`, `sitemaps/hubs.xml` | **0 URL** (lokal yoxlama: 154 aktiv elan, 28 marka, 87 model, 18 şəhər hub-u sitemap-də yox idi) | hamısı daxildir |
+| `loadSeoSitemapData` (public) | `catch { return null }` — xəta heç yerdə görünmürdü | `console.error('[sitemap] …', err)` — xəta logda görünür, statik səhifələr yenə verilir |
+
+Test: `SeoServiceTest.getSitemapEntries_acceptsNativeTimestampRows`, `asLocalDateTime_handlesEveryDriverTimestampShape` (əvvəlki testlər mock-da `LocalDateTime` verdiyi üçün xətanı tutmurdu). Production deploy-dan sonra Search Console-da sitemap-i yenidən göndərmək lazımdır.
+
 ## 8. Checklist before shipping a new public page
 
 - [ ] `generateMetadata` (or shared helper) with title, description, canonical

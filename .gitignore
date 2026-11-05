@@ -21,9 +21,32 @@ apps/mobile/assets/qa/
 data/uploads/
 backend/data/uploads/
 backend/target/
+backend/target-dev/
+backend/target-verify/
+# any other isolated build dir (-Dcars.build.dir=target-…, e.g. per-agent test builds)
+backend/target-*/
 apps/e2e/test-results/
 apps/e2e/playwright-report/
 apps/e2e/.auth/
 artifacts/mobile-store/
 
 .DS_Store
+# Nightly catalog checker state/report/logs — machine-local (docs/catalog-parity is the shared view)
+scripts/catalog-verify/
+
+# Catalog checker's generated per-make notes (regenerated every round from scripts/catalog-verify/
+# state.json and the JSON shards — same data, ~700 files of churn). Hand-written knowledge stays.
+docs/catalog-parity/*/NOTES.md
+docs/catalog-parity/*/FACTS.md
+docs/catalog-parity/others/*.md
+!docs/catalog-parity/others/INDEX.md
+!docs/catalog-parity/others/AGENT-LOG.md
+!docs/catalog-parity/others/*.knowledge.md
+# Dry-run plans (rewritten on every run); applied records APPLIED-*/RESYNC-APPLIED-* are kept.
+docs/catalog-parity/APPLY-PLAN.md
+docs/catalog-parity/RESYNC-PLAN.md
+
+# isolated e2e stand (scripts/e2e/stack.sh)
+.next-e2e
+.e2e-stack/
+apps/e2e/fixtures/media/

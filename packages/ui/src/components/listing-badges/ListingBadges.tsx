@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   LISTING_BADGE_KEYS,
   LISTING_BADGE_PICKER_KEYS,
@@ -53,6 +53,12 @@ export interface ListingBadgePickerProps {
   compact?: boolean;
   /** Keys hidden from the picker (e.g. Sifarişlə unless salon is active). */
   hiddenKeys?: readonly ListingBadgeKey[];
+  /**
+   * Keys that can't be turned ON right now, with the reason (e.g. Sifarişlə until the price is
+   * filled). The reason appears only once the user tries to tick the key — not as standing
+   * noise under the grid. An already-checked key stays un-checkable.
+   */
+  lockedKeys?: Partial<Record<ListingBadgeKey, string>>;
 }
 
 /** Toggle listing feature badges (with icons) — used in create/edit forms. */
@@ -66,8 +72,14 @@ export function ListingBadgePicker({
   className,
   compact,
   hiddenKeys = [],
+  lockedKeys = {},
 }: ListingBadgePickerProps) {
   const visibleKeys = LISTING_BADGE_PICKER_KEYS.filter((key) => !hiddenKeys.includes(key));
+  // Which locked key the user last tried to tick — its reason shows until the lock lifts.
+  const [triedLocked, setTriedLocked] = useState<ListingBadgeKey | null>(null);
+  const lockedReasons = visibleKeys
+    .filter((key) => key === triedLocked && lockedKeys[key] && !value[key])
+    .map((key) => ({ key, reason: lockedKeys[key] as string }));
 
   return (
     <div className={cn(compact ? 'space-y-2' : 'space-y-3', className)}>
@@ -77,6 +89,8 @@ export function ListingBadgePicker({
       <div className={cn('grid gap-2', compact ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}>
         {visibleKeys.map((key) => {
           const checked = Boolean(value[key]);
+          const locked = Boolean(lockedKeys[key]) && !checked;
+          const keyDisabled = Boolean(disabled);
           const Icon = BADGE_ICON_COMPONENTS[key];
           const iconSize = compact ? 14 : 18;
           return (
@@ -86,13 +100,25 @@ export function ListingBadgePicker({
                 'flex cursor-pointer items-center gap-2 rounded-lg border transition-colors',
                 compact ? 'p-2' : 'gap-3 p-3',
                 checked ? 'border-primary-200 bg-primary-50/50' : 'border-gray-200 hover:bg-gray-50',
-                disabled && 'cursor-not-allowed opacity-60',
+                keyDisabled && 'cursor-not-allowed opacity-60 hover:bg-transparent',
+                locked && 'cursor-not-allowed hover:bg-transparent',
               )}
             >
+              {/* Locked ≠ disabled: a disabled input swallows the click, so the user would never
+                  learn why. aria-disabled keeps it announced as unavailable while the click
+                  reveals the reason instead of toggling. */}
               <Checkbox
                 checked={checked}
-                disabled={disabled}
-                onChange={(e) => onChange({ [key]: e.target.checked })}
+                disabled={keyDisabled}
+                aria-disabled={locked || undefined}
+                aria-describedby={locked && triedLocked === key ? `listing-badge-locked-${key}` : undefined}
+                onChange={(e) => {
+                  if (locked) {
+                    setTriedLocked(key);
+                    return;
+                  }
+                  onChange({ [key]: e.target.checked });
+                }}
                 className="shrink-0"
               />
               <span className={cn('shrink-0', checked ? 'text-primary-600' : 'text-gray-400')}>
@@ -103,6 +129,12 @@ export function ListingBadgePicker({
           );
         })}
       </div>
+
+      {lockedReasons.map(({ key, reason }) => (
+        <p key={key} id={`listing-badge-locked-${key}`} role="status" className="text-xs text-amber-700">
+          {reason}
+        </p>
+      ))}
 
       {value.creditAvailable && creditRateLabel && (
         <Input

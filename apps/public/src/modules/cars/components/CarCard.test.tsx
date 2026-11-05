@@ -63,6 +63,9 @@ function makeCar(overrides: Partial<Car> = {}): Car {
     vinVerified: false,
     availableByOrder: false,
     customsIncluded: null,
+    customsDutyEstimate: null,
+    customsDutyBreakdown: null,
+    customsDutyCalculatedAt: null,
     creditAvailable: false,
     creditRate: null,
     barterPossible: false,
@@ -182,6 +185,37 @@ describe('CarCard identity chips and place line', () => {
     const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
 
     expect(text).toContain('≈ 80.800 ₼');
+  });
+});
+
+describe('CarCard by-order (2026-11-03, as on the source)', () => {
+  it.each([true, false])('no "included" line under the price (customsIncluded=%s) — the place reads "Sifarişlə"', (customsIncluded) => {
+    renderCard(makeCar({ availableByOrder: true, customsIncluded, transportIncluded: true, location: 'Bakı' }));
+    expect(screen.queryByTestId('card-included-note')).not.toBeInTheDocument();
+    // Photo badge and the place line, as on the source.
+    expect(screen.getAllByText(az['badge.order'], { exact: false }).length).toBeGreaterThanOrEqual(2);
+    expect(screen.queryByText('Bakı', { exact: false })).not.toBeInTheDocument();
+  });
+
+  it('the headline is ≈ price (Bakı təhvili) + computed customs, like the source', () => {
+    const { container } = renderCard(
+      makeCar({ availableByOrder: true, price: 12800, priceCurrency: 'USD', customsDutyEstimate: 7332 }),
+    );
+    const text = (container.textContent ?? '').replace(/\u00A0/g, ' ');
+    expect(text).toContain('≈ 29.092 ₼');
+    expect(text).not.toContain('21.760');
+  });
+
+  it('customs still being calculated: the headline stays the price', () => {
+    const { container } = renderCard(
+      makeCar({ availableByOrder: true, price: 12800, priceCurrency: 'USD', customsDutyEstimate: null }),
+    );
+    expect((container.textContent ?? '').replace(/\u00A0/g, ' ')).toContain('≈ 21.760 ₼');
+  });
+
+  it('no icon buttons on the card any more', () => {
+    renderCard(makeCar({ availableByOrder: true, customsIncluded: true, customsDutyEstimate: 5000 }));
+    expect(screen.queryByRole('button', { name: /gömrük|nəqliyyat/i })).not.toBeInTheDocument();
   });
 });
 

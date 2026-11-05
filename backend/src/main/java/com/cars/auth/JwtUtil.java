@@ -13,6 +13,10 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
@@ -21,6 +25,8 @@ import java.util.function.Function;
 
 @Component
 public class JwtUtil {
+
+    private static final String ISSUED_AT_MS = "iat_ms";
 
     private static final String KNOWN_INSECURE_DEFAULT =
             "c2VjcmV0LWtleS1mb3ItY2Fycy1zYWxlcy1wbGF0Zm9ybS0yMDI2LXZlcnktbG9uZy1zZWNyZXQ=";
@@ -90,6 +96,9 @@ public class JwtUtil {
     public String generateToken(UserDetails userDetails, Long userId) {
         Map<String, Object> claims = new HashMap<>();
         if (userId != null) claims.put("uid", userId);
+        // iat has second precision — this lets "log out of all devices" end a token issued
+        // a moment before it without also ending a sign-in a moment after it
+        claims.put(ISSUED_AT_MS, System.currentTimeMillis());
         return Jwts.builder()
                 .claims(claims)
                 .subject(userDetails.getUsername())
@@ -106,6 +115,20 @@ public class JwtUtil {
     public Long extractUserId(String token) {
         Number value = extractClaim(token, claims -> claims.get("uid", Number.class));
         return value == null ? null : value.longValue();
+    }
+
+    /** False when the token was issued at or before {@code revokedAt}. */
+    public boolean isIssuedAfter(String token, LocalDateTime revokedAt) {
+        if (revokedAt == null) return true;
+        Instant cutoff = revokedAt.atZone(ZoneId.systemDefault()).toInstant();
+        Number issuedAtMs = extractClaim(token, claims -> claims.get(ISSUED_AT_MS, Number.class));
+        if (issuedAtMs != null) {
+            return Instant.ofEpochMilli(issuedAtMs.longValue()).isAfter(cutoff);
+        }
+        // tokens from before the millisecond claim: only the whole-second iat is known
+        Date issuedAt = extractClaim(token, Claims::getIssuedAt);
+        if (issuedAt == null) return false;
+        return issuedAt.toInstant().isAfter(cutoff.truncatedTo(ChronoUnit.SECONDS));
     }
 
     public boolean isTokenValid(String token, UserDetails userDetails) {

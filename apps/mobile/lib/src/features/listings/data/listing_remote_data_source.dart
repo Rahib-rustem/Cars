@@ -11,12 +11,38 @@ abstract interface class ListingRemoteDataSource {
   Future<CarResponse> create(CreateCarRequest request, String submissionKey);
 
   Future<CarResponse> update(int id, CreateCarRequest request);
+
+  Future<PriceOutlierAssessment> assessPrice(PriceAssessmentRequest request);
+
+  Future<CustomsDutyEstimate> customsPreview(CustomsDutyRequest request);
 }
 
 final class ApiListingRemoteDataSource implements ListingRemoteDataSource {
   const ApiListingRemoteDataSource(this._api);
 
   final MobileListingsApi _api;
+
+  @override
+  Future<PriceOutlierAssessment> assessPrice(
+    PriceAssessmentRequest request,
+  ) async {
+    final value = (await _api.assessPrice(
+      priceAssessmentRequest: request,
+    )).data;
+    if (value == null) {
+      throw const FormatException('Empty price assessment response');
+    }
+    return value;
+  }
+
+  @override
+  Future<CustomsDutyEstimate> customsPreview(CustomsDutyRequest request) async {
+    final value = (await _api.customsPreview(customsDutyRequest: request)).data;
+    if (value?.totalAzn == null) {
+      throw const FormatException('Empty customs preview response');
+    }
+    return value!;
+  }
 
   @override
   Future<CarResponse> forEditing(int listingId) async {

@@ -329,4 +329,7 @@ final class _FakeCatalogRemote implements CatalogRemoteDataSource {
     if (error case final error?) throw error;
     return hasReported;
   }
+
+  @override
+  Future<void> recordView(int id) async {}
 }

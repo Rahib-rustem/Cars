@@ -84,6 +84,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
+        // "Log out of all devices" ends access tokens already handed out, not just refresh tokens.
+        if (!jwtUtil.isIssuedAfter(token, user.getSessionsRevokedAt())) {
+            authCookieService.clearAccessToken(response);
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                 user,
                 null,

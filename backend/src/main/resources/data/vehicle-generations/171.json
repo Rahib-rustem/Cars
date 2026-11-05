@@ -475,7 +475,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1399,
                   "powerHp": 150,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/b32bbe9308c98675c1c4.jpg",
                   "thumbnailUrl": "catalog/thumbs/36535c9710248c961cdc.jpg"

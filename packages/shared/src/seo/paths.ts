@@ -35,6 +35,12 @@ export const PATH_LAW = '/sehifeler/qanunlar';
 export const PATH_ORDER_TIPS = '/sehifeler/sifarish-meslehetleri';
 export const PATH_COOKIES = '/huquqi/kukiler';
 export const PATH_RESOURCES = '/sehifeler/resurslar';
+/**
+ * Public import-duty calculator (State Customs Committee API) + "bringing a car in" guide.
+ * Under /sehifeler like the other info pages: a single top-level segment would be caught by
+ * app/[indexNowKey]/route.ts and would miss isPublicLocalePath's en/ru handling.
+ */
+export const PATH_CUSTOMS_CALCULATOR = '/sehifeler/gomruk-kalkulyatoru';
 export const PATH_BLOG = '/bloq';
 export const PATH_SEARCH = '/axtaris';
 

@@ -19,6 +19,11 @@ abstract interface class CatalogRepository {
 
   Future<Result<String>> revealContactPhone(int id);
 
+  /// The detail screen was opened — counted on the server exactly like the
+  /// web page's view beacon (once per IP and listing within its window).
+  /// Fire-and-forget: the caller never waits for or reacts to the result.
+  Future<Result<void>> recordView(int id);
+
   Future<Result<void>> reportListing(
     int id,
     ListingReportReason reason,

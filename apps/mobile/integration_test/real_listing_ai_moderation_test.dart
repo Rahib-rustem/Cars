@@ -45,7 +45,7 @@ void main() {
       expect(tokens?.accessToken, isNotNull);
       dio.options.headers['Authorization'] = 'Bearer ${tokens!.accessToken!}';
 
-      final uploader = ApiListingMediaUploader(MobileMediaApi(dio), uploadDio);
+      final uploader = ApiListingMediaUploader(MobileMediaApi(dio), uploadDio, dio, isAnonymous: false);
       final uploaded = <UploadedListingMedia>[];
       for (final name in const [
         'toyota-corolla-2022-front.png',

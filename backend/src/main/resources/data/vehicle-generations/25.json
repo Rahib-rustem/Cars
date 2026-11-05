@@ -2804,7 +2804,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1414,
                   "powerHp": 40,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/8f8f29d751fbf69efab4.jpg",
                   "thumbnailUrl": "catalog/thumbs/f03692a41ffb14c3620a.jpg"
@@ -2835,7 +2835,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1414,
                   "powerHp": 40,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/63c456f638f0fc149676.jpg",
                   "thumbnailUrl": "catalog/thumbs/31fd2997fd2244c9320a.jpg"
@@ -2877,7 +2877,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1414,
                   "powerHp": 51,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/675dd2cbd8da6f92ea25.jpg",
                   "thumbnailUrl": "catalog/thumbs/1c6096bf5d76b3f2855d.jpg"
@@ -2925,7 +2925,7 @@
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3670,
                   "powerHp": 86,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/9cba2d2558ca496cdd98.jpg",
                   "thumbnailUrl": "catalog/thumbs/238afe1ff62741cc685d.jpg"
@@ -2973,7 +2973,7 @@
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3670,
                   "powerHp": 86,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/6c3b9f0f386375a30f92.jpg",
                   "thumbnailUrl": "catalog/thumbs/396240aac304341a0acc.jpg"
@@ -3111,7 +3111,7 @@
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3670,
                   "powerHp": 90,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1e099f9bd9d364d0ec91.jpg",
                   "thumbnailUrl": "catalog/thumbs/510050af5206b5407236.jpg"
@@ -3430,7 +3430,7 @@
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3670,
                   "powerHp": 84,
-                  "seats": null,
+                  "seats": 5,
                   "doors": null,
                   "photoUrl": "catalog/photos/f3ae596a6c91d94d4391.jpg",
                   "thumbnailUrl": "catalog/thumbs/40150a2f7afe8d77f96d.jpg"
@@ -3478,7 +3478,7 @@
                   "engineCapacityLiters": 3.7,
                   "engineVolumeCc": 3670,
                   "powerHp": 90,
-                  "seats": null,
+                  "seats": 5,
                   "doors": null,
                   "photoUrl": "catalog/photos/4628c05fce888802f340.jpg",
                   "thumbnailUrl": "catalog/thumbs/2762ffb0262b9f23095e.jpg"
@@ -5812,7 +5812,7 @@
                   "engineCapacityLiters": 2.5,
                   "engineVolumeCc": 2521,
                   "powerHp": 208,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9a8f6c95fb7f5b89b0b9.jpg",
                   "thumbnailUrl": "catalog/thumbs/9d2ccba50ad7e44be45c.jpg"
@@ -6330,8 +6330,8 @@
           "id": "32",
           "name": "I",
           "yearsLabel": "2024 – 2026",
-          "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-          "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+          "photoUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
+          "thumbnailUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
           "categories": [
             {
               "id": "21",
@@ -6354,8 +6354,8 @@
                   "transmissionName": "Avtomat (Reduktor)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "photoUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
+                  "thumbnailUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
                   "batteryCapacity": 82.0,
                   "powerHp": 408
                 },
@@ -6376,8 +6376,8 @@
                   "transmissionName": "Avtomat (Reduktor)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "photoUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
+                  "thumbnailUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
                   "batteryCapacity": 82.0,
                   "powerHp": 442
                 },
@@ -6398,8 +6398,8 @@
                   "transmissionName": "Avtomat (Reduktor)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "photoUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
+                  "thumbnailUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
                   "batteryCapacity": 69.0,
                   "powerHp": 238
                 },
@@ -6420,14 +6420,16 @@
                   "transmissionName": "Avtomat (Reduktor)",
                   "seats": 5,
                   "doors": null,
-                  "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
-                  "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F13%2F23%2F13%2F9802fa93-7a05-4749-84a2-5a633d4d0a7d%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
+                  "photoUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
+                  "thumbnailUrl": "catalog/photos/e3566b09044dbd53bd7f.jpg",
                   "batteryCapacity": 78.0,
                   "powerHp": 252
                 }
               ]
             }
-          ]
+          ],
+          "yearFrom": 2024,
+          "yearTo": 2026
         }
       ]
     }

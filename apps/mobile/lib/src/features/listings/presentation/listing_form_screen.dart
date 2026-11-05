@@ -20,6 +20,8 @@ import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listi
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_description_section.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_contact_section.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_media_section.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_video_trim_screen.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_section.dart';
 
 /// A single continuously scrolling page — no per-step "next" button. Each
@@ -61,6 +63,13 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
   final _contactKey = GlobalKey();
   final _reviewKey = GlobalKey();
 
+  /// Which trim-candidate localId the trim screen has already been pushed
+  /// for — guards against pushing it again on every rebuild while it's
+  /// still open (coordinator.trimCandidate itself only clears once the
+  /// user cancels or the upload actually succeeds, both of which happen
+  /// well after this build already ran).
+  String? _trimHandledForLocalId;
+
   int _initialOwnerId() {
     final session = ref.read(sessionControllerProvider);
     if (session.status == SessionStatus.authenticated) return session.user!.id;
@@ -72,6 +81,30 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     _pendingReveal?.cancel();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  /// Pushed once per picked video (see the trimCandidate check in [build])
+  /// — stays open internally across a failed confirm (its own retry UI),
+  /// only ever resolving on an explicit cancel or a confirmed, really
+  /// uploaded trim. [ListingMediaCoordinator.cancelTrim] isn't called on a
+  /// successful confirm: [ListingMediaCoordinator.confirmTrim] already
+  /// cleared trimCandidate itself before this future resolves.
+  Future<void> _openTrimScreen(
+    ListingMediaCoordinator media,
+    ListingMediaAsset asset,
+  ) async {
+    final confirmed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => ListingVideoTrimScreen(
+          asset: asset,
+          onConfirm: media.confirmTrim,
+        ),
+      ),
+    );
+    _trimHandledForLocalId = null;
+    if (confirmed != true) {
+      media.cancelTrim();
+    }
   }
 
   /// Scrolls [key]'s subtree into view the first time [id] appears — a
@@ -154,6 +187,17 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     // up a fresh, not-yet-initialized coordinator that has lost every
     // picked-but-not-yet-uploaded item.
     final media = ref.watch(listingMediaCoordinatorProvider(scope));
+    final trimCandidate = media.trimCandidate;
+    if (trimCandidate != null &&
+        _trimHandledForLocalId != trimCandidate.localId) {
+      _trimHandledForLocalId = trimCandidate.localId;
+      // Navigator.push during build is unsafe — same one-frame defer every
+      // other post-build side effect in this screen already uses.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _openTrimScreen(media, trimCandidate);
+      });
+    }
     if (controller.failure != null && controller.makes.isEmpty) {
       return Scaffold(
         appBar: AppBar(title: Text(_title(context))),
@@ -171,7 +215,6 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     }
 
     final draft = controller.draft;
-    final isAnonymous = _ownerId == anonymousListingOwnerId;
     // Matches web's exact card order: vehicle specs → appearance (color) →
     // market/equipment/condition + media → price/location → description +
     // contact → review. Each gate below only requires what's actually
@@ -179,11 +222,11 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
     // the vehicle step.
     final vehicleReady = controller.canContinueVehicleStep;
     final appearanceReady = controller.canContinueAppearanceStep;
-    final mediaReady =
-        appearanceReady &&
-        (isAnonymous
-            ? media.uploads.imageCount >= media.minimumImages
-            : media.readyForSubmit);
+    // A guest's photos/video go through the same real upload as a signed-in
+    // author's (see ListingMediaCoordinator) — no separate "just picked
+    // locally" bar for them any more, same single readyForSubmit gate web
+    // applies regardless of auth state.
+    final mediaReady = appearanceReady && media.readyForSubmit;
     final commercialReady = mediaReady && controller.canContinueCommercialStep;
     final contactReady = commercialReady && controller.canContinueContactStep;
 

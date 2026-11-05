@@ -1539,7 +1539,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1597,
                   "powerHp": 79,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/6263fb588fd4e0e0eb66.jpg",
                   "thumbnailUrl": "catalog/thumbs/c728cf06350154dd52b1.jpg"
@@ -1570,7 +1570,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1597,
                   "powerHp": 79,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/1c84b254f98a781a3f9a.jpg",
                   "thumbnailUrl": "catalog/thumbs/eda159f75f8926548af1.jpg"
@@ -1601,7 +1601,7 @@
                   "engineCapacityLiters": 1.6,
                   "engineVolumeCc": 1597,
                   "powerHp": 79,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/320b2c9fbb6fbe3b747f.jpg",
                   "thumbnailUrl": "catalog/thumbs/a8645e6f458bb2ea279f.jpg"
@@ -1747,7 +1747,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1411,
                   "powerHp": 70,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 3,
                   "photoUrl": "catalog/photos/e3f0f913a6b5ca8e2e70.jpg",
                   "thumbnailUrl": "catalog/thumbs/2d3addc0d0fa05908dec.jpg"
@@ -1778,7 +1778,7 @@
                   "engineCapacityLiters": 1.4,
                   "engineVolumeCc": 1411,
                   "powerHp": 70,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6a4110f19b99a85c6e3d.jpg",
                   "thumbnailUrl": "catalog/thumbs/0842dd9251b0c243a3e9.jpg"
@@ -2327,7 +2327,7 @@
                   "engineCapacityLiters": 5.2,
                   "engineVolumeCc": 5214,
                   "powerHp": 240,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/511debac63a856a60781.jpg",
                   "thumbnailUrl": "catalog/thumbs/1f07ef6c2369c5b20679.jpg"
@@ -2358,7 +2358,7 @@
                   "engineCapacityLiters": 5.2,
                   "engineVolumeCc": 5214,
                   "powerHp": 240,
-                  "seats": null,
+                  "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/27c6121cece20f1fa374.jpg",
                   "thumbnailUrl": "catalog/thumbs/f17367c7a4b318815066.jpg"
@@ -2400,7 +2400,7 @@
                   "engineCapacityLiters": 7.2,
                   "engineVolumeCc": 7200,
                   "powerHp": 370,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/bc011f01c83c869dbf9a.jpg",
                   "thumbnailUrl": "catalog/thumbs/c8f5dd4f91f90cd95ce9.jpg"
@@ -2431,7 +2431,7 @@
                   "engineCapacityLiters": 7.2,
                   "engineVolumeCc": 7200,
                   "powerHp": 370,
-                  "seats": null,
+                  "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/0f50759829279a0d5168.jpg",
                   "thumbnailUrl": "catalog/thumbs/fcd5c5674708556f7f33.jpg"
@@ -3219,7 +3219,7 @@
                   "engineCapacityLiters": 3.9,
                   "engineVolumeCc": 3906,
                   "powerHp": 177,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a6ad8ce438cd3459614d.jpg",
                   "thumbnailUrl": "catalog/thumbs/987cbec73222e9d3ab50.jpg"
@@ -3345,7 +3345,7 @@
                   "engineCapacityLiters": 3.6,
                   "engineVolumeCc": 3604,
                   "powerHp": 290,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fdcd651b23f21343f921.jpg",
                   "thumbnailUrl": "catalog/thumbs/4e377f8fe185d78a5d7b.jpg"
@@ -3663,7 +3663,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2360,
                   "powerHp": 175,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/eb64e48ec53bad3fe753.jpg",
                   "thumbnailUrl": "catalog/thumbs/6d8f1dec9c446793ee80.jpg"
@@ -3927,7 +3927,7 @@
                   "engineCapacityLiters": 2.2,
                   "engineVolumeCc": 2213,
                   "powerHp": 175,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/3f4deff0ed45a467afde.jpg",
                   "thumbnailUrl": "catalog/thumbs/9d1b141eca4fbfed9d2a.jpg"

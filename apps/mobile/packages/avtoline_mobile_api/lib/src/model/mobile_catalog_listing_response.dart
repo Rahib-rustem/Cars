@@ -26,6 +26,10 @@ class MobileCatalogListingResponse {
 
     this.creditAvailable,
 
+    this.customsDutyEstimate,
+
+    this.customsIncluded,
+
     this.dealerName,
 
     this.dealerVerified,
@@ -78,6 +82,12 @@ class MobileCatalogListingResponse {
 
   @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
   final bool? creditAvailable;
+
+  @JsonKey(name: r'customsDutyEstimate', required: false, includeIfNull: false)
+  final num? customsDutyEstimate;
+
+  @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
+  final bool? customsIncluded;
 
   @JsonKey(name: r'dealerName', required: false, includeIfNull: false)
   final String? dealerName;
@@ -147,6 +157,8 @@ class MobileCatalogListingResponse {
           other.barterPossible == barterPossible &&
           other.createdAt == createdAt &&
           other.creditAvailable == creditAvailable &&
+          other.customsDutyEstimate == customsDutyEstimate &&
+          other.customsIncluded == customsIncluded &&
           other.dealerName == dealerName &&
           other.dealerVerified == dealerVerified &&
           other.description == description &&
@@ -174,6 +186,8 @@ class MobileCatalogListingResponse {
       barterPossible.hashCode +
       createdAt.hashCode +
       creditAvailable.hashCode +
+      customsDutyEstimate.hashCode +
+      customsIncluded.hashCode +
       dealerName.hashCode +
       dealerVerified.hashCode +
       description.hashCode +

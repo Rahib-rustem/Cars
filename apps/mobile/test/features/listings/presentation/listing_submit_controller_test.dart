@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_commercial_details.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_contact_details.dart';
@@ -15,6 +16,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_page.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
 
 void main() {
   test('concurrent taps share one submit and cleanup after success', () async {
@@ -118,6 +120,17 @@ final class _Repository implements ListingRepository {
     calls++;
     return completer.future;
   }
+
+  @override
+  Future<Result<ListingCustomsPreview>> customsPreview(
+    ListingCustomsQuery query,
+  ) async => const Success(ListingCustomsPreview(totalAzn: 11000));
+
+  @override
+  Future<Result<ListingPriceAssessment>> assessPrice(
+    ListingPriceAssessmentQuery query,
+  ) async =>
+      const Success(ListingPriceAssessment(available: false, outlier: false));
 }
 
 final class _Drafts implements ListingDraftStore {

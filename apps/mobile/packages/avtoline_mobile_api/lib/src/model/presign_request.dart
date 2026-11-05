@@ -20,6 +20,8 @@ class PresignRequest {
   PresignRequest({
     required this.contentType,
 
+    this.draftId,
+
     required this.fileSize,
 
     required this.filename,
@@ -31,6 +33,9 @@ class PresignRequest {
 
   @JsonKey(name: r'contentType', required: true, includeIfNull: false)
   final String contentType;
+
+  @JsonKey(name: r'draftId', required: false, includeIfNull: false)
+  final String? draftId;
 
   @JsonKey(name: r'fileSize', required: true, includeIfNull: false)
   final int fileSize;
@@ -49,6 +54,7 @@ class PresignRequest {
       identical(this, other) ||
       other is PresignRequest &&
           other.contentType == contentType &&
+          other.draftId == draftId &&
           other.fileSize == fileSize &&
           other.filename == filename &&
           other.mediaType == mediaType &&
@@ -57,6 +63,7 @@ class PresignRequest {
   @override
   int get hashCode =>
       contentType.hashCode +
+      draftId.hashCode +
       fileSize.hashCode +
       filename.hashCode +
       mediaType.hashCode +

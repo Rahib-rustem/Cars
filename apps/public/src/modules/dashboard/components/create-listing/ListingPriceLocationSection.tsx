@@ -9,9 +9,11 @@ import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListi
 import type { ListingFormState } from './listingFormSchema';
 import { FormGroup, FormSection } from './ListingDetailsForm';
 import { PriceCurrencyField } from './PriceCurrencyField';
+import { PriceOutlierWarning, usePriceAssessment } from './usePriceAssessment';
 import { MileageUnitField } from './MileageUnitField';
 import { CityGridPicker } from './CityGridPicker';
-import { ListingCustomsField } from './ListingCustomsField';
+import { ListingOrderCostsField } from './ListingOrderCostsField';
+import { useMissingOrderFieldsText, useOrderLockReason } from './useOrderLockReason';
 
 interface Props {
   form: ListingFormState;
@@ -39,10 +41,14 @@ const ERROR_KEYS: Record<'price' | 'mileage' | 'location', TranslationKey> = {
 export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
   const { t } = useI18n();
   const orderListingEligible = useOrderListingEligible();
+  const orderLockReason = useOrderLockReason(form);
+  const missingOrderFields = useMissingOrderFieldsText(form);
+  // same advisory check as the edit form (Step2Specs) — before 2026-10-24 only editing warned
+  const priceAssessment = usePriceAssessment(form);
 
   useEffect(() => {
     if (!orderListingEligible && form.availableByOrder) {
-      onChange({ availableByOrder: false, customsIncluded: null });
+      onChange({ availableByOrder: false });
     }
   }, [orderListingEligible, form.availableByOrder, onChange]);
 
@@ -72,15 +78,23 @@ export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
             onUnitChange={(mileageUnit) => onChange({ mileageUnit })}
           />
         </FormSection>
+        {priceAssessment?.outlier ? (
+          <div className="sm:col-span-2">
+            <PriceOutlierWarning assessment={priceAssessment} />
+          </div>
+        ) : null}
       </div>
 
-      <FormSection id="location" label={t('car.location')} error={err('location')} hideErrorMessage>
-        <CityGridPicker
-          value={form.location}
-          onChange={(location) => onChange({ location })}
-          error={err('location')}
-        />
-      </FormSection>
+      {/* By-order cars are not in a city yet — buyers read "Xaricdən gətirilir", as on the source. */}
+      {form.availableByOrder ? null : (
+        <FormSection id="location" label={t('car.location')} error={err('location')} hideErrorMessage>
+          <CityGridPicker
+            value={form.location}
+            onChange={(location) => onChange({ location })}
+            error={err('location')}
+          />
+        </FormSection>
+      )}
 
       <ListingBadgePicker
         title={t('car.listingBadges')}
@@ -97,20 +111,18 @@ export function ListingPriceLocationSection({ form, errors, onChange }: Props) {
           onChange({
             ...rest,
             vinVerified: false,
-            ...(patch.availableByOrder === false ? { customsIncluded: null } : {}),
           });
         }}
         getLabel={(key) => badgeLabel(key, t)}
         hiddenKeys={
           orderListingEligible ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
         }
+        lockedKeys={orderLockReason ? { availableByOrder: orderLockReason } : undefined}
       />
-      <ListingCustomsField
-        availableByOrder={form.availableByOrder}
-        value={form.customsIncluded}
-        error={errors.includes('customs') ? t('listing.validation.customs') : undefined}
-        onChange={(customsIncluded) => onChange({ customsIncluded })}
-      />
+      {form.availableByOrder && errors.includes('orderSpecs') && missingOrderFields ? (
+        <p className="text-xs text-red-600">{t('listing.validation.orderSpecs', { fields: missingOrderFields })}</p>
+      ) : null}
+      <ListingOrderCostsField form={form} errors={errors} onChange={onChange} />
     </FormGroup>
   );
 }

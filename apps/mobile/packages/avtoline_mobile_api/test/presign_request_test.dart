@@ -12,6 +12,11 @@ void main() {
       // TODO
     });
 
+    // String draftId
+    test('to test the property `draftId`', () async {
+      // TODO
+    });
+
     // int fileSize
     test('to test the property `fileSize`', () async {
       // TODO

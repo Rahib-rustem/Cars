@@ -29,7 +29,7 @@ final class CatalogDetail {
     this.forParts = false,
     this.vinVerified = false,
     this.availableByOrder = false,
-    this.customsIncluded,
+    this.customsDutyEstimate,
     this.creditAvailable = false,
     this.barterPossible = false,
     this.sellerType,
@@ -78,7 +78,9 @@ final class CatalogDetail {
   final bool forParts;
   final bool vinVerified;
   final bool availableByOrder;
-  final bool? customsIncluded;
+
+  /// By-order: the system's AZN customs estimate (null until computed).
+  final num? customsDutyEstimate;
   final bool creditAvailable;
   final bool barterPossible;
   final String? sellerType;

@@ -170,6 +170,11 @@ export function buildListingCardPriceRow(input: {
   approxAzn: (formattedAzn: string) => string;
   /** Shown when `price` is null/undefined — e.g. `t('car.price.onRequest')`. */
   onRequestLabel?: string;
+  /**
+   * Sifarişlə, customs NOT in the price: the estimated total in AZN (price + customs estimate).
+   * As on the source, the headline is the biggest figure — the total — not the delivered price.
+   */
+  orderTotalAzn?: number | null;
 }): ListingCardPriceRowLabels | null {
   if (input.price == null) {
     return input.onRequestLabel
@@ -190,6 +195,16 @@ export function buildListingCardPriceRow(input: {
     : null;
   const orderEnabled = input.orderListingsEnabled ?? true;
   const isByOrderApprox = orderEnabled && Boolean(input.availableByOrder);
+
+  if (isByOrderApprox && input.orderTotalAzn != null && input.orderTotalAzn > 0) {
+    return {
+      foreignAmount: null,
+      foreignCurrency: null,
+      primaryLabel: input.approxAzn(formatListingCardAzn(input.orderTotalAzn)),
+      isApprox: true,
+      foreignIsApprox: false,
+    };
+  }
 
   if (foreignPosted) {
     const aznLabel = isByOrderApprox

@@ -40,6 +40,7 @@ class CarServiceOrderListingIntegrationTest {
     @Autowired private UserRepository userRepository;
     @Autowired private DealerRepository dealerRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
+    @Autowired private com.cars.media.MediaUploadRegistry uploadRegistry;
     @Autowired private MobileListingPolicyService mobileListingPolicyService;
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean
@@ -121,8 +122,13 @@ class CarServiceOrderListingIntegrationTest {
         // attachMedia's ownership/path check passes — the actual bytes don't need to exist on
         // disk, dimension probing is best-effort and silently no-ops on a missing file.
         List<String> imageUrls = new ArrayList<>();
+        String draft = java.util.UUID.randomUUID().toString();
         for (int i = 1; i <= 7; i++) {
-            imageUrls.add("http://localhost:8080/media/files/999999/photos/order-test-" + i + ".jpg");
+            // a guest's confirmed draft upload, claimed by the account that publishes (MEDIA-SEC-004/005)
+            String key = "draft-" + draft + "/photos/order-test-" + i + ".jpg";
+            uploadRegistry.registerPending(key, null, draft, "IMAGE");
+            uploadRegistry.markConfirmed(key, "IMAGE", 1024, 768);
+            imageUrls.add("http://localhost:8080/media/files/" + key);
         }
         request.setImageUrls(imageUrls);
         return request;
@@ -136,20 +142,8 @@ class CarServiceOrderListingIntegrationTest {
         CarResponse created = carService.createCar(orderRequest("Hyundai"), user.getId());
 
         assertTrue(Boolean.TRUE.equals(created.getAvailableByOrder()));
-        assertTrue(Boolean.TRUE.equals(created.getCustomsIncluded()));
-    }
-
-    @Test
-    void byOrder_withoutCustoms_rejected() {
-        User user = newDealerUser();
-        newDealer(user, SalonStatus.ACTIVE);
-
-        CreateCarRequest request = orderRequest("Hyundai");
-        request.setCustomsIncluded(null);
-
-        ApiException ex = assertThrows(ApiException.class,
-                () -> carService.createCar(request, user.getId()));
-        assertEquals(ErrorCode.LISTING_CUSTOMS_REQUIRED, ex.getErrorCode());
+        // 2026-11-04: customs is never in a by-order price — the system computes it.
+        assertEquals(Boolean.FALSE, created.getCustomsIncluded());
     }
 
     @Test
@@ -179,6 +173,80 @@ class CarServiceOrderListingIntegrationTest {
 
         assertFalse(Boolean.TRUE.equals(saved.getAvailableByOrder()));
         assertEquals(null, saved.getCustomsIncluded());
+    }
+
+    /** 2026-11-04: a by-order price is always a delivered-to-Baku price — shipping is in it and
+     * customs is not, whatever a client sends; the system computes customs. */
+    @Test
+    void byOrder_customsNeverInThePrice_shippingAlwaysIncluded_whateverAClientSends() {
+        User user = newDealerUser();
+        newDealer(user, SalonStatus.ACTIVE);
+
+        // Four listings (the create rate limit allows no more here): each customs answer, and a
+        // client's shipping answer true / false / absent — shipping is stored as included every time.
+        Object[][] cases = {{true, false}, {false, true}, {true, null}, {false, false}};
+        for (Object[] c : cases) {
+            boolean customs = (Boolean) c[0];
+            Boolean transport = (Boolean) c[1];
+            CreateCarRequest request = orderRequest("Hyundai");
+            request.setCustomsIncluded(customs);
+            request.setTransportIncluded(transport);
+            CarResponse created = carService.createCar(request, user.getId());
+            assertEquals(Boolean.FALSE, created.getCustomsIncluded(), "customs " + customs + "/" + transport);
+            assertEquals(Boolean.TRUE, created.getTransportIncluded(), "transport " + customs + "/" + transport);
+        }
+    }
+
+    @Test
+    void byOrder_noCustomsAnswer_isValid_andStoredAsNotIncluded() {
+        User user = newDealerUser();
+        newDealer(user, SalonStatus.ACTIVE);
+
+        CreateCarRequest request = orderRequest("Hyundai");
+        request.setCustomsIncluded(null);
+        CarResponse created = carService.createCar(request, user.getId());
+
+        assertEquals(Boolean.FALSE, created.getCustomsIncluded());
+        assertEquals(Boolean.TRUE, created.getTransportIncluded());
+        assertEquals(com.cars.customs.CustomsOrigin.OTHER, created.getCustomsOrigin());
+    }
+
+    @Test
+    void byOrder_persistsDealerChosenOrigin_defaultOther() {
+        User user = newDealerUser();
+        newDealer(user, SalonStatus.ACTIVE);
+
+        CreateCarRequest freeTrade = orderRequest("Hyundai");
+        freeTrade.setCustomsOrigin(com.cars.customs.CustomsOrigin.FREE_TRADE);
+        assertEquals(com.cars.customs.CustomsOrigin.FREE_TRADE,
+                carService.createCar(freeTrade, user.getId()).getCustomsOrigin());
+
+        CreateCarRequest unspecified = orderRequest("Hyundai");
+        unspecified.setCustomsOrigin(null);
+        assertEquals(com.cars.customs.CustomsOrigin.OTHER,
+                carService.createCar(unspecified, user.getId()).getCustomsOrigin());
+    }
+
+    @Test
+    void turningOffByOrder_clearsAllOrderFields() {
+        User user = newDealerUser();
+        newDealer(user, SalonStatus.ACTIVE);
+
+        CreateCarRequest request = orderRequest("Hyundai");
+        request.setCustomsIncluded(true);
+        request.setTransportIncluded(true);
+        request.setCustomsOrigin(com.cars.customs.CustomsOrigin.FREE_TRADE);
+        CarResponse created = carService.createCar(request, user.getId());
+
+        CreateCarRequest update = orderRequest("Hyundai");
+        update.setAvailableByOrder(false);
+        update.setCustomsIncluded(true);
+        update.setTransportIncluded(true);
+        CarResponse saved = carService.updateCar(created.getId(), update, user.getId());
+
+        assertEquals(null, saved.getCustomsIncluded());
+        assertEquals(null, saved.getTransportIncluded());
+        assertEquals(null, saved.getCustomsOrigin());
     }
 
     @Test

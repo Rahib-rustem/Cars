@@ -39,7 +39,7 @@ CHECKPOINT_FILE = Path("backend/src/main/resources/data/vehicle-generations/.che
 
 # Make fetch outcomes recorded in checkpoint + shard JSON.
 STATUS_OK = "ok"
-STATUS_EMPTY = "empty_on_turbo"
+STATUS_EMPTY = "empty_on_source"
 STATUS_RATE_LIMIT = "skipped_rate_limit"
 STATUS_FAILED = "failed"
 STATUS_IN_PROGRESS = "in_progress"
@@ -138,6 +138,136 @@ def catalog_transmission_ids(catalog: dict[str, Any]) -> list[str]:
     return [str(t["id"]) for t in catalog.get("transmissions") or []]
 
 
+# A tarpitted connection drips a few bytes at a time: urllib's `timeout` is per socket operation,
+# so it never fires and one request hung BMW's import for ~18 h (2026-10-16). Every request now
+# also has a TOTAL deadline; past it the read is abandoned as a TimeoutError and retried.
+REQUEST_IDLE_TIMEOUT_S = 20
+REQUEST_TOTAL_DEADLINE_S = 30
+
+# One budget for EVERY process that talks to the source (nightly checker, imports, ad-hoc runs):
+# a file lock serialises the "next allowed request" slot across processes, so parallel runs can
+# never add up to a burst. A 403/429/503 puts everyone into a shared cool-down.
+THROTTLE_FILE = Path(os.environ.get("SOURCE_THROTTLE_FILE", str(Path.home() / ".cache" / "avtoline" / "source-throttle.json")))
+# Pace like one slow human reader, never like a crawler (2026-10-19: 2 s spacing + retries on 403
+# still ended in 411× HTTP 403). Every request waits MIN_INTERVAL_S plus a random 0..JITTER_S, so
+# the gaps are uneven (~8 s average, ≤ ~450 requests/hour) — and is also capped per hour and per day.
+MIN_INTERVAL_S = float(os.environ.get("SOURCE_MIN_INTERVAL_S", "6.0"))
+JITTER_S = float(os.environ.get("SOURCE_JITTER_S", "4.0"))
+HOURLY_CAP = int(os.environ.get("SOURCE_HOURLY_CAP", "450"))
+# Daily ceiling back (2026-10-23): with none, the source soft-blocked us (2 h of empty 200 pages)
+# after ~3–4k requests in a morning (with the same 6–10 s spacing as now). 3000/day stayed under
+# that. 2026-10-24 (user decision): no daily ceiling — the every-year full check needs ~665k
+# requests; the pace (spacing + hourly cap) and the breakers (403/429/503, soft-block streak) are
+# the protection. SOURCE_DAILY_CAP=<n> sets one again; 0 = none.
+DAILY_CAP = int(os.environ.get("SOURCE_DAILY_CAP", "0"))
+# Circuit breaker: the FIRST 403/429/503 stops all traffic — no retries, retrying is what turns a
+# warning into a ban. Cool-down: 1 h for the first block in 24 h, 12 h for any further one.
+FIRST_BLOCK_COOLDOWN_S = float(os.environ.get("SOURCE_FIRST_BLOCK_COOLDOWN_S", str(3600)))
+REPEAT_BLOCK_COOLDOWN_S = float(os.environ.get("SOURCE_REPEAT_BLOCK_COOLDOWN_S", str(12 * 3600)))
+BLOCK_STATUSES = {403, 429, 503}
+
+
+class SourceBlockedError(RuntimeError):
+    """The source refused us, or today's request budget is spent — stop all traffic for now."""
+
+
+def _throttle_update(fn):
+    import fcntl
+    THROTTLE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(THROTTLE_FILE, "a+") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.seek(0)
+        try:
+            state = json.loads(fh.read() or "{}")
+        except ValueError:
+            state = {}
+        result = fn(state, time.time())
+        fh.seek(0)
+        fh.truncate()
+        fh.write(json.dumps(state))
+        return result
+
+
+def wait_for_source_slot() -> None:
+    """Reserve the next global request slot (shared by every process) and sleep until it.
+
+    Raises SourceBlockedError while a block cool-down is running or the daily budget is spent;
+    when the hourly budget is spent the slot moves to the start of the next hour window.
+    """
+    import random
+
+    def reserve(state, now):
+        cooldown = state.get("cooldownUntil", 0.0)
+        if cooldown > now:
+            raise SourceBlockedError(
+                f"source cool-down after HTTP {state.get('lastBlock', {}).get('code')} until "
+                f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(cooldown))}")
+        start = max(now, state.get("next", 0.0))
+        day = time.strftime("%Y-%m-%d", time.localtime(start))
+        if state.get("day") != day:
+            state["day"], state["dayCount"] = day, 0
+        if DAILY_CAP and state["dayCount"] >= DAILY_CAP:
+            raise SourceBlockedError(f"daily request budget spent ({DAILY_CAP} on {day}) — continue tomorrow")
+        hour_start = state.get("hourStart", 0.0)
+        if start - hour_start >= 3600:
+            state["hourStart"], state["hourCount"] = start, 0
+        elif state.get("hourCount", 0) >= HOURLY_CAP:
+            start = hour_start + 3600
+            state["hourStart"], state["hourCount"] = start, 0
+        state["dayCount"] += 1
+        state["hourCount"] = state.get("hourCount", 0) + 1
+        state["next"] = start + MIN_INTERVAL_S + random.uniform(0, JITTER_S)
+        return start - now
+
+    delay = _throttle_update(reserve)
+    if delay > 0:
+        time.sleep(delay)
+
+
+def report_source_block(code: int) -> None:
+    """Record a refusal, open the breaker for everyone, and stop the caller (always raises)."""
+    def block(state, now):
+        recent = [t for t in state.get("blocks24h", []) if now - t < 24 * 3600]
+        pause = FIRST_BLOCK_COOLDOWN_S if not recent else REPEAT_BLOCK_COOLDOWN_S
+        state["blocks24h"] = recent + [now]
+        state["blockStreak"] = int(state.get("blockStreak", 0)) + 1
+        state["cooldownUntil"] = max(state.get("cooldownUntil", 0.0), now + pause)
+        state["lastBlock"] = {"code": code, "at": now}
+        return len(recent) + 1, state["cooldownUntil"]
+    count, until = _throttle_update(block)
+    msg = (f"source answered HTTP {code} (block #{count} in 24 h) — all source traffic stops until "
+           f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(until))}")
+    print(f"    {msg}", file=sys.stderr)
+    raise SourceBlockedError(msg)
+
+
+def report_source_ok() -> None:
+    def ok(state, now):
+        state["blockStreak"] = 0
+    _throttle_update(ok)
+
+
+def source_blocked_now() -> bool:
+    """True while a block cool-down is running or today's budget is spent."""
+    def check(state, now):
+        if state.get("cooldownUntil", 0.0) > now:
+            return True
+        return state.get("day") == time.strftime("%Y-%m-%d") and DAILY_CAP > 0 and state.get("dayCount", 0) >= DAILY_CAP
+    return _throttle_update(check)
+
+
+def read_with_deadline(resp, deadline_s: float) -> bytes:
+    started = time.monotonic()
+    chunks: list[bytes] = []
+    while True:
+        if time.monotonic() - started > deadline_s:
+            raise TimeoutError(f"response not complete within {deadline_s:.0f}s (slow/tarpitted connection)")
+        chunk = resp.read(65536)
+        if not chunk:
+            return b"".join(chunks)
+        chunks.append(chunk)
+
+
 def fetch_autocatalog_html(
     make_id: str,
     model_id: str,
@@ -154,19 +284,21 @@ def fetch_autocatalog_html(
 
     for attempt in range(1, max_retries + 1):
         req = urllib.request.Request(url, headers=dict(REQUEST_HEADERS))
+        wait_for_source_slot()
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                return resp.read().decode("utf-8", errors="replace")
+            with urllib.request.urlopen(req, timeout=REQUEST_IDLE_TIMEOUT_S) as resp:
+                body = read_with_deadline(resp, REQUEST_TOTAL_DEADLINE_S).decode("utf-8", errors="replace")
+            report_source_ok()
+            return body
         except urllib.error.HTTPError as exc:
             last_error = exc
-            if exc.code in {403, 429, 503} and attempt < max_retries:
-                time.sleep(attempt * 2.5)
-                continue
+            if exc.code in BLOCK_STATUSES:
+                report_source_block(exc.code)   # raises SourceBlockedError — never retry a refusal
             raise
         except (urllib.error.URLError, TimeoutError, ConnectionResetError, ConnectionError, OSError) as exc:
             last_error = exc
             if attempt < max_retries:
-                time.sleep(attempt * 2.0)
+                time.sleep(attempt * 10.0)
                 continue
             raise
 
@@ -617,7 +749,7 @@ def save_checkpoint(
 ) -> None:
     """
     Merge completed ids + per-make status so we always know:
-      ok / empty_on_turbo / skipped_rate_limit / failed / remaining
+      ok / empty_on_source / skipped_rate_limit / failed / remaining
     """
     CHECKPOINT_FILE.parent.mkdir(parents=True, exist_ok=True)
     doc = load_checkpoint_doc()
@@ -646,7 +778,7 @@ def save_checkpoint(
         "updatedAt": datetime.now(timezone.utc).isoformat(),
         "note": (
             "Per-make status in makes{}. "
-            "skipped_rate_limit / empty_on_turbo / ok are in completedMakeIds (resume skips). "
+            "skipped_rate_limit / empty_on_source / ok are in completedMakeIds (resume skips). "
             "failed stays out of completedMakeIds so --resume retries. "
             "Re-run rate-limited with --force-refetch --make-id <id>."
         ),
@@ -680,7 +812,7 @@ def _checkpoint_summary(
 
     return {
         "ok": len(by_status[STATUS_OK]),
-        "empty_on_turbo": len(by_status[STATUS_EMPTY]),
+        "empty_on_source": len(by_status[STATUS_EMPTY]),
         "skipped_rate_limit": len(by_status[STATUS_RATE_LIMIT]),
         "failed": len(by_status[STATUS_FAILED]),
         "in_progress": len(by_status[STATUS_IN_PROGRESS]),
@@ -703,7 +835,7 @@ def print_checkpoint_status(catalog_make_ids: list[str] | None = None) -> None:
     )
     print("=== catalog fetch status ===", flush=True)
     print(
-        f"  ok={summary.get('ok', 0)}  empty={summary.get('empty_on_turbo', 0)}  "
+        f"  ok={summary.get('ok', 0)}  empty={summary.get('empty_on_source', 0)}  "
         f"rate_limited={summary.get('skipped_rate_limit', 0)}  failed={summary.get('failed', 0)}  "
         f"remaining={summary.get('remaining', '?')}",
         flush=True,
@@ -1105,7 +1237,7 @@ def main() -> int:
             )
             print(
                 f"[{i}/{len(makes)}] {make_name} ({make_id}): "
-                f"empty on turbo — marked done (no generations)",
+                f"empty on source — marked done (no generations)",
                 flush=True,
             )
             if args.delay > 0:

@@ -182,9 +182,8 @@ void main() {
   });
 
   testWidgets(
-    'tapping a customs radio option calls setCustomsIncluded with the '
-    'tapped value — regression check for the RadioGroup migration '
-    '(groupValue/onChanged on Radio itself was deprecated)',
+    'by-order: the customs guide — no choice of "included", origin with '
+    '"other countries" by default, ⓘ explanation, buyer preview (2026-11-04)',
     (tester) async {
       final drafts = _Drafts();
       final controller = ListingFormController(
@@ -228,15 +227,58 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(const Key('listingCustomsIncluded')));
+      // No customs choice and no delivered-price field — only the guide.
+      expect(find.byKey(const Key('listingCustomsIncluded')), findsNothing);
+      expect(find.byKey(const Key('listingBakuDeliveryField')), findsNothing);
+      expect(find.text('Gömrük avtomatik hesablanır'), findsOneWidget);
+      expect(find.textContaining('Bakı təhvili, gömrüksüz'), findsOneWidget);
+
+      // Where the car comes from: two options, "other countries" by default,
+      // each with what it means.
+      final other = find.byKey(const Key('listingCustomsOriginOther'));
+      final freeTrade = find.byKey(const Key('listingCustomsOriginFreeTrade'));
+      expect(other, findsOneWidget);
+      expect(
+        tester
+            .widget<RadioGroup<ListingCustomsOrigin>>(
+              find.byType(RadioGroup<ListingCustomsOrigin>),
+            )
+            .groupValue,
+        ListingCustomsOrigin.other,
+      );
+      expect(find.textContaining('İdxal rüsumu tətbiq olunur'), findsOneWidget);
+      expect(find.textContaining('idxal rüsumu tutulmur'), findsOneWidget);
+
+      // Tap the option's title — the ⓘ sits in the same row and opens the list.
+      await tester.ensureVisible(freeTrade);
+      await tester.tap(
+        find.descendant(
+          of: freeTrade,
+          matching: find.text('Azad ticarət ölkəsi'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        drafts.value?.commercial.customsOrigin,
+        ListingCustomsOrigin.freeTrade,
+      );
+
+      // ⓘ opens how it is calculated (a sheet — hover is not a thing on touch).
+      await tester.tap(find.byKey(const Key('listingCustomsInfo')));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Dövlət Gömrük Komitəsinin rəsmi kalkulyatoru'),
+        findsOneWidget,
+      );
+      Navigator.of(tester.element(find.byType(BottomSheet))).pop();
       await tester.pumpAndSettle();
 
-      expect(drafts.value?.commercial.customsIncluded, isTrue);
-
-      await tester.tap(find.byKey(const Key('listingCustomsNotIncluded')));
-      await tester.pumpAndSettle();
-
-      expect(drafts.value?.commercial.customsIncluded, isFalse);
+      // No vehicle specs in this draft yet — the preview says what is missing.
+      expect(find.text('Alıcı elanda görəcək'), findsOneWidget);
+      expect(
+        find.byKey(const Key('listingCustomsPreviewStatus')),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     },
   );

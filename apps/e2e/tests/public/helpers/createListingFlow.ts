@@ -8,13 +8,17 @@ const FIXTURES = path.resolve(__dirname, '../../fixtures');
 // high-frequency block-noise pattern so the blur/sharpness probe accepts them too.
 export const CREATE_LISTING_PHOTOS = [1, 2, 3].map((i) => path.join(FIXTURES, `car-${i}-hires.jpg`));
 
-/** By-order listings need 7 photos — copy the 3 fixtures under unique names so uploads don't collide. */
+/**
+ * By-order listings need 7 photos — copies of the 3 fixtures, each with its own trailing bytes
+ * after the JPEG end marker: same picture, different content hash, so the form's
+ * "same photo twice" guard (Step3Media fileContentHash) doesn't drop the copies.
+ */
 export function duplicateListingPhotos(count: number): string[] {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'e2e-listing-photos-'));
   return Array.from({ length: count }, (_, i) => {
     const src = CREATE_LISTING_PHOTOS[i % CREATE_LISTING_PHOTOS.length];
     const dest = path.join(tmp, `car-${i + 1}.jpg`);
-    fs.copyFileSync(src, dest);
+    fs.writeFileSync(dest, Buffer.concat([fs.readFileSync(src), Buffer.from(`e2e-copy-${i + 1}`)]));
     return dest;
   });
 }
@@ -34,11 +38,23 @@ async function pickFirstOption(page: Page, sectionId: string) {
   await section.first().waitFor({ state: 'visible', timeout: 15000 });
 
   const alreadySelected = section.getByRole('button', { name: CLEAR_SELECTION_LABEL });
+  const options = section.locator('button').filter({ hasNotText: CLEAR_SELECTION_LABEL });
+  // wait until the step shows either its options or the chip of an earlier/auto selection
+  await expect(alreadySelected.or(options.first())).toBeVisible({ timeout: 15000 });
   if (await alreadySelected.count()) return;
 
-  const option = section.locator('button').first();
-  await option.waitFor({ state: 'visible' });
-  await option.click();
+  // Exactly one option → useAutoSelectSingleOption picks it after AUTO_SELECT_DELAY_MS (480 ms).
+  // Clicking inside that window toggled it back off when the timer fired (2026-10-23: 11 e2e
+  // failures, the cascade stuck at "body"). Let the auto-select land; click only if it doesn't.
+  if ((await options.count()) === 1) {
+    try {
+      await expect(alreadySelected).toBeVisible({ timeout: 3000 });
+      return;
+    } catch {
+      /* no auto-select for this step — pick it ourselves */
+    }
+  }
+  await options.first().click();
 }
 
 /** Modification step only renders when the chosen generation has modification-level data. */
@@ -127,9 +143,8 @@ export async function fillAndPublishDealerListing(
   await expect(orderToggle).toBeVisible({ timeout: 10000 });
   if (opts.availableByOrder) {
     await orderToggle.check();
-    // Full label is "Qiymətə nəqliyyat xərcləri və gömrük rüsumları daxildir" (listing.customs.included) —
-    // match by the trailing word so it doesn't break again if the wording is tweaked.
-    await page.getByRole('radio', { name: /daxildir$/ }).check();
+    // No customs choice any more (2026-11-04) — the system computes it.
+    await expect(page.locator('#listing-section-order-costs')).toBeVisible();
   }
 
   await expect(page.getByText('İrəliləyiş: 5/5')).toBeVisible({ timeout: 60000 });

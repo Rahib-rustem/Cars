@@ -34,7 +34,7 @@ class CarServiceMediaTest {
         carMediaRepository = mock(CarMediaRepository.class);
         carService = new CarService(
                 null, null, null,
-                carMediaRepository, mediaService, null, null, null, null, null, null
+                carMediaRepository, mediaService, null, null, null, null, null, null, null
         );
         when(carMediaRepository.save(any(CarMedia.class))).thenAnswer(inv -> inv.getArgument(0));
         when(mediaService.probeDimensions(any())).thenReturn(new MediaImageProbe.Dimensions(800, 600));
@@ -42,7 +42,7 @@ class CarServiceMediaTest {
 
     @Test
     void attachMedia_carriesSystemWatermarkProvenanceForUnchangedUrlOnly() {
-        Car car = Car.builder().id(1L).build();
+        Car car = Car.builder().id(1L).owner(com.cars.user.User.builder().id(1L).build()).build();
         String existingUrl = "http://localhost:8080/media/files/1/photos/existing.jpg";
         String newUrl = "http://localhost:8080/media/files/1/photos/new.jpg";
         CarMedia existingMedia = CarMedia.builder().url(existingUrl).width(400).height(300)
@@ -57,7 +57,7 @@ class CarServiceMediaTest {
 
     @Test
     void attachMedia_keepsEveryFreshUrlOriginalForModeration() {
-        Car car = Car.builder().id(2L).build();
+        Car car = Car.builder().id(2L).owner(com.cars.user.User.builder().id(1L).build()).build();
         String urlA = "http://localhost:8080/media/files/2/photos/a.jpg";
         String urlB = "http://localhost:8080/media/files/2/photos/b.jpg";
 
@@ -69,7 +69,7 @@ class CarServiceMediaTest {
 
     @Test
     void attachMedia_usesProvidedDimensionsInsteadOfProbing() {
-        Car car = Car.builder().id(3L).build();
+        Car car = Car.builder().id(3L).owner(com.cars.user.User.builder().id(1L).build()).build();
         String url = "http://localhost:8080/media/files/3/photos/a.jpg";
 
         carService.attachMedia(

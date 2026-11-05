@@ -2995,7 +2995,7 @@
                   "engineCapacityLiters": 0.4,
                   "engineVolumeCc": 356,
                   "powerHp": 18,
-                  "seats": null,
+                  "seats": 4,
                   "doors": null,
                   "photoUrl": "catalog/photos/293d2e7906101b9908df.jpg",
                   "thumbnailUrl": "catalog/thumbs/f9db274b0edd75cc2657.jpg"
@@ -3068,7 +3068,7 @@
                   "engineCapacityLiters": 0.4,
                   "engineVolumeCc": 356,
                   "powerHp": 18,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/2b420b64a828b6f6e0b1.jpg",
                   "thumbnailUrl": "catalog/thumbs/6aab961546acaf8ff7f3.jpg"
@@ -3141,7 +3141,7 @@
                   "engineCapacityLiters": 0.4,
                   "engineVolumeCc": 356,
                   "powerHp": 23,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/ef7e0b95bbd22ac82e46.jpg",
                   "thumbnailUrl": "catalog/thumbs/eeea6ce2e754c8a73bea.jpg"
@@ -3287,7 +3287,7 @@
                   "engineCapacityLiters": 0.5,
                   "engineVolumeCc": 547,
                   "powerHp": 28,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/447ed5daf260179ac72e.jpg",
                   "thumbnailUrl": "catalog/thumbs/2558f89b62332320df99.jpg"
@@ -3360,7 +3360,7 @@
                   "engineCapacityLiters": 0.5,
                   "engineVolumeCc": 547,
                   "powerHp": 28,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/bba35fdbab15a9d4326f.jpg",
                   "thumbnailUrl": "catalog/thumbs/04dae62c4815e06265b1.jpg"
@@ -8025,6 +8025,48 @@
           ]
         },
         {
+          "categories": [
+            {
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "id": "21",
+              "modifications": [
+                {
+                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "doors": 5,
+                  "engineCapacityLiters": 0.7,
+                  "engineVolumeCc": 659,
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "id": "71477",
+                  "modelId": "6856",
+                  "modelName": "Terios Kid",
+                  "optionName": "660 CL",
+                  "photoUrl": "catalog/photos/6e780b11988960d254f4.jpg",
+                  "powerHp": 60,
+                  "seats": 4,
+                  "thumbnailUrl": "catalog/thumbs/9731ee4cbcb58df9e9bb.jpg",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)"
+                }
+              ],
+              "name": "Offroader / SUV, 5 qapı"
+            }
+          ],
+          "id": "44",
+          "name": "I Restaylinq",
+          "photoUrl": "catalog/photos/6e780b11988960d254f4.jpg",
+          "thumbnailUrl": "catalog/thumbs/9731ee4cbcb58df9e9bb.jpg",
+          "yearFrom": 2000,
+          "yearTo": 2006,
+          "yearsLabel": "2000 – 2006"
+        },
+        {
           "id": "241",
           "name": "I Restaylinq 2",
           "yearsLabel": "2006 – 2012",
@@ -8502,7 +8544,7 @@
                   "engineCapacityLiters": 1.0,
                   "engineVolumeCc": 989,
                   "powerHp": 63,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/377578669a0b693e72f9.jpg",
                   "thumbnailUrl": "catalog/thumbs/f1a1810f6552b4961468.jpg"
@@ -8544,7 +8586,7 @@
                   "engineCapacityLiters": 1.3,
                   "engineVolumeCc": 1329,
                   "powerHp": 97,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a951e3e0c10a10d77a5c.jpg",
                   "thumbnailUrl": "catalog/thumbs/bc697d513aa6396b5286.jpg"
@@ -8586,7 +8628,7 @@
                   "engineCapacityLiters": 1.3,
                   "engineVolumeCc": 1329,
                   "powerHp": 97,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/5c143199295a5a02e3b9.jpg",
                   "thumbnailUrl": "catalog/thumbs/dbdb691abede60e54548.jpg"

@@ -55,6 +55,9 @@ class _OtpFlowBodyState extends ConsumerState<OtpFlowBody> {
     'auth.otp_limit_exceeded' => context.l10n.authOtpLimit,
     'auth.otp_rate_limit' ||
     'auth.login_rate_limit' => context.l10n.authOtpRateLimit,
+    // the real reason, same text as the web (AUTH-MOB-030)
+    'auth.account_disabled' => context.l10n.authAccountDisabled,
+    'service.sms_unavailable' => context.l10n.authSmsUnavailable,
     _ when failure is NetworkFailure => context.l10n.catalogOfflineTitle,
     _ => context.l10n.authUnexpectedError,
   };

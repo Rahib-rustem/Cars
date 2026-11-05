@@ -84,7 +84,7 @@ Bütün əməliyyat bir transaction-dadır.
 
 | Fayl | Rolu |
 |---|---|
-| `views/AccountView.tsx` | Marşrut girişi — `DEALER`/`ADMIN`-i `/dashboard/account`-a yönləndirir, qalanına `BuyerAccountView` göstərir |
+| `views/AccountView.tsx` | Marşrut girişi — `DEALER`-i `/dashboard/account`-a yönləndirir, qalanına (`BUYER`, `ADMIN`) `BuyerAccountView` göstərir. **Əvvəl** `ADMIN` də dashboard-a göndərilirdi, dashboard guard-ı (yalnız DEALER) isə onu geri `/account`-a qaytarırdı — dövrə (2026-10-23) |
 | `views/BuyerAccountView.tsx` | `/account` — əsas "mənim elanlarım" görünüşü (status filtri, görüntü sayı) |
 | `views/BuyerProfileView.tsx` | `/account/profile` — şəxsi məlumat formu, Telegram statusu |
 | `views/BuyerInquiriesView.tsx` | `/account` mesajlar tabı — bax `INQUIRY.md` |
@@ -115,3 +115,12 @@ purge olunur, ADMIN rolu rədd edilir, aktiv/gözləyən elanı olan istifadəç
 əvvəlki 3 test + `UserDataDeletionServiceIntegrationTest`-in 3 testi + email-verifikasiya axını
 üçün `EmailVerificationServiceIntegrationTest` (11 test — send/verify, rate-limit, expiry, max
 cəhd, artıq-təsdiqlənib qabağı) ilə birlikdə bu modul artıq yaxşı örtülüb.
+
+## Kabinet yönləndirməsi və AuthGuard (2026-10-23)
+- `accountHref(role)`: **əvvəl** `DEALER` və `ADMIN` → `/dashboard`; **indi** yalnız `DEALER` → `/dashboard`, qalanları → `/account` (dashboard səhifəsi və `/api/dashboard/**` yalnız DEALER-dir; admin boş səhifə görüb ana səhifəyə atılırdı). Navbar/MobileMenu `isDealer` artıq admini daxil etmir.
+- `AuthGuard` rol uyğun deyilsə: **əvvəl** `/auth/me` dayanmadan təkrarlanır və `/`-a yönləndirirdi (inline `roles` massivi + `login(me)` yeni obyekt → effekt dövrəsi, saniyədə ~3 sorğu); **indi** yalnız `BUYER` üçün bir dəfə `/auth/me` (diler müraciəti təsdiqlənibsə), sonra öz kabinetinə (`accountHref`); digər rollar dərhal yönləndirilir. Rolu yüksəlmiş istifadəçinin skeletdə ilişməsi də düzəldi. Testlər: `AuthGuard.test.tsx`, `accountHref.test.ts`, `AccountView.test.tsx`.
+
+## Təkrarlanan sorğular (2026-10-23)
+- `/api/cities`: **əvvəl** hər filtr sahəsi siyahını ayrıca yükləyirdi (ana səhifədə 4×); **indi** `useLoadCities` tam siyahını dil üzrə bir dəfə yükləyib paylaşır (uğursuz cavab keşlənmir, axtarışlar keşlənmir).
+- `/api/notifications/unread-count`: **əvvəl** girişdə və WebSocket qoşulanda — hər səhifədə 2×; **indi** davam edən sorğuya qoşulur, 5 saniyədən təzə cavab varsa yenidən soruşmur; çıxışda sıfırlanır.
+- Qeyd: dev rejimində React StrictMode effektləri iki dəfə işə salır (məs. `/account`-da summary/listings 2×) — prod-da bir dəfədir.

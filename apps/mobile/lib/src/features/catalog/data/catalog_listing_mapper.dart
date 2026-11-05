@@ -24,6 +24,7 @@ CatalogListing mapCatalogListing(MobileCatalogListingResponse source) {
     description: source.description,
     forParts: source.forParts ?? false,
     availableByOrder: source.availableByOrder ?? false,
+    customsDutyEstimate: source.customsDutyEstimate,
     dealerVerified: source.dealerVerified ?? false,
     hasShowroom: source.hasShowroom ?? false,
     isOfficial: source.isOfficial ?? false,

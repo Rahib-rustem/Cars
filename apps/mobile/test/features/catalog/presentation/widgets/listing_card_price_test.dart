@@ -89,4 +89,33 @@ void main() {
     expect(row?.isApprox, isFalse);
     expect(row?.primaryLabel, '80.800 ₼');
   });
+
+  test('by-order without customs: the headline is the ≈ estimated total, like the source', () {
+    final row = buildListingCardPriceRow(
+      price: 12800,
+      currency: 'USD',
+      availableByOrder: true,
+      orderListingsEnabled: true,
+      approxAzn: (azn) => '≈ $azn',
+      orderTotalAzn: 29092,
+    );
+
+    expect(row?.primaryLabel, '≈ 29.092 ₼');
+    expect(row?.foreignAmount, isNull);
+    expect(row?.isApprox, isTrue);
+  });
+
+  test('an order total is ignored on in-stock listings and when by-order is off', () {
+    String? label({required bool byOrder, required bool enabled}) => buildListingCardPriceRow(
+      price: 25000,
+      currency: 'AZN',
+      availableByOrder: byOrder,
+      orderListingsEnabled: enabled,
+      approxAzn: (azn) => '≈ $azn',
+      orderTotalAzn: 30000,
+    )?.primaryLabel;
+
+    expect(label(byOrder: false, enabled: true), '25.000 ₼');
+    expect(label(byOrder: true, enabled: false), '25.000 ₼');
+  });
 }

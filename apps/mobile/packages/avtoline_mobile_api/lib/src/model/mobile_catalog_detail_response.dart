@@ -21,6 +21,10 @@ class MobileCatalogDetailResponse {
   MobileCatalogDetailResponse({
     this.availableByOrder,
 
+    this.bakuDeliveryPrice,
+
+    this.bakuDeliveryPriceCurrency,
+
     this.barterPossible,
 
     this.bodyType,
@@ -34,6 +38,8 @@ class MobileCatalogDetailResponse {
     this.createdAt,
 
     this.creditAvailable,
+
+    this.customsDutyEstimate,
 
     this.customsIncluded,
 
@@ -119,6 +125,17 @@ class MobileCatalogDetailResponse {
   @JsonKey(name: r'availableByOrder', required: false, includeIfNull: false)
   final bool? availableByOrder;
 
+  @JsonKey(name: r'bakuDeliveryPrice', required: false, includeIfNull: false)
+  final num? bakuDeliveryPrice;
+
+  @JsonKey(
+    name: r'bakuDeliveryPriceCurrency',
+    required: false,
+    includeIfNull: false,
+  )
+  final MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum?
+  bakuDeliveryPriceCurrency;
+
   @JsonKey(name: r'barterPossible', required: false, includeIfNull: false)
   final bool? barterPossible;
 
@@ -139,6 +156,9 @@ class MobileCatalogDetailResponse {
 
   @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
   final bool? creditAvailable;
+
+  @JsonKey(name: r'customsDutyEstimate', required: false, includeIfNull: false)
+  final num? customsDutyEstimate;
 
   @JsonKey(name: r'customsIncluded', required: false, includeIfNull: false)
   final bool? customsIncluded;
@@ -273,6 +293,8 @@ class MobileCatalogDetailResponse {
       identical(this, other) ||
       other is MobileCatalogDetailResponse &&
           other.availableByOrder == availableByOrder &&
+          other.bakuDeliveryPrice == bakuDeliveryPrice &&
+          other.bakuDeliveryPriceCurrency == bakuDeliveryPriceCurrency &&
           other.barterPossible == barterPossible &&
           other.bodyType == bodyType &&
           other.color == color &&
@@ -280,6 +302,7 @@ class MobileCatalogDetailResponse {
           other.contactName == contactName &&
           other.createdAt == createdAt &&
           other.creditAvailable == creditAvailable &&
+          other.customsDutyEstimate == customsDutyEstimate &&
           other.customsIncluded == customsIncluded &&
           other.dealerName == dealerName &&
           other.dealerOfficialRepresentative == dealerOfficialRepresentative &&
@@ -324,6 +347,8 @@ class MobileCatalogDetailResponse {
   @override
   int get hashCode =>
       availableByOrder.hashCode +
+      bakuDeliveryPrice.hashCode +
+      bakuDeliveryPriceCurrency.hashCode +
       barterPossible.hashCode +
       bodyType.hashCode +
       color.hashCode +
@@ -331,6 +356,7 @@ class MobileCatalogDetailResponse {
       contactName.hashCode +
       createdAt.hashCode +
       creditAvailable.hashCode +
+      customsDutyEstimate.hashCode +
       customsIncluded.hashCode +
       dealerName.hashCode +
       dealerOfficialRepresentative.hashCode +
@@ -381,6 +407,22 @@ class MobileCatalogDetailResponse {
   String toString() {
     return toJson().toString();
   }
+}
+
+enum MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum {
+  @JsonValue(r'AZN')
+  AZN(r'AZN'),
+  @JsonValue(r'USD')
+  USD(r'USD'),
+  @JsonValue(r'EUR')
+  EUR(r'EUR');
+
+  const MobileCatalogDetailResponseBakuDeliveryPriceCurrencyEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
 }
 
 enum MobileCatalogDetailResponsePriceCurrencyEnum {

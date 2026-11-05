@@ -31,10 +31,22 @@ interface AuthContextValue {
   /** False until session bootstrap finished (or skipped when no session hint). */
   isLoading: boolean;
   isAuthenticated: boolean;
+  /**
+   * A logged-in session the server has confirmed (bootstrap /auth/me, incl. a silent refresh,
+   * finished). Gate background fetches on this, not isAuthenticated: the cached user makes
+   * isAuthenticated true at once, and with an expired access token every provider's first
+   * request then hit 401 and was retried after the refresh (~15 requests per reload, 2026-10-23).
+   */
+  isSessionReady: boolean;
   /** True when a logged-in session is expected (cookie and/or user) — avoids avatar flash */
   authHint: boolean;
   login: (response: AuthResponse) => void;
   logout: () => void;
+  /**
+   * Ends every session of this account on every device (web and app), this browser included.
+   * Rejects when the server did not confirm — the caller shows why and the user stays signed in.
+   */
+  logoutAll: () => Promise<void>;
   /** Merge fields into the stored session user (e.g. after profile update). */
   patchUser: (partial: Partial<Pick<AuthUser, 'email' | 'firstName' | 'lastName' | 'phone'>>) => void;
 }
@@ -144,7 +156,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       try {
         const data = await Promise.race([
           (async () => {
-            await ensureCsrf();
+            // GET needs no CSRF token — fetching one here added a serial round trip before
+            // /auth/me on every page load; mutating calls get it on demand (api-client).
             const res = await apiClient.get<AuthResponse>('/auth/me');
             return res.data;
           })(),
@@ -197,6 +210,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsLoading(false);
   }, []);
 
+  const clearLocalSession = useCallback(() => {
+    storage.remove(AUTH_USER_KEY);
+    try {
+      localStorage.removeItem('auth_token');
+    } catch {
+      /* noop */
+    }
+    setAuthHintCookie(false);
+    setAuthHint(false);
+    setUser(null);
+    setIsLoading(false);
+  }, []);
+
   const logout = useCallback(() => {
     void (async () => {
       try {
@@ -205,19 +231,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } catch {
         /* clear local state anyway */
       } finally {
-        storage.remove(AUTH_USER_KEY);
-        try {
-          localStorage.removeItem('auth_token');
-        } catch {
-          /* noop */
-        }
-        setAuthHintCookie(false);
-        setAuthHint(false);
-        setUser(null);
-        setIsLoading(false);
+        clearLocalSession();
       }
     })();
-  }, []);
+  }, [clearLocalSession]);
+
+  const logoutAll = useCallback(async () => {
+    await ensureCsrf();
+    await apiClient.post('/auth/logout-all');
+    clearLocalSession();
+  }, [clearLocalSession]);
 
   const patchUser = useCallback(
     (partial: Partial<Pick<AuthUser, 'email' | 'firstName' | 'lastName' | 'phone'>>) => {
@@ -239,12 +262,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       user,
       isLoading,
       isAuthenticated: !!user,
+      isSessionReady: !!user && !isLoading,
       authHint: authHint || !!user,
       login,
       logout,
+      logoutAll,
       patchUser,
     }),
-    [user, isLoading, authHint, login, logout, patchUser],
+    [user, isLoading, authHint, login, logout, logoutAll, patchUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

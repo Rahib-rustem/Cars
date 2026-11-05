@@ -8,7 +8,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,29 +24,39 @@ import java.nio.file.Paths;
 @ConditionalOnProperty(name = "app.aws.enabled", havingValue = "false")
 public class LocalMediaController {
 
+    private final MediaUploadRegistry uploads;
+
     @Value("${app.media.local.storage-path:./data/uploads}")
     private String storagePath;
 
     @PutMapping("/{*relativeKey}")
-    @PreAuthorize("hasAnyRole('DEALER', 'BUYER', 'ADMIN')")
     public ResponseEntity<Void> upload(
             @PathVariable String relativeKey,
             jakarta.servlet.http.HttpServletRequest request,
             @AuthenticationPrincipal User user
     ) throws IOException {
         String key = relativeKey.startsWith("/") ? relativeKey.substring(1) : relativeKey;
-        if (!key.startsWith(user.getId() + "/")) {
+        // Signed-in owner uploads under {userId}/...; a not-yet-signed-in guest uploads under
+        // draft-{uuid}/... (minted by POST /media/draft) — same storage, same validation either
+        // way, just a different owning prefix.
+        String ownerPrefix = user != null ? user.getId().toString() : null;
+        if (user != null) {
+            if (!key.startsWith(ownerPrefix + "/")) {
+                throw ApiErrors.forbidden(ErrorCode.MEDIA_PATH_FORBIDDEN);
+            }
+        } else if (!key.matches("^draft-[0-9a-fA-F-]{36}/.*")) {
             throw ApiErrors.forbidden(ErrorCode.MEDIA_PATH_FORBIDDEN);
         }
-        if (!key.matches("[0-9]+/(photos|videos|documents)/[A-Za-z0-9_-]+\\.(jpg|jpeg|png|webp|mp4|mov|pdf)")) {
+        if (!key.matches("(?:[0-9]+|draft-[0-9a-fA-F-]{36})/(photos|videos|documents)/[A-Za-z0-9_-]+\\.(jpg|jpeg|png|webp|mp4|mov|pdf)")) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_PATH_INVALID);
         }
         Path target = Paths.get(storagePath).resolve(key).normalize();
         Path root = Paths.get(storagePath).toAbsolutePath().normalize();
-        if (key.contains("..") || !target.toAbsolutePath().normalize().startsWith(root.resolve(user.getId().toString()))) {
+        String ownerSegment = key.substring(0, key.indexOf('/'));
+        if (key.contains("..") || !target.toAbsolutePath().normalize().startsWith(root.resolve(ownerSegment))) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_PATH_INVALID);
         }
-        boolean video = key.startsWith(user.getId() + "/videos/");
+        boolean video = key.contains("/videos/");
         long limit = video ? ListingMediaLimits.MAX_VIDEO_BYTES : ListingMediaLimits.MAX_IMAGE_BYTES;
         ErrorCode sizeError = video ? ErrorCode.MEDIA_VIDEO_TOO_LARGE : ErrorCode.MEDIA_IMAGE_TOO_LARGE;
         if (request.getContentLengthLong() > limit) throw ApiErrors.badRequest(sizeError);
@@ -61,6 +70,9 @@ public class LocalMediaController {
         if (!looksLikeAllowedMedia(body)) {
             throw ApiErrors.badRequest(ErrorCode.MEDIA_UNSUPPORTED_TYPE);
         }
+        // only a key presigned and still PENDING — before, any existing file under a draft
+        // folder (draft ids are visible in published guest photo URLs) could be overwritten
+        uploads.requirePendingForUpload(key);
         Files.createDirectories(target.getParent());
         Files.write(target, body);
         log.debug("[DEV] Saved local media: {}", target);

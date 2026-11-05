@@ -1,0 +1,150 @@
+# Agent changelog
+
+Shared, append-only log for the domain agents in this directory (`catalog-agent`, `media-agent`, `listing-agent`, `auth-agent`, `dealer-agent`, `moderation-agent`). This is the one channel agents actually have to inform each other without going through a human relay — a subagent cannot message another subagent directly, but every agent reads this file before starting work and writes to it after finishing, so information crosses domains even across separate sessions.
+
+**Every agent must:**
+1. **Read this file before starting any non-trivial task** — check for recent entries from other agents that might affect the domain you're about to touch.
+2. **Never make an undocumented change.** Before changing anything non-trivial, write a `## Planned` entry below describing what you're about to do and why. After the change lands, update it to `## Done` (or `## Reverted` / `## Blocked` if it didn't go as planned) with what actually changed.
+3. **Log every change you make**, not only ones you think cross domains — you don't always know in advance what another agent depends on; a cheap log entry costs little, a missed one can waste another agent's whole session.
+4. **Name affected domains explicitly** using the agent names above, so a reader can `grep` this file for their own domain's name and find everything relevant to them.
+
+**Entry format** (newest at top):
+
+```
+
+## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
+- MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
+  failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`
+  shows `listingMediaFailureText` — web's own words (az/en/ru) per code, real size + range for `image_dimensions`,
+  a network line, general line for unknown codes. A retry clears the reason; a cancel has none.
+- 13 new ARB keys `listingMediaError*`. No backend or rule change.
+- Affects: media-agent, listing-agent (create-listing media section).
+
+## 2026-11-02 — media + listing: app video trim and app guest upload — Done (branch feat/mobile-video-trim)
+- Code written 2026-10-16 on `feature/mobile-media-parity` (fd45daff) was never merged into dev, so the 2026-10-31 audit
+  (on dev) logged INV-016 "app has no trim". Moved onto current dev; INV-016 closed.
+- App: a picked video always opens `ListingVideoTrimScreen` first (web rules: 5–90 s, up to 600 s with a cut, duration read
+  at pick); trim range goes to confirm. A guest uploads for real at pick, scoped to `draft-{uuid}` (was a 550 ms fake,
+  real upload only after OTP).
+- Backend: `/api/mobile/v1/media/{draft,presign,confirm,photos,discard}` are now reachable without Bearer, mirroring
+  `/api/media/*` exactly: guest needs a draftId (photos/discard: a UUID), guest kinds IMAGE/VIDEO only (service rule,
+  unchanged), same IP limits. Differs from fd45daff: a guest photo goes to `/photos?draftId=` (server-only processing,
+  photo standard unchanged), not presign; guest discard works.
+- Mobile OpenAPI contract + Dart client regenerated (`MediaDraftResponse`, `createDraft`, `discard.draftId`).
+- Affects: media-agent, listing-agent (guest draft handover at publish — same `CarService.attachMedia`, now tested from the
+  app path), auth-agent (new anonymous mobile endpoints).
+
+## 2026-10-31 — media: business document (PDF) upload closed — Done (branch fix/close-document-upload)
+- Owner decision on INV-006: presign and signed-in confirm refuse `DOCUMENT` with `media.unsupported_type`
+  (`MediaService.UPLOADABLE_KINDS` = IMAGE/VIDEO/LOGO/COVER). No form had sent a document since 2026-08-30, yet any
+  signed-in user could store a 3 MB PDF. Old documents stay readable (`toReadableOwnDocumentUrl`), their
+  `{id}/documents/` keys stay recognised; a new document string on an application/salon is refused because no
+  confirmed DOCUMENT can be made any more.
+- Removed dead code: web `validateBusinessDocumentFile`, `BUSINESS_DOCUMENT_MEDIA`, `BusinessDocumentMime`, the
+  `'DOCUMENT'` kind in `useMediaUpload`; app `BusinessDocumentValidator` (+ its test); MediaService PDF branches.
+  `MEDIA_DOCUMENT_TOO_LARGE` and its translations stay for old clients; DTO patterns unchanged (mobile contract).
+- Affects: media-agent, dealer-agent (business application / salon documents are read-only now).
+
+## 2026-10-31 — media: upload audit fixes — Done (branch docs/upload-inventory-audit, not committed)
+- Removed legacy `POST /api/cars/{id}/media` + `DELETE …/{mediaId}` (unused; extension from file name, PDFs on
+  listings, no standard). Old `cars/{id}/…` files are still recognised.
+- `import-url`: new `RemoteImageFetcher` (httpclient5, resolve once → connect to the checked address; DNS rebinding
+  closed), image kinds only, shares the presign per-user limit (every attempt counts), stored through the normal
+  confirm path (an imported listing photo now gets the 1024×768 standard). Guests: IMAGE/VIDEO only.
+- `FileUpload` link paste: only a browser fetch failure falls back to `import-url`; a refused upload no longer
+  slips through it; `validateFile` runs on pasted files.
+- Shared `validateLogoFile` + `validateDealerImageFile(file, kind)` (renamed module `validateDealerImageFile.ts`),
+  used by web application/salon forms and admin dealer form; app `checkDealerImageFile(file, isLogo:)` checks the
+  same sizes from the header. New key `error.media.logo_dimensions`; unused `dash.verify.error.image` removed.
+- Admin: listing video (`AdminListingVideoField`); an admin edit no longer drops the owner's video; photo limit 25;
+  `AdminMediaError` keeps the server's code (MEDIA-ADMIN-001).
+- `docs/openapi/mobile-v1.json` regenerated (`/photos`, `discard.draftId` were missing; contract test failed on dev).
+- Affects: media-agent, dealer-agent (logo/cover checks on application/salon/admin forms), listing-agent (admin
+  listing form video), auth-agent (none). Open: INV-006 (DOCUMENT, owner decision), INV-014, INV-016; INV-011 deferred.
+
+## 2026-10-31 — media: every upload place audited and listed — Done (branch docs/upload-inventory-audit, docs only)
+- New `docs/flows/media/UPLOAD-INVENTORY.md`: every upload place (web 11, admin 10, backend 10), common
+  rules S1–S11 for all uploads, compliance matrix, 16 findings INV-001…016. No code changed.
+- Highest: legacy `POST /api/cars/{id}/media` (unused, takes the extension from the file name, no standard);
+  `import-url` has no rate limit, re-resolves DNS after the SSRF check, accepts any `mediaType`, and does not
+  store IMAGE in the listing standard; guests can presign LOGO/COVER/DOCUMENT; catalog image fields are free URLs.
+- Affects: media-agent, dealer-agent (salon/application cover+logo checks), catalog-agent (INV-011),
+  listing-agent (admin listing form), auth-agent (none).
+
+## 2026-10-30 — media: listing photo standard fixed + guardian agent — Done (branch feature/server-side-photo-upload, not committed)
+- Stored listing photo = 1024×768 box, aspect kept, never enlarged, JPEG quality 87, no EXIF — measured
+  on the market's leading classifieds site (30+ photos). Was: 1024 px long edge (portrait 768×1024),
+  quality ladder 0.76→0.60, ≤ 250 KB. Gallery 660 / card 460×343 variants and dealer logo 352×352 are next steps.
+- One definition: `media/ListingPhotoStandard.java`; pinned by `ListingPhotoStandardTest`; document
+  `docs/flows/media/LISTING-PHOTO-STANDARD.md` (change only by owner decision, same-commit rules there).
+- Photos go raw in one `POST /api/media/photos` (mobile `/api/mobile/v1/media/photos`); browser resize
+  (`resizeImage.ts`) deleted, mobile picker `maxWidth/maxHeight` removed.
+- New agent `listing-photo-standard` (read-only guardian). Affects: media-agent, listing-agent,
+  moderation-agent.
+
+## 2026-10-18 — catalog: one owner agent per popular make + one for the rest — Done
+- Added `catalog-make-<slug>` for the 12 popular makes (Mercedes, Hyundai, LADA, Kia, Toyota, BMW,
+  Chevrolet, Ford, Changan, Opel, Nissan, Land Rover) and `catalog-make-others` for the remaining
+  352. Each owns parity with the external source for its makes only, must verify through the API,
+  must not touch curated `modelGroups`/`popular`/`sortOrder`, and writes `docs/catalog-parity/*.md`.
+- Same day, two root causes found that these agents must keep in mind:
+  1. Code bug (fixed): `VehicleCatalogService.supplementModificationsFromSpecs` fanned model-wide
+     listing specs into every generation — 665 generations / 213 models offered fuel types they
+     don't have (2012 Sorento showed Hybrid). Now only generations with no real mods are filled.
+  2. Uncommitted import (not fixed yet): `vehicle-catalog.json` lost curated popular modelGroups
+     for 19 makes (Hyundai 6→1, Kia 6→1, …) and 8 models in 5 makes.
+
+## 2026-10-16 — <agent-name> — <short title>
+Status: Planned | Done | Reverted | Blocked
+Affects: <this agent>, <other agent(s) if any, or "none known">
+What: <one or two sentences — the actual change, not just the task name>
+Why: <the reason, so a reader can judge whether it's still relevant later>
+Files: <key files touched, not an exhaustive diff>
+```
+
+Keep entries terse — this is a coordination log, not a design doc. Link to a real commit/PR/branch when one exists rather than re-explaining the change in prose.
+
+---
+
+## 2026-10-25 — media-agent → listing-agent, auth-agent — guests are thrown to /login on the create form (MEDIA-X-001)
+Status: Open (reported, not fixed — not media code)
+Affects: **listing-agent** (owner), auth-agent (AUTH-WEB-061 is the redirect half), media-agent (guest upload flow unusable)
+What: since `a1b97590` (2026-10-24) `usePriceAssessment` runs on the create form; `POST /api/cars/price-assessment` has no permitAll rule → 401 for a guest → silent refresh 401 → `/login`. Seen in a real browser right after a guest's first photo; the existing `create-listing-edge-cases.spec.ts` guest test fails on dev for this reason. Fix: permitAll the endpoint (it is advisory, anonymous-safe) or call it with `skipAuthRedirect`.
+Files: `apps/public/src/modules/dashboard/components/create-listing/usePriceAssessment.tsx:38`, `backend/.../config/SecurityConfig.java`. Test: `apps/e2e/tests/public/media/media-guest-security.spec.ts` (`MEDIA-X-001`, `test.fail`).
+
+## 2026-10-24 — media-agent — flow document + full case catalog + missing tests
+Status: Done (branch `docs/media-flow-and-cases`, not merged, not pushed)
+Affects: media-agent; **listing-agent** (attach does not check ownership/confirm — MEDIA-SEC-004/005; guest photos keep public draft keys — MEDIA-SEC-001/002), **dealer-agent** (business/salon `logoUrl`/`documents` unvalidated — MEDIA-SEC-006/007; app uploads covers as IMAGE — MEDIA-PARITY-004), moderation-agent (owner can replace a moderated, watermarked photo — MEDIA-SEC-003), auth-agent (none changed)
+What: `docs/flows/media/FLOW.md` (10 sections, file:line) + `CASES.md` (180 cases, 21 🐞). New tests: backend `MediaHttpIntegrationTest` (own context, real CSRF cookie, isolated storage), `MediaServiceAwsModeTest` (offline S3Presigner); web `useMediaUpload.test.ts`, `Step3Media.states.test.tsx`, `mediaI18n.test.ts`, `listingMediaRules.test.ts`, `FileUpload.test.tsx`, admin `upload.test.ts`; mobile `api_listing_media_upload_flow_test.dart`, `listing_media_failure_reason_test.dart`, `logo_cover_upload_test.dart`; e2e `media-guest-security.spec.ts` (+ fixture `photo-16x9-1920x1080.jpg`, fixtures v2). 37 mutation checks. `docs/MEDIA.md` points to FLOW.md with a wrong-vs-actual table. **No production code changed.** Worst findings: anyone can delete/replace a published guest photo; a listing can attach and then delete other users' files; web refuses ordinary 16:9 phone photos; guests are thrown to /login (MEDIA-X-001 above).
+Why: owner's rule 2026-10-24 — every agent owns its flow doc and every test case (auth was the pilot).
+Files: docs/flows/media/*, docs/MEDIA.md, .claude/agents/FLOW-HEALTH.md, test files, apps/e2e/fixtures/make-media-fixtures.py.
+Best-practice check (2026-10-25): presigned direct PUT + server confirm is still AWS's recommended shape — no redesign. For MEDIA-SEC-002/003 the cheapest defence is S3 conditional writes (`If-None-Match: *` signed into the presigned PUT, enforceable by bucket policy); details in FLOW.md §9.
+
+## 2026-10-24 — auth-agent — pilot flow document + full case catalog + missing tests
+Status: Done (branch `docs/auth-flow-and-cases`, not merged, not pushed)
+Affects: auth-agent; listing-agent, media-agent, dealer-agent read FLOW.md as consumers; **every agent writing MockMvc tests** (see FLOW-HEALTH: spring-security-test `csrf()` poisons a shared context)
+What: `docs/flows/auth/FLOW.md` (10 sections, file:line evidence) + `docs/flows/auth/CASES.md` (all cases, 13 🐞). New tests: backend `AuthHttpIntegrationTest` (own context, real CSRF cookies), `AuthConcurrencyIntegrationTest` (own pool of 24), `JwtUtilTest`, `AuthCookieServiceTest`, `OtpServiceDeliveryTest`, `AuthRateLimiterTest`, `ClientIpTest`; web `OtpAuthFlow.states`, `OtpInput`, `authI18n`, `AuthContext.session`, `unauthorized`; mobile `auth_session_lifecycle_test` (real Dio stack), `otp_flow_body_test`; e2e `auth-otp-ui.spec.ts` (+ screenshots). 29 mutation checks. `docs/AUTH.md` points to FLOW.md, wrong parts corrected. **No production code changed** — 13 bugs logged in FLOW-HEALTH for the owner (worst: app signs users out after 15 min in background; admin OTP bypasses password; parallel OTP guessing).
+Why: owner's rule 2026-10-24 — every agent owns its flow doc and every test case; auth is the pilot.
+Files: docs/flows/auth/*, docs/AUTH.md, .claude/agents/FLOW-HEALTH.md, test files only.
+Best-practice check: not redone — no design change in this task; the 🐞 fixes proposed in FLOW.md §9 (row-locked/conditional OTP consumption, narrower mobile refresh exclusion, keep tokens on network errors) are standard patterns, re-check when implementing.
+
+## 2026-10-16 — catalog-agent — self-healing stall recovery in catalog-safe-refetch.py
+Status: Done
+Affects: catalog-agent
+What: `scripts/catalog-safe-refetch.py`'s `fetch_one()` now runs each make's fetch under a watchdog (`_run_watched`) that streams output live and kills+retries (up to 3x) a make whose fetch goes 10 minutes without a new output line, before moving on and logging it as failed. Previously this required a human to notice (via `ps`/`lsof`) and manually kill+resume.
+Why: the known turbo.az tarpit hang (see FLOW-HEALTH.md) hit 3 different makes in one gap-fill run (Isuzu, Chrysler, MG) — the last one went unnoticed for 2h43m because an unrelated long conversation elsewhere in the same session delayed the scheduled check-in. Manual monitoring alone proved unreliable; the fix makes the common case self-recovering instead.
+Files: `scripts/catalog-safe-refetch.py`, `.claude/skills/catalog-gap-fill/SKILL.md` (updated to describe the new behavior)
+
+## 2026-10-16 — media-agent — mobile guest-upload + video-trim parity with web
+Status: Done (backend + Flutter implementation + tests; real-device verification still pending)
+Affects: media-agent, listing-agent
+What: `feature/mobile-media-parity` branch (off `dev`). Backend: `MobileMediaController` gained a `/draft` endpoint and nullable-user branching mirroring web's `MediaPresignController` (anonymous draftId-scoped presign/confirm, `discard` stays authenticated-only); `SecurityConfig` permits `/api/mobile/v1/media/{draft,presign,confirm}` anonymously. Flutter: removed `ListingMediaCoordinator`'s `isAnonymous` simulated-upload branch — every pick now calls the real `upload()`; a picked video always surfaces as `trimCandidate` first (new `ListingVideoTrimScreen`, pushed from `ListingFormScreen`) instead of uploading straight away, with the same "confirmed full range skips trim params" safety guard web uses; `ApiListingMediaUploader` mints/caches an anonymous draftId and threads it + `trimStartSeconds`/`trimEndSeconds` into presign/confirm; `ImagePickerListingMediaPicker` probes real video duration via `video_player` and no longer hard-caps camera recording at 90s (now capped at the 600s raw-eligible ceiling, same as web's upload). `listing_form_screen.dart`'s `mediaReady` gate simplified to `media.readyForSubmit` for both auth states (previously anonymous only required local image count, now meaningless since uploads are real either way).
+Why: user explicitly asked for mobile to get exactly what was built for web earlier this session (guest-upload + video-trim), on a new branch without disturbing in-flight catalog work.
+Files: `backend/.../media/MobileMediaController.java`, `backend/.../config/SecurityConfig.java`, `apps/mobile/lib/src/features/listings/{domain/listing_media_asset.dart, data/{api_listing_media_uploader.dart, image_picker_listing_media_picker.dart, private_listing_media_file_store.dart}, presentation/{listing_media_coordinator.dart, listing_media_controller.dart, listing_providers.dart, listing_form_screen.dart, widgets/{listing_media_section.dart, listing_video_trim_screen.dart (new)}}}`, ARB files (`az`/`en`/`ru`) + regenerated `app_localizations*.dart`, plus matching test files under `apps/mobile/test/features/listings/`.
+
+## 2026-10-16 — catalog-agent — agent created, no changes yet
+Status: Done
+Affects: catalog-agent
+What: Initial agent definition written (`.claude/agents/catalog-agent.md`), covering the vehicle-catalog domain's full file inventory, DB schema, and cross-domain notes.
+Why: User requested per-domain specialized agents for this project.
+Files: `.claude/agents/catalog-agent.md`

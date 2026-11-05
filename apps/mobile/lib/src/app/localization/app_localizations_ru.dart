@@ -792,6 +792,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authUnexpectedError => 'Не удалось войти. Повторите попытку.';
 
   @override
+  String get authAccountDisabled => 'Аккаунт отключён';
+
+  @override
+  String get authSmsUnavailable => 'SMS не отправлено. Попробуйте позже.';
+
+  @override
   String get authDismiss => 'Закрыть';
 
   @override
@@ -1026,6 +1032,29 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get businessCompanyNameTaken =>
       'Страница с таким названием уже существует. Выберите другое название.';
+
+  @override
+  String get mediaImageTooLargeError =>
+      'Изображение слишком большое (макс. 10 МБ).';
+
+  @override
+  String get mediaUnsupportedTypeError => 'Принимаются только PNG, JPG и WEBP.';
+
+  @override
+  String get mediaDecodeFailedError =>
+      'Пустой или повреждённый файл изображения.';
+
+  @override
+  String get mediaLogoDimensionsError =>
+      'Логотип: минимум 120 пикселей, максимум 10000 на сторону и 40 мегапикселей всего.';
+
+  @override
+  String get mediaCoverDimensionsError =>
+      'Обложка: минимум 1010×323 пикселя, максимум 10000 на сторону и 40 мегапикселей всего.';
+
+  @override
+  String get mediaCoverRatioError =>
+      'Обложка должна быть широким баннером: ширина примерно в 3,1 раза больше высоты (например 2020×646 px).';
 
   @override
   String get mediaDuplicateImageError =>
@@ -1339,6 +1368,52 @@ class AppLocalizationsRu extends AppLocalizations {
   String get legalCookies => 'Политика cookie';
 
   @override
+  String get legalLaw => 'Полезные законы';
+
+  @override
+  String get helpTitle => 'Помощь';
+
+  @override
+  String get helpGroupHelp => 'Помощь';
+
+  @override
+  String get helpGroupCompany => 'Компания';
+
+  @override
+  String get helpGroupShowroom => 'Автосалон';
+
+  @override
+  String get helpAbout => 'О нас';
+
+  @override
+  String get helpContact => 'Контакты';
+
+  @override
+  String get helpBlog => 'Блог';
+
+  @override
+  String get helpResources => 'Внешние ресурсы';
+
+  @override
+  String get helpFaq => 'FAQ';
+
+  @override
+  String get helpSafety => 'Безопасность покупателя';
+
+  @override
+  String get helpPostingRules => 'Правила';
+
+  @override
+  String get helpCustomsCalculator => 'Таможенный калькулятор';
+
+  @override
+  String get helpDealersHelp => 'Для автосалонов';
+
+  @override
+  String get helpCanonicalNotice =>
+      'Эти страницы публикуются на сайте Avtoline и всегда открываются в браузере в актуальной версии.';
+
+  @override
   String get legalOpenError => 'Не удалось открыть документ в браузере.';
 
   @override
@@ -1405,6 +1480,35 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAppVersion => 'Версия';
+
+  @override
+  String get settingsSecuritySection => 'Безопасность';
+
+  @override
+  String get settingsLogoutAll => 'Выйти на всех устройствах';
+
+  @override
+  String get settingsLogoutAllDescription =>
+      'Выйти на всех устройствах, где открыт ваш аккаунт, включая это. Используйте, если телефон или компьютер потерян или оказался у другого человека.';
+
+  @override
+  String get settingsLogoutAllConfirmTitle => 'Выйти на всех устройствах?';
+
+  @override
+  String get settingsLogoutAllConfirmMessage =>
+      'Телефон, планшет, компьютер — выход будет выполнен везде, где открыт аккаунт. Для повторного входа понадобится SMS-код.';
+
+  @override
+  String get settingsLogoutAllDone => 'Выход выполнен на всех устройствах';
+
+  @override
+  String get settingsLogoutAllNetworkError =>
+      'Нет соединения — выход не выполнен ни на одном устройстве. Проверьте подключение и попробуйте снова.';
+
+  @override
+  String settingsLogoutAllError(String code) {
+    return 'Выйти не удалось, вы по-прежнему в аккаунте. Попробуйте снова. (ошибка: $code)';
+  }
 
   @override
   String get telemetryConsentTitle => 'Отправлять диагностику';
@@ -1596,6 +1700,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingPrice => 'Цена';
 
   @override
+  String listingPriceOutlierWarning(String min, String max) {
+    return 'Цена выходит за пределы диапазона $min–$max для похожих объявлений. Объявление будет отправлено на модерацию.';
+  }
+
+  @override
   String get listingCurrency => 'Валюта';
 
   @override
@@ -1740,6 +1849,62 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingMediaFailed => 'Ошибка загрузки — повторите попытку';
 
   @override
+  String get listingMediaErrorUnsupportedType => 'Неподдерживаемый тип файла';
+
+  @override
+  String get listingMediaErrorImageTooLarge =>
+      'Изображение слишком большое (макс. 10 МБ)';
+
+  @override
+  String get listingMediaErrorVideoTooLarge =>
+      'Видео слишком большое (макс. 200 МБ)';
+
+  @override
+  String listingMediaErrorImageDimensions(
+    String width,
+    String height,
+    String min,
+    String max,
+  ) {
+    return 'Размер фото $width×${height}px — нужен диапазон: ${min}px - ${max}px (короткая/длинная сторона)';
+  }
+
+  @override
+  String get listingMediaErrorImageBlurry =>
+      'Фото слишком размытое — загрузите более чёткое изображение';
+
+  @override
+  String get listingMediaErrorImageFramed =>
+      'Фото в рамках или с декоративными полями не принимаются';
+
+  @override
+  String get listingMediaErrorImageScreenshot =>
+      'Скриншоты и снимки экрана не принимаются';
+
+  @override
+  String get listingMediaErrorDecodeFailed =>
+      'Не удалось прочитать файл — возможно, он повреждён. Попробуйте другой файл.';
+
+  @override
+  String get listingMediaErrorStorageReadFailed =>
+      'Не удалось проверить файл. Повторите попытку позже.';
+
+  @override
+  String get listingMediaErrorProbeFailed =>
+      'Не удалось проверить качество файла. Попробуйте другой файл.';
+
+  @override
+  String get listingMediaErrorNotFound => 'Медиа не найдено';
+
+  @override
+  String get listingMediaErrorRateLimit =>
+      'Вы отправили слишком много запросов на загрузку за короткое время. Подождите немного и попробуйте снова.';
+
+  @override
+  String get listingMediaErrorNetwork =>
+      'Соединение потеряно. Проверьте интернет и повторите попытку.';
+
+  @override
   String get listingMediaCancelled => 'Загрузка отменена';
 
   @override
@@ -1753,6 +1918,52 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get listingMediaCancel => 'Отменить';
+
+  @override
+  String get listingMediaDurationError =>
+      'Видео должно быть от 5 до 600 секунд.';
+
+  @override
+  String get listingMediaTrimTitle => 'Обрежьте видео';
+
+  @override
+  String listingMediaTrimDescription(String max) {
+    return 'Выберите часть для объявления (до $max сек.). Если ничего не менять, загрузится всё видео.';
+  }
+
+  @override
+  String listingMediaTrimSelected(String seconds, String max) {
+    return 'Выбрано: $secondsс / $maxс макс.';
+  }
+
+  @override
+  String get listingMediaTrimStart => 'Начало';
+
+  @override
+  String get listingMediaTrimEnd => 'Конец';
+
+  @override
+  String get listingMediaTrimPlay => 'Воспроизвести выбранное';
+
+  @override
+  String get listingMediaTrimPause => 'Пауза';
+
+  @override
+  String get listingMediaTrimConfirm => 'Подтвердить и загрузить';
+
+  @override
+  String get listingMediaTrimCancel => 'Отмена';
+
+  @override
+  String get listingMediaTrimProcessing => 'Обрезка...';
+
+  @override
+  String get listingMediaTrimProcessingHint =>
+      'Видео обрезается и загружается — это может занять несколько секунд, оставайтесь на этом экране.';
+
+  @override
+  String get listingMediaTrimFailed =>
+      'Не удалось обрезать видео. Попробуйте ещё раз.';
 
   @override
   String get listingReviewTitle => 'Проверьте объявление';
@@ -1895,19 +2106,71 @@ class AppLocalizationsRu extends AppLocalizations {
       'У вас есть разрешение предлагать эту марку под заказ.';
 
   @override
-  String get listingCustomsTitle => 'Доставка и таможня';
+  String get listingCustomsTitle => 'Таможня рассчитывается автоматически';
 
   @override
   String get listingCustomsHint =>
-      'Покупатель должен знать, что входит в цену. Подробности — в описании объявления.';
+      'Укажите в поле цены стоимость с доставкой в Баку (без растаможки). Таможенную пошлину система рассчитает сама — нужно только выбрать, откуда ввозится автомобиль.';
 
   @override
-  String get listingCustomsIncluded =>
-      'В цену включены доставка и таможенная пошлина';
+  String get listingCustomsInfo =>
+      'Пошлина рассчитывается официальным калькулятором Государственного таможенного комитета по году выпуска, типу топлива, объёму двигателя, цене и стране ввоза. При сохранении объявления сумма пересчитывается на сервере. Покупатель видит в блоке «Из чего состоит цена» цену с доставкой и таможню, а основной ценой — ≈ доставка + таможня.';
 
   @override
-  String get listingCustomsNotIncluded =>
-      'Доставка и таможенная пошлина не включены в цену';
+  String get listingCustomsOriginOtherDesc =>
+      'Европа, США, Корея, Китай, Япония, ОАЭ и др. Применяется ввозная пошлина — сюда относится большинство авто под заказ.';
+
+  @override
+  String get listingCustomsOriginFreeTradeDesc =>
+      'Ввозная пошлина не взимается, если автомобиль и произведён, и ввозится из страны свободной торговли.';
+
+  @override
+  String get listingCustomsBuyerSees => 'Покупатель увидит';
+
+  @override
+  String get listingCustomsHeadline => 'Цена объявления';
+
+  @override
+  String get listingCustomsFreeTradeCountries =>
+      'Страны свободной торговли: Россия, Грузия, Молдова, Украина, Узбекистан, Туркменистан, Казахстан, Кыргызстан, Таджикистан. Ввозная пошлина не взимается, только если автомобиль и произведён, и ввозится из такой страны.';
+
+  @override
+  String get listingCustomsInfoTitle => 'Как рассчитывается';
+
+  @override
+  String get listingCustomsOriginLabel => 'Откуда ввозится автомобиль?';
+
+  @override
+  String get listingCustomsOriginOther => 'Другие страны';
+
+  @override
+  String get listingCustomsOriginFreeTrade => 'Страна свободной торговли';
+
+  @override
+  String get listingCustomsNeedsSpecs =>
+      'Укажите год, тип топлива, объём двигателя и цену, чтобы увидеть таможню.';
+
+  @override
+  String get listingCustomsLoading => 'Таможня рассчитывается…';
+
+  @override
+  String get listingCustomsUnavailable =>
+      'Калькулятор таможни сейчас не отвечает — сумма будет рассчитана автоматически после публикации.';
+
+  @override
+  String get orderPriceTitle => 'Из чего состоит цена';
+
+  @override
+  String get orderPriceDelivery => 'С доставкой в Баку';
+
+  @override
+  String get orderPriceCustoms => 'Таможенные расходы';
+
+  @override
+  String get orderPriceCustomsPending => 'Таможенные расходы рассчитываются…';
+
+  @override
+  String get orderPriceCityAbroad => 'Привозится из-за рубежа';
 
   @override
   String get listingOrderRequiredTitle => 'Объявление под заказ';

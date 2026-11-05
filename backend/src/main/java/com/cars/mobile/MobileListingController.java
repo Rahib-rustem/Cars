@@ -1,9 +1,11 @@
 package com.cars.mobile;
 
+import com.cars.ai.PriceOutlierService;
 import com.cars.car.CarResponse;
 import com.cars.car.CarService;
 import com.cars.car.CarStatus;
 import com.cars.car.CreateCarRequest;
+import com.cars.car.PriceAssessmentRequest;
 import com.cars.common.ApiErrors;
 import com.cars.common.ErrorCode;
 import com.cars.config.MobileOpenApiConfig;
@@ -46,12 +48,40 @@ public class MobileListingController {
     private final MobileListingSubmissionService submissionService;
     private final MobileListingPolicyService policyService;
     private final ListingReportService listingReportService;
+    private final PriceOutlierService priceOutlierService;
+    private final com.cars.customs.CustomsDutyService customsDutyService;
 
     @GetMapping("/policy")
     public ResponseEntity<MobileListingPolicyResponse> policy(
             @AuthenticationPrincipal User user
     ) {
         return ResponseEntity.ok(policyService.getPolicy(requireUser(user)));
+    }
+
+    /** Advisory price check against comparable listings while the form is filled in — the same
+     * service and answer as the web form's POST /api/cars/price-assessment; never blocks. */
+    @PostMapping("/price-assessment")
+    public ResponseEntity<PriceOutlierService.PriceOutlierAssessment> assessPrice(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody PriceAssessmentRequest request
+    ) {
+        requireUser(user);
+        return ResponseEntity.ok(priceOutlierService.assess(request));
+    }
+
+    /** Live customs preview while a dealer fills in a by-order listing — the same estimate as the
+     * web form's POST /api/customs/preview. Display-only: the figure buyers see is recomputed on the
+     * server after save. Dealers (and admins) only — by-order is a dealer feature. */
+    @PostMapping("/customs-preview")
+    public ResponseEntity<com.cars.customs.CustomsDutyEstimate> customsPreview(
+            @AuthenticationPrincipal User user,
+            @Valid @RequestBody com.cars.customs.CustomsDutyRequest request
+    ) {
+        User authenticated = requireUser(user);
+        if (authenticated.getRole() != Role.DEALER && authenticated.getRole() != Role.ADMIN) {
+            throw ApiErrors.forbidden(ErrorCode.AUTH_FORBIDDEN);
+        }
+        return ResponseEntity.ok(customsDutyService.estimateOrFail(request));
     }
 
     @GetMapping

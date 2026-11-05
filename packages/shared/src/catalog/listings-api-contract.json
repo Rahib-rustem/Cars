@@ -69,6 +69,8 @@
     "description",
     "forParts",
     "availableByOrder",
+    "customsIncluded",
+    "customsDutyEstimate",
     "dealerVerified",
     "hasShowroom",
     "isOfficial",

@@ -22,6 +22,7 @@ import { useI18n } from '@/shared/contexts/I18nContext';
 import { localizeHref } from '@/shared/i18n/localizeHref';
 import { CarCardHoverVideo } from './CarCardHoverVideo';
 import { ListingCardPriceRow } from './ListingCardPriceRow';
+import { orderTotalAzn } from '@/modules/customs/lib/orderExtraCosts';
 
 interface CarCardProps {
   car: Car;
@@ -82,6 +83,7 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
     orderListingsEnabled: PUBLIC_ORDER_LISTINGS_ENABLED,
     approxAzn: (formatted) => t('car.price.approxAzn', { price: formatted }),
     onRequestLabel: t('car.price.onRequest'),
+    orderTotalAzn: orderTotalAzn(car),
   });
 
   return (
@@ -174,7 +176,6 @@ export function CarCard({ car, onFavoriteChange, priority = false }: CarCardProp
             primaryLabel={priceRow?.primaryLabel ?? t('car.price.onRequest')}
           />
         </div>
-
         <h2
           className="mt-0.5 truncate text-sm font-semibold leading-snug text-gray-900"
           title={title}

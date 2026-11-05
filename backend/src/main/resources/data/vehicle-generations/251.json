@@ -235,7 +235,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2362,
                   "powerHp": 161,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/78280308978a16f004d7.jpg",
                   "thumbnailUrl": "catalog/thumbs/a4c001aa87196a5b9e84.jpg"
@@ -277,7 +277,7 @@
                   "engineCapacityLiters": 2.4,
                   "engineVolumeCc": 2362,
                   "powerHp": 163,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/cea1c44fa47d64f4962e.jpg",
                   "thumbnailUrl": "catalog/thumbs/6f63dcb866f4bc4fc08d.jpg"

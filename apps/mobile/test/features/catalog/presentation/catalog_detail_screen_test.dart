@@ -547,7 +547,6 @@ void main() {
         price: 95000,
         currency: 'USD',
         availableByOrder: true,
-        customsIncluded: true,
       ),
     );
     await tester.pumpAndSettle();
@@ -577,7 +576,6 @@ void main() {
           price: 28000,
           currency: 'AZN',
           availableByOrder: true,
-          customsIncluded: true,
           isOfficial: true,
         ),
       );
@@ -1195,6 +1193,9 @@ final class _PendingDetailRepository
       hasNextPage: false,
     ),
   );
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }
 
 final class _DetailRepository
@@ -1267,4 +1268,7 @@ final class _DetailRepository
       hasNextPage: false,
     ),
   );
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }

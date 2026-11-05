@@ -30,4 +30,10 @@ public class PresignRequest {
     @Size(min = 32, max = 64, message = ValidationMessages.SIZE_MAX)
     @Pattern(regexp = "^[A-Za-z0-9_-]+$", message = ValidationMessages.PATTERN)
     private String uploadKey;
+
+    /** Required when the caller isn't signed in yet (a guest filling out create-listing before
+     * the publish-time OTP step) — minted by POST /media/draft. Scopes the upload to
+     * {@code draft-{draftId}/...} instead of {@code {userId}/...}; ignored when authenticated. */
+    @Pattern(regexp = "^[0-9a-fA-F-]{36}$", message = ValidationMessages.PATTERN)
+    private String draftId;
 }

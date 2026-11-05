@@ -7,7 +7,8 @@ const compat = new FlatCompat({
 });
 
 const config = [
-  { ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts'] },
+  // .next-e2e: the e2e stand's build output (gitignored), linted as source before 2026-10-31
+  { ignores: ['.next/**', '.next-e2e/**', 'node_modules/**', 'next-env.d.ts'] },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
   {
     rules: {

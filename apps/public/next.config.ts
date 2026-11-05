@@ -51,6 +51,7 @@ const azPathRedirects = [
   { source: '/dealers', destination: '/avtosalonlar', permanent: true },
   { source: '/dealers/:slug', destination: '/avtosalonlar/:slug', permanent: true },
   { source: '/pages/resources', destination: '/sehifeler/resurslar', permanent: true },
+  { source: '/pages/customs-calculator', destination: '/sehifeler/gomruk-kalkulyatoru', permanent: true },
   { source: '/blog', destination: '/bloq', permanent: true },
   { source: '/blog/:slug', destination: '/bloq/:slug', permanent: true },
   { source: '/search', destination: '/axtaris', permanent: true },
@@ -77,6 +78,7 @@ const azPathRewrites = [
   { source: '/sehifeler/sifarish-meslehetleri', destination: '/pages/order-recommendations' },
   { source: '/huquqi/kukiler', destination: '/legal/cookies' },
   { source: '/sehifeler/resurslar', destination: '/pages/resources' },
+  { source: '/sehifeler/gomruk-kalkulyatoru', destination: '/pages/customs-calculator' },
   { source: '/bloq', destination: '/blog' },
   { source: '/bloq/:slug', destination: '/blog/:slug' },
   { source: '/axtaris', destination: '/search' },
@@ -164,6 +166,9 @@ function buildProductionCsp(): string {
 }
 
 const nextConfig: NextConfig = {
+  // The isolated e2e stand (scripts/e2e/stack.sh) runs a second dev server from this same app;
+  // sharing .next with the real dev server crashes it, so it builds into its own folder.
+  distDir: process.env.NEXT_DIST_DIR?.trim() || '.next',
   poweredByHeader: false,
   compress: true,
   transpilePackages: ['@cars/ui', '@cars/shared', '@cars/api-client', '@cars/types'],

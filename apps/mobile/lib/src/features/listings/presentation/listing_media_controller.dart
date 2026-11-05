@@ -1,5 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_uploader.dart';
@@ -12,6 +14,31 @@ enum ListingMediaAddFailure {
   tooLarge,
   tooManyImages,
   tooManyVideos,
+  badDuration,
+}
+
+/// Why an upload failed: the server's error code (`media.image_blurry`, …) and its params
+/// (`media.image_dimensions` carries width/height/min/max), or `network.unavailable` /
+/// `unexpected`. Before 2026-11-02 the reason was dropped and the tile only turned red
+/// (MEDIA-MOB-020, UPLOAD-INVENTORY INV-014).
+final class ListingMediaFailure {
+  const ListingMediaFailure({required this.code, this.params = const {}});
+
+  factory ListingMediaFailure.from(Object error) {
+    final failure = const FailureMapper().from(error);
+    var params = const <String, Object?>{};
+    if (error is DioException) {
+      if (error.response?.data case {
+        'params': final Map<dynamic, dynamic> raw,
+      }) {
+        params = raw.map((key, value) => MapEntry('$key', value));
+      }
+    }
+    return ListingMediaFailure(code: failure.code, params: params);
+  }
+
+  final String code;
+  final Map<String, Object?> params;
 }
 
 final class ListingMediaItem {
@@ -20,6 +47,7 @@ final class ListingMediaItem {
     this.status = ListingMediaUploadStatus.queued,
     this.progress = 0,
     this.uploaded,
+    this.failure,
   });
 
   final ListingMediaAsset asset;
@@ -27,16 +55,22 @@ final class ListingMediaItem {
   final double progress;
   final UploadedListingMedia? uploaded;
 
+  /// Set only while [status] is [ListingMediaUploadStatus.failed].
+  final ListingMediaFailure? failure;
+
   ListingMediaItem copyWith({
     ListingMediaUploadStatus? status,
     double? progress,
     UploadedListingMedia? uploaded,
     bool clearUploaded = false,
+    ListingMediaFailure? failure,
+    bool clearFailure = false,
   }) => ListingMediaItem(
     asset: asset,
     status: status ?? this.status,
     progress: progress ?? this.progress,
     uploaded: clearUploaded ? null : uploaded ?? this.uploaded,
+    failure: clearFailure ? null : failure ?? this.failure,
   );
 }
 
@@ -95,9 +129,32 @@ final class ListingMediaController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// After [restore]: an upload the server has since swept (a draft reopened after the grace
+  /// period) goes back to queued, so it is uploaded again from the phone's own copy instead of
+  /// publishing a dead URL. A listing's existing media is never checked or touched.
+  Future<void> verifyRestoredUploads() async {
+    for (final item in List.of(_items)) {
+      final uploaded = item.uploaded;
+      if (uploaded == null ||
+          item.asset.origin == ListingMediaOrigin.existingListing) {
+        continue;
+      }
+      if (await _uploader.isStored(uploaded.publicUrl)) continue;
+      final index = _index(item.asset.localId);
+      if (index < 0) continue;
+      _items[index] = ListingMediaItem(
+        asset: item.asset,
+        status: ListingMediaUploadStatus.queued,
+        progress: 0,
+      );
+    }
+    notifyListeners();
+  }
+
   ListingMediaAddFailure? add(ListingMediaAsset asset) {
     if (!asset.hasAllowedType) return ListingMediaAddFailure.unsupportedType;
     if (!asset.hasAllowedSize) return ListingMediaAddFailure.tooLarge;
+    if (!asset.hasAllowedDuration) return ListingMediaAddFailure.badDuration;
     if (_items.any((item) => _isDuplicate(item.asset, asset))) {
       return ListingMediaAddFailure.duplicate;
     }
@@ -182,6 +239,7 @@ final class ListingMediaController extends ChangeNotifier {
         status: ListingMediaUploadStatus.uploading,
         progress: 0,
         clearUploaded: true,
+        clearFailure: true,
       ),
     );
     try {
@@ -210,15 +268,17 @@ final class ListingMediaController extends ChangeNotifier {
           ),
         );
       }
-    } on Object {
+    } on Object catch (error) {
       final current = _index(localId);
       if (current >= 0) {
+        final cancelled = cancellation.isCancelled;
         _replace(
           current,
           _items[current].copyWith(
-            status: cancellation.isCancelled
+            status: cancelled
                 ? ListingMediaUploadStatus.cancelled
                 : ListingMediaUploadStatus.failed,
+            failure: cancelled ? null : ListingMediaFailure.from(error),
           ),
         );
       }

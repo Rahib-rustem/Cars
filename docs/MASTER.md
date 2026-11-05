@@ -283,6 +283,7 @@ istifadəsi (real: bütün `@SpringBootTest` suite-ləri real lokal Postgres-ə 
 | `ai` (moderasiya) | `AI.md` + `LISTINGS.md` §4 |
 | `telegram` | `TELEGRAM.md` |
 | `email` | `NOTIFICATIONS.md` §6 |
+| `customs` (gömrük rüsumu kalkulyatoru, DGK API) | [`CUSTOMS.md`](./CUSTOMS.md) |
 | `location` (City) | ayrıca sənədi yoxdur — kiçik reference-data modulu, `LISTINGS.md`-in filtr sahələrində istifadə olunur |
 | `dashboard` (dealer statistikası) | ayrıca sənədi yoxdur — `DEALERS.md`-in dealer-özü-üçün statistika API-si, kiçik modul |
 | `common`, `config` | **flow sənədi deyil** — xəta idarəetməsi/security config kimi cross-cutting infrastruktur, `BACKEND.md`-nin yenilənməsinə aiddir (§16 TODO-12) |
@@ -516,8 +517,9 @@ flag söndürüldükdə belə nav item-in düzgün deqradasiya etdiyi təsdiqlə
 "Rəsmi" (`OFFICIAL_REPRESENTATIVE`) nişanı bunlardan **tam ayrıdır** — admin-in tək-tək elana
 verdiyi ayrı bir icazədir (`DealerBrandAuthorization`), bu flag-lərə bağlı deyil.
 
-`PUBLIC_AI_FEATURES_ENABLED=false` həm də `LISTINGS.md` §8-dəki qiymət-təklif panelini gizlədir
-— backend endpoint-i (`POST /cars/price-assessment`) özü işləkdir, sadəcə UI söndürülüb.
+`PUBLIC_AI_FEATURES_ENABLED=false` yalnız AI-təklif panelini gizlədir — qiymət kənarlaşması
+xəbərdarlığı (`POST /cars/price-assessment`) web-in yaratma və redaktə formasında və mobil tətbiqdə
+göstərilir (`LISTINGS.md` §8; əvvəl bu sətir onu da "söndürülüb" sayırdı — səhv idi).
 
 ---
 

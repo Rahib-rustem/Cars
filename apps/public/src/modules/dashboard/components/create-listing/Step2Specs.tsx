@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { Alert, Input, CitySelect, SpecFieldsSkeleton } from '@/design-system';
+import { useEffect, useMemo } from 'react';
+import { Input, CitySelect, SpecFieldsSkeleton } from '@/design-system';
 import type { VehicleMeta } from '@cars/types';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useLoadCities } from '@/shared/hooks/useLoadCities';
@@ -18,14 +18,13 @@ import { EngineSpecCascade } from './EngineSpecCascade';
 import { useOrderListingEligible } from '@/modules/dashboard/hooks/useOrderListingEligible';
 import { useVehicleCascadeProfile } from './useVehicleCascadeProfile';
 import { PriceCurrencyField } from './PriceCurrencyField';
+import { PriceOutlierWarning, usePriceAssessment } from './usePriceAssessment';
 import { MileageUnitField } from './MileageUnitField';
 import { VehicleConditionFields } from './VehicleConditionFields';
 import { ListingContactFields } from './ListingContactFields';
-import { ListingCustomsField } from './ListingCustomsField';
+import { ListingOrderCostsField } from './ListingOrderCostsField';
+import { useMissingOrderFieldsText, useOrderLockReason } from './useOrderLockReason';
 import { useAuth } from '@/shared/contexts/AuthContext';
-import { apiClient } from '@/shared/libs/api';
-import { formatPrice } from '@cars/shared';
-import { deriveConditionFromMileage } from './listingFormSchema';
 
 interface Props {
   form: ListingFormState;
@@ -36,14 +35,6 @@ interface Props {
   hideSuggestions?: boolean;
 }
 
-interface PriceAssessment {
-  available: boolean;
-  outlier: boolean;
-  lowerBound: number | null;
-  upperBound: number | null;
-  currency: 'AZN' | 'USD' | 'EUR' | null;
-}
-
 function badgeLabel(key: ListingBadgeKey, t: (key: TranslationKey) => string): string {
   return t(LISTING_BADGE_LABEL_KEYS[key] as TranslationKey);
 }
@@ -52,8 +43,10 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
   const { t } = useI18n();
   const { user } = useAuth();
   const orderListingEligible = useOrderListingEligible();
+  const orderLockReason = useOrderLockReason(form);
+  const missingOrderFields = useMissingOrderFieldsText(form);
   const loadCities = useLoadCities();
-  const [priceAssessment, setPriceAssessment] = useState<PriceAssessment | null>(null);
+  const priceAssessment = usePriceAssessment(form);
   const { profile, loading: profileLoading } = useVehicleCascadeProfile(form);
   const hasCascade = Boolean(profile?.generations && profile.generations.length > 0);
   const suggestions = useMemo(
@@ -69,48 +62,9 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
 
   useEffect(() => {
     if (!orderListingEligible && form.availableByOrder) {
-      onChange({ availableByOrder: false, customsIncluded: null });
+      onChange({ availableByOrder: false });
     }
   }, [orderListingEligible, form.availableByOrder, onChange]);
-
-  useEffect(() => {
-    const price = Number(form.price);
-    const year = Number(form.year);
-    if (!form.make || !form.model || !Number.isFinite(price) || price <= 0 || !Number.isInteger(year)) {
-      setPriceAssessment(null);
-      return;
-    }
-
-    const timeout = window.setTimeout(() => {
-      void apiClient
-        .post<PriceAssessment>('/cars/price-assessment', {
-          make: form.make,
-          model: form.model,
-          year,
-          condition: deriveConditionFromMileage(form.mileage),
-          price,
-          priceCurrency: form.priceCurrency,
-          location: form.location,
-          hasHit: form.hasHit,
-          painted: form.painted,
-          forParts: form.forParts,
-        })
-        .then((response) => setPriceAssessment(response.data))
-        .catch(() => setPriceAssessment(null));
-    }, 450);
-    return () => window.clearTimeout(timeout);
-  }, [
-    form.forParts,
-    form.hasHit,
-    form.make,
-    form.mileage,
-    form.model,
-    form.painted,
-    form.price,
-    form.priceCurrency,
-    form.location,
-    form.year,
-  ]);
 
   return (
     <div className="space-y-6">
@@ -124,18 +78,9 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
           onPriceChange={(price) => onChange({ price })}
           onCurrencyChange={(priceCurrency) => onChange({ priceCurrency })}
         />
-        {priceAssessment?.available
-        && priceAssessment.outlier
-        && priceAssessment.lowerBound != null
-        && priceAssessment.upperBound != null
-        && priceAssessment.currency ? (
+        {priceAssessment?.outlier ? (
           <div className="sm:col-span-2">
-            <Alert variant="warning">
-              {t('listing.price.outlierWarning', {
-                min: formatPrice(priceAssessment.lowerBound, priceAssessment.currency),
-                max: formatPrice(priceAssessment.upperBound, priceAssessment.currency),
-              })}
-            </Alert>
+            <PriceOutlierWarning assessment={priceAssessment} />
           </div>
         ) : null}
         <MileageUnitField
@@ -252,21 +197,19 @@ export function Step2Specs({ form, errors, onChange, meta = null, hideSuggestion
           onChange({
             ...rest,
             vinVerified: false,
-            ...(patch.availableByOrder === false ? { customsIncluded: null } : {}),
           });
         }}
         getLabel={(key) => badgeLabel(key, t)}
         hiddenKeys={
           orderListingEligible ? ['vinVerified'] : ['availableByOrder', 'vinVerified']
         }
+        lockedKeys={orderLockReason ? { availableByOrder: orderLockReason } : undefined}
       />
 
-      <ListingCustomsField
-        availableByOrder={form.availableByOrder}
-        value={form.customsIncluded}
-        error={errors.includes('customs') ? t('listing.validation.customs') : undefined}
-        onChange={(customsIncluded) => onChange({ customsIncluded })}
-      />
+      {form.availableByOrder && errors.includes('orderSpecs') && missingOrderFields ? (
+        <p className="text-xs text-red-600">{t('listing.validation.orderSpecs', { fields: missingOrderFields })}</p>
+      ) : null}
+      <ListingOrderCostsField form={form} errors={errors} onChange={onChange} />
 
       <ListingContactFields
         form={form}

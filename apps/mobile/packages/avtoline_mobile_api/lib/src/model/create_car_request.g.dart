@@ -9,6 +9,12 @@ part of 'create_car_request.dart';
 abstract class _$CreateCarRequestCWProxy {
   CreateCarRequest availableByOrder(bool? availableByOrder);
 
+  CreateCarRequest bakuDeliveryPrice(num? bakuDeliveryPrice);
+
+  CreateCarRequest bakuDeliveryPriceCurrency(
+    CreateCarRequestBakuDeliveryPriceCurrencyEnum? bakuDeliveryPriceCurrency,
+  );
+
   CreateCarRequest barterPossible(bool? barterPossible);
 
   CreateCarRequest batteryCapacity(num? batteryCapacity);
@@ -32,6 +38,10 @@ abstract class _$CreateCarRequestCWProxy {
   CreateCarRequest creditRate(num? creditRate);
 
   CreateCarRequest customsIncluded(bool? customsIncluded);
+
+  CreateCarRequest customsOrigin(
+    CreateCarRequestCustomsOriginEnum? customsOrigin,
+  );
 
   CreateCarRequest description(String? description);
 
@@ -87,6 +97,8 @@ abstract class _$CreateCarRequestCWProxy {
 
   CreateCarRequest transmission(CreateCarRequestTransmissionEnum transmission);
 
+  CreateCarRequest transportIncluded(bool? transportIncluded);
+
   CreateCarRequest videoUrl(String? videoUrl);
 
   CreateCarRequest vin(String? vin);
@@ -103,6 +115,8 @@ abstract class _$CreateCarRequestCWProxy {
   /// ````
   CreateCarRequest call({
     bool? availableByOrder,
+    num? bakuDeliveryPrice,
+    CreateCarRequestBakuDeliveryPriceCurrencyEnum? bakuDeliveryPriceCurrency,
     bool? barterPossible,
     num? batteryCapacity,
     String? bodyType,
@@ -115,6 +129,7 @@ abstract class _$CreateCarRequestCWProxy {
     bool? creditAvailable,
     num? creditRate,
     bool? customsIncluded,
+    CreateCarRequestCustomsOriginEnum? customsOrigin,
     String? description,
     int? doors,
     String? drivetrain,
@@ -141,6 +156,7 @@ abstract class _$CreateCarRequestCWProxy {
     CreateCarRequestPriceCurrencyEnum? priceCurrency,
     int? seats,
     CreateCarRequestTransmissionEnum transmission,
+    bool? transportIncluded,
     String? videoUrl,
     String? vin,
     bool? vinVerified,
@@ -157,6 +173,15 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
   @override
   CreateCarRequest availableByOrder(bool? availableByOrder) =>
       this(availableByOrder: availableByOrder);
+
+  @override
+  CreateCarRequest bakuDeliveryPrice(num? bakuDeliveryPrice) =>
+      this(bakuDeliveryPrice: bakuDeliveryPrice);
+
+  @override
+  CreateCarRequest bakuDeliveryPriceCurrency(
+    CreateCarRequestBakuDeliveryPriceCurrencyEnum? bakuDeliveryPriceCurrency,
+  ) => this(bakuDeliveryPriceCurrency: bakuDeliveryPriceCurrency);
 
   @override
   CreateCarRequest barterPossible(bool? barterPossible) =>
@@ -201,6 +226,11 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
   @override
   CreateCarRequest customsIncluded(bool? customsIncluded) =>
       this(customsIncluded: customsIncluded);
+
+  @override
+  CreateCarRequest customsOrigin(
+    CreateCarRequestCustomsOriginEnum? customsOrigin,
+  ) => this(customsOrigin: customsOrigin);
 
   @override
   CreateCarRequest description(String? description) =>
@@ -294,6 +324,10 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
   ) => this(transmission: transmission);
 
   @override
+  CreateCarRequest transportIncluded(bool? transportIncluded) =>
+      this(transportIncluded: transportIncluded);
+
+  @override
   CreateCarRequest videoUrl(String? videoUrl) => this(videoUrl: videoUrl);
 
   @override
@@ -315,6 +349,8 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
   /// ````
   CreateCarRequest call({
     Object? availableByOrder = const $CopyWithPlaceholder(),
+    Object? bakuDeliveryPrice = const $CopyWithPlaceholder(),
+    Object? bakuDeliveryPriceCurrency = const $CopyWithPlaceholder(),
     Object? barterPossible = const $CopyWithPlaceholder(),
     Object? batteryCapacity = const $CopyWithPlaceholder(),
     Object? bodyType = const $CopyWithPlaceholder(),
@@ -327,6 +363,7 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
     Object? creditAvailable = const $CopyWithPlaceholder(),
     Object? creditRate = const $CopyWithPlaceholder(),
     Object? customsIncluded = const $CopyWithPlaceholder(),
+    Object? customsOrigin = const $CopyWithPlaceholder(),
     Object? description = const $CopyWithPlaceholder(),
     Object? doors = const $CopyWithPlaceholder(),
     Object? drivetrain = const $CopyWithPlaceholder(),
@@ -353,6 +390,7 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
     Object? priceCurrency = const $CopyWithPlaceholder(),
     Object? seats = const $CopyWithPlaceholder(),
     Object? transmission = const $CopyWithPlaceholder(),
+    Object? transportIncluded = const $CopyWithPlaceholder(),
     Object? videoUrl = const $CopyWithPlaceholder(),
     Object? vin = const $CopyWithPlaceholder(),
     Object? vinVerified = const $CopyWithPlaceholder(),
@@ -363,6 +401,16 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
           ? _value.availableByOrder
           // ignore: cast_nullable_to_non_nullable
           : availableByOrder as bool?,
+      bakuDeliveryPrice: bakuDeliveryPrice == const $CopyWithPlaceholder()
+          ? _value.bakuDeliveryPrice
+          // ignore: cast_nullable_to_non_nullable
+          : bakuDeliveryPrice as num?,
+      bakuDeliveryPriceCurrency:
+          bakuDeliveryPriceCurrency == const $CopyWithPlaceholder()
+          ? _value.bakuDeliveryPriceCurrency
+          // ignore: cast_nullable_to_non_nullable
+          : bakuDeliveryPriceCurrency
+                as CreateCarRequestBakuDeliveryPriceCurrencyEnum?,
       barterPossible: barterPossible == const $CopyWithPlaceholder()
           ? _value.barterPossible
           // ignore: cast_nullable_to_non_nullable
@@ -411,6 +459,10 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
           ? _value.customsIncluded
           // ignore: cast_nullable_to_non_nullable
           : customsIncluded as bool?,
+      customsOrigin: customsOrigin == const $CopyWithPlaceholder()
+          ? _value.customsOrigin
+          // ignore: cast_nullable_to_non_nullable
+          : customsOrigin as CreateCarRequestCustomsOriginEnum?,
       description: description == const $CopyWithPlaceholder()
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
@@ -515,6 +567,10 @@ class _$CreateCarRequestCWProxyImpl implements _$CreateCarRequestCWProxy {
           ? _value.transmission
           // ignore: cast_nullable_to_non_nullable
           : transmission as CreateCarRequestTransmissionEnum,
+      transportIncluded: transportIncluded == const $CopyWithPlaceholder()
+          ? _value.transportIncluded
+          // ignore: cast_nullable_to_non_nullable
+          : transportIncluded as bool?,
       videoUrl: videoUrl == const $CopyWithPlaceholder()
           ? _value.videoUrl
           // ignore: cast_nullable_to_non_nullable
@@ -567,6 +623,14 @@ CreateCarRequest _$CreateCarRequestFromJson(
   );
   final val = CreateCarRequest(
     availableByOrder: $checkedConvert('availableByOrder', (v) => v as bool?),
+    bakuDeliveryPrice: $checkedConvert('bakuDeliveryPrice', (v) => v as num?),
+    bakuDeliveryPriceCurrency: $checkedConvert(
+      'bakuDeliveryPriceCurrency',
+      (v) => $enumDecodeNullable(
+        _$CreateCarRequestBakuDeliveryPriceCurrencyEnumEnumMap,
+        v,
+      ),
+    ),
     barterPossible: $checkedConvert('barterPossible', (v) => v as bool?),
     batteryCapacity: $checkedConvert('batteryCapacity', (v) => v as num?),
     bodyType: $checkedConvert('bodyType', (v) => v as String?),
@@ -582,6 +646,10 @@ CreateCarRequest _$CreateCarRequestFromJson(
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
     creditRate: $checkedConvert('creditRate', (v) => v as num?),
     customsIncluded: $checkedConvert('customsIncluded', (v) => v as bool?),
+    customsOrigin: $checkedConvert(
+      'customsOrigin',
+      (v) => $enumDecodeNullable(_$CreateCarRequestCustomsOriginEnumEnumMap, v),
+    ),
     description: $checkedConvert('description', (v) => v as String?),
     doors: $checkedConvert('doors', (v) => (v as num?)?.toInt()),
     drivetrain: $checkedConvert('drivetrain', (v) => v as String?),
@@ -631,6 +699,7 @@ CreateCarRequest _$CreateCarRequestFromJson(
       'transmission',
       (v) => $enumDecode(_$CreateCarRequestTransmissionEnumEnumMap, v),
     ),
+    transportIncluded: $checkedConvert('transportIncluded', (v) => v as bool?),
     videoUrl: $checkedConvert('videoUrl', (v) => v as String?),
     vin: $checkedConvert('vin', (v) => v as String?),
     vinVerified: $checkedConvert('vinVerified', (v) => v as bool?),
@@ -643,6 +712,10 @@ Map<String, dynamic> _$CreateCarRequestToJson(
   CreateCarRequest instance,
 ) => <String, dynamic>{
   'availableByOrder': ?instance.availableByOrder,
+  'bakuDeliveryPrice': ?instance.bakuDeliveryPrice,
+  'bakuDeliveryPriceCurrency':
+      ?_$CreateCarRequestBakuDeliveryPriceCurrencyEnumEnumMap[instance
+          .bakuDeliveryPriceCurrency],
   'barterPossible': ?instance.barterPossible,
   'batteryCapacity': ?instance.batteryCapacity,
   'bodyType': ?instance.bodyType,
@@ -655,6 +728,8 @@ Map<String, dynamic> _$CreateCarRequestToJson(
   'creditAvailable': ?instance.creditAvailable,
   'creditRate': ?instance.creditRate,
   'customsIncluded': ?instance.customsIncluded,
+  'customsOrigin':
+      ?_$CreateCarRequestCustomsOriginEnumEnumMap[instance.customsOrigin],
   'description': ?instance.description,
   'doors': ?instance.doors,
   'drivetrain': ?instance.drivetrain,
@@ -684,16 +759,28 @@ Map<String, dynamic> _$CreateCarRequestToJson(
   'seats': ?instance.seats,
   'transmission':
       _$CreateCarRequestTransmissionEnumEnumMap[instance.transmission]!,
+  'transportIncluded': ?instance.transportIncluded,
   'videoUrl': ?instance.videoUrl,
   'vin': ?instance.vin,
   'vinVerified': ?instance.vinVerified,
   'year': instance.year,
 };
 
+const _$CreateCarRequestBakuDeliveryPriceCurrencyEnumEnumMap = {
+  CreateCarRequestBakuDeliveryPriceCurrencyEnum.AZN: 'AZN',
+  CreateCarRequestBakuDeliveryPriceCurrencyEnum.USD: 'USD',
+  CreateCarRequestBakuDeliveryPriceCurrencyEnum.EUR: 'EUR',
+};
+
 const _$CreateCarRequestConditionEnumEnumMap = {
   CreateCarRequestConditionEnum.NEW: 'NEW',
   CreateCarRequestConditionEnum.USED: 'USED',
   CreateCarRequestConditionEnum.CERTIFIED_PRE_OWNED: 'CERTIFIED_PRE_OWNED',
+};
+
+const _$CreateCarRequestCustomsOriginEnumEnumMap = {
+  CreateCarRequestCustomsOriginEnum.OTHER: 'OTHER',
+  CreateCarRequestCustomsOriginEnum.FREE_TRADE: 'FREE_TRADE',
 };
 
 const _$CreateCarRequestFuelTypeEnumEnumMap = {

@@ -7,6 +7,11 @@ void main() {
   // TODO add properties to the entity
 
   group(ConfirmUploadRequest, () {
+    // String draftId
+    test('to test the property `draftId`', () async {
+      // TODO
+    });
+
     // String mediaType
     test('to test the property `mediaType`', () async {
       // TODO
@@ -14,6 +19,16 @@ void main() {
 
     // String publicUrl
     test('to test the property `publicUrl`', () async {
+      // TODO
+    });
+
+    // double trimEndSeconds
+    test('to test the property `trimEndSeconds`', () async {
+      // TODO
+    });
+
+    // double trimStartSeconds
+    test('to test the property `trimStartSeconds`', () async {
       // TODO
     });
   });

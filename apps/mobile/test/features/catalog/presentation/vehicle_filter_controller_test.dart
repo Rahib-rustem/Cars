@@ -164,4 +164,7 @@ final class _VehicleRepository
   @override
   Future<Result<String>> revealContactPhone(int id) =>
       throw UnimplementedError();
+
+  @override
+  Future<Result<void>> recordView(int id) async => const Success(null);
 }

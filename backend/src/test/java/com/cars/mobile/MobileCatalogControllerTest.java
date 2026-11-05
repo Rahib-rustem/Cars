@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -135,6 +136,52 @@ class MobileCatalogControllerTest {
      * (MobileCatalogListingResponseTest) since exercising it here would depend on the
      * order-listings feature flag, which getCars() forces to false regardless of the
      * listing's real value whenever the flag is off — unrelated to what this DTO does. */
+    private int viewCount(Long carId) {
+        return jdbcTemplate.queryForObject("SELECT view_count FROM cars WHERE id = ?", Integer.class, carId);
+    }
+
+    /** 2026-10-24: opening a listing in the app never reached the dealer's view statistics — only
+     * the web page's beacon counted. Same rule now: anonymous, once per (IP, listing) in the window,
+     * and the window is SHARED with the web beacon, so the same visitor isn't counted twice. */
+    @Test
+    void view_countsLikeTheWebBeacon_oncePerIpAndListing_sharedWithWeb() throws Exception {
+        var car = activeRichCar(newBuyer());
+        int before = viewCount(car.getId());
+
+        mockMvc.perform(post("/api/mobile/v1/catalog/listings/{id}/view", car.getId())
+                        .with(r -> { r.setRemoteAddr("10.20.30.41"); return r; }))
+                .andExpect(status().isNoContent());
+        org.junit.jupiter.api.Assertions.assertEquals(before + 1, viewCount(car.getId()));
+
+        // same IP again in the app → not counted twice
+        mockMvc.perform(post("/api/mobile/v1/catalog/listings/{id}/view", car.getId())
+                        .with(r -> { r.setRemoteAddr("10.20.30.41"); return r; }))
+                .andExpect(status().isNoContent());
+        // same IP on the web page → the window is shared, still one view
+        mockMvc.perform(post("/api/cars/{id}/view", car.getId())
+                        .with(r -> { r.setRemoteAddr("10.20.30.41"); return r; }))
+                .andExpect(status().isNoContent());
+        org.junit.jupiter.api.Assertions.assertEquals(before + 1, viewCount(car.getId()));
+
+        // another visitor → counted
+        mockMvc.perform(post("/api/mobile/v1/catalog/listings/{id}/view", car.getId())
+                        .with(r -> { r.setRemoteAddr("10.20.30.42"); return r; }))
+                .andExpect(status().isNoContent());
+        org.junit.jupiter.api.Assertions.assertEquals(before + 2, viewCount(car.getId()));
+    }
+
+    @Test
+    void view_ofAListingThatIsNotPublic_isNotCounted() throws Exception {
+        var seller = newBuyer();
+        var car = activeRichCar(seller);
+        carService.updateStatus(car.getId(), com.cars.car.CarStatus.PENDING_REVIEW);
+        int before = viewCount(car.getId());
+        mockMvc.perform(post("/api/mobile/v1/catalog/listings/{id}/view", car.getId())
+                        .with(r -> { r.setRemoteAddr("10.20.30.43"); return r; }))
+                .andExpect(status().isNoContent());
+        org.junit.jupiter.api.Assertions.assertEquals(before, viewCount(car.getId()));
+    }
+
     @Test
     void config_exposesRuntimeProductFlags() throws Exception {
         mockMvc.perform(get("/api/mobile/v1/catalog/config"))

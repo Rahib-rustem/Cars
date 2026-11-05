@@ -85,7 +85,7 @@
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 3000,
                   "powerHp": 400,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0cd6b66247aeb1c1d720.jpg",
                   "thumbnailUrl": "catalog/thumbs/058e0f3a14deb3bb3f9d.jpg"

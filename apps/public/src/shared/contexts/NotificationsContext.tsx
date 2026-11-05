@@ -22,6 +22,8 @@ const LAST_SEEN_KEY = 'public_notifications_last_seen';
  * there", not as something that just arrived — delaying the live push a few seconds makes it
  * register as a real-time event instead. Only applies to WS pushes, never the initial list load. */
 const LIVE_PUSH_DELAY_MS = 7_000;
+/** An unread count fetched this recently is fresh enough for the socket-connect re-sync. */
+const UNREAD_FRESH_MS = 5_000;
 
 /** Dev: hit Spring directly (Next does not proxy WS); cookie auth works as-is (host-bound, not
  * port-bound). Prod: NEXT_PUBLIC_WS_HOST points at a CloudFront domain fronting the backend
@@ -84,7 +86,8 @@ interface NotificationsContextValue {
 const NotificationsContext = createContext<NotificationsContextValue | null>(null);
 
 export function NotificationsProvider({ children }: { children: ReactNode }) {
-  const { isAuthenticated } = useAuth();
+  // background fetches + the socket wait for the confirmed session (see isSessionReady)
+  const { isSessionReady: isAuthenticated } = useAuth();
   const [items, setItems] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -170,12 +173,26 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
 
   sendRef.current = ws.send;
 
+  // The count is asked for on login and again when the socket connects — a few hundred ms apart
+  // on every page load, so each page fired it twice (2026-10-21). Join an in-flight request and
+  // skip one answered moments ago; a reconnect after a real drop still re-syncs.
+  const refreshInFlight = useRef<Promise<void> | null>(null);
+  const refreshedAt = useRef(0);
   const refresh = useCallback(async () => {
     if (!isAuthenticated) return;
-    try {
-      const count = await notificationsApi.unreadCount();
-      setUnreadCount(count);
-    } catch { /* offline */ }
+    if (refreshInFlight.current) return refreshInFlight.current;
+    if (Date.now() - refreshedAt.current < UNREAD_FRESH_MS) return;
+    refreshInFlight.current = (async () => {
+      try {
+        const count = await notificationsApi.unreadCount();
+        setUnreadCount(count);
+        refreshedAt.current = Date.now();
+      } catch { /* offline */ }
+      finally {
+        refreshInFlight.current = null;
+      }
+    })();
+    return refreshInFlight.current;
   }, [isAuthenticated]);
 
   const loadList = useCallback(async () => {
@@ -197,6 +214,7 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     } else {
       setItems([]);
       setUnreadCount(0);
+      refreshedAt.current = 0; // the next account must not inherit "fresh"
     }
   }, [isAuthenticated, refresh]);
 

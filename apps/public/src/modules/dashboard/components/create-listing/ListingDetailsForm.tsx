@@ -31,6 +31,7 @@ import { mapCatalogFuelName, mapCatalogTransmissionName } from './catalogMappers
 import { fuelTypeKey, transmissionTypeKey } from '@cars/shared';
 import { bodyCategoryIconUrl } from './bodyCategoryIcons';
 import { VehicleConditionFields } from './VehicleConditionFields';
+import { modificationSeatChoices, seatsAfterModificationPick } from './modificationSeats';
 
 interface Props {
   form: ListingFormState;
@@ -241,11 +242,14 @@ export function FormSection({
 }
 
 /** Content-sized selected chips — never stretched to full row width. */
+/** Clicks on a just-appeared selection chip within this window are ignored (see SelectedChip). */
+export const CHIP_CLEAR_GUARD_MS = 500;
+
 function SelectedChipRow({ children }: { children: ReactNode }) {
   return <div className="flex flex-wrap items-center gap-2">{children}</div>;
 }
 
-function SelectedChip({
+export function SelectedChip({
   id,
   fieldLabel,
   value,
@@ -263,13 +267,25 @@ function SelectedChip({
   /** Allow full value text (e.g. generation years + name) without ellipsis. */
   wrapValue?: boolean;
 }) {
+  // The chip replaces the option menu in the same spot, and the whole chip clears the field. When
+  // a single option is auto-selected (useAutoSelectSingleOption, 480 ms) just as the user clicks
+  // that option, the click lands on the fresh chip and silently undoes the selection — the e2e
+  // cascade hit exactly this (2026-10-23). A click in its first moments is not a decision to clear.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
+  const handleClear = () => {
+    if (Date.now() - shownAt.current < CHIP_CLEAR_GUARD_MS) return;
+    onClear();
+  };
   return (
     <section id={sectionDomId(id)} className="scroll-mt-24 w-fit max-w-full">
       <Button
         type="button"
         variant="ghost"
         size="auto"
-        onClick={onClear}
+        onClick={handleClear}
         aria-label={clearLabel}
         title={clearLabel}
         className={cn(
@@ -395,7 +411,11 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
   const showFuel = hasCascade && Boolean(form.generationId);
   const showDrivetrain = showFuel && Boolean(form.fuelTypeId);
   const showTransmission = showDrivetrain && Boolean(form.drivetrainId);
-  const showModification = showTransmission && hasMods;
+  // Same as the source's form and the app (listing_vehicle_section.dart): modifications appear
+  // only once a gearbox is picked — they used to show next to the gearbox choices. A model
+  // with no gearbox options goes straight from drivetrain to modification.
+  const transmissionAnswered = Boolean(form.transmissionId) || !(profile?.transmissions?.length);
+  const showModification = showTransmission && transmissionAnswered && hasMods;
   const showEngineSpecs = !hasCascade && bodySelected;
 
   const vehicleCoreReady = hasCascade
@@ -426,6 +446,16 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
     : null;
   const selectedColor = meta?.colors?.find((c) => c.name === form.color);
   const selectedMod = mods.find((m) => m.id === form.modificationId);
+  // seat counts offered: the chosen modification's own (the source's list for it), else the step's union
+  const selectedModSeats = modificationSeatChoices(selectedMod);
+  const seatChoices = selectedModSeats.length ? selectedModSeats : profile?.seats ?? [];
+  // chips show the catalog's own option text ("Avtomat (AT)"), the same words the option button had
+  const catalogFuelName = form.fuelTypeId
+    ? (profile?.fuelTypes ?? []).find((o) => o.id === form.fuelTypeId)?.name ?? selectedMod?.fuelTypeName ?? ''
+    : '';
+  const catalogTransmissionName = form.transmissionId
+    ? (profile?.transmissions ?? []).find((o) => o.id === form.transmissionId)?.name ?? selectedMod?.transmissionName ?? ''
+    : '';
 
   const prevErrorsKeyRef = useRef('');
   const prevIncompleteRef = useRef<SectionId | null>(null);
@@ -829,7 +859,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
       )}
 
       {(showFuel || showDrivetrain || showTransmission || showModification || showEngineSpecs
-        || (showColorBlock && (profile?.seats?.length ?? 0) > 0)) && (
+        || (showColorBlock && seatChoices.length > 0)) && (
         <FormGroup title={t('listing.create.step.specs')}>
           {(form.fuelTypeId || form.drivetrainId || form.transmissionId || form.modificationId
             || (!hasCascade && Boolean(form.fuelType && form.transmission))) && (
@@ -838,7 +868,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                 <SelectedChip
                   id="fuelType"
                   fieldLabel={t('car.fuel')}
-                  value={form.fuelType ? t(fuelTypeKey(form.fuelType as FuelType)) : form.fuelTypeId}
+                  value={catalogFuelName || (form.fuelType ? t(fuelTypeKey(form.fuelType as FuelType)) : form.fuelTypeId)}
                   clearLabel={clearLabel}
                   onClear={() => {
                     onChange({
@@ -878,7 +908,8 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                 <SelectedChip
                   id="transmission"
                   fieldLabel={t('car.transmission')}
-                  value={form.transmission ? t(transmissionTypeKey(form.transmission as Transmission)) : form.transmissionId}
+                  value={catalogTransmissionName
+                    || (form.transmission ? t(transmissionTypeKey(form.transmission as Transmission)) : form.transmissionId)}
                   clearLabel={clearLabel}
                   onClear={() => {
                     onChange({
@@ -986,7 +1017,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                     transmission: (mod.transmission as Transmission) || form.transmission,
                     engineSize: mod.engineCapacityLiters != null ? String(mod.engineCapacityLiters) : form.engineSize,
                     horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
-                    seats: mod.seats != null ? String(mod.seats) : form.seats,
+                    seats: seatsAfterModificationPick(mod, form.seats),
                     doors: mod.doors != null ? String(mod.doors) : form.doors,
                     color: '',
                   })
@@ -1080,11 +1111,11 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
             />
           )}
 
-          {hasCascade && showColorBlock && (profile?.seats?.length ?? 0) > 0 && (
+          {hasCascade && showColorBlock && seatChoices.length > 0 && (
             <div className="space-y-2.5">
               <h3 className="text-sm font-semibold text-gray-900">{t('listing.create.seats')}</h3>
               <div className="flex flex-wrap gap-2">
-                {(profile?.seats ?? []).map((n) => {
+                {seatChoices.map((n) => {
                   const selected = form.seats === String(n);
                   return (
                     <Button

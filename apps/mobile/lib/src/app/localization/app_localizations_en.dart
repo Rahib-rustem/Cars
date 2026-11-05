@@ -791,6 +791,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authUnexpectedError => 'Sign-in failed. Please try again.';
 
   @override
+  String get authAccountDisabled => 'Account is disabled';
+
+  @override
+  String get authSmsUnavailable => 'SMS could not be sent. Try again later.';
+
+  @override
   String get authDismiss => 'Dismiss';
 
   @override
@@ -1023,6 +1029,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get businessCompanyNameTaken =>
       'A page with this name already exists. Choose a different name.';
+
+  @override
+  String get mediaImageTooLargeError => 'The image is too large (max. 10 MB).';
+
+  @override
+  String get mediaUnsupportedTypeError =>
+      'Only PNG, JPG and WEBP are accepted.';
+
+  @override
+  String get mediaDecodeFailedError => 'Empty or damaged image file.';
+
+  @override
+  String get mediaLogoDimensionsError =>
+      'The logo must be at least 120 px, at most 10000 px per side and 40 megapixels total.';
+
+  @override
+  String get mediaCoverDimensionsError =>
+      'Cover must be at least 1010×323 px, at most 10000 px per side and 40 megapixels total.';
+
+  @override
+  String get mediaCoverRatioError =>
+      'The cover must be a wide banner: about 3.1 times wider than tall (e.g. 2020×646 px).';
 
   @override
   String get mediaDuplicateImageError =>
@@ -1333,6 +1361,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legalCookies => 'Cookie policy';
 
   @override
+  String get legalLaw => 'Useful legislation';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get helpGroupHelp => 'Help';
+
+  @override
+  String get helpGroupCompany => 'Company';
+
+  @override
+  String get helpGroupShowroom => 'Showroom';
+
+  @override
+  String get helpAbout => 'About';
+
+  @override
+  String get helpContact => 'Contact';
+
+  @override
+  String get helpBlog => 'Blog';
+
+  @override
+  String get helpResources => 'External resources';
+
+  @override
+  String get helpFaq => 'FAQ';
+
+  @override
+  String get helpSafety => 'Buyer safety';
+
+  @override
+  String get helpPostingRules => 'Rules';
+
+  @override
+  String get helpCustomsCalculator => 'Customs calculator';
+
+  @override
+  String get helpDealersHelp => 'For showrooms';
+
+  @override
+  String get helpCanonicalNotice =>
+      'These pages are published on the Avtoline website and always open in their latest version in the browser.';
+
+  @override
   String get legalOpenError =>
       'The document could not be opened in your browser.';
 
@@ -1400,6 +1474,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAppVersion => 'Version';
+
+  @override
+  String get settingsSecuritySection => 'Security';
+
+  @override
+  String get settingsLogoutAll => 'Sign out of all devices';
+
+  @override
+  String get settingsLogoutAllDescription =>
+      'Sign out of every device signed in to your account, this one included. Use it if your phone or computer was lost or someone else has it.';
+
+  @override
+  String get settingsLogoutAllConfirmTitle => 'Sign out of all devices?';
+
+  @override
+  String get settingsLogoutAllConfirmMessage =>
+      'Phone, tablet, computer — you will be signed out everywhere your account is open. Signing in again needs an SMS code.';
+
+  @override
+  String get settingsLogoutAllDone => 'Signed out of all devices';
+
+  @override
+  String get settingsLogoutAllNetworkError =>
+      'No connection — no device was signed out. Check the connection and try again.';
+
+  @override
+  String settingsLogoutAllError(String code) {
+    return 'Signing out failed; you are still signed in. Try again. (error: $code)';
+  }
 
   @override
   String get telemetryConsentTitle => 'Share diagnostics';
@@ -1591,6 +1694,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingPrice => 'Price';
 
   @override
+  String listingPriceOutlierWarning(String min, String max) {
+    return 'The price is outside the $min–$max range for similar listings. The listing will be sent for moderation.';
+  }
+
+  @override
   String get listingCurrency => 'Currency';
 
   @override
@@ -1735,6 +1843,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingMediaFailed => 'Upload failed — try again';
 
   @override
+  String get listingMediaErrorUnsupportedType => 'Unsupported file type';
+
+  @override
+  String get listingMediaErrorImageTooLarge => 'Image is too large (max 10 MB)';
+
+  @override
+  String get listingMediaErrorVideoTooLarge =>
+      'Video is too large (max 200 MB)';
+
+  @override
+  String listingMediaErrorImageDimensions(
+    String width,
+    String height,
+    String min,
+    String max,
+  ) {
+    return 'Image is $width×${height}px — required range: ${min}px - ${max}px (shortest/longest edge)';
+  }
+
+  @override
+  String get listingMediaErrorImageBlurry =>
+      'Photo is too blurry — upload a clearer image';
+
+  @override
+  String get listingMediaErrorImageFramed =>
+      'Framed or decorated photos are not allowed';
+
+  @override
+  String get listingMediaErrorImageScreenshot =>
+      'Screenshots and screen captures are not allowed';
+
+  @override
+  String get listingMediaErrorDecodeFailed =>
+      'The file could not be read — it may be corrupted. Try a different file.';
+
+  @override
+  String get listingMediaErrorStorageReadFailed =>
+      'The file could not be checked. Please try again shortly.';
+
+  @override
+  String get listingMediaErrorProbeFailed =>
+      'The file\'s quality could not be checked. Try a different file.';
+
+  @override
+  String get listingMediaErrorNotFound => 'Media not found';
+
+  @override
+  String get listingMediaErrorRateLimit =>
+      'You\'ve requested too many uploads in a short time. Please wait a bit and try again.';
+
+  @override
+  String get listingMediaErrorNetwork =>
+      'Connection lost. Check your internet and try again.';
+
+  @override
   String get listingMediaCancelled => 'Upload cancelled';
 
   @override
@@ -1748,6 +1911,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listingMediaCancel => 'Cancel';
+
+  @override
+  String get listingMediaDurationError =>
+      'Video must be between 5 and 600 seconds.';
+
+  @override
+  String get listingMediaTrimTitle => 'Trim your video';
+
+  @override
+  String listingMediaTrimDescription(String max) {
+    return 'Choose the part to use in the listing (up to ${max}s). If you leave it as is, the full video uploads.';
+  }
+
+  @override
+  String listingMediaTrimSelected(String seconds, String max) {
+    return 'Selected: ${seconds}s / ${max}s max';
+  }
+
+  @override
+  String get listingMediaTrimStart => 'Start';
+
+  @override
+  String get listingMediaTrimEnd => 'End';
+
+  @override
+  String get listingMediaTrimPlay => 'Play selected part';
+
+  @override
+  String get listingMediaTrimPause => 'Pause';
+
+  @override
+  String get listingMediaTrimConfirm => 'Confirm & upload';
+
+  @override
+  String get listingMediaTrimCancel => 'Cancel';
+
+  @override
+  String get listingMediaTrimProcessing => 'Trimming...';
+
+  @override
+  String get listingMediaTrimProcessingHint =>
+      'Trimming and uploading your video — this can take a few seconds, stay on this screen.';
+
+  @override
+  String get listingMediaTrimFailed =>
+      'Something went wrong while trimming the video. Please try again.';
 
   @override
   String get listingReviewTitle => 'Review listing';
@@ -1891,19 +2100,71 @@ class AppLocalizationsEn extends AppLocalizations {
       'You are authorized to offer this make by order.';
 
   @override
-  String get listingCustomsTitle => 'Transport & customs';
+  String get listingCustomsTitle => 'Customs is calculated automatically';
 
   @override
   String get listingCustomsHint =>
-      'Buyers should know what the price includes. Add extra terms in the listing description.';
+      'Enter the delivered-to-Baku price (before customs) as the listing price. The system calculates the customs duty itself — you only choose where the car is shipped from.';
 
   @override
-  String get listingCustomsIncluded =>
-      'Price includes transport and customs duty';
+  String get listingCustomsInfo =>
+      'Customs duty is calculated with the official calculator of the State Customs Committee from the year, fuel type, engine size, price and where the car comes from. It is recalculated on the server when the listing is saved. Buyers see the delivered price and customs in “What the price is made of”, and ≈ delivered price + customs as the main price.';
 
   @override
-  String get listingCustomsNotIncluded =>
-      'Price excludes transport and customs duty';
+  String get listingCustomsOriginOtherDesc =>
+      'Europe, USA, Korea, China, Japan, UAE, etc. Import duty applies — most by-order cars fall here.';
+
+  @override
+  String get listingCustomsOriginFreeTradeDesc =>
+      'No import duty if the car was both made in and shipped from a free-trade country.';
+
+  @override
+  String get listingCustomsBuyerSees => 'Buyers will see';
+
+  @override
+  String get listingCustomsHeadline => 'Listing price';
+
+  @override
+  String get listingCustomsFreeTradeCountries =>
+      'Free-trade countries: Russia, Georgia, Moldova, Ukraine, Uzbekistan, Turkmenistan, Kazakhstan, Kyrgyzstan, Tajikistan. No import duty is charged only if the car was both made in and shipped from one of them.';
+
+  @override
+  String get listingCustomsInfoTitle => 'How it is calculated';
+
+  @override
+  String get listingCustomsOriginLabel => 'Where is the car shipped from?';
+
+  @override
+  String get listingCustomsOriginOther => 'Other countries';
+
+  @override
+  String get listingCustomsOriginFreeTrade => 'Free-trade country';
+
+  @override
+  String get listingCustomsNeedsSpecs =>
+      'Fill in year, fuel type, engine size and price to see the customs duty.';
+
+  @override
+  String get listingCustomsLoading => 'Calculating customs duty…';
+
+  @override
+  String get listingCustomsUnavailable =>
+      'The customs calculator is not responding right now — the amount will be calculated automatically after the listing is published.';
+
+  @override
+  String get orderPriceTitle => 'What the price is made of';
+
+  @override
+  String get orderPriceDelivery => 'Delivered to Baku';
+
+  @override
+  String get orderPriceCustoms => 'Customs costs';
+
+  @override
+  String get orderPriceCustomsPending => 'Customs costs are being calculated…';
+
+  @override
+  String get orderPriceCityAbroad => 'Imported from abroad';
 
   @override
   String get listingOrderRequiredTitle => 'By-order listing';

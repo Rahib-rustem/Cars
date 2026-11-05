@@ -4,7 +4,7 @@
   "makeId": "49",
   "makeName": "Foton",
   "fetchedAt": "2026-07-12T16:26:28.119488+00:00",
-  "modelCount": 9,
+  "modelCount": 13,
   "models": [
     {
       "modelId": "6708",
@@ -187,7 +187,7 @@
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 1981,
                   "powerHp": 201,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f6c213763c0ea9541d2f.jpg",
                   "thumbnailUrl": "catalog/thumbs/eed865590cca89acfff6.jpg"

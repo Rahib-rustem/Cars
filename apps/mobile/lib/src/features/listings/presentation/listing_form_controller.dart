@@ -16,6 +16,8 @@ import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_pro
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_draft_item.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_catalog_value_mapper.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repository.dart';
@@ -29,6 +31,7 @@ final class ListingFormController extends ChangeNotifier {
     ListingPolicyRepository? policyRepository,
     int? listingId,
     Duration autoSelectDelay = const Duration(milliseconds: 900),
+    Duration priceAssessmentDelay = const Duration(milliseconds: 450),
   }) : this._(
          ownerId,
          catalog,
@@ -37,6 +40,7 @@ final class ListingFormController extends ChangeNotifier {
          policyRepository,
          listingId,
          autoSelectDelay,
+         priceAssessmentDelay,
        );
 
   ListingFormController._(
@@ -47,6 +51,7 @@ final class ListingFormController extends ChangeNotifier {
     this._policyRepository,
     this._listingId,
     this.autoSelectDelay,
+    this.priceAssessmentDelay,
   );
 
   static const minimumYear = 1900;
@@ -124,6 +129,87 @@ final class ListingFormController extends ChangeNotifier {
   /// choice, normal flow can continue."
   void _notePick(Object? value) {
     cascadePaused = value == null;
+  }
+
+  /// Web's usePriceAssessment debounce (PRICE_ASSESSMENT_DEBOUNCE_MS).
+  final Duration priceAssessmentDelay;
+
+  /// The server's latest answer for the current price inputs, or null while
+  /// unknown / not askable — drives the same outlier warning as web.
+  ListingPriceAssessment? priceAssessment;
+  ListingPriceAssessmentQuery? _priceQuery;
+  Timer? _priceAssessmentTimer;
+
+  /// Every change to the form goes through here, so the price check follows
+  /// exactly web's inputs (make, model, year, price, currency, mileage,
+  /// city, hit/painted/for parts) without each update method knowing about it.
+  @override
+  void notifyListeners() {
+    _schedulePriceAssessment();
+    _scheduleCustomsPreview();
+    super.notifyListeners();
+  }
+
+  /// By-order: the system's customs estimate for the current inputs (web's
+  /// useCustomsDutyPreview) — same debounce as the price check.
+  ListingCustomsPreview? customsPreview;
+  ListingCustomsPreviewStatus customsPreviewStatus =
+      ListingCustomsPreviewStatus.needsSpecs;
+  ListingCustomsQuery? _customsQuery;
+  Timer? _customsPreviewTimer;
+
+  void _scheduleCustomsPreview() {
+    if (_disposed) return;
+    final query = ListingCustomsQuery.fromDraft(draft);
+    if (query == _customsQuery) return;
+    _customsQuery = query;
+    _customsPreviewTimer?.cancel();
+    customsPreview = null;
+    final listings = _listings;
+    if (query == null || listings == null) {
+      customsPreviewStatus = ListingCustomsPreviewStatus.needsSpecs;
+      return;
+    }
+    customsPreviewStatus = ListingCustomsPreviewStatus.loading;
+    _customsPreviewTimer = Timer(priceAssessmentDelay, () async {
+      final result = await listings.customsPreview(query);
+      if (_disposed || query != _customsQuery) return; // a newer input won
+      switch (result) {
+        case Success(value: final value):
+          customsPreview = value;
+          customsPreviewStatus = ListingCustomsPreviewStatus.ready;
+        case Failure(failure: final failure):
+          // Kept, not swallowed: the form says "not answering" and the
+          // cause stays in the log.
+          debugPrint('[customs preview] request failed: $failure');
+          customsPreviewStatus = ListingCustomsPreviewStatus.unavailable;
+      }
+      super.notifyListeners();
+    });
+  }
+
+  Future<void> setCustomsOrigin(ListingCustomsOrigin value) async {
+    await updateCommercial(draft.commercial.copyWith(customsOrigin: value));
+  }
+
+  void _schedulePriceAssessment() {
+    if (_disposed) return;
+    final query = ListingPriceAssessmentQuery.fromDraft(draft);
+    if (query == _priceQuery) return;
+    _priceQuery = query;
+    _priceAssessmentTimer?.cancel();
+    priceAssessment = null;
+    final listings = _listings;
+    if (query == null || listings == null) return;
+    _priceAssessmentTimer = Timer(priceAssessmentDelay, () async {
+      final result = await listings.assessPrice(query);
+      if (_disposed || query != _priceQuery) return; // a newer input won
+      priceAssessment = switch (result) {
+        Success(value: final value) => value,
+        Failure() => null,
+      };
+      super.notifyListeners();
+    });
   }
 
   int _modelRequest = 0;
@@ -483,10 +569,7 @@ final class ListingFormController extends ChangeNotifier {
         !policy.isOrderEligible(make?.name) &&
         draft.commercial.availableByOrder) {
       draft = draft.copyWith(
-        commercial: draft.commercial.copyWith(
-          availableByOrder: false,
-          customsIncluded: null,
-        ),
+        commercial: draft.commercial.copyWith(availableByOrder: false),
       );
     }
     await _persistDraft();
@@ -505,16 +588,7 @@ final class ListingFormController extends ChangeNotifier {
   Future<void> setAvailableByOrder(bool value) async {
     if (policy.orderListingRequired) value = true;
     if (value && !canSelectOrderListing && !policy.orderListingRequired) return;
-    await updateCommercial(
-      draft.commercial.copyWith(
-        availableByOrder: value,
-        customsIncluded: value ? draft.commercial.customsIncluded : null,
-      ),
-    );
-  }
-
-  Future<void> setCustomsIncluded(bool value) async {
-    await updateCommercial(draft.commercial.copyWith(customsIncluded: value));
+    await updateCommercial(draft.commercial.copyWith(availableByOrder: value));
   }
 
   Future<void> selectModel(ListingCatalogOption? model) async {
@@ -770,7 +844,7 @@ final class ListingFormController extends ChangeNotifier {
     }
     _scheduleAutoSelect(
       [
-        for (final count in profile.seats)
+        for (final count in seatChoices)
           ListingCatalogOption(id: '$count', name: '$count'),
       ],
       () => draft.vehicle.seats.isEmpty ? null : draft.vehicle.seats,
@@ -778,6 +852,21 @@ final class ListingFormController extends ChangeNotifier {
       requestGuard: () => _profileRequest,
       canSelect: () => _specsCascadeAnswered,
     );
+  }
+
+  /// Seat counts offered right now — web's `seatChoices`: once a
+  /// modification is chosen, exactly the source's counts for it (Palisade
+  /// 3.5: 7 or 8); before that, the step's union [ListingVehicleProfile.seats].
+  List<int> get seatChoices {
+    final modId = draft.vehicle.modificationId;
+    if (modId != null) {
+      for (final mod in profile.modifications) {
+        if (mod.id == modId && mod.seatChoices.isNotEmpty) {
+          return mod.seatChoices;
+        }
+      }
+    }
+    return profile.seats;
   }
 
   /// Every id-cascade field the specs group can show (fuel type, gear,
@@ -952,6 +1041,8 @@ final class ListingFormController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _makeSearchDebounce?.cancel();
+    _priceAssessmentTimer?.cancel();
+    _customsPreviewTimer?.cancel();
     super.dispose();
   }
 }

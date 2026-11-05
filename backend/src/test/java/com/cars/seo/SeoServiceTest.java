@@ -248,4 +248,35 @@ class SeoServiceTest {
         // Known city + make, but that model has no listings there.
         assertEquals(Optional.empty(), service.resolveCityModelHub("baki", "chevrolet", "tahoe"));
     }
+
+    /**
+     * Regression (2026-10-19): native sitemap query returns COALESCE(updated_at, created_at) as
+     * java.sql.Timestamp; a blind cast threw on every request and emptied the listings sitemap.
+     */
+    @Test
+    void getSitemapEntries_acceptsNativeTimestampRows() {
+        CarRepository carRepository = mock(CarRepository.class);
+        SeoService service = new SeoService(carRepository, new SlugService(null, null), vehicleCatalogService);
+        LocalDateTime when = LocalDateTime.of(2026, 9, 26, 12, 15, 36);
+        when(carRepository.findSitemapEntriesExcludingOrder()).thenReturn(List.<Object[]>of(
+                new Object[]{"1-li-auto-l7-2024", java.sql.Timestamp.valueOf(when), "https://cdn/x.jpg"},
+                new Object[]{"5-hyundai-i30-2014", when, null}
+        ));
+
+        var sitemap = service.getSitemapEntries();
+
+        assertEquals(List.of("/elanlar/1-li-auto-l7-2024", "/elanlar/5-hyundai-i30-2014"),
+                sitemap.getCars().stream().map(e -> e.getPath()).toList());
+        assertEquals(when, sitemap.getCars().getFirst().getLastModified());
+    }
+
+    @Test
+    void asLocalDateTime_handlesEveryDriverTimestampShape() {
+        LocalDateTime t = LocalDateTime.of(2026, 10, 19, 15, 0);
+        assertEquals(t, SeoService.asLocalDateTime(t));
+        assertEquals(t, SeoService.asLocalDateTime(java.sql.Timestamp.valueOf(t)));
+        assertEquals(t, SeoService.asLocalDateTime(t.atOffset(java.time.ZoneOffset.UTC)));
+        assertEquals(t, SeoService.asLocalDateTime(t.toInstant(java.time.ZoneOffset.UTC)));
+        assertEquals(null, SeoService.asLocalDateTime(null));
+    }
 }

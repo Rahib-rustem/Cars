@@ -242,7 +242,7 @@
                   "engineCapacityLiters": 2.7,
                   "engineVolumeCc": 2701,
                   "powerHp": 75,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/379ef0c60159973d71fb.jpg",
                   "thumbnailUrl": "catalog/thumbs/ff5dc584af43c97f08ef.jpg"

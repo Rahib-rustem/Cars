@@ -1,12 +1,29 @@
 # Telegram OTP İnteqrasiyası
 
+> **Söndürülüb (2026-10-24).** Webhook (`POST /api/telegram/webhook`) Telegram-ın çağırışını
+> yoxlamır (`X-Telegram-Bot-Api-Secret-Token` yoxdur) — saxta update ilə istənilən nömrəni
+> hücumçunun çatına bağlamaq, sonra onun OTP / şifrə bərpa linklərini almaq mümkün idi.
+> - **Əvvəl:** token təyin olunanda kanal aktiv idi; token boş olsa belə webhook kontaktı emal edib
+>   nömrəni çata bağlayırdı (lazım gəlsə yeni istifadəçi yaradırdı).
+> - **İndi:** `app.telegram.enabled` (`TELEGRAM_ENABLED`, defolt `false`) — söndürülü olanda webhook
+>   heç nə oxumadan 404 qaytarır, heç nə bağlanmır, OTP və şifrə bərpası Telegram-a getmir (WhatsApp/SMS-ə
+>   keçir), web-də "Telegram ilə əldə edin" keçidi (`PUBLIC_TELEGRAM_ENABLED=false`) və profildəki
+>   "Telegram-ı qoş" kartı (`/account/telegram/status` → `enabled:false`) görünmür. Kod saxlanılır.
+> - **Yenidən açmazdan əvvəl:** webhook-a gizli açar yoxlaması (`setWebhook` `secret_token` +
+>   başlığın müqayisəsi) və mövcud `users.telegram_chat_id` bağlantılarının təmizlənməsi
+>   (söndürülməzdən əvvəl saxta bağlanmış ola bilərlər).
+> - **Testlər:** `TelegramWebhookControllerTest` (söndürülü → 404, heç nə bağlanmır),
+>   `TelegramServiceTest` (defolt söndürülü; təkcə token açmır), web `OtpAuthFlow.test.tsx`.
+
 OTP çatdırılması üçün ikinci kanal: Telegram Bot. Məqsəd — SMS-in (AWS SNS) əvəzinə,
 Telegram-ı bağlamış istifadəçilərə OTP-ni pulsuz və sürətli Telegram vasitəsilə göndərmək.
 **Müvəqqəti** həll kimi düşünülüb (istifadəçi request-i: "temporarily we will use Send OTP
 via a Telegram Bot instead SMS OTP").
 
 Hazırkı vəziyyət üçün bax `docs/AUTH.md` bölmə 8 — yeganə real çatdırılma kanalı AWS SNS SMS-dir,
-hazırda lokal mühitdə də deaktivdir (`SMS_ENABLED=false`). Kodda WhatsApp inteqrasiyası
+hazırda lokal mühitdə də deaktivdir (`SMS_ENABLED=false`). *(Köhnəlib, 2026-10-24: artıq
+`WhatsAppService` var və konfiqurasiya olunarsa SMS-dən əvvəl OTP göndərir — bax
+`docs/flows/auth/FLOW.md` §3.11.)* Əvvəlki qeyd: kodda WhatsApp inteqrasiyası
 **yoxdur** — `Dealer`/`SalonProfile` modellərində olan "whatsapp" sahələri sadəcə dilerin əlaqə
 məlumatı kimi WhatsApp nömrəsidir, OTP çatdırılması ilə əlaqəsi yoxdur.
 

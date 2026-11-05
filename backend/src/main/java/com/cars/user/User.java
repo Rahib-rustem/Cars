@@ -75,6 +75,10 @@ public class User {
 
     private LocalDateTime listingTrustUpdatedAt;
 
+    /** Set by "log out of all devices": access tokens issued at or before it are rejected. */
+    @Column(name = "sessions_revoked_at")
+    private LocalDateTime sessionsRevokedAt;
+
     @Column(name = "listing_trust_updated_by")
     private Long listingTrustUpdatedBy;
 

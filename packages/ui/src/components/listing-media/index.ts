@@ -16,4 +16,5 @@ export { VideoUploadSlot, type VideoUploadSlotLabels } from './VideoUploadSlot';
 export {
   MediaPreviewLightbox,
   type MediaPreviewLightboxLabels,
+  type VideoTrimRange,
 } from './MediaPreviewLightbox';

@@ -17,7 +17,7 @@
     "description" : "Native OTP and Bearer-token session lifecycle"
   }, {
     "name" : "Mobile media",
-    "description" : "Authenticated presign, direct PUT, and confirmation contract"
+    "description" : "Presign, direct PUT, and confirmation contract — draftId-scoped before login, userId-scoped after"
   }, {
     "name" : "Mobile dealer",
     "description" : "Business (Avtosalon) application and public profile"
@@ -310,6 +310,56 @@
         } ]
       }
     },
+    "/api/mobile/v1/media/photos" : {
+      "post" : {
+        "tags" : [ "Mobile media" ],
+        "operationId" : "uploadPhoto",
+        "parameters" : [ {
+          "name" : "draftId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PresignResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/media/draft" : {
+      "post" : {
+        "tags" : [ "Mobile media" ],
+        "operationId" : "createDraft",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MediaDraftResponse"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
     "/api/mobile/v1/media/discard" : {
       "post" : {
         "tags" : [ "Mobile media" ],
@@ -476,6 +526,68 @@
         "responses" : {
           "200" : {
             "description" : "OK"
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/listings/price-assessment" : {
+      "post" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "assessPrice",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PriceAssessmentRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PriceOutlierAssessment"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "mobileBearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/mobile/v1/listings/customs-preview" : {
+      "post" : {
+        "tags" : [ "Mobile listings" ],
+        "operationId" : "customsPreview",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CustomsDutyRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CustomsDutyEstimate"
+                }
+              }
+            }
           }
         },
         "security" : [ {
@@ -734,6 +846,26 @@
         "security" : [ {
           "mobileBearerAuth" : [ ]
         } ]
+      }
+    },
+    "/api/mobile/v1/catalog/listings/{id}/view" : {
+      "post" : {
+        "tags" : [ "mobile-catalog-controller" ],
+        "operationId" : "recordView",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK"
+          }
+        }
       }
     },
     "/api/mobile/v1/auth/refresh" : {
@@ -2226,6 +2358,15 @@
           "availableByOrder" : {
             "type" : "boolean"
           },
+          "bakuDeliveryPrice" : {
+            "minimum" : 0.01,
+            "exclusiveMinimum" : false,
+            "type" : "number"
+          },
+          "bakuDeliveryPriceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
           "barterPossible" : {
             "type" : "boolean"
           },
@@ -2276,6 +2417,10 @@
           },
           "customsIncluded" : {
             "type" : "boolean"
+          },
+          "customsOrigin" : {
+            "type" : "string",
+            "enum" : [ "OTHER", "FREE_TRADE" ]
           },
           "description" : {
             "maxLength" : 4000,
@@ -2383,6 +2528,9 @@
             "type" : "string",
             "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
           },
+          "transportIncluded" : {
+            "type" : "boolean"
+          },
           "videoUrl" : {
             "type" : "string"
           },
@@ -2424,6 +2572,13 @@
         "properties" : {
           "availableByOrder" : {
             "type" : "boolean"
+          },
+          "bakuDeliveryPrice" : {
+            "type" : "number"
+          },
+          "bakuDeliveryPriceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
           },
           "barterPossible" : {
             "type" : "boolean"
@@ -2467,8 +2622,25 @@
           "creditRate" : {
             "type" : "number"
           },
+          "customsDutyBreakdown" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DutyLineItem"
+            }
+          },
+          "customsDutyCalculatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customsDutyEstimate" : {
+            "type" : "number"
+          },
           "customsIncluded" : {
             "type" : "boolean"
+          },
+          "customsOrigin" : {
+            "type" : "string",
+            "enum" : [ "OTHER", "FREE_TRADE" ]
           },
           "dealerAddress" : {
             "type" : "string"
@@ -2648,6 +2820,9 @@
             "type" : "string",
             "enum" : [ "MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT" ]
           },
+          "transportIncluded" : {
+            "type" : "boolean"
+          },
           "viewCount" : {
             "type" : "integer",
             "format" : "int32"
@@ -2661,6 +2836,20 @@
           "year" : {
             "type" : "integer",
             "format" : "int32"
+          }
+        }
+      },
+      "DutyLineItem" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "value" : {
+            "type" : "number"
           }
         }
       },
@@ -3028,6 +3217,10 @@
             "minLength" : 1,
             "type" : "string"
           },
+          "draftId" : {
+            "pattern" : "^[0-9a-fA-F-]{36}$",
+            "type" : "string"
+          },
           "fileSize" : {
             "type" : "integer",
             "format" : "int64"
@@ -3068,10 +3261,23 @@
           }
         }
       },
+      "MediaDraftResponse" : {
+        "type" : "object",
+        "properties" : {
+          "draftId" : {
+            "type" : "string"
+          }
+        }
+      },
       "DiscardUploadRequest" : {
         "required" : [ "publicUrl" ],
         "type" : "object",
         "properties" : {
+          "draftId" : {
+            "maxLength" : 64,
+            "minLength" : 0,
+            "type" : "string"
+          },
           "publicUrl" : {
             "maxLength" : 2000,
             "minLength" : 0,
@@ -3083,6 +3289,10 @@
         "required" : [ "mediaType", "publicUrl" ],
         "type" : "object",
         "properties" : {
+          "draftId" : {
+            "pattern" : "^[0-9a-fA-F-]{36}$",
+            "type" : "string"
+          },
           "mediaType" : {
             "minLength" : 1,
             "pattern" : "^(?i)(IMAGE|VIDEO|DOCUMENT|LOGO|COVER)$",
@@ -3092,6 +3302,14 @@
             "maxLength" : 2000,
             "minLength" : 0,
             "type" : "string"
+          },
+          "trimEndSeconds" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "trimStartSeconds" : {
+            "type" : "number",
+            "format" : "double"
           }
         }
       },
@@ -3107,6 +3325,144 @@
           "reason" : {
             "type" : "string",
             "enum" : [ "SPAM", "MISLEADING_PRICE", "ALREADY_SOLD", "FRAUD", "INAPPROPRIATE_CONTENT", "DUPLICATE_LISTING", "WRONG_CATEGORY", "OTHER" ]
+          }
+        }
+      },
+      "PriceAssessmentRequest" : {
+        "required" : [ "condition", "make", "model", "price", "year" ],
+        "type" : "object",
+        "properties" : {
+          "condition" : {
+            "type" : "string",
+            "enum" : [ "NEW", "USED", "CERTIFIED_PRE_OWNED" ]
+          },
+          "forParts" : {
+            "type" : "boolean"
+          },
+          "hasHit" : {
+            "type" : "boolean"
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "make" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "model" : {
+            "minLength" : 1,
+            "type" : "string"
+          },
+          "painted" : {
+            "type" : "boolean"
+          },
+          "price" : {
+            "minimum" : 0.01,
+            "exclusiveMinimum" : false,
+            "type" : "number"
+          },
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "year" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "PriceOutlierAssessment" : {
+        "type" : "object",
+        "properties" : {
+          "available" : {
+            "type" : "boolean"
+          },
+          "comparableCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "currency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "lowerBound" : {
+            "type" : "number"
+          },
+          "median" : {
+            "type" : "number"
+          },
+          "outlier" : {
+            "type" : "boolean"
+          },
+          "relaxedForCondition" : {
+            "type" : "boolean"
+          },
+          "upperBound" : {
+            "type" : "number"
+          }
+        }
+      },
+      "CustomsDutyRequest" : {
+        "required" : [ "fuelType", "price", "year" ],
+        "type" : "object",
+        "properties" : {
+          "engineSize" : {
+            "maximum" : 10000,
+            "minimum" : 0,
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "fuelType" : {
+            "type" : "string",
+            "enum" : [ "GASOLINE", "DIESEL", "ELECTRIC", "HYBRID", "PLUG_IN_HYBRID", "LPG", "CNG" ]
+          },
+          "origin" : {
+            "type" : "string",
+            "enum" : [ "OTHER", "FREE_TRADE" ]
+          },
+          "price" : {
+            "maximum" : 100000000,
+            "exclusiveMaximum" : false,
+            "minimum" : 0,
+            "exclusiveMinimum" : true,
+            "type" : "number"
+          },
+          "priceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
+          "year" : {
+            "maximum" : 2100,
+            "minimum" : 1950,
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CustomsDutyEstimate" : {
+        "type" : "object",
+        "properties" : {
+          "approximateYear" : {
+            "type" : "boolean"
+          },
+          "calculatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "customsValueAzn" : {
+            "type" : "number"
+          },
+          "lineItems" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DutyLineItem"
+            }
+          },
+          "totalAzn" : {
+            "type" : "number"
+          },
+          "usdCourse" : {
+            "type" : "number"
           }
         }
       },
@@ -3879,6 +4235,12 @@
             "format" : "date-time"
           },
           "creditAvailable" : {
+            "type" : "boolean"
+          },
+          "customsDutyEstimate" : {
+            "type" : "number"
+          },
+          "customsIncluded" : {
             "type" : "boolean"
           },
           "dealerName" : {
@@ -4690,6 +5052,13 @@
             "type" : "integer",
             "format" : "int32"
           },
+          "seatsOptions" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int32"
+            }
+          },
           "transmission" : {
             "type" : "string"
           },
@@ -4763,6 +5132,13 @@
           "availableByOrder" : {
             "type" : "boolean"
           },
+          "bakuDeliveryPrice" : {
+            "type" : "number"
+          },
+          "bakuDeliveryPriceCurrency" : {
+            "type" : "string",
+            "enum" : [ "AZN", "USD", "EUR" ]
+          },
           "barterPossible" : {
             "type" : "boolean"
           },
@@ -4784,6 +5160,9 @@
           },
           "creditAvailable" : {
             "type" : "boolean"
+          },
+          "customsDutyEstimate" : {
+            "type" : "number"
           },
           "customsIncluded" : {
             "type" : "boolean"

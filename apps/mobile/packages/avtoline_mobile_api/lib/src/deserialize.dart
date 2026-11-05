@@ -7,16 +7,20 @@ import 'package:avtoline_mobile_api/src/model/car_response.dart';
 import 'package:avtoline_mobile_api/src/model/city_response.dart';
 import 'package:avtoline_mobile_api/src/model/confirm_upload_request.dart';
 import 'package:avtoline_mobile_api/src/model/create_car_request.dart';
+import 'package:avtoline_mobile_api/src/model/customs_duty_estimate.dart';
+import 'package:avtoline_mobile_api/src/model/customs_duty_request.dart';
 import 'package:avtoline_mobile_api/src/model/dashboard_inquiry_response.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_salon_response.dart';
 import 'package:avtoline_mobile_api/src/model/dealer_stats_response.dart';
 import 'package:avtoline_mobile_api/src/model/device_registration_response.dart';
 import 'package:avtoline_mobile_api/src/model/discard_upload_request.dart';
+import 'package:avtoline_mobile_api/src/model/duty_line_item.dart';
 import 'package:avtoline_mobile_api/src/model/favorite_status_response.dart';
 import 'package:avtoline_mobile_api/src/model/has_reported_response.dart';
 import 'package:avtoline_mobile_api/src/model/image_dimension.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_message_response.dart';
 import 'package:avtoline_mobile_api/src/model/inquiry_response.dart';
+import 'package:avtoline_mobile_api/src/model/media_draft_response.dart';
 import 'package:avtoline_mobile_api/src/model/media_item.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_account_delete_request.dart';
 import 'package:avtoline_mobile_api/src/model/mobile_app_config_response.dart';
@@ -48,6 +52,8 @@ import 'package:avtoline_mobile_api/src/model/pageable.dart';
 import 'package:avtoline_mobile_api/src/model/pageable_object.dart';
 import 'package:avtoline_mobile_api/src/model/presign_request.dart';
 import 'package:avtoline_mobile_api/src/model/presign_response.dart';
+import 'package:avtoline_mobile_api/src/model/price_assessment_request.dart';
+import 'package:avtoline_mobile_api/src/model/price_outlier_assessment.dart';
 import 'package:avtoline_mobile_api/src/model/register_device_request.dart';
 import 'package:avtoline_mobile_api/src/model/report_listing_request.dart';
 import 'package:avtoline_mobile_api/src/model/salon_profile_data.dart';
@@ -114,6 +120,12 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'CreateCarRequest':
       return CreateCarRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'CustomsDutyEstimate':
+      return CustomsDutyEstimate.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CustomsDutyRequest':
+      return CustomsDutyRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'DashboardInquiryResponse':
       return DashboardInquiryResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -129,6 +141,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'DiscardUploadRequest':
       return DiscardUploadRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'DutyLineItem':
+      return DutyLineItem.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'FavoriteStatusResponse':
       return FavoriteStatusResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -143,6 +157,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'InquiryResponse':
       return InquiryResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'MediaDraftResponse':
+      return MediaDraftResponse.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MediaItem':
       return MediaItem.fromJson(value as Map<String, dynamic>) as ReturnType;
@@ -247,6 +264,12 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'PresignResponse':
       return PresignResponse.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PriceAssessmentRequest':
+      return PriceAssessmentRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'PriceOutlierAssessment':
+      return PriceOutlierAssessment.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'RegisterDeviceRequest':
       return RegisterDeviceRequest.fromJson(value as Map<String, dynamic>)

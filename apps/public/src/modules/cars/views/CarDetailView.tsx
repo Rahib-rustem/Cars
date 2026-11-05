@@ -47,6 +47,8 @@ import { VinLookupRow } from '../components/VinLookupRow';
 import { SalonInfoCard } from '../components/SalonInfoCard';
 import { carsApi } from '../services/carsApi';
 import { getDealer } from '@/modules/dealers/views/DealerDetailView';
+import { OrderPriceBreakdownBlock } from '@/modules/customs/components/OrderPriceInfo';
+import { orderTotalAzn } from '@/modules/customs/lib/orderExtraCosts';
 
 
 export async function getCar(slug: string): Promise<Car | null> {
@@ -118,6 +120,7 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     orderListingsEnabled: PUBLIC_ORDER_LISTINGS_ENABLED,
     approxAzn: (formatted) => t('car.price.approxAzn', { price: formatted }),
     onRequestLabel: t('car.price.onRequest'),
+    orderTotalAzn: orderTotalAzn(car),
   });
   const isApprox = priceRow?.isApprox ?? false;
   const listingTitle = formatListingTitle(car, {
@@ -185,6 +188,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   // nothing on the detail page except a VIN-verified badge (every other
   // flag it's given is forced off — see that component) — vinVerified is
   // the one real signal from it worth checking here.
+  // By-order listings: what the price includes (customs / shipping) — one line under the price,
+  // figures behind the info icon next to it. A sold car no longer needs it.
+  const showOrderPriceInfo = car.availableByOrder && !isSold;
   const hasMobileCardContent =
     isSold || Boolean(car.vinVerified) || car.forParts || sideHighlights.length > 0;
 
@@ -197,7 +203,9 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
     .join(' / ');
 
   const specs = [
-    car.location    ? { label: t('car.location'), value: car.location } : null,
+    // By-order cars are not in a city yet — the source writes "Xaricdən gətirilir" here.
+    car.availableByOrder ? { label: t('car.location'), value: t('order.price.cityAbroad') }
+      : car.location ? { label: t('car.location'), value: car.location } : null,
     { label: t('car.year'),         value: car.year },
     car.bodyType    ? { label: t('car.body'), value: car.bodyType } : null,
     car.color       ? { label: t('car.color'),  value: car.color } : null,
@@ -402,6 +410,8 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
                   className="shrink-0"
                 />
               </div>
+              {/* Mobile: "Qiymət nədən ibarətdir" right under the price tag (desktop: in the card). */}
+              {showOrderPriceInfo ? <OrderPriceBreakdownBlock car={car} className="mt-1 lg:hidden" /> : null}
               {/* View count + posted date + report, all on one line, right under
                   the title — as high on the page as it can go, not buried in the
                   price card below (which pushed it down under badges/highlights
@@ -445,15 +455,17 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
               {/* Desktop: price + secondary actions ride the top of the card. On mobile the
                   price is on the title row above and "report" drops to the card footer. */}
               <div className="hidden items-center justify-between gap-3 lg:flex">
-                <ListingPriceDisplay
-                  priceRow={priceRow}
-                  isApprox={isApprox}
-                  isSold={isSold}
-                  t={t}
-                  className="self-start"
-                />
+                <div className="flex min-w-0 items-center gap-1.5 self-start">
+                  <ListingPriceDisplay
+                    priceRow={priceRow}
+                    isApprox={isApprox}
+                    isSold={isSold}
+                    t={t}
+                  />
+                </div>
                 <ListingDetailActions carId={car.id} />
               </div>
+              {showOrderPriceInfo ? <OrderPriceBreakdownBlock car={car} className="mt-3 hidden lg:block" /> : null}
               {isSold ? (
                 <p className="mt-1 text-sm font-semibold text-slate-700 lg:mt-1">{t('car.sold.banner')}</p>
               ) : null}

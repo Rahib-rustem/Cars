@@ -9,26 +9,32 @@ import {
   LISTING_MEDIA,
   listingImageErrorKey,
   listingVideoErrorKey,
-  resizeImageIfNeeded,
   validateListingImageFile,
   validateListingVideoFile,
   type ListingImageErrorKey,
   type ListingVideoErrorKey,
 } from '@cars/shared/media';
 import { useI18n } from '@/shared/contexts/I18nContext';
-import { useAuth } from '@/shared/contexts/AuthContext';
-import { resolveMediaUploadErrorMessage, uploadFileViaPresign, useMediaUpload } from '@/shared/hooks/useMediaUpload';
+import {
+  discardUpload,
+  resolveMediaUploadErrorMessage,
+  uploadListingPhoto,
+  useMediaUpload,
+} from '@/shared/hooks/useMediaUpload';
 import { fileContentHash, hasHashCollision } from '@/shared/utils/fileHash';
+import { VideoTrimModal } from './VideoTrimModal';
 import type { ListingFormState } from './listingFormSchema';
 
 interface Props {
   form: ListingFormState;
   errors: string[];
   onChange: (patch: Partial<ListingFormState>) => void;
-  pendingImages: File[];
-  pendingVideo: File | null;
-  onPendingImagesChange: (files: File[]) => void;
-  onPendingVideoChange: (file: File | null) => void;
+  /** Lazily mints (once, cached by the caller) the draftId that scopes a not-yet-signed-in
+   * guest's uploads before the publish-time OTP step — resolves to undefined once signed in
+   * (uploads are userId-scoped then, no draft needed). Every upload in this component goes
+   * through the exact same presign/confirm call either way; this is the only thing that
+   * differs by auth state. */
+  ensureDraftId: () => Promise<string | undefined>;
 }
 
 function isBlobUrl(url: string) {
@@ -50,14 +56,12 @@ export function Step3Media({
   form,
   errors,
   onChange,
-  pendingImages,
-  pendingVideo: _pendingVideo,
-  onPendingImagesChange,
-  onPendingVideoChange,
+  ensureDraftId,
 }: Props) {
   const { t } = useI18n();
-  const { isAuthenticated } = useAuth();
   const [uploadingUrls, setUploadingUrls] = useState<string[]>([]);
+  // Set when a picked video is over 90s and needs the user to choose a window before upload.
+  const [trimCandidate, setTrimCandidate] = useState<{ file: File; durationSeconds: number } | null>(null);
   const imageUrlsRef = useRef(form.imageUrls);
   imageUrlsRef.current = form.imageUrls;
   // Content hashes of whatever's currently in imageUrlsRef, keyed by that
@@ -69,6 +73,10 @@ export function Step3Media({
   // after being removed and re-added under a new blob) has to be caught by
   // hashing the file itself, before it ever uploads.
   const imageHashesRef = useRef<Map<string, string>>(new Map());
+  // Uploads made on this visit of the form (never a listing's existing media) — removing one deletes
+  // it on the server at once instead of leaving it for the nightly orphan sweep.
+  const sessionUploadsRef = useRef<Set<string>>(new Set());
+  const draftIdRef = useRef<string | undefined>(undefined);
 
   const { uploading, progress, error, uploadVideo, clearError, setError } = useMediaUpload(
     (err) => resolveMediaUploadErrorMessage(err, t('listing.media.uploadFailed'), t),
@@ -137,6 +145,8 @@ export function Step3Media({
             current: String(current),
             total: String(total),
           }),
+        play: t('listing.media.trim.play'),
+        pause: t('listing.media.trim.pause'),
       },
     }),
     [t],
@@ -173,14 +183,21 @@ export function Step3Media({
       setUploadingUrls((prev) => [...prev, ...blobs]);
     });
 
-    const acceptedGuestFiles: File[] = [];
+    let draftId: string | undefined;
+    try {
+      draftId = await ensureDraftId();
+      draftIdRef.current = draftId;
+    } catch (err: unknown) {
+      blobs.forEach((blob) => removeBlobFromForm(blob));
+      setError(resolveMediaUploadErrorMessage(err, t('listing.media.uploadFailed'), t));
+      return;
+    }
 
-    for (const { file: rawFile, blob } of prepared) {
+    for (const { file, blob } of prepared) {
       const startedAt = Date.now();
-      // A source photo (e.g. saved off an external site, or a modern phone's full-res JPEG)
-      // landing above the size limit is common and otherwise perfectly fine — shrink it to fit instead
-      // of rejecting a normal, in-focus photo outright.
-      const file = await resizeImageIfNeeded(rawFile, { maxBytes: LISTING_MEDIA.maxImageBytes });
+      // The photo goes to the server as it is — nothing is resized here; the server normalises it.
+      // This only answers at once, before a byte is sent (the server checks the same): size and type
+      // first without decoding (a huge pick never freezes the page), then one decode for pixels.
       const check = await validateListingImageFile(file);
       if (!check.ok) {
         removeBlobFromForm(blob);
@@ -202,15 +219,9 @@ export function Step3Media({
       }
       imageHashesRef.current.set(blob, hash);
 
-      if (!isAuthenticated) {
-        acceptedGuestFiles.push(file);
-        await waitAtLeast(startedAt, MIN_TILE_LOADER_MS);
-        clearTileLoader(blob);
-        continue;
-      }
-
       try {
-        const remote = await uploadFileViaPresign(file, 'IMAGE');
+        const remote = await uploadListingPhoto(file, draftId);
+        sessionUploadsRef.current.add(remote);
         const replaced = imageUrlsRef.current.map((u) => (u === blob ? remote : u));
         imageUrlsRef.current = replaced;
         imageHashesRef.current.delete(blob);
@@ -228,32 +239,50 @@ export function Step3Media({
         setError(resolveMediaUploadErrorMessage(err, t('listing.media.uploadFailed'), t));
       }
     }
-
-    if (!isAuthenticated && acceptedGuestFiles.length > 0) {
-      onPendingImagesChange([...pendingImages, ...acceptedGuestFiles]);
-    }
   }
 
+  // Always offers the trim UI on a valid pick, not only when the source is over the limit —
+  // the user may want to cut the start/end of a perfectly in-range video too, same as any real
+  // video editor lets you trim a clip that already fits. Only a hard rejection (wrong type,
+  // empty, or outside the absolute [min, maxRawVideoSecondsBeforeTrim] window — not just
+  // "needsTrim") skips the modal and surfaces an error directly.
   async function handleUploadVideo(file: File) {
     clearError();
-
-    if (isAuthenticated) {
-      const url = await uploadVideo(file);
-      if (url) onChange({ videoUrl: url });
-      return;
-    }
-
     const check = await validateListingVideoFile(file);
-    if (!check.ok) {
+    if (!check.ok && check.error !== 'needsTrim') {
       setError(listingVideoErrorKey(check.error ?? 'type'));
       return;
     }
+    setTrimCandidate({ file, durationSeconds: check.durationSeconds ?? LISTING_MEDIA.maxVideoSeconds });
+  }
 
-    if (form.videoUrl && isBlobUrl(form.videoUrl)) {
-      URL.revokeObjectURL(form.videoUrl);
+  // Stays async and THROWS on failure (rather than swallowing it) on purpose — VideoTrimModal
+  // awaits this, keeping itself open with a processing/retry state for exactly as long as the
+  // real upload+trim takes, instead of closing immediately and leaving the gallery showing the
+  // untrimmed original for however long that takes (the bug a real user hit and reported).
+  async function handleTrimConfirm(trimStartSeconds: number, trimEndSeconds: number) {
+    if (!trimCandidate) return;
+    const { file, durationSeconds } = trimCandidate;
+    const draftId = await ensureDraftId();
+    draftIdRef.current = draftId;
+    // The modal now always opens, even for a video that already fits — most pickers confirm
+    // without touching the handles. Only send trim params (and make the server actually cut +
+    // re-encode) when the user picked a real sub-range; a confirmed full range uploads the
+    // source as-is, same as before this modal opened unconditionally. The modal's own handle
+    // clamping never allows a selection longer than maxVideoSeconds, so a "full range" selection
+    // can only happen when durationSeconds was already within the limit — this can never come
+    // back as needsTrim from uploadVideo's own re-validation below.
+    const isFullRange = trimStartSeconds <= 0.05 && trimEndSeconds >= durationSeconds - 0.05;
+    const trim = isFullRange ? undefined : { trimStartSeconds, trimEndSeconds };
+    const result = await uploadVideo(file, trim, draftId);
+    if (!result || !('url' in result)) {
+      throw new Error('video trim/upload failed');
     }
-    onPendingVideoChange(file);
-    onChange({ videoUrl: URL.createObjectURL(file) });
+    sessionUploadsRef.current.add(result.url);
+    // a video picked over this visit's earlier one replaces it — the earlier file is no longer used
+    if (form.videoUrl && form.videoUrl !== result.url) discardIfThisVisit(form.videoUrl);
+    onChange({ videoUrl: result.url });
+    setTrimCandidate(null);
   }
 
   function handleGalleryChange(patch: { imageUrls?: string[]; videoUrl?: string }) {
@@ -265,29 +294,22 @@ export function Step3Media({
         // delete action, not an upload failure) must let the same photo be
         // re-added afterward instead of permanently reading as a duplicate.
         imageHashesRef.current.delete(url);
+        discardIfThisVisit(url);
       });
-
-      if (!isAuthenticated && pendingImages.length > 0) {
-        const reordered = patch.imageUrls
-          .map((url) => {
-            const idx = form.imageUrls.indexOf(url);
-            return idx >= 0 ? pendingImages[idx] : undefined;
-          })
-          .filter((f): f is File => !!f);
-        onPendingImagesChange(reordered);
-      }
 
       imageUrlsRef.current = patch.imageUrls;
       onChange({ imageUrls: patch.imageUrls });
     }
 
     if (patch.videoUrl === '') {
-      if (form.videoUrl && isBlobUrl(form.videoUrl)) {
-        URL.revokeObjectURL(form.videoUrl);
-      }
-      onPendingVideoChange(null);
+      if (form.videoUrl) discardIfThisVisit(form.videoUrl);
       onChange({ videoUrl: '' });
     }
+  }
+
+  function discardIfThisVisit(url: string) {
+    if (!sessionUploadsRef.current.delete(url)) return;
+    void discardUpload(url, draftIdRef.current);
   }
 
   const uploadError = error
@@ -368,6 +390,15 @@ export function Step3Media({
 
       {errors.includes('photos') && (
         <Alert variant="error">{t('listing.validation.photos')}</Alert>
+      )}
+
+      {trimCandidate && (
+        <VideoTrimModal
+          file={trimCandidate.file}
+          durationSeconds={trimCandidate.durationSeconds}
+          onConfirm={handleTrimConfirm}
+          onCancel={() => setTrimCandidate(null)}
+        />
       )}
     </div>
   );

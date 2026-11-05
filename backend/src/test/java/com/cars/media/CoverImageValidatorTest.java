@@ -25,10 +25,16 @@ class CoverImageValidatorTest {
         image.flush();
         return out.toByteArray();
     }
-    @ParameterizedTest @CsvSource({"1010,323,png", "2020,646,jpeg", "4040,1292,png", "1508,401,jpeg"})
-    void acceptsValidImagesAndFlexibleRatios(int w, int h, String format) throws Exception {
+    @ParameterizedTest @CsvSource({"1010,323,png", "2020,646,jpeg", "4040,1292,png", "2216,709,jpeg"})
+    void acceptsValidImagesInTheBannerRatio(int w, int h, String format) throws Exception {
         var result = CoverImageValidator.validate(image(w,h,format));
         assertEquals(w,result.width()); assertEquals(h,result.height());
+    }
+    /** Since 2026-10-31 the cover has the source's 2020:646 ratio ± 5 % (before: any ratio, e.g. 1508×401). */
+    @ParameterizedTest @CsvSource({"1508,401,jpeg", "2020,1000,png", "1010,1010,png", "3000,646,jpeg"})
+    void rejectsAnotherRatio(int w, int h, String format) throws Exception {
+        byte[] bytes = image(w,h,format);
+        assertEquals(ErrorCode.MEDIA_COVER_RATIO, assertThrows(ApiException.class, () -> CoverImageValidator.validate(bytes)).getErrorCode());
     }
     @ParameterizedTest @CsvSource({"1009,323", "1010,322", "1000,266", "10001,323", "1010,10001", "8000,5001"})
     void rejectsDimensionsBeforeDecode(int w,int h) throws Exception {
@@ -50,7 +56,10 @@ class CoverImageValidatorTest {
         assertEquals(ErrorCode.MEDIA_IMAGE_TOO_LARGE, assertThrows(ApiException.class, () -> CoverImageValidator.validate(new byte[(int)ListingMediaLimits.MAX_IMAGE_BYTES+1])).getErrorCode());
     }
     MediaService service() {
-        var service = new MediaService(null,null,null,null);
+        var rateLimiter = new MediaPresignRateLimiter(new com.cars.common.ratelimit.InMemoryRateLimitStore());
+        ReflectionTestUtils.setField(rateLimiter,"max",1000);
+        ReflectionTestUtils.setField(rateLimiter,"windowMinutes",60);
+        var service = new MediaService(null,null,null,null,rateLimiter,null,null, org.mockito.Mockito.mock(MediaUploadRegistry.class), null);
         ReflectionTestUtils.setField(service,"localStoragePath",storage.toString());
         ReflectionTestUtils.setField(service,"localPublicUrl","http://localhost:8080/media/files");
         ReflectionTestUtils.setField(service,"backendPublicUrl","http://localhost:8080");
@@ -77,7 +86,7 @@ class CoverImageValidatorTest {
     }
     @Test void s3DownloadIsBoundedEvenIfHeadSizeIsWrong() {
         var s3 = org.mockito.Mockito.mock(software.amazon.awssdk.services.s3.S3Client.class);
-        var service = new MediaService(null,null,s3,null);
+        var service = new MediaService(null,s3,null,null,null,null,null, org.mockito.Mockito.mock(MediaUploadRegistry.class), null);
         ReflectionTestUtils.setField(service,"awsEnabled",true);
         ReflectionTestUtils.setField(service,"cdnBaseUrl","https://media.example");
         ReflectionTestUtils.setField(service,"bucketName","test");
