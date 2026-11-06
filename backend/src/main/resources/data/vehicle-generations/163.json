@@ -51,17 +51,6 @@
                   "thumbnailUrl": "catalog/thumbs/b7db4f910800c1fb080d.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -83,17 +72,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F25%2F15%2F33%2F18%2F4d52fe5c-79f1-46b1-8823-6dbe08848928%2F68036_tuL4Tp4_hjy56UbPq-oF4w.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F25%2F15%2F33%2F18%2F4d52fe5c-79f1-46b1-8823-6dbe08848928%2F68036_tuL4Tp4_hjy56UbPq-oF4w.jpg",
@@ -103,17 +81,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -161,20 +128,10 @@
                   "thumbnailUrl": "catalog/thumbs/0c8480621c0c1a496d47.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2012,
-            2013,
-            2014
           ]
         },
         {
@@ -216,15 +173,6 @@
                   "thumbnailUrl": "catalog/thumbs/e76182263a355fa8f2dd.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
                   ]
                 },
                 {
@@ -246,15 +194,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F34%2F3b200e6a-1660-4273-9766-8be765e044ba%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F34%2F3b200e6a-1660-4273-9766-8be765e044ba%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -264,15 +203,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018
           ]
         }
       ]
@@ -320,12 +250,6 @@
                   "thumbnailUrl": "catalog/thumbs/9fd7f63c734ea25537f6.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2010,
-                    2011,
-                    2012,
-                    2013
                   ]
                 },
                 {
@@ -347,12 +271,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2010,
-                    2011,
-                    2012,
-                    2013
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F37%2Fb0a67345-0dda-4542-8949-9511362d8a99%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F37%2Fb0a67345-0dda-4542-8949-9511362d8a99%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -362,12 +280,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2010,
-            2011,
-            2012,
-            2013
           ]
         }
       ]
@@ -415,13 +327,6 @@
                   "thumbnailUrl": "catalog/thumbs/0cc55b96464e96f25fd1.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
                   ]
                 },
                 {
@@ -442,13 +347,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F56%2F55%2Fc55e6760-eab2-4f31-89c6-5f581c903a13%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -476,13 +374,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F56%2F55%2Fc55e6760-eab2-4f31-89c6-5f581c903a13%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F56%2F55%2Fc55e6760-eab2-4f31-89c6-5f581c903a13%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -492,13 +383,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2014,
-            2015,
-            2016,
-            2017,
-            2018
           ]
         }
       ]
@@ -546,26 +430,10 @@
                   "thumbnailUrl": "catalog/thumbs/87850a85ef3081df5871.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2006,
-                    2007,
-                    2008,
-                    2009,
-                    2010,
-                    2011
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2006,
-            2007,
-            2008,
-            2009,
-            2010,
-            2011
           ]
         },
         {
@@ -607,17 +475,6 @@
                   "thumbnailUrl": "catalog/thumbs/341712935492ea14c30d.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2006,
-                    2007,
-                    2008,
-                    2009,
-                    2010,
-                    2011,
-                    2012,
-                    2013,
-                    2014
                   ]
                 },
                 {
@@ -638,17 +495,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2006,
-                    2007,
-                    2008,
-                    2009,
-                    2010,
-                    2011,
-                    2012,
-                    2013,
-                    2014
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F01%2F12bac97d-0c1d-4462-94b3-c1cfab4975fa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -676,17 +522,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2006,
-                    2007,
-                    2008,
-                    2009,
-                    2010,
-                    2011,
-                    2012,
-                    2013,
-                    2014
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F01%2F12bac97d-0c1d-4462-94b3-c1cfab4975fa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F01%2F12bac97d-0c1d-4462-94b3-c1cfab4975fa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -712,17 +547,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2006,
-                    2007,
-                    2008,
-                    2009,
-                    2010,
-                    2011,
-                    2012,
-                    2013,
-                    2014
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F01%2F12bac97d-0c1d-4462-94b3-c1cfab4975fa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -750,17 +574,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2006,
-                    2007,
-                    2008,
-                    2009,
-                    2010,
-                    2011,
-                    2012,
-                    2013,
-                    2014
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F01%2F12bac97d-0c1d-4462-94b3-c1cfab4975fa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F01%2F12bac97d-0c1d-4462-94b3-c1cfab4975fa%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -770,17 +583,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2006,
-            2007,
-            2008,
-            2009,
-            2010,
-            2011,
-            2012,
-            2013,
-            2014
           ]
         }
       ]
@@ -829,30 +631,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 32.2,
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 32.2
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -948,11 +730,6 @@
                   "thumbnailUrl": "catalog/thumbs/5e5db8b4151ebb52ca11.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2016,
-                    2017,
-                    2018
                   ]
                 },
                 {
@@ -974,11 +751,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2016,
-                    2017,
-                    2018
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F56%2F57%2F94ddec57-58fa-4e8f-a417-7355c08aa1f4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F56%2F57%2F94ddec57-58fa-4e8f-a417-7355c08aa1f4%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -988,11 +760,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2016,
-            2017,
-            2018
           ]
         },
         {
@@ -1034,19 +801,6 @@
                   "thumbnailUrl": "catalog/thumbs/324ffeb7716cf3b9d84d.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -1068,19 +822,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F56%2F56%2F7447defd-1451-4e57-b8f8-af28d9739804%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F56%2F56%2F7447defd-1451-4e57-b8f8-af28d9739804%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -1090,19 +831,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2016,
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -1151,22 +879,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 48.3,
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022
-                  ]
+                  "batteryCapacity": 48.3
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2019,
-            2020,
-            2021,
-            2022
           ]
         }
       ]
@@ -1214,14 +930,6 @@
                   "thumbnailUrl": "catalog/thumbs/e6ade6a49643a66a08bf.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017
                   ]
                 },
                 {
@@ -1243,14 +951,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F01%2Fc787e183-9060-4fb3-9f6c-db48362fcf54%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F01%2Fc787e183-9060-4fb3-9f6c-db48362fcf54%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -1260,14 +960,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017
           ]
         }
       ]
@@ -1315,12 +1007,6 @@
                   "thumbnailUrl": "catalog/thumbs/f2978103155dc0b71fe8.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021
                   ]
                 },
                 {
@@ -1341,12 +1027,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F04%2F238e455c-fe8f-4204-bdf4-edd2c50e6991%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -1374,12 +1054,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F04%2F238e455c-fe8f-4204-bdf4-edd2c50e6991%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F04%2F238e455c-fe8f-4204-bdf4-edd2c50e6991%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -1389,12 +1063,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2018,
-            2019,
-            2020,
-            2021
           ]
         },
         {
@@ -1436,17 +1104,6 @@
                   "thumbnailUrl": "catalog/thumbs/45d9fe78165b6ed095f0.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -1467,17 +1124,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F02%2F03455c4e-9bf5-400f-971a-87687d3a6ec7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -1505,17 +1151,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F02%2F03455c4e-9bf5-400f-971a-87687d3a6ec7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F02%2F03455c4e-9bf5-400f-971a-87687d3a6ec7%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -1525,17 +1160,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -1583,10 +1207,6 @@
                   "thumbnailUrl": "catalog/thumbs/bea033dfbdce752372d6.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018
                   ]
                 },
                 {
@@ -1608,10 +1228,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2017,
-                    2018
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F06%2F3231a5bb-12ab-45b1-b22e-0ec4ee8da392%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F06%2F3231a5bb-12ab-45b1-b22e-0ec4ee8da392%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -1621,10 +1237,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2017,
-            2018
           ]
         },
         {
@@ -1666,15 +1278,6 @@
                   "thumbnailUrl": "catalog/thumbs/7a4cf4ad0ca4be114e62.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023
                   ]
                 },
                 {
@@ -1696,15 +1299,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F07%2F84ff6cbf-98a6-40ad-8967-34ce1badc49c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F07%2F84ff6cbf-98a6-40ad-8967-34ce1badc49c%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -1714,15 +1308,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023
           ]
         }
       ]
@@ -1771,18 +1356,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 84.2,
-                  "offeredYears": [
-                    2019,
-                    2020
-                  ]
+                  "batteryCapacity": 84.2
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2019,
-            2020
           ]
         }
       ]
@@ -1830,11 +1407,6 @@
                   "thumbnailUrl": "catalog/thumbs/b66e5442b7e985d02ead.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021
                   ]
                 },
                 {
@@ -1855,11 +1427,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F41%2F0f794d10-ef47-47c5-a099-7599c3c577cc%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -1887,11 +1454,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F41%2F0f794d10-ef47-47c5-a099-7599c3c577cc%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F41%2F0f794d10-ef47-47c5-a099-7599c3c577cc%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -1918,11 +1480,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F41%2F0f794d10-ef47-47c5-a099-7599c3c577cc%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F41%2F0f794d10-ef47-47c5-a099-7599c3c577cc%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -1932,11 +1489,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2019,
-            2020,
-            2021
           ]
         },
         {
@@ -1969,14 +1521,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F41%2F2093d2fd-4d59-472d-aab8-e7fb6a48f133%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F41%2F2093d2fd-4d59-472d-aab8-e7fb6a48f133%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -1988,15 +1532,7 @@
             }
           ],
           "yearFrom": 2021,
-          "yearTo": 2024,
-          "offeredYears": [
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024
-          ]
+          "yearTo": 2024
         },
         {
           "id": "45",
@@ -2037,16 +1573,6 @@
                   "thumbnailUrl": "catalog/thumbs/a44f95693e19e0f8a646.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -2075,17 +1601,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 18.4,
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 18.4
                 },
                 {
                   "id": "81017",
@@ -2106,16 +1622,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F05%2F26%2F09%2F54%2F41%2Fcde8e108-3b39-4d93-b6c7-60b397d8907a%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F05%2F26%2F09%2F54%2F41%2Fcde8e108-3b39-4d93-b6c7-60b397d8907a%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
@@ -2125,16 +1631,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -2176,16 +1672,6 @@
                   "thumbnailUrl": "catalog/thumbs/7e4c7c49103e0cad959e.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -2214,30 +1700,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 18.4,
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 18.4
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -2285,13 +1751,6 @@
                   "thumbnailUrl": "catalog/thumbs/43666087ee9e71dba461.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
                   ]
                 },
                 {
@@ -2312,13 +1771,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F09%2F635a6f1b-d9ce-408f-aa86-af9d736ec8c0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -2346,13 +1798,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F09%2F635a6f1b-d9ce-408f-aa86-af9d736ec8c0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F09%2F635a6f1b-d9ce-408f-aa86-af9d736ec8c0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -2378,13 +1823,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F09%2F635a6f1b-d9ce-408f-aa86-af9d736ec8c0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -2412,13 +1850,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F09%2F635a6f1b-d9ce-408f-aa86-af9d736ec8c0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F09%2F635a6f1b-d9ce-408f-aa86-af9d736ec8c0%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -2428,13 +1859,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2014,
-            2015,
-            2016,
-            2017,
-            2018
           ]
         },
         {
@@ -2476,19 +1900,6 @@
                   "thumbnailUrl": "catalog/thumbs/8318d7847de8794fac5d.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
                   ]
                 },
                 {
@@ -2509,19 +1920,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F08%2F6b98c77b-a9a6-448e-b5d3-057e8c193ff7%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -2549,19 +1947,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F08%2F6b98c77b-a9a6-448e-b5d3-057e8c193ff7%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F08%2F6b98c77b-a9a6-448e-b5d3-057e8c193ff7%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -2587,19 +1972,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F08%2F6b98c77b-a9a6-448e-b5d3-057e8c193ff7%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -2627,19 +1999,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F08%2F6b98c77b-a9a6-448e-b5d3-057e8c193ff7%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F08%2F6b98c77b-a9a6-448e-b5d3-057e8c193ff7%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -2665,19 +2024,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F08%2F6b98c77b-a9a6-448e-b5d3-057e8c193ff7%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -2705,19 +2051,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F08%2F6b98c77b-a9a6-448e-b5d3-057e8c193ff7%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F08%2F6b98c77b-a9a6-448e-b5d3-057e8c193ff7%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -2727,19 +2060,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024
           ]
         },
         {
@@ -2781,21 +2101,6 @@
                   "thumbnailUrl": "catalog/thumbs/8572e6ced02fe97d1422.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -2816,21 +2121,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F35%2F4c5098fb-3913-4636-987a-6ccd849023c7%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
@@ -2858,21 +2148,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F35%2F4c5098fb-3913-4636-987a-6ccd849023c7%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F35%2F4c5098fb-3913-4636-987a-6ccd849023c7%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
@@ -2899,21 +2174,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F35%2F4c5098fb-3913-4636-987a-6ccd849023c7%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F35%2F4c5098fb-3913-4636-987a-6ccd849023c7%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
@@ -2923,21 +2183,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -2985,10 +2230,6 @@
                   "thumbnailUrl": "catalog/thumbs/520254723dcfb85b0de7.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021
                   ]
                 },
                 {
@@ -3009,10 +2250,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F12%2Ff74f65f8-5009-432a-8c7b-79acd71b7f66%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -3040,10 +2277,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F12%2Ff74f65f8-5009-432a-8c7b-79acd71b7f66%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F12%2Ff74f65f8-5009-432a-8c7b-79acd71b7f66%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -3053,10 +2286,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021
           ]
         },
         {
@@ -3098,13 +2327,6 @@
                   "thumbnailUrl": "catalog/thumbs/e1252fdffe450cb89753.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
                   ]
                 },
                 {
@@ -3125,13 +2347,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F17%2F17%2F12%2F35%2F0e364ee1-0923-4d80-b648-ebc9449084ae%2F83985_XBRw7Rr5YscFJy0XvUy0gg.jpg",
@@ -3159,13 +2374,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F17%2F17%2F12%2F35%2F0e364ee1-0923-4d80-b648-ebc9449084ae%2F83985_XBRw7Rr5YscFJy0XvUy0gg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F17%2F17%2F12%2F35%2F0e364ee1-0923-4d80-b648-ebc9449084ae%2F83985_XBRw7Rr5YscFJy0XvUy0gg.jpg",
@@ -3175,13 +2383,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023,
-            2024
           ]
         },
         {
@@ -3223,15 +2424,6 @@
                   "thumbnailUrl": "catalog/thumbs/6b160795896f2422328a.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -3260,16 +2452,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 28.0,
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 28.0
                 },
                 {
                   "id": "76264",
@@ -3290,15 +2473,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F40%2F52f35d31-ad93-453f-9d3c-f6e17038f752%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F40%2F52f35d31-ad93-453f-9d3c-f6e17038f752%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
@@ -3308,15 +2482,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -3358,15 +2523,6 @@
                   "thumbnailUrl": "catalog/thumbs/5cdd8bc3f2167a52d5a4.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -3395,16 +2551,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 28.39,
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 28.39
                 },
                 {
                   "id": "81268",
@@ -3424,15 +2571,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F13%2F17%2F51%2F15%2F24fedf3c-8ad4-42fd-8f5e-98ca1143eb77%2F92313_wLbwyJGJi75X1LikQGRJwg.jpg",
@@ -3460,15 +2598,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F13%2F17%2F51%2F15%2F24fedf3c-8ad4-42fd-8f5e-98ca1143eb77%2F92313_wLbwyJGJi75X1LikQGRJwg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F13%2F17%2F51%2F15%2F24fedf3c-8ad4-42fd-8f5e-98ca1143eb77%2F92313_wLbwyJGJi75X1LikQGRJwg.jpg",
@@ -3478,15 +2607,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -3528,15 +2648,6 @@
                   "thumbnailUrl": "catalog/thumbs/8dc458e8dc7244b9ee49.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -3557,15 +2668,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F17%2F13%2F31%2F22%2F9c66c47e-6ca6-4ff2-9785-da2d31406bb0%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
@@ -3593,15 +2695,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F17%2F13%2F31%2F22%2F9c66c47e-6ca6-4ff2-9785-da2d31406bb0%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F17%2F13%2F31%2F22%2F9c66c47e-6ca6-4ff2-9785-da2d31406bb0%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
@@ -3611,15 +2704,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -3662,28 +2746,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 1.7,
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 1.7
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -3732,10 +2798,6 @@
                   "seatsOptions": [
                     5,
                     7
-                  ],
-                  "offeredYears": [
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -3757,10 +2819,6 @@
                   "seatsOptions": [
                     5,
                     7
-                  ],
-                  "offeredYears": [
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F09%2F11%2F17%2F25%2F7ed8cd2e-0198-469c-ba6c-91ffe2deee3a%2F58853_-vIVejdLNlDndUxDjUzYvw.jpg",
@@ -3789,10 +2847,6 @@
                     5,
                     7
                   ],
-                  "offeredYears": [
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F09%2F11%2F17%2F25%2F7ed8cd2e-0198-469c-ba6c-91ffe2deee3a%2F58853_-vIVejdLNlDndUxDjUzYvw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F09%2F11%2F17%2F25%2F7ed8cd2e-0198-469c-ba6c-91ffe2deee3a%2F58853_-vIVejdLNlDndUxDjUzYvw.jpg",
@@ -3802,10 +2856,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2025,
-            2026
           ]
         }
       ]
@@ -3853,16 +2903,6 @@
                   "thumbnailUrl": "catalog/thumbs/dab7f4339e98903a2dc7.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -3884,16 +2924,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F17%2F16%2F33%2F25%2F0aceaf7f-8d90-4c63-a407-f9d3dbe0e136%2F68036_Yp0XH3snLwGUxIMk6vGVkw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F17%2F16%2F33%2F25%2F0aceaf7f-8d90-4c63-a407-f9d3dbe0e136%2F68036_Yp0XH3snLwGUxIMk6vGVkw.jpg",
@@ -3903,16 +2933,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -3961,11 +2981,6 @@
                   "seatsOptions": [
                     5,
                     7
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019
                   ]
                 },
                 {
@@ -3987,11 +3002,6 @@
                   "seatsOptions": [
                     7
                   ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F19%2F0847e16d-ac36-4688-afce-ca23ecd5a6b3%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F19%2F0847e16d-ac36-4688-afce-ca23ecd5a6b3%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -4001,11 +3011,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2017,
-            2018,
-            2019
           ]
         },
         {
@@ -4047,18 +3052,6 @@
                   "thumbnailUrl": "catalog/thumbs/a84d3e0b3d235a8d27da.jpg",
                   "seatsOptions": [
                     7
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -4079,18 +3072,6 @@
                   "seats": 7,
                   "seatsOptions": [
                     7
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F13%2F67e4fe92-9e6a-4948-86b4-7e2a632e5f42%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -4118,18 +3099,6 @@
                   "seatsOptions": [
                     7
                   ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F13%2F67e4fe92-9e6a-4948-86b4-7e2a632e5f42%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F13%2F67e4fe92-9e6a-4948-86b4-7e2a632e5f42%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -4156,18 +3125,6 @@
                   "seatsOptions": [
                     7
                   ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F13%2F67e4fe92-9e6a-4948-86b4-7e2a632e5f42%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F13%2F67e4fe92-9e6a-4948-86b4-7e2a632e5f42%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -4177,18 +3134,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -4230,34 +3175,10 @@
                   "thumbnailUrl": "catalog/thumbs/6c8181e44c0d5c805f4c.jpg",
                   "seatsOptions": [
                     7
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -4305,14 +3226,6 @@
                   "thumbnailUrl": "catalog/thumbs/ec6c2ae77694256e4073.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2011,
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016
                   ]
                 },
                 {
@@ -4334,14 +3247,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2011,
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F41%2Fd7fac80d-0709-48b8-98bd-870395561237%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F41%2Fd7fac80d-0709-48b8-98bd-870395561237%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -4351,14 +3256,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2011,
-            2012,
-            2013,
-            2014,
-            2015,
-            2016
           ]
         }
       ]
@@ -4406,11 +3303,6 @@
                   "thumbnailUrl": "catalog/thumbs/452b1463c0d9b6a5c636.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2008,
-                    2009,
-                    2010
                   ]
                 },
                 {
@@ -4432,11 +3324,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2008,
-                    2009,
-                    2010
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F45%2Fa0746779-52b6-4fbe-95e2-6aacf6eea06d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F45%2Fa0746779-52b6-4fbe-95e2-6aacf6eea06d%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -4446,11 +3333,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2008,
-            2009,
-            2010
           ]
         }
       ]
@@ -4499,11 +3381,7 @@
                   "seatsOptions": [
                     4
                   ],
-                  "batteryCapacity": 56.12,
-                  "offeredYears": [
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 56.12
                 },
                 {
                   "id": "83145",
@@ -4531,18 +3409,10 @@
                   "seatsOptions": [
                     4
                   ],
-                  "batteryCapacity": 28.39,
-                  "offeredYears": [
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 28.39
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2025,
-            2026
           ]
         }
       ]
@@ -4581,12 +3451,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F29%2F17%2F45%2F43%2F4e8a4931-d69a-475c-b743-c2004e9dd41e%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F29%2F17%2F45%2F43%2F4e8a4931-d69a-475c-b743-c2004e9dd41e%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
@@ -4612,12 +3476,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F29%2F17%2F45%2F43%2F4e8a4931-d69a-475c-b743-c2004e9dd41e%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F29%2F17%2F45%2F43%2F4e8a4931-d69a-475c-b743-c2004e9dd41e%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
@@ -4642,12 +3500,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F29%2F17%2F45%2F43%2F4e8a4931-d69a-475c-b743-c2004e9dd41e%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
@@ -4676,12 +3528,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F29%2F17%2F45%2F43%2F4e8a4931-d69a-475c-b743-c2004e9dd41e%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F29%2F17%2F45%2F43%2F4e8a4931-d69a-475c-b743-c2004e9dd41e%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
@@ -4709,12 +3555,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F29%2F17%2F45%2F43%2F4e8a4931-d69a-475c-b743-c2004e9dd41e%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F10%2F29%2F17%2F45%2F43%2F4e8a4931-d69a-475c-b743-c2004e9dd41e%2F26954_DWgEQQqRrb1W5yDQKFgsVA.jpg",
@@ -4727,13 +3567,7 @@
             }
           ],
           "yearFrom": 2023,
-          "yearTo": 2026,
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
-          ]
+          "yearTo": 2026
         },
         {
           "id": "44",
@@ -4775,13 +3609,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 79.97,
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 79.97
                 },
                 {
                   "id": "83166",
@@ -4809,13 +3637,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 31.73,
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 31.73
                 },
                 {
                   "id": "83165",
@@ -4835,12 +3657,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F12%2F29%2F10%2F50%2F17%2F78fe3979-66ea-4cbb-b46f-a5f62a30417f%2F32503_lVLkh4mSuZJTM-PxRxkXlQ.jpg",
@@ -4867,12 +3683,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F12%2F29%2F10%2F50%2F17%2F78fe3979-66ea-4cbb-b46f-a5f62a30417f%2F32503_lVLkh4mSuZJTM-PxRxkXlQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F12%2F29%2F10%2F50%2F17%2F78fe3979-66ea-4cbb-b46f-a5f62a30417f%2F32503_lVLkh4mSuZJTM-PxRxkXlQ.jpg",
@@ -4883,12 +3693,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -4936,14 +3740,6 @@
                   "thumbnailUrl": "catalog/thumbs/d0f941dca2131e85a461.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017
                   ]
                 },
                 {
@@ -4965,14 +3761,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F21%2Fcfa5efb4-69ba-4d80-be9f-1f3d08562148%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F21%2Fcfa5efb4-69ba-4d80-be9f-1f3d08562148%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -4982,14 +3770,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017
           ]
         },
         {
@@ -5031,17 +3811,6 @@
                   "thumbnailUrl": "catalog/thumbs/270ffaeab574e4ef978d.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020
                   ]
                 },
                 {
@@ -5070,18 +3839,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 52.56,
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020
-                  ]
+                  "batteryCapacity": 52.56
                 },
                 {
                   "id": "55978",
@@ -5101,17 +3859,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F15%2F18%2F29%2F03%2F94b11625-44e0-4675-b29e-b4cf9f46f582%2F43985_lMBqElOIPYkBYVNqoTbBgQ.jpg",
@@ -5139,17 +3886,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F15%2F18%2F29%2F03%2F94b11625-44e0-4675-b29e-b4cf9f46f582%2F43985_lMBqElOIPYkBYVNqoTbBgQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F15%2F18%2F29%2F03%2F94b11625-44e0-4675-b29e-b4cf9f46f582%2F43985_lMBqElOIPYkBYVNqoTbBgQ.jpg",
@@ -5159,17 +3895,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
-            2020
           ]
         },
         {
@@ -5211,20 +3936,6 @@
                   "thumbnailUrl": "catalog/thumbs/23e88d500e9c76835c1a.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -5253,21 +3964,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 9.1,
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 9.1
                 },
                 {
                   "id": "81025",
@@ -5287,20 +3984,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F05%2F26%2F17%2F11%2F47%2F3c2a827a-59b9-4db2-9e4b-d72294cb62c3%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
@@ -5328,20 +4011,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F05%2F26%2F17%2F11%2F47%2F3c2a827a-59b9-4db2-9e4b-d72294cb62c3%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F05%2F26%2F17%2F11%2F47%2F3c2a827a-59b9-4db2-9e4b-d72294cb62c3%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
@@ -5352,20 +4021,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
-            2020,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -5407,20 +4062,6 @@
                   "thumbnailUrl": "catalog/thumbs/d6d383276a56662330a5.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -5449,21 +4090,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 1.7,
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 1.7
                 },
                 {
                   "id": "81276",
@@ -5491,21 +4118,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 9.07,
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 9.07
                 },
                 {
                   "id": "81277",
@@ -5525,20 +4138,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F17%2F13%2F55%2F17%2Ff664217f-795c-4b0a-b5a6-fd05e0958b9b%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
@@ -5567,20 +4166,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F17%2F13%2F55%2F17%2Ff664217f-795c-4b0a-b5a6-fd05e0958b9b%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F17%2F13%2F55%2F17%2Ff664217f-795c-4b0a-b5a6-fd05e0958b9b%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
@@ -5590,20 +4175,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
-            2020,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -5651,13 +4222,6 @@
                   "thumbnailUrl": "catalog/thumbs/07557d0f11c0b1c09866.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022
                   ]
                 },
                 {
@@ -5679,13 +4243,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F25%2F7c1af12f-e5d0-4f41-b1fd-73f65a044645%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F25%2F7c1af12f-e5d0-4f41-b1fd-73f65a044645%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -5695,13 +4252,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2018,
-            2019,
-            2020,
-            2021,
-            2022
           ]
         }
       ]
@@ -5749,12 +4299,6 @@
                   "thumbnailUrl": "catalog/thumbs/3f6e12ce1f669f401b38.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023
                   ]
                 },
                 {
@@ -5775,12 +4319,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F25%2F1b26cb01-3254-49e6-9d41-ec98f5ee0733%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -5808,12 +4346,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F25%2F1b26cb01-3254-49e6-9d41-ec98f5ee0733%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F25%2F1b26cb01-3254-49e6-9d41-ec98f5ee0733%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -5839,12 +4371,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F25%2F1b26cb01-3254-49e6-9d41-ec98f5ee0733%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -5872,12 +4398,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F25%2F1b26cb01-3254-49e6-9d41-ec98f5ee0733%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F25%2F1b26cb01-3254-49e6-9d41-ec98f5ee0733%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -5887,12 +4407,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023
           ]
         },
         {
@@ -5934,15 +4448,6 @@
                   "thumbnailUrl": "catalog/thumbs/1775e7da3925e60d9292.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -5971,16 +4476,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 18.4,
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 18.4
                 },
                 {
                   "id": "82881",
@@ -6001,15 +4497,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F12%2F1a29376d-64a3-4da8-b46f-d56a9c6ba0b9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F12%2F1a29376d-64a3-4da8-b46f-d56a9c6ba0b9%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -6020,15 +4507,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -6076,11 +4554,6 @@
                   "thumbnailUrl": "catalog/thumbs/818bf2895b4e30504da4.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015
                   ]
                 },
                 {
@@ -6101,11 +4574,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F39%2F15%2F27678e85-a510-43a9-b708-9661ad69c413%2F92824_zDbv6m7N3jN2IocJUYLW0w.jpg",
@@ -6133,11 +4601,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F39%2F15%2F27678e85-a510-43a9-b708-9661ad69c413%2F92824_zDbv6m7N3jN2IocJUYLW0w.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F39%2F15%2F27678e85-a510-43a9-b708-9661ad69c413%2F92824_zDbv6m7N3jN2IocJUYLW0w.jpg",
@@ -6147,11 +4610,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2013,
-            2014,
-            2015
           ]
         },
         {
@@ -6193,14 +4651,6 @@
                   "thumbnailUrl": "catalog/thumbs/8cfa3bbf227bbe4f30f7.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
                   ]
                 },
                 {
@@ -6221,14 +4671,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F44%2F08%2F36292022-3cda-4f8c-9b7f-fb3fdff587f6%2F92832_c2rm2B0CA1p5ck1iWP5OAg.jpg",
@@ -6256,14 +4698,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F44%2F08%2F36292022-3cda-4f8c-9b7f-fb3fdff587f6%2F92832_c2rm2B0CA1p5ck1iWP5OAg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F44%2F08%2F36292022-3cda-4f8c-9b7f-fb3fdff587f6%2F92832_c2rm2B0CA1p5ck1iWP5OAg.jpg",
@@ -6289,14 +4723,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F44%2F08%2F36292022-3cda-4f8c-9b7f-fb3fdff587f6%2F92832_c2rm2B0CA1p5ck1iWP5OAg.jpg",
@@ -6324,14 +4750,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F44%2F08%2F36292022-3cda-4f8c-9b7f-fb3fdff587f6%2F92832_c2rm2B0CA1p5ck1iWP5OAg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F44%2F08%2F36292022-3cda-4f8c-9b7f-fb3fdff587f6%2F92832_c2rm2B0CA1p5ck1iWP5OAg.jpg",
@@ -6358,14 +4776,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F44%2F08%2F36292022-3cda-4f8c-9b7f-fb3fdff587f6%2F92832_c2rm2B0CA1p5ck1iWP5OAg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F11%2F05%2F16%2F44%2F08%2F36292022-3cda-4f8c-9b7f-fb3fdff587f6%2F92832_c2rm2B0CA1p5ck1iWP5OAg.jpg",
@@ -6375,14 +4785,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018
           ]
         },
         {
@@ -6424,18 +4826,6 @@
                   "thumbnailUrl": "catalog/thumbs/f8a27de2e4f8a913188f.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022
                   ]
                 },
                 {
@@ -6457,18 +4847,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F13%2Fbc64422f-a6f4-4b77-8b39-a07f619cfded%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F13%2Fbc64422f-a6f4-4b77-8b39-a07f619cfded%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -6478,18 +4856,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022
           ]
         }
       ]
@@ -6537,11 +4903,6 @@
                   "thumbnailUrl": "catalog/thumbs/6041694cc37042676ee9.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015
                   ]
                 },
                 {
@@ -6562,11 +4923,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F10%2F27%2F15%2F47%2F37%2Fa8e97173-f76b-43b0-9b52-84e5a55f5681%2F89649_IdiJWhN4F5E3SSESYyyqZg.jpg",
@@ -6594,11 +4950,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F10%2F27%2F15%2F47%2F37%2Fa8e97173-f76b-43b0-9b52-84e5a55f5681%2F89649_IdiJWhN4F5E3SSESYyyqZg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F10%2F27%2F15%2F47%2F37%2Fa8e97173-f76b-43b0-9b52-84e5a55f5681%2F89649_IdiJWhN4F5E3SSESYyyqZg.jpg",
@@ -6625,11 +4976,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F10%2F27%2F15%2F47%2F37%2Fa8e97173-f76b-43b0-9b52-84e5a55f5681%2F89649_IdiJWhN4F5E3SSESYyyqZg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F10%2F27%2F15%2F47%2F37%2Fa8e97173-f76b-43b0-9b52-84e5a55f5681%2F89649_IdiJWhN4F5E3SSESYyyqZg.jpg",
@@ -6639,11 +4985,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2013,
-            2014,
-            2015
           ]
         }
       ]
@@ -6691,16 +5032,6 @@
                   "thumbnailUrl": "catalog/thumbs/9ffd3842814401816a76.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -6728,16 +5059,6 @@
                   "thumbnailUrl": "catalog/thumbs/9ffd3842814401816a76.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -6758,16 +5079,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
@@ -6795,16 +5106,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
@@ -6830,16 +5131,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
@@ -6867,16 +5158,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
@@ -6902,16 +5183,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
@@ -6939,16 +5210,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
@@ -6974,16 +5235,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
@@ -7011,16 +5262,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F05%2F21%2F18%2F25%2F04%2F8cc73be8-1e52-44b2-bf1f-766366a3c072%2F29258_tsEvcF-44GiLXHrw7Z5yIw.jpg",
@@ -7030,16 +5271,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -7087,13 +5318,6 @@
                   "thumbnailUrl": "catalog/thumbs/52cf56adb8d4ba61964e.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -7121,13 +5345,6 @@
                   "thumbnailUrl": "catalog/thumbs/52cf56adb8d4ba61964e.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -7156,14 +5373,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 65.17,
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 65.17
                 },
                 {
                   "id": "71156",
@@ -7183,13 +5393,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F18%2F60704fe7-6a2e-4c8f-9669-ed83387c8a7c%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -7217,13 +5420,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F18%2F60704fe7-6a2e-4c8f-9669-ed83387c8a7c%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F18%2F60704fe7-6a2e-4c8f-9669-ed83387c8a7c%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -7250,13 +5446,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F18%2F60704fe7-6a2e-4c8f-9669-ed83387c8a7c%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F18%2F60704fe7-6a2e-4c8f-9669-ed83387c8a7c%2F90393_ODR1trMUn1QUOVEF2iZirw.jpg",
@@ -7266,13 +5455,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -7320,24 +5502,6 @@
                   "thumbnailUrl": "catalog/thumbs/2234d55ca4df3cf466cc.jpg",
                   "seatsOptions": [
                     7
-                  ],
-                  "offeredYears": [
-                    2011,
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -7366,25 +5530,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 45.0,
-                  "offeredYears": [
-                    2011,
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 45.0
                 },
                 {
                   "id": "9882",
@@ -7405,24 +5551,6 @@
                   "seatsOptions": [
                     7
                   ],
-                  "offeredYears": [
-                    2011,
-                    2012,
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F34%2Fd8e64c56-9a5f-4768-acf7-114326e51727%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F34%2Fd8e64c56-9a5f-4768-acf7-114326e51727%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -7432,24 +5560,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2011,
-            2012,
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -7497,15 +5607,6 @@
                   "thumbnailUrl": "catalog/thumbs/c2b31cb6ac990256d468.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -7527,15 +5628,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F26%2F3623eb8e-31f9-4d64-8a83-3ddd4576b3a5%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F26%2F3623eb8e-31f9-4d64-8a83-3ddd4576b3a5%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -7545,15 +5637,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -7596,16 +5679,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 31.18,
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 31.18
                 },
                 {
                   "id": "75032",
@@ -7626,15 +5700,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F11%2F14%2F37%2F37%2Fa7264939-1d9c-4514-9a36-c694f13f48ce%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F11%2F14%2F37%2F37%2Fa7264939-1d9c-4514-9a36-c694f13f48ce%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
@@ -7647,9 +5712,6 @@
             }
           ],
           "offeredYears": [
-            2020,
-            2021,
-            2022,
             2023,
             2024,
             2025,
@@ -7701,22 +5763,10 @@
                   "thumbnailUrl": "catalog/thumbs/6248ef39066f918aec96.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -7764,13 +5814,6 @@
                   "thumbnailUrl": "catalog/thumbs/c9e2858a72bf5e6daf5e.jpg",
                   "seatsOptions": [
                     7
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021
                   ]
                 },
                 {
@@ -7791,13 +5834,6 @@
                   "seats": 7,
                   "seatsOptions": [
                     7
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F21%2F67132414-1a8c-40c5-aab7-64e59817ff58%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -7825,13 +5861,6 @@
                   "seatsOptions": [
                     7
                   ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F21%2F67132414-1a8c-40c5-aab7-64e59817ff58%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F21%2F67132414-1a8c-40c5-aab7-64e59817ff58%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -7841,13 +5870,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2017,
-            2018,
-            2019,
-            2020,
-            2021
           ]
         }
       ]
@@ -7896,14 +5918,7 @@
                   "seatsOptions": [
                     4
                   ],
-                  "batteryCapacity": 12.92,
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 12.92
                 },
                 {
                   "id": "80455",
@@ -7923,13 +5938,6 @@
                   "seats": 4,
                   "seatsOptions": [
                     4
-                  ],
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 3,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F17%2F12%2F23%2Fb477f098-1a29-4f66-a806-76ee0e981f20%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
@@ -7956,13 +5964,6 @@
                   "seatsOptions": [
                     4
                   ],
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 3,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F17%2F12%2F23%2Fb477f098-1a29-4f66-a806-76ee0e981f20%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F17%2F12%2F23%2Fb477f098-1a29-4f66-a806-76ee0e981f20%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
@@ -7971,13 +5972,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -8016,12 +6010,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F30%2F16%2F58%2F27%2Ff7f9ed77-599b-4cf6-b53c-85877e9c75ce%2F59839_JJDpBi8BWG2B6FqndE9TyQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F30%2F16%2F58%2F27%2Ff7f9ed77-599b-4cf6-b53c-85877e9c75ce%2F59839_JJDpBi8BWG2B6FqndE9TyQ.jpg",
@@ -8049,12 +6037,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F30%2F16%2F58%2F27%2Ff7f9ed77-599b-4cf6-b53c-85877e9c75ce%2F59839_JJDpBi8BWG2B6FqndE9TyQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F06%2F30%2F16%2F58%2F27%2Ff7f9ed77-599b-4cf6-b53c-85877e9c75ce%2F59839_JJDpBi8BWG2B6FqndE9TyQ.jpg",
@@ -8067,13 +6049,7 @@
             }
           ],
           "yearFrom": 2023,
-          "yearTo": 2026,
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
-          ]
+          "yearTo": 2026
         },
         {
           "id": "44",
@@ -8115,13 +6091,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 9.07,
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 9.07
                 },
                 {
                   "id": "80447",
@@ -8142,12 +6112,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F07%2F53%2F655eaea1-6835-40e9-9ce6-c4d521de9afa%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F07%2F53%2F655eaea1-6835-40e9-9ce6-c4d521de9afa%2F3752_4NpV7XsFM7A9UVCf68RBhw.jpg",
@@ -8158,12 +6122,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -8212,12 +6170,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 9.07,
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025
-                  ]
+                  "batteryCapacity": 9.07
                 },
                 {
                   "id": "80449",
@@ -8238,11 +6191,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F58%2F08%2Fd0f5a741-7d84-42e0-be7b-4cc42d8ac3f8%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F11%2F58%2F08%2Fd0f5a741-7d84-42e0-be7b-4cc42d8ac3f8%2F67900_VsfyEqu9G0cxtdUTwCN1tQ.jpg",
@@ -8253,11 +6201,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2023,
-            2024,
-            2025
           ]
         }
       ]
@@ -8306,10 +6249,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 66.0,
-                  "offeredYears": [
-                    2026
-                  ]
+                  "batteryCapacity": 66.0
                 },
                 {
                   "id": "83986",
@@ -8337,10 +6277,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 28.4,
-                  "offeredYears": [
-                    2026
-                  ]
+                  "batteryCapacity": 28.4
                 },
                 {
                   "id": "83984",
@@ -8360,9 +6297,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F09%2F24%2F10%2F20%2F46%2F41c431ae-d7ff-4fd3-a179-194a10b6898d%2F87752_2NNtGxD9leI7zD-bcOqSbA.jpg",
@@ -8389,9 +6323,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F09%2F24%2F10%2F20%2F46%2F41c431ae-d7ff-4fd3-a179-194a10b6898d%2F87752_2NNtGxD9leI7zD-bcOqSbA.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F09%2F24%2F10%2F20%2F46%2F41c431ae-d7ff-4fd3-a179-194a10b6898d%2F87752_2NNtGxD9leI7zD-bcOqSbA.jpg",
@@ -8400,9 +6331,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2026
           ]
         }
       ]
@@ -8450,12 +6378,6 @@
                   "thumbnailUrl": "catalog/thumbs/1b2e7844f710bbb1df22.jpg",
                   "seatsOptions": [
                     7
-                  ],
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022
                   ]
                 },
                 {
@@ -8484,22 +6406,10 @@
                   "seatsOptions": [
                     7
                   ],
-                  "batteryCapacity": 54.66,
-                  "offeredYears": [
-                    2019,
-                    2020,
-                    2021,
-                    2022
-                  ]
+                  "batteryCapacity": 54.66
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2019,
-            2020,
-            2021,
-            2022
           ]
         }
       ]
@@ -8548,12 +6458,6 @@
                   "seatsOptions": [
                     5,
                     7
-                  ],
-                  "offeredYears": [
-                    2016,
-                    2017,
-                    2018,
-                    2019
                   ]
                 },
                 {
@@ -8576,12 +6480,6 @@
                     5,
                     7
                   ],
-                  "offeredYears": [
-                    2016,
-                    2017,
-                    2018,
-                    2019
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F12%2F29%2F13%2F17%2F08%2F31b17ece-09d8-49c5-ab6f-1a4a03ddbd2d%2F22523_gvwLr4TC5GALY66GzgZuDw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F12%2F29%2F13%2F17%2F08%2F31b17ece-09d8-49c5-ab6f-1a4a03ddbd2d%2F22523_gvwLr4TC5GALY66GzgZuDw.jpg",
@@ -8591,12 +6489,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2016,
-            2017,
-            2018,
-            2019
           ]
         }
       ]
@@ -8644,11 +6536,6 @@
                   "thumbnailUrl": "catalog/thumbs/3bd5533ef7cfe06aec22.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -8670,11 +6557,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F09%2F13%2F14%2F13%2Fe507ddca-cf1d-427b-a742-b01651aa5c0f%2F89579_rA0BBGPDLs-KeYxsMECxGw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F07%2F09%2F13%2F14%2F13%2Fe507ddca-cf1d-427b-a742-b01651aa5c0f%2F89579_rA0BBGPDLs-KeYxsMECxGw.jpg",
@@ -8684,11 +6566,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -8736,12 +6613,6 @@
                   "thumbnailUrl": "catalog/thumbs/e5da9425275d508dcd05.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -8770,13 +6641,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 28.4,
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 28.4
                 },
                 {
                   "id": "82050",
@@ -8797,12 +6662,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F09%2F14%2F18%2F01%2F45%2F5eb1536d-1dbc-448f-b394-98cf14c6e15e%2F92313_wLbwyJGJi75X1LikQGRJwg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F09%2F14%2F18%2F01%2F45%2F5eb1536d-1dbc-448f-b394-98cf14c6e15e%2F92313_wLbwyJGJi75X1LikQGRJwg.jpg",
@@ -8812,12 +6671,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -8866,13 +6719,6 @@
                   "seatsOptions": [
                     6,
                     7
-                  ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022
                   ]
                 },
                 {
@@ -8894,13 +6740,6 @@
                   "seatsOptions": [
                     6,
                     7
-                  ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F12%2F29%2F14%2F02%2F58%2F227c531a-3f3a-41b8-b038-a9dbfb34549a%2F69330_YzGv8__ig4hJxCJGTl-Snw.jpg",
@@ -8929,13 +6768,6 @@
                     6,
                     7
                   ],
-                  "offeredYears": [
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F12%2F29%2F14%2F02%2F58%2F227c531a-3f3a-41b8-b038-a9dbfb34549a%2F69330_YzGv8__ig4hJxCJGTl-Snw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F12%2F29%2F14%2F02%2F58%2F227c531a-3f3a-41b8-b038-a9dbfb34549a%2F69330_YzGv8__ig4hJxCJGTl-Snw.jpg",
@@ -8945,13 +6777,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2018,
-            2019,
-            2020,
-            2021,
-            2022
           ]
         }
       ]
@@ -9000,11 +6825,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 51.5,
-                  "offeredYears": [
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 51.5
                 },
                 {
                   "id": "83577",
@@ -9025,10 +6846,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F15%2F11%2F29%2F00%2F44f67ab9-c6e4-4258-a0d9-37cc806cbc61%2F73118_mP_M9usZwNHR6GQ-NsrjEA.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2026%2F04%2F15%2F11%2F29%2F00%2F44f67ab9-c6e4-4258-a0d9-37cc806cbc61%2F73118_mP_M9usZwNHR6GQ-NsrjEA.jpg",
@@ -9037,10 +6854,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2025,
-            2026
           ]
         }
       ]
@@ -9089,13 +6902,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 79.97,
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 79.97
                 },
                 {
                   "id": "71162",
@@ -9115,12 +6922,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F23%2F804fe790-5d92-4516-817a-c48ce7fc3a0f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -9147,12 +6948,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F23%2F804fe790-5d92-4516-817a-c48ce7fc3a0f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F23%2F804fe790-5d92-4516-817a-c48ce7fc3a0f%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -9163,12 +6958,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -9207,11 +6996,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F24%2F83c0fd72-977e-44bf-b1b9-6bbc2a47fc49%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F24%2F83c0fd72-977e-44bf-b1b9-6bbc2a47fc49%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -9239,11 +7023,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F24%2F83c0fd72-977e-44bf-b1b9-6bbc2a47fc49%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F12%2F25%2F24%2F83c0fd72-977e-44bf-b1b9-6bbc2a47fc49%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -9256,12 +7035,7 @@
             }
           ],
           "yearFrom": 2023,
-          "yearTo": 2025,
-          "offeredYears": [
-            2023,
-            2024,
-            2025
-          ]
+          "yearTo": 2025
         },
         {
           "id": "45",
@@ -9303,22 +7077,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 40.3,
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 40.3
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -9366,22 +7128,10 @@
                   "thumbnailUrl": "catalog/thumbs/e5972f4f24e8ebd50959.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2013,
-            2014,
-            2015,
-            2016
           ]
         },
         {
@@ -9423,15 +7173,6 @@
                   "thumbnailUrl": "catalog/thumbs/b354e1a0291f0477b845.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019
                   ]
                 },
                 {
@@ -9452,15 +7193,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F09%2F22%2F20%2F26%2F53%2F94559e4f-86c9-47d8-9406-83abc0d3727e%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
@@ -9488,15 +7220,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2013,
-                    2014,
-                    2015,
-                    2016,
-                    2017,
-                    2018,
-                    2019
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F09%2F22%2F20%2F26%2F53%2F94559e4f-86c9-47d8-9406-83abc0d3727e%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F09%2F22%2F20%2F26%2F53%2F94559e4f-86c9-47d8-9406-83abc0d3727e%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
@@ -9506,15 +7229,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2013,
-            2014,
-            2015,
-            2016,
-            2017,
-            2018,
-            2019
           ]
         }
       ]
@@ -9562,11 +7276,6 @@
                   "thumbnailUrl": "catalog/thumbs/842a0bba1d8c8ac8626c.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019
                   ]
                 },
                 {
@@ -9588,11 +7297,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F47%2F19a65575-0dc5-4a50-aba3-c87fa659af96%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F47%2F19a65575-0dc5-4a50-aba3-c87fa659af96%2F73879_Llsf7HE7T9ZVmMOurKtMGQ.jpg",
@@ -9602,11 +7306,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2017,
-            2018,
-            2019
           ]
         },
         {
@@ -9648,13 +7347,6 @@
                   "thumbnailUrl": "catalog/thumbs/961b344f411ea854a69a.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021
                   ]
                 },
                 {
@@ -9675,13 +7367,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F51%2F8e0e7ec1-1de3-4cbe-8b53-0ddae5bd4ff5%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
@@ -9709,13 +7394,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F51%2F8e0e7ec1-1de3-4cbe-8b53-0ddae5bd4ff5%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F07%2F29%2F17%2F20%2F51%2F8e0e7ec1-1de3-4cbe-8b53-0ddae5bd4ff5%2F12183_ogtQftp0VNM0b8HrfrDIcQ.jpg",
@@ -9725,13 +7403,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2017,
-            2018,
-            2019,
-            2020,
-            2021
           ]
         },
         {
@@ -9773,34 +7444,10 @@
                   "thumbnailUrl": "catalog/thumbs/82751b7e7ae2b1290404.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2017,
-                    2018,
-                    2019,
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2017,
-            2018,
-            2019,
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -9848,24 +7495,10 @@
                   "thumbnailUrl": "catalog/thumbs/3fb0be0c310a2df55808.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -9961,14 +7594,6 @@
                   "thumbnailUrl": "catalog/thumbs/7b88f3e6bf0c1c0c2aaf.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -9989,14 +7614,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F44%2F789e8c44-5036-43b2-a124-8aee06484bbb%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -10024,14 +7641,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F44%2F789e8c44-5036-43b2-a124-8aee06484bbb%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F44%2F789e8c44-5036-43b2-a124-8aee06484bbb%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -10058,14 +7667,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F44%2F789e8c44-5036-43b2-a124-8aee06484bbb%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F44%2F789e8c44-5036-43b2-a124-8aee06484bbb%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -10075,14 +7676,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -10131,24 +7724,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 30.7,
-                  "offeredYears": [
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 30.7
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -10196,20 +7775,10 @@
                   "thumbnailUrl": "catalog/thumbs/7607e30c12bf3142f13e.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -10257,15 +7826,6 @@
                   "thumbnailUrl": "catalog/thumbs/790bc6c75ab7b883b80a.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -10286,15 +7846,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F33%2F59776e0b-a2d8-43f8-be3e-235c41710b8e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -10322,15 +7873,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F33%2F59776e0b-a2d8-43f8-be3e-235c41710b8e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F33%2F59776e0b-a2d8-43f8-be3e-235c41710b8e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -10357,15 +7899,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": 5,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F33%2F59776e0b-a2d8-43f8-be3e-235c41710b8e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F33%2F59776e0b-a2d8-43f8-be3e-235c41710b8e%2F32444_OikwS_ZIYofkU92pw8zouQ.jpg",
@@ -10375,15 +7908,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -10425,28 +7949,10 @@
                   "thumbnailUrl": "catalog/thumbs/0418d49cb4340c172ce6.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2020,
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2020,
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -10494,14 +8000,6 @@
                   "thumbnailUrl": "catalog/thumbs/f24fd1bf3b9fd8714e44.jpg",
                   "seatsOptions": [
                     4
-                  ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -10523,14 +8021,6 @@
                   "seatsOptions": [
                     4
                   ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F55%2Fb35cd6a9-2d6b-4f1b-9681-c2274a69c803%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F04%2F24%2F11%2F57%2F55%2Fb35cd6a9-2d6b-4f1b-9681-c2274a69c803%2F14231_J-_dQLKSND7AOyYEFIDxaw.jpg",
@@ -10540,14 +8030,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -10589,14 +8071,6 @@
                   "thumbnailUrl": "catalog/thumbs/55ee0ec2ec893b0e8139.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -10617,14 +8091,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F18%2F10%2F40%2F42%2F37edeae2-7b0a-410d-bd4c-d72c348d17e2%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
@@ -10652,14 +8118,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F18%2F10%2F40%2F42%2F37edeae2-7b0a-410d-bd4c-d72c348d17e2%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F18%2F10%2F40%2F42%2F37edeae2-7b0a-410d-bd4c-d72c348d17e2%2F4513_SdFmiiX51JZHxZnCDO0xMg.jpg",
@@ -10669,14 +8127,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         },
         {
@@ -10718,14 +8168,6 @@
                   "thumbnailUrl": "catalog/thumbs/6466228218a4214f94a5.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -10747,14 +8189,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2021,
-                    2022,
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F18%2F11%2F14%2F56%2Ff1d39739-2005-42bd-93d9-7dd0a43e30f5%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2025%2F06%2F18%2F11%2F14%2F56%2Ff1d39739-2005-42bd-93d9-7dd0a43e30f5%2F66008_-f1hpkebL9FYqnHCOa3oWQ.jpg",
@@ -10764,14 +8198,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2021,
-            2022,
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -10820,13 +8246,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 79.97,
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 79.97
                 },
                 {
                   "id": "80450",
@@ -10846,12 +8266,6 @@
                   "seats": 5,
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F12%2F10%2F05%2Fd6652a0a-debd-42f7-89e0-573419c74e28%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
@@ -10878,12 +8292,6 @@
                   "seatsOptions": [
                     5
                   ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
-                  ],
                   "doors": null,
                   "photoUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F12%2F10%2F05%2Fd6652a0a-debd-42f7-89e0-573419c74e28%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
                   "thumbnailUrl": "https://turbo.azstatic.com/uploads/f330x248/2024%2F12%2F23%2F12%2F10%2F05%2Fd6652a0a-debd-42f7-89e0-573419c74e28%2F15247_eRuz4Do5pS0g3SY6jF6RZg.jpg",
@@ -10894,12 +8302,6 @@
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -11063,11 +8465,6 @@
                   "seatsOptions": [
                     5,
                     7
-                  ],
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -11095,20 +8492,10 @@
                   "seatsOptions": [
                     5,
                     7
-                  ],
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -11273,12 +8660,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 18.4,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 18.4
                 },
                 {
                   "id": "79084",
@@ -11304,20 +8686,10 @@
                   "thumbnailUrl": "catalog/photos/c41d0d1439a890be9ba4.jpg",
                   "seatsOptions": [
                     5
-                  ],
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -11365,12 +8737,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 35.07,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 35.07
                 },
                 {
                   "id": "78523",
@@ -11397,20 +8764,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 35.07,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 35.07
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -11458,12 +8815,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 17.08,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 17.08
                 },
                 {
                   "id": "79642",
@@ -11490,20 +8842,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 56.12,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 56.12
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -11551,12 +8893,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 39.06,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 39.06
                 },
                 {
                   "id": "79923",
@@ -11583,12 +8920,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 39.06,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 39.06
                 },
                 {
                   "id": "79922",
@@ -11615,12 +8947,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 89.98,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 89.98
                 },
                 {
                   "id": "79921",
@@ -11647,20 +8974,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 89.98,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 89.98
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -11801,11 +9118,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 21.5,
-                  "offeredYears": [
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 21.5
                 },
                 {
                   "id": "82981",
@@ -11832,18 +9145,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 31.7,
-                  "offeredYears": [
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 31.7
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2025,
-            2026
           ]
         }
       ]
@@ -11891,11 +9196,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 21.5,
-                  "offeredYears": [
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 21.5
                 },
                 {
                   "id": "80844",
@@ -11922,18 +9223,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 31.7,
-                  "offeredYears": [
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 31.7
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2025,
-            2026
           ]
         }
       ]
@@ -11981,12 +9274,7 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 40.18,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 40.18
                 },
                 {
                   "id": "80880",
@@ -12013,20 +9301,10 @@
                   "seatsOptions": [
                     5
                   ],
-                  "batteryCapacity": 40.18,
-                  "offeredYears": [
-                    2024,
-                    2025,
-                    2026
-                  ]
+                  "batteryCapacity": 40.18
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2024,
-            2025,
-            2026
           ]
         }
       ]
@@ -12165,12 +9443,6 @@
                   "powerHp": 233,
                   "seatsOptions": [
                     7
-                  ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 },
                 {
@@ -12197,22 +9469,10 @@
                   "powerHp": 233,
                   "seatsOptions": [
                     7
-                  ],
-                  "offeredYears": [
-                    2023,
-                    2024,
-                    2025,
-                    2026
                   ]
                 }
               ]
             }
-          ],
-          "offeredYears": [
-            2023,
-            2024,
-            2025,
-            2026
           ]
         }
       ]

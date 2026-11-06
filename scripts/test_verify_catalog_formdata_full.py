@@ -329,6 +329,63 @@ class EveryYearCrawl(unittest.TestCase):
         self.assertEqual(out["sourceConflicts"], [])
 
 
+class YearIsSentAsAClosedRange(unittest.TestCase):
+    """The source reads q[generation_years][] as [from, to]; one value means "from that year on".
+    Until 2026-11-03 the crawl sent the year once, so Kia Optima 2005 Sedan came back with every
+    generation up to 2018 – 2020 (8) instead of the 3 the posting page shows, and the wrong years
+    went into offeredYears. This fake answers exactly like the source does for both forms."""
+
+    GENS = {"32": (2000, 2006, "I (GD)"), "45": (2005, 2008, "II (MG)"), "232": (2018, 2020, "IV Restaylinq (JF)")}
+
+    def fake_source(self, q, catalog_item_id=None):
+        self.calls.append(dict(q))
+        years = q.get("generation_years") or []
+        lo = int(years[0]) if years else None
+        hi = int(years[1]) if len(years) > 1 else 9999  # one value: open range, like the source
+        live = {gid: g for gid, g in self.GENS.items() if lo is None or (g[0] <= hi and g[1] >= lo)}
+        if catalog_item_id:
+            return {"seats_count": [{"id": 5}]}
+        if "transmission_id_eq" in q:
+            return {"modification": [{"catalog_item_id": int(q["generation_id_eq"]) * 10, "name": "2.0 l / 150 a.g."}]}
+        if "gear_id_eq" in q:
+            return {"transmission_id": [{"id": 2, "name": "Avtomat (AT)"}]}
+        if "fuel_type_id_eq" in q:
+            return {"gear_id": [{"id": 2, "name": "Ön"}]}
+        if "generation_id_eq" in q:
+            return {"fuel_type_id": [{"id": 1, "name": "Benzin"}]}
+        if "category_id_eq" in q:
+            return {"generation_id": [{"id": int(gid), "name": f"{g[0]} - {g[1]}, {g[2]}"} for gid, g in live.items()]}
+        if years:
+            return {"category_id": [{"id": 1, "name": "Sedan"}]}
+        return {"generation_years": [2019, 2005], "title": {"model": "Optima"}}
+
+    def setUp(self):
+        self.calls = []
+        self.real = posting.fetch_form_data
+        posting.fetch_form_data = self.fake_source
+
+    def tearDown(self):
+        posting.fetch_form_data = self.real
+
+    def test_every_year_step_sends_the_year_as_from_and_to(self):
+        posting.crawl_model_every_year("8", "119", delay=0)
+        sent = [q["generation_years"] for q in self.calls if "generation_years" in q]
+        self.assertTrue(sent)
+        for years in sent:
+            self.assertEqual(len(years), 2, years)
+            self.assertEqual(years[0], years[1], years)
+
+    def test_a_year_gets_only_the_generations_of_that_year(self):
+        out = posting.crawl_model_every_year("8", "119", delay=0)
+        self.assertEqual(sorted(out["yearTrees"]["2005"]["1"]["gens"]), ["32", "45"])
+        self.assertEqual(sorted(out["yearTrees"]["2019"]["1"]["gens"]), ["232"])
+        mods = {m["id"]: m for g in out["generations"] for c in g["categories"] for m in c["modifications"]}
+        self.assertEqual(mods["2320"]["offeredYears"], [2019])  # IV Restaylinq: not offered in 2005
+
+    def test_year_range_is_closed(self):
+        self.assertEqual(posting.year_range(2005), [2005, 2005])
+
+
 class EmptyStepMidModel(EveryYearCrawl):
     """A block that starts in the middle of a model (the source answers 200 with empty lists) must
     not leave a truncated tree that is then compared/recorded as if it were the source's answer."""

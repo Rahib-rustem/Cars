@@ -22,7 +22,8 @@ capture of the source's own ad-posting page):
   GET /api/v2/catalog/form_data.json?is_key=true
       &q[make_id_eq]=<makeId>
       &q[model_id_eq]=<modelId>            (once make picked)
-      &q[generation_years][]=<year>        (once a year is picked)
+      &q[generation_years][]=<year>&q[generation_years][]=<year>
+                                           (once a year is picked — TWICE, see year_range)
       &q[category_id_eq]=<categoryId>      (once body type is picked)
       &q[generation_id_eq]=<generationId>  (once generation is picked)
       &q[fuel_type_id_eq]=<fuelTypeId>
@@ -78,6 +79,19 @@ REQUEST_HEADERS = {
 }
 
 DEFAULT_DELAY = 0.3
+
+
+YEAR_QUERY = "closed-range"
+
+
+def year_range(year: int | str) -> list[int | str]:
+    """The source reads q[generation_years][] as a range [from, to], not as one year: a single value
+    is an open range "from that year on". The posting page itself sends the year twice. Sending it
+    once (as this script did until 2026-11-03) answered every later year's bodies and generations
+    too — Kia Optima 2005 Sedan gave all 8 generations up to 2018 – 2020 instead of the 3 the page
+    shows — and that was copied into offeredYears for Kia, Land Rover, Changan, LADA and Hyundai
+    (docs/catalog-parity/ROOT-CAUSES-PLAN.md §11)."""
+    return [year, year]
 
 
 def build_query(q: dict[str, Any]) -> str:
@@ -237,7 +251,7 @@ def crawl_model(
 
     for year in years:
         time.sleep(delay)
-        year_q = {**base_q, "generation_years": [year]}
+        year_q = {**base_q, "generation_years": year_range(year)}
         cat_resp = fetch_form_data(year_q)
         categories = cat_resp.get("category_id") or []
 
@@ -348,7 +362,7 @@ def crawl_model(
         if probe_year == expanded_year[(cat_id, gen_id)]:
             continue
         time.sleep(delay)
-        probe_q = {**base_q, "generation_years": [probe_year], "category_id_eq": cat_id, "generation_id_eq": gen_id}
+        probe_q = {**base_q, "generation_years": year_range(probe_year), "category_id_eq": cat_id, "generation_id_eq": gen_id}
         fuels_now = sorted(str(f.get("id")) for f in fetch_form_data(probe_q).get("fuel_type_id") or [])
         before = expanded_fuels.get((cat_id, gen_id), {})
         if fuels_now != sorted(before):
@@ -430,7 +444,7 @@ def crawl_model_every_year(
 
     for year in years:
         time.sleep(delay)
-        year_q = {**base_q, "generation_years": [year]}
+        year_q = {**base_q, "generation_years": year_range(year)}
         ytree = year_trees.setdefault(str(year), {})
         for cat in step(year_q, "category_id", f"{year}"):
             cat_id, cat_name = str(cat.get("id")), cat.get("name") or ""
@@ -505,8 +519,10 @@ def crawl_model_every_year(
         gen["categories"] = [{**cat, "modifications": list(cat["modifications"].values())}
                              for cat in gen["categories"].values()]
         generations.append(gen)
+    # yearQuery marks how the year was asked, so year-dependent values from crawls made before the
+    # closed-range fix (no marker) are never taken over (apply-verified-snapshots.py).
     return {"modelId": model_id, "modelName": resolved_model_name, "generations": generations,
-            "yearTrees": year_trees, "sourceConflicts": conflicts}
+            "yearTrees": year_trees, "sourceConflicts": conflicts, "yearQuery": YEAR_QUERY}
 
 
 def main() -> int:
