@@ -39,6 +39,10 @@ class DashboardInquiryResponse {
 
     this.createdAt,
 
+    this.dealerNote,
+
+    this.dealerStatus,
+
     this.id,
 
     this.lastMessageAt,
@@ -80,6 +84,12 @@ class DashboardInquiryResponse {
   @JsonKey(name: r'createdAt', required: false, includeIfNull: false)
   final DateTime? createdAt;
 
+  @JsonKey(name: r'dealerNote', required: false, includeIfNull: false)
+  final String? dealerNote;
+
+  @JsonKey(name: r'dealerStatus', required: false, includeIfNull: false)
+  final DashboardInquiryResponseDealerStatusEnum? dealerStatus;
+
   @JsonKey(name: r'id', required: false, includeIfNull: false)
   final int? id;
 
@@ -109,6 +119,8 @@ class DashboardInquiryResponse {
           other.contactName == contactName &&
           other.contactPhone == contactPhone &&
           other.createdAt == createdAt &&
+          other.dealerNote == dealerNote &&
+          other.dealerStatus == dealerStatus &&
           other.id == id &&
           other.lastMessageAt == lastMessageAt &&
           other.message == message &&
@@ -127,6 +139,8 @@ class DashboardInquiryResponse {
       contactName.hashCode +
       contactPhone.hashCode +
       createdAt.hashCode +
+      dealerNote.hashCode +
+      dealerStatus.hashCode +
       id.hashCode +
       lastMessageAt.hashCode +
       message.hashCode +
@@ -142,4 +156,24 @@ class DashboardInquiryResponse {
   String toString() {
     return toJson().toString();
   }
+}
+
+enum DashboardInquiryResponseDealerStatusEnum {
+  @JsonValue(r'NEW')
+  NEW(r'NEW'),
+  @JsonValue(r'CONTACTED')
+  CONTACTED(r'CONTACTED'),
+  @JsonValue(r'NEGOTIATING')
+  NEGOTIATING(r'NEGOTIATING'),
+  @JsonValue(r'SOLD')
+  SOLD(r'SOLD'),
+  @JsonValue(r'CLOSED')
+  CLOSED(r'CLOSED');
+
+  const DashboardInquiryResponseDealerStatusEnum(this.value);
+
+  final String value;
+
+  @override
+  String toString() => value;
 }

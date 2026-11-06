@@ -23,6 +23,10 @@ import 'package:avtoline_mobile/src/features/business/presentation/business_appl
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_screen.dart';
 import 'package:avtoline_mobile/src/features/salon/presentation/salon_preview_screen.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:avtoline_mobile/src/features/dashboard/presentation/listing_stats_screen.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/reply_templates_screen.dart';
+import 'package:avtoline_mobile/src/features/team/presentation/team_invitations_screen.dart';
+import 'package:avtoline_mobile/src/features/team/presentation/team_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_directory_screen.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_list_screen.dart';
@@ -229,6 +233,30 @@ class InquiriesRoute extends GoRouteData with $InquiriesRoute {
       const InquiriesScreen();
 }
 
+@TypedGoRoute<TeamRoute>(path: '/team')
+class TeamRoute extends GoRouteData with $TeamRoute {
+  const TeamRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const TeamScreen();
+}
+
+@TypedGoRoute<TeamInvitationsRoute>(path: '/team-invitations')
+class TeamInvitationsRoute extends GoRouteData with $TeamInvitationsRoute {
+  const TeamInvitationsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const TeamInvitationsScreen();
+}
+
+@TypedGoRoute<ReplyTemplatesRoute>(path: '/reply-templates')
+class ReplyTemplatesRoute extends GoRouteData with $ReplyTemplatesRoute {
+  const ReplyTemplatesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const ReplyTemplatesScreen();
+}
+
 @TypedGoRoute<InquiryDetailRoute>(path: '/inquiries/:inquiryId')
 class InquiryDetailRoute extends GoRouteData with $InquiryDetailRoute {
   const InquiryDetailRoute({required this.inquiryId});
@@ -354,13 +382,27 @@ class DashboardRoute extends GoRouteData with $DashboardRoute {
       const DashboardScreen();
 }
 
-@TypedGoRoute<EditListingRoute>(path: '/listings/:listingId/edit')
-class EditListingRoute extends GoRouteData with $EditListingRoute {
-  const EditListingRoute({required this.listingId});
+@TypedGoRoute<ListingStatsRoute>(path: '/listings/:listingId/stats')
+class ListingStatsRoute extends GoRouteData with $ListingStatsRoute {
+  const ListingStatsRoute({required this.listingId});
 
   final int listingId;
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      ListingFormScreen(listingId: listingId);
+      ListingStatsScreen(listingId: listingId);
+}
+
+@TypedGoRoute<EditListingRoute>(path: '/listings/:listingId/edit')
+class EditListingRoute extends GoRouteData with $EditListingRoute {
+  const EditListingRoute({required this.listingId, this.publish = false});
+
+  final int listingId;
+
+  /// Opened from a bulk-import draft: the form says so and submits as "Publish".
+  final bool publish;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      ListingFormScreen(listingId: listingId, publishDraft: publish);
 }

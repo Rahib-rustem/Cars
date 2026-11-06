@@ -36,6 +36,13 @@ vi.mock('../services/dashboardApi', () => ({
   },
 }));
 
+const dealerRole = { current: 'OWNER' as 'OWNER' | 'MANAGER' | 'STAFF' | null };
+vi.mock('../hooks/useDealerRole', () => ({
+  useDealerRole: () => dealerRole.current,
+  canManage: (r: string | null) => r === 'OWNER' || r === 'MANAGER',
+  invalidateDealerRole: () => undefined,
+}));
+
 function renderShell() {
   return render(
     <I18nProvider initialDictionary={az}>

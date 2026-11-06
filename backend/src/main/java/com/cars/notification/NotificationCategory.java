@@ -20,5 +20,11 @@ public enum NotificationCategory {
     /** Buyer/dealer: business application rejected */
     BUSINESS_REJECTED,
     /** Admin: government customs calculator rates changed, or its API went down / recovered */
-    CUSTOMS_RATE_CHANGE
+    CUSTOMS_RATE_CHANGE,
+    /** Dealer: last week's views / phone reveals / inquiries (Monday morning, can be switched off) */
+    WEEKLY_REPORT,
+    /** Dealer: bulk-import drafts untouched for 53 days — deleted in 7 days */
+    LISTING_DRAFT_EXPIRING,
+    /** Someone with an account was invited to a salon's team */
+    TEAM_INVITATION
 }

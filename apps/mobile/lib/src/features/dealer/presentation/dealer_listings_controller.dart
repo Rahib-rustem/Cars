@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_make.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
 
 /// Same paginated-load/load-more shape as [FavoritesListController] — kept
@@ -23,6 +26,13 @@ final class DealerListingsController extends ChangeNotifier {
   bool loadingMore = false;
   bool partialFailure = false;
 
+  /// The salon's live makes (brand chips); empty when it has one make or
+  /// the call failed — the chips are a shortcut, never a blocker.
+  List<DealerMake> makes = const [];
+
+  /// The chip in force; `null` = all makes.
+  String? selectedMake;
+
   Future<void> load() async {
     final revision = ++_requestRevision;
     loading = true;
@@ -30,7 +40,13 @@ final class DealerListingsController extends ChangeNotifier {
     partialFailure = false;
     _notify();
 
-    final result = await _repository.getDealerListings(dealerId: _dealerId);
+    if (makes.isEmpty) {
+      unawaited(_loadMakes());
+    }
+    final result = await _repository.getDealerListings(
+      dealerId: _dealerId,
+      make: selectedMake,
+    );
     if (_disposed || revision != _requestRevision) return;
     loading = false;
     switch (result) {
@@ -53,6 +69,7 @@ final class DealerListingsController extends ChangeNotifier {
     _notify();
     final result = await _repository.getDealerListings(
       dealerId: _dealerId,
+      make: selectedMake,
       page: current.page + 1,
     );
     if (_disposed || revision != _requestRevision) return;
@@ -70,6 +87,24 @@ final class DealerListingsController extends ChangeNotifier {
         partialFailure = true;
     }
     _notify();
+  }
+
+  /// Switches the grid to one make (`null` = all) and reloads from page 0.
+  /// The current grid stays up while the new page loads (no skeleton flash,
+  /// chips stay put).
+  Future<void> selectMake(String? make) async {
+    if (make == selectedMake) return;
+    selectedMake = make;
+    await load();
+  }
+
+  Future<void> _loadMakes() async {
+    final result = await _repository.getDealerMakes(_dealerId);
+    if (_disposed) return;
+    if (result case Success(value: final value)) {
+      makes = value;
+      _notify();
+    }
   }
 
   void _notify() {

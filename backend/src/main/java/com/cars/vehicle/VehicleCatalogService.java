@@ -2270,6 +2270,82 @@ public class VehicleCatalogService {
         return groups;
     }
 
+    /**
+     * Bulk import: a make / model a dealer typed → the catalog's own spelling. A name that is not
+     * in the catalog stays unmatched (never guessed); {@code *Suggestion} carries the closest
+     * catalog name within 2 edits, only as a hint for the error message.
+     */
+    public record CatalogNameMatch(String make, String model, String makeSuggestion, String modelSuggestion) {
+    }
+
+    public CatalogNameMatch matchMakeModel(String makeName, String modelName) {
+        if (catalog == null || catalog.getMakes() == null) {
+            return new CatalogNameMatch(null, null, null, null);
+        }
+        String makeId = findMakeIdByName(makeName);
+        if (makeId == null) {
+            String suggestion = closestName(makeName, catalog.getMakes().stream().map(VehicleMakeEntry::getName).toList());
+            return new CatalogNameMatch(null, null, suggestion, null);
+        }
+        VehicleMakeEntry make = makesById.get(makeId);
+        List<String> modelNames = new ArrayList<>();
+        if (make.getModels() != null) {
+            make.getModels().forEach(m -> modelNames.add(m.getName()));
+        }
+        if (make.getModelGroups() != null) {
+            make.getModelGroups().stream().filter(g -> g.getModels() != null)
+                    .forEach(g -> g.getModels().forEach(m -> modelNames.add(m.getName())));
+        }
+        String normalizedModel = StringUtils.hasText(modelName) ? normalizeLabel(modelName) : "";
+        String model = modelNames.stream()
+                .filter(n -> StringUtils.hasText(n) && normalizeLabel(n).equals(normalizedModel))
+                .findFirst()
+                .orElse(null);
+        return new CatalogNameMatch(make.getName(), model, null, model == null ? closestName(modelName, modelNames) : null);
+    }
+
+    private String closestName(String typed, List<String> names) {
+        if (!StringUtils.hasText(typed)) {
+            return null;
+        }
+        String target = normalizeLabel(typed);
+        String best = null;
+        int bestDistance = 3;
+        for (String name : names) {
+            if (!StringUtils.hasText(name)) {
+                continue;
+            }
+            int d = editDistance(target, normalizeLabel(name));
+            if (d < bestDistance) {
+                bestDistance = d;
+                best = name;
+            }
+        }
+        return best;
+    }
+
+    private static int editDistance(String a, String b) {
+        if (Math.abs(a.length() - b.length()) > 2) {
+            return Integer.MAX_VALUE;
+        }
+        int[] prev = new int[b.length() + 1];
+        int[] cur = new int[b.length() + 1];
+        for (int j = 0; j <= b.length(); j++) {
+            prev[j] = j;
+        }
+        for (int i = 1; i <= a.length(); i++) {
+            cur[0] = i;
+            for (int j = 1; j <= b.length(); j++) {
+                int cost = a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1;
+                cur[j] = Math.min(Math.min(cur[j - 1] + 1, prev[j] + 1), prev[j - 1] + cost);
+            }
+            int[] t = prev;
+            prev = cur;
+            cur = t;
+        }
+        return prev[b.length()];
+    }
+
     private String findMakeIdByName(String makeName) {
         if (!StringUtils.hasText(makeName) || catalog == null || catalog.getMakes() == null) {
             return null;

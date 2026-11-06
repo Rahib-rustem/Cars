@@ -1,5 +1,6 @@
 import { cn } from '@/design-system';
 import type { ReactNode } from 'react';
+import { formatGroupedDigits } from '@cars/shared';
 
 interface StatCardProps {
   label: string;
@@ -24,7 +25,9 @@ export function StatCard({ label, value, icon, color = 'blue' }: StatCardProps) 
           {icon}
         </div>
       </div>
-      <p className="mt-3 text-3xl font-bold text-gray-900">{value}</p>
+      <p className="mt-3 text-3xl font-bold tabular-nums text-gray-900">
+        {typeof value === 'number' ? formatGroupedDigits(value) : value}
+      </p>
     </div>
   );
 }

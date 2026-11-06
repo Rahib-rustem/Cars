@@ -197,6 +197,7 @@ class MobileInquiryControllerApi {
   /// Parameters:
   /// * [page]
   /// * [size]
+  /// * [dealerStatus]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -209,6 +210,7 @@ class MobileInquiryControllerApi {
   Future<Response<MobileInquiryPageResponse>> list({
     int? page = 0,
     int? size = 20,
+    String? dealerStatus,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -227,6 +229,7 @@ class MobileInquiryControllerApi {
     final _queryParameters = <String, dynamic>{
       if (page != null) r'page': page,
       if (size != null) r'size': size,
+      if (dealerStatus != null) r'dealerStatus': dealerStatus,
     };
 
     final _response = await _dio.request<Object>(

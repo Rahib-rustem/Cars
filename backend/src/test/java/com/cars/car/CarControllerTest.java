@@ -135,13 +135,13 @@ class CarControllerTest {
         Pageable bumpAware = PageRequest.of(0, 12, CatalogSort.NEWEST);
         var car = CarResponse.builder().id(1L).make("BMW").model("X5")
                 .priceCurrency(PriceCurrency.AZN).price(BigDecimal.valueOf(45000)).build();
-        when(carService.getDealerCars(7L, null, bumpAware))
+        when(carService.getDealerCars(7L, null, null, bumpAware))
                 .thenReturn(new PageImpl<>(java.util.List.of(car), bumpAware, 1));
 
-        var response = controller.getDealerCars(7L, null, requested);
+        var response = controller.getDealerCars(7L, null, null, requested);
 
         assertEquals(1, response.getBody().getContent().size());
-        verify(carService).getDealerCars(7L, null, bumpAware);
+        verify(carService).getDealerCars(7L, null, null, bumpAware);
     }
 
     private HttpServletRequest requestFromIp(String ip) {

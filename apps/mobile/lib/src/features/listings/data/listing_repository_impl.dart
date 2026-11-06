@@ -2,6 +2,7 @@ import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/dashboard/data/stats_mapping.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
@@ -230,6 +231,7 @@ final class ListingRepositoryImpl implements ListingRepository {
       make: source.make?.trim() ?? '',
       model: source.model?.trim() ?? '',
       status: switch (status) {
+        CarResponseStatusEnum.DRAFT => ManagedListingStatus.draft,
         CarResponseStatusEnum.PENDING_REVIEW =>
           ManagedListingStatus.pendingReview,
         CarResponseStatusEnum.ACTIVE => ManagedListingStatus.active,
@@ -245,6 +247,28 @@ final class ListingRepositoryImpl implements ListingRepository {
       rejectionReason: source.rejectionReason?.trim(),
       createdAt: source.createdAt,
       bumpedAt: source.bumpedAt,
+      stats30d: mapStatsTotals(source.stats30d),
+      createdByName: source.createdByName,
+      marketPrice: mapMarketPrice(source.marketPrice),
+    );
+  }
+
+  /// `available=false` (too few similar listings) maps to nothing at all.
+  static ListingMarketPrice? mapMarketPrice(MarketPrice? source) {
+    if (source == null || source.available != true) return null;
+    final median = source.median;
+    final position = switch (source.position) {
+      MarketPricePositionEnum.BELOW => MarketPosition.below,
+      MarketPricePositionEnum.MARKET => MarketPosition.market,
+      MarketPricePositionEnum.ABOVE => MarketPosition.above,
+      _ => null,
+    };
+    if (median == null || position == null) return null;
+    return ListingMarketPrice(
+      position: position,
+      median: median,
+      comparableCount: source.comparableCount ?? 0,
+      currency: source.currency?.value,
     );
   }
 

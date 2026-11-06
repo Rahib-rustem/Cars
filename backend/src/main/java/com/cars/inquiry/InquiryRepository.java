@@ -31,11 +31,12 @@ public interface InquiryRepository extends JpaRepository<Inquiry, Long> {
             "WHERE i.buyer.id = :userId OR o.id = :userId")
     Page<Inquiry> findMyInquiries(@Param("userId") Long userId, Pageable pageable);
 
-    /** Mobile unified inbox also includes inquiries received by a dealer account. */
+    /** Mobile unified inbox also includes inquiries received by a dealer account — the owner's
+     * or, since 2026-11-05, the salon a team member works in. */
     @EntityGraph(attributePaths = {"car", "car.dealer", "car.dealer.user", "car.owner", "car.media"})
     @Query("SELECT DISTINCT i FROM Inquiry i LEFT JOIN i.car c LEFT JOIN c.owner o " +
             "LEFT JOIN c.dealer d LEFT JOIN d.user du " +
-            "WHERE i.buyer.id = :userId OR o.id = :userId OR du.id = :userId")
+            "WHERE i.buyer.id = :userId OR o.id = :userId OR du.id = :userId OR d.id IN (SELECT op.dealer.id FROM DealerOperator op WHERE op.user.id = :userId AND op.status = com.cars.dealer.DealerOperator.Status.ACTIVE)")
     Page<Inquiry> findMobileInquiries(@Param("userId") Long userId, Pageable pageable);
 
     /** Threads with something new for this user to see — each side tracks its own unread
@@ -50,9 +51,14 @@ public interface InquiryRepository extends JpaRepository<Inquiry, Long> {
             "LEFT JOIN c.dealer d LEFT JOIN d.user du " +
             "WHERE (i.buyer.id = :userId AND i.buyerRead = false) " +
             "OR (o.id = :userId AND i.read = false) " +
-            "OR (du.id = :userId AND i.read = false)")
+            "OR ((du.id = :userId OR d.id IN (SELECT op.dealer.id FROM DealerOperator op WHERE op.user.id = :userId AND op.status = com.cars.dealer.DealerOperator.Status.ACTIVE)) AND i.read = false)")
     long countMobileUnreadByUserId(@Param("userId") Long userId);
     Page<Inquiry> findByCarDealerIdAndRead(Long dealerId, boolean read, Pageable pageable);
+
+    Page<Inquiry> findByCarDealerIdAndDealerStatus(Long dealerId, InquiryDealerStatus status, Pageable pageable);
+
+    @Query("SELECT i.dealerStatus, COUNT(i) FROM Inquiry i WHERE i.car.dealer.id = :dealerId GROUP BY i.dealerStatus")
+    java.util.List<Object[]> countByDealerStatus(@Param("dealerId") Long dealerId);
     long countByCarDealerIdAndReadFalse(Long dealerId);
     long countByCarDealerIdAndCreatedAtAfter(Long dealerId, java.time.LocalDateTime after);
 

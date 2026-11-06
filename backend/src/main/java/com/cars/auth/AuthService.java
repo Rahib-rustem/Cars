@@ -153,6 +153,13 @@ public class AuthService {
             throw ApiErrors.unauthorized(ErrorCode.AUTH_ACCOUNT_DISABLED);
         }
 
+        // Email + password is the admin panel's sign-in only. Dealers and buyers sign in with
+        // phone + OTP (owner decision 2026-11-05) — a password left on an old dealer account must
+        // not stay a second way in.
+        if (user.getRole() != Role.ADMIN) {
+            throw ApiErrors.forbidden(ErrorCode.AUTH_PASSWORD_LOGIN_ADMIN_ONLY);
+        }
+
         loginRateLimiter.clear(email, clientIp);
 
         Long dealerId = dealerRepository.findByUserId(user.getId())
@@ -194,7 +201,10 @@ public class AuthService {
 
     @Transactional
     public ForgotPasswordResponse forgotPassword(String email, String clientApp) {
-        Optional<User> userOpt = userRepository.findByEmail(email.trim());
+        // Only admins have password sign-in, so only admins get a reset link — same answer either
+        // way so the endpoint does not reveal which emails exist or what role they have.
+        Optional<User> userOpt = userRepository.findByEmail(email.trim())
+                .filter(u -> u.getRole() == Role.ADMIN);
         if (userOpt.isEmpty()) {
             return ForgotPasswordResponse.builder()
                     .message("If an account exists, a reset link has been sent")
@@ -300,6 +310,10 @@ public class AuthService {
         }
 
         User user = resetToken.getUser();
+        if (user.getRole() != Role.ADMIN) {
+            // A link issued before password sign-in became admin-only — it can no longer set one.
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_RESET_TOKEN_INVALID);
+        }
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
         userRepository.save(user);
         refreshTokenService.revokeAllForUser(user.getId());
@@ -331,19 +345,6 @@ public class AuthService {
             return adminFrontendUrl;
         }
         return frontendUrl;
-    }
-
-    @Transactional
-    public void changePassword(Long userId, ChangePasswordRequest request) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> ApiErrors.unauthorized(ErrorCode.AUTH_USER_NOT_FOUND));
-
-        if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
-            throw ApiErrors.unauthorized(ErrorCode.AUTH_CURRENT_PASSWORD_INCORRECT);
-        }
-
-        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
-        userRepository.save(user);
     }
 
     private AuthSession buildAuthSession(User user, Long dealerId, boolean issueRefresh) {

@@ -74,6 +74,7 @@ export {
 export {
   buildCarPageMeta,
   buildDealerPageMeta,
+  buildDealerMakePageMeta,
   buildHubPageMeta,
   toNextMetadata,
   type PageMeta,

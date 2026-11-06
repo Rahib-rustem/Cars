@@ -119,3 +119,13 @@ olunub**. Frontend/e2e üçün ayrıca inquiry spec-i yoxdur (yalnız `create-li
 - `InquiryResponse.canSend` sahəsi həmişə `true` hardcode edilib — heç bir real məhdudiyyət yoxdur.
 - `ErrorCode.INQUIRY_AWAITING_REPLY` elan olunub, amma heç yerdə atılmır — köhnə tək-cavab (V20)
   modelinin qalığıdır, silinməyib.
+
+---
+
+## Salonun sorğu idarəsi (2026-11-05)
+
+**Əvvəl:** sorğuda yalnız oxunub/oxunmayıb var idi. **İndi:** salonun öz mərhələsi (`dealer_status`:
+NEW / CONTACTED / NEGOTIATING / SOLD / CLOSED), şəxsi qeydi (`dealer_note`) və tez cavab şablonları
+(`dealer_reply_templates`). İlk salon cavabı NEW-i CONTACTED edir. Alıcı bunları heç vaxt görmür.
+Ətraflı: [`flows/dealer-inquiries/FLOW.md`](./flows/dealer-inquiries/FLOW.md).
+

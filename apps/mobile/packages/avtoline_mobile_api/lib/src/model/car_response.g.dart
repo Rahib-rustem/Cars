@@ -37,6 +37,8 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse createdAt(DateTime? createdAt);
 
+  CarResponse createdByName(String? createdByName);
+
   CarResponse creditAvailable(bool? creditAvailable);
 
   CarResponse creditRate(num? creditRate);
@@ -109,6 +111,8 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse marketName(String? marketName);
 
+  CarResponse marketPrice(MarketPrice? marketPrice);
+
   CarResponse media(List<MediaItem>? media);
 
   CarResponse mileage(int? mileage);
@@ -149,6 +153,8 @@ abstract class _$CarResponseCWProxy {
 
   CarResponse slug(String? slug);
 
+  CarResponse stats30d(StatsTotals? stats30d);
+
   CarResponse status(CarResponseStatusEnum? status);
 
   CarResponse transmission(CarResponseTransmissionEnum? transmission);
@@ -184,6 +190,7 @@ abstract class _$CarResponseCWProxy {
     String? contactPhone,
     String? country,
     DateTime? createdAt,
+    String? createdByName,
     bool? creditAvailable,
     num? creditRate,
     List<DutyLineItem>? customsDutyBreakdown,
@@ -220,6 +227,7 @@ abstract class _$CarResponseCWProxy {
     String? makeId,
     String? marketId,
     String? marketName,
+    MarketPrice? marketPrice,
     List<MediaItem>? media,
     int? mileage,
     CarResponseMileageUnitEnum? mileageUnit,
@@ -240,6 +248,7 @@ abstract class _$CarResponseCWProxy {
     String? rejectionReason,
     int? seats,
     String? slug,
+    StatsTotals? stats30d,
     CarResponseStatusEnum? status,
     CarResponseTransmissionEnum? transmission,
     bool? transportIncluded,
@@ -307,6 +316,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
 
   @override
   CarResponse createdAt(DateTime? createdAt) => this(createdAt: createdAt);
+
+  @override
+  CarResponse createdByName(String? createdByName) =>
+      this(createdByName: createdByName);
 
   @override
   CarResponse creditAvailable(bool? creditAvailable) =>
@@ -435,6 +448,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   CarResponse marketName(String? marketName) => this(marketName: marketName);
 
   @override
+  CarResponse marketPrice(MarketPrice? marketPrice) =>
+      this(marketPrice: marketPrice);
+
+  @override
   CarResponse media(List<MediaItem>? media) => this(media: media);
 
   @override
@@ -504,6 +521,9 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
   CarResponse slug(String? slug) => this(slug: slug);
 
   @override
+  CarResponse stats30d(StatsTotals? stats30d) => this(stats30d: stats30d);
+
+  @override
   CarResponse status(CarResponseStatusEnum? status) => this(status: status);
 
   @override
@@ -548,6 +568,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? contactPhone = const $CopyWithPlaceholder(),
     Object? country = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
+    Object? createdByName = const $CopyWithPlaceholder(),
     Object? creditAvailable = const $CopyWithPlaceholder(),
     Object? creditRate = const $CopyWithPlaceholder(),
     Object? customsDutyBreakdown = const $CopyWithPlaceholder(),
@@ -584,6 +605,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? makeId = const $CopyWithPlaceholder(),
     Object? marketId = const $CopyWithPlaceholder(),
     Object? marketName = const $CopyWithPlaceholder(),
+    Object? marketPrice = const $CopyWithPlaceholder(),
     Object? media = const $CopyWithPlaceholder(),
     Object? mileage = const $CopyWithPlaceholder(),
     Object? mileageUnit = const $CopyWithPlaceholder(),
@@ -604,6 +626,7 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
     Object? rejectionReason = const $CopyWithPlaceholder(),
     Object? seats = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
+    Object? stats30d = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
     Object? transmission = const $CopyWithPlaceholder(),
     Object? transportIncluded = const $CopyWithPlaceholder(),
@@ -671,6 +694,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
           : createdAt as DateTime?,
+      createdByName: createdByName == const $CopyWithPlaceholder()
+          ? _value.createdByName
+          // ignore: cast_nullable_to_non_nullable
+          : createdByName as String?,
       creditAvailable: creditAvailable == const $CopyWithPlaceholder()
           ? _value.creditAvailable
           // ignore: cast_nullable_to_non_nullable
@@ -817,6 +844,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.marketName
           // ignore: cast_nullable_to_non_nullable
           : marketName as String?,
+      marketPrice: marketPrice == const $CopyWithPlaceholder()
+          ? _value.marketPrice
+          // ignore: cast_nullable_to_non_nullable
+          : marketPrice as MarketPrice?,
       media: media == const $CopyWithPlaceholder()
           ? _value.media
           // ignore: cast_nullable_to_non_nullable
@@ -898,6 +929,10 @@ class _$CarResponseCWProxyImpl implements _$CarResponseCWProxy {
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String?,
+      stats30d: stats30d == const $CopyWithPlaceholder()
+          ? _value.stats30d
+          // ignore: cast_nullable_to_non_nullable
+          : stats30d as StatsTotals?,
       status: status == const $CopyWithPlaceholder()
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
@@ -973,6 +1008,7 @@ CarResponse _$CarResponseFromJson(
       'createdAt',
       (v) => v == null ? null : DateTime.parse(v as String),
     ),
+    createdByName: $checkedConvert('createdByName', (v) => v as String?),
     creditAvailable: $checkedConvert('creditAvailable', (v) => v as bool?),
     creditRate: $checkedConvert('creditRate', (v) => v as num?),
     customsDutyBreakdown: $checkedConvert(
@@ -1035,6 +1071,10 @@ CarResponse _$CarResponseFromJson(
     makeId: $checkedConvert('makeId', (v) => v as String?),
     marketId: $checkedConvert('marketId', (v) => v as String?),
     marketName: $checkedConvert('marketName', (v) => v as String?),
+    marketPrice: $checkedConvert(
+      'marketPrice',
+      (v) => v == null ? null : MarketPrice.fromJson(v as Map<String, dynamic>),
+    ),
     media: $checkedConvert(
       'media',
       (v) => (v as List<dynamic>?)
@@ -1075,6 +1115,10 @@ CarResponse _$CarResponseFromJson(
     rejectionReason: $checkedConvert('rejectionReason', (v) => v as String?),
     seats: $checkedConvert('seats', (v) => (v as num?)?.toInt()),
     slug: $checkedConvert('slug', (v) => v as String?),
+    stats30d: $checkedConvert(
+      'stats30d',
+      (v) => v == null ? null : StatsTotals.fromJson(v as Map<String, dynamic>),
+    ),
     status: $checkedConvert(
       'status',
       (v) => $enumDecodeNullable(_$CarResponseStatusEnumEnumMap, v),
@@ -1111,6 +1155,7 @@ Map<String, dynamic> _$CarResponseToJson(
   'contactPhone': ?instance.contactPhone,
   'country': ?instance.country,
   'createdAt': ?instance.createdAt?.toIso8601String(),
+  'createdByName': ?instance.createdByName,
   'creditAvailable': ?instance.creditAvailable,
   'creditRate': ?instance.creditRate,
   'customsDutyBreakdown': ?instance.customsDutyBreakdown
@@ -1151,6 +1196,7 @@ Map<String, dynamic> _$CarResponseToJson(
   'makeId': ?instance.makeId,
   'marketId': ?instance.marketId,
   'marketName': ?instance.marketName,
+  'marketPrice': ?instance.marketPrice?.toJson(),
   'media': ?instance.media?.map((e) => e.toJson()).toList(),
   'mileage': ?instance.mileage,
   'mileageUnit': ?_$CarResponseMileageUnitEnumEnumMap[instance.mileageUnit],
@@ -1172,6 +1218,7 @@ Map<String, dynamic> _$CarResponseToJson(
   'rejectionReason': ?instance.rejectionReason,
   'seats': ?instance.seats,
   'slug': ?instance.slug,
+  'stats30d': ?instance.stats30d?.toJson(),
   'status': ?_$CarResponseStatusEnumEnumMap[instance.status],
   'transmission': ?_$CarResponseTransmissionEnumEnumMap[instance.transmission],
   'transportIncluded': ?instance.transportIncluded,
@@ -1229,6 +1276,7 @@ const _$CarResponsePriceCurrencyEnumEnumMap = {
 };
 
 const _$CarResponseStatusEnumEnumMap = {
+  CarResponseStatusEnum.DRAFT: 'DRAFT',
   CarResponseStatusEnum.PENDING_REVIEW: 'PENDING_REVIEW',
   CarResponseStatusEnum.ACTIVE: 'ACTIVE',
   CarResponseStatusEnum.SOLD: 'SOLD',

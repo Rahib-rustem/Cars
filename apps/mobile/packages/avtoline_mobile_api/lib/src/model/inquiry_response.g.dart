@@ -27,6 +27,10 @@ abstract class _$InquiryResponseCWProxy {
 
   InquiryResponse createdAt(DateTime? createdAt);
 
+  InquiryResponse dealerNote(String? dealerNote);
+
+  InquiryResponse dealerStatus(InquiryResponseDealerStatusEnum? dealerStatus);
+
   InquiryResponse id(int? id);
 
   InquiryResponse lastMessageAt(DateTime? lastMessageAt);
@@ -56,6 +60,8 @@ abstract class _$InquiryResponseCWProxy {
     String? contactName,
     String? contactPhone,
     DateTime? createdAt,
+    String? dealerNote,
+    InquiryResponseDealerStatusEnum? dealerStatus,
     int? id,
     DateTime? lastMessageAt,
     String? message,
@@ -107,6 +113,14 @@ class _$InquiryResponseCWProxyImpl implements _$InquiryResponseCWProxy {
   InquiryResponse createdAt(DateTime? createdAt) => this(createdAt: createdAt);
 
   @override
+  InquiryResponse dealerNote(String? dealerNote) =>
+      this(dealerNote: dealerNote);
+
+  @override
+  InquiryResponse dealerStatus(InquiryResponseDealerStatusEnum? dealerStatus) =>
+      this(dealerStatus: dealerStatus);
+
+  @override
   InquiryResponse id(int? id) => this(id: id);
 
   @override
@@ -145,6 +159,8 @@ class _$InquiryResponseCWProxyImpl implements _$InquiryResponseCWProxy {
     Object? contactName = const $CopyWithPlaceholder(),
     Object? contactPhone = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
+    Object? dealerNote = const $CopyWithPlaceholder(),
+    Object? dealerStatus = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),
     Object? lastMessageAt = const $CopyWithPlaceholder(),
     Object? message = const $CopyWithPlaceholder(),
@@ -193,6 +209,14 @@ class _$InquiryResponseCWProxyImpl implements _$InquiryResponseCWProxy {
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
           : createdAt as DateTime?,
+      dealerNote: dealerNote == const $CopyWithPlaceholder()
+          ? _value.dealerNote
+          // ignore: cast_nullable_to_non_nullable
+          : dealerNote as String?,
+      dealerStatus: dealerStatus == const $CopyWithPlaceholder()
+          ? _value.dealerStatus
+          // ignore: cast_nullable_to_non_nullable
+          : dealerStatus as InquiryResponseDealerStatusEnum?,
       id: id == const $CopyWithPlaceholder()
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
@@ -250,6 +274,12 @@ InquiryResponse _$InquiryResponseFromJson(Map<String, dynamic> json) =>
           'createdAt',
           (v) => v == null ? null : DateTime.parse(v as String),
         ),
+        dealerNote: $checkedConvert('dealerNote', (v) => v as String?),
+        dealerStatus: $checkedConvert(
+          'dealerStatus',
+          (v) =>
+              $enumDecodeNullable(_$InquiryResponseDealerStatusEnumEnumMap, v),
+        ),
         id: $checkedConvert('id', (v) => (v as num?)?.toInt()),
         lastMessageAt: $checkedConvert(
           'lastMessageAt',
@@ -287,12 +317,23 @@ Map<String, dynamic> _$InquiryResponseToJson(
   'contactName': ?instance.contactName,
   'contactPhone': ?instance.contactPhone,
   'createdAt': ?instance.createdAt?.toIso8601String(),
+  'dealerNote': ?instance.dealerNote,
+  'dealerStatus':
+      ?_$InquiryResponseDealerStatusEnumEnumMap[instance.dealerStatus],
   'id': ?instance.id,
   'lastMessageAt': ?instance.lastMessageAt?.toIso8601String(),
   'message': ?instance.message,
   'messages': ?instance.messages?.map((e) => e.toJson()).toList(),
   'read': ?instance.read,
   'viewerRole': ?_$InquiryResponseViewerRoleEnumEnumMap[instance.viewerRole],
+};
+
+const _$InquiryResponseDealerStatusEnumEnumMap = {
+  InquiryResponseDealerStatusEnum.NEW: 'NEW',
+  InquiryResponseDealerStatusEnum.CONTACTED: 'CONTACTED',
+  InquiryResponseDealerStatusEnum.NEGOTIATING: 'NEGOTIATING',
+  InquiryResponseDealerStatusEnum.SOLD: 'SOLD',
+  InquiryResponseDealerStatusEnum.CLOSED: 'CLOSED',
 };
 
 const _$InquiryResponseViewerRoleEnumEnumMap = {

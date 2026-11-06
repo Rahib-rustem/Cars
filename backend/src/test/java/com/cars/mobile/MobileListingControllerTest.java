@@ -33,6 +33,7 @@ class MobileListingControllerTest {
     private ListingReportService listingReportService;
     private PriceOutlierService priceOutlierService;
     private com.cars.customs.CustomsDutyService customsDutyService;
+    private com.cars.dashboard.DashboardService dashboardService;
     private User buyer;
 
     @BeforeEach
@@ -43,9 +44,11 @@ class MobileListingControllerTest {
         listingReportService = mock(ListingReportService.class);
         priceOutlierService = mock(PriceOutlierService.class);
         customsDutyService = mock(com.cars.customs.CustomsDutyService.class);
+        dashboardService = mock(com.cars.dashboard.DashboardService.class);
         controller = new MobileListingController(
                 carService, submissionService, policyService, listingReportService, priceOutlierService,
-                customsDutyService);
+                customsDutyService, dashboardService, mock(com.cars.dashboard.BulkListingService.class),
+                mock(com.cars.dealer.DealerRepository.class));
         buyer = User.builder().id(42L).phone("+994501112233").role(Role.BUYER).build();
     }
 

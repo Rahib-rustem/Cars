@@ -5,6 +5,7 @@ import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/data/catalog_listing_mapper.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/data/dealer_remote_data_source.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_make.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
@@ -98,12 +99,14 @@ final class DealerRepositoryImpl implements DealerRepository {
   @override
   Future<Result<CatalogPage>> getDealerListings({
     required int dealerId,
+    String? make,
     int page = 0,
     int size = 12,
   }) async {
     try {
       final response = await _remote.getDealerListings(
         dealerId: dealerId,
+        make: make,
         page: page,
         size: size,
       );
@@ -116,6 +119,20 @@ final class DealerRepositoryImpl implements DealerRepository {
           hasNextPage: response.hasNextPage ?? false,
         ),
       );
+    } on Object catch (error) {
+      return Failure(_failureMapper.from(error));
+    }
+  }
+
+  @override
+  Future<Result<List<DealerMake>>> getDealerMakes(int dealerId) async {
+    try {
+      final rows = await _remote.getDealerMakes(dealerId);
+      return Success([
+        for (final row in rows)
+          if (row.make?.trim().isNotEmpty == true)
+            DealerMake(make: row.make!.trim(), count: row.count ?? 0),
+      ]);
     } on Object catch (error) {
       return Failure(_failureMapper.from(error));
     }

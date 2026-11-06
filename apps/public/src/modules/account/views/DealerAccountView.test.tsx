@@ -38,12 +38,6 @@ vi.mock('../services/accountApi', () => ({
   },
 }));
 
-vi.mock('@/modules/dashboard/services/dashboardApi', () => ({
-  dashboardApi: {
-    changePassword: vi.fn(),
-  },
-}));
-
 function renderView() {
   return render(
     <I18nProvider initialDictionary={az}>
@@ -126,5 +120,11 @@ describe('DealerAccountView — profile (name + email)', () => {
     expect(patchUser).toHaveBeenCalledWith(
       expect.objectContaining({ firstName: 'Elvin', lastName: 'Məmmədov', email: 'rashad@example.com' }),
     );
+  });
+
+  it('has no password section — sign-in is phone + OTP only', () => {
+    const { container } = renderView();
+    expect(container.querySelector('input[type="password"]')).toBeNull();
+    expect(screen.queryByText('Şifrəni dəyiş')).toBeNull();
   });
 });

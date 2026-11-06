@@ -224,6 +224,10 @@ public class Car {
     @Column(updatable = false)
     private LocalDateTime createdAt;
 
+    /** Team member who created it (V119); null = before teams, i.e. the owner. */
+    @Column(name = "created_by_user_id")
+    private Long createdByUserId;
+
     @LastModifiedDate
     private LocalDateTime updatedAt;
 

@@ -12,6 +12,7 @@ import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listi
 
 class ListingReviewSection extends ConsumerStatefulWidget {
   const ListingReviewSection({
+    this.publishDraft = false,
     required this.draft,
     required this.submit,
     required this.onSuccess,
@@ -19,6 +20,7 @@ class ListingReviewSection extends ConsumerStatefulWidget {
     super.key,
   });
 
+  final bool publishDraft;
   final ListingDraft draft;
   final ListingSubmitController submit;
   final VoidCallback onSuccess;
@@ -104,7 +106,9 @@ class _ListingReviewSectionState extends ConsumerState<ListingReviewSection> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : Text(
-                  draft.listingId == null
+                  widget.publishDraft
+                      ? context.l10n.listingEditPublishDraft
+                      : draft.listingId == null
                       ? context.l10n.listingSubmit
                       : context.l10n.listingUpdate,
                 ),

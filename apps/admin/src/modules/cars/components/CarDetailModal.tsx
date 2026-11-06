@@ -45,6 +45,7 @@ import {
 const MEDIA_PREVIEW_CAP = 9;
 
 const STATUS_COLORS: Record<CarStatus, 'orange' | 'green' | 'red' | 'blue' | 'gray'> = {
+  DRAFT: 'gray',
   PENDING_REVIEW: 'orange',
   ACTIVE: 'green',
   REJECTED: 'red',
@@ -54,6 +55,7 @@ const STATUS_COLORS: Record<CarStatus, 'orange' | 'green' | 'red' | 'blue' | 'gr
 };
 
 const STATUS_LABELS: Record<CarStatus, string> = {
+  DRAFT: t('status.draft'),
   PENDING_REVIEW: t('status.pending'),
   ACTIVE: t('status.active'),
   REJECTED: t('status.rejected'),

@@ -43,7 +43,11 @@ test faylına malikdir (§5). Əsas namespace-lər:
 | `/account/**` | `MobileAccountController` | Profil, parametrlər |
 | `/devices` | `MobileDeviceController` | Push/device qeydiyyatı, revoke |
 | `/app-config` | `MobileAppConfigController` | min version, maintenance, feature gates |
-| `/dealers/**`, `/dashboard/**` | `MobileDealerController`, `MobileDashboardController` | Avtosalon profili və KPI icmalı |
+| `/dealers/**`, `/dashboard/**` | `MobileDealerController`, `MobileDashboardController` | Avtosalon profili, KPI icmalı və analitika (`/dashboard/stats?period=7d\|30d` — `current`/`previous`; `/dashboard/listings/{id}/stats?days=1..90`; 2026-11-05) |
+| `/notifications/preferences[/{category}]` | `MobileNotificationController` | Söndürülə bilən bildirişlər (dilerin həftəlik hesabatı; 2026-11-05) |
+| `/dashboard/inquiries/{id}`, `/dashboard/inquiries/status-counts`, `/dashboard/reply-templates[/{id}]`, `/inquiries?dealerStatus=` | `MobileDashboardController`, `MobileInquiryController` | Salonun sorğu mərhələsi, qeydi, şablonları (2026-11-05) |
+| `/dashboard/team…`, `/team/invitations…` | `MobileTeamController` | Diler komandası və dəvətin qəbulu (2026-11-05) |
+| `/listings/bulk` | `MobileListingController` | Dilerin toplu əməliyyatları — web-in `/api/dashboard/listings/bulk` ilə eyni servis (2026-11-05); `CarResponse.status`-da yeni `DRAFT` dəyəri |
 | `/search/**` | `MobileSearchController` | Marka/model axtarış təklifləri |
 | `/inquiries/**` | `MobileInquiryController` | Alıcı-satıcı mesajlaşma |
 | `/favorites/**` | `MobileFavoritesController` | Seçilmişlər |

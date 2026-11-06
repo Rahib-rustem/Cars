@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Car } from '@cars/types';
 import az from '@cars/shared/i18n/translations/az';
@@ -115,7 +116,16 @@ describe('DashboardView', () => {
     getStats.mockReset();
     getMyListings.mockReset();
     getSalon.mockReset();
-    getStats.mockResolvedValue({ activeListings: 2, pendingListings: 1, totalViews: 10, inquiriesThisMonth: 0 });
+    getStats.mockImplementation((period: string) => Promise.resolve({
+      activeListings: 2, pendingListings: 1, totalViews: 10, inquiriesThisMonth: 0,
+      period,
+      current: period === '30d'
+        ? { views: 400, phoneReveals: 30, favorites: 6, inquiries: 9 }
+        : { views: 150, phoneReveals: 12, favorites: 0, inquiries: 3 },
+      previous: period === '30d'
+        ? { views: 400, phoneReveals: 10, favorites: 2, inquiries: 9 }
+        : { views: 100, phoneReveals: 16, favorites: 0, inquiries: 0 },
+    }));
     getSalon.mockResolvedValue({ published: null, pending: null });
   });
 
@@ -136,5 +146,36 @@ describe('DashboardView', () => {
 
     const link = await screen.findByRole('link', { name: new RegExp(az['action.loadMore']) });
     expect(link).toHaveAttribute('href', '/dashboard/listings');
+  });
+
+  it('shows the last 7 days against the 7 before, and switches to 30 days', async () => {
+    getMyListings.mockResolvedValue({ content: [], totalElements: 0, totalPages: 0, number: 0, first: true, last: true, empty: true });
+    const user = userEvent.setup();
+    renderView();
+
+    expect(await screen.findByTestId('activity-views')).toHaveTextContent('150');
+    expect(screen.getByTestId('activity-views-delta')).toHaveTextContent('50%');
+    expect(screen.getByTestId('activity-phoneReveals-delta')).toHaveTextContent('25%');
+    expect(screen.getByTestId('activity-inquiries-delta')).toHaveTextContent(az['dash.stats.new']);
+    expect(screen.getByTestId('activity-favorites-delta')).toHaveTextContent(az['dash.stats.noChange']);
+    expect(getStats).toHaveBeenCalledWith('7d');
+
+    await user.click(screen.getByRole('button', { name: az['dash.stats.period.30d'] }));
+    expect(getStats).toHaveBeenCalledWith('30d');
+    await waitFor(() => expect(screen.getByTestId('activity-views')).toHaveTextContent('400'));
+    expect(screen.getByTestId('activity-phoneReveals-delta')).toHaveTextContent('200%');
+  });
+
+  it('a failed period switch keeps the cards and says why', async () => {
+    getMyListings.mockResolvedValue({ content: [], totalElements: 0, totalPages: 0, number: 0, first: true, last: true, empty: true });
+    const user = userEvent.setup();
+    renderView();
+    await screen.findByTestId('activity-views');
+    getStats.mockRejectedValueOnce({ response: { data: { code: 'analytics.range_invalid' } } });
+
+    await user.click(screen.getByRole('button', { name: az['dash.stats.period.30d'] }));
+
+    expect(await screen.findByText(/90 gündən uzun/)).toBeInTheDocument();
+    expect(screen.getByTestId('activity-views')).toHaveTextContent('150');
   });
 });

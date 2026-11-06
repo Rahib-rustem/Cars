@@ -7,6 +7,7 @@ import { CheckCircleIcon, EditIcon, MoreHorizontalIcon, TrashIcon } from '@cars/
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { dashboardApi } from '../services/dashboardApi';
+import { useDealerRole } from '../hooks/useDealerRole';
 import type { CarStatus } from '@cars/types';
 
 interface Props {
@@ -22,6 +23,7 @@ export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
   const confirm = useConfirm();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
+  const role = useDealerRole();
 
   async function handleMarkSold() {
     const ok = await confirm({
@@ -81,14 +83,15 @@ export function ListingActionsMenu({ id, status, onDone, editPath }: Props) {
           disabled: busy,
         }]
       : []),
-    {
+    // A salon's STAFF cannot delete (server-enforced); everyone else can.
+    ...(role === 'STAFF' ? [] : [{
       key: 'delete',
       label: t('action.delete'),
       icon: <TrashIcon size={16} />,
       onClick: handleDelete,
       variant: 'danger' as const,
       disabled: busy,
-    },
+    }]),
   ];
 
   return (

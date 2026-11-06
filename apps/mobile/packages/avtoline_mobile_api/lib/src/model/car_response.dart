@@ -5,6 +5,8 @@
 // ignore_for_file: unused_element
 import 'package:avtoline_mobile_api/src/model/duty_line_item.dart';
 import 'package:avtoline_mobile_api/src/model/media_item.dart';
+import 'package:avtoline_mobile_api/src/model/stats_totals.dart';
+import 'package:avtoline_mobile_api/src/model/market_price.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -47,6 +49,8 @@ class CarResponse {
     this.country,
 
     this.createdAt,
+
+    this.createdByName,
 
     this.creditAvailable,
 
@@ -120,6 +124,8 @@ class CarResponse {
 
     this.marketName,
 
+    this.marketPrice,
+
     this.media,
 
     this.mileage,
@@ -159,6 +165,8 @@ class CarResponse {
     this.seats,
 
     this.slug,
+
+    this.stats30d,
 
     this.status,
 
@@ -220,6 +228,9 @@ class CarResponse {
 
   @JsonKey(name: r'createdAt', required: false, includeIfNull: false)
   final DateTime? createdAt;
+
+  @JsonKey(name: r'createdByName', required: false, includeIfNull: false)
+  final String? createdByName;
 
   @JsonKey(name: r'creditAvailable', required: false, includeIfNull: false)
   final bool? creditAvailable;
@@ -337,6 +348,9 @@ class CarResponse {
   @JsonKey(name: r'marketName', required: false, includeIfNull: false)
   final String? marketName;
 
+  @JsonKey(name: r'marketPrice', required: false, includeIfNull: false)
+  final MarketPrice? marketPrice;
+
   @JsonKey(name: r'media', required: false, includeIfNull: false)
   final List<MediaItem>? media;
 
@@ -401,6 +415,9 @@ class CarResponse {
   @JsonKey(name: r'slug', required: false, includeIfNull: false)
   final String? slug;
 
+  @JsonKey(name: r'stats30d', required: false, includeIfNull: false)
+  final StatsTotals? stats30d;
+
   @JsonKey(name: r'status', required: false, includeIfNull: false)
   final CarResponseStatusEnum? status;
 
@@ -440,6 +457,7 @@ class CarResponse {
           other.contactPhone == contactPhone &&
           other.country == country &&
           other.createdAt == createdAt &&
+          other.createdByName == createdByName &&
           other.creditAvailable == creditAvailable &&
           other.creditRate == creditRate &&
           other.customsDutyBreakdown == customsDutyBreakdown &&
@@ -476,6 +494,7 @@ class CarResponse {
           other.makeId == makeId &&
           other.marketId == marketId &&
           other.marketName == marketName &&
+          other.marketPrice == marketPrice &&
           other.media == media &&
           other.mileage == mileage &&
           other.mileageUnit == mileageUnit &&
@@ -496,6 +515,7 @@ class CarResponse {
           other.rejectionReason == rejectionReason &&
           other.seats == seats &&
           other.slug == slug &&
+          other.stats30d == stats30d &&
           other.status == status &&
           other.transmission == transmission &&
           other.transportIncluded == transportIncluded &&
@@ -520,6 +540,7 @@ class CarResponse {
       contactPhone.hashCode +
       country.hashCode +
       createdAt.hashCode +
+      createdByName.hashCode +
       creditAvailable.hashCode +
       creditRate.hashCode +
       customsDutyBreakdown.hashCode +
@@ -556,6 +577,7 @@ class CarResponse {
       makeId.hashCode +
       marketId.hashCode +
       marketName.hashCode +
+      marketPrice.hashCode +
       media.hashCode +
       mileage.hashCode +
       mileageUnit.hashCode +
@@ -576,6 +598,7 @@ class CarResponse {
       rejectionReason.hashCode +
       seats.hashCode +
       slug.hashCode +
+      stats30d.hashCode +
       status.hashCode +
       transmission.hashCode +
       transportIncluded.hashCode +
@@ -718,6 +741,8 @@ enum CarResponsePriceCurrencyEnum {
 }
 
 enum CarResponseStatusEnum {
+  @JsonValue(r'DRAFT')
+  DRAFT(r'DRAFT'),
   @JsonValue(r'PENDING_REVIEW')
   PENDING_REVIEW(r'PENDING_REVIEW'),
   @JsonValue(r'ACTIVE')

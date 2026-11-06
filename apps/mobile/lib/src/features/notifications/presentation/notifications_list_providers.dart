@@ -10,10 +10,20 @@ import 'package:avtoline_mobile/src/features/notifications/data/notifications_re
 import 'package:avtoline_mobile/src/features/notifications/data/notifications_repository_impl.dart';
 import 'package:avtoline_mobile/src/features/notifications/domain/notifications_repository.dart';
 import 'package:avtoline_mobile/src/features/notifications/presentation/notifications_unread_badge_controller.dart';
+import 'package:avtoline_mobile/src/features/notifications/data/notification_preferences_repository_impl.dart';
+import 'package:avtoline_mobile/src/features/notifications/domain/notification_preferences_repository.dart';
 
 final notificationsApiProvider = Provider<MobileNotificationsApi>(
   (ref) => MobileNotificationsApi(ref.watch(dioProvider)),
 );
+
+final notificationPreferencesRepositoryProvider =
+    Provider<NotificationPreferencesRepository>(
+      (ref) => NotificationPreferencesRepositoryImpl(
+        ref.watch(notificationsApiProvider),
+        const FailureMapper(),
+      ),
+    );
 
 final notificationsRemoteDataSourceProvider =
     Provider<NotificationsRemoteDataSource>(

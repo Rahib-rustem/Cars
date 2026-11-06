@@ -296,6 +296,38 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """, nativeQuery = true)
     List<Object[]> findSitemapEntriesExcludingOrder();
 
+    /**
+     * Makes in a dealer's public storefront with their live-listing counts, most stocked first.
+     * Rows: [make, count]. {@code includeOrder=false} hides by-order listings like the storefront does.
+     */
+    @Query(value = """
+            SELECT c.make, COUNT(*) AS cnt
+            FROM cars c
+            WHERE c.dealer_id = :dealerId
+              AND c.status = 'ACTIVE'
+              AND (:includeOrder OR c.available_by_order IS NULL OR c.available_by_order = false)
+            GROUP BY c.make
+            ORDER BY cnt DESC, c.make ASC
+            """, nativeQuery = true)
+    List<Object[]> countActiveMakesForDealer(@Param("dealerId") Long dealerId,
+                                             @Param("includeOrder") boolean includeOrder);
+
+    /**
+     * Sitemap rows for live salons: one row per (salon, make) with at least one live listing.
+     * Rows: [dealerSlug, make, lastModified].
+     */
+    @Query(value = """
+            SELECT d.slug, c.make, MAX(COALESCE(c.updated_at, c.created_at))
+            FROM dealers d
+            JOIN cars c ON c.dealer_id = d.id
+            WHERE d.salon_status = 'ACTIVE'
+              AND d.slug IS NOT NULL
+              AND c.status = 'ACTIVE'
+              AND (:includeOrder OR c.available_by_order IS NULL OR c.available_by_order = false)
+            GROUP BY d.slug, c.make
+            """, nativeQuery = true)
+    List<Object[]> findSalonSitemapRows(@Param("includeOrder") boolean includeOrder);
+
     @Query(value = """
             SELECT c.slug,
                    COALESCE(c.updated_at, c.created_at),
@@ -467,4 +499,16 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             LIMIT :limit
             """, nativeQuery = true)
     List<Object[]> searchModelsFuzzy(@Param("q") String query, @Param("limit") int limit);
+
+    /** Seller user ids (dealer owner, else private owner) of listings in a status changed in a window —
+     * one id per listing, resolved in the query so no lazy association is touched outside a session. */
+    @Query("SELECT COALESCE(du.id, o.id) FROM Car c LEFT JOIN c.dealer d LEFT JOIN d.user du LEFT JOIN c.owner o "
+            + "WHERE c.status = :status AND c.updatedAt BETWEEN :from AND :to")
+    java.util.List<Long> findSellerUserIdsByStatusAndUpdatedAtBetween(@Param("status") CarStatus status,
+                                                                      @Param("from") java.time.LocalDateTime from,
+                                                                      @Param("to") java.time.LocalDateTime to);
+
+    @Query("SELECT c.id FROM Car c WHERE c.status = :status AND c.updatedAt < :cutoff")
+    java.util.List<Long> findIdsByStatusAndUpdatedAtBefore(@Param("status") CarStatus status,
+                                                           @Param("cutoff") java.time.LocalDateTime cutoff);
 }

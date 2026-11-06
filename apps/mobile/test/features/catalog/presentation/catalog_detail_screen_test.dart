@@ -29,6 +29,7 @@ import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalo
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/listing_card_price_row_view.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_make.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
 import 'package:flutter/material.dart';
@@ -1090,9 +1091,14 @@ final class _FakeDealerRepository implements DealerRepository {
   @override
   Future<Result<CatalogPage>> getDealerListings({
     required int dealerId,
+    String? make,
     int page = 0,
     int size = 12,
   }) => throw UnimplementedError();
+
+  @override
+  Future<Result<List<DealerMake>>> getDealerMakes(int dealerId) async =>
+      const Success(<DealerMake>[]);
 }
 
 final class _FakeContentSharer implements ContentSharer {

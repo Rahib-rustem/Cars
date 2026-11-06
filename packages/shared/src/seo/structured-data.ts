@@ -84,13 +84,31 @@ export function carListingSchema(car: Car) {
   });
 }
 
-export function dealerSchema(dealer: DealerPublic) {
+/**
+ * AutoDealer for a salon page. {@code makes} (the salon's live stock by brand) becomes `brand`.
+ * Working hours are free text in the profile, not schema.org's "Mo-Fr 09:00-18:00" format, so
+ * they are left out rather than emitted invalid.
+ */
+export function dealerSchema(dealer: DealerPublic, makes: string[] = []) {
+  const covers = (dealer.coverPhotoUrls ?? []).filter((u): u is string => Boolean(u?.trim()));
+  const images = [...new Set([dealer.logoUrl, ...covers, dealer.coverPhotoUrl].filter((u): u is string => Boolean(u)))];
+  const amenities = [
+    dealer.offersFinancing && 'Financing',
+    dealer.offersTradeIn && 'Trade-in',
+    dealer.offersWarranty && 'Warranty',
+    dealer.offersTestDrive && 'Test drive',
+  ].filter((name): name is string => Boolean(name));
   return compact({
     '@context': 'https://schema.org',
     '@type': 'AutoDealer',
     name: dealer.companyName,
     description: dealer.description ?? undefined,
-    image: dealer.logoUrl ?? undefined,
+    image: images.length > 1 ? images : images[0],
+    sameAs: dealer.website || undefined,
+    brand: makes.length ? makes.map((name) => ({ '@type': 'Brand', name })) : undefined,
+    amenityFeature: amenities.length
+      ? amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true }))
+      : undefined,
     telephone: dealer.phone ?? undefined,
     email: dealer.contactEmail ?? undefined,
     url: dealer.slug

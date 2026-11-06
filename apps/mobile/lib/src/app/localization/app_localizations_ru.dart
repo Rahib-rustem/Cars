@@ -469,6 +469,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dealerListingsSectionTitle => 'Объявления';
 
   @override
+  String get dealerMakesAll => 'Все';
+
+  @override
   String get dealerListingsLoadError => 'Не удалось загрузить объявления';
 
   @override
@@ -1299,6 +1302,426 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dashboardNoResults => 'Нет результатов.';
+
+  @override
+  String get dashboardActivityTitle => 'Активность ваших объявлений';
+
+  @override
+  String get dashboardPeriod7d => 'Последние 7 дней';
+
+  @override
+  String get dashboardPeriod30d => 'Последние 30 дней';
+
+  @override
+  String get dashboardPeriod90d => 'Последние 90 дней';
+
+  @override
+  String get dashboardStatViews => 'Просмотры';
+
+  @override
+  String get dashboardStatPhoneReveals => 'Показы телефона';
+
+  @override
+  String get dashboardStatFavorites => 'В избранном';
+
+  @override
+  String get dashboardStatInquiries => 'Запросы';
+
+  @override
+  String get dashboardStatNew => 'новое';
+
+  @override
+  String get dashboardStatNoChange => 'без изменений';
+
+  @override
+  String get dashboardStatVsPrevious => 'к прошлому периоду';
+
+  @override
+  String get dashboardStatsLast30 => 'Последние 30 дней';
+
+  @override
+  String get dashboardStatsOpen => 'Статистика';
+
+  @override
+  String get statsColViews => 'Просм.';
+
+  @override
+  String get statsColPhone => 'Звонки';
+
+  @override
+  String get statsColFavorites => 'Избр.';
+
+  @override
+  String get statsColInquiries => 'Запросы';
+
+  @override
+  String get marketPriceBelow => 'Дешевле рынка';
+
+  @override
+  String get marketPriceMarket => 'По рыночной цене';
+
+  @override
+  String get marketPriceAbove => 'Дороже рынка';
+
+  @override
+  String marketPriceMedian(int count, String price) {
+    return 'Медиана $count похожих объявлений: $price';
+  }
+
+  @override
+  String dashboardStatsLoadFailed(String reason) {
+    return 'Статистика не загрузилась: $reason';
+  }
+
+  @override
+  String get managedListingStatusDraft => 'Черновик';
+
+  @override
+  String get managedListingDraftHint => 'Черновик — пока его никто не видит.';
+
+  @override
+  String get managedListingPublishDraft => 'Добавить фото и опубликовать';
+
+  @override
+  String get managedListingsImportHint =>
+      'Массовая загрузка (Excel/CSV) — на компьютере: avtoline.az → Панель → Массовая загрузка';
+
+  @override
+  String get listingEditDraftBanner =>
+      'Это черновик: добавьте фото и нажмите «Опубликовать», чтобы отправить на проверку.';
+
+  @override
+  String get listingEditPublishDraft => 'Опубликовать';
+
+  @override
+  String bulkSelected(int count) {
+    return 'Выбрано: $count';
+  }
+
+  @override
+  String get bulkSelect => 'Выбрать';
+
+  @override
+  String get bulkMarkSold => 'Продано';
+
+  @override
+  String get bulkBump => 'Поднять';
+
+  @override
+  String get bulkChangePrice => 'Изменить цену';
+
+  @override
+  String get bulkDelete => 'Удалить';
+
+  @override
+  String bulkDeleteConfirm(int count) {
+    return 'Удалить объявлений: $count? Это нельзя отменить.';
+  }
+
+  @override
+  String get bulkCancel => 'Отмена';
+
+  @override
+  String get bulkPriceTitle => 'Цена выбранных объявлений';
+
+  @override
+  String get bulkPricePercent => 'В процентах (%)';
+
+  @override
+  String get bulkPriceAmount => 'Суммой';
+
+  @override
+  String get bulkPriceValue => 'Изменение';
+
+  @override
+  String get bulkPriceHint => 'Отрицательное число снижает: -5 (%) или -500';
+
+  @override
+  String get bulkPriceReview =>
+      'Опубликованные объявления с новой ценой снова уйдут на проверку (черновики — нет).';
+
+  @override
+  String get bulkPriceBelowZero => 'Новая цена должна быть больше нуля.';
+
+  @override
+  String get bulkApply => 'Применить';
+
+  @override
+  String bulkDone(int count) {
+    return 'Обновлено объявлений: $count';
+  }
+
+  @override
+  String get bulkFailedTitle => 'Не удалось для этих объявлений';
+
+  @override
+  String bulkFailedItem(String title, String reason) {
+    return '$title: $reason';
+  }
+
+  @override
+  String get bulkReasonNotApplicable =>
+      'действие не подходит к текущему статусу объявления';
+
+  @override
+  String get bulkReasonPriceInvalid => 'новая цена должна быть больше нуля';
+
+  @override
+  String get bulkReasonBumpCooldown =>
+      'не прошло 24 часа — поднять пока нельзя';
+
+  @override
+  String get bulkReasonNotOwned => 'объявление не ваше';
+
+  @override
+  String get inquiryStageNew => 'Новый';
+
+  @override
+  String get inquiryStageContacted => 'Связались';
+
+  @override
+  String get inquiryStageNegotiating => 'Переговоры';
+
+  @override
+  String get inquiryStageSold => 'Продано';
+
+  @override
+  String get inquiryStageClosed => 'Закрыт';
+
+  @override
+  String get inquiryStageAll => 'Все';
+
+  @override
+  String inquiryStageWithCount(String stage, int count) {
+    return '$stage · $count';
+  }
+
+  @override
+  String get inquiryDealerSheetTitle => 'Этап и заметка';
+
+  @override
+  String get inquiryDealerNoNote => 'Без заметки';
+
+  @override
+  String get inquiryDealerEdit => 'Изменить';
+
+  @override
+  String get replyTemplatesShort => 'Шаблоны';
+
+  @override
+  String get inquiryDealerNote => 'Заметка';
+
+  @override
+  String get inquiryDealerNoteHint => 'Видите только вы — покупатель не видит.';
+
+  @override
+  String get inquiryDealerSave => 'Сохранить';
+
+  @override
+  String get inquiryDealerSaved => 'Сохранено';
+
+  @override
+  String inquiryDealerSaveFailed(String reason) {
+    return 'Не сохранено: $reason';
+  }
+
+  @override
+  String get inquiryMarkCarSoldTitle => 'Отметить объявление проданным?';
+
+  @override
+  String get inquiryMarkCarSoldBody =>
+      'Этот запрос закончился продажей. Отметить и объявление как проданное?';
+
+  @override
+  String get inquiryMarkCarSoldYes => 'Да, отметить проданным';
+
+  @override
+  String get inquiryInsertTemplate => 'Шаблон';
+
+  @override
+  String get inquiryNoTemplates => 'Шаблонов пока нет.';
+
+  @override
+  String get replyTemplatesTitle => 'Шаблоны быстрых ответов';
+
+  @override
+  String get replyTemplatesIntro =>
+      'Ответы, которые вы пишете часто. Вставляются кнопкой «Шаблон» — можно изменить перед отправкой.';
+
+  @override
+  String get replyTemplatesAdd => 'Добавить шаблон';
+
+  @override
+  String get replyTemplatesName => 'Название';
+
+  @override
+  String get replyTemplatesText => 'Текст';
+
+  @override
+  String get replyTemplatesDelete => 'Удалить';
+
+  @override
+  String replyTemplatesDeleteConfirm(String title) {
+    return 'Удалить шаблон «$title»?';
+  }
+
+  @override
+  String replyTemplatesCount(int count) {
+    return '$count / 20';
+  }
+
+  @override
+  String get replyTemplatesEmpty => 'Шаблонов пока нет. Начните с примера:';
+
+  @override
+  String get replyTemplatesSampleAvailableTitle => 'В продаже';
+
+  @override
+  String get replyTemplatesSampleAvailableBody =>
+      'Здравствуйте! Машина ещё продаётся. Приезжайте посмотреть.';
+
+  @override
+  String get replyTemplatesSampleAddressTitle => 'Адрес';
+
+  @override
+  String get replyTemplatesSampleAddressBody =>
+      'Адрес салона: … Работаем 10:00–19:00.';
+
+  @override
+  String get replyTemplatesSampleCreditTitle => 'Кредит';
+
+  @override
+  String get replyTemplatesSampleCreditBody =>
+      'Эту машину можно купить и в кредит. Позвоните, чтобы узнать условия.';
+
+  @override
+  String get replyTemplatesManage => 'Управлять шаблонами';
+
+  @override
+  String get teamTitle => 'Команда';
+
+  @override
+  String get teamIntro =>
+      'Люди, работающие в вашем салоне. Каждый входит со своего телефона.';
+
+  @override
+  String get teamRoleOwner => 'Владелец';
+
+  @override
+  String get teamRoleManager => 'Менеджер';
+
+  @override
+  String get teamRoleStaff => 'Продавец';
+
+  @override
+  String get teamRoleManagerHint =>
+      'Может удалять объявления, массовые действия, приглашать продавцов';
+
+  @override
+  String get teamRoleStaffHint =>
+      'Создаёт и редактирует объявления, отвечает на запросы';
+
+  @override
+  String teamCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get teamInvitations => 'Ожидающие приглашения';
+
+  @override
+  String get teamInvite => 'Пригласить';
+
+  @override
+  String get teamPhone => 'Номер телефона';
+
+  @override
+  String get teamSend => 'Отправить приглашение';
+
+  @override
+  String get teamSmsFailed => 'SMS не отправлено';
+
+  @override
+  String get teamResend => 'Отправить снова';
+
+  @override
+  String get teamCancel => 'Отменить';
+
+  @override
+  String get teamRemove => 'Удалить из команды';
+
+  @override
+  String teamRemoveConfirm(String name) {
+    return 'Удалить $name из команды? Доступ к салону закроется сразу.';
+  }
+
+  @override
+  String get teamLeave => 'Выйти из команды';
+
+  @override
+  String get teamLeaveConfirm =>
+      'Выйти из команды салона? Доступ закроется сразу.';
+
+  @override
+  String get teamInvited => 'Приглашение отправлено';
+
+  @override
+  String teamActionFailed(String reason) {
+    return 'Не удалось: $reason';
+  }
+
+  @override
+  String get teamYou => 'вы';
+
+  @override
+  String teamCreatedBy(String name) {
+    return 'Создал: $name';
+  }
+
+  @override
+  String get teamMyInvitationsTitle => 'Приглашения в команду';
+
+  @override
+  String get teamMyInvitationsNone => 'Открытых приглашений нет.';
+
+  @override
+  String teamMyInvitationAs(String salon, String role) {
+    return '$salon — $role';
+  }
+
+  @override
+  String get teamAccept => 'Принять';
+
+  @override
+  String get teamDecline => 'Отклонить';
+
+  @override
+  String get teamAccepted => 'Вы в команде.';
+
+  @override
+  String get listingStatsTitle => 'Статистика объявления';
+
+  @override
+  String get listingStatsEmpty =>
+      'За этот период активности пока нет. Просмотры и звонки появятся здесь, пока объявление опубликовано.';
+
+  @override
+  String get listingStatsChartLabel => 'Просмотры и показы телефона по дням';
+
+  @override
+  String get listingStatsDay => 'День';
+
+  @override
+  String get notificationPrefWeeklyReport => 'Еженедельный отчёт';
+
+  @override
+  String get notificationPrefWeeklyReportHint =>
+      'Каждый понедельник: просмотры, звонки и запросы за прошлую неделю';
+
+  @override
+  String notificationPrefSaveFailed(String reason) {
+    return 'Настройка не сохранена: $reason';
+  }
 
   @override
   String get profileEmailInvalid =>

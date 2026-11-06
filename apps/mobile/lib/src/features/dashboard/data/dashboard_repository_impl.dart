@@ -3,6 +3,8 @@ import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/dashboard/data/dashboard_remote_data_source.dart';
+import 'package:avtoline_mobile/src/features/dashboard/data/stats_mapping.dart';
+import 'package:avtoline_mobile/src/features/dashboard/domain/listing_stats.dart';
 import 'package:avtoline_mobile/src/features/dashboard/domain/dealer_stats.dart';
 import 'package:avtoline_mobile/src/features/dashboard/domain/dashboard_listing.dart';
 import 'package:avtoline_mobile/src/features/dashboard/domain/dashboard_repository.dart';
@@ -16,15 +18,46 @@ final class DashboardRepositoryImpl implements DashboardRepository {
   final FailureMapper _failureMapper;
 
   @override
-  Future<Result<DealerStats>> getStats() => _guard(() async {
-    final source = await _remote.getStats();
-    return DealerStats(
-      activeListings: source.activeListings ?? 0,
-      pendingListings: source.pendingListings ?? 0,
-      totalViews: source.totalViews ?? 0,
-      inquiriesThisMonth: source.inquiriesThisMonth ?? 0,
-    );
-  });
+  Future<Result<DealerStats>> getStats({StatsPeriod period = StatsPeriod.d7}) =>
+      _guard(() async {
+        final source = await _remote.getStats(period: period.code);
+        return DealerStats(
+          activeListings: source.activeListings ?? 0,
+          pendingListings: source.pendingListings ?? 0,
+          totalViews: source.totalViews ?? 0,
+          inquiriesThisMonth: source.inquiriesThisMonth ?? 0,
+          period: StatsPeriod.values.firstWhere(
+            (p) => p.code == source.period,
+            orElse: () => period,
+          ),
+          current: mapStatsTotals(source.current) ?? ListingStatsTotals.zero,
+          previous: mapStatsTotals(source.previous) ?? ListingStatsTotals.zero,
+        );
+      });
+
+  @override
+  Future<Result<ListingDailyStats>> getListingStats(int id, {int days = 30}) =>
+      _guard(() async {
+        final source = await _remote.getListingStats(id, days: days);
+        return ListingDailyStats(
+          carId: source.carId ?? id,
+          carTitle: source.carTitle ?? '',
+          days: [
+            for (final day in source.days ?? const <DayStats>[])
+              if (day.day != null)
+                ListingDayStats(
+                  day: day.day!,
+                  totals: ListingStatsTotals(
+                    views: day.views ?? 0,
+                    phoneReveals: day.phoneReveals ?? 0,
+                    favorites: day.favorites ?? 0,
+                    inquiries: day.inquiries ?? 0,
+                  ),
+                ),
+          ],
+          totals: mapStatsTotals(source.totals) ?? ListingStatsTotals.zero,
+        );
+      });
 
   @override
   Future<Result<List<DashboardListing>>> getRecentListings() =>
@@ -64,6 +97,8 @@ final class DashboardRepositoryImpl implements DashboardRepository {
   ManagedListingStatus _mapStatus(
     MobileDashboardListingResponseStatusEnum? status,
   ) => switch (status) {
+    MobileDashboardListingResponseStatusEnum.DRAFT =>
+      ManagedListingStatus.draft,
     MobileDashboardListingResponseStatusEnum.ACTIVE =>
       ManagedListingStatus.active,
     MobileDashboardListingResponseStatusEnum.SOLD => ManagedListingStatus.sold,

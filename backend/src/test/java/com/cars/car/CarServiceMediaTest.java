@@ -34,7 +34,7 @@ class CarServiceMediaTest {
         carMediaRepository = mock(CarMediaRepository.class);
         carService = new CarService(
                 null, null, null,
-                carMediaRepository, mediaService, null, null, null, null, null, null, null
+                carMediaRepository, mediaService, null, null, null, null, null, null, null, null, null, null
         );
         when(carMediaRepository.save(any(CarMedia.class))).thenAnswer(inv -> inv.getArgument(0));
         when(mediaService.probeDimensions(any())).thenReturn(new MediaImageProbe.Dimensions(800, 600));

@@ -13,6 +13,7 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 import 'package:avtoline_mobile/src/features/dashboard/domain/dealer_stats.dart';
 import 'package:avtoline_mobile/src/features/dashboard/domain/dashboard_listing.dart';
 import 'package:avtoline_mobile/src/features/dashboard/domain/dashboard_repository.dart';
+import 'package:avtoline_mobile/src/features/dashboard/domain/listing_stats.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_providers.dart';
 import 'package:avtoline_mobile/src/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
@@ -174,6 +175,46 @@ void main() {
 
     expect(find.text('Nəticə yoxdur.'), findsOneWidget);
   });
+
+  testWidgets('activity cards: last 7 days vs the 7 before, then 30 days', (
+    tester,
+  ) async {
+    final repository = _FakeRepository(
+      stats: const DealerStats(
+        activeListings: 3,
+        pendingListings: 0,
+        totalViews: 8,
+        inquiriesThisMonth: 0,
+        current: ListingStatsTotals(
+          views: 150,
+          phoneReveals: 12,
+          favorites: 0,
+          inquiries: 3,
+        ),
+        previous: ListingStatsTotals(
+          views: 100,
+          phoneReveals: 16,
+          favorites: 0,
+          inquiries: 0,
+        ),
+      ),
+    );
+    await pump(tester, repository: repository);
+
+    expect(find.text('Elanlarınızın fəaliyyəti'), findsOneWidget);
+    expect(find.text('150'), findsOneWidget);
+    expect(find.text('▲ 50% əvvəlki dövrə görə'), findsOneWidget);
+    expect(find.text('▼ 25% əvvəlki dövrə görə'), findsOneWidget);
+    expect(find.text('yeni · əvvəlki dövrə görə'), findsOneWidget);
+    expect(find.text('dəyişməyib'), findsOneWidget);
+
+    await tester.tap(find.text('Son 30 gün'));
+    await tester.pumpAndSettle();
+
+    expect(repository.periodsAsked.last, StatsPeriod.d30);
+    expect(find.text('400'), findsOneWidget);
+    expect(find.text('▲ 200% əvvəlki dövrə görə'), findsOneWidget);
+  });
 }
 
 final class _FakeRepository implements DashboardRepository {
@@ -191,9 +232,45 @@ final class _FakeRepository implements DashboardRepository {
   final List<InquiryThread> inquiries;
   final AppFailure? inquiriesError;
 
+  final List<StatsPeriod> periodsAsked = [];
+
   @override
-  Future<Result<DealerStats>> getStats() async =>
-      statsError != null ? Failure(statsError!) : Success(stats!);
+  Future<Result<DealerStats>> getStats({
+    StatsPeriod period = StatsPeriod.d7,
+  }) async {
+    periodsAsked.add(period);
+    if (statsError != null) return Failure(statsError!);
+    final base = stats!;
+    return Success(
+      period == StatsPeriod.d30
+          ? DealerStats(
+              activeListings: base.activeListings,
+              pendingListings: base.pendingListings,
+              totalViews: base.totalViews,
+              inquiriesThisMonth: base.inquiriesThisMonth,
+              period: StatsPeriod.d30,
+              current: const ListingStatsTotals(
+                views: 400,
+                phoneReveals: 30,
+                favorites: 6,
+                inquiries: 9,
+              ),
+              previous: const ListingStatsTotals(
+                views: 400,
+                phoneReveals: 10,
+                favorites: 3,
+                inquiries: 9,
+              ),
+            )
+          : base,
+    );
+  }
+
+  @override
+  Future<Result<ListingDailyStats>> getListingStats(
+    int id, {
+    int days = 30,
+  }) async => throw StateError('not used by the dashboard');
 
   @override
   Future<Result<List<DashboardListing>>> getRecentListings() async =>

@@ -192,6 +192,7 @@ public class CarController {
     public ResponseEntity<Page<CarResponse>> getDealerCars(
             @PathVariable Long dealerId,
             @RequestParam(required = false) CarStatus status,
+            @RequestParam(required = false) String make,
             @PageableDefault(size = 12) Pageable pageable
     ) {
         Sort requestedSort = pageable.getSort();
@@ -203,6 +204,12 @@ public class CarController {
                 pageable.getPageSize(),
                 CatalogSort.withBumpPriority(safeSort)
         );
-        return ResponseEntity.ok(carService.getDealerCars(dealerId, status, effectivePageable));
+        return ResponseEntity.ok(carService.getDealerCars(dealerId, status, make, effectivePageable));
+    }
+
+    /** Makes in the dealer's public storefront with live counts — the salon page's brand chips. */
+    @GetMapping("/dealer/{dealerId}/makes")
+    public ResponseEntity<List<CarService.DealerMakeCount>> getDealerMakes(@PathVariable Long dealerId) {
+        return ResponseEntity.ok(carService.getDealerMakes(dealerId));
     }
 }

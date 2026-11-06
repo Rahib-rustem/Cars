@@ -12,6 +12,7 @@ import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/core/platform/phone_dialer.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_listing_card.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_make.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_controller.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_listings_controller.dart';
@@ -175,6 +176,13 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
                   context.l10n.dealerListingsSectionTitle,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
+                // A brand that sold out meanwhile: keep the way back to "All".
+                if (listings.selectedMake != null && listings.makes.isNotEmpty)
+                  DealerMakeChips(
+                    makes: listings.makes,
+                    selected: listings.selectedMake,
+                    onSelected: listings.selectMake,
+                  ),
                 const SizedBox(height: AppSpacing.sm),
                 _DealerListingsEmpty(message: context.l10n.dealerNoListings),
               ],
@@ -193,6 +201,14 @@ class _DealerDetailScreenState extends ConsumerState<DealerDetailScreen> {
           ),
         ),
       ),
+      if (listings.makes.length > 1)
+        SliverToBoxAdapter(
+          child: DealerMakeChips(
+            makes: listings.makes,
+            selected: listings.selectedMake,
+            onSelected: listings.selectMake,
+          ),
+        ),
       SliverPadding(
         padding: const EdgeInsets.all(AppSpacing.md),
         sliver: SliverLayoutBuilder(
@@ -576,4 +592,52 @@ class _DealerListingsSkeleton extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Brand chips over the salon's grid — "All" plus each live make with its
+/// count; web's chips on `/avtosalonlar/{slug}[/{make}]`. Scrolls sideways
+/// so a salon with many makes never wraps into a wall of chips.
+class DealerMakeChips extends StatelessWidget {
+  const DealerMakeChips({
+    super.key,
+    required this.makes,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final List<DealerMake> makes;
+  final String? selected;
+  final ValueChanged<String?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      key: const Key('dealerMakeChips'),
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        0,
+      ),
+      child: Row(
+        children: [
+          ChoiceChip(
+            label: Text(context.l10n.dealerMakesAll),
+            selected: selected == null,
+            onSelected: (_) => onSelected(null),
+          ),
+          for (final make in makes) ...[
+            const SizedBox(width: AppSpacing.xs),
+            ChoiceChip(
+              key: Key('dealerMakeChip-${make.make}'),
+              label: Text('${make.make} ${make.count}'),
+              selected: selected == make.make,
+              onSelected: (_) => onSelected(make.make),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }

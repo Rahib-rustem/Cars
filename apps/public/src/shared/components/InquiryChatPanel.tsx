@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 import Link from 'next/link';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
@@ -41,6 +42,10 @@ export interface InquiryChatPanelProps {
   emptyHint?: string;
   className?: string;
   variant?: 'page' | 'card';
+  /** Seller-side tools shown right under the counterpart header (salon stage + private note). */
+  belowHeader?: ReactNode;
+  /** A small toolbar right above the composer (e.g. quick-reply templates). */
+  aboveComposer?: ReactNode;
   /** Focus the message textarea when the panel mounts. */
   autoFocusComposer?: boolean;
   /** When provided, `phone` is treated as already server-masked (or, once `phoneRevealed` is
@@ -80,6 +85,8 @@ export function InquiryChatPanel({
   onRevealPhone,
   revealingPhone = false,
   phoneRevealed: phoneRevealedProp,
+  belowHeader,
+  aboveComposer,
 }: InquiryChatPanelProps) {
   const { t } = useI18n();
   const [localPhoneRevealed, setLocalPhoneRevealed] = useState(false);
@@ -231,6 +238,8 @@ export function InquiryChatPanel({
         )}
       </header>
 
+      {belowHeader}
+
       {hasThread || !isCard ? (
         <div className="relative min-h-0 flex-1 overflow-hidden bg-gray-50/60">
           <div data-chat-scroll className="absolute inset-0 overflow-y-auto overscroll-contain">
@@ -254,6 +263,8 @@ export function InquiryChatPanel({
       ) : emptyHint ? (
         <p className="px-3 py-2 text-xs leading-snug text-gray-500">{emptyHint}</p>
       ) : null}
+
+      {aboveComposer}
 
       <InquiryChatComposer
         value={draft}

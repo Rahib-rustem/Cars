@@ -16,6 +16,7 @@ class ManagedListingStatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = switch (status) {
+      ManagedListingStatus.draft => AppColors.mutedInk,
       ManagedListingStatus.pendingReview => AppColors.warning,
       ManagedListingStatus.active => AppColors.success,
       ManagedListingStatus.sold => AppColors.info,
@@ -25,6 +26,7 @@ class ManagedListingStatusChip extends StatelessWidget {
       ManagedListingStatus.expired => AppColors.mutedInk,
     };
     final label = switch (status) {
+      ManagedListingStatus.draft => context.l10n.managedListingStatusDraft,
       ManagedListingStatus.pendingReview =>
         context.l10n.managedListingStatusPending,
       ManagedListingStatus.active => context.l10n.managedListingStatusActive,

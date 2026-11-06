@@ -468,6 +468,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dealerListingsSectionTitle => 'Listings';
 
   @override
+  String get dealerMakesAll => 'All';
+
+  @override
   String get dealerListingsLoadError => 'Unable to load listings';
 
   @override
@@ -1295,6 +1298,427 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashboardNoResults => 'No results.';
+
+  @override
+  String get dashboardActivityTitle => 'Your listings\' activity';
+
+  @override
+  String get dashboardPeriod7d => 'Last 7 days';
+
+  @override
+  String get dashboardPeriod30d => 'Last 30 days';
+
+  @override
+  String get dashboardPeriod90d => 'Last 90 days';
+
+  @override
+  String get dashboardStatViews => 'Views';
+
+  @override
+  String get dashboardStatPhoneReveals => 'Phone reveals';
+
+  @override
+  String get dashboardStatFavorites => 'Saved';
+
+  @override
+  String get dashboardStatInquiries => 'Inquiries';
+
+  @override
+  String get dashboardStatNew => 'new';
+
+  @override
+  String get dashboardStatNoChange => 'no change';
+
+  @override
+  String get dashboardStatVsPrevious => 'vs previous period';
+
+  @override
+  String get dashboardStatsLast30 => 'Last 30 days';
+
+  @override
+  String get dashboardStatsOpen => 'Statistics';
+
+  @override
+  String get statsColViews => 'Views';
+
+  @override
+  String get statsColPhone => 'Calls';
+
+  @override
+  String get statsColFavorites => 'Saved';
+
+  @override
+  String get statsColInquiries => 'Inquiries';
+
+  @override
+  String get marketPriceBelow => 'Below market';
+
+  @override
+  String get marketPriceMarket => 'At market price';
+
+  @override
+  String get marketPriceAbove => 'Above market';
+
+  @override
+  String marketPriceMedian(int count, String price) {
+    return 'Median of $count similar listings: $price';
+  }
+
+  @override
+  String dashboardStatsLoadFailed(String reason) {
+    return 'Statistics did not load: $reason';
+  }
+
+  @override
+  String get managedListingStatusDraft => 'Draft';
+
+  @override
+  String get managedListingDraftHint => 'Draft — nobody sees it yet.';
+
+  @override
+  String get managedListingPublishDraft => 'Add photos and publish';
+
+  @override
+  String get managedListingsImportHint =>
+      'Bulk upload (Excel/CSV) on a computer: avtoline.az → Dashboard → Bulk upload';
+
+  @override
+  String get listingEditDraftBanner =>
+      'This listing is a draft: add photos and press \"Publish\" to send it to review.';
+
+  @override
+  String get listingEditPublishDraft => 'Publish';
+
+  @override
+  String bulkSelected(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get bulkSelect => 'Select';
+
+  @override
+  String get bulkMarkSold => 'Sold';
+
+  @override
+  String get bulkBump => 'Bump';
+
+  @override
+  String get bulkChangePrice => 'Change price';
+
+  @override
+  String get bulkDelete => 'Delete';
+
+  @override
+  String bulkDeleteConfirm(int count) {
+    return 'Delete $count listings? This cannot be undone.';
+  }
+
+  @override
+  String get bulkCancel => 'Cancel';
+
+  @override
+  String get bulkPriceTitle => 'Price of the selected listings';
+
+  @override
+  String get bulkPricePercent => 'By percent (%)';
+
+  @override
+  String get bulkPriceAmount => 'By amount';
+
+  @override
+  String get bulkPriceValue => 'Change';
+
+  @override
+  String get bulkPriceHint => 'A negative number lowers it: -5 (%) or -500';
+
+  @override
+  String get bulkPriceReview =>
+      'Live listings whose price changes go back to review (drafts do not).';
+
+  @override
+  String get bulkPriceBelowZero => 'The new price must be above zero.';
+
+  @override
+  String get bulkApply => 'Apply';
+
+  @override
+  String bulkDone(int count) {
+    return '$count listings updated';
+  }
+
+  @override
+  String get bulkFailedTitle => 'These listings failed';
+
+  @override
+  String bulkFailedItem(String title, String reason) {
+    return '$title: $reason';
+  }
+
+  @override
+  String get bulkReasonNotApplicable =>
+      'the action does not fit the listing\'s current status';
+
+  @override
+  String get bulkReasonPriceInvalid => 'the new price must be above zero';
+
+  @override
+  String get bulkReasonBumpCooldown =>
+      '24 hours have not passed — it cannot be bumped yet';
+
+  @override
+  String get bulkReasonNotOwned => 'the listing is not yours';
+
+  @override
+  String get inquiryStageNew => 'New';
+
+  @override
+  String get inquiryStageContacted => 'Contacted';
+
+  @override
+  String get inquiryStageNegotiating => 'Negotiating';
+
+  @override
+  String get inquiryStageSold => 'Sold';
+
+  @override
+  String get inquiryStageClosed => 'Closed';
+
+  @override
+  String get inquiryStageAll => 'All';
+
+  @override
+  String inquiryStageWithCount(String stage, int count) {
+    return '$stage · $count';
+  }
+
+  @override
+  String get inquiryDealerSheetTitle => 'Stage and note';
+
+  @override
+  String get inquiryDealerNoNote => 'No note';
+
+  @override
+  String get inquiryDealerEdit => 'Edit';
+
+  @override
+  String get replyTemplatesShort => 'Templates';
+
+  @override
+  String get inquiryDealerNote => 'Note';
+
+  @override
+  String get inquiryDealerNoteHint =>
+      'Only you see this — the buyer never does.';
+
+  @override
+  String get inquiryDealerSave => 'Save';
+
+  @override
+  String get inquiryDealerSaved => 'Saved';
+
+  @override
+  String inquiryDealerSaveFailed(String reason) {
+    return 'Not saved: $reason';
+  }
+
+  @override
+  String get inquiryMarkCarSoldTitle => 'Mark the listing sold too?';
+
+  @override
+  String get inquiryMarkCarSoldBody =>
+      'This inquiry ended in a sale. Mark the listing as sold as well?';
+
+  @override
+  String get inquiryMarkCarSoldYes => 'Yes, mark the listing sold';
+
+  @override
+  String get inquiryInsertTemplate => 'Template';
+
+  @override
+  String get inquiryNoTemplates => 'No templates yet.';
+
+  @override
+  String get replyTemplatesTitle => 'Quick-reply templates';
+
+  @override
+  String get replyTemplatesIntro =>
+      'Answers you write often. Insert one with \"Template\" while writing — you can change it before sending.';
+
+  @override
+  String get replyTemplatesAdd => 'Add template';
+
+  @override
+  String get replyTemplatesName => 'Name';
+
+  @override
+  String get replyTemplatesText => 'Text';
+
+  @override
+  String get replyTemplatesDelete => 'Delete';
+
+  @override
+  String replyTemplatesDeleteConfirm(String title) {
+    return 'Delete the \"$title\" template?';
+  }
+
+  @override
+  String replyTemplatesCount(int count) {
+    return '$count / 20';
+  }
+
+  @override
+  String get replyTemplatesEmpty => 'No templates yet. Start from an example:';
+
+  @override
+  String get replyTemplatesSampleAvailableTitle => 'Still for sale';
+
+  @override
+  String get replyTemplatesSampleAvailableBody =>
+      'Hello! The car is still for sale. You are welcome to come and see it.';
+
+  @override
+  String get replyTemplatesSampleAddressTitle => 'Address';
+
+  @override
+  String get replyTemplatesSampleAddressBody =>
+      'Our showroom address: … Open 10:00–19:00.';
+
+  @override
+  String get replyTemplatesSampleCreditTitle => 'Credit';
+
+  @override
+  String get replyTemplatesSampleCreditBody =>
+      'You can also buy this car on credit. Call us for the terms.';
+
+  @override
+  String get replyTemplatesManage => 'Manage templates';
+
+  @override
+  String get teamTitle => 'Team';
+
+  @override
+  String get teamIntro =>
+      'People working in your salon. Everyone signs in with their own phone.';
+
+  @override
+  String get teamRoleOwner => 'Owner';
+
+  @override
+  String get teamRoleManager => 'Manager';
+
+  @override
+  String get teamRoleStaff => 'Sales';
+
+  @override
+  String get teamRoleManagerHint =>
+      'Can delete listings, use bulk tools, invite sales staff';
+
+  @override
+  String get teamRoleStaffHint =>
+      'Creates and edits listings, answers inquiries';
+
+  @override
+  String teamCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get teamInvitations => 'Pending invitations';
+
+  @override
+  String get teamInvite => 'Invite';
+
+  @override
+  String get teamPhone => 'Phone number';
+
+  @override
+  String get teamSend => 'Send invitation';
+
+  @override
+  String get teamSmsFailed => 'SMS not sent';
+
+  @override
+  String get teamResend => 'Resend';
+
+  @override
+  String get teamCancel => 'Cancel';
+
+  @override
+  String get teamRemove => 'Remove from team';
+
+  @override
+  String teamRemoveConfirm(String name) {
+    return 'Remove $name from the team? Their salon access ends at once.';
+  }
+
+  @override
+  String get teamLeave => 'Leave the team';
+
+  @override
+  String get teamLeaveConfirm =>
+      'Leave the salon\'s team? Your access ends at once.';
+
+  @override
+  String get teamInvited => 'Invitation sent';
+
+  @override
+  String teamActionFailed(String reason) {
+    return 'Failed: $reason';
+  }
+
+  @override
+  String get teamYou => 'you';
+
+  @override
+  String teamCreatedBy(String name) {
+    return 'Created by: $name';
+  }
+
+  @override
+  String get teamMyInvitationsTitle => 'Team invitations';
+
+  @override
+  String get teamMyInvitationsNone => 'You have no open invitations.';
+
+  @override
+  String teamMyInvitationAs(String salon, String role) {
+    return '$salon — $role';
+  }
+
+  @override
+  String get teamAccept => 'Accept';
+
+  @override
+  String get teamDecline => 'Decline';
+
+  @override
+  String get teamAccepted => 'You joined the team.';
+
+  @override
+  String get listingStatsTitle => 'Listing statistics';
+
+  @override
+  String get listingStatsEmpty =>
+      'No activity in this period yet. Views and calls show up here while the listing is live.';
+
+  @override
+  String get listingStatsChartLabel => 'Views and phone reveals per day';
+
+  @override
+  String get listingStatsDay => 'Day';
+
+  @override
+  String get notificationPrefWeeklyReport => 'Weekly report';
+
+  @override
+  String get notificationPrefWeeklyReportHint =>
+      'Every Monday: last week\'s views, calls and inquiries';
+
+  @override
+  String notificationPrefSaveFailed(String reason) {
+    return 'Setting not saved: $reason';
+  }
 
   @override
   String get profileEmailInvalid => 'Enter a valid email address.';

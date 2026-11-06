@@ -1,10 +1,11 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { dealerSchema, withLocale } from '@cars/shared/seo';
+import { dealerSchema, toSeoSlug, withLocale } from '@cars/shared/seo';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { BadgeCheckIcon, ClockIcon, LocationIcon, VerifiedBadgeIcon } from '@cars/ui/icons';
-import type { DealerPublic } from '@cars/types';
+import type { DealerMakeCount, DealerPublic } from '@cars/types';
 import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkeleton';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
@@ -29,6 +30,21 @@ export async function getDealer(slug: string): Promise<DealerPublic | null> {
   }
 }
 
+/** The salon's live makes with counts; an empty list on any error (no chips, no make pages). */
+export async function getDealerMakes(dealerId: number): Promise<DealerMakeCount[]> {
+  try {
+    return await serverApiGet<DealerMakeCount[]>(`/cars/dealer/${dealerId}/makes`);
+  } catch {
+    return [];
+  }
+}
+
+/** URL make slug → the make as stored, matched with the same slug rule the sitemap uses. */
+export function resolveDealerMake(makes: DealerMakeCount[], makeSlug: string): DealerMakeCount | null {
+  const wanted = makeSlug.trim().toLowerCase();
+  return makes.find((m) => toSeoSlug(m.make) === wanted) ?? null;
+}
+
 function resolveCoverUrls(dealer: DealerPublic): string[] {
   const fromList = (dealer.coverPhotoUrls ?? [])
     .map((u) => u?.trim())
@@ -40,15 +56,20 @@ function resolveCoverUrls(dealer: DealerPublic): string[] {
 
 interface Props {
   slug: string;
+  /** Set on /avtosalonlar/{slug}/{makeSlug}: only that make's listings. */
+  makeSlug?: string;
   searchParams: Record<string, string>;
 }
 
-export async function DealerDetailView({ slug, searchParams }: Props) {
+export async function DealerDetailView({ slug, makeSlug, searchParams }: Props) {
   const locale = await getLocale();
   const t = await getServerT(locale);
 
   const dealer = await getDealer(slug);
   if (!dealer) notFound();
+  const makes = await getDealerMakes(dealer.id);
+  const activeMake = makeSlug ? resolveDealerMake(makes, makeSlug) : null;
+  if (makeSlug && !activeMake) notFound();
 
   const page = Number(searchParams.page ?? '0') || 0;
   const sinceYear = dealer.createdAt
@@ -61,6 +82,9 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
   const crumbItems = [
     { label: t('dealers.page.title'), href: withLocale(locale, '/avtosalonlar') },
     { label: dealer.companyName, href: withLocale(locale, dealerPath) },
+    ...(activeMake
+      ? [{ label: activeMake.make, href: withLocale(locale, `${dealerPath}/${toSeoSlug(activeMake.make)}`) }]
+      : []),
   ];
 
   const hasMobileContactActions = Boolean(dealer.phone?.trim() || dealer.whatsapp?.replace(/\D/g, ''));
@@ -76,7 +100,7 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
 
   return (
     <>
-      <JsonLd data={[dealerSchema(dealer)]} />
+      <JsonLd data={[dealerSchema(dealer, makes.map((m) => m.make))]} />
 
       <div className={`min-h-dvh bg-gray-50 ${hasMobileContactActions ? 'pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-12' : 'pb-12'}`}>
         <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
@@ -228,14 +252,38 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
             <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 lg:p-6">
               <div className="mb-5 flex items-center justify-between gap-3 border-b border-gray-100 pb-3">
                 <h2 className="text-lg font-semibold text-gray-900">
-                  {t('dealer.listings')}
+                  {activeMake ? t('dealer.makeListings', { make: activeMake.make }) : t('dealer.listings')}
                 </h2>
                 <span className="rounded-full bg-primary-50 px-3 py-1 text-sm font-semibold text-primary-700">
-                  {dealer.activeListingCount}
+                  {activeMake ? activeMake.count : dealer.activeListingCount}
                 </span>
               </div>
+              {makes.length > 1 ? (
+                <nav aria-label={t('dealer.makes.label')} className="-mt-1 mb-5 flex flex-wrap gap-2">
+                  <Link
+                    href={withLocale(locale, dealerPath)}
+                    aria-current={activeMake ? undefined : 'page'}
+                    className={makeChipClass(!activeMake)}
+                  >
+                    {t('dealer.makes.all')}
+                  </Link>
+                  {makes.map((m) => {
+                    const active = activeMake?.make === m.make;
+                    return (
+                      <Link
+                        key={m.make}
+                        href={withLocale(locale, `${dealerPath}/${toSeoSlug(m.make)}`)}
+                        aria-current={active ? 'page' : undefined}
+                        className={makeChipClass(active)}
+                      >
+                        {m.make} <span className="tabular-nums opacity-70">{m.count}</span>
+                      </Link>
+                    );
+                  })}
+                </nav>
+              ) : null}
               <Suspense fallback={<CarsListingSkeleton count={8} />}>
-                <DealerListingGrid dealerId={dealer.id} page={page} />
+                <DealerListingGrid dealerId={dealer.id} page={page} make={activeMake?.make} />
               </Suspense>
             </section>
           </div>
@@ -243,4 +291,12 @@ export async function DealerDetailView({ slug, searchParams }: Props) {
       </div>
     </>
   );
+}
+
+function makeChipClass(active: boolean): string {
+  return `inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors ${
+    active
+      ? 'border-primary-600 bg-primary-600 text-white'
+      : 'border-gray-200 bg-white text-gray-700 hover:border-primary-300 hover:text-primary-700'
+  }`;
 }

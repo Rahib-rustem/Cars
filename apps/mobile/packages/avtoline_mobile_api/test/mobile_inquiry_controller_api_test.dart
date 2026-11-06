@@ -16,7 +16,7 @@ void main() {
       // TODO
     });
 
-    //Future<MobileInquiryPageResponse> list({ int page, int size }) async
+    //Future<MobileInquiryPageResponse> list({ int page, int size, String dealerStatus }) async
     test('test list', () async {
       // TODO
     });

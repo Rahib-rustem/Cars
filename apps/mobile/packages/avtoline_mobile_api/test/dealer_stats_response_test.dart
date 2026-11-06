@@ -12,6 +12,11 @@ void main() {
       // TODO
     });
 
+    // StatsTotals current
+    test('to test the property `current`', () async {
+      // TODO
+    });
+
     // int inquiriesThisMonth
     test('to test the property `inquiriesThisMonth`', () async {
       // TODO
@@ -19,6 +24,16 @@ void main() {
 
     // int pendingListings
     test('to test the property `pendingListings`', () async {
+      // TODO
+    });
+
+    // String period
+    test('to test the property `period`', () async {
+      // TODO
+    });
+
+    // StatsTotals previous
+    test('to test the property `previous`', () async {
       // TODO
     });
 

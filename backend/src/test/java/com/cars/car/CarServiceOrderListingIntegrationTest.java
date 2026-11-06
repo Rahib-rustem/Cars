@@ -185,10 +185,14 @@ class CarServiceOrderListingIntegrationTest {
         // Four listings (the create rate limit allows no more here): each customs answer, and a
         // client's shipping answer true / false / absent — shipping is stored as included every time.
         Object[][] cases = {{true, false}, {false, true}, {true, null}, {false, false}};
+        int year = 2016;
         for (Object[] c : cases) {
             boolean customs = (Boolean) c[0];
             Boolean transport = (Boolean) c[1];
             CreateCarRequest request = orderRequest("Hyundai");
+            // A distinct year per listing: random year + mileage occasionally made two of them
+            // near-duplicates of each other (same seller), which the abuse guard rightly refuses.
+            request.setYear(year++);
             request.setCustomsIncluded(customs);
             request.setTransportIncluded(transport);
             CarResponse created = carService.createCar(request, user.getId());

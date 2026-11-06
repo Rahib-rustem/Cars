@@ -27,5 +27,10 @@ void main() {
     test('to test the property `sender`', () async {
       // TODO
     });
+
+    // String sentByName
+    test('to test the property `sentByName`', () async {
+      // TODO
+    });
   });
 }

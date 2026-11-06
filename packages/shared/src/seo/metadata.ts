@@ -4,6 +4,7 @@ import { getT, type Locale } from '../i18n';
 import { DEFAULT_LOCALE } from '../i18n/runtime';
 import { hreflangLanguages, withLocale } from './localeUrl';
 import { carListingSlug } from './listingSlug';
+import { toSeoSlug } from './slug';
 import { listingPath, PATH_SHOWROOMS } from './paths';
 import { absoluteUrl, defaultOgImage, SITE_NAME } from './site';
 
@@ -108,6 +109,30 @@ export function buildDealerPageMeta(dealer: DealerPublic, locale: Locale = DEFAU
       description,
       images: dealer.logoUrl ? [dealer.logoUrl] : undefined,
     },
+  };
+}
+
+/** Salon × make page (`/avtosalonlar/{slug}/{makeSlug}`) — e.g. "Toyota — Baku Motors". */
+export function buildDealerMakePageMeta(
+  dealer: DealerPublic,
+  make: string,
+  count: number,
+  locale: Locale = DEFAULT_LOCALE,
+): PageMeta {
+  const base = buildDealerPageMeta(dealer, locale);
+  const city = dealer.city ?? 'Azərbaycan';
+  const path = `${base.pathWithoutLocale}/${toSeoSlug(make)}`;
+  const canonical = absoluteUrl(withLocale(locale, path));
+  const title = `${make} — ${dealer.companyName}`;
+  const description = `${dealer.companyName} · ${make} · ${count} · ${city}`;
+  return {
+    ...base,
+    title,
+    description,
+    canonical,
+    pathWithoutLocale: path,
+    openGraph: { ...base.openGraph, title, description, url: canonical },
+    twitter: { ...base.twitter, title, description },
   };
 }
 
