@@ -19,6 +19,7 @@ interface Props {
 /** /dashboard/listings/[id]/stats — one listing's activity per day. */
 export function ListingStatsView({ listingId }: Props) {
   const { t } = useI18n();
+  const T = t as (key: string, params?: Record<string, string>) => string;
   const [range, setRange] = useState<Range>('30');
   const [data, setData] = useState<ListingDailyStats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -119,23 +120,37 @@ export function ListingStatsView({ listingId }: Props) {
 
           <div className="overflow-x-auto rounded-xl border border-gray-100 bg-white shadow-card">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 text-left text-xs uppercase tracking-wide text-gray-500">
+              <thead className="bg-gray-50 text-left text-xs text-gray-500 sm:uppercase sm:tracking-wide">
                 <tr>
-                  <th className="px-4 py-2 font-medium">{t('dash.stats.day')}</th>
-                  <th className="px-4 py-2 text-right font-medium">{t('dash.stats.views')}</th>
-                  <th className="px-4 py-2 text-right font-medium">{t('dash.stats.phoneReveals')}</th>
-                  <th className="px-4 py-2 text-right font-medium">{t('dash.stats.favorites')}</th>
-                  <th className="px-4 py-2 text-right font-medium">{t('dash.stats.inquiries')}</th>
+                  <th className="px-2 py-2 font-medium sm:px-4">{t('dash.stats.day')}</th>
+                  <th className="px-2 py-2 text-right font-medium sm:px-4">
+                    <span className="sm:hidden">{T('dash.stats.col.views')}</span>
+                    <span className="hidden sm:inline">{t('dash.stats.views')}</span>
+                  </th>
+                  <th className="px-2 py-2 text-right font-medium sm:px-4">
+                    <span className="sm:hidden">{T('dash.stats.col.phone')}</span>
+                    <span className="hidden sm:inline">{t('dash.stats.phoneReveals')}</span>
+                  </th>
+                  <th className="px-2 py-2 text-right font-medium sm:px-4">
+                    <span className="sm:hidden">{T('dash.stats.col.favorites')}</span>
+                    <span className="hidden sm:inline">{t('dash.stats.favorites')}</span>
+                  </th>
+                  <th className="px-2 py-2 text-right font-medium sm:px-4">
+                    <span className="sm:hidden">{T('dash.stats.col.inquiries')}</span>
+                    <span className="hidden sm:inline">{t('dash.stats.inquiries')}</span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50 tabular-nums">
                 {rows.map((d) => (
                   <tr key={d.day}>
-                    <td className="px-4 py-2 text-gray-700">{d.day.slice(8, 10)}.{d.day.slice(5, 7)}.{d.day.slice(0, 4)}</td>
-                    <td className="px-4 py-2 text-right">{d.views}</td>
-                    <td className="px-4 py-2 text-right">{d.phoneReveals}</td>
-                    <td className="px-4 py-2 text-right">{d.favorites}</td>
-                    <td className="px-4 py-2 text-right">{d.inquiries}</td>
+                    <td className="whitespace-nowrap px-2 py-2 text-gray-700 sm:px-4">
+                      {d.day.slice(8, 10)}.{d.day.slice(5, 7)}<span className="hidden sm:inline">.{d.day.slice(0, 4)}</span>
+                    </td>
+                    <td className="px-2 py-2 text-right tabular-nums sm:px-4">{d.views}</td>
+                    <td className="px-2 py-2 text-right tabular-nums sm:px-4">{d.phoneReveals}</td>
+                    <td className="px-2 py-2 text-right tabular-nums sm:px-4">{d.favorites}</td>
+                    <td className="px-2 py-2 text-right tabular-nums sm:px-4">{d.inquiries}</td>
                   </tr>
                 ))}
               </tbody>

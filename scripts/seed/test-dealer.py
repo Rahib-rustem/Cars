@@ -224,6 +224,8 @@ def build_sql(args):
         reject = q("Şəkillərdə avtomobilin dövlət nömrəsi oxunur. Nömrəni gizlədib yenidən göndərin.") if status == "REJECTED" else "NULL"
         desc = (f"{make} {model} {year}. Salonda baxmaq mümkündür. Texniki baxışdan keçib, "
                 f"servis tarixçəsi var. Kredit və trade-in mümkündür.")
+        # A live listing older than 30 days must have been bumped since, or the hourly expiry job
+        # (CarService.expireStaleListings) turns it EXPIRED right after the seed.
         w(f"""  INSERT INTO cars (make, model, year, price, price_currency, mileage, mileage_unit, color, fuel_type, transmission,
       condition, status, body_type, engine_size, horsepower, seats, description, location, country, view_count, dealer_id,
       created_at, updated_at, bumped_at, is_official, has_showroom, vin_verified, available_by_order, credit_available,
@@ -231,7 +233,7 @@ def build_sql(args):
       customs_included, created_by_user_id)
     VALUES ({q(make)}, {q(model)}, {year}, {price}, 'USD', {mileage}, 'km', {q(color)}, {q(fuel)}, {q(trans)},
       'USED', {q(status)}, {q(body)}, {cc}, {hp}, 5, {q(desc)}, 'Bakı', 'AZ', 0, {dealer_var},
-      {created}, {created}, {"now() - interval '20 days'" if status == "EXPIRED" else "NULL"}, FALSE, TRUE, FALSE, FALSE, TRUE,
+      {created}, {created}, {"now() - interval '35 days'" if status == "EXPIRED" else (f"now() - interval '{rnd.randint(1, 20)} days'" if status == "ACTIVE" and days_ago > 25 else "NULL")}, FALSE, TRUE, FALSE, FALSE, TRUE,
       FALSE, FALSE, FALSE, FALSE, {reject}, {q(drive)}, {q(EXTRAS)}, {q(contact[0])}, {q(contact[1])},
       FALSE, {creator_var})
     RETURNING id INTO v_car;""")

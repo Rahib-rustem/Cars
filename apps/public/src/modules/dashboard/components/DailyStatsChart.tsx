@@ -49,7 +49,9 @@ export function DailyStatsChart({ days, label, viewsLabel, phoneLabel }: Props) 
           ))}
           {days.map((d, i) =>
             i % labelEvery === 0 || i === days.length - 1 ? (
-              <text key={d.day} x={x(i)} y={H - 8} textAnchor="middle" className="fill-gray-400 text-[10px] tabular-nums">
+              // First/last label anchored inward so the edge dates are not cut off on a phone.
+              <text key={d.day} x={x(i)} y={H - 8}
+                textAnchor={i === 0 ? 'start' : i === days.length - 1 ? 'end' : 'middle'} className="fill-gray-400 text-[10px] tabular-nums">
                 {d.day.slice(8, 10)}.{d.day.slice(5, 7)}
               </text>
             ) : null,

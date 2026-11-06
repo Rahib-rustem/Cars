@@ -12,6 +12,8 @@ var, dilerə bazar ertəsi həftəlik hesabat gedir (söndürülə bilir).
 
 > **Düzəliş (2026-11-06):** mobil elan statistikası ekranında (1) ümumi göstəricilər sabit nisbətli şəbəkədə idi — dar ekranda "Telefon açılışı" iki sətrə keçəndə kart daşırdı; indi kartlar məzmuna görə hündürlük alır, iki-iki; (2) gün cədvəli `ListTile` + sağ hissə idi — başlığın üç etiketi bütün eni tuturdu; indi əsl cədvəl (gün | baxış | telefon | sorğu).
 
+> **Düzəliş (2026-11-06, ekranda yoxlanaraq — web 390 px):** əvvəl elan statistikası cədvəli telefonda sığmırdı ("Sevimlilərə əlavə", "Sorğu" sütunları kəsilirdi), qrafikin son tarixi sağda kəsilirdi, paneldə "↑ 42% əvvəlki dövrə görə" faiz və mətn iki sütuna bölünürdü, "Baxış sayı" kartı ayırıcısız (16414) idi. İndi telefonda qısa başlıqlar (Baxış / Telefon / Sevimli / Sorğu) və ilsiz tarix, kənar tarixlər içəri hizalı, fərq mətni bir cümlə kimi axır, kart rəqəmi `formatGroupedDigits` ilə.
+
 ## 1. Məqsəd və sərhədlər
 
 - Bu axın: sayğaclar (baxış, telefon açılışı), dilerin analitika endpoint-ləri, panel kartları,

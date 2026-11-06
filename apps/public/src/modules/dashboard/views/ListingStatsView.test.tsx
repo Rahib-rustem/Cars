@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import az from '@cars/shared/i18n/translations/az';
@@ -53,7 +53,7 @@ describe('ListingStatsView', () => {
     expect(screen.getByTestId('listing-total-phoneReveals')).toHaveTextContent('3');
     expect(screen.getByRole('img', { name: az['dash.stats.chartLabel'] })).toBeInTheDocument();
     const rows = screen.getAllByRole('row').slice(1);
-    expect(within(rows[0]).getByText('05.11.2026')).toBeInTheDocument();
+    expect(rows[0]).toHaveTextContent('05.11.2026'); // year hidden on phones (span), still in the row
     expect(getListingStats).toHaveBeenCalledWith(7, 30);
   });
 

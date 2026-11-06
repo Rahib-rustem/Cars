@@ -55,20 +55,20 @@ export function ActivityStats({ stats, period, onPeriodChange, refreshing = fals
                 <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', m.tone)}>{m.icon}</span>
               </div>
               <p className="mt-2 text-2xl font-bold tabular-nums text-gray-900">{formatGroupedDigits(current)}</p>
-              <p className="mt-1 flex items-center gap-1 text-xs" data-testid={`activity-${m.key}-delta`}>
+              <p className="mt-1 text-xs leading-snug" data-testid={`activity-${m.key}-delta`}>
                 {delta.kind === 'up' && (
-                  <span className="inline-flex items-center gap-0.5 font-medium text-green-600">
+                  <span className="inline-flex items-center gap-0.5 whitespace-nowrap align-middle font-medium text-green-600">
                     <ArrowUpIcon size={12} />{delta.percent}%
                   </span>
                 )}
                 {delta.kind === 'down' && (
-                  <span className="inline-flex items-center gap-0.5 font-medium text-red-600">
+                  <span className="inline-flex items-center gap-0.5 whitespace-nowrap align-middle font-medium text-red-600">
                     <ArrowDownIcon size={12} />{delta.percent}%
                   </span>
                 )}
                 {delta.kind === 'new' && <span className="font-medium text-green-600">{t('dash.stats.new')}</span>}
                 {delta.kind === 'same' && <span className="text-gray-400">{t('dash.stats.noChange')}</span>}
-                {delta.kind !== 'same' && <span className="text-gray-400">{t('dash.stats.vsPrevious')}</span>}
+                {delta.kind !== 'same' && <span className="text-gray-400"> {t('dash.stats.vsPrevious')}</span>}
               </p>
             </div>
           );

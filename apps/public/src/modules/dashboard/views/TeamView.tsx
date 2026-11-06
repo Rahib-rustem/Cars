@@ -75,8 +75,8 @@ export function TeamView() {
               const isMe = m.userId === Number(user?.id);
               const removable = !isMe && m.role !== 'OWNER' && (m.role === 'STAFF' ? canStaff : canManagers);
               return (
-                <li key={m.userId} className="flex flex-wrap items-center gap-3 p-4" data-testid={`member-${m.userId}`}>
-                  <div className="min-w-0 flex-1">
+                <li key={m.userId} className="flex flex-wrap items-center gap-x-3 gap-y-2 p-4" data-testid={`member-${m.userId}`}>
+                  <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                     <p className="font-medium text-gray-900">
                       {m.name} {isMe && <span className="text-sm font-normal text-gray-400">({t('dash.team.you')})</span>}
                     </p>
@@ -147,8 +147,8 @@ export function TeamView() {
               <h2 className="pt-2 font-semibold text-gray-900">{t('dash.team.invitations')}</h2>
               <ul className="divide-y divide-gray-50 rounded-xl border border-gray-100 bg-white shadow-card">
                 {team.invitations.map((inv) => (
-                  <li key={inv.id} className="flex flex-wrap items-center gap-3 p-4" data-testid={`invitation-${inv.id}`}>
-                    <div className="min-w-0 flex-1">
+                  <li key={inv.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 p-4" data-testid={`invitation-${inv.id}`}>
+                    <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                       <p className="font-medium text-gray-900">{inv.phone} · {roleLabel(inv.role)}</p>
                       <p className="text-sm text-gray-500">
                         {T('dash.team.expires', { date: formatShortDate(inv.expiresAt) })}

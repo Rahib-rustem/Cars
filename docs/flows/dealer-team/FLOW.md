@@ -12,6 +12,8 @@ salon adından işləyir. Sahib dəyişmir — yenə `dealers.user_id`dir (ayrı
 
 > **Düzəliş (2026-11-06, tam test qaçışı):** əvvəl mobil dəvət yolları (`/api/mobile/v1/team/invitations[/**]`) təhlükəsizlik qaydalarında yox idi — "hər mobil yol açıq qayda istəyir" prinsipi ilə bağlı qalırdı, tətbiqdə dəvəti qəbul/rədd etmək 403 verirdi. İndi daxil olmuş istənilən istifadəçi üçün açıqdır (dəvətli hələ BUYER-dir). Test: `TeamHttpIntegrationTest#mobile_acceptAndTeam`.
 
+> **Düzəliş (2026-11-06, web 390 px):** əvvəl üzv və dəvət sətirlərində ad/telefon idarəetmə elementlərinin yanında sıxılırdı (telefon "+9945000…" kəsilirdi, seçim qutusu mətnin üstünə düşürdü). İndi telefonda məlumat yuxarıda, idarəetmə altda; masaüstündə bir sətir.
+
 ## 1. Sərhədlər
 
 Bu axın: `dealer_operators`, `dealer_invitations`, icazə matrisi (`DealerPermission`), komanda API və UI,
