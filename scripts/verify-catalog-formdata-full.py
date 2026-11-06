@@ -532,7 +532,10 @@ def model_verdict(e: dict[str, Any]) -> bool:
 # (crawl_model_every_year) — nothing assumed about a generation's sub-tree being year-independent.
 # Generation pairing (id / unique name after a years-label drift) is a compare-only change: already
 # crawled models can be re-diffed with --site-only against saved snapshots, no source recrawl.
-CHECK_VERSION = 3
+# 4 (2026-11-03): every crawl up to v3 sent the year as an open range (fetch-external-posting-catalog
+# year_range) — each year also carried every later year's bodies/generations/options. v3 results are
+# not evidence of anything; every model is walked again.
+CHECK_VERSION = 4
 
 
 def main() -> int:

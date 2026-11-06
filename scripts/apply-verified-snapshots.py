@@ -174,9 +174,24 @@ def labels_by_body(trees: dict[str, Any], gen_id: str, default: str | None,
     return out or None
 
 
+def year_values_trusted(src: dict[str, Any]) -> bool:
+    """Which years a generation/modification is offered in is only known from a crawl that asked each
+    year as a closed range. Older snapshots asked "from that year on" and carried every later year
+    too (ROOT-CAUSES-PLAN.md §11) — their generations, modifications and option values are still
+    the source's own, only the per-year offer is not."""
+    return src.get("yearQuery") == "closed-range"
+
+
 def merge_form_parity(ours: dict[str, Any], snap: dict[str, Any]) -> tuple[list[str], list[str]]:
     src = snap["model"]
     changes, later = merge_model(ours, src, additions_only=True)  # what is missing → added
+    if not year_values_trusted(src):
+        # merge_model copies an added generation/modification whole — its offeredYears came from the
+        # open-range crawl too. The model's generations' offeredYears are left alone: those come only
+        # from a closed-range crawl (recheck-year-steps.py).
+        for g in ours.get("generations") or []:
+            for _c, m in mods_of(g).values():
+                m.pop("offeredYears", None)
     offered = offered_years_by_gen(src.get("yearTrees") or {})
     o_by = {gen_key(g): g for g in ours.get("generations") or []}
     for sg in src.get("generations") or []:
@@ -196,7 +211,7 @@ def merge_form_parity(ours: dict[str, Any], snap: dict[str, Any]) -> tuple[list[
                     og[key] = by_body
                 else:
                     og.pop(key, None)
-        years = offered.get(gen_key(sg))
+        years = offered.get(gen_key(sg)) if year_values_trusted(src) else None
         if years and og.get("offeredYears") != years:
             changes.append(f"{og.get('name')}: formada göstərildiyi illər → {years[0]}–{years[-1]} ({len(years)} il)")
             og["offeredYears"] = years
@@ -206,6 +221,8 @@ def merge_form_parity(ours: dict[str, Any], snap: dict[str, Any]) -> tuple[list[
                 continue
             om = o_mods[mid][1]
             for f, label in FORM_MOD_FIELDS:
+                if f == "offeredYears" and not year_values_trusted(src):
+                    continue
                 if sm.get(f) is not None and om.get(f) != sm.get(f):
                     changes.append(f"{og.get('name')}: modifikasiya {mid} {label} '{om.get(f)}' → '{sm.get(f)}'")
                     om[f] = sm.get(f)
