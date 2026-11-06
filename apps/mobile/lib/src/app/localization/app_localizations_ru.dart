@@ -1343,6 +1343,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dashboardStatsOpen => 'Статистика';
 
   @override
+  String get statsColViews => 'Просм.';
+
+  @override
+  String get statsColPhone => 'Звонки';
+
+  @override
+  String get statsColFavorites => 'Избр.';
+
+  @override
+  String get statsColInquiries => 'Запросы';
+
+  @override
   String get marketPriceBelow => 'Дешевле рынка';
 
   @override

@@ -64,4 +64,5 @@
 | DI-BLK-009 | Mobil: uzun basma seçim, panel bir çağırış, xətalar adla | UI | MOB | `MSCR#long-press starts selection…` | ✅ |
 | DI-BLK-010 | Mobil kontroller: seçim, nəticə, uğursuz sorğuda seçim qalır | müsbət/xəta | MOB | `MCTL#bulk: …` (2 test) | ✅ |
 | DI-BLK-011 | Mobil repo: action/ids/price ötürülür, xətalar qaytarılır | müsbət | MOB | `MREPO#bulk sends…` | ✅ |
-| DI-E2E-001 | Real brauzer (stend): şablon → 3 düz + 1 səhv → önizləmə → 3 qaralama → birinə foto → yayımla → moderasiya növbəsi | e2e | WEB | ❌ yoxdur — tam test mərhələsində yazılacaq | ❌ |
+| DI-E2E-001 | Real brauzer (stend): CSV şablonu yüklənir → 3 düz + 1 səhv sətir → önizləmə xətalı sətri göstərir → 3 qaralama → "Qaralamalara keç" → "Foto əlavə et və yayımla" görünür; qaralama salona 200, anonimə 404 | e2e | WEB | `apps/e2e/tests/dealer/import.spec.ts` | ✅ |
+| DI-E2E-002 | Qaralamaya foto əlavə edib yayımlamaq → moderasiya növbəsi (brauzerdə) | e2e | WEB | — | ❌ (yazılmayıb; yayım qaydası backend-də `DraftLifecycleIntegrationTest` ilə yoxlanır) |

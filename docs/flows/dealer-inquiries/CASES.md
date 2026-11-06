@@ -18,4 +18,5 @@
 | DQ-008 | Web şablonlar: nümunə ilə yaratmaq, 20-də "əlavə et" bağlı, silmə təsdiq istəyir | WEB | `TPL` (3 test) | ✅ |
 | DQ-009 | Mobil: mərhələ süzgəci, saylar; nişan yalnız salon söhbətində; vərəq saxlayır / səbəb göstərir | MOB | `MOB` (4 test) | ✅ |
 | DQ-010 | Mobil repo: `dealerStatus` sorğuda, mərhələ kodu PATCH-də, saylar | MOB | `MREPO` (3 test) | ✅ |
-| DQ-011 | Real brauzer: alıcı sorğu → salon cavab → mərhələ dəyişir → qeyd → şablon → "Satıldı" → elan satıldı; alıcı sessiyasında heç biri görünmür | WEB e2e | ❌ — tam test mərhələsində | ❌ |
+| DQ-011 | Real brauzer: salon (menecer) sorğunu "Danışıqda" mərhələsinə keçirir → tab sayları dəyişir → qeyd saxlanır ("Saxlanıldı") → şablon mesaja daxil olur → göndərilir → yenidən yükləmədən sonra mərhələ və qeyd yerindədir | WEB e2e | `apps/e2e/tests/dealer/inquiries.spec.ts` | ✅ |
+| DQ-012 | Brauzerdə: "Satıldı" → elanı satıldı etmək təklifi; alıcı sessiyasında mərhələ/qeyd görünmür | WEB e2e | — | ❌ (yazılmayıb; backend `DealerInquiry*` testləri alıcıdan gizlətməni yoxlayır) |

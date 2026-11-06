@@ -11,7 +11,8 @@ Seed one fully active TEST dealer (salon) for manual checks of the dealer featur
     --print-sql      print the SQL instead of running it (review before touching a real DB)
 
 Idempotent: everything tied to the seed phone numbers (+99450000010x / 11x) is deleted and
-created again. Touches nothing else. Never run against prod.
+created again — except the accounts themselves, which are kept and reset (so their sessions stay
+valid). Touches nothing else. Never run against prod.
 
 Accounts (OTP sign-in; the e2e stand fills the code in by itself):
     +994 50 000 01 01  owner   — "Avtoline Test Motors" (live salon)
@@ -163,14 +164,22 @@ def build_sql(args):
   DELETE FROM dealer_operators WHERE user_id IN (SELECT id FROM seed_users)
      OR dealer_id IN (SELECT id FROM dealers WHERE user_id IN (SELECT id FROM seed_users));
   DELETE FROM notifications WHERE user_id IN (SELECT id FROM seed_users);
-  DELETE FROM refresh_tokens WHERE user_id IN (SELECT id FROM seed_users);
-  DELETE FROM dealers WHERE user_id IN (SELECT id FROM seed_users);
-  DELETE FROM users WHERE id IN (SELECT id FROM seed_users);""")
+  DELETE FROM notification_preferences WHERE user_id IN (SELECT id FROM seed_users);
+  DELETE FROM dealers WHERE user_id IN (SELECT id FROM seed_users);""")
+    # The seed accounts themselves are kept (matched by phone, fields reset below): their sessions
+    # stay valid across re-seeds, so a test suite re-run does not need new OTP codes — the backend
+    # allows 3 per number per 10 minutes.
 
     def user(var, phone, first, last, role):
-        w(f"  INSERT INTO users (first_name, last_name, email, password, phone, role, enabled, phone_verified, created_at, updated_at)"
+        w(f"  SELECT id INTO {var} FROM users WHERE phone = {q(phone)} ORDER BY id LIMIT 1;")
+        w(f"  IF {var} IS NULL THEN")
+        w(f"    INSERT INTO users (first_name, last_name, email, password, phone, role, enabled, phone_verified, created_at, updated_at)"
           f" VALUES ({q(first)}, {q(last)}, {q('seed-' + phone.lstrip('+') + '@avtoline.test')}, '', {q(phone)}, {q(role)},"
           f" TRUE, TRUE, now() - interval '120 days', now()) RETURNING id INTO {var};")
+        w(f"  ELSE")
+        w(f"    UPDATE users SET first_name = {q(first)}, last_name = {q(last)}, role = {q(role)}, enabled = TRUE,"
+          f" disabled = FALSE, updated_at = now() WHERE id = {var};")
+        w(f"  END IF;")
 
     user("v_owner", OWNER, "Rauf", "Test (sahib)", "DEALER")
     user("v_manager", MANAGER, "Leyla", "Test (menecer)", "DEALER")

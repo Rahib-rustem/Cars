@@ -2584,6 +2584,30 @@ abstract class AppLocalizations {
   /// **'Statistika'**
   String get dashboardStatsOpen;
 
+  /// No description provided for @statsColViews.
+  ///
+  /// In az, this message translates to:
+  /// **'Baxış'**
+  String get statsColViews;
+
+  /// No description provided for @statsColPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon'**
+  String get statsColPhone;
+
+  /// No description provided for @statsColFavorites.
+  ///
+  /// In az, this message translates to:
+  /// **'Sevimli'**
+  String get statsColFavorites;
+
+  /// No description provided for @statsColInquiries.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğu'**
+  String get statsColInquiries;
+
   /// No description provided for @marketPriceBelow.
   ///
   /// In az, this message translates to:

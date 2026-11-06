@@ -340,7 +340,7 @@ class _DayTable extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(flex: 3, child: Text(day, style: textStyle)),
+          Expanded(flex: 2, child: Text(day, style: textStyle)),
           for (final c in cells)
             Expanded(
               flex: 2,
@@ -354,16 +354,17 @@ class _DayTable extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
         child: Column(
           children: [
+            // Same four figures and short headers as web's table on a phone (favourites were missing here).
             row(
               l10n.listingStatsDay,
-              [l10n.dashboardStatViews, l10n.dashboardStatPhoneReveals, l10n.dashboardStatInquiries],
+              [l10n.statsColViews, l10n.statsColPhone, l10n.statsColFavorites, l10n.statsColInquiries],
               textStyle: style,
             ),
             const Divider(height: 1),
             for (final d in days.reversed)
               row(
-                '${d.day.day.toString().padLeft(2, '0')}.${d.day.month.toString().padLeft(2, '0')}.${d.day.year}',
-                ['${d.totals.views}', '${d.totals.phoneReveals}', '${d.totals.inquiries}'],
+                '${d.day.day.toString().padLeft(2, '0')}.${d.day.month.toString().padLeft(2, '0')}',
+                ['${d.totals.views}', '${d.totals.phoneReveals}', '${d.totals.favorites}', '${d.totals.inquiries}'],
               ),
           ],
         ),

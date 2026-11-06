@@ -1339,6 +1339,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardStatsOpen => 'Statistics';
 
   @override
+  String get statsColViews => 'Views';
+
+  @override
+  String get statsColPhone => 'Calls';
+
+  @override
+  String get statsColFavorites => 'Saved';
+
+  @override
+  String get statsColInquiries => 'Inquiries';
+
+  @override
   String get marketPriceBelow => 'Below market';
 
   @override

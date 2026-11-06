@@ -21,4 +21,5 @@
 | DT-010 | Web: STAFF-da toplu seçim yoxdur; "Yaradan" | WEB | `MLB#STAFF gets no bulk selection…` | ✅ |
 | DT-011 | Mobil: rol hüquqları, dəvət, sahib menecer dəvət edir, menecer yalnız satıcı, satıcıda dəvət yoxdur; repo xəritələmə | MOB | `MT` (5 test) | ✅ |
 | DT-012 | `TEAM_INVITATION` push → dəvətlər ekranı | MOB | `MROUTE#a team invitation…` | ✅ |
-| DT-013 | Real brauzer: sahib dəvət → ikinci kontekstdə OTP + qəbul → satıcı elan yaradır, silə bilmir → sahib çıxarır → 403 | WEB e2e | ❌ — tam test mərhələsində | ❌ |
+| DT-013 | Real brauzer: sahib satıcı dəvət edir → ikinci (boş) sessiyada OTP + `/devet` qəbul → panelə yönləndirmə → satıcıda toplu seçim yoxdur → sahibin siyahısında üzv, dəvət yox | WEB e2e | `apps/e2e/tests/dealer/team.spec.ts` | ✅ |
+| DT-014 | Brauzerdə: satıcı elan yaradır, silə bilmir; sahib onu çıxarır → sonrakı sorğusu 403 | WEB e2e | — | ❌ (yazılmayıb; backend `TeamHttpIntegrationTest` icazələri yoxlayır) |

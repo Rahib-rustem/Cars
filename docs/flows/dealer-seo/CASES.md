@@ -30,4 +30,5 @@
 | SEO-M-001 | Mobil: çipə toxunma şəbəkəni o markaya daraldır, "Hamısı" geri qaytarır | müsbət | mobil | `MDS` | ✅ |
 | SEO-M-002 | Mobil: tək markalı salonda çip yoxdur | mənfi | mobil | `MDS` | ✅ |
 | SEO-M-003 | Mobil repozitoriya: `make` ötürülür; boş marka adları atılır | müsbət | mobil | `MREPO` | ✅ |
-| SEO-E2E-001 | Salon səhifəsində çipə klik → marka səhifəsi yalnız o markanı göstərir; tanınmayan marka → 404 | e2e | web | — | ❌ (yekun fazada) |
+| SEO-E2E-001 | Salon səhifəsində "Kia" çipi → `/avtosalonlar/{slug}/kia`, başlıq "Kia elanları", yalnız Kia kartları, səhifə başlığı "Kia — Salon"; tanınmayan marka → 404 | e2e | web | `apps/e2e/tests/dealer/salon-seo.spec.ts` | ✅ |
+| SEO-E2E-002 | `robots.txt` salon yollarını bağlamır; `hubs.xml`-də salon və salon×marka URL-ləri | e2e | web | `apps/e2e/tests/dealer/salon-seo.spec.ts` | ✅ |

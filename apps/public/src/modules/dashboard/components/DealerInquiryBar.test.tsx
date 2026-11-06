@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -94,6 +95,27 @@ describe('DealerInquiryBar', () => {
     note.focus();
     await user.tab();
     expect(updateInquiry).toHaveBeenCalledTimes(1);
+  });
+
+  it('"Saved" stays when the parent hands the saved note back (as the inquiries page does)', async () => {
+    function Stateful() {
+      const [current, setCurrent] = useState<Inquiry>(inquiry);
+      return <DealerInquiryBar inquiry={current} onUpdated={(u) => setCurrent({ ...current, dealerNote: u.dealerNote })} />;
+    }
+    const user = userEvent.setup();
+    render(
+      <I18nProvider initialDictionary={az}>
+        <ToastProvider>
+          <ConfirmProvider>
+            <Stateful />
+          </ConfirmProvider>
+        </ToastProvider>
+      </I18nProvider>,
+    );
+    await user.type(screen.getByPlaceholderText(az['dash.inq.notePlaceholder']), 'Cümə gələcək');
+    await user.tab();
+    expect(await screen.findByText(az['dash.inq.noteSaved'])).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(az['dash.inq.notePlaceholder'])).toHaveValue('Cümə gələcək');
   });
 
   it('a template is inserted into the message, not sent', async () => {

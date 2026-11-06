@@ -1334,6 +1334,18 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dashboardStatsOpen => 'Statistika';
 
   @override
+  String get statsColViews => 'Baxış';
+
+  @override
+  String get statsColPhone => 'Telefon';
+
+  @override
+  String get statsColFavorites => 'Sevimli';
+
+  @override
+  String get statsColInquiries => 'Sorğu';
+
+  @override
   String get marketPriceBelow => 'Bazardan ucuz';
 
   @override

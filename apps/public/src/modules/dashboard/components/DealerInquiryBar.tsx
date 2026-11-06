@@ -32,12 +32,15 @@ export function DealerInquiryBar({ inquiry, onUpdated }: Props) {
   const [noteOpen, setNoteOpen] = useState(Boolean(inquiry.dealerNote));
   const lastSaved = useRef(inquiry.dealerNote ?? '');
 
+  // Reset only when another conversation is opened. The parent hands our own saved note back
+  // (onUpdated → dealerNote) — resetting on that cleared "Saved" the moment it appeared.
   useEffect(() => {
     setNote(inquiry.dealerNote ?? '');
     lastSaved.current = inquiry.dealerNote ?? '';
     setSaved(false);
     setNoteOpen(Boolean(inquiry.dealerNote));
-  }, [inquiry.id, inquiry.dealerNote]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- see above
+  }, [inquiry.id]);
 
   async function save(data: { dealerStatus?: InquiryDealerStatus; dealerNote?: string }) {
     setBusy(true);

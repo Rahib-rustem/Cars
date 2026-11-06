@@ -71,8 +71,8 @@ void main() {
     );
     expect(find.byKey(const Key('listingStatsChart')), findsOneWidget);
     expect(repository.daysAsked, [30]);
-    final first = tester.getTopLeft(find.text('05.11.2026')).dy;
-    final last = tester.getTopLeft(find.text('03.11.2026')).dy;
+    final first = tester.getTopLeft(find.text('05.11')).dy;
+    final last = tester.getTopLeft(find.text('03.11')).dy;
     expect(first, lessThan(last));
   });
 

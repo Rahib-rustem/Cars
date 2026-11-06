@@ -70,4 +70,4 @@
 | DA-UI-008 | Şkala yuvarlaqlaşdırma (`niceMax`) eyni | unit | WEB, MOB | `LSV#niceMax`, `MLS#niceMax` | ✅ |
 | DA-UI-009 | Mobil kart: 30 günlük sətir + "Statistika"; şəxsi satıcıda yox | müsbət/mənfi | MOB | `MCARD` (2 test) | ✅ |
 | DA-UI-010 | Mobil repo: dövr və gündəlik xəritələmə, çatışmayan → 0 | müsbət | MOB | `MREPO#getStats maps the activity window…`, `MREPO#getListingStats…` | ✅ |
-| DA-UI-011 | Real brauzer (stend): baxış + telefon → panel rəqəmi artır → statistika səhifəsi | e2e | WEB | ❌ yoxdur — tam test mərhələsində yazılacaq | ❌ |
+| DA-UI-011 | Real brauzer (stend): panel fəaliyyət kartları görünür → anonim ziyarətçi elanı açır → elan statistikasında bugünkü baxış tam +1 → "Elanlarım"da 30 günlük sətir | e2e | WEB | ✅ `apps/e2e/tests/dealer/analytics.spec.ts` |
