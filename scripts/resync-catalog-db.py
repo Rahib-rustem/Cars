@@ -131,7 +131,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--make-id", action="append", dest="make_ids")
+    # A field missing from the JSON is never written, so the DB keeps whatever it had. --clear names a
+    # field that must follow the JSON even when the JSON has none (2026-11-03: offered_years written
+    # from a crawl that sent the year as an open range — docs/catalog-parity/ROOT-CAUSES-PLAN.md §11).
+    ap.add_argument("--clear", action="append", default=[], choices=["offered_years"],
+                    help="write NULL for this field where the JSON has no value")
     args = ap.parse_args()
+    clear = set(args.clear)
 
     cols = {r["column_name"] for r in query(
         "select column_name from information_schema.columns where table_name='vehicle_generations'")}
@@ -334,7 +340,8 @@ def main() -> int:
                                f"AND COALESCE(years_label, '') = {q(g.get('yearsLabel') or '')})")
                 else:
                     gen_ref = grow["id"]
-                    diff = [f for f in GEN_FIELDS if norm(grow[f]) != norm(want[f]) and want[f] is not None]
+                    diff = [f for f in GEN_FIELDS
+                            if norm(grow[f]) != norm(want[f]) and (want[f] is not None or f in clear)]
                     if diff:
                         if edited(grow):
                             counts["edited"] += 1
@@ -390,7 +397,8 @@ def main() -> int:
                             counts["mod+"] += 1
                             note(make_name, f"➕ {name} {g.get('name')}: modifikasiya {label}")
                             continue
-                        diff = [f for f in MOD_FIELDS[1:] if want_m[f] is not None and norm(mrow_m[f]) != norm(want_m[f])]
+                        diff = [f for f in MOD_FIELDS[1:]
+                                if (want_m[f] is not None or f in clear) and norm(mrow_m[f]) != norm(want_m[f])]
                         moved = str(gen_ref) != str(mrow_m["generation_id"])
                         if not diff and not moved:
                             continue
