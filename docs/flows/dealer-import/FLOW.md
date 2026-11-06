@@ -9,6 +9,9 @@
 yayımlamaq; "Elanlarım"-da çoxlu seçim ilə satıldı / irəli çək / qiyməti dəyiş / sil; aktiv salonun
 limiti 50 / 200 / 50.
 
+
+> **Düzəliş (2026-11-06):** əvvəl gecəlik qaralama təmizləmə işi (`purgeStaleDrafts`) tranzaksiyadan kənarda diler → istifadəçini tənbəl oxuyurdu və `LazyInitializationException` ilə dayanırdı — nə xəbərdarlıq gedirdi, nə köhnə qaralama silinirdi. İndi satıcı id-ləri sorğunun özündə alınır, hər qaralama öz tranzaksiyasında silinir. Test: `DraftLifecycleIntegrationTest`.
+
 ## 1. Məqsəd və sərhədlər
 
 - Bu axın: idxal şablonu, faylın yoxlanması, qaralamaların yaradılması, qaralamanın yayımı və

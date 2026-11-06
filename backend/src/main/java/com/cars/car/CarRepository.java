@@ -500,7 +500,13 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """, nativeQuery = true)
     List<Object[]> searchModelsFuzzy(@Param("q") String query, @Param("limit") int limit);
 
-    java.util.List<Car> findByStatusAndUpdatedAtBetween(CarStatus status, java.time.LocalDateTime from, java.time.LocalDateTime to);
+    /** Seller user ids (dealer owner, else private owner) of listings in a status changed in a window —
+     * one id per listing, resolved in the query so no lazy association is touched outside a session. */
+    @Query("SELECT COALESCE(du.id, o.id) FROM Car c LEFT JOIN c.dealer d LEFT JOIN d.user du LEFT JOIN c.owner o "
+            + "WHERE c.status = :status AND c.updatedAt BETWEEN :from AND :to")
+    java.util.List<Long> findSellerUserIdsByStatusAndUpdatedAtBetween(@Param("status") CarStatus status,
+                                                                      @Param("from") java.time.LocalDateTime from,
+                                                                      @Param("to") java.time.LocalDateTime to);
 
     @Query("SELECT c.id FROM Car c WHERE c.status = :status AND c.updatedAt < :cutoff")
     java.util.List<Long> findIdsByStatusAndUpdatedAtBefore(@Param("status") CarStatus status,

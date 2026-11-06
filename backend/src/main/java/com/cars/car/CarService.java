@@ -51,6 +51,7 @@ public class CarService {
     private final com.cars.customs.CustomsDutyRecalculator customsDutyRecalculator;
     private final com.cars.analytics.ListingStatsRecorder listingStatsRecorder;
     private final com.cars.dealer.DealerAccessService dealerAccessService;
+    private final org.springframework.transaction.PlatformTransactionManager transactionManager;
 
     /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
     @Value("${app.product.order-listings-enabled:false}")
@@ -817,10 +818,11 @@ public class CarService {
         java.time.LocalDateTime warnTo = now.minus(DRAFT_LIFETIME).plus(DRAFT_WARNING_BEFORE);
         java.time.LocalDateTime warnFrom = warnTo.minusDays(1);
         java.util.Map<Long, Long> expiringPerUser = new java.util.HashMap<>();
-        for (Car draft : carRepository.findByStatusAndUpdatedAtBetween(CarStatus.DRAFT, warnFrom, warnTo)) {
-            User seller = draft.getSellerUser();
-            if (seller != null) {
-                expiringPerUser.merge(seller.getId(), 1L, Long::sum);
+        // Runs from the scheduler, outside any transaction: the seller is resolved in the query
+        // (reading draft.getDealer().getUser() here threw LazyInitializationException).
+        for (Long sellerId : carRepository.findSellerUserIdsByStatusAndUpdatedAtBetween(CarStatus.DRAFT, warnFrom, warnTo)) {
+            if (sellerId != null) {
+                expiringPerUser.merge(sellerId, 1L, Long::sum);
             }
         }
         expiringPerUser.forEach((userId, count) -> {
@@ -832,9 +834,12 @@ public class CarService {
         });
         java.time.LocalDateTime cutoff = now.minus(DRAFT_LIFETIME);
         int purged = 0;
+        // One transaction per draft: purgeListing reads the seller (dealer → user) lazily, and a
+        // failure must not roll back the drafts already deleted.
+        var perDraft = new org.springframework.transaction.support.TransactionTemplate(transactionManager);
         for (Long id : carRepository.findIdsByStatusAndUpdatedAtBefore(CarStatus.DRAFT, cutoff)) {
             try {
-                purgeListing(id);
+                perDraft.executeWithoutResult(status -> purgeListing(id));
                 purged++;
             } catch (RuntimeException e) {
                 log.warn("Stale draft {} could not be deleted", id, e);

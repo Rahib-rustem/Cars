@@ -258,7 +258,7 @@ final class _FakeRepository implements DashboardRepository {
               previous: const ListingStatsTotals(
                 views: 400,
                 phoneReveals: 10,
-                favorites: 2,
+                favorites: 3,
                 inquiries: 9,
               ),
             )

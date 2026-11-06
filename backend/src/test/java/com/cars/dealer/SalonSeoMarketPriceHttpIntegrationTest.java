@@ -165,7 +165,7 @@ class SalonSeoMarketPriceHttpIntegrationTest {
         assertFalse(web.get(draft.getId()).has("marketPrice"));
 
         Map<Long, JsonNode> mobile = byId(json(get("/api/mobile/v1/listings")
-                .header("Authorization", fx.bearer(dealer.getUser()))).get("content"));
+                .header("Authorization", fx.bearer(dealer.getUser()))).get("items"));
         assertEquals("BELOW", mobile.get(below.getId()).at("/marketPrice/position").asText());
         assertFalse(mobile.get(draft.getId()).has("marketPrice"));
     }

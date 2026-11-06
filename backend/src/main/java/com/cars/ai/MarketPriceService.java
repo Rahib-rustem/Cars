@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -81,11 +80,11 @@ public class MarketPriceService {
                 a.comparableCount(), a.currency());
     }
 
+    /** Exact, no rounding: price·100 against median·(100 ± band). */
     static MarketPosition position(BigDecimal price, BigDecimal median) {
-        BigDecimal diffPercent = price.subtract(median).multiply(HUNDRED)
-                .divide(median, 2, RoundingMode.HALF_UP);
-        if (diffPercent.compareTo(BigDecimal.valueOf(-MARKET_BAND_PERCENT)) < 0) return MarketPosition.BELOW;
-        if (diffPercent.compareTo(BigDecimal.valueOf(MARKET_BAND_PERCENT)) > 0) return MarketPosition.ABOVE;
+        BigDecimal scaledPrice = price.multiply(HUNDRED);
+        if (scaledPrice.compareTo(median.multiply(BigDecimal.valueOf(100 - MARKET_BAND_PERCENT))) < 0) return MarketPosition.BELOW;
+        if (scaledPrice.compareTo(median.multiply(BigDecimal.valueOf(100 + MARKET_BAND_PERCENT))) > 0) return MarketPosition.ABOVE;
         return MarketPosition.MARKET;
     }
 

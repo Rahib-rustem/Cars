@@ -105,7 +105,10 @@ class BulkListingHttpIntegrationTest {
 
         JsonNode pct = bulkOk(dealer.getUser(), "{\"action\":\"CHANGE_PRICE\",\"ids\":[" + a.getId() + "],\"price\":{\"mode\":\"PERCENT\",\"value\":-5}}");
         assertEquals(0, new BigDecimal("30875").compareTo(item(pct, a.getId()).get("newPrice").decimalValue()));
-        assertEquals(CarStatus.PENDING_REVIEW, carRepository.findById(a.getId()).orElseThrow().getStatus());
+        // Back through review: PENDING_REVIEW, or already REJECTED when the async check finished first
+        // (the fixture listing has no photos) — never still ACTIVE with the new price unreviewed.
+        assertTrue(java.util.Set.of(CarStatus.PENDING_REVIEW, CarStatus.REJECTED)
+                .contains(carRepository.findById(a.getId()).orElseThrow().getStatus()));
 
         JsonNode amount = bulkOk(dealer.getUser(), "{\"action\":\"CHANGE_PRICE\",\"ids\":[" + b.getId() + "],\"price\":{\"mode\":\"AMOUNT\",\"value\":-1000}}");
         assertEquals("listing.bulk_price_invalid", item(amount, b.getId()).get("errorCode").asText(), "price would go below zero");

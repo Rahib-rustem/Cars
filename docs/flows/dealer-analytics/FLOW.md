@@ -9,6 +9,9 @@ sayğac idi (`cars.view_count`). İndi hər elan üçün **gün üzrə** baxış
 panel son 7/30 günü əvvəlki eyni uzunluqlu dövrlə müqayisə edir, hər elanın öz statistika səhifəsi
 var, dilerə bazar ertəsi həftəlik hesabat gedir (söndürülə bilir).
 
+
+> **Düzəliş (2026-11-06):** mobil elan statistikası ekranında (1) ümumi göstəricilər sabit nisbətli şəbəkədə idi — dar ekranda "Telefon açılışı" iki sətrə keçəndə kart daşırdı; indi kartlar məzmuna görə hündürlük alır, iki-iki; (2) gün cədvəli `ListTile` + sağ hissə idi — başlığın üç etiketi bütün eni tuturdu; indi əsl cədvəl (gün | baxış | telefon | sorğu).
+
 ## 1. Məqsəd və sərhədlər
 
 - Bu axın: sayğaclar (baxış, telefon açılışı), dilerin analitika endpoint-ləri, panel kartları,

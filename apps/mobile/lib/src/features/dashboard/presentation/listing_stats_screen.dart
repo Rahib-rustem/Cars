@@ -138,30 +138,35 @@ class _Totals extends StatelessWidget {
       (l10n.dashboardStatFavorites, totals.favorites, 'favorites'),
       (l10n.dashboardStatInquiries, totals.inquiries, 'inquiries'),
     ];
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: AppSpacing.sm,
-      crossAxisSpacing: AppSpacing.sm,
-      childAspectRatio: 2.2,
+    Widget card((String, int, String) item) => Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(item.$1, style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              format.format(item.$2),
+              key: Key('listingTotal-${item.$3}'),
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ],
+        ),
+      ),
+    );
+    // Two cards a row, each as tall as its content: a fixed aspect-ratio grid overflowed once a
+    // label ("Telefon açılışı") wrapped on a phone.
+    return Column(
       children: [
-        for (final (label, value, key) in items)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.sm),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(label, style: Theme.of(context).textTheme.bodySmall),
-                  Text(
-                    format.format(value),
-                    key: Key('listingTotal-$key'),
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ],
-              ),
+        for (var i = 0; i < items.length; i += 2)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: card(items[i])),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(child: i + 1 < items.length ? card(items[i + 1]) : const SizedBox()),
+              ],
             ),
           ),
       ],
@@ -328,26 +333,40 @@ class _DayTable extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final style = Theme.of(context).textTheme.bodySmall;
-    return Card(
-      child: Column(
+    // A real table, not ListTile + trailing: the header's three labels used to take the whole
+    // row on a phone ("Trailing widget consumes the entire tile width").
+    Widget row(String day, List<String> cells, {TextStyle? textStyle}) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ListTile(
-            dense: true,
-            title: Text(l10n.listingStatsDay, style: style),
-            trailing: Text(
-              '${l10n.dashboardStatViews} · ${l10n.dashboardStatPhoneReveals} · ${l10n.dashboardStatInquiries}',
-              style: style,
-            ),
-          ),
-          for (final d in days.reversed)
-            ListTile(
-              dense: true,
-              title: Text(
-                '${d.day.day.toString().padLeft(2, '0')}.${d.day.month.toString().padLeft(2, '0')}.${d.day.year}',
-              ),
-              trailing: Text('${d.totals.views} · ${d.totals.phoneReveals} · ${d.totals.inquiries}'),
+          Expanded(flex: 3, child: Text(day, style: textStyle)),
+          for (final c in cells)
+            Expanded(
+              flex: 2,
+              child: Text(c, style: textStyle, textAlign: TextAlign.end, softWrap: true),
             ),
         ],
+      ),
+    );
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+        child: Column(
+          children: [
+            row(
+              l10n.listingStatsDay,
+              [l10n.dashboardStatViews, l10n.dashboardStatPhoneReveals, l10n.dashboardStatInquiries],
+              textStyle: style,
+            ),
+            const Divider(height: 1),
+            for (final d in days.reversed)
+              row(
+                '${d.day.day.toString().padLeft(2, '0')}.${d.day.month.toString().padLeft(2, '0')}.${d.day.year}',
+                ['${d.totals.views}', '${d.totals.phoneReveals}', '${d.totals.inquiries}'],
+              ),
+          ],
+        ),
       ),
     );
   }

@@ -9,6 +9,9 @@ dərc olunmuş elanın bazara nisbətən harada olduğunu diler heç yerdə gör
 siyahısında (web və mobil) hər canlı elanın yanında "Bazardan ucuz / Bazar qiymətində / Bazardan baha"
 etiketi var, yanında yazılı olaraq "Oxşar N elanın median qiyməti: X".
 
+
+> **Düzəliş (2026-11-06):** əvvəl fərq faizi 2 rəqəmə yuvarlaqlaşdırılırdı — median 30 000-də 26 999 (−10,003%) "bazar qiymətində" çıxırdı. İndi müqayisə yuvarlaqlaşdırmasızdır (qiymət·100 ilə median·(100 ± 10)). Test: `MarketPriceServiceTest#positionBands`.
+
 ## 1. Hesablama (`com.cars.ai.MarketPriceService`)
 
 - **Müqayisə elanları və median `PriceOutlierService.assess(Car)` ilə eynidir.** Meyar: eyni marka/model, il ±1, eyni vəziyyət, eyni valyuta, ACTIVE, elanın özü xaric. Əvvəl eyni şəhər yoxlanır, 5-dən az elan varsa bütün ölkə. Yeni alqoritm yoxdur.
