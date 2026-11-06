@@ -40,5 +40,13 @@
 
 ## 4. Hələ edilməyənlər
 
-- Lighthouse ölçməsi (LCP < 2.5 s, CLS < 0.1, əvvəl/sonra) yekun test fazasında stenddə aparılacaq. Nəticə buraya yazılacaq.
+- **Lighthouse (2026-11-06, ölçüldü):** production build (`next build` + `next start`, ayrıca dist qovluğu), test dilerinin məlumatı, Lighthouse 13.6, mobil profil, hər səhifə 3 qaçış — median:
+
+  | Səhifə | Performans | LCP | CLS | TBT |
+  |---|---|---|---|---|
+  | `/avtosalonlar/avtoline-test-motors` | 87 | 1,4 s | 0 | 526 ms |
+  | `/avtosalonlar/avtoline-test-motors/kia` | 99 | 1,4 s | 0 | 86 ms |
+  | `/` (müqayisə) | 66 | 5,4 s | 0 | 522 ms |
+
+  Hədəf (LCP < 2,5 s, CLS < 0,1) ödənir. Qeyd: ölçmə lokal maşındadır; maşın yüklü olanda (paralel stendlər, kataloq yoxlayıcısı) eyni səhifələr 34–62 bal göstərdi, ana səhifə də eyni şəkildə düşdü — nəticələr mühitdən asılıdır, prod-da yenidən ölçmək lazımdır. "Əvvəl" ölçməsi yoxdur: salon səhifələri əvvəl indeksə bağlı idi, marka səhifəsi isə yox idi.
 - Google Rich Results Test yalnız canlı URL ilə işləyir. Merge-dən sonra prod-da yoxlanmalıdır.
