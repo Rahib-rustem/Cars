@@ -132,7 +132,24 @@ export function hubSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {
     changeFrequency: 'daily' as const,
     priority: 0.7,
   }));
-  return [...topLevel, ...years, ...cityModels];
+  return [...topLevel, ...years, ...cityModels, ...dealerSitemapEntries(data)];
+}
+
+/**
+ * Live salons and their salon×make pages (backend lists only salons with ≥1 live listing).
+ * AZ-only like cityModels: both pages canonicalise to the AZ URL.
+ */
+export function dealerSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {
+  if (!PUBLIC_SHOWROOM_PROGRAM_ENABLED || !data?.dealers?.length) return [];
+  return data.dealers.map((entry) => {
+    const isMakePage = entry.path.split('/').filter(Boolean).length > 2;
+    return {
+      loc: absoluteUrl(entry.path),
+      lastModified: entry.lastModified,
+      changeFrequency: 'daily' as const,
+      priority: isMakePage ? 0.55 : 0.65,
+    };
+  });
 }
 
 export function listingSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {

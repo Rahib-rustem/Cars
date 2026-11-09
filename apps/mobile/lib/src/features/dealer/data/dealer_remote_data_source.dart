@@ -11,9 +11,12 @@ abstract interface class DealerRemoteDataSource {
 
   Future<MobileCatalogPageResponse> getDealerListings({
     required int dealerId,
+    String? make,
     required int page,
     required int size,
   });
+
+  Future<List<DealerMakeCount>> getDealerMakes(int dealerId);
 }
 
 final class ApiDealerRemoteDataSource implements DealerRemoteDataSource {
@@ -47,17 +50,28 @@ final class ApiDealerRemoteDataSource implements DealerRemoteDataSource {
   @override
   Future<MobileCatalogPageResponse> getDealerListings({
     required int dealerId,
+    String? make,
     required int page,
     required int size,
   }) async {
     final response = await _api.getDealerListings(
       dealerId: dealerId,
+      make: make,
       pageable: Pageable(page: page, size: size),
     );
     final data = response.data;
     if (data == null) {
       throw const FormatException('Empty dealer listings response');
     }
+    return data;
+  }
+
+  @override
+  Future<List<DealerMakeCount>> getDealerMakes(int dealerId) async {
+    final response = await _api.getDealerMakes(dealerId: dealerId);
+    final data = response.data;
+    if (data == null)
+      throw const FormatException('Empty dealer makes response');
     return data;
   }
 }

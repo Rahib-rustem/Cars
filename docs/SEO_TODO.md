@@ -183,3 +183,6 @@
 - Core Web Vitals (lab): font preload düzəldildi (CLS 0.241→0), keşləmə, AVIF/WebP
 - Analytics: GA4 quraşdırılıb, Search Console doğrulanıb
 - Blog: `/bloq`, fayl-əsaslı, SEO-tam, genişlənə bilən
+- Salon səhifələri (2026-11-05): əvvəl `robots.txt` onları bağlayırdı və sitemap-də yox idi (proqram canlı olsa da). İndi crawl açıqdır, salon + salon×marka (`/avtosalonlar/{slug}/{marka}`) sitemap-dədir, `AutoDealer` zənginləşdirilib — `docs/flows/dealer-seo/FLOW.md`
+
+**Açıq (salon SEO-su):** merge-dən sonra Rich Results Test və Search Console-da salon URL-lərinin indekslənməsinin izlənməsi; prod-da Lighthouse təkrarı. Lokal ölçmə (2026-11-06, production build, mobil): salon 87 / LCP 1,4 s / CLS 0, salon×marka 99 / LCP 1,4 s / CLS 0 — `docs/flows/dealer-seo/FLOW.md` §4.

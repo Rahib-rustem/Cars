@@ -172,9 +172,9 @@ class MobileDealerControllerTest {
                 .build();
         var bumpAwarePageable = PageRequest.of(0, 12, com.cars.car.CatalogSort.NEWEST);
         var page = new PageImpl<>(List.of(car), bumpAwarePageable, 1);
-        when(carService.getDealerCars(7L, null, bumpAwarePageable)).thenReturn(page);
+        when(carService.getDealerCars(7L, null, null, bumpAwarePageable)).thenReturn(page);
 
-        var response = controller.getDealerListings(7L, PageRequest.of(0, 12));
+        var response = controller.getDealerListings(7L, null, PageRequest.of(0, 12));
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         var body = response.getBody();
@@ -190,11 +190,33 @@ class MobileDealerControllerTest {
         var requested = PageRequest.of(0, 12, org.springframework.data.domain.Sort.by(
                 org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
         var bumpAware = PageRequest.of(0, 12, com.cars.car.CatalogSort.NEWEST);
-        when(carService.getDealerCars(7L, null, bumpAware))
+        when(carService.getDealerCars(7L, null, null, bumpAware))
                 .thenReturn(new PageImpl<>(List.of(car), bumpAware, 1));
 
-        controller.getDealerListings(7L, requested);
+        controller.getDealerListings(7L, null, requested);
 
-        verify(carService).getDealerCars(7L, null, bumpAware);
+        verify(carService).getDealerCars(7L, null, null, bumpAware);
+    }
+
+    @Test
+    void getDealerListings_passesTheMakeFilterThrough() {
+        var bumpAware = PageRequest.of(0, 12, com.cars.car.CatalogSort.NEWEST);
+        when(carService.getDealerCars(7L, null, "Kia", bumpAware))
+                .thenReturn(new PageImpl<>(List.of(), bumpAware, 0));
+
+        controller.getDealerListings(7L, "Kia", PageRequest.of(0, 12));
+
+        verify(carService).getDealerCars(7L, null, "Kia", bumpAware);
+    }
+
+    @Test
+    void getDealerMakes_returnsTheSalonsLiveMakes() {
+        when(carService.getDealerMakes(7L)).thenReturn(List.of(new com.cars.car.CarService.DealerMakeCount("Kia", 3)));
+
+        var response = controller.getDealerMakes(7L);
+
+        assertEquals(1, response.getBody().size());
+        assertEquals("Kia", response.getBody().getFirst().make());
+        assertEquals(3, response.getBody().getFirst().count());
     }
 }

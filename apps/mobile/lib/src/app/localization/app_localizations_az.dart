@@ -468,6 +468,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dealerListingsSectionTitle => 'Elanlar';
 
   @override
+  String get dealerMakesAll => 'Hamısı';
+
+  @override
   String get dealerListingsLoadError => 'Elanları yükləmək mümkün olmadı';
 
   @override
@@ -1290,6 +1293,427 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get dashboardNoResults => 'Nəticə yoxdur.';
+
+  @override
+  String get dashboardActivityTitle => 'Elanlarınızın fəaliyyəti';
+
+  @override
+  String get dashboardPeriod7d => 'Son 7 gün';
+
+  @override
+  String get dashboardPeriod30d => 'Son 30 gün';
+
+  @override
+  String get dashboardPeriod90d => 'Son 90 gün';
+
+  @override
+  String get dashboardStatViews => 'Baxış';
+
+  @override
+  String get dashboardStatPhoneReveals => 'Telefon açılışı';
+
+  @override
+  String get dashboardStatFavorites => 'Sevimlilərə əlavə';
+
+  @override
+  String get dashboardStatInquiries => 'Sorğu';
+
+  @override
+  String get dashboardStatNew => 'yeni';
+
+  @override
+  String get dashboardStatNoChange => 'dəyişməyib';
+
+  @override
+  String get dashboardStatVsPrevious => 'əvvəlki dövrə görə';
+
+  @override
+  String get dashboardStatsLast30 => 'Son 30 gün';
+
+  @override
+  String get dashboardStatsOpen => 'Statistika';
+
+  @override
+  String get statsColViews => 'Baxış';
+
+  @override
+  String get statsColPhone => 'Telefon';
+
+  @override
+  String get statsColFavorites => 'Sevimli';
+
+  @override
+  String get statsColInquiries => 'Sorğu';
+
+  @override
+  String get marketPriceBelow => 'Bazardan ucuz';
+
+  @override
+  String get marketPriceMarket => 'Bazar qiymətində';
+
+  @override
+  String get marketPriceAbove => 'Bazardan baha';
+
+  @override
+  String marketPriceMedian(int count, String price) {
+    return 'Oxşar $count elanın median qiyməti: $price';
+  }
+
+  @override
+  String dashboardStatsLoadFailed(String reason) {
+    return 'Statistika yüklənmədi: $reason';
+  }
+
+  @override
+  String get managedListingStatusDraft => 'Qaralama';
+
+  @override
+  String get managedListingDraftHint => 'Qaralama — hələ heç kim görmür.';
+
+  @override
+  String get managedListingPublishDraft => 'Foto əlavə et və yayımla';
+
+  @override
+  String get managedListingsImportHint =>
+      'Toplu yükləmə (Excel/CSV) kompüterdən: avtoline.az → Panel → Toplu yüklə';
+
+  @override
+  String get listingEditDraftBanner =>
+      'Bu elan qaralamadır: foto əlavə edib \"Yayımla\" basanda yoxlamaya gedəcək.';
+
+  @override
+  String get listingEditPublishDraft => 'Yayımla';
+
+  @override
+  String bulkSelected(int count) {
+    return '$count seçildi';
+  }
+
+  @override
+  String get bulkSelect => 'Seç';
+
+  @override
+  String get bulkMarkSold => 'Satıldı';
+
+  @override
+  String get bulkBump => 'İrəli çək';
+
+  @override
+  String get bulkChangePrice => 'Qiyməti dəyiş';
+
+  @override
+  String get bulkDelete => 'Sil';
+
+  @override
+  String bulkDeleteConfirm(int count) {
+    return '$count elan silinsin? Bu geri qaytarılmır.';
+  }
+
+  @override
+  String get bulkCancel => 'Ləğv et';
+
+  @override
+  String get bulkPriceTitle => 'Seçilmiş elanların qiyməti';
+
+  @override
+  String get bulkPricePercent => 'Faizlə (%)';
+
+  @override
+  String get bulkPriceAmount => 'Məbləğlə';
+
+  @override
+  String get bulkPriceValue => 'Dəyişiklik';
+
+  @override
+  String get bulkPriceHint => 'Mənfi rəqəm ucuzlaşdırır: -5 (%) və ya -500';
+
+  @override
+  String get bulkPriceReview =>
+      'Qiyməti dəyişən aktiv elanlar yenidən yoxlamaya gedəcək (qaralamalar getmir).';
+
+  @override
+  String get bulkPriceBelowZero => 'Yeni qiymət sıfırdan böyük olmalıdır.';
+
+  @override
+  String get bulkApply => 'Tətbiq et';
+
+  @override
+  String bulkDone(int count) {
+    return '$count elan yeniləndi';
+  }
+
+  @override
+  String get bulkFailedTitle => 'Bu elanlarda alınmadı';
+
+  @override
+  String bulkFailedItem(String title, String reason) {
+    return '$title: $reason';
+  }
+
+  @override
+  String get bulkReasonNotApplicable =>
+      'əməliyyat elanın indiki statusuna uyğun deyil';
+
+  @override
+  String get bulkReasonPriceInvalid => 'yeni qiymət sıfırdan böyük olmalıdır';
+
+  @override
+  String get bulkReasonBumpCooldown =>
+      '24 saat keçməyib, irəli çəkmək hələ olmur';
+
+  @override
+  String get bulkReasonNotOwned => 'elan sizin deyil';
+
+  @override
+  String get inquiryStageNew => 'Yeni';
+
+  @override
+  String get inquiryStageContacted => 'Əlaqə saxlanıldı';
+
+  @override
+  String get inquiryStageNegotiating => 'Danışıqda';
+
+  @override
+  String get inquiryStageSold => 'Satıldı';
+
+  @override
+  String get inquiryStageClosed => 'Bağlandı';
+
+  @override
+  String get inquiryStageAll => 'Hamısı';
+
+  @override
+  String inquiryStageWithCount(String stage, int count) {
+    return '$stage · $count';
+  }
+
+  @override
+  String get inquiryDealerSheetTitle => 'Mərhələ və qeyd';
+
+  @override
+  String get inquiryDealerNoNote => 'Qeyd yoxdur';
+
+  @override
+  String get inquiryDealerEdit => 'Dəyiş';
+
+  @override
+  String get replyTemplatesShort => 'Şablonlar';
+
+  @override
+  String get inquiryDealerNote => 'Qeyd';
+
+  @override
+  String get inquiryDealerNoteHint =>
+      'Yalnız siz görürsünüz — alıcıya göstərilmir.';
+
+  @override
+  String get inquiryDealerSave => 'Yadda saxla';
+
+  @override
+  String get inquiryDealerSaved => 'Saxlanıldı';
+
+  @override
+  String inquiryDealerSaveFailed(String reason) {
+    return 'Saxlanılmadı: $reason';
+  }
+
+  @override
+  String get inquiryMarkCarSoldTitle => 'Elanı da \"Satıldı\" edək?';
+
+  @override
+  String get inquiryMarkCarSoldBody =>
+      'Bu sorğu satışla bitdi. Elan da \"Satıldı\" kimi qeyd olunsun?';
+
+  @override
+  String get inquiryMarkCarSoldYes => 'Bəli, elanı satıldı et';
+
+  @override
+  String get inquiryInsertTemplate => 'Şablon';
+
+  @override
+  String get inquiryNoTemplates => 'Hələ şablon yoxdur.';
+
+  @override
+  String get replyTemplatesTitle => 'Tez cavab şablonları';
+
+  @override
+  String get replyTemplatesIntro =>
+      'Tez-tez yazdığınız cavablar. Mesaj yazarkən \"Şablon\" ilə daxil olur — göndərməzdən əvvəl dəyişə bilərsiniz.';
+
+  @override
+  String get replyTemplatesAdd => 'Şablon əlavə et';
+
+  @override
+  String get replyTemplatesName => 'Ad';
+
+  @override
+  String get replyTemplatesText => 'Mətn';
+
+  @override
+  String get replyTemplatesDelete => 'Sil';
+
+  @override
+  String replyTemplatesDeleteConfirm(String title) {
+    return '\"$title\" şablonu silinsin?';
+  }
+
+  @override
+  String replyTemplatesCount(int count) {
+    return '$count / 20';
+  }
+
+  @override
+  String get replyTemplatesEmpty => 'Hələ şablon yoxdur. Nümunə ilə başlayın:';
+
+  @override
+  String get replyTemplatesSampleAvailableTitle => 'Satışdadır';
+
+  @override
+  String get replyTemplatesSampleAvailableBody =>
+      'Salam! Maşın hələ satışdadır. Baxmaq üçün gəlməyinizi gözləyirik.';
+
+  @override
+  String get replyTemplatesSampleAddressTitle => 'Ünvan';
+
+  @override
+  String get replyTemplatesSampleAddressBody =>
+      'Salonumuzun ünvanı: … İş saatları: 10:00–19:00.';
+
+  @override
+  String get replyTemplatesSampleCreditTitle => 'Kredit';
+
+  @override
+  String get replyTemplatesSampleCreditBody =>
+      'Bu maşını kreditlə də ala bilərsiniz. Şərtlər üçün zəng edin.';
+
+  @override
+  String get replyTemplatesManage => 'Şablonları idarə et';
+
+  @override
+  String get teamTitle => 'Komanda';
+
+  @override
+  String get teamIntro =>
+      'Salonunuzda işləyən insanlar. Hər kəs öz telefonu ilə daxil olur.';
+
+  @override
+  String get teamRoleOwner => 'Sahib';
+
+  @override
+  String get teamRoleManager => 'Menecer';
+
+  @override
+  String get teamRoleStaff => 'Satıcı';
+
+  @override
+  String get teamRoleManagerHint =>
+      'Elanları silə, toplu işləyə, satıcı dəvət edə bilər';
+
+  @override
+  String get teamRoleStaffHint =>
+      'Elan yaradır və redaktə edir, sorğulara cavab verir';
+
+  @override
+  String teamCount(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get teamInvitations => 'Gözləyən dəvətlər';
+
+  @override
+  String get teamInvite => 'Dəvət et';
+
+  @override
+  String get teamPhone => 'Telefon nömrəsi';
+
+  @override
+  String get teamSend => 'Dəvət göndər';
+
+  @override
+  String get teamSmsFailed => 'SMS göndərilmədi';
+
+  @override
+  String get teamResend => 'Yenidən göndər';
+
+  @override
+  String get teamCancel => 'Ləğv et';
+
+  @override
+  String get teamRemove => 'Komandadan çıxar';
+
+  @override
+  String teamRemoveConfirm(String name) {
+    return '$name komandadan çıxarılsın? Salona girişi dərhal bağlanır.';
+  }
+
+  @override
+  String get teamLeave => 'Komandadan çıx';
+
+  @override
+  String get teamLeaveConfirm =>
+      'Salonun komandasından çıxırsınız? Girişiniz dərhal bağlanır.';
+
+  @override
+  String get teamInvited => 'Dəvət göndərildi';
+
+  @override
+  String teamActionFailed(String reason) {
+    return 'Alınmadı: $reason';
+  }
+
+  @override
+  String get teamYou => 'siz';
+
+  @override
+  String teamCreatedBy(String name) {
+    return 'Yaradan: $name';
+  }
+
+  @override
+  String get teamMyInvitationsTitle => 'Komandaya dəvətlər';
+
+  @override
+  String get teamMyInvitationsNone => 'Sizə açıq dəvət yoxdur.';
+
+  @override
+  String teamMyInvitationAs(String salon, String role) {
+    return '$salon — $role';
+  }
+
+  @override
+  String get teamAccept => 'Qəbul et';
+
+  @override
+  String get teamDecline => 'İmtina et';
+
+  @override
+  String get teamAccepted => 'Komandaya qoşuldunuz.';
+
+  @override
+  String get listingStatsTitle => 'Elan statistikası';
+
+  @override
+  String get listingStatsEmpty =>
+      'Bu dövrdə hələ fəaliyyət yoxdur. Elan yayımda olduqca baxışlar və zənglər burada görünəcək.';
+
+  @override
+  String get listingStatsChartLabel => 'Gün üzrə baxış və telefon açılışı';
+
+  @override
+  String get listingStatsDay => 'Gün';
+
+  @override
+  String get notificationPrefWeeklyReport => 'Həftəlik hesabat';
+
+  @override
+  String get notificationPrefWeeklyReportHint =>
+      'Hər bazar ertəsi keçən həftənin baxış, zəng və sorğu sayı';
+
+  @override
+  String notificationPrefSaveFailed(String reason) {
+    return 'Ayar yadda saxlanılmadı: $reason';
+  }
 
   @override
   String get profileEmailInvalid => 'Düzgün e-poçt ünvanı daxil edin.';

@@ -121,6 +121,27 @@ boşdursa (indiki hal), kod dev-dəki kimi email-i log-a yazır, sistem sınmır
 
 ---
 
+## 7. Dilerin həftəlik hesabatı və bildiriş ayarları (2026-11-05)
+
+**Əvvəl:** heç bir bildirişi söndürmək olmurdu, dilerə dövri hesabat getmirdi.
+**İndi:**
+- Hər bazar ertəsi 09:00 (Bakı) `DealerWeeklyReportJob` hər dilerə keçən həftənin baxış, telefon
+  açılışı və sorğu sayını göndərir (in-app + push, kateqoriya `WEEKLY_REPORT`, keçid `/dashboard`).
+  Heç bir fəaliyyət yoxdursa göndərilmir. `app.dealer.weekly-report.enabled` (prod-da açıq).
+- İlk bildiriş ayarı: `GET/PUT /api/notifications/preferences[/{category}]` (mobil:
+  `/api/mobile/v1/notifications/preferences`). Yalnız konfiqurasiya olunan kateqoriyalar
+  (`NotificationPreferenceService.CONFIGURABLE`) — hazırda dilerin `WEEKLY_REPORT`-u. Məcburi
+  bildirişlər (elan rədd edildi, yeni sorğu və s.) söndürülmür → 400.
+- E-poçtla hesabat yoxdur (sahibin defoltu; `docs/planning/dealer-growth-tasks.md` açıq sual 1).
+- `TEAM_INVITATION`: salon komandasına dəvət olunan nömrənin hesabı varsa (SMS-ə əlavə olaraq) — keçid `/devet`, mobil → dəvətlər ekranı.
+- `LISTING_DRAFT_EXPIRING` (xəbərdarlıq): toplu idxalın qaralaması 53 gün toxunulmayıbsa, sahibinə bir
+  dəfə "N qaralama 7 gün sonra silinəcək" (keçid `/dashboard/listings?status=DRAFT`; mobil → Elanlarım) —
+  [`flows/dealer-import/FLOW.md`](./flows/dealer-import/FLOW.md).
+
+Ətraflı: [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md).
+
+---
+
 ## TODO — hələ görülməyib
 
 - [x] ~~`EmailService`-i SES-dən ZeptoMail-ə keçir~~ — kod tərəfi tamamlandı (2026-07-31),

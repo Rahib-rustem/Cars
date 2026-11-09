@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/bulk_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_management_repository.dart';
@@ -23,6 +24,56 @@ final class ManagedListingsController extends ChangeNotifier {
   bool partialFailure = false;
   AppFailure? failure;
   int? actionListingId;
+
+  /// Long-press selection for bulk actions (dealers). Empty = normal mode.
+  Set<int> selected = const {};
+  bool bulkBusy = false;
+
+  bool get selecting => selected.isNotEmpty;
+
+  List<ManagedListing> get selectedListings =>
+      items.where((l) => selected.contains(l.id)).toList();
+
+  void toggleSelected(int listingId) {
+    final next = {...selected};
+    if (!next.remove(listingId)) next.add(listingId);
+    selected = next;
+    _notify();
+  }
+
+  void clearSelection() {
+    selected = const {};
+    _notify();
+  }
+
+  /// Runs [action] on the selection; reloads after. Returns the outcome (or
+  /// `null` and sets [failure] when the whole request failed).
+  Future<BulkListingOutcome?> bulk(
+    BulkListingAction action, {
+    BulkPriceChange? price,
+  }) async {
+    if (bulkBusy || selected.isEmpty) return null;
+    bulkBusy = true;
+    failure = null;
+    _notify();
+    final result = await _management.bulk(
+      action,
+      selected.toList(),
+      price: price,
+    );
+    if (_disposed) return null;
+    bulkBusy = false;
+    switch (result) {
+      case Success(value: final outcome):
+        selected = const {};
+        await load();
+        return outcome;
+      case Failure(failure: final nextFailure):
+        failure = nextFailure;
+        _notify();
+        return null;
+    }
+  }
 
   Future<void> load() async {
     final revision = ++_revision;

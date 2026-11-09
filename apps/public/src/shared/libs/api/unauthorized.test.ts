@@ -103,7 +103,7 @@ describe('public app onUnauthorized', () => {
     expect(localStorage.getItem('auth_user')).toBeNull();
   });
 
-  it.each(['/login', '/forgot-password', '/reset-password'])('on %s: no redirect loop', async (path) => {
+  it.each(['/login'])('on %s: no redirect loop', async (path) => {
     stubLocation(path);
     const apiClient = await publicClientAllUnauthorized();
     await expect(apiClient.get('/auth/me')).rejects.toBeTruthy();

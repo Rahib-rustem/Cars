@@ -6,6 +6,7 @@ import com.cars.auth.dto.ForgotPasswordResponse;
 import com.cars.dealer.DealerRepository;
 import com.cars.email.EmailService;
 import com.cars.telegram.TelegramService;
+import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -19,6 +20,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
@@ -56,7 +58,7 @@ class AuthServicePasswordResetTest {
 
     private void primeUser(String telegramChatId) {
         ReflectionTestUtils.setField(authService, "maxResetRequestsPerHour", 3);
-        User user = User.builder().id(1L).email("user@example.com").telegramChatId(telegramChatId).build();
+        User user = User.builder().id(1L).email("user@example.com").role(Role.ADMIN).telegramChatId(telegramChatId).build();
         when(userRepository.findByEmail("user@example.com")).thenReturn(Optional.of(user));
         lenient().when(resetTokenRepository.countRecentByUserId(anyLong(), any())).thenReturn(0L);
         lenient().when(resetTokenRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
@@ -140,5 +142,19 @@ class AuthServicePasswordResetTest {
         authService.forgotPassword("user@example.com", null);
 
         verify(emailService).sendPasswordResetEmail(anyString(), anyString());
+    }
+
+    @Test
+    void forgotPassword_nonAdmin_getsTheSameAnswer_butNoTokenIsIssued() {
+        ReflectionTestUtils.setField(authService, "maxResetRequestsPerHour", 3);
+        User dealer = User.builder().id(2L).email("dealer@example.com").role(Role.DEALER).build();
+        when(userRepository.findByEmail("dealer@example.com")).thenReturn(Optional.of(dealer));
+
+        ForgotPasswordResponse response = authService.forgotPassword("dealer@example.com", null);
+
+        assertEquals("If an account exists, a reset link has been sent", response.getMessage());
+        assertNull(response.getDevResetUrl());
+        verify(resetTokenRepository, never()).save(any());
+        verify(emailService, never()).sendPasswordResetEmail(anyString(), anyString());
     }
 }

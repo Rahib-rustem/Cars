@@ -6,7 +6,12 @@ import type {
   DealerSalon, SalonProfileData,
   BusinessApplication,
 } from '@cars/types';
-import type { DealerStats } from '@cars/types';
+import type {
+  DealerStats, DealerStatsPeriod, ListingDailyStats,
+  ImportPreview, ImportCommitResult, BulkListingRequest, BulkListingResult,
+  InquiryDealerStatus, ReplyTemplate,
+  DealerTeam, DealerTeamRole, TeamInvitation, MyTeamInvitation,
+} from '@cars/types';
 
 let salonRequest: Promise<DealerSalon> | null = null;
 /**
@@ -32,13 +37,42 @@ function salonWrite<T extends DealerSalon>(p: Promise<T>): Promise<T> {
 
 export const dashboardApi = {
   // ── Stats ────────────────────────────────────────────────────
-  getStats(): Promise<DealerStats> {
-    return apiClient.get<DealerStats>('/dashboard/stats').then((r) => r.data);
+  getStats(period: DealerStatsPeriod = '7d'): Promise<DealerStats> {
+    return apiClient.get<DealerStats>('/dashboard/stats', { params: { period } }).then((r) => r.data);
+  },
+
+  /** One listing's activity per day for the last `days` (1–90) Baku days, today included. */
+  getListingStats(id: number, days = 30): Promise<ListingDailyStats> {
+    return apiClient.get<ListingDailyStats>(`/dashboard/listings/${id}/stats`, { params: { days } }).then((r) => r.data);
   },
 
   // ── My listings ──────────────────────────────────────────────
   getMyListings(params: Record<string, string | number> = {}): Promise<Page<Car>> {
     return apiClient.get<Page<Car>>('/dashboard/listings', { params }).then((r) => r.data);
+  },
+
+  // ── Bulk import / bulk actions ───────────────────────────────
+  /** The import template as a file (through the client, so an expired session refreshes first). */
+  downloadImportTemplate(format: 'xlsx' | 'csv'): Promise<Blob> {
+    return apiClient
+      .get<Blob>('/dashboard/import/template', { params: { format }, responseType: 'blob' })
+      .then((r) => r.data);
+  },
+
+  previewImport(file: File): Promise<ImportPreview> {
+    const form = new FormData();
+    form.append('file', file);
+    return apiClient
+      .post<ImportPreview>('/dashboard/import/preview', form, { headers: { 'Content-Type': 'multipart/form-data' } })
+      .then((r) => r.data);
+  },
+
+  commitImport(previewToken: string): Promise<ImportCommitResult> {
+    return apiClient.post<ImportCommitResult>('/dashboard/import/commit', { previewToken }).then((r) => r.data);
+  },
+
+  bulkListings(request: BulkListingRequest): Promise<BulkListingResult> {
+    return apiClient.post<BulkListingResult>('/dashboard/listings/bulk', request).then((r) => r.data);
   },
 
   createListing(data: CreateCarRequest): Promise<Car> {
@@ -60,6 +94,70 @@ export const dashboardApi = {
   // ── Inquiries ────────────────────────────────────────────────
   getMyInquiries(params: Record<string, string | number> = {}): Promise<Page<Inquiry & { carTitle: string; carSlug: string }>> {
     return apiClient.get('/dashboard/inquiries', { params }).then((r) => r.data);
+  },
+
+  updateInquiry(
+    id: number,
+    data: { dealerStatus?: InquiryDealerStatus; dealerNote?: string },
+  ): Promise<Inquiry & { carTitle: string; carSlug: string }> {
+    return apiClient.patch(`/dashboard/inquiries/${id}`, data).then((r) => r.data);
+  },
+
+  getInquiryStatusCounts(): Promise<Record<InquiryDealerStatus, number>> {
+    return apiClient.get('/dashboard/inquiries/status-counts').then((r) => r.data);
+  },
+
+  getReplyTemplates(): Promise<ReplyTemplate[]> {
+    return apiClient.get<ReplyTemplate[]>('/dashboard/reply-templates').then((r) => r.data);
+  },
+
+  createReplyTemplate(data: { title: string; body: string }): Promise<ReplyTemplate> {
+    return apiClient.post<ReplyTemplate>('/dashboard/reply-templates', data).then((r) => r.data);
+  },
+
+  updateReplyTemplate(id: number, data: { title: string; body: string }): Promise<ReplyTemplate> {
+    return apiClient.put<ReplyTemplate>(`/dashboard/reply-templates/${id}`, data).then((r) => r.data);
+  },
+
+  deleteReplyTemplate(id: number): Promise<void> {
+    return apiClient.delete(`/dashboard/reply-templates/${id}`).then(() => undefined);
+  },
+
+  // ── Team ─────────────────────────────────────────────────────
+  getTeam(): Promise<DealerTeam> {
+    return apiClient.get<DealerTeam>('/dashboard/team').then((r) => r.data);
+  },
+
+  inviteToTeam(data: { phone: string; role: DealerTeamRole }): Promise<TeamInvitation> {
+    return apiClient.post<TeamInvitation>('/dashboard/team/invitations', data).then((r) => r.data);
+  },
+
+  resendTeamInvitation(id: number): Promise<TeamInvitation> {
+    return apiClient.post<TeamInvitation>(`/dashboard/team/invitations/${id}/resend`).then((r) => r.data);
+  },
+
+  cancelTeamInvitation(id: number): Promise<void> {
+    return apiClient.delete(`/dashboard/team/invitations/${id}`).then(() => undefined);
+  },
+
+  changeTeamRole(userId: number, role: DealerTeamRole): Promise<void> {
+    return apiClient.patch(`/dashboard/team/members/${userId}`, { role }).then(() => undefined);
+  },
+
+  removeTeamMember(userId: number): Promise<void> {
+    return apiClient.delete(`/dashboard/team/members/${userId}`).then(() => undefined);
+  },
+
+  getMyTeamInvitations(): Promise<MyTeamInvitation[]> {
+    return apiClient.get<MyTeamInvitation[]>('/team/invitations').then((r) => r.data);
+  },
+
+  acceptTeamInvitation(id: number): Promise<MyTeamInvitation> {
+    return apiClient.post<MyTeamInvitation>(`/team/invitations/${id}/accept`).then((r) => r.data);
+  },
+
+  declineTeamInvitation(id: number): Promise<void> {
+    return apiClient.post(`/team/invitations/${id}/decline`).then(() => undefined);
   },
 
   markInquiryRead(id: number): Promise<void> {
@@ -84,10 +182,6 @@ export const dashboardApi = {
 
   updateProfile(data: DealerProfileUpdate): Promise<Dealer> {
     return apiClient.put<Dealer>('/dashboard/profile', data).then((r) => r.data);
-  },
-
-  changePassword(data: { currentPassword: string; newPassword: string }): Promise<void> {
-    return apiClient.post('/dashboard/change-password', data).then(() => undefined);
   },
 
   requestVerification(data: DealerVerificationRequest): Promise<DealerVerificationStatus> {

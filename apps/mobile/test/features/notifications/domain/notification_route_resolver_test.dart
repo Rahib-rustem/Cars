@@ -69,4 +69,28 @@ void main() {
       isNull,
     );
   });
+
+  test('the weekly report opens the dealer dashboard', () {
+    final result = const NotificationRouteResolver().resolve({
+      'category': 'WEEKLY_REPORT',
+      'link': '/dashboard',
+    });
+
+    expect(result, isA<DashboardNotificationDestination>());
+    expect(result!.requiresAuthentication, isTrue);
+  });
+
+  test('drafts about to be deleted open my listings', () {
+    expect(
+      const NotificationRouteResolver().resolve({'category': 'LISTING_DRAFT_EXPIRING'}),
+      isA<ManagedListingsNotificationDestination>(),
+    );
+  });
+
+  test('a team invitation opens my invitations', () {
+    expect(
+      const NotificationRouteResolver().resolve({'category': 'TEAM_INVITATION'}),
+      isA<TeamInvitationsNotificationDestination>(),
+    );
+  });
 }

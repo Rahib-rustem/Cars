@@ -241,6 +241,7 @@ const _$MobileDashboardListingResponsePriceCurrencyEnumEnumMap = {
 };
 
 const _$MobileDashboardListingResponseStatusEnumEnumMap = {
+  MobileDashboardListingResponseStatusEnum.DRAFT: 'DRAFT',
   MobileDashboardListingResponseStatusEnum.PENDING_REVIEW: 'PENDING_REVIEW',
   MobileDashboardListingResponseStatusEnum.ACTIVE: 'ACTIVE',
   MobileDashboardListingResponseStatusEnum.SOLD: 'SOLD',

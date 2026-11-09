@@ -43,7 +43,7 @@ class MobileDashboardControllerTest {
     @BeforeEach
     void setUp() {
         dashboardService = mock(DashboardService.class);
-        controller = new MobileDashboardController(dashboardService);
+        controller = new MobileDashboardController(dashboardService, mock(com.cars.dashboard.DealerInquiryService.class));
         user = User.builder().id(3572L).phone("+994123612964").role(Role.DEALER).build();
     }
 
@@ -52,9 +52,9 @@ class MobileDashboardControllerTest {
         var expected = DealerStatsResponse.builder()
                 .activeListings(3).pendingListings(0).totalViews(8).inquiriesThisMonth(0)
                 .build();
-        when(dashboardService.getStats(3572L)).thenReturn(expected);
+        when(dashboardService.getStats(3572L, com.cars.dashboard.StatsPeriod.D30)).thenReturn(expected);
 
-        var result = controller.stats(user);
+        var result = controller.stats(user, "30d");
 
         assertEquals(HttpStatus.OK, result.getStatusCode());
         assertEquals(expected, result.getBody());

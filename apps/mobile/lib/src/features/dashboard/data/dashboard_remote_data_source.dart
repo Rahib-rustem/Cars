@@ -1,7 +1,9 @@
 import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
 
 abstract interface class DashboardRemoteDataSource {
-  Future<DealerStatsResponse> getStats();
+  Future<DealerStatsResponse> getStats({String period = '7d'});
+
+  Future<ListingDailyStatsResponse> getListingStats(int id, {int days = 30});
 
   Future<List<MobileDashboardListingResponse>> getRecentListings();
 
@@ -14,10 +16,22 @@ final class ApiDashboardRemoteDataSource implements DashboardRemoteDataSource {
   final MobileDashboardApi _api;
 
   @override
-  Future<DealerStatsResponse> getStats() async {
-    final data = (await _api.stats()).data;
+  Future<DealerStatsResponse> getStats({String period = '7d'}) async {
+    final data = (await _api.stats(period: period)).data;
     if (data == null) {
       throw const FormatException('Empty dashboard stats response');
+    }
+    return data;
+  }
+
+  @override
+  Future<ListingDailyStatsResponse> getListingStats(
+    int id, {
+    int days = 30,
+  }) async {
+    final data = (await _api.listingStats(id: id, days: days)).data;
+    if (data == null) {
+      throw const FormatException('Empty listing stats response');
     }
     return data;
   }

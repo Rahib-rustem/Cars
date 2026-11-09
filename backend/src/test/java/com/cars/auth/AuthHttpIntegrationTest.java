@@ -755,6 +755,26 @@ class AuthHttpIntegrationTest {
     }
 
     @Test
+    void login_dealerOrBuyerWithAPassword_isRefused_otpIsTheirOnlySignIn() throws Exception {
+        for (Role role : new Role[] {Role.DEALER, Role.BUYER}) {
+            User user = createUser(newPhone(), role, true, "Old-Passw0rd!");
+            MvcResult result = login(user.getEmail(), "Old-Passw0rd!", newIp());
+            assertEquals(403, result.getResponse().getStatus(), role.name());
+            assertEquals("auth.password_login_admin_only", body(result).get("code").asText(), role.name());
+            assertNull(setCookie(result, AuthCookieService.ACCESS_TOKEN_COOKIE), "no session for " + role);
+        }
+    }
+
+    @Test
+    void changePassword_endpointIsGone() throws Exception {
+        User dealer = createUser(newPhone(), Role.DEALER, true, "Old-Passw0rd!");
+        mockMvc.perform(json(post("/api/dashboard/change-password"),
+                        Map.of("currentPassword", "Old-Passw0rd!", "newPassword", "New-Passw0rd!"))
+                        .with(csrf()).cookie(new Cookie(AuthCookieService.ACCESS_TOKEN_COOKIE, accessToken(dealer))))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void login_tenFailuresForOneEmail_thenEvenTheRightPasswordIs429() throws Exception {
         User user = createUser(newPhone(), Role.ADMIN, true, "Admin-Passw0rd!");
         for (int i = 0; i < 10; i++) {

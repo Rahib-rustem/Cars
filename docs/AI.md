@@ -117,7 +117,7 @@ Events: `ai_moderation_events` (stage, decision, provider, tokens, cost, latency
 
 | Idea | Status |
 | ---- | ------ |
-| AI Price Advisor / “Great Deal” badges | **Removed — not used** |
+| AI Price Advisor / “Great Deal” badges | **Removed — not used** (public). The dealer-only market position on "my listings" (2026-11-05) is not AI: it reuses `PriceOutlierService`'s comparables and median, ±10% — [`flows/dealer-market-price`](./flows/dealer-market-price/FLOW.md). `Car.priceBadge` stays unused |
 | Natural-language AI search | **Not used — normal filters only** |
 | AI description generator | **Not used** |
 | VIN AI | N/A (optional free NHTSA decode is separate from this AI stack) |

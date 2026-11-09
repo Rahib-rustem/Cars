@@ -25,6 +25,7 @@ public class InquiryService {
     private final InquiryMessageRepository inquiryMessageRepository;
     private final CarRepository carRepository;
     private final NotificationService notificationService;
+    private final com.cars.dealer.DealerAccessService dealerAccessService;
 
     @Transactional
     public Inquiry postAsBuyer(Long carId, String body, User buyer) {
@@ -34,7 +35,7 @@ public class InquiryService {
         String text = requireBody(body);
         Car car = carRepository.findById(carId)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", carId));
-        if (car.isOwnedBy(buyer.getId())) {
+        if (dealerAccessService.canWorkOn(car, buyer.getId())) {
             throw ApiErrors.forbidden(ErrorCode.INQUIRY_OWN_LISTING);
         }
 
@@ -108,7 +109,7 @@ public class InquiryService {
             throw ApiErrors.forbidden(ErrorCode.AUTH_FORBIDDEN);
         }
         boolean isBuyer = inquiry.getBuyer() != null && inquiry.getBuyer().getId().equals(user.getId());
-        boolean isSeller = inquiry.getCar() != null && inquiry.getCar().isOwnedBy(user.getId());
+        boolean isSeller = inquiry.getCar() != null && dealerAccessService.canWorkOn(inquiry.getCar(), user.getId());
         if (!isBuyer && !isSeller) {
             throw ApiErrors.forbidden(ErrorCode.AUTH_FORBIDDEN);
         }
@@ -137,6 +138,12 @@ public class InquiryService {
     @Transactional(readOnly = true)
     public Page<Inquiry> getMyInquiries(Long userId, Pageable pageable) {
         return inquiryRepository.findMyInquiries(userId, pageable);
+    }
+
+    /** A salon's inquiries at one stage of its own pipeline (mobile inbox filter). */
+    @Transactional(readOnly = true)
+    public Page<Inquiry> getDealerInquiriesByStatus(Long dealerId, InquiryDealerStatus status, Pageable pageable) {
+        return inquiryRepository.findByCarDealerIdAndDealerStatus(dealerId, status, pageable);
     }
 
     @Transactional(readOnly = true)
@@ -211,8 +218,9 @@ public class InquiryService {
                 .inquiry(thread)
                 .sender(sender)
                 .body(text)
-                .mobileSubmissionUserId(submissionUserId)
+                .mobileSubmissionUserId(submissionKey == null ? null : submissionUserId)
                 .mobileSubmissionKey(submissionKey)
+                .sentByUserId(submissionUserId)
                 .build();
         if (submissionKey == null) {
             inquiryMessageRepository.save(msg);
@@ -227,6 +235,12 @@ public class InquiryService {
         // party's side unread — symmetric for buyer and seller.
         thread.setRead(sender == InquirySender.SELLER);
         thread.setBuyerRead(sender == InquirySender.BUYER);
+        // The salon's first answer moves its own pipeline past "new" (only from NEW — a stage the
+        // dealer set by hand is never overwritten by a message).
+        if (sender == InquirySender.SELLER && thread.getDealerStatus() == InquiryDealerStatus.NEW) {
+            thread.setDealerStatus(InquiryDealerStatus.CONTACTED);
+            thread.setDealerStatusChangedAt(now);
+        }
         inquiryRepository.save(thread);
 
         var car = thread.getCar();
@@ -266,7 +280,7 @@ public class InquiryService {
         if (thread.getBuyer() != null && thread.getBuyer().getId().equals(user.getId())) {
             return InquirySender.BUYER;
         }
-        if (thread.getCar() != null && thread.getCar().isOwnedBy(user.getId())) {
+        if (thread.getCar() != null && dealerAccessService.canWorkOn(thread.getCar(), user.getId())) {
             return InquirySender.SELLER;
         }
         throw ApiErrors.forbidden(ErrorCode.AUTH_FORBIDDEN);

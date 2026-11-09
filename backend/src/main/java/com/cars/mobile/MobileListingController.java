@@ -50,6 +50,9 @@ public class MobileListingController {
     private final ListingReportService listingReportService;
     private final PriceOutlierService priceOutlierService;
     private final com.cars.customs.CustomsDutyService customsDutyService;
+    private final com.cars.dashboard.DashboardService dashboardService;
+    private final com.cars.dashboard.BulkListingService bulkListingService;
+    private final com.cars.dealer.DealerRepository dealerRepository;
 
     @GetMapping("/policy")
     public ResponseEntity<MobileListingPolicyResponse> policy(
@@ -97,10 +100,27 @@ public class MobileListingController {
                 Math.min(Math.max(1, size), MAX_PAGE_SIZE),
                 Sort.by(Sort.Order.desc("createdAt"))
         );
-        Page<CarResponse> result = authenticated.getDealer() == null
+        // Owner or team member of a salon → the salon's listings (with stats), else their own.
+        boolean salon = dealerRepository.findByUserId(authenticated.getId()).isPresent();
+        Page<CarResponse> result = !salon
                 ? carService.getOwnerCars(authenticated.getId(), status, pageable)
-                : carService.getMyDealerCars(authenticated.getDealer().getId(), status, pageable);
+                // Same page as the web dashboard, each listing with its last-30-days activity.
+                : dashboardService.getMyListings(authenticated.getId(), status, pageable);
         return ResponseEntity.ok(MobileListingPageResponse.from(result));
+    }
+
+    /** Dealer bulk actions — same service and rules as web's POST /api/dashboard/listings/bulk. */
+    @PostMapping("/bulk")
+    public ResponseEntity<com.cars.dashboard.BulkListingResponse> bulk(
+            @AuthenticationPrincipal User user,
+            @jakarta.validation.Valid @org.springframework.web.bind.annotation.RequestBody
+            com.cars.dashboard.BulkListingRequest request
+    ) {
+        User authenticated = requireUser(user);
+        if (dealerRepository.findByUserId(authenticated.getId()).isEmpty()) {
+            throw com.cars.common.ApiErrors.forbidden(com.cars.common.ErrorCode.AUTH_FORBIDDEN);
+        }
+        return ResponseEntity.ok(bulkListingService.apply(authenticated.getId(), request));
     }
 
     @GetMapping("/{id}")

@@ -58,6 +58,7 @@ public class ListingAbuseGuard {
     private final CarRepository carRepository;
     private final UserRepository userRepository;
     private final RefreshTokenService refreshTokenService;
+    private final com.cars.dealer.DealerRepository dealerRepository;
 
     @Value("${app.listing.create.max-per-hour:5}")
     private int maxPerHour;
@@ -67,6 +68,17 @@ public class ListingAbuseGuard {
 
     @Value("${app.listing.create.max-pending:5}")
     private int maxPending;
+
+    // An active salon lists its whole stock — bulk import, 2026-11-05 owner decision. Spam guards
+    // (duplicates, strikes) stay the same for everyone; only the volume quotas differ.
+    @Value("${app.listing.create.salon.max-per-hour:50}")
+    private int salonMaxPerHour;
+
+    @Value("${app.listing.create.salon.max-per-day:200}")
+    private int salonMaxPerDay;
+
+    @Value("${app.listing.create.salon.max-pending:50}")
+    private int salonMaxPending;
 
     @Value("${app.listing.abuse.max-strikes:3}")
     private int maxStrikes;
@@ -86,14 +98,7 @@ public class ListingAbuseGuard {
         }
 
         Long userId = seller.getId();
-        if (rateLimitStore.getCount(CREATE_HOUR_PREFIX + userId, Duration.ofHours(1)) >= maxPerHour
-                || rateLimitStore.getCount(CREATE_DAY_PREFIX + userId, Duration.ofDays(1)) >= maxPerDay) {
-            throw ApiErrors.tooManyRequests(ErrorCode.LISTING_CREATE_RATE_LIMIT);
-        }
-
-        if (carRepository.countPendingBySellerUserId(userId) >= maxPending) {
-            throw ApiErrors.tooManyRequests(ErrorCode.LISTING_PENDING_LIMIT);
-        }
+        assertVolumeQuota(seller);
 
         String make = request.getMake();
         String model = request.getModel();
@@ -107,6 +112,36 @@ public class ListingAbuseGuard {
                     userId, make.trim(), model.trim(), year, request.getMileage()) > 0) {
                 throw ApiErrors.conflict(ErrorCode.LISTING_DUPLICATE);
             }
+        }
+    }
+
+    /**
+     * A bulk-import draft becoming a real listing counts like a new one: same hourly/daily quota
+     * and pending cap (no duplicate check — the draft itself is the listing).
+     */
+    public void assertCanPublishDraft(User seller) {
+        if (seller == null) {
+            throw ApiErrors.unauthorized(ErrorCode.AUTH_UNAUTHORIZED);
+        }
+        if (!seller.isEnabled() || Boolean.TRUE.equals(seller.getDisabled())) {
+            throw ApiErrors.forbidden(ErrorCode.AUTH_ACCOUNT_DISABLED);
+        }
+        assertVolumeQuota(seller);
+    }
+
+    private void assertVolumeQuota(User seller) {
+        Long userId = seller.getId();
+        // The salon the seller works in — as owner or team member.
+        boolean salon = dealerRepository.findByUserId(userId).map(com.cars.dealer.Dealer::isSalonActive).orElse(false);
+        int perHour = salon ? salonMaxPerHour : maxPerHour;
+        int perDay = salon ? salonMaxPerDay : maxPerDay;
+        int pending = salon ? salonMaxPending : maxPending;
+        if (rateLimitStore.getCount(CREATE_HOUR_PREFIX + userId, Duration.ofHours(1)) >= perHour
+                || rateLimitStore.getCount(CREATE_DAY_PREFIX + userId, Duration.ofDays(1)) >= perDay) {
+            throw ApiErrors.tooManyRequests(ErrorCode.LISTING_CREATE_RATE_LIMIT);
+        }
+        if (carRepository.countPendingBySellerUserId(userId) >= pending) {
+            throw ApiErrors.tooManyRequests(ErrorCode.LISTING_PENDING_LIMIT);
         }
     }
 

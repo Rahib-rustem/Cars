@@ -982,6 +982,12 @@ abstract class AppLocalizations {
   /// **'Elanlar'**
   String get dealerListingsSectionTitle;
 
+  /// No description provided for @dealerMakesAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get dealerMakesAll;
+
   /// No description provided for @dealerListingsLoadError.
   ///
   /// In az, this message translates to:
@@ -2499,6 +2505,750 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Nəticə yoxdur.'**
   String get dashboardNoResults;
+
+  /// No description provided for @dashboardActivityTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanlarınızın fəaliyyəti'**
+  String get dashboardActivityTitle;
+
+  /// No description provided for @dashboardPeriod7d.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 7 gün'**
+  String get dashboardPeriod7d;
+
+  /// No description provided for @dashboardPeriod30d.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 30 gün'**
+  String get dashboardPeriod30d;
+
+  /// No description provided for @dashboardPeriod90d.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 90 gün'**
+  String get dashboardPeriod90d;
+
+  /// No description provided for @dashboardStatViews.
+  ///
+  /// In az, this message translates to:
+  /// **'Baxış'**
+  String get dashboardStatViews;
+
+  /// No description provided for @dashboardStatPhoneReveals.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon açılışı'**
+  String get dashboardStatPhoneReveals;
+
+  /// No description provided for @dashboardStatFavorites.
+  ///
+  /// In az, this message translates to:
+  /// **'Sevimlilərə əlavə'**
+  String get dashboardStatFavorites;
+
+  /// No description provided for @dashboardStatInquiries.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğu'**
+  String get dashboardStatInquiries;
+
+  /// No description provided for @dashboardStatNew.
+  ///
+  /// In az, this message translates to:
+  /// **'yeni'**
+  String get dashboardStatNew;
+
+  /// No description provided for @dashboardStatNoChange.
+  ///
+  /// In az, this message translates to:
+  /// **'dəyişməyib'**
+  String get dashboardStatNoChange;
+
+  /// No description provided for @dashboardStatVsPrevious.
+  ///
+  /// In az, this message translates to:
+  /// **'əvvəlki dövrə görə'**
+  String get dashboardStatVsPrevious;
+
+  /// No description provided for @dashboardStatsLast30.
+  ///
+  /// In az, this message translates to:
+  /// **'Son 30 gün'**
+  String get dashboardStatsLast30;
+
+  /// No description provided for @dashboardStatsOpen.
+  ///
+  /// In az, this message translates to:
+  /// **'Statistika'**
+  String get dashboardStatsOpen;
+
+  /// No description provided for @statsColViews.
+  ///
+  /// In az, this message translates to:
+  /// **'Baxış'**
+  String get statsColViews;
+
+  /// No description provided for @statsColPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon'**
+  String get statsColPhone;
+
+  /// No description provided for @statsColFavorites.
+  ///
+  /// In az, this message translates to:
+  /// **'Sevimli'**
+  String get statsColFavorites;
+
+  /// No description provided for @statsColInquiries.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğu'**
+  String get statsColInquiries;
+
+  /// No description provided for @marketPriceBelow.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazardan ucuz'**
+  String get marketPriceBelow;
+
+  /// No description provided for @marketPriceMarket.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazar qiymətində'**
+  String get marketPriceMarket;
+
+  /// No description provided for @marketPriceAbove.
+  ///
+  /// In az, this message translates to:
+  /// **'Bazardan baha'**
+  String get marketPriceAbove;
+
+  /// No description provided for @marketPriceMedian.
+  ///
+  /// In az, this message translates to:
+  /// **'Oxşar {count} elanın median qiyməti: {price}'**
+  String marketPriceMedian(int count, String price);
+
+  /// No description provided for @dashboardStatsLoadFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Statistika yüklənmədi: {reason}'**
+  String dashboardStatsLoadFailed(String reason);
+
+  /// No description provided for @managedListingStatusDraft.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaralama'**
+  String get managedListingStatusDraft;
+
+  /// No description provided for @managedListingDraftHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Qaralama — hələ heç kim görmür.'**
+  String get managedListingDraftHint;
+
+  /// No description provided for @managedListingPublishDraft.
+  ///
+  /// In az, this message translates to:
+  /// **'Foto əlavə et və yayımla'**
+  String get managedListingPublishDraft;
+
+  /// No description provided for @managedListingsImportHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Toplu yükləmə (Excel/CSV) kompüterdən: avtoline.az → Panel → Toplu yüklə'**
+  String get managedListingsImportHint;
+
+  /// No description provided for @listingEditDraftBanner.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu elan qaralamadır: foto əlavə edib \"Yayımla\" basanda yoxlamaya gedəcək.'**
+  String get listingEditDraftBanner;
+
+  /// No description provided for @listingEditPublishDraft.
+  ///
+  /// In az, this message translates to:
+  /// **'Yayımla'**
+  String get listingEditPublishDraft;
+
+  /// No description provided for @bulkSelected.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} seçildi'**
+  String bulkSelected(int count);
+
+  /// No description provided for @bulkSelect.
+  ///
+  /// In az, this message translates to:
+  /// **'Seç'**
+  String get bulkSelect;
+
+  /// No description provided for @bulkMarkSold.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıldı'**
+  String get bulkMarkSold;
+
+  /// No description provided for @bulkBump.
+  ///
+  /// In az, this message translates to:
+  /// **'İrəli çək'**
+  String get bulkBump;
+
+  /// No description provided for @bulkChangePrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiyməti dəyiş'**
+  String get bulkChangePrice;
+
+  /// No description provided for @bulkDelete.
+  ///
+  /// In az, this message translates to:
+  /// **'Sil'**
+  String get bulkDelete;
+
+  /// No description provided for @bulkDeleteConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} elan silinsin? Bu geri qaytarılmır.'**
+  String bulkDeleteConfirm(int count);
+
+  /// No description provided for @bulkCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get bulkCancel;
+
+  /// No description provided for @bulkPriceTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Seçilmiş elanların qiyməti'**
+  String get bulkPriceTitle;
+
+  /// No description provided for @bulkPricePercent.
+  ///
+  /// In az, this message translates to:
+  /// **'Faizlə (%)'**
+  String get bulkPricePercent;
+
+  /// No description provided for @bulkPriceAmount.
+  ///
+  /// In az, this message translates to:
+  /// **'Məbləğlə'**
+  String get bulkPriceAmount;
+
+  /// No description provided for @bulkPriceValue.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyişiklik'**
+  String get bulkPriceValue;
+
+  /// No description provided for @bulkPriceHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Mənfi rəqəm ucuzlaşdırır: -5 (%) və ya -500'**
+  String get bulkPriceHint;
+
+  /// No description provided for @bulkPriceReview.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiyməti dəyişən aktiv elanlar yenidən yoxlamaya gedəcək (qaralamalar getmir).'**
+  String get bulkPriceReview;
+
+  /// No description provided for @bulkPriceBelowZero.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni qiymət sıfırdan böyük olmalıdır.'**
+  String get bulkPriceBelowZero;
+
+  /// No description provided for @bulkApply.
+  ///
+  /// In az, this message translates to:
+  /// **'Tətbiq et'**
+  String get bulkApply;
+
+  /// No description provided for @bulkDone.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} elan yeniləndi'**
+  String bulkDone(int count);
+
+  /// No description provided for @bulkFailedTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu elanlarda alınmadı'**
+  String get bulkFailedTitle;
+
+  /// No description provided for @bulkFailedItem.
+  ///
+  /// In az, this message translates to:
+  /// **'{title}: {reason}'**
+  String bulkFailedItem(String title, String reason);
+
+  /// No description provided for @bulkReasonNotApplicable.
+  ///
+  /// In az, this message translates to:
+  /// **'əməliyyat elanın indiki statusuna uyğun deyil'**
+  String get bulkReasonNotApplicable;
+
+  /// No description provided for @bulkReasonPriceInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'yeni qiymət sıfırdan böyük olmalıdır'**
+  String get bulkReasonPriceInvalid;
+
+  /// No description provided for @bulkReasonBumpCooldown.
+  ///
+  /// In az, this message translates to:
+  /// **'24 saat keçməyib, irəli çəkmək hələ olmur'**
+  String get bulkReasonBumpCooldown;
+
+  /// No description provided for @bulkReasonNotOwned.
+  ///
+  /// In az, this message translates to:
+  /// **'elan sizin deyil'**
+  String get bulkReasonNotOwned;
+
+  /// No description provided for @inquiryStageNew.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni'**
+  String get inquiryStageNew;
+
+  /// No description provided for @inquiryStageContacted.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlaqə saxlanıldı'**
+  String get inquiryStageContacted;
+
+  /// No description provided for @inquiryStageNegotiating.
+  ///
+  /// In az, this message translates to:
+  /// **'Danışıqda'**
+  String get inquiryStageNegotiating;
+
+  /// No description provided for @inquiryStageSold.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıldı'**
+  String get inquiryStageSold;
+
+  /// No description provided for @inquiryStageClosed.
+  ///
+  /// In az, this message translates to:
+  /// **'Bağlandı'**
+  String get inquiryStageClosed;
+
+  /// No description provided for @inquiryStageAll.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get inquiryStageAll;
+
+  /// No description provided for @inquiryStageWithCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{stage} · {count}'**
+  String inquiryStageWithCount(String stage, int count);
+
+  /// No description provided for @inquiryDealerSheetTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Mərhələ və qeyd'**
+  String get inquiryDealerSheetTitle;
+
+  /// No description provided for @inquiryDealerNoNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeyd yoxdur'**
+  String get inquiryDealerNoNote;
+
+  /// No description provided for @inquiryDealerEdit.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyiş'**
+  String get inquiryDealerEdit;
+
+  /// No description provided for @replyTemplatesShort.
+  ///
+  /// In az, this message translates to:
+  /// **'Şablonlar'**
+  String get replyTemplatesShort;
+
+  /// No description provided for @inquiryDealerNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Qeyd'**
+  String get inquiryDealerNote;
+
+  /// No description provided for @inquiryDealerNoteHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız siz görürsünüz — alıcıya göstərilmir.'**
+  String get inquiryDealerNoteHint;
+
+  /// No description provided for @inquiryDealerSave.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla'**
+  String get inquiryDealerSave;
+
+  /// No description provided for @inquiryDealerSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Saxlanıldı'**
+  String get inquiryDealerSaved;
+
+  /// No description provided for @inquiryDealerSaveFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Saxlanılmadı: {reason}'**
+  String inquiryDealerSaveFailed(String reason);
+
+  /// No description provided for @inquiryMarkCarSoldTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanı da \"Satıldı\" edək?'**
+  String get inquiryMarkCarSoldTitle;
+
+  /// No description provided for @inquiryMarkCarSoldBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu sorğu satışla bitdi. Elan da \"Satıldı\" kimi qeyd olunsun?'**
+  String get inquiryMarkCarSoldBody;
+
+  /// No description provided for @inquiryMarkCarSoldYes.
+  ///
+  /// In az, this message translates to:
+  /// **'Bəli, elanı satıldı et'**
+  String get inquiryMarkCarSoldYes;
+
+  /// No description provided for @inquiryInsertTemplate.
+  ///
+  /// In az, this message translates to:
+  /// **'Şablon'**
+  String get inquiryInsertTemplate;
+
+  /// No description provided for @inquiryNoTemplates.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ şablon yoxdur.'**
+  String get inquiryNoTemplates;
+
+  /// No description provided for @replyTemplatesTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Tez cavab şablonları'**
+  String get replyTemplatesTitle;
+
+  /// No description provided for @replyTemplatesIntro.
+  ///
+  /// In az, this message translates to:
+  /// **'Tez-tez yazdığınız cavablar. Mesaj yazarkən \"Şablon\" ilə daxil olur — göndərməzdən əvvəl dəyişə bilərsiniz.'**
+  String get replyTemplatesIntro;
+
+  /// No description provided for @replyTemplatesAdd.
+  ///
+  /// In az, this message translates to:
+  /// **'Şablon əlavə et'**
+  String get replyTemplatesAdd;
+
+  /// No description provided for @replyTemplatesName.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad'**
+  String get replyTemplatesName;
+
+  /// No description provided for @replyTemplatesText.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətn'**
+  String get replyTemplatesText;
+
+  /// No description provided for @replyTemplatesDelete.
+  ///
+  /// In az, this message translates to:
+  /// **'Sil'**
+  String get replyTemplatesDelete;
+
+  /// No description provided for @replyTemplatesDeleteConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'\"{title}\" şablonu silinsin?'**
+  String replyTemplatesDeleteConfirm(String title);
+
+  /// No description provided for @replyTemplatesCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} / 20'**
+  String replyTemplatesCount(int count);
+
+  /// No description provided for @replyTemplatesEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ şablon yoxdur. Nümunə ilə başlayın:'**
+  String get replyTemplatesEmpty;
+
+  /// No description provided for @replyTemplatesSampleAvailableTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Satışdadır'**
+  String get replyTemplatesSampleAvailableTitle;
+
+  /// No description provided for @replyTemplatesSampleAvailableBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Salam! Maşın hələ satışdadır. Baxmaq üçün gəlməyinizi gözləyirik.'**
+  String get replyTemplatesSampleAvailableBody;
+
+  /// No description provided for @replyTemplatesSampleAddressTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Ünvan'**
+  String get replyTemplatesSampleAddressTitle;
+
+  /// No description provided for @replyTemplatesSampleAddressBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Salonumuzun ünvanı: … İş saatları: 10:00–19:00.'**
+  String get replyTemplatesSampleAddressBody;
+
+  /// No description provided for @replyTemplatesSampleCreditTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Kredit'**
+  String get replyTemplatesSampleCreditTitle;
+
+  /// No description provided for @replyTemplatesSampleCreditBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu maşını kreditlə də ala bilərsiniz. Şərtlər üçün zəng edin.'**
+  String get replyTemplatesSampleCreditBody;
+
+  /// No description provided for @replyTemplatesManage.
+  ///
+  /// In az, this message translates to:
+  /// **'Şablonları idarə et'**
+  String get replyTemplatesManage;
+
+  /// No description provided for @teamTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Komanda'**
+  String get teamTitle;
+
+  /// No description provided for @teamIntro.
+  ///
+  /// In az, this message translates to:
+  /// **'Salonunuzda işləyən insanlar. Hər kəs öz telefonu ilə daxil olur.'**
+  String get teamIntro;
+
+  /// No description provided for @teamRoleOwner.
+  ///
+  /// In az, this message translates to:
+  /// **'Sahib'**
+  String get teamRoleOwner;
+
+  /// No description provided for @teamRoleManager.
+  ///
+  /// In az, this message translates to:
+  /// **'Menecer'**
+  String get teamRoleManager;
+
+  /// No description provided for @teamRoleStaff.
+  ///
+  /// In az, this message translates to:
+  /// **'Satıcı'**
+  String get teamRoleStaff;
+
+  /// No description provided for @teamRoleManagerHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Elanları silə, toplu işləyə, satıcı dəvət edə bilər'**
+  String get teamRoleManagerHint;
+
+  /// No description provided for @teamRoleStaffHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yaradır və redaktə edir, sorğulara cavab verir'**
+  String get teamRoleStaffHint;
+
+  /// No description provided for @teamCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} / {max}'**
+  String teamCount(int count, int max);
+
+  /// No description provided for @teamInvitations.
+  ///
+  /// In az, this message translates to:
+  /// **'Gözləyən dəvətlər'**
+  String get teamInvitations;
+
+  /// No description provided for @teamInvite.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəvət et'**
+  String get teamInvite;
+
+  /// No description provided for @teamPhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon nömrəsi'**
+  String get teamPhone;
+
+  /// No description provided for @teamSend.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəvət göndər'**
+  String get teamSend;
+
+  /// No description provided for @teamSmsFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'SMS göndərilmədi'**
+  String get teamSmsFailed;
+
+  /// No description provided for @teamResend.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən göndər'**
+  String get teamResend;
+
+  /// No description provided for @teamCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get teamCancel;
+
+  /// No description provided for @teamRemove.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandadan çıxar'**
+  String get teamRemove;
+
+  /// No description provided for @teamRemoveConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'{name} komandadan çıxarılsın? Salona girişi dərhal bağlanır.'**
+  String teamRemoveConfirm(String name);
+
+  /// No description provided for @teamLeave.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandadan çıx'**
+  String get teamLeave;
+
+  /// No description provided for @teamLeaveConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'Salonun komandasından çıxırsınız? Girişiniz dərhal bağlanır.'**
+  String get teamLeaveConfirm;
+
+  /// No description provided for @teamInvited.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəvət göndərildi'**
+  String get teamInvited;
+
+  /// No description provided for @teamActionFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Alınmadı: {reason}'**
+  String teamActionFailed(String reason);
+
+  /// No description provided for @teamYou.
+  ///
+  /// In az, this message translates to:
+  /// **'siz'**
+  String get teamYou;
+
+  /// No description provided for @teamCreatedBy.
+  ///
+  /// In az, this message translates to:
+  /// **'Yaradan: {name}'**
+  String teamCreatedBy(String name);
+
+  /// No description provided for @teamMyInvitationsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandaya dəvətlər'**
+  String get teamMyInvitationsTitle;
+
+  /// No description provided for @teamMyInvitationsNone.
+  ///
+  /// In az, this message translates to:
+  /// **'Sizə açıq dəvət yoxdur.'**
+  String get teamMyInvitationsNone;
+
+  /// No description provided for @teamMyInvitationAs.
+  ///
+  /// In az, this message translates to:
+  /// **'{salon} — {role}'**
+  String teamMyInvitationAs(String salon, String role);
+
+  /// No description provided for @teamAccept.
+  ///
+  /// In az, this message translates to:
+  /// **'Qəbul et'**
+  String get teamAccept;
+
+  /// No description provided for @teamDecline.
+  ///
+  /// In az, this message translates to:
+  /// **'İmtina et'**
+  String get teamDecline;
+
+  /// No description provided for @teamAccepted.
+  ///
+  /// In az, this message translates to:
+  /// **'Komandaya qoşuldunuz.'**
+  String get teamAccepted;
+
+  /// No description provided for @listingStatsTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan statistikası'**
+  String get listingStatsTitle;
+
+  /// No description provided for @listingStatsEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu dövrdə hələ fəaliyyət yoxdur. Elan yayımda olduqca baxışlar və zənglər burada görünəcək.'**
+  String get listingStatsEmpty;
+
+  /// No description provided for @listingStatsChartLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Gün üzrə baxış və telefon açılışı'**
+  String get listingStatsChartLabel;
+
+  /// No description provided for @listingStatsDay.
+  ///
+  /// In az, this message translates to:
+  /// **'Gün'**
+  String get listingStatsDay;
+
+  /// No description provided for @notificationPrefWeeklyReport.
+  ///
+  /// In az, this message translates to:
+  /// **'Həftəlik hesabat'**
+  String get notificationPrefWeeklyReport;
+
+  /// No description provided for @notificationPrefWeeklyReportHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Hər bazar ertəsi keçən həftənin baxış, zəng və sorğu sayı'**
+  String get notificationPrefWeeklyReportHint;
+
+  /// No description provided for @notificationPrefSaveFailed.
+  ///
+  /// In az, this message translates to:
+  /// **'Ayar yadda saxlanılmadı: {reason}'**
+  String notificationPrefSaveFailed(String reason);
 
   /// No description provided for @profileEmailInvalid.
   ///

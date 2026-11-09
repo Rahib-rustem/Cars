@@ -1,5 +1,7 @@
 package com.cars.inquiry;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import com.cars.car.Car;
 import com.cars.media.CarMedia;
 import com.cars.media.MediaType;
@@ -32,6 +34,11 @@ public class InquiryResponse {
     private LocalDateTime createdAt;
     private LocalDateTime lastMessageAt;
     private List<InquiryMessageResponse> messages;
+    /** Dealer-only (seller side of a salon listing); absent from every buyer response. */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private InquiryDealerStatus dealerStatus;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private String dealerNote;
 
     public static InquiryResponse from(Inquiry inquiry, InquirySender viewerRole) {
         return from(inquiry, viewerRole, inquiry.getMessages());
@@ -65,7 +72,9 @@ public class InquiryResponse {
                 .carImageUrl(carMeta.imageUrl())
                 .createdAt(inquiry.getCreatedAt())
                 .lastMessageAt(inquiry.getLastMessageAt())
-                .messages(msgs.stream().map(InquiryMessageResponse::from).toList())
+                .messages(msgs.stream().map(m -> InquiryMessageResponse.from(m, viewerRole)).toList())
+                .dealerStatus(dealerOnly(inquiry, viewerRole) ? inquiry.getDealerStatus() : null)
+                .dealerNote(dealerOnly(inquiry, viewerRole) ? inquiry.getDealerNote() : null)
                 .build();
     }
 
@@ -92,7 +101,14 @@ public class InquiryResponse {
                 .createdAt(inquiry.getCreatedAt())
                 .lastMessageAt(inquiry.getLastMessageAt())
                 .messages(List.of())
+                .dealerStatus(dealerOnly(inquiry, viewerRole) ? inquiry.getDealerStatus() : null)
+                .dealerNote(dealerOnly(inquiry, viewerRole) ? inquiry.getDealerNote() : null)
                 .build();
+    }
+
+    /** The pipeline fields belong to the salon: seller side of a dealer's listing only. */
+    private static boolean dealerOnly(Inquiry inquiry, InquirySender viewerRole) {
+        return viewerRole == InquirySender.SELLER && inquiry.getCar() != null && inquiry.getCar().getDealer() != null;
     }
 
     /** Each side has its own unread flag — seller uses `read`, buyer uses `buyerRead`. */

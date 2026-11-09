@@ -77,6 +77,11 @@ void main() {
       // TODO
     });
 
+    // String createdByName
+    test('to test the property `createdByName`', () async {
+      // TODO
+    });
+
     // bool creditAvailable
     test('to test the property `creditAvailable`', () async {
       // TODO
@@ -257,6 +262,11 @@ void main() {
       // TODO
     });
 
+    // MarketPrice marketPrice
+    test('to test the property `marketPrice`', () async {
+      // TODO
+    });
+
     // List<MediaItem> media
     test('to test the property `media`', () async {
       // TODO
@@ -354,6 +364,11 @@ void main() {
 
     // String slug
     test('to test the property `slug`', () async {
+      // TODO
+    });
+
+    // StatsTotals stats30d
+    test('to test the property `stats30d`', () async {
       // TODO
     });
 

@@ -10,8 +10,8 @@ import { ArrowLeftIcon } from '@cars/ui/icons';
 import { AvtolineLogo } from '@cars/ui/brand';
 
 /** Isolates the useSearchParams() read behind its own Suspense boundary (Next.js
- * requirement) and picks the same ?redirect= target BuyerLoginForm/DealerLoginForm
- * already navigate to on successful login — sharing the same `useLoginRedirect` hook
+ * requirement) and picks the same ?redirect= target BuyerLoginForm
+ * already navigates to on successful login — sharing the same `useLoginRedirect` hook
  * is what keeps them in agreement instead of racing each other to two different
  * destinations (see AuthLayout's own comment below for what that race looked like). */
 function AuthedRedirect({ fallback }: { fallback: string }) {

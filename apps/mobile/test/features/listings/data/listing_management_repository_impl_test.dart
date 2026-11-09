@@ -6,6 +6,7 @@ import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_management_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/listings/data/listing_management_repository_impl.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/bulk_listing.dart' as domain;
 
 void main() {
   test('bump resolves the updated bumpedAt from the response', () async {
@@ -47,6 +48,33 @@ void main() {
       expect(result, isA<Failure<DateTime>>());
     },
   );
+
+  test('bulk sends the action, ids and price, and returns per-listing failures', () async {
+    final remote = _Remote()
+      ..bulkResponse = BulkListingResponse(
+        okCount: 1,
+        failedCount: 1,
+        results: [
+          BulkListingItem(id: 1, ok: true),
+          BulkListingItem(id: 2, ok: false, errorCode: 'listing.not_owned'),
+        ],
+      );
+
+    final result = await ListingManagementRepositoryImpl(remote, const FailureMapper()).bulk(
+      domain.BulkListingAction.changePrice,
+      [1, 2],
+      price: const domain.BulkPriceChange(mode: domain.BulkPriceMode.amount, value: -500),
+    );
+
+    final outcome = (result as Success<domain.BulkListingOutcome>).value;
+    expect(remote.bulkRequest?.action, BulkListingRequestActionEnum.CHANGE_PRICE);
+    expect(remote.bulkRequest?.ids, [1, 2]);
+    expect(remote.bulkRequest?.price?.mode, BulkPriceChangeModeEnum.AMOUNT);
+    expect(remote.bulkRequest?.price?.value, -500);
+    expect(outcome.okCount, 1);
+    expect(outcome.failures.single.listingId, 2);
+    expect(outcome.failures.single.code, 'listing.not_owned');
+  });
 }
 
 final class _Remote implements ListingManagementRemoteDataSource {
@@ -65,5 +93,14 @@ final class _Remote implements ListingManagementRemoteDataSource {
   Future<CarResponse> bump(int listingId) async {
     if (bumpError != null) throw bumpError!;
     return bumpResponse!;
+  }
+
+  BulkListingRequest? bulkRequest;
+  BulkListingResponse? bulkResponse;
+
+  @override
+  Future<BulkListingResponse> bulk(BulkListingRequest request) async {
+    bulkRequest = request;
+    return bulkResponse!;
   }
 }

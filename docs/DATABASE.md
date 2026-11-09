@@ -278,6 +278,36 @@ tam yoxdur (`REPORTS.md` §3, `MASTER.md` TODO-15).
 
 Qismən indeks `(user_id, read) WHERE read=false` — oxunmamışları sürətli saymaq üçün.
 
+### `notification_preferences` (V116, 2026-11-05)
+`user_id` FK→users CASCADE, `category` VARCHAR(40), `enabled` BOOLEAN, `updated_at`; PK `(user_id, category)`.
+Sətir yoxdursa kateqoriya **açıqdır**. Yalnız `NotificationPreferenceService.CONFIGURABLE` kateqoriyaları
+yazıla bilər (hazırda yalnız dilerin `WEEKLY_REPORT`-u).
+
+### `dealer_weekly_reports` (V116)
+`dealer_id` FK→dealers CASCADE, `week_start` DATE, `sent_at`; PK `(dealer_id, week_start)` — həftəlik
+hesabatın bir dilerə həftədə bir dəfə getməsi üçün (bir neçə backend instansı eyni anda işləsə də).
+
+### `dealer_operators` / `dealer_invitations` (V119, 2026-11-05)
+Salonun komandası (MANAGER/STAFF; sahib `dealers.user_id` olaraq qalır) və telefonla dəvətlər. Aktiv
+üzvlük istifadəçi başına bir (`uq_dealer_operators_one_salon`), açıq dəvət salon+nömrə başına bir.
+`cars.created_by_user_id`, `inquiry_messages.sent_by_user_id` — komandada kim yaratdı / kim yazdı.
+Bax [`flows/dealer-team/FLOW.md`](./flows/dealer-team/FLOW.md).
+
+### `inquiries` — salon sahələri (V118, 2026-11-05)
+`dealer_status` VARCHAR(20) default `NEW` (NEW/CONTACTED/NEGOTIATING/SOLD/CLOSED), `dealer_note` ≤ 2000,
+`dealer_status_changed_at`; indeks `dealer_status`. Yalnız salona görünür.
+
+### `dealer_reply_templates` (V118)
+`id`, `dealer_id` FK→dealers CASCADE, `title` ≤ 60, `body` ≤ 1000, `sort_order`, `created_at`, `updated_at`; salon başına ≤ 20.
+
+### `listing_import_previews` (V117)
+`token` UUID PK, `user_id` FK→users CASCADE, `rows_json` JSONB, `created_at`, `committed_at`, `result_json` JSONB — toplu idxalın yoxlanmış sətirləri (30 dəq).
+
+### `listing_daily_stats` (V115, 2026-11-05)
+`car_id` FK→cars CASCADE, `day` DATE (Asia/Baku günü), `views`, `phone_reveals` INT; PK `(car_id, day)`,
+indeks `day`. Dilerin analitikası üçün — bax [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md).
+Sevimli və sorğu burada saxlanmır (öz cədvəllərindən sayılır).
+
 ---
 
 ## 9. Content (CMS)

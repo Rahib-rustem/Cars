@@ -28,6 +28,22 @@ export default defineConfig({
       testDir: path.resolve(rootDir, 'tests/public'),
       use: { ...devices['Desktop Chrome'], baseURL: PUBLIC_URL },
     },
+    // Dealer suite: seeds the test dealer once, signs its team in once, then reuses the sessions.
+    {
+      name: 'dealer-setup',
+      testDir: path.resolve(rootDir, 'tests/dealer'),
+      testMatch: /dealer\.setup\.ts/,
+      use: { ...devices['Desktop Chrome'], baseURL: PUBLIC_URL },
+    },
+    {
+      name: 'dealer',
+      testDir: path.resolve(rootDir, 'tests/dealer'),
+      testMatch: /\.spec\.ts$/,
+      dependencies: ['dealer-setup'],
+      // The stand runs `next dev`: a dashboard route's first hit compiles it.
+      expect: { timeout: 20_000 },
+      use: { ...devices['Desktop Chrome'], baseURL: PUBLIC_URL, navigationTimeout: 60_000 },
+    },
     {
       name: 'admin',
       testDir: path.resolve(rootDir, 'tests/admin'),

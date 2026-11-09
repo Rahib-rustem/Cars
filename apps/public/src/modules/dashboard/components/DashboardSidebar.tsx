@@ -8,10 +8,11 @@ import { Button, cn } from '@/design-system';
 import { useI18n } from '@/shared/contexts/I18nContext';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { useSalonCompanyName } from '../hooks/useSalonCompanyName';
+import { canManage, useDealerRole } from '../hooks/useDealerRole';
 import { dashboardApi } from '../services/dashboardApi';
 import type { DealerBusinessType } from '@cars/types';
 import {
-  BadgeCheckIcon, BarChartIcon, CarIcon, ChatBubbleIcon, UserIcon, PlusIcon,
+  BadgeCheckIcon, BarChartIcon, CarIcon, ChatBubbleIcon, UserIcon, PlusIcon, UploadIcon, UsersIcon,
 } from '@cars/ui/icons';
 import type { ComponentType, SVGProps } from 'react';
 
@@ -24,13 +25,17 @@ interface NavItem {
   exact?: boolean;
   /** Show only for this business type; omit = always */
   forType?: DealerBusinessType;
+  /** Hidden for a salon's STAFF (they cannot use it — the server refuses anyway). */
+  managersOnly?: boolean;
 }
 
 const NAV_ITEMS: NavItem[] = [
   { href: '/dashboard', labelKey: 'dash.overview', Icon: BarChartIcon, exact: true },
   { href: '/dashboard/listings', labelKey: 'dash.listings', Icon: CarIcon },
+  { href: '/dashboard/import', labelKey: 'dash.import.nav', Icon: UploadIcon, managersOnly: true },
   { href: '/dashboard/inquiries', labelKey: 'dash.inquiries', Icon: ChatBubbleIcon },
-  { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon },
+  { href: '/dashboard/team', labelKey: 'dash.team.nav', Icon: UsersIcon },
+  { href: '/dashboard/verification', labelKey: 'dash.salon.nav', Icon: BadgeCheckIcon, managersOnly: true },
   { href: '/dashboard/account', labelKey: 'dash.account', Icon: UserIcon },
 ];
 
@@ -45,6 +50,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { user } = useAuth();
   const companyName = useSalonCompanyName();
   const [businessType, setBusinessType] = useState<DealerBusinessType | null>(null);
+  const dealerRole = useDealerRole();
 
   useEffect(() => {
     let cancelled = false;
@@ -59,8 +65,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   }, []);
 
   const items = useMemo(
-    () => NAV_ITEMS.filter((item) => !item.forType || item.forType === (businessType ?? 'SHOWROOM')),
-    [businessType],
+    () => NAV_ITEMS.filter((item) => (!item.forType || item.forType === (businessType ?? 'SHOWROOM'))
+      && (!item.managersOnly || dealerRole === null || canManage(dealerRole))),
+    [businessType, dealerRole],
   );
 
   const personName = [user?.firstName, user?.lastName].filter(Boolean).join(' ').trim();

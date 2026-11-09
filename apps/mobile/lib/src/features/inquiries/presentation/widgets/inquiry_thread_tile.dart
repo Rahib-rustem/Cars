@@ -5,6 +5,7 @@ import 'package:avtoline_mobile/src/app/localization/localization.dart';
 import 'package:avtoline_mobile/src/app/theme/design_tokens.dart';
 import 'package:avtoline_mobile/src/core/media/app_network_image.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiry_models.dart';
+import 'package:avtoline_mobile/src/features/inquiries/presentation/widgets/inquiry_stage_label.dart';
 
 /// Mirrors dashboard's "Recent Inquiries" preview row (_InquiryRow /
 /// _CarThumbWithContactBadge in dashboard_screen.dart) exactly, so the full
@@ -46,7 +47,18 @@ class InquiryThreadTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodySmall,
             ),
-          Text(thread.preview, maxLines: 1, overflow: TextOverflow.ellipsis),
+          Row(
+            children: [
+              Expanded(
+                child: Text(thread.preview, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
+              if (thread.dealerStage case final stage?)
+                Padding(
+                  padding: const EdgeInsets.only(left: AppSpacing.xs),
+                  child: InquiryStageChip(key: Key('inquiryStage-${thread.id}'), stage: stage),
+                ),
+            ],
+          ),
         ],
       ),
       isThreeLine: true,

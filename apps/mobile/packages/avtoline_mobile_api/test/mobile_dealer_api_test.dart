@@ -11,8 +11,13 @@ void main() {
       // TODO
     });
 
-    //Future<MobileCatalogPageResponse> getDealerListings(int dealerId, Pageable pageable) async
+    //Future<MobileCatalogPageResponse> getDealerListings(int dealerId, Pageable pageable, { String make }) async
     test('test getDealerListings', () async {
+      // TODO
+    });
+
+    //Future<List<DealerMakeCount>> getDealerMakes(int dealerId) async
+    test('test getDealerMakes', () async {
       // TODO
     });
 

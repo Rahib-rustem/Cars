@@ -29,3 +29,17 @@ final class ProfileNotificationDestination extends NotificationDestination {
   @override
   bool get requiresAuthentication => true;
 }
+
+/// The dealer's overview (e.g. the Monday weekly report).
+final class DashboardNotificationDestination extends NotificationDestination {
+  const DashboardNotificationDestination();
+  @override
+  bool get requiresAuthentication => true;
+}
+
+/// Invitations to a salon's team for the signed-in user.
+final class TeamInvitationsNotificationDestination extends NotificationDestination {
+  const TeamInvitationsNotificationDestination();
+  @override
+  bool get requiresAuthentication => true;
+}

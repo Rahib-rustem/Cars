@@ -15,8 +15,9 @@ import { getApiErrorMessage } from '@cars/shared/errors';
 import { InquiryChatPanel } from '@/shared/components/InquiryChatPanel';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { dashboardApi } from '../services/dashboardApi';
-import { AsyncStatus, InquiryFilter } from '@cars/types';
-import type { Inquiry, Page } from '@cars/types';
+import { DealerInquiryBar, DealerTemplateBar } from '../components/DealerInquiryBar';
+import { AsyncStatus, InquiryFilter, INQUIRY_DEALER_STATUSES } from '@cars/types';
+import type { Inquiry, InquiryDealerStatus, Page, ReplyTemplate } from '@cars/types';
 import type { FilterOption } from '@/design-system';
 
 type RichInquiry = Inquiry & { carTitle: string; carSlug: string; carImageUrl?: string | null };
@@ -26,7 +27,11 @@ export function InquiriesView() {
   const localeTag = locale === 'en' ? 'en-GB' : locale === 'ru' ? 'ru-RU' : 'az-AZ';
   const [page, setPage] = useState<Page<RichInquiry> | null>(null);
   const [pageNum, setPageNum] = useState(0);
-  const [filter, setFilter] = useState<InquiryFilter>(InquiryFilter.ALL);
+  /** Read-state filter or one of the salon's own stages. */
+  const [filter, setFilter] = useState<string>(InquiryFilter.ALL);
+  const [counts, setCounts] = useState<Record<InquiryDealerStatus, number> | null>(null);
+  const [templates, setTemplates] = useState<ReplyTemplate[]>([]);
+  const T = t as (key: string, params?: Record<string, string>) => string;
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [threads, setThreads] = useState<Record<number, RichInquiry>>({});
   const [loading, setLoading] = useState(true);
@@ -36,10 +41,22 @@ export function InquiriesView() {
   const [sendStatus, setSendStatus] = useState<AsyncStatus>(AsyncStatus.IDLE);
   const [sendError, setSendError] = useState('');
 
-  const FILTER_OPTIONS: FilterOption<InquiryFilter>[] = [
+  const refreshCounts = useCallback(() => {
+    dashboardApi.getInquiryStatusCounts().then(setCounts).catch(() => setCounts(null));
+  }, []);
+
+  useEffect(() => {
+    refreshCounts();
+    dashboardApi.getReplyTemplates().then(setTemplates).catch(() => setTemplates([]));
+  }, [refreshCounts]);
+
+  const FILTER_OPTIONS: FilterOption<string>[] = [
     { value: InquiryFilter.ALL, label: t('common.all') },
     { value: InquiryFilter.UNREAD, label: t('inquiry.unread') },
-    { value: InquiryFilter.READ, label: t('inquiry.read') },
+    ...INQUIRY_DEALER_STATUSES.map((s) => ({
+      value: s,
+      label: counts ? `${T(`inquiry.dealerStatus.${s}`)} · ${counts[s] ?? 0}` : T(`inquiry.dealerStatus.${s}`),
+    })),
   ];
 
   const load = useCallback(
@@ -51,7 +68,11 @@ export function InquiriesView() {
         page: String(pageNum),
         sort: 'lastMessageAt,desc',
       };
-      if (filter !== InquiryFilter.ALL) params.read = String(filter === InquiryFilter.READ);
+      if (filter === InquiryFilter.UNREAD || filter === InquiryFilter.READ) {
+        params.read = String(filter === InquiryFilter.READ);
+      } else if ((INQUIRY_DEALER_STATUSES as string[]).includes(filter)) {
+        params.status = filter;
+      }
       dashboardApi
         .getMyInquiries(params)
         .then((data) => {
@@ -169,6 +190,7 @@ export function InquiriesView() {
                   message: updated.message,
                   read: true,
                   lastMessageAt: updated.lastMessageAt,
+                  dealerStatus: updated.dealerStatus ?? i.dealerStatus,
                 }
               : i,
           ),
@@ -176,6 +198,7 @@ export function InquiriesView() {
       });
       setDraft('');
       setSendStatus(AsyncStatus.SUCCESS);
+      refreshCounts();
     } catch (err: unknown) {
       setSendError(getApiErrorMessage(err, t('common.error'), t));
       setSendStatus(AsyncStatus.ERROR);
@@ -191,7 +214,7 @@ export function InquiriesView() {
           <FilterPills
             options={FILTER_OPTIONS}
             value={filter}
-            onChange={(v) => setFilter(v as InquiryFilter)}
+            onChange={(v) => setFilter(v)}
           />
         </div>
       </div>
@@ -226,8 +249,9 @@ export function InquiriesView() {
                     <Button
                       type="button"
                       variant="ghost"
+                      size="auto"
                       onClick={() => setSelectedId(inq.id)}
-                      className={`flex h-auto w-full items-center gap-3 rounded-none px-3 py-3 text-left ${
+                      className={`flex w-full items-center gap-3 rounded-none px-3 py-3 text-left ${
                         active ? 'bg-gray-100 hover:bg-gray-100' : ''
                       }`}
                     >
@@ -274,7 +298,22 @@ export function InquiriesView() {
                             )}
                           </span>
                         </div>
-                        <p className="mt-0.5 truncate text-[13px] text-gray-500">{inq.message}</p>
+                        <div className="mt-0.5 flex items-center gap-2">
+                          <p className="min-w-0 flex-1 truncate text-[13px] text-gray-500">{inq.message}</p>
+                          {inq.dealerStatus && (
+                            <span
+                              data-testid={`inquiry-stage-${inq.id}`}
+                              className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                                inq.dealerStatus === 'NEW' ? 'bg-primary-50 text-primary-700'
+                                  : inq.dealerStatus === 'SOLD' ? 'bg-green-50 text-green-700'
+                                  : inq.dealerStatus === 'CLOSED' ? 'bg-gray-100 text-gray-500'
+                                  : 'bg-amber-50 text-amber-700'
+                              }`}
+                            >
+                              {T(`inquiry.dealerStatus.${inq.dealerStatus}`)}
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </Button>
                   </li>
@@ -345,6 +384,26 @@ export function InquiriesView() {
                 onBack={() => setSelectedId(null)}
                 variant="page"
                 className="absolute inset-0 h-auto max-h-none min-h-0"
+                belowHeader={
+                  <DealerInquiryBar
+                    inquiry={selectedPreview}
+                    onUpdated={(updated) => {
+                      setPage((prev) => prev && ({
+                        ...prev,
+                        content: prev.content.map((i) => (i.id === updated.id
+                          ? { ...i, dealerStatus: updated.dealerStatus, dealerNote: updated.dealerNote }
+                          : i)),
+                      }));
+                      refreshCounts();
+                    }}
+                  />
+                }
+                aboveComposer={
+                  <DealerTemplateBar
+                    templates={templates}
+                    onInsertTemplate={(body) => setDraft((d) => (d.trim() ? `${d.trimEnd()}\n${body}` : body))}
+                  />
+                }
               />
             )}
           </section>

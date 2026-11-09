@@ -101,6 +101,13 @@ DealerBrandAuthorizationStatus: PENDING | ACTIVE | REVOKED
 
 ---
 
+## 2b. Team (2026-11-05)
+
+**Before:** one user per salon (`dealers.user_id`). **Now:** the owner (still `dealers.user_id`) brings
+in MANAGERs and STAFF (`dealer_operators`) by phone invitation; `DealerRepository.findByUserId` returns
+the salon a user owns **or works in**; permissions per role are in `DealerPermission` and checked by
+`DealerAccessService` on every request. Full flow and matrix: [`flows/dealer-team/FLOW.md`](./flows/dealer-team/FLOW.md).
+
 ## 3. Login identity vs. salon identity — the contact-field rules
 
 This is the single most important rule in the whole system, and the one most likely to regress
@@ -272,6 +279,11 @@ changing the listing limits.
   all gated by `requireActive()`: **`salonStatus != ACTIVE` → 404, unconditionally.** An importer
   (`salonStatus` always `NONE`) can never appear here, by construction — there is no separate
   "hide importers" check because they structurally never satisfy the gate.
+- **Salon SEO (2026-11-05):** `GET /api/cars/dealer/{id}/makes` (live makes with counts) and
+  `GET /api/cars/dealer/{id}?make=` back the brand chips and the salon×make page
+  `/avtosalonlar/{slug}/{make}` (404 for a make with no live listing). Live salons with stock are in
+  the sitemap; `robots.txt` no longer blocks salon pages while the program is on — before, both were
+  off. See [`flows/dealer-seo/FLOW.md`](./flows/dealer-seo/FLOW.md).
 - `DealerPublicResponse.contactEmail` is only populated on the **detail** endpoints
   (`detail=true`); the list endpoint never includes it, regardless of what's set.
 - The buyer-facing inquiry contact card (`InquiryResponse.contactMeta()`) resolves a dealer
@@ -320,6 +332,26 @@ against this path; use `/admin/salon-reviews`.
 | POST | `/me/salon/activate` \| `/deactivate` | Go live / pull down |
 | POST | `/me/verify`, GET `/me/verify/status` | **Legacy** wrapper around the salon flow — kept for old clients |
 
+### Dealer dashboard (`DashboardController`, `/api/dashboard`, DEALER only)
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/stats?period=7d\|30d` | KPI + activity: `current` vs `previous` window (2026-11-05; before: only 4 totals) |
+| GET | `/listings` | Own listings, each with `stats30d` (2026-11-05) and, when live, `marketPrice` — below / at / above market vs the median of similar live listings (2026-11-05, dealer-only, [`flows/dealer-market-price`](./flows/dealer-market-price/FLOW.md)) |
+| GET | `/listings/{id}/stats?days=1..90` (or `from`/`to`) | One listing's activity per Baku day (2026-11-05) |
+| POST | `/listings/bulk` | Sold / bump / change price / delete on ≤ 100 own listings (2026-11-05) |
+| PATCH | `/inquiries/{id}` | Salon stage + private note (2026-11-05) |
+| GET | `/inquiries?status=`, `/inquiries/status-counts` | Stage filter and counts (2026-11-05) |
+| GET/POST/PUT/DELETE | `/reply-templates[/{id}]` | Quick replies, ≤ 20 — [`flows/dealer-inquiries`](./flows/dealer-inquiries/FLOW.md) |
+| GET/POST/PATCH/DELETE | `/team`, `/team/invitations[/{id}[/resend]]`, `/team/members/{userId}` | Team (2026-11-05) — invitee side under `/api/team/invitations` — [`flows/dealer-team`](./flows/dealer-team/FLOW.md) |
+| GET | `/import/template?format=xlsx\|csv` | Bulk-import template (2026-11-05) |
+| POST | `/import/preview` (multipart), `/import/commit` | Check a file row by row, then create DRAFT listings — [`flows/dealer-import`](./flows/dealer-import/FLOW.md) |
+| GET | `/inquiries` | Own inquiries |
+| GET/PUT | `/profile` | Dealer profile |
+| ~~POST~~ | ~~`/change-password`~~ | **Removed 2026-11-05** — sign-in is OTP only |
+
+Mobile mirrors these under `/api/mobile/v1/dashboard`. Details: [`flows/dealer-analytics/FLOW.md`](./flows/dealer-analytics/FLOW.md).
+
 ### Admin (`AdminController`, `/api/admin`) — dealer-related subset
 
 | Method | Path | Purpose |
@@ -350,6 +382,7 @@ against this path; use `/admin/salon-reviews`.
 | Salon profile approved — first time | `DEALER_VERIFIED` | Success ("Hesabınız doğrulandı") | `DealerSalonService.approve()`, first-submit branch |
 | Salon profile edit approved — already verified | `DEALER_PROFILE_CHANGE_APPROVED` | Success ("Dəyişikliklər təsdiqləndi") — **not** the verified claim | `DealerSalonService.approve()`, edit branch |
 | Salon profile / edit rejected | `DEALER_VERIFICATION_REJECTED` | Error, includes reason | `DealerSalonService.reject()` |
+| Monday report: last week's views, phone reveals, inquiries (2026-11-05; switchable) | `WEEKLY_REPORT` | Info | `DealerWeeklyReportJob` |
 
 All bodies are hardcoded Azerbaijani strings (`NotificationService.java`) — this area is
 deliberately not internationalized yet; keep new notifications consistent with that pattern
@@ -369,8 +402,14 @@ rather than half-converting it.
   Media → About → Contact & location → Services, in that order)
 - `/dashboard/verification/preview` → `SalonPreviewView.tsx` / `SalonPreviewCard.tsx` — live
   preview mirroring the real public dealer page's layout; renders full-width, sidebar-free
-- `/dashboard/account` → dealer's own account settings (login email + password **only** — no
-  salon fields; see §3 for why that split exists)
+- `/dashboard` → `DashboardView.tsx` + `ActivityStats.tsx` (7/30-day activity cards, 2026-11-05)
+- `/dashboard/listings` → `MyListingsView.tsx` (each row: last-30-days views / phone reveals / inquiries + "Statistika")
+- `/dashboard/listings/[id]/stats` → `ListingStatsView.tsx` + `DailyStatsChart.tsx` (2026-11-05)
+- `/dashboard/team` → `TeamView.tsx`; `/devet` → `TeamInvitationsView.tsx` (2026-11-05); `useDealerRole` hides what a role cannot use
+- `/dashboard/import` → `ImportListingsView.tsx` (bulk import, 2026-11-05); `MyListingsView.tsx` also has the
+  "Qaralama" tab, row selection and the bulk bar (`BulkPriceModal.tsx`)
+- `/dashboard/account` → dealer's own account settings (name + optional email **only** — no
+  salon fields, see §3; the password section was removed 2026-11-05, sign-in is OTP only)
 - `/dealers`, `/dealers/[slug]` → `DealersListView.tsx`, `DealerDetailView.tsx` — the public salon
   page, `DealerContactCard.tsx` for the sticky contact panel
 

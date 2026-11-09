@@ -8,6 +8,7 @@ export function isSessionGatedPath(pathname: string): boolean {
     pathname === '/account' ||
     (pathname.startsWith('/account/') && pathname !== '/account/favorites') ||
     pathname === '/dashboard' ||
-    pathname.startsWith('/dashboard/')
+    pathname.startsWith('/dashboard/') ||
+    pathname === '/devet'
   );
 }

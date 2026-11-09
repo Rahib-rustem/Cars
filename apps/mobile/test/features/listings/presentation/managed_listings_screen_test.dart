@@ -5,7 +5,9 @@ import 'package:avtoline_mobile/src/app/localization/app_localizations.dart';
 import 'package:avtoline_mobile/src/app/widgets/shimmer_box.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
+import 'package:avtoline_mobile/src/features/dashboard/domain/listing_stats.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/bulk_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_management_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/managed_listing.dart';
@@ -13,7 +15,7 @@ import 'package:avtoline_mobile/src/features/listings/domain/managed_listing_pag
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/managed_listings_screen.dart';
-import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart' hide BulkPriceChange;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -195,6 +197,76 @@ void main() {
       expect(find.textContaining('-də yenidən'), findsOneWidget);
     },
   );
+
+  ManagedListing dealerListing(int id, ManagedListingStatus status) => ManagedListing(
+    id: id,
+    make: 'Kia',
+    model: 'M$id',
+    year: 2020,
+    price: 20000,
+    currency: 'USD',
+    status: status,
+    createdAt: DateTime.now().subtract(const Duration(days: 2)),
+    stats30d: ListingStatsTotals.zero,
+  );
+
+  Future<(ManagedListingsController, _RecordingManagementRepository)> pumpDealer(
+    WidgetTester tester,
+    List<ManagedListing> items,
+  ) async {
+    tester.view.physicalSize = const Size(420, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final management = _RecordingManagementRepository();
+    final controller = ManagedListingsController(
+      _FakeListingRepository(
+        Success(ManagedListingPage(items: items, page: 0, totalItems: items.length, hasNextPage: false)),
+      ),
+      management,
+    )..load();
+    await pumpScreen(tester, controller);
+    await tester.pumpAndSettle();
+    return (controller, management);
+  }
+
+  testWidgets('long-press starts selection; the bulk bar runs one call; failures are listed by name', (
+    tester,
+  ) async {
+    final (_, management) = await pumpDealer(tester, [
+      dealerListing(1, ManagedListingStatus.active),
+      dealerListing(2, ManagedListingStatus.pendingReview),
+    ]);
+
+    await tester.longPress(find.text('Kia M1'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 seçildi'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('managedListingSelect-2')));
+    await tester.pumpAndSettle();
+    expect(find.text('2 seçildi'), findsOneWidget);
+
+    await tester.tap(find.descendant(of: find.byKey(const Key('bulkBar')), matching: find.text('Satıldı')));
+    await tester.pumpAndSettle();
+
+    expect(management.bulkCalls.single.$1, BulkListingAction.markSold);
+    expect(management.bulkCalls.single.$2.toSet(), {1, 2});
+    expect(find.byKey(const Key('bulkFailures')), findsOneWidget);
+    expect(find.textContaining('Kia M2 2020: əməliyyat elanın indiki statusuna uyğun deyil'), findsOneWidget);
+  });
+
+  testWidgets('a draft card: hint and "add photos and publish", no sold/bump', (tester) async {
+    await pumpDealer(tester, [dealerListing(5, ManagedListingStatus.draft)]);
+
+    expect(find.text('Qaralama'), findsOneWidget);
+    expect(find.text('Qaralama — hələ heç kim görmür.'), findsOneWidget);
+    expect(find.byKey(const Key('managedListingPublishDraft')), findsOneWidget);
+    expect(find.text('İrəli çək'), findsNothing);
+  });
+
+  testWidgets('dealer list shows where bulk upload lives', (tester) async {
+    await pumpDealer(tester, [dealerListing(1, ManagedListingStatus.active)]);
+    expect(find.textContaining('Toplu yükləmə (Excel/CSV) kompüterdən'), findsOneWidget);
+  });
 }
 
 final class _StallingListingRepository implements ListingRepository {
@@ -272,6 +344,13 @@ final class _FakeManagementRepository implements ListingManagementRepository {
 
   @override
   Future<Result<DateTime>> bump(int listingId) async => Success(DateTime.now());
+
+  @override
+  Future<Result<BulkListingOutcome>> bulk(
+    BulkListingAction action,
+    List<int> ids, {
+    BulkPriceChange? price,
+  }) async => Success(BulkListingOutcome(okCount: ids.length, failures: const []));
 }
 
 final class _RecordingManagementRepository
@@ -288,5 +367,22 @@ final class _RecordingManagementRepository
   Future<Result<DateTime>> bump(int listingId) async {
     bumpedIds.add(listingId);
     return Success(DateTime.now());
+  }
+
+  final List<(BulkListingAction, List<int>)> bulkCalls = [];
+
+  @override
+  Future<Result<BulkListingOutcome>> bulk(
+    BulkListingAction action,
+    List<int> ids, {
+    BulkPriceChange? price,
+  }) async {
+    bulkCalls.add((action, ids));
+    return Success(
+      BulkListingOutcome(
+        okCount: ids.length - 1,
+        failures: [BulkListingFailure(listingId: ids.last, code: 'listing.bulk_not_applicable')],
+      ),
+    );
   }
 }

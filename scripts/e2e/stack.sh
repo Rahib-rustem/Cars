@@ -16,11 +16,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 STATE="$ROOT/.e2e-stack"
 LOGS="$STATE/logs"
-PG_CONTAINER=cars-e2e-postgres
-PG_PORT=15433
-BACKEND_PORT=18080
-PUBLIC_PORT=13000
-ADMIN_PORT=13001
+# Overridable so a second stand (another worktree, e.g. a demo with seeded data) can run next to
+# the default one: E2E_PG_CONTAINER / E2E_PG_PORT / E2E_BACKEND_PORT / E2E_PUBLIC_PORT / E2E_ADMIN_PORT.
+PG_CONTAINER=${E2E_PG_CONTAINER:-cars-e2e-postgres}
+PG_PORT=${E2E_PG_PORT:-15433}
+BACKEND_PORT=${E2E_BACKEND_PORT:-18080}
+PUBLIC_PORT=${E2E_PUBLIC_PORT:-13000}
+ADMIN_PORT=${E2E_ADMIN_PORT:-13001}
 
 for p in 5433 8080 3000 3001; do
   if [[ "$p" == "$PG_PORT" || "$p" == "$BACKEND_PORT" || "$p" == "$PUBLIC_PORT" || "$p" == "$ADMIN_PORT" ]]; then

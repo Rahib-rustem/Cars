@@ -1,9 +1,10 @@
-import 'package:avtoline_mobile_api/avtoline_mobile_api.dart';
+import 'package:avtoline_mobile_api/avtoline_mobile_api.dart' hide BulkPriceChange;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:avtoline_mobile/src/features/listings/domain/listing_price_assessment.dart';
 import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/core/errors/app_failure.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/bulk_listing.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_management_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_repository.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_draft.dart';
@@ -67,6 +68,48 @@ void main() {
     expect(repository.loadCount, 1);
     expect(controller.failure, isA<NetworkFailure>());
     expect(controller.actionListingId, isNull);
+  });
+
+  test('bulk: selection → one call with the ids; per-listing failures returned; reloads', () async {
+    final repository = _Repository();
+    final management = _ManagementRepository();
+    final controller = ManagedListingsController(repository, management);
+    await controller.load();
+
+    controller.toggleSelected(1);
+    controller.toggleSelected(2);
+    expect(controller.selecting, isTrue);
+    controller.toggleSelected(2);
+    controller.toggleSelected(2);
+    final outcome = await controller.bulk(
+      BulkListingAction.changePrice,
+      price: const BulkPriceChange(mode: BulkPriceMode.percent, value: -5),
+    );
+
+    expect(management.bulkCalls.single.$1, BulkListingAction.changePrice);
+    expect(management.bulkCalls.single.$2.toSet(), {1, 2});
+    expect(management.bulkCalls.single.$3?.value, -5);
+    expect(outcome?.failures.single.code, 'listing.bulk_not_applicable');
+    expect(controller.selecting, isFalse, reason: 'selection cleared after a run');
+    expect(repository.loadCount, 2);
+  });
+
+  test('bulk: a failed request keeps the selection and reports the failure', () async {
+    final management = _ManagementRepository(fail: true);
+    final controller = ManagedListingsController(_Repository(), management);
+    await controller.load();
+    controller.toggleSelected(1);
+
+    final outcome = await controller.bulk(BulkListingAction.markSold);
+
+    expect(outcome, isNull);
+    expect(controller.failure, isA<NetworkFailure>());
+    expect(controller.selected, {1});
+  });
+
+  test('BulkPriceChange rounds like the server', () {
+    expect(const BulkPriceChange(mode: BulkPriceMode.percent, value: -5).apply(32500), 30875);
+    expect(const BulkPriceChange(mode: BulkPriceMode.amount, value: -1000).apply(1000), 0);
   });
 }
 
@@ -140,5 +183,23 @@ final class _ManagementRepository implements ListingManagementRepository {
     return fail
         ? const Failure(NetworkFailure())
         : Success(DateTime(2026, 1, 1));
+  }
+
+  final List<(BulkListingAction, List<int>, BulkPriceChange?)> bulkCalls = [];
+
+  @override
+  Future<Result<BulkListingOutcome>> bulk(
+    BulkListingAction action,
+    List<int> ids, {
+    BulkPriceChange? price,
+  }) async {
+    bulkCalls.add((action, ids, price));
+    if (fail) return const Failure(NetworkFailure());
+    return Success(
+      BulkListingOutcome(
+        okCount: ids.length - 1,
+        failures: [BulkListingFailure(listingId: ids.last, code: 'listing.bulk_not_applicable')],
+      ),
+    );
   }
 }

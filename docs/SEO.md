@@ -20,7 +20,7 @@ Production hosts: `avtoline.az` (public), `avtoline.az/api` (API). See `docs/DOM
 | Freshness after admin edits | On-demand `revalidatePath` / `revalidateTag` (≤60s TTL fallback) |
 | Private surfaces | `noindex` on auth, account, dashboard; sold / non-ACTIVE listings |
 
-**Current product note:** Showroom program and public AI marketing are paused (`PUBLIC_SHOWROOM_PROGRAM_ENABLED` / `PUBLIC_AI_FEATURES_ENABLED` = false). `/dealers`, `/avtosalonlar`, and `/komek/avtosalonlar` redirect home; AI price-analysis / smart-search copy is commented or sanitized. Re-enable the flags + badges + `AutoDealer` schema together when those products return.
+**Current product note (2026-11-05):** the showroom program is **live** (`PUBLIC_SHOWROOM_PROGRAM_ENABLED = true`). Before, this note said it was paused and `robots.ts` blocked `/avtosalonlar`, `/dealers`, `/komek/avtosalonlar` unconditionally, so live salon pages were not crawled. Now robots blocks them only when the flag is off, salon pages and salon×make pages are in the sitemap, and the `AutoDealer` schema is enriched. Details: [`flows/dealer-seo/FLOW.md`](./flows/dealer-seo/FLOW.md). Public AI marketing stays paused (`PUBLIC_AI_FEATURES_ENABLED = false`).
 
 **Locale URLs (hreflang):** AZ (default) and the homepage are **unprefixed** (`/elaqe`, `/`). EN/RU use a prefix only on concrete public paths (`/en/elaqe`, `/ru/elanlar/...`). `/az/...` and bare `/en`|/ru` 308 → the unprefixed form. Middleware rewrites `/en|ru/...` to the App Router tree and sets locale for RSC (home locale comes from the cookie). Metadata emits `alternates.languages` (az/en/ru + `x-default`→az). Sitemap uses the same rules. Private routes (`/dashboard`, `/account`, auth) stay unprefixed (cookie only).
 
@@ -98,7 +98,7 @@ Use `<JsonLd data={…} />` (supports one object or an array).
 | `CollectionPage` + `BreadcrumbList` + `ItemList` | Make / model / city hubs |
 | `Car` + `BreadcrumbList` (Cars→Make→Model) | Car detail — the trail ends on the model hub, not the listing, so every crumb stays a crawlable link |
 | `FAQPage` | `/komek/tez-tez-verilen-suallar` |
-| `AutoDealer` | Dealer detail (ready in code; routes currently redirected) |
+| `AutoDealer` (+ `image[]`, `sameAs`, `brand[]`, `amenityFeature[]`) | Salon page and salon×make page (`/avtosalonlar/{slug}[/{make}]`) — enriched 2026-11-05; before: name/description/logo/phone/email/address only |
 
 SearchAction on `WebSite` targets `/cars?make={search_term_string}` (catalog make filter; clients should prefer hub paths when possible).
 
@@ -131,16 +131,16 @@ Professional sitemap **index** (not a single flat file):
 |---|---|
 | `/sitemap.xml` | Index pointing at child sitemaps |
 | `/sitemaps/pages.xml` | `/`, `/elanlar`, published help/legal info |
-| `/sitemaps/hubs.xml` | Make / model / city path hubs (`count ≥ 1`) |
+| `/sitemaps/hubs.xml` | Make / model / city path hubs (`count ≥ 1`); live salons and their salon×make pages (2026-11-05, ≥ 1 live listing) |
 | `/sitemaps/listings/{n}` | ACTIVE listings (sharded at 40k URLs) + primary `image:image` |
 
 Implementation: `apps/public/src/app/sitemap.xml/route.ts` + `sitemaps/*`, helpers in `shared/libs/seo/sitemapXml.ts`. Backend `/api/seo/sitemap` supplies listing paths, `lastModified`, and `imageUrl`.
 
-**Sitemap omits (while disabled):** `/dealers`, dealer slugs, auth/account/dashboard, query-facet URLs, hub `?page=` URLs.
+**Sitemap omits:** auth/account/dashboard, query-facet URLs, hub `?page=` URLs, salons without a live listing. (Before 2026-11-05 it also omitted every salon page — the backend `dealers` list was hard-coded empty.)
 
 **Hub pagination SEO:** page 2+ → `noindex,follow` with canonical to page 1.
 
-**Robots:** disallow auth, account, dashboard, API paths, paused showroom routes — see `apps/public/src/app/robots.ts`. `Sitemap:` points at `/sitemap.xml`.
+**Robots:** disallow auth, account, dashboard, API paths; showroom routes only while `PUBLIC_SHOWROOM_PROGRAM_ENABLED` is off (before 2026-11-05: always) — see `apps/public/src/app/robots.ts`. `Sitemap:` points at `/sitemap.xml`.
 
 ---
 

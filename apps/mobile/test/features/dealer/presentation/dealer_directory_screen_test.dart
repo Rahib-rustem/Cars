@@ -8,6 +8,7 @@ import 'package:avtoline_mobile/src/core/result/result.dart';
 import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_make.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_summary.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_directory_screen.dart';
@@ -207,6 +208,7 @@ final class _FakeDealerRepository implements DealerRepository {
   @override
   Future<Result<CatalogPage>> getDealerListings({
     required int dealerId,
+    String? make,
     int page = 0,
     int size = 12,
   }) => throw UnimplementedError();
@@ -220,6 +222,10 @@ final class _FakeDealerRepository implements DealerRepository {
     searches.add(search);
     return _result;
   }
+
+  @override
+  Future<Result<List<DealerMake>>> getDealerMakes(int dealerId) async =>
+      const Success(<DealerMake>[]);
 }
 
 final class _StallingDealerRepository implements DealerRepository {
@@ -234,6 +240,7 @@ final class _StallingDealerRepository implements DealerRepository {
   @override
   Future<Result<CatalogPage>> getDealerListings({
     required int dealerId,
+    String? make,
     int page = 0,
     int size = 12,
   }) => throw UnimplementedError();
@@ -244,4 +251,8 @@ final class _StallingDealerRepository implements DealerRepository {
     int page = 0,
     int size = 12,
   }) => _pending.future;
+
+  @override
+  Future<Result<List<DealerMake>>> getDealerMakes(int dealerId) async =>
+      const Success(<DealerMake>[]);
 }

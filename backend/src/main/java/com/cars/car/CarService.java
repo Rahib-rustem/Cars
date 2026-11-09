@@ -49,6 +49,9 @@ public class CarService {
     private final ListingAbuseGuard listingAbuseGuard;
     private final VehicleCatalogService vehicleCatalogService;
     private final com.cars.customs.CustomsDutyRecalculator customsDutyRecalculator;
+    private final com.cars.analytics.ListingStatsRecorder listingStatsRecorder;
+    private final com.cars.dealer.DealerAccessService dealerAccessService;
+    private final org.springframework.transaction.PlatformTransactionManager transactionManager;
 
     /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
     @Value("${app.product.order-listings-enabled:false}")
@@ -114,7 +117,7 @@ public class CarService {
         requirePubliclyVisible(car);
         ensureCanonicalSlug(car);
         boolean privileged = viewer != null
-                && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
+                && (dealerAccessService.canWorkOn(car, viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
         // View counting happens via a separate client-fired call (recordView) instead of
         // here — this fetch is cached server-side for up to 60s (see serverApiGet), so
         // counting on every call to this method would silently stop working (and did)
@@ -132,10 +135,19 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
         boolean privileged = viewer != null
-                && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
+                && (dealerAccessService.canWorkOn(car, viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
         if (!isPubliclyVisible(car.getStatus()) && !privileged) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
         }
+        String phone = contactPhoneOf(car);
+        // The dealer's analytics count buyers asking for the number — not the owner or an admin.
+        if (phone != null && !privileged) {
+            listingStatsRecorder.phoneReveal(id);
+        }
+        return phone;
+    }
+
+    private static String contactPhoneOf(Car car) {
         if (car.getContactPhone() != null && !car.getContactPhone().isBlank()) {
             return car.getContactPhone();
         }
@@ -157,6 +169,7 @@ public class CarService {
             return;
         }
         carRepository.incrementViewCount(id);
+        listingStatsRecorder.view(id);
     }
 
     @Transactional
@@ -173,7 +186,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
         boolean privileged = viewer != null
-                && (car.isOwnedBy(viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
+                && (dealerAccessService.canWorkOn(car, viewer.getId()) || viewer.getRole() == com.cars.user.Role.ADMIN);
         if (!isPubliclyVisible(car.getStatus()) && !privileged) {
             throw ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id);
         }
@@ -185,6 +198,7 @@ public class CarService {
         boolean viewCounted = isPubliclyVisible(car.getStatus()) && !privileged;
         if (viewCounted) {
             carRepository.incrementViewCount(id);
+            listingStatsRecorder.view(id);
         }
         ensureCanonicalSlug(car);
         // Same bulk-UPDATE staleness as getCarBySlug — see comment there.
@@ -255,8 +269,8 @@ public class CarService {
         listingAbuseGuard.assertCanCreate(user, request);
         Dealer dealer = dealerRepository.findByUserId(userId).orElse(null);
         CarResponse created = dealer != null
-                ? saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey)
-                : saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey);
+                ? saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey, userId)
+                : saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey, userId);
         listingAbuseGuard.recordCreate(userId);
         return created;
     }
@@ -272,7 +286,7 @@ public class CarService {
             CarStatus status,
             boolean notifyReview
     ) {
-        return saveNewCar(request, dealer, owner, status, notifyReview, null, null);
+        return saveNewCar(request, dealer, owner, status, notifyReview, null, null, null);
     }
 
     private CarResponse saveNewCar(
@@ -282,11 +296,14 @@ public class CarService {
             CarStatus status,
             boolean notifyReview,
             Long mobileSubmissionUserId,
-            String mobileSubmissionKey
+            String mobileSubmissionKey,
+            Long createdByUserId
     ) {
         boolean byOrder = effectiveAvailableByOrder(request, dealer);
         validateConditionFlags(request);
-        validateByOrderListing(request, dealer, byOrder);
+        // A bulk-import draft has no photos yet — the by-order photo minimum applies when it is
+        // published through the edit form (applyCarUpdate), like every other listing.
+        validateByOrderListing(request, dealer, byOrder, status != CarStatus.DRAFT);
         // A dealer's displayed name/phone are its verified identity, not free-text fields the
         // form happens to prefill — letting them be edited per-listing would let a listing show
         // a different (or fake) name/number than the actual verified salon behind it.
@@ -329,6 +346,7 @@ public class CarService {
                 .contactEmail(trimToNull(request.getContactEmail()))
                 .mobileSubmissionUserId(mobileSubmissionUserId)
                 .mobileSubmissionKey(mobileSubmissionKey)
+                .createdByUserId(createdByUserId)
                 .isOfficial(isOfficialDealerListing(dealer, byOrder))
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
@@ -407,7 +425,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
 
-        if (!car.isOwnedBy(userId)) {
+        if (!dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
 
@@ -415,6 +433,12 @@ public class CarService {
     }
 
     private CarResponse applyCarUpdate(Car car, CreateCarRequest request) {
+        // A bulk-import draft saved through the full edit form (photos and all — the request's own
+        // validation) is published here: it now counts against the seller's listing quota.
+        boolean publishingDraft = car.getStatus() == CarStatus.DRAFT;
+        if (publishingDraft) {
+            listingAbuseGuard.assertCanPublishDraft(car.getSellerUser());
+        }
         Dealer dealer = car.getDealer();
         boolean byOrder = effectiveAvailableByOrder(request, dealer);
         validateConditionFlags(request);
@@ -483,6 +507,9 @@ public class CarService {
         car.setStatus(CarStatus.PENDING_REVIEW);
 
         car = carRepository.save(car);
+        if (publishingDraft && car.getSellerUser() != null) {
+            listingAbuseGuard.recordCreate(car.getSellerUser().getId());
+        }
         replaceMedia(car, request.getImageUrls(), request.getVideoUrl(), request.getImageDimensions());
         car = carRepository.findById(car.getId()).orElse(car);
         if (byOrder) {
@@ -523,6 +550,15 @@ public class CarService {
     }
 
     private void validateByOrderListing(CreateCarRequest request, Dealer dealer, boolean byOrder) {
+        validateByOrderListing(request, dealer, byOrder, true);
+    }
+
+    /** Bulk-import preview: may this dealer mark a row "sifarişlə"? Same rules as the form, minus photos. */
+    public void assertMayListByOrder(Dealer dealer) {
+        validateByOrderListing(null, dealer, true, false);
+    }
+
+    private void validateByOrderListing(CreateCarRequest request, Dealer dealer, boolean byOrder, boolean requirePhotos) {
         if (!byOrder) {
             return;
         }
@@ -534,7 +570,7 @@ public class CarService {
         if (dealer == null || !isEligibleOrderBusiness(dealer)) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED);
         }
-        if (request.getImageUrls() == null || request.getImageUrls().size() < 7) {
+        if (requirePhotos && (request.getImageUrls() == null || request.getImageUrls().size() < 7)) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_MIN_PHOTOS);
         }
         // The costs block is optional ("add customs and shipping to the price?"), so nothing
@@ -634,8 +670,12 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
 
-        if (!isAdmin && !car.isOwnedBy(userId)) {
+        if (!isAdmin && !dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
+        }
+        // A salon's STAFF may edit, not delete (dealer team permissions, 2026-11-05).
+        if (!isAdmin && !dealerAccessService.canDo(car, userId, com.cars.dealer.DealerPermission.MANAGE)) {
+            throw ApiErrors.forbidden(ErrorCode.DEALER_PERMISSION_DENIED);
         }
 
         purgeStoredMedia(id);
@@ -672,7 +712,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
 
-        if (!car.isOwnedBy(userId)) {
+        if (!dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
 
@@ -694,7 +734,7 @@ public class CarService {
         Car car = carRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
 
-        if (!car.isOwnedBy(userId)) {
+        if (!dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
         // Live or expired listings are worth pushing to the top — not sold/pending/rejected.
@@ -718,6 +758,98 @@ public class CarService {
         return CarResponse.from(saved);
     }
 
+    /**
+     * Bulk import: one validated row → an owner-only DRAFT of the dealer (no photos yet, no
+     * moderation, no notification). Publishing happens later through the edit form.
+     */
+    @Transactional
+    public CarResponse createImportDraft(CreateCarRequest request, Dealer dealer, Long createdByUserId) {
+        return saveNewCar(request, dealer, null, CarStatus.DRAFT, false, null, null, createdByUserId);
+    }
+
+    /**
+     * Owner's price-only change (bulk "change price"). A draft just takes the price; any other
+     * listing goes back to review exactly like a full edit does ({@link #applyCarUpdate}): status
+     * PENDING_REVIEW, stale customs estimate dropped, moderation + seller notice, caches cleared.
+     */
+    @Transactional
+    public CarResponse changePrice(Long id, java.math.BigDecimal newPrice, Long userId) {
+        Car car = carRepository.findById(id)
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.CAR_NOT_FOUND, "id", id));
+        if (!dealerAccessService.canWorkOn(car, userId)) {
+            throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
+        }
+        if (newPrice == null || newPrice.signum() <= 0) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_BULK_PRICE_INVALID);
+        }
+        car.setPrice(newPrice);
+        if (car.getStatus() == CarStatus.DRAFT) {
+            return CarResponse.from(carRepository.save(car));
+        }
+        boolean byOrder = Boolean.TRUE.equals(car.getAvailableByOrder());
+        car.setCustomsDutyEstimate(null);
+        car.setCustomsDutyBreakdown(null);
+        car.setCustomsDutyUsdCourse(null);
+        car.setCustomsDutyCalculatedAt(null);
+        car.setStatus(CarStatus.PENDING_REVIEW);
+        car = carRepository.save(car);
+        if (byOrder) {
+            scheduleCustomsDutyRecalculation(car.getId());
+        }
+        notificationService.listingSubmittedForSeller(car);
+        scheduleAsyncModeration(car.getId());
+        frontendRevalidateService.revalidateCarListing(car);
+        return CarResponse.from(car);
+    }
+
+    static final java.time.Duration DRAFT_LIFETIME = java.time.Duration.ofDays(60);
+    static final java.time.Duration DRAFT_WARNING_BEFORE = java.time.Duration.ofDays(7);
+
+    /**
+     * Daily: drafts untouched for 60 days are deleted; their owners are told once, 7 days ahead
+     * (drafts whose last change falls on the day 53 days ago).
+     */
+    @org.springframework.scheduling.annotation.Scheduled(cron = "${app.listing.draft-cleanup-cron:0 30 3 * * *}")
+    public void purgeStaleDrafts() {
+        purgeStaleDrafts(java.time.LocalDateTime.now());
+    }
+
+    void purgeStaleDrafts(java.time.LocalDateTime now) {
+        java.time.LocalDateTime warnTo = now.minus(DRAFT_LIFETIME).plus(DRAFT_WARNING_BEFORE);
+        java.time.LocalDateTime warnFrom = warnTo.minusDays(1);
+        java.util.Map<Long, Long> expiringPerUser = new java.util.HashMap<>();
+        // Runs from the scheduler, outside any transaction: the seller is resolved in the query
+        // (reading draft.getDealer().getUser() here threw LazyInitializationException).
+        for (Long sellerId : carRepository.findSellerUserIdsByStatusAndUpdatedAtBetween(CarStatus.DRAFT, warnFrom, warnTo)) {
+            if (sellerId != null) {
+                expiringPerUser.merge(sellerId, 1L, Long::sum);
+            }
+        }
+        expiringPerUser.forEach((userId, count) -> {
+            try {
+                notificationService.draftsExpiringSoon(userId, count);
+            } catch (RuntimeException e) {
+                log.warn("Draft expiry notice failed for user {}", userId, e);
+            }
+        });
+        java.time.LocalDateTime cutoff = now.minus(DRAFT_LIFETIME);
+        int purged = 0;
+        // One transaction per draft: purgeListing reads the seller (dealer → user) lazily, and a
+        // failure must not roll back the drafts already deleted.
+        var perDraft = new org.springframework.transaction.support.TransactionTemplate(transactionManager);
+        for (Long id : carRepository.findIdsByStatusAndUpdatedAtBefore(CarStatus.DRAFT, cutoff)) {
+            try {
+                perDraft.executeWithoutResult(status -> purgeListing(id));
+                purged++;
+            } catch (RuntimeException e) {
+                log.warn("Stale draft {} could not be deleted", id, e);
+            }
+        }
+        if (purged > 0) {
+            log.info("Deleted {} draft(s) untouched since before {}", purged, cutoff);
+        }
+    }
+
     private static final java.time.Duration LISTING_LIFETIME = java.time.Duration.ofDays(30);
 
     /** Runs hourly: any ACTIVE listing whose owner hasn't bumped it (or created it, if never
@@ -738,12 +870,28 @@ public class CarService {
      * treatment as any other public listing view. */
     @Transactional(readOnly = true)
     public Page<CarResponse> getDealerCars(Long dealerId, CarStatus status, Pageable pageable) {
+        return getDealerCars(dealerId, status, null, pageable);
+    }
+
+    /** Public storefront, optionally one make only (case-insensitive) — the salon×make SEO page. */
+    public Page<CarResponse> getDealerCars(Long dealerId, CarStatus status, String make, Pageable pageable) {
         CarStatus effective = status != null && isPubliclyVisible(status) ? status : CarStatus.ACTIVE;
         Specification<Car> spec = CarSpecification.dealerPublicStorefront(
-                dealerId, effective, orderListingsEnabled);
+                dealerId, effective, orderListingsEnabled, make);
         return carRepository.findAll(spec, pageable)
                 .map(car -> CarResponse.from(car).maskContactPhones());
     }
+
+    /** Makes in a dealer's public storefront (live listings only), most stocked first. */
+    @Transactional(readOnly = true)
+    public java.util.List<DealerMakeCount> getDealerMakes(Long dealerId) {
+        return carRepository.countActiveMakesForDealer(dealerId, orderListingsEnabled).stream()
+                .filter(row -> row[0] != null)
+                .map(row -> new DealerMakeCount(row[0].toString(), ((Number) row[1]).longValue()))
+                .toList();
+    }
+
+    public record DealerMakeCount(String make, long count) {}
 
     /** Dealer's own "my listings" dashboard — real phone, they own this data. Same
      * any-status-included shape as getOwnerCars (their dashboard needs to show

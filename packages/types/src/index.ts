@@ -1,4 +1,5 @@
 export * from './dashboard';
+import type { ListingStatsTotals } from './dashboard';
 export * from './vehicle';
 export * from './content';
 
@@ -46,7 +47,8 @@ export enum DealerVerificationFilter {
 
 export type Role = 'BUYER' | 'DEALER' | 'ADMIN';
 
-export type CarStatus = 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED' | 'EXPIRED';
+/** DRAFT: a dealer's bulk-import draft — owner-only, never public (2026-11-05). */
+export type CarStatus = 'DRAFT' | 'PENDING_REVIEW' | 'ACTIVE' | 'SOLD' | 'REJECTED' | 'ARCHIVED' | 'EXPIRED';
 
 export type FuelType = 'GASOLINE' | 'DIESEL' | 'ELECTRIC' | 'HYBRID' | 'PLUG_IN_HYBRID' | 'LPG' | 'CNG';
 
@@ -87,7 +89,10 @@ export type NotificationCategory =
   | 'LISTING_SUBMITTED'
   | 'BUSINESS_APPROVED'
   | 'BUSINESS_REJECTED'
-  | 'CUSTOMS_RATE_CHANGE';
+  | 'CUSTOMS_RATE_CHANGE'
+  | 'WEEKLY_REPORT'
+  | 'LISTING_DRAFT_EXPIRING'
+  | 'TEAM_INVITATION';
 
 export type MediaType = 'IMAGE' | 'VIDEO';
 
@@ -318,6 +323,24 @@ export interface Car {
   primaryImageUrl: string | null;
   media: CarMediaItem[];
   createdAt: string;
+  /** Owner's dashboard list only: the last 30 days' activity. */
+  stats30d?: ListingStatsTotals;
+  /** Owner's dashboard list, when the salon has a team. */
+  createdByName?: string;
+  /** Dealer's own list only, live listings only: price against similar live listings. */
+  marketPrice?: ListingMarketPrice;
+}
+
+/** Where a live listing's price sits against the median of similar live listings (±10%). */
+export type MarketPosition = 'BELOW' | 'MARKET' | 'ABOVE';
+
+export interface ListingMarketPrice {
+  /** false → fewer than 5 similar listings; nothing is shown, no guess is made. */
+  available: boolean;
+  position?: MarketPosition;
+  median?: number;
+  comparableCount?: number;
+  currency?: 'AZN' | 'USD' | 'EUR';
 }
 
 export interface CreateCarRequest {
@@ -436,6 +459,12 @@ export interface Dealer {
 }
 
 /** Public dealer profile — includes listing count; email only on detail */
+/** One make in a salon's public storefront (GET /cars/dealer/{id}/makes). */
+export interface DealerMakeCount {
+  make: string;
+  count: number;
+}
+
 export interface DealerPublic extends Dealer {
   activeListingCount: number;
   contactEmail?: string | null;
@@ -602,6 +631,21 @@ export interface Inquiry {
   createdAt: string;
   lastMessageAt?: string | null;
   messages?: InquiryMessage[];
+  /** Salon only (seller side of a dealer listing) — never sent to the buyer. */
+  dealerStatus?: InquiryDealerStatus;
+  dealerNote?: string | null;
+}
+
+export type InquiryDealerStatus = 'NEW' | 'CONTACTED' | 'NEGOTIATING' | 'SOLD' | 'CLOSED';
+
+export const INQUIRY_DEALER_STATUSES: InquiryDealerStatus[] = ['NEW', 'CONTACTED', 'NEGOTIATING', 'SOLD', 'CLOSED'];
+
+/** A salon's quick reply, inserted into the message box. */
+export interface ReplyTemplate {
+  id: number;
+  title: string;
+  body: string;
+  sortOrder: number;
 }
 
 export type InquirySender = 'BUYER' | 'SELLER';
@@ -611,6 +655,8 @@ export interface InquiryMessage {
   sender: InquirySender;
   body: string;
   createdAt: string;
+  /** Salon side only: which team member wrote it. */
+  sentByName?: string;
 }
 
 export interface CreateInquiryRequest {

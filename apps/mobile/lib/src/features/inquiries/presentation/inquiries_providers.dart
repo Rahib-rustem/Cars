@@ -6,13 +6,23 @@ import 'package:avtoline_mobile/src/core/errors/failure_mapper.dart';
 import 'package:avtoline_mobile/src/core/network/network_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/auth_providers.dart';
 import 'package:avtoline_mobile/src/features/auth/presentation/session/session_controller.dart';
+import 'package:avtoline_mobile/src/features/inquiries/data/dealer_inquiry_repository_impl.dart';
 import 'package:avtoline_mobile/src/features/inquiries/data/inquiries_remote_data_source.dart';
 import 'package:avtoline_mobile/src/features/inquiries/data/inquiries_repository_impl.dart';
+import 'package:avtoline_mobile/src/features/inquiries/domain/dealer_inquiry_repository.dart';
 import 'package:avtoline_mobile/src/features/inquiries/domain/inquiries_repository.dart';
 import 'package:avtoline_mobile/src/features/inquiries/presentation/unread_badge_controller.dart';
 
 final inquiriesApiProvider = Provider<MobileInquiryControllerApi>(
   (ref) => MobileInquiryControllerApi(ref.watch(dioProvider)),
+);
+
+final dealerInquiryRepositoryProvider = Provider<DealerInquiryRepository>(
+  (ref) => DealerInquiryRepositoryImpl(
+    ref.watch(inquiriesApiProvider),
+    MobileDashboardApi(ref.watch(dioProvider)),
+    const FailureMapper(),
+  ),
 );
 
 final inquiriesRemoteDataSourceProvider = Provider<InquiriesRemoteDataSource>(

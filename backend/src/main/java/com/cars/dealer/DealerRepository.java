@@ -14,7 +14,22 @@ import java.util.Optional;
 @Repository
 public interface DealerRepository extends JpaRepository<Dealer, Long>, JpaSpecificationExecutor<Dealer> {
 
-    Optional<Dealer> findByUserId(Long userId);
+    /**
+     * The salon this user works in — as its owner, or as an active team member (2026-11-05: before
+     * teams this was the owner only). Every "which dealer is acting" lookup goes through here;
+     * what the user may do there is {@link DealerAccessService}'s job.
+     */
+    @Query("""
+            SELECT d FROM Dealer d
+            WHERE d.user.id = :userId
+               OR d.id IN (SELECT o.dealer.id FROM DealerOperator o
+                           WHERE o.user.id = :userId AND o.status = com.cars.dealer.DealerOperator.Status.ACTIVE)
+            """)
+    Optional<Dealer> findByUserId(@Param("userId") Long userId);
+
+    /** The salon this user owns (never a membership). */
+    @Query("SELECT d FROM Dealer d WHERE d.user.id = :userId")
+    Optional<Dealer> findOwnedByUserId(@Param("userId") Long userId);
 
     Optional<Dealer> findBySlug(String slug);
 

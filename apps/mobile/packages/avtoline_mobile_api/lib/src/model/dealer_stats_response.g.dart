@@ -9,9 +9,15 @@ part of 'dealer_stats_response.dart';
 abstract class _$DealerStatsResponseCWProxy {
   DealerStatsResponse activeListings(int? activeListings);
 
+  DealerStatsResponse current(StatsTotals? current);
+
   DealerStatsResponse inquiriesThisMonth(int? inquiriesThisMonth);
 
   DealerStatsResponse pendingListings(int? pendingListings);
+
+  DealerStatsResponse period(String? period);
+
+  DealerStatsResponse previous(StatsTotals? previous);
 
   DealerStatsResponse totalViews(int? totalViews);
 
@@ -23,8 +29,11 @@ abstract class _$DealerStatsResponseCWProxy {
   /// ````
   DealerStatsResponse call({
     int? activeListings,
+    StatsTotals? current,
     int? inquiriesThisMonth,
     int? pendingListings,
+    String? period,
+    StatsTotals? previous,
     int? totalViews,
   });
 }
@@ -40,12 +49,22 @@ class _$DealerStatsResponseCWProxyImpl implements _$DealerStatsResponseCWProxy {
       this(activeListings: activeListings);
 
   @override
+  DealerStatsResponse current(StatsTotals? current) => this(current: current);
+
+  @override
   DealerStatsResponse inquiriesThisMonth(int? inquiriesThisMonth) =>
       this(inquiriesThisMonth: inquiriesThisMonth);
 
   @override
   DealerStatsResponse pendingListings(int? pendingListings) =>
       this(pendingListings: pendingListings);
+
+  @override
+  DealerStatsResponse period(String? period) => this(period: period);
+
+  @override
+  DealerStatsResponse previous(StatsTotals? previous) =>
+      this(previous: previous);
 
   @override
   DealerStatsResponse totalViews(int? totalViews) =>
@@ -60,8 +79,11 @@ class _$DealerStatsResponseCWProxyImpl implements _$DealerStatsResponseCWProxy {
   /// ````
   DealerStatsResponse call({
     Object? activeListings = const $CopyWithPlaceholder(),
+    Object? current = const $CopyWithPlaceholder(),
     Object? inquiriesThisMonth = const $CopyWithPlaceholder(),
     Object? pendingListings = const $CopyWithPlaceholder(),
+    Object? period = const $CopyWithPlaceholder(),
+    Object? previous = const $CopyWithPlaceholder(),
     Object? totalViews = const $CopyWithPlaceholder(),
   }) {
     return DealerStatsResponse(
@@ -69,6 +91,10 @@ class _$DealerStatsResponseCWProxyImpl implements _$DealerStatsResponseCWProxy {
           ? _value.activeListings
           // ignore: cast_nullable_to_non_nullable
           : activeListings as int?,
+      current: current == const $CopyWithPlaceholder()
+          ? _value.current
+          // ignore: cast_nullable_to_non_nullable
+          : current as StatsTotals?,
       inquiriesThisMonth: inquiriesThisMonth == const $CopyWithPlaceholder()
           ? _value.inquiriesThisMonth
           // ignore: cast_nullable_to_non_nullable
@@ -77,6 +103,14 @@ class _$DealerStatsResponseCWProxyImpl implements _$DealerStatsResponseCWProxy {
           ? _value.pendingListings
           // ignore: cast_nullable_to_non_nullable
           : pendingListings as int?,
+      period: period == const $CopyWithPlaceholder()
+          ? _value.period
+          // ignore: cast_nullable_to_non_nullable
+          : period as String?,
+      previous: previous == const $CopyWithPlaceholder()
+          ? _value.previous
+          // ignore: cast_nullable_to_non_nullable
+          : previous as StatsTotals?,
       totalViews: totalViews == const $CopyWithPlaceholder()
           ? _value.totalViews
           // ignore: cast_nullable_to_non_nullable
@@ -96,31 +130,44 @@ extension $DealerStatsResponseCopyWith on DealerStatsResponse {
 // JsonSerializableGenerator
 // **************************************************************************
 
-DealerStatsResponse _$DealerStatsResponseFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('DealerStatsResponse', json, ($checkedConvert) {
-      final val = DealerStatsResponse(
-        activeListings: $checkedConvert(
-          'activeListings',
-          (v) => (v as num?)?.toInt(),
-        ),
-        inquiriesThisMonth: $checkedConvert(
-          'inquiriesThisMonth',
-          (v) => (v as num?)?.toInt(),
-        ),
-        pendingListings: $checkedConvert(
-          'pendingListings',
-          (v) => (v as num?)?.toInt(),
-        ),
-        totalViews: $checkedConvert('totalViews', (v) => (v as num?)?.toInt()),
-      );
-      return val;
-    });
+DealerStatsResponse _$DealerStatsResponseFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('DealerStatsResponse', json, ($checkedConvert) {
+  final val = DealerStatsResponse(
+    activeListings: $checkedConvert(
+      'activeListings',
+      (v) => (v as num?)?.toInt(),
+    ),
+    current: $checkedConvert(
+      'current',
+      (v) => v == null ? null : StatsTotals.fromJson(v as Map<String, dynamic>),
+    ),
+    inquiriesThisMonth: $checkedConvert(
+      'inquiriesThisMonth',
+      (v) => (v as num?)?.toInt(),
+    ),
+    pendingListings: $checkedConvert(
+      'pendingListings',
+      (v) => (v as num?)?.toInt(),
+    ),
+    period: $checkedConvert('period', (v) => v as String?),
+    previous: $checkedConvert(
+      'previous',
+      (v) => v == null ? null : StatsTotals.fromJson(v as Map<String, dynamic>),
+    ),
+    totalViews: $checkedConvert('totalViews', (v) => (v as num?)?.toInt()),
+  );
+  return val;
+});
 
 Map<String, dynamic> _$DealerStatsResponseToJson(
   DealerStatsResponse instance,
 ) => <String, dynamic>{
   'activeListings': ?instance.activeListings,
+  'current': ?instance.current?.toJson(),
   'inquiriesThisMonth': ?instance.inquiriesThisMonth,
   'pendingListings': ?instance.pendingListings,
+  'period': ?instance.period,
+  'previous': ?instance.previous?.toJson(),
   'totalViews': ?instance.totalViews,
 };

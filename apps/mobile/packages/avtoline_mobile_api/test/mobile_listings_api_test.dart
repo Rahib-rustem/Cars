@@ -11,6 +11,11 @@ void main() {
       // TODO
     });
 
+    //Future<BulkListingResponse> bulk(BulkListingRequest bulkListingRequest) async
+    test('test bulk', () async {
+      // TODO
+    });
+
     //Future<CarResponse> bump(int id) async
     test('test bump', () async {
       // TODO

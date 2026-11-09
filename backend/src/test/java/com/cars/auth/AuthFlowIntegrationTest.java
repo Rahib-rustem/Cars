@@ -153,7 +153,11 @@ class AuthFlowIntegrationTest {
 
     @Test
     void login_correctPassword_issuesSession_wrongPassword_rejected() {
+        // Password sign-in is the admin panel's only (2026-11-05) — see AuthHttpIntegrationTest for
+        // the dealer/buyer refusal.
         User user = createUser("Str0ngPass!", true);
+        user.setRole(Role.ADMIN);
+        userRepository.save(user);
 
         LoginRequest good = new LoginRequest();
         good.setEmail(user.getEmail());

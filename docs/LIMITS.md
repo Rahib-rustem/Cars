@@ -1,175 +1,102 @@
 # Platform Limits Guide
 
-All services are free at launch. Limits exist to prevent spam and protect infrastructure — not to force upgrades.
-Every limit has a clear upgrade path (Tier 1 → Tier 2 verified dealer).
+> **2026-11-05 — rewritten against the code.** The previous version described a Tier 1 / Tier 2
+> dealer limit system (5 / 50 active listings, 3 / 10 new per day, 30 / 90-day duration, per-tier
+> media sizes, `dealer_overrides`, a future "Pro" tier). **None of that was ever enforced** —
+> `DealerTier` is an enum with no checks behind it, and `dealer_overrides` has no code. This file
+> now lists only what the backend actually enforces, with the class and property that does it.
+>
+> | Before (this file said) | Now (code does) |
+> |---|---|
+> | Tier 1: 5 active, 3/day; Tier 2: 50 active, 10/day | Same for every seller: 5 creates/hour, 10/day, at most 5 pending review (§2) |
+> | 30 / 90-day listing duration by tier | Every ACTIVE listing expires 30 days after creation or last bump (§3) |
+> | Media limits differ per tier | One set for everyone — `ListingMediaLimits` (§4) |
+> | Admin overrides via `dealer_overrides` | No overrides exist (§6) |
+> | Future paid "Pro" tier | Not planned — the platform is free (§7) |
+
+All services are free. Limits exist to prevent spam and protect infrastructure.
+**The backend always validates; the frontend only shows friendly messages.**
 
 ---
 
 ## 1. Buyer Limits
 
-| Feature | Limit | Reason |
+| Feature | Limit | Enforced by |
 |---|---|---|
-| Browse & search | Unlimited | Core experience, never limited |
-| Save favorites | 50 listings | DB storage |
-| Send inquiries | 5/day | Anti-spam |
-| Compare cars side-by-side | 3 at once | UX clarity |
-| Accounts per phone number | 1 | Identity integrity |
+| Browse & search | Unlimited | — |
+| Saved favorites | 50 listings | `FavoriteService.MAX_FAVORITES` → 409 `favorite.limit_reached` |
+| Reveal a seller's phone | 30 per IP per 10 min | `ContactRevealRateLimiter` (`app.contact-reveal.ip-max`, `ip-window-minutes`) |
+| Send inquiries | No limit today | — |
 
 ---
 
-## 2. Dealer Limits
+## 2. Listing Creation (every seller — buyer or dealer)
 
-### Tier 1 — Regular Dealer (unverified)
+| Rule | Default | Property | Enforced by |
+|---|---|---|---|
+| New listings per hour | 5 · **active salon 50** | `app.listing.create.max-per-hour` · `…salon.max-per-hour` | `ListingAbuseGuard.assertCanCreate` / `assertCanPublishDraft` → 429 `LISTING_CREATE_RATE_LIMIT` |
+| New listings per day | 10 · **active salon 200** | `app.listing.create.max-per-day` · `…salon.max-per-day` | same |
+| Listings waiting for review at once | 5 · **active salon 50** | `app.listing.create.max-pending` · `…salon.max-pending` | same → 429 `LISTING_PENDING_LIMIT` |
+| Duplicate (same VIN, or same make/model/year/mileage by the same seller) | refused | — | same → 409 `LISTING_DUPLICATE` |
+| Abuse strikes before the account is disabled | 3 within 48 h | `app.listing.abuse.max-strikes`, `strike-window-hours` | `ListingAbuseGuard.onModerationReject` (only junk/abuse reject codes count, never form mistakes) |
 
-| Feature | Limit |
-|---|---|
-| Active listings | 5 total |
-| Photos per listing | 10 |
-| Videos per listing | 1 |
-| New listings per day | 3 |
-| Listing duration | 30 days (auto-expires, can renew) |
-| Dealer profile page | Basic (no cover photo, no services) |
-| Listing analytics | No |
+There is **no cap on the number of active listings**, for buyers or dealers.
 
-### Tier 2 — Verified Salon
-
-| Feature | Limit |
-|---|---|
-| Active listings | 50 total |
-| Photos per listing | 20 |
-| Videos per listing | 2 |
-| New listings per day | 10 |
-| Listing duration | 90 days (auto-expires, can renew) |
-| Dealer profile page | Full (cover photo, logo, services, map, working hours) |
-| Listing analytics | Yes (views, inquiries, click-through per listing) |
-| Verification badges | Salon, Rəsmi (if brand authorization submitted) |
+**2026-11-05:** an active salon (`salonStatus = ACTIVE`) got its own volume quota (50 / 200 / 50)
+so bulk import is usable — before, every seller had 5 / 10 / 5. Publishing a bulk-import draft
+counts like creating a listing. Bulk import itself: one file ≤ 2 MB and ≤ 200 rows, ≤ 20 file
+checks per hour per dealer (`ListingImportService`); bulk actions ≤ 100 listings per request
+(`BulkListingService`).
 
 ---
 
-## 3. AI (listing moderation only)
+## 3. Listing Lifetime
 
-AI is used **only** to auto-moderate submitted listings (text + images). There is no AI search, price advice, or description generator.
-
-| Concern | Limit / control |
-|---|---|
-| Listing auto-moderation | On every submit (trusted users may auto-publish on APPROVE) |
-| Spend | Admin budget / hard-cap settings + provider dashboard caps |
-| Browse & filter search | Unlimited — **no AI** |
-
-See [`docs/AI.md`](./AI.md).
+| Rule | Value | Enforced by |
+|---|---|---|
+| Auto-expiry | ACTIVE listing not created/bumped in the last 30 days → `EXPIRED` (hourly job) | `CarService.expireStaleListings` |
+| Bump ("irəli çək") | once per rolling 24 h since creation or last bump; also the way to bring an EXPIRED listing back | `CarService.bumpListing`, `BUMP_COOLDOWN` |
+| View counting | one view per (IP, listing) per 15 min | `ViewCountRateLimiter` (`app.car-view.dedupe-window-minutes`) |
 
 ---
 
 ## 4. Media Limits
 
-| Item | Tier 1 | Tier 2 |
+One set for everyone — see `docs/MEDIA.md` for the full rules (these values are not to be changed
+without the owner's explicit decision).
+
+| Item | Limit | Constant |
 |---|---|---|
-| Max image size | 10 MB each | 10 MB each |
-| Allowed image formats | JPEG, PNG, WebP | JPEG, PNG, WebP |
-| Max video size | 200 MB | 500 MB |
-| Max video duration | 60 seconds | 90 seconds |
-| Video formats | MP4, MOV, AVI | MP4, MOV, AVI |
-| Total storage per listing | ~100 MB | ~300 MB |
+| Photos per listing | max 25 | `ListingMediaLimits.MAX_IMAGES` |
+| Videos per listing | max 1 | `ListingMediaLimits.MAX_VIDEOS` |
+| Photo file size | 10 MB | `ListingMediaLimits.MAX_IMAGE_BYTES` |
+| Video file size | 200 MB | `ListingMediaLimits.MAX_VIDEO_BYTES` |
+| Video duration (after trim) | 90 s | `ListingMediaLimits.MAX_VIDEO_SECONDS` |
+| Stored photo | 1024×768 box, JPEG q87 | `ListingPhotoStandard` |
 
 ---
 
-## 5. How Limits Are Enforced
+## 5. Auth & API Rate Limits
 
-**Rule: backend always validates. Frontend shows friendly messages.**
+| Endpoint | Limit | Property |
+|---|---|---|
+| `POST /api/auth/otp/send` | 3 per number per 10 min; 10 per IP per 10 min | `app.otp.ip-max-sends`, `ip-window-minutes` |
+| `POST /api/auth/otp/verify` | 3 attempts per code, code lives 5 min | `app.otp.max-attempts`, `expiry-minutes` |
+| `POST /api/auth/login` (admin panel only) | 10 failures per email or IP per 15 min → 429 | `app.login.max-failures`, `window-minutes` |
+| `POST /api/auth/forgot-password` (admin only) | 3 per hour per account | `app.password-reset.max-requests-per-hour` |
+| Public customs calculator | 20 per IP per 10 min | `app.customs.public-rate.ip-max`, `ip-window-minutes` |
 
-Frontend never trusts itself to enforce limits — it only shows the current state. All enforcement is on the backend before any DB write.
-
-```java
-// Example: before creating a listing
-int activeCount = carRepository.countActiveByDealer(dealerId);
-int dailyCount  = carRepository.countCreatedTodayByDealer(dealerId);
-int maxActive   = getMaxActiveListings(dealer);   // checks override table first
-int maxDaily    = getMaxDailyListings(dealer);
-
-if (activeCount >= maxActive) {
-    throw new LimitExceededException("MAX_ACTIVE_LISTINGS", maxActive);
-}
-if (dailyCount >= maxDaily) {
-    throw new LimitExceededException("MAX_DAILY_LISTINGS", maxDaily);
-}
-```
-
-**Frontend message when limit hit:**
-```
-"You have reached your limit of 5 active listings.
- Delete an existing listing or apply for Salon verification
- to increase your limit to 50."
- 
- [ Apply for Verification → ]   [ Manage My Listings → ]
-```
-
-The message always tells the user exactly what to do next — and verification is the natural next step.
+Full auth details: `docs/flows/auth/FLOW.md` §5.
 
 ---
 
 ## 6. Admin Overrides
 
-Super admin can set custom limits for any dealer, overriding tier defaults.
-Useful for strategic partnerships or testing.
-
-```sql
-CREATE TABLE dealer_overrides (
-  dealer_id           BIGINT PRIMARY KEY REFERENCES dealers(id),
-  max_active_listings INTEGER,    -- NULL = use tier default
-  max_daily_listings  INTEGER,    -- NULL = use tier default
-  ai_search_daily     INTEGER,    -- NULL = use tier default
-  reason              TEXT NOT NULL,
-  set_by              BIGINT REFERENCES users(id),
-  set_at              TIMESTAMP DEFAULT NOW()
-);
-```
-
-Override resolution order:
-```
-1. Check dealer_overrides table (most specific)
-2. Check dealer tier (Tier 1 vs Tier 2)
-3. Fall back to platform defaults
-```
+None. The `dealer_overrides` table exists in the schema but nothing reads or writes it.
 
 ---
 
-## 7. Listing Expiry
+## 7. Paid Tiers
 
-Listings auto-expire after their duration (30 or 90 days).
-
-- 3 days before expiry: email + in-app notification "Your listing expires soon"
-- On expiry: status → `EXPIRED`, removed from public search
-- Dealer can renew from dashboard (resets duration, resets to PENDING_REVIEW if content changed)
-- Expired listings kept in DB for 6 months, then soft-deleted
-
----
-
-## 8. Rate Limiting (API level)
-
-Applied via Spring's rate limiting or a simple Redis counter:
-
-| Endpoint | Limit |
-|---|---|
-| `POST /api/auth/otp/request` | 10/hour per IP |
-| `POST /api/auth/login` | 10/hour per IP |
-| `POST /api/cars` (create listing) | 20/hour per dealer |
-| `POST /api/inquiries` | 10/hour per user |
-| `POST /api/ai/search` | 20/day per user |
-| `POST /api/ai/description` | 100/day per dealer (burst protection) |
-| `GET /api/cars/vin/{vin}` | 20/hour per dealer |
-
----
-
-## 9. Future Paid Tiers (not at launch)
-
-When the platform is ready to monetize, these limits become the free tier and a paid tier is introduced:
-
-| Feature | Free (current) | Pro (future) |
-|---|---|---|
-| Active listings | 5 / 50 | Unlimited |
-| Featured placement in search | No | Yes |
-| Listing duration | 30 / 90 days | 180 days |
-| Analytics | Basic / Full | + Export to CSV |
-| Priority support | No | Yes |
-
-No code changes needed to add paid tiers — the `dealer_overrides` table and tier system already support it. Only billing integration needs to be added.
+Not planned. The platform is free; VIP / featured placement / paid packages are explicitly out of
+scope (owner decision, 2026-11-05 — see `docs/planning/dealer-growth-tasks.md`).

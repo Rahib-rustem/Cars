@@ -12,11 +12,12 @@ import { formatPrice, formatMileage } from '@cars/shared';
 import { dashboardApi } from '../services/dashboardApi';
 import { useSalonCompanyName } from '../hooks/useSalonCompanyName';
 import { StatCard } from '../components/StatCard';
+import { ActivityStats } from '../components/ActivityStats';
 import type { Car } from '@cars/types';
-import type { DealerStats } from '@cars/types';
+import type { DealerStats, DealerStatsPeriod } from '@cars/types';
 
 const STATUS_COLOR = {
-  PENDING_REVIEW: 'orange', ACTIVE: 'green', REJECTED: 'red',
+  DRAFT: 'gray', PENDING_REVIEW: 'orange', ACTIVE: 'green', REJECTED: 'red',
   SOLD: 'blue', ARCHIVED: 'gray', EXPIRED: 'gray',
 } as const;
 
@@ -31,10 +32,13 @@ export function DashboardView() {
   const [recentListings, setListings] = useState<Car[]>([]);
   const [loading, setLoading]       = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
+  const [period, setPeriod] = useState<DealerStatsPeriod>('7d');
+  const [refreshing, setRefreshing] = useState(false);
+  const [periodError, setPeriodError] = useState('');
 
   useEffect(() => {
     Promise.all([
-      dashboardApi.getStats(),
+      dashboardApi.getStats('7d'),
       dashboardApi.getMyListings({ size: 5, sort: 'createdAt,desc' }),
     ])
       .then(([s, listPage]) => {
@@ -44,6 +48,18 @@ export function DashboardView() {
       .catch((err: unknown) => setErrorMessage(getApiErrorMessage(err, t('common.noData'), t)))
       .finally(() => setLoading(false));
   }, [t]);
+
+  function changePeriod(next: DealerStatsPeriod) {
+    if (next === period) return;
+    setPeriod(next);
+    setRefreshing(true);
+    setPeriodError('');
+    dashboardApi
+      .getStats(next)
+      .then(setStats)
+      .catch((err: unknown) => setPeriodError(getApiErrorMessage(err, t('common.error'), t)))
+      .finally(() => setRefreshing(false));
+  }
 
   if (loading) return <DashboardSkeleton />;
   if (errorMessage || !stats) return <Alert variant="error">{errorMessage || t('common.noData')}</Alert>;
@@ -64,6 +80,9 @@ export function DashboardView() {
           <Button leftIcon={<PlusIcon size={16} />}>{t('nav.post')}</Button>
         </Link>
       </div>
+
+      <ActivityStats stats={stats} period={period} onPeriodChange={changePeriod} refreshing={refreshing} />
+      {periodError && <Alert variant="error">{periodError}</Alert>}
 
       {/* KPI row */}
       <div className="grid gap-4 sm:grid-cols-3">

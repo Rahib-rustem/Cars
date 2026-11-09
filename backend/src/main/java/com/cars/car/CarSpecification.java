@@ -191,6 +191,16 @@ public class CarSpecification {
             CarStatus status,
             boolean orderListingsEnabled
     ) {
+        return dealerPublicStorefront(dealerId, status, orderListingsEnabled, null);
+    }
+
+    /** {@code make} (case-insensitive, optional) narrows the storefront to one brand — the salon×make page. */
+    public static Specification<Car> dealerPublicStorefront(
+            Long dealerId,
+            CarStatus status,
+            boolean orderListingsEnabled,
+            String make
+    ) {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             predicates.add(cb.equal(root.get("dealer").get("id"), dealerId));
@@ -200,6 +210,9 @@ public class CarSpecification {
                         cb.isFalse(root.get("availableByOrder")),
                         cb.isNull(root.get("availableByOrder"))
                 ));
+            }
+            if (make != null && !make.isBlank()) {
+                predicates.add(cb.equal(cb.lower(root.get("make")), make.trim().toLowerCase(java.util.Locale.ROOT)));
             }
             return cb.and(predicates.toArray(new Predicate[0]));
         };

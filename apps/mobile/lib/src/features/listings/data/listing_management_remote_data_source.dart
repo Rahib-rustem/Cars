@@ -6,6 +6,8 @@ abstract interface class ListingManagementRemoteDataSource {
   Future<void> delete(int listingId);
 
   Future<CarResponse> bump(int listingId);
+
+  Future<BulkListingResponse> bulk(BulkListingRequest request);
 }
 
 final class ApiListingManagementRemoteDataSource
@@ -29,6 +31,13 @@ final class ApiListingManagementRemoteDataSource
     final response = await _api.bump(id: listingId);
     final data = response.data;
     if (data == null) throw const FormatException('Bump response is empty');
+    return data;
+  }
+
+  @override
+  Future<BulkListingResponse> bulk(BulkListingRequest request) async {
+    final data = (await _api.bulk(bulkListingRequest: request)).data;
+    if (data == null) throw const FormatException('Bulk response is empty');
     return data;
   }
 }

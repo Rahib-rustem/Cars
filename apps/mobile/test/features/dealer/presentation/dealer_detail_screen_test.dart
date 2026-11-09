@@ -9,6 +9,7 @@ import 'package:avtoline_mobile/src/features/catalog/domain/catalog_page.dart';
 import 'package:avtoline_mobile/src/features/catalog/presentation/widgets/catalog_feedback.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_page.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_profile.dart';
+import 'package:avtoline_mobile/src/features/dealer/domain/dealer_make.dart';
 import 'package:avtoline_mobile/src/features/dealer/domain/dealer_repository.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_detail_screen.dart';
 import 'package:avtoline_mobile/src/features/dealer/presentation/dealer_providers.dart';
@@ -273,6 +274,100 @@ void main() {
       expect(find.text('Elanları yükləmək mümkün olmadı'), findsOneWidget);
     },
   );
+  testWidgets(
+    'SEO-M-001 brand chips narrow the salon grid to one make and back',
+    (tester) async {
+      final repository = _MakeAwareDealerRepository();
+      await pumpScreen(tester, repository);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('dealerMakeChips')), findsOneWidget);
+      expect(find.text('Hamısı'), findsOneWidget);
+      expect(find.text('Toyota Camry'), findsOneWidget);
+      expect(find.text('Kia Rio'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('dealerMakeChip-Kia')));
+      await tester.pumpAndSettle();
+      expect(repository.requestedMakes.last, 'Kia');
+      expect(find.text('Toyota Camry'), findsNothing);
+      expect(find.text('Kia Rio'), findsOneWidget);
+
+      await tester.tap(find.text('Hamısı'));
+      await tester.pumpAndSettle();
+      expect(repository.requestedMakes.last, isNull);
+      expect(find.text('Toyota Camry'), findsOneWidget);
+    },
+  );
+
+  testWidgets('SEO-M-002 a salon with one make shows no chips', (tester) async {
+    await pumpScreen(
+      tester,
+      _FakeDealerRepository(
+        const Success(
+          DealerProfile(
+            id: 1,
+            companyName: 'Avtoline Motors',
+            slug: 'avtoline-motors',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('dealerMakeChips')), findsNothing);
+  });
+}
+
+final class _MakeAwareDealerRepository implements DealerRepository {
+  final requestedMakes = <String?>[];
+
+  static const _toyota = CatalogListing(id: 5, make: 'Toyota', model: 'Camry');
+  static const _kia = CatalogListing(id: 6, make: 'Kia', model: 'Rio');
+
+  @override
+  Future<Result<DealerProfile>> getProfile(String slug) async => const Success(
+    DealerProfile(
+      id: 1,
+      companyName: 'Avtoline Motors',
+      slug: 'avtoline-motors',
+    ),
+  );
+
+  @override
+  Future<Result<DealerPage>> getDealers({
+    String? search,
+    int page = 0,
+    int size = 12,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<Result<CatalogPage>> getDealerListings({
+    required int dealerId,
+    String? make,
+    int page = 0,
+    int size = 12,
+  }) async {
+    requestedMakes.add(make);
+    final items = [
+      if (make == null || make == 'Toyota') _toyota,
+      if (make == null || make == 'Kia') _kia,
+    ];
+    return Success(
+      CatalogPage(
+        items: items,
+        page: 0,
+        totalPages: 1,
+        totalItems: items.length,
+        hasNextPage: false,
+      ),
+    );
+  }
+
+  @override
+  Future<Result<List<DealerMake>>> getDealerMakes(int dealerId) async =>
+      const Success([
+        DealerMake(make: 'Toyota', count: 1),
+        DealerMake(make: 'Kia', count: 1),
+      ]);
 }
 
 final class _FakeFavoritesRepository implements FavoritesRepository {
@@ -311,9 +406,14 @@ final class _FakeDealerRepository implements DealerRepository {
   @override
   Future<Result<CatalogPage>> getDealerListings({
     required int dealerId,
+    String? make,
     int page = 0,
     int size = 12,
   }) async => listings;
+
+  @override
+  Future<Result<List<DealerMake>>> getDealerMakes(int dealerId) async =>
+      const Success(<DealerMake>[]);
 }
 
 final class _PendingDealerRepository implements DealerRepository {
@@ -331,7 +431,12 @@ final class _PendingDealerRepository implements DealerRepository {
   @override
   Future<Result<CatalogPage>> getDealerListings({
     required int dealerId,
+    String? make,
     int page = 0,
     int size = 12,
   }) => throw UnimplementedError();
+
+  @override
+  Future<Result<List<DealerMake>>> getDealerMakes(int dealerId) async =>
+      const Success(<DealerMake>[]);
 }

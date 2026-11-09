@@ -3,6 +3,7 @@ package com.cars.mobile;
 import com.cars.config.MobileOpenApiConfig;
 import com.cars.notification.NotificationService;
 import com.cars.user.User;
+import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -13,9 +14,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -35,6 +39,7 @@ import java.util.UUID;
 public class MobileNotificationController {
 
     private final NotificationService notificationService;
+    private final com.cars.notification.NotificationPreferenceService notificationPreferenceService;
 
     @GetMapping
     public ResponseEntity<MobileNotificationPageResponse> getNotifications(
@@ -62,5 +67,21 @@ public class MobileNotificationController {
     public ResponseEntity<Void> markAllRead(@AuthenticationPrincipal User user) {
         notificationService.markAllRead(user.getId());
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/preferences")
+    public ResponseEntity<List<com.cars.notification.NotificationPreferenceService.Preference>> getPreferences(
+            @AuthenticationPrincipal User user
+    ) {
+        return ResponseEntity.ok(notificationPreferenceService.list(user));
+    }
+
+    @PutMapping("/preferences/{category}")
+    public ResponseEntity<com.cars.notification.NotificationPreferenceService.Preference> updatePreference(
+            @AuthenticationPrincipal User user,
+            @PathVariable com.cars.notification.NotificationCategory category,
+            @Valid @RequestBody com.cars.notification.UpdateNotificationPreferenceRequest request
+    ) {
+        return ResponseEntity.ok(notificationPreferenceService.set(user, category, request.enabled()));
     }
 }

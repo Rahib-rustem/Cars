@@ -27,6 +27,7 @@ import type { FilterOption } from '@/design-system';
 import type { TranslationKey } from '@cars/shared/i18n';
 
 const STATUS_COLOR = {
+  DRAFT: 'gray',
   PENDING_REVIEW: 'orange',
   ACTIVE: 'green',
   REJECTED: 'red',
@@ -36,6 +37,7 @@ const STATUS_COLOR = {
 } as const;
 
 const STATUS_I18N: Record<string, string> = {
+  DRAFT: 'draft',
   PENDING_REVIEW: 'pending',
   ACTIVE: 'active',
   REJECTED: 'rejected',
