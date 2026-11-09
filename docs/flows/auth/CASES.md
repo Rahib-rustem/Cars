@@ -59,7 +59,9 @@
 | AUTH-OTP-017 | SNS istisna atır → 503 | şəbəkə | BE | unit | `DELIV#snsThrows_is503` | ✅ |
 | AUTH-OTP-018 | Qeyri-prod, SMS söndürülü → 200; kod yalnız `expose-code` ilə | müsbət | BE | unit | `DELIV#nonProd_smsOff_succeedsWithoutDelivery_andHidesTheCodeUnlessOptedIn` | ✅ |
 | AUTH-OTP-019 | Prod + `expose-code=true` → kod yenə qaytarılmır | təhlükəsizlik | BE | unit | `DELIV#prod_neverExposesTheCode_evenWhenTheFlagIsOn` | ✅ |
-| AUTH-OTP-020 | Telegram defolt söndürülü (token olsa da) | təhlükəsizlik | BE | inteqrasiya | `TG#offByDefault_evenWithABotToken` | ✅ |
+| AUTH-OTP-020 | Telegram token ilə açıq, tokensiz və ya `TELEGRAM_ENABLED=false` ilə söndürülü (2026-11-09-dan; əvvəl: defolt söndürülü) | təhlükəsizlik | BE | inteqrasiya | `TG#onWithAToken_offWithoutOne_orWhenSwitchedOff` | ✅ |
+| AUTH-OTP-056 | Webhook açarı: təyin olunmayıbsa hər çağırış keçir; təyin olunanda dəqiq uyğun gəlməlidir (boş / bir simvol fərqli / boşluq → rədd) | təhlükəsizlik | BE | inteqrasiya | `TG#webhookSecret_unsetLetsEveryCallThrough_setMustMatchExactly` | ✅ |
+| AUTH-OTP-057 | Açar təyin olunanda açarsız / yanlış açarla saxta webhook → 401, heç nə bağlanmır | təhlükəsizlik | BE | unit | `TGW#forgedCall_withoutTheSecret_isRejectedAndLinksNothing`, `TGW#forgedCall_withAWrongSecret_isRejectedAndLinksNothing` | ✅ |
 | AUTH-OTP-021 | Söndürülü webhook-a saxta contact share → heç nə bağlanmır | təhlükəsizlik | BE | unit | `TGW#switchedOff_aForgedContactShareLinksNothing` | ✅ |
 | AUTH-OTP-022 | Mobil send CSRF-siz → 200 | uyğunluq | BE | inteqrasiya | `HTTP#mobileOtp_noCsrfNeeded_tokensInBody_noCookies_thenBearerWorks` | ✅ |
 | AUTH-OTP-023 | Real SMS (SNS) +994 nömrəyə çatır | müsbət | BE | e2e | — (stenddə AWS yoxdur; prod-da əl ilə yoxlanmalıdır) | ❌ |
@@ -293,7 +295,7 @@
 | AUTH-WEB-016 | "Nömrəni dəyişdir" → telefon addımı, nömrə saxlanır | ləğv | WEB | komponent | `OAFS#"change number" returns to the phone step with the number kept` | ✅ |
 | AUTH-WEB-017 | en / ru mətnləri (komponent) | i18n | WEB | komponent | `OAFS#%s: labels and buttons come from the %s dictionary` | ✅ |
 | AUTH-WEB-018 | en / ru: `/login` locale cookie-yə uyğun (real brauzer) | i18n | E2E | e2e | `E2E#en / ru: the login page follows the locale cookie` | ✅ |
-| AUTH-WEB-019 | Telegram keçidi gizli (bot adı olsa da) | UI-vəziyyət | WEB | komponent | `OAF#offers no Telegram link on the code step, even with a bot username configured` | 🧪 |
+| AUTH-WEB-019 | Telegram keçidi bot adı olanda görünür, olmayanda gizli (2026-11-09-dan; əvvəl: həmişə gizli) | UI-vəziyyət | WEB | komponent | `OAF#offers the bot link on the code step when a bot username is configured`, `OAF#offers no link when no bot username is configured`, `OAF#offers no link while Telegram is switched off, even with a bot username` | 🧪 |
 | AUTH-WEB-020 | Uğurdan sonra `?redirect=` ünvanına tam naviqasiya | müsbət | E2E | e2e | `E2E#phone → code (dev code pre-filled) → signed in and sent to ?redirect=` | ✅ |
 | AUTH-WEB-021 | `?redirect=` xarici sayt → `/` | təhlükəsizlik | WEB + E2E | unit + e2e | `REDIR#rejects an unsafe redirect: %s`, `REDIR#keeps a valid internal destination`, `E2E#?redirect= to another site is ignored — after sign-in the user stays on Avtoline` | ✅ |
 | AUTH-WEB-022 | Login formasında "ləğv" düyməsi yoxdur ("Ana səhifə" keçidi) | ləğv | WEB | — | — | 🚫 |
@@ -416,7 +418,7 @@ Skriptlər: `scratchpad/mutate.py` (BE), `mutate_web.py` (WEB); mobil eyni üsul
 | W04 | logoutAll yalnız uğurda silir | `CTX#when the server does not confirm …` |
 | W05 | təsdiq düyməsinin `isLoading`+`disabled` | `OAFS#a double click on confirm verifies once` |
 | W06 | bootstrap yalnız 401/403-də silir | `CTX#an inconclusive /auth/me failure …` |
-| W07 | Telegram keçidi bayrağı | `OAF#offers no Telegram link …` |
+| W07 | Telegram keçidi bayrağı | `OAF#offers the bot link …`, `OAF#offers no link …` |
 | A01 | mobil tək refresh uçuşu | `COORD`, `SRI` |
 | A02 | Bearer başlığı | `LIFE` (3) |
 | A03 | rədd edilmiş refresh-də silmə | `COORD`, `LIFE` |

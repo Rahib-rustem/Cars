@@ -2,9 +2,11 @@ package com.cars.telegram;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -13,7 +15,9 @@ import org.springframework.web.bind.annotation.RestController;
  * our session cookies or CSRF token (see SecurityConfig permitAll + CSRF exemption).
  * Always returns 200 regardless of outcome — Telegram retries on non-2xx, and there is
  * nothing a retry would fix here (unknown command, unrecognized phone, etc. are terminal).
- * Exception: while Telegram is switched off (app.telegram.enabled) it answers 404 and does nothing.
+ * Exceptions: while Telegram is switched off it answers 404 and does nothing; once
+ * TELEGRAM_WEBHOOK_SECRET is set, a call without that setWebhook secret
+ * (X-Telegram-Bot-Api-Secret-Token) gets 401 and is not read.
  */
 @RestController
 @RequestMapping("/api/telegram")
@@ -21,14 +25,23 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 public class TelegramWebhookController {
 
+    static final String SECRET_HEADER = "X-Telegram-Bot-Api-Secret-Token";
+
     private final TelegramService telegramService;
 
     @PostMapping("/webhook")
-    public ResponseEntity<Void> webhook(@RequestBody TelegramUpdate update) {
-        // Off: nothing is read or linked — the call is unauthenticated, so a forged update
-        // must not be able to tie a stranger's phone to an attacker's chat.
+    public ResponseEntity<Void> webhook(
+            @RequestHeader(value = SECRET_HEADER, required = false) String secret,
+            @RequestBody TelegramUpdate update) {
+        // Off: nothing is read or linked.
         if (!telegramService.isEnabled()) {
             return ResponseEntity.notFound().build();
+        }
+        // Only Telegram knows the secret given to setWebhook — a forged update must not be able
+        // to tie a stranger's phone to an attacker's chat. (No secret configured → every call passes.)
+        if (!telegramService.isAuthenticWebhook(secret)) {
+            log.warn("Telegram webhook rejected — missing or wrong {}", SECRET_HEADER);
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         TelegramUpdate.Message message = update.getMessage();
         if (message == null || message.getChat() == null) {
