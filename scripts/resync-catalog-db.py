@@ -17,6 +17,10 @@ After: one idempotent run that
   - runs in ONE transaction; the backend notices the changed tables and reloads its catalog cache
     within ~1 min (VehicleCatalogDbChangeWatcher), immediately when Redis relays the signal.
 
+Since 2026-11-09 the backend runs these same rules itself on startup (VehicleCatalogStartupResync,
+once per JSON version) — deploying the jar is enough; this script stays for dry-run reports and for
+a DB whose backend is not redeployed.
+
 Listings reference generations/modifications by their source ids (cars.generation_id /
 modification_id are strings), so updating a row in place never breaks a listing.
 
