@@ -14,9 +14,9 @@ import { OtpInput } from './OtpInput';
 import { OtpStep, type AuthResponse } from '@cars/types';
 import { PUBLIC_TELEGRAM_ENABLED } from '@cars/shared/product';
 
-// Same value as the backend's TELEGRAM_BOT_USERNAME — see .env.local. The bot accepts any
-// /start + self contact-share with no token needed (TelegramWebhookController), so this can be
-// a plain static link: no backend call required to build it. Hidden while Telegram is off.
+// Same value as the backend's TELEGRAM_BOT_USERNAME — see .env.local. Linking is the user's own
+// /start + self contact-share in the bot (TelegramWebhookController), so this is a plain static
+// link. Hidden while Telegram is off.
 const TELEGRAM_BOT_USERNAME = PUBLIC_TELEGRAM_ENABLED
   ? process.env.NEXT_PUBLIC_TELEGRAM_BOT_USERNAME
   : undefined;

@@ -35,7 +35,7 @@ bərpası/yenilənməsi/çıxışı.
 | Diler kabineti, biznes müraciəti | `dealer-agent` | rol qaydaları `SC`-də |
 | Admin istifadəçi/rol idarəsi, deaktiv etmə | ayrıca agent yoxdur (admin modulu) | deaktivdə `RTS.revokeAllForUser` çağırılır (`admin/AdminService.java:347`, `admin/AdminStaffService.java:106-111`) |
 | Hesab silmə (`AccountService`, `UserDataDeletionService`) | ayrıca agent yoxdur (account modulu) — **sahibsiz, sahib təyin olunmalıdır** | mobil silmədə OTP təkrar-autentifikasiyası `OS.verifyExistingAccountOtp` (`OS:184-192`); silmədə refresh-lər ləğv, OTP sətirləri silinir (`account/UserDataDeletionService.java:48-49`) |
-| Telegram webhook və hesab bağlama | auth (söndürülü) | `docs/TELEGRAM.md` |
+| Telegram webhook və hesab bağlama | auth (gizli açarla, 2026-11-09-dan) | `docs/TELEGRAM.md` |
 | Push abunəlikləri | bildiriş modulu | logout-all hamısını ləğv edir (`AS:185-193`) |
 
 ## 2. Giriş nöqtələri
@@ -219,7 +219,7 @@ Admin panelinin giriş və parol bərpası (`apps/admin` `LoginView`, `ForgotPas
 | Kanal | Vəziyyət | Kod |
 |---|---|---|
 | SMS (AWS SNS) | prod-da `SMS_ENABLED=true` (`application-prod.properties:39`); dev/test/stend-də söndürülü | `OS:260-282` |
-| Telegram | **söndürülü** (`app.telegram.enabled=false`, 2026-10-24, owner); webhook 404; web "Telegram ilə əldə edin" gizli (`PUBLIC_TELEGRAM_ENABLED=false`, `packages/shared/src/product/flags.ts`) | `telegram/TelegramService.java:38-40`, `docs/TELEGRAM.md` |
+| Telegram | **açıq** (2026-11-09, owner; 2026-10-24-dən söndürülü idi): token varsa işləyir; `TELEGRAM_WEBHOOK_SECRET` təyin olunanda webhook açarsız/yanlış açarla 401, təyin olunmayıbsa yoxlamır (açıq risk); söndürülü 404; web keçidi görünür (`PUBLIC_TELEGRAM_ENABLED=true`, `packages/shared/src/product/flags.ts`) | `telegram/TelegramService.java:38-40`, `docs/TELEGRAM.md` |
 | WhatsApp | `WHATSAPP_ACCESS_TOKEN` + `WHATSAPP_PHONE_NUMBER_ID` təyin olunarsa **aktivdir** və SMS-dən əvvəl gəlir; template yoxdursa freeform mətn (yalnız 24 saatlıq pəncərədə çatır). Prod-da təyin olunub-olunmadığı **yoxlanmayıb** | `whatsapp/WhatsAppService.java:44-70` |
 
 `docs/TELEGRAM.md`-dəki "Kodda WhatsApp inteqrasiyası yoxdur" cümləsi köhnəlib — `WhatsAppService` mövcuddur.
@@ -268,7 +268,8 @@ Admin panelinin giriş və parol bərpası (`apps/admin` `LoginView`, `ForgotPas
 | `app.login.max-failures` | `LOGIN_MAX_FAILURES` | 10 | email və ya IP üzrə uğursuz giriş |
 | `app.login.window-minutes` | `LOGIN_WINDOW_MINUTES` | 15 | |
 | `app.redis.enabled` | `REDIS_ENABLED` | false (prod: true) | limit sayğacları Redis-də (çox instansiya) / yaddaşda |
-| `app.telegram.enabled` | `TELEGRAM_ENABLED` | **false** | Telegram OTP/link/reset |
+| `app.telegram.enabled` | `TELEGRAM_ENABLED` | **true** (2026-11-09; əvvəl false) | Telegram OTP/link/reset — token olmadan təsirsiz |
+| `app.telegram.webhook-secret` | `TELEGRAM_WEBHOOK_SECRET` | boş → webhook yoxlanmır | webhook-un `X-Telegram-Bot-Api-Secret-Token` yoxlaması (`setWebhook` `secret_token`) |
 | `app.telegram.bot-token`, `bot-username` | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME` | boş | |
 | `app.whatsapp.access-token`, `phone-number-id` | `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | boş | ikisi də varsa WhatsApp kanalı açıqdır |
 | `app.whatsapp.otp-template-name/-lang` | `WHATSAPP_OTP_TEMPLATE_NAME/_LANG` | boş / az | template yoxdursa freeform |
@@ -278,7 +279,7 @@ Admin panelinin giriş və parol bərpası (`apps/admin` `LoginView`, `ForgotPas
 | `app.email.enabled` | `EMAIL_ENABLED` | false (prod: true) | reset linki emaillə / dev-də cavabda |
 | `app.frontend.url`, `app.admin.frontend.url` | `FRONTEND_URL`, `ADMIN_FRONTEND_URL` | localhost:3000/3001 | reset linkinin bazası |
 | `app.cors.allowed-origins` | `CORS_ORIGINS` | localhost | credentials ilə CORS |
-| Web: `PUBLIC_TELEGRAM_ENABLED` | kod sabiti | false | "Telegram ilə əldə edin" keçidi |
+| Web: `PUBLIC_TELEGRAM_ENABLED` | kod sabiti | true (2026-11-09; əvvəl false) | "Telegram ilə əldə edin" keçidi (bot adı da lazımdır) |
 | Web: `BOOTSTRAP_TIMEOUT_MS` | kod sabiti | 4000 | `/me` gözləmə (`CTX:56`) |
 | Web: geri sayım | kod | 60 s | yalnız UI; server nömrə limiti ayrıca |
 | Web: axios timeout | kod | 15 s | `APC:52` |
@@ -336,7 +337,7 @@ Qeyd: rate limit OTP-də **409**, login-də **429** — eyni məna, fərqli stat
 | Çıxış | ✅ (server xətasında da lokal) | ✅ (eyni) | |
 | Bütün cihazlardan çıx | ✅ profil → Təhlükəsizlik | ✅ Tənzimləmələr → Təhlükəsizlik | eyni server əməliyyatı |
 | Hesab silmə | təsdiq dialoqu, **OTP tələb olunmur** | OTP təkrar-autentifikasiyası | owner qərarı lazımdır |
-| Telegram | gizli | yoxdur | söndürülü |
+| Telegram | OTP addımında bot keçidi (bot adı varsa) | yoxdur | 2026-11-09-dan açıq (gizli açarla); mobil keçid yoxdur |
 | CSRF | lazımdır | yox | brauzer təhdid modeli |
 | az/en/ru | ✅ (`authI18n.test.ts`) | ✅ ARB | |
 
@@ -362,7 +363,7 @@ Qeyd: rate limit OTP-də **409**, login-də **429** — eyni məna, fərqli stat
 | Open redirect | `safeInternalPath` | AUTH-WEB-021 |
 | Hesab mövcudluğunun açılması | login və forgot-password eyni cavab; **OTP isə açır** (yeni nömrəyə hesab yaradılır — bu dizayndır) | AUTH-LOGIN-003 |
 | Admin bootstrap | admin varsa bağlı; prod-da sirr məcburi; DB kilidi | AUTH-ADMINBOOT-001 (sirr halları ❌) |
-| Telegram webhook saxtalaşdırması | kanal söndürülüb, webhook 404 | TelegramWebhookControllerTest |
+| Telegram webhook saxtalaşdırması | **açıq risk** (owner, 2026-11-09): yalnız `TELEGRAM_WEBHOOK_SECRET` təyin olunanda yoxlanır → açarsız/yanlış 401 | TelegramWebhookControllerTest |
 | Paralel refresh (iki tab) | sətir kilidi seriallaşdırır; uduzanlar "reuse" sayılır və **sessiyanı bitirir** (strict reuse detection-un bilinən güzəşti) | AUTH-CONC-004 🧪 |
 
 **Açıq risklər:** §9-dakı 🐞 maddələri; `otp_codes`/`refresh_tokens` təmizlənmir; `/forgot-password` IP limitsiz; WhatsApp freeform OTP-nin real çatdırılması yoxlanmayıb.
@@ -371,6 +372,7 @@ Qeyd: rate limit OTP-də **409**, login-də **429** — eyni məna, fərqli stat
 
 **Qərarlar:**
 - 2026-10-24 (owner): Telegram OTP/link söndürülür — webhook gizli açarla yoxlanana qədər.
+- 2026-11-09 (owner, müvəqqəti): Telegram əvvəlki konfiqurasiya ilə geri açılır; webhook açarı isteğe bağlıdır (təyin olunanda yoxlanır).
 - 2026-10-24 (owner): "Bütün cihazlardan çıx" web + mobil; `/me` yalnız canlı refresh ilə uzadır.
 - Web girişi yalnız OTP; parol səhifələri 2026-11-05-də silindi, parol girişi yalnız admin üçündür (§3.10).
 
@@ -402,6 +404,7 @@ Qeyd: rate limit OTP-də **409**, login-də **429** — eyni məna, fərqli stat
 |---|---|---|
 | 2026-10-24 | `/me` yalnız access cookie ilə yeni access yazırdı (oğurlanmış cookie özünü əbədi uzadırdı) → yalnız eyni istifadəçinin canlı refresh cookie-si ilə | `9ea460fd` |
 | 2026-10-24 | Telegram token varsa aktiv idi, webhook həmişə bağlayırdı → `app.telegram.enabled=false` defolt, webhook 404, web keçidi gizli | `b7a9a7cf` |
+| 2026-11-09 | söndürülü → açıq (token ilə, əvvəlki kimi); isteğe bağlı `TELEGRAM_WEBHOOK_SECRET` — təyin olunanda webhook açarsız/yanlış açarla 401; açarsız işləyəndə açılışda log xəbərdarlığı; web keçidi görünür | `fix/telegram-reenable` |
 | 2026-10-24 | "Bütün cihazlardan çıx" UI yox idi, mövcud access tokenlər 15 dəq yaşayırdı → web/mobil düymə; refresh + push ləğvi + `sessions_revoked_at`, `iat_ms` | `84f2bab0` |
 | 2026-10-24 | Auth üçün yalnız köhnəlmiş `docs/AUTH.md` var idi → bu FLOW.md + CASES.md (kodda davranış dəyişikliyi yoxdur; yeni testlər, 🐞 qeydləri) | bu budaq |
 | 2026-10-25 | Paralel OTP verify-lər 3 cəhd limitini keçir, bir kod 10 sessiya açırdı → hər müqayisə atomik "cəhd yeri" tutur (`claimAttempt`, REQUIRES_NEW), kod `UPDATE … WHERE used=false` ilə bir dəfə işlənir (AUTH-CONC-001/002); nömrə hər yazılışda ayrıca limit/hesab idi → `AzPhone.normalize` (+994XXXXXXXXX) send/verify girişində (AUTH-OTP-030) | `769192d7` |

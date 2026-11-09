@@ -19,8 +19,8 @@ export const PUBLIC_ORDER_LISTINGS_ENABLED = true;
 export const PUBLIC_AI_FEATURES_ENABLED = false;
 
 /**
- * Telegram (OTP delivery + account linking). Off since 2026-10-24 — the webhook does not
- * authenticate Telegram's calls. Needs the backend `app.telegram.enabled` (TELEGRAM_ENABLED)
- * too; the backend answers the webhook with 404 and never sends to Telegram while it is off.
+ * Telegram (OTP delivery + account linking). Off 2026-10-24 → back on 2026-11-09 (owner). The OTP
+ * screen's link also needs NEXT_PUBLIC_TELEGRAM_BOT_USERNAME; the backend needs TELEGRAM_BOT_TOKEN
+ * (TELEGRAM_WEBHOOK_SECRET optional — see application.properties).
  */
-export const PUBLIC_TELEGRAM_ENABLED = false;
+export const PUBLIC_TELEGRAM_ENABLED = true;

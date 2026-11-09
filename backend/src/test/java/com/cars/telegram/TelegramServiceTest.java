@@ -50,18 +50,35 @@ class TelegramServiceTest {
     }
 
     @Test
-    void offByDefault_evenWithABotToken() {
-        // No TELEGRAM_ENABLED in the test environment → the default must be off.
+    void onWithAToken_offWithoutOne_orWhenSwitchedOff() {
+        // No TELEGRAM_BOT_TOKEN in the test environment → off.
         assertFalse(telegramService.isEnabled());
 
         TelegramService service = new TelegramService(userRepository);
-        org.springframework.test.util.ReflectionTestUtils.setField(service, "botToken", "123:abc");
-        org.springframework.test.util.ReflectionTestUtils.setField(service, "botUsername", "avtoline_bot");
-        assertFalse(service.isEnabled(), "a token alone must not switch Telegram on");
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "enabled", true);
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "botToken", "");
+        assertFalse(service.isEnabled(), "no token → off");
         assertFalse(service.sendMessage("1", "code"), "nothing is sent while off");
 
-        org.springframework.test.util.ReflectionTestUtils.setField(service, "enabled", true);
-        assertTrue(service.isEnabled());
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "botToken", "123:abc");
+        assertTrue(service.isEnabled(), "a token switches it on, as before 2026-10-24");
+
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "enabled", false);
+        assertFalse(service.isEnabled(), "TELEGRAM_ENABLED=false still switches it off");
+    }
+
+    @Test
+    void webhookSecret_unsetLetsEveryCallThrough_setMustMatchExactly() {
+        TelegramService service = new TelegramService(userRepository);
+        assertTrue(service.isAuthenticWebhook(null), "no secret configured → unauthenticated, as before");
+        assertTrue(service.isAuthenticWebhook("anything"));
+
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "webhookSecret", "s3cret-value");
+        assertTrue(service.isAuthenticWebhook("s3cret-value"));
+        assertFalse(service.isAuthenticWebhook(null), "missing header");
+        assertFalse(service.isAuthenticWebhook(""), "empty header");
+        assertFalse(service.isAuthenticWebhook("s3cret-valuX"), "same length, one char off");
+        assertFalse(service.isAuthenticWebhook("s3cret-value "), "trailing space");
     }
 
     @Test

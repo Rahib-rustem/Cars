@@ -1,6 +1,21 @@
 # Telegram OTP İnteqrasiyası
 
-> **Söndürülüb (2026-10-24).** Webhook (`POST /api/telegram/webhook`) Telegram-ın çağırışını
+> **Yenidən açılıb (2026-11-09, müvəqqəti, owner).**
+> - **Əvvəl (2026-10-24 → 2026-11-09):** kanal kodla söndürülü idi (`TELEGRAM_ENABLED` defolt `false`);
+>   webhook 404, OTP / şifrə bərpası Telegram-a getmirdi, web keçidi gizli idi.
+> - **İndi:** 2026-10-24-dən əvvəlki kimi — `app.telegram.enabled` defolt `true`, token varsa kanal işləyir,
+>   mövcud konfiqurasiya (token, bot adı, webhook, `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME`) dəyişmədən
+>   kifayətdir; mövcud bağlantılar saxlanılır. Web keçidi yenidən görünür (`PUBLIC_TELEGRAM_ENABLED=true`).
+> - **Açıq qalan risk:** `TELEGRAM_WEBHOOK_SECRET` təyin olunmayıbsa webhook çağırışı yoxlamır — saxta
+>   update ilə istənilən nömrəni başqa çata bağlamaq mümkündür (açılışda log xəbərdarlığı yazılır).
+>   Bağlamaq üçün: EB-də `TELEGRAM_WEBHOOK_SECRET` (`openssl rand -hex 32`) + `setWebhook`-u eyni
+>   `secret_token` ilə yenidən çağırın (§3) — bundan sonra açarsız / yanlış açarlı çağırış 401 alır
+>   (sabit-zamanlı müqayisə, `TelegramService#isAuthenticWebhook`).
+> - **Testlər:** `TelegramWebhookControllerTest` (açar təyin olunanda açarsız / yanlış açar → 401, heç nə
+>   bağlanmır; söndürülü → 404), `TelegramServiceTest` (token ilə açıq; açar boşdursa hər çağırış keçir,
+>   təyin olunanda dəqiq uyğun gəlməlidir), web `OtpAuthFlow.test.tsx`.
+
+> **Tarixçə — söndürülmüşdü (2026-10-24).** Webhook (`POST /api/telegram/webhook`) Telegram-ın çağırışını
 > yoxlamır (`X-Telegram-Bot-Api-Secret-Token` yoxdur) — saxta update ilə istənilən nömrəni
 > hücumçunun çatına bağlamaq, sonra onun OTP / şifrə bərpa linklərini almaq mümkün idi.
 > - **Əvvəl:** token təyin olunanda kanal aktiv idi; token boş olsa belə webhook kontaktı emal edib
@@ -99,8 +114,14 @@ Telegram bota "update-ləri bura göndər" deyilməlidir — bu API çağırış
 
 ```bash
 curl -X POST "https://api.telegram.org/bot<TOKEN>/setWebhook" \
-  -d "url=https://<sizin-domain>/api/telegram/webhook"
+  -d "url=https://<sizin-domain>/api/telegram/webhook" \
+  -d "secret_token=<TELEGRAM_WEBHOOK_SECRET ilə eyni dəyər>"
 ```
+
+`secret_token` tövsiyə olunur (2026-11-09-dan dəstəklənir): `TELEGRAM_WEBHOOK_SECRET` təyin olunanda
+Telegram onu hər çağırışda `X-Telegram-Bot-Api-Secret-Token` başlığında qaytarır, backend bu başlıq
+olmayan / uyğun gəlməyən çağırışı 401 ilə rədd edir. Əvvəl EB-də dəyişəni, sonra `setWebhook`-u eyni
+dəyərlə çağırın (tərs ardıcıllıqda, ya da açar dəyişəndə yenidən çağırılmasa, update-lər 401 alır).
 
 Lokal dev-də webhook mümkün deyil (Telegram sizin `localhost`-a çata bilməz) — ya `ngrok`
 kimi tunel lazımdır, ya da lokal test zamanı polling (`getUpdates`) rejimi.

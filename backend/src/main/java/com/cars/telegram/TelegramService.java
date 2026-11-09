@@ -25,18 +25,47 @@ public class TelegramService {
 
     private final UserRepository userRepository;
 
-    /** Master switch, off by default — see application.properties (unauthenticated webhook). */
+    /** Master switch — see application.properties. */
     @Value("${app.telegram.enabled:false}")
     private boolean enabled;
 
     @Value("${app.telegram.bot-token:}")
     private String botToken;
 
+    /** The secret_token given to setWebhook; Telegram sends it back on every webhook call.
+     * Optional for now (owner, 2026-11-09): unset → the webhook is not authenticated. */
+    @Value("${app.telegram.webhook-secret:}")
+    private String webhookSecret = "";
+
     @Value("${app.telegram.bot-username:}")
     private String botUsername;
 
     public boolean isEnabled() {
         return enabled && !botToken.isBlank();
+    }
+
+    @org.springframework.context.event.EventListener(org.springframework.boot.context.event.ApplicationReadyEvent.class)
+    void warnWhenWebhookIsUnauthenticated() {
+        if (isEnabled() && webhookSecret.isBlank()) {
+            log.warn("Telegram is on without TELEGRAM_WEBHOOK_SECRET — the webhook accepts unauthenticated "
+                    + "calls, so a forged update can link any phone to another chat. Set the secret and "
+                    + "call setWebhook with secret_token to close this (docs/TELEGRAM.md).");
+        }
+    }
+
+    /** Whether a webhook call carries our secret (X-Telegram-Bot-Api-Secret-Token), compared in
+     * constant time. With no secret configured every call passes — the pre-2026-10-24 behaviour,
+     * where a forged update can still link a stranger's phone to an attacker's chat. */
+    public boolean isAuthenticWebhook(String secretHeader) {
+        if (webhookSecret.isBlank()) {
+            return true;
+        }
+        if (secretHeader == null) {
+            return false;
+        }
+        return java.security.MessageDigest.isEqual(
+                webhookSecret.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                secretHeader.getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     public String botUsername() {
