@@ -142,14 +142,20 @@ def merge_model(ours: dict[str, Any], src: dict[str, Any], *, additions_only: bo
 # ── form parity (2026-10-24): snapshots of verify-catalog-formdata-full.py v3 carry the source's
 # posting form walked for EVERY year (model.yearTrees). The seller must get exactly what the
 # source's form offers, so these values are taken over — not only additions.
-def offered_years_by_gen(year_trees: dict[str, Any]) -> dict[str, list[int]]:
-    """gen_key → every year the source's form lists that generation under (any body)."""
-    out: dict[str, set[int]] = {}
+def offered_years(year_trees: dict[str, Any], gen_id: str, name: str | None,
+                  name_by_body: dict[str, str] | None) -> list[int]:
+    """Every year the source's form lists this generation under any body — by the generation's own
+    name or by the name it carries under that body (nameByCategory). Keyed by name alone (before
+    2026-11-11), a body shown under another name lost its years: BMW 118 gen 45 is "II (F52)
+    2016 – 2019" under the sedan and "II (F20/F21) 2011 – 2015" under the hatchbacks, so the
+    hatchbacks' 2011–2015 were dropped and 2014 vanished from the model."""
+    out: set[int] = set()
     for y, cats in (year_trees or {}).items():
-        for c in cats.values():
-            for gid, g in (c.get("gens") or {}).items():
-                out.setdefault(gen_key({"id": gid, "name": g.get("name")}), set()).add(int(y))
-    return {k: sorted(v) for k, v in out.items()}
+        for cat_id, c in cats.items():
+            g = (c.get("gens") or {}).get(gen_id)
+            if g and g.get("name") in (name, (name_by_body or {}).get(str(cat_id))):
+                out.add(int(y))
+    return sorted(out)
 
 
 FORM_MOD_FIELDS = [
@@ -192,7 +198,6 @@ def merge_form_parity(ours: dict[str, Any], snap: dict[str, Any]) -> tuple[list[
         for g in ours.get("generations") or []:
             for _c, m in mods_of(g).values():
                 m.pop("offeredYears", None)
-    offered = offered_years_by_gen(src.get("yearTrees") or {})
     o_by = {gen_key(g): g for g in ours.get("generations") or []}
     for sg in src.get("generations") or []:
         og = o_by.get(gen_key(sg))
@@ -211,7 +216,8 @@ def merge_form_parity(ours: dict[str, Any], snap: dict[str, Any]) -> tuple[list[
                     og[key] = by_body
                 else:
                     og.pop(key, None)
-        years = offered.get(gen_key(sg)) if year_values_trusted(src) else None
+        years = offered_years(src.get("yearTrees") or {}, str(sg.get("id")), sg.get("name"),
+                              og.get("nameByCategory")) if year_values_trusted(src) else None
         if years and og.get("offeredYears") != years:
             changes.append(f"{og.get('name')}: formada göstərildiyi illər → {years[0]}–{years[-1]} ({len(years)} il)")
             og["offeredYears"] = years
