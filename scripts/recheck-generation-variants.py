@@ -191,6 +191,15 @@ def split(model: dict[str, Any], gen_id: str, variants: dict[str, dict[str, Any]
     if not apply:
         return lines
     ours["offeredYears"] = variants[keep_label]["years"]
+    # A per-body label that was really another variant now lives on that variant's own generation —
+    # left here, BMW 315 1975 sedan still read "I (1934 – 1937)" after the split (2026-11-11).
+    for key, field in (("nameByCategory", "name"), ("yearsLabelByCategory", "yearsLabel")):
+        moved_values = {g[field] for g in new_gens}
+        by_body = {c: val for c, val in (ours.get(key) or {}).items() if val not in moved_values}
+        if by_body:
+            ours[key] = by_body
+        else:
+            ours.pop(key, None)
     for c in ours.get("categories") or []:
         kept = []
         for m in c.get("modifications") or []:

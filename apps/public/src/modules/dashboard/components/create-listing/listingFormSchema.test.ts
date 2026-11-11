@@ -5,6 +5,8 @@ import {
   formToRequest,
   orderListingMissingFields,
   resetVehicleCascadeFields,
+  validateListingEdit,
+  validateStep1,
   validateStep2,
   type ListingFormState,
 } from './listingFormSchema';
@@ -173,5 +175,32 @@ describe('classifyCascadePatch', () => {
 
   it('is null when the patch touches no cascade-relevant field', () => {
     expect(classifyCascadePatch({ price: '25000', mileage: '12000' })).toBeNull();
+  });
+});
+
+describe('validateListingEdit (the vehicle is read-only on the edit page)', () => {
+  const stored = readyPriceForm({
+    make: 'Kia', model: 'Rio', year: '2023', bodyType: 'Sedan', color: 'Ağ',
+    fuelType: 'GASOLINE', transmission: 'AUTOMATIC',
+    imageUrls: ['a', 'b', 'c'],
+  });
+
+  it('asks nothing of the locked vehicle answers — generation, drivetrain, modification, market', () => {
+    expect(validateListingEdit(stored, true, { hasMods: true, hasMarkets: true })).toEqual([]);
+  });
+
+  it('the create form would have blocked the same listing on exactly those', () => {
+    expect(validateStep1(stored, true, { hasMods: true, hasMarkets: true }))
+      .toEqual(['generation', 'drivetrain', 'modification', 'market']);
+  });
+
+  it('keeps every check on what the page does show', () => {
+    const errors = validateListingEdit(
+      { ...stored, color: '', price: '', contactPhone: '', imageUrls: [] },
+      true,
+      { hasMods: true, hasMarkets: true },
+    );
+    expect(errors).toEqual(expect.arrayContaining(['color', 'price', 'contactPhone', 'photos']));
+    expect(errors).not.toContain('market');
   });
 });

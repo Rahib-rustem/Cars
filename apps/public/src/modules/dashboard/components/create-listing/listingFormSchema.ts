@@ -308,6 +308,27 @@ export function validateStep3(f: ListingFormState): string[] {
   return errors;
 }
 
+/**
+ * The edit page shows the vehicle (make … market) read-only, so it must not demand answers there:
+ * a listing saved without them (bulk-import draft, older or admin-made listing) was blocked with
+ * only a generic error and no field to fix (audit 2026-11-10). The server keeps its own checks.
+ */
+const LOCKED_ON_EDIT = new Set([
+  'make', 'model', 'year', 'body', 'generation', 'drivetrain', 'modification', 'market',
+]);
+
+export function validateListingEdit(
+  f: ListingFormState,
+  hasCascade = true,
+  options: ValidateDetailsOptions = {},
+): string[] {
+  return [
+    ...validateStep1(f, hasCascade, options).filter((key) => !LOCKED_ON_EDIT.has(key)),
+    ...validateStep2(f),
+    ...validateStep3(f),
+  ];
+}
+
 export function resetVehicleCascadeFields(): Partial<ListingFormState> {
   return {
     bodyType: '',

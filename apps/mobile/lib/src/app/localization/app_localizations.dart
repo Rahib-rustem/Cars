@@ -4689,6 +4689,18 @@ abstract class AppLocalizations {
   /// **'Elan irəli çəkildi'**
   String get managedListingBumpSuccess;
 
+  /// No description provided for @managedListingReactivateAction.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən aktivləşdir'**
+  String get managedListingReactivateAction;
+
+  /// No description provided for @managedListingReactivateSuccess.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yenidən aktivləşdirildi'**
+  String get managedListingReactivateSuccess;
+
   /// No description provided for @listingAvailableByOrder.
   ///
   /// In az, this message translates to:

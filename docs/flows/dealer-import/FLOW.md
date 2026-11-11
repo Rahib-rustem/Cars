@@ -68,6 +68,10 @@ by-order foto minimumu yayıma qədər tətbiq olunmur); uğursuz sətir səbəb
 olunur, saxlanır → `CarService.applyCarUpdate`: əvvəl `ListingAbuseGuard.assertCanPublishDraft`
 (kvota), sonra hər redaktə kimi `PENDING_REVIEW` + moderasiya + "yoxlamaya göndərildi" bildirişi,
 `recordCreate`. Fotosuz saxlamaq → 400 `validation.photos_required`, qaralama qalır.
+Web redaktə səhifəsində maşın bölməsi (marka … bazar) yalnız oxunur, ona görə forma oradan cavab
+tələb etmir (`validateListingEdit`). 2026-11-10-a qədər tələb edirdi: idxal qaralamasında nəsil,
+modifikasiya və bazar boş olduğu üçün "Dərc et" görünən sahəsiz ümumi "Xəta baş verdi" verirdi, web-də
+qaralama yayımlanmırdı (mobildə bazar seçilə bildiyi üçün işləyirdi). Server öz yoxlamasını saxlayır.
 
 **Təmizləmə.** `CarService.purgeStaleDrafts` (cron `app.listing.draft-cleanup-cron`, defolt 03:30):
 `updated_at` 53 gün əvvəlki günə düşən qaralamaların sahibinə bir `LISTING_DRAFT_EXPIRING`

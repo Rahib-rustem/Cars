@@ -66,6 +66,25 @@ class MergeFormParityTest(unittest.TestCase):
         changes, _ = avs.merge_form_parity(ours, self._snap())
         self.assertFalse(any("bana görə" in c for c in changes), changes)
 
+    def test_offered_years_include_a_body_shown_under_its_own_name(self):
+        """BMW 118 gen 45: sedan "II (F52)" 2016–2019, hatchback "II (F20/F21)" 2011–2015 — both are offered."""
+        sedan = {"name": "Sedan", "gens": {"45": {"name": "II (F52)", "yearsLabel": "2016 – 2019"}}}
+        hatch = {"name": "Hetçbek, 5 qapı", "gens": {"45": {"name": "II (F20/F21)", "yearsLabel": "2011 – 2015"}}}
+        gen = {"id": "45", "name": "II (F52)", "yearsLabel": "2016 – 2019", "yearFrom": 2016, "yearTo": 2019,
+               "categories": [{"id": "1", "name": "Sedan", "modifications": [_mod("1")]},
+                              {"id": "2", "name": "Hetçbek, 5 qapı", "modifications": [_mod("2")]}]}
+        snap = {"model": {"yearQuery": "closed-range", "generations": [gen],
+                          "yearTrees": {"2014": {"2": hatch}, "2017": {"1": sedan}}}}
+        ours = {"generations": [copy.deepcopy(gen)]}
+        avs.merge_form_parity(ours, snap)
+        self.assertEqual({"2": "II (F20/F21)"}, ours["generations"][0]["nameByCategory"])
+        self.assertEqual([2014, 2017], ours["generations"][0]["offeredYears"])
+
+    def test_offered_years_skip_a_name_the_generation_does_not_carry(self):
+        trees = {"2014": {"2": {"gens": {"45": {"name": "other"}}}}, "2017": {"1": {"gens": {"45": {"name": "II"}}}}}
+        self.assertEqual([2017], avs.offered_years(trees, "45", "II", None))
+        self.assertEqual([2014, 2017], avs.offered_years(trees, "45", "II", {"2": "other"}))
+
     def test_a_stale_per_body_name_is_dropped_when_the_source_no_longer_shows_it(self):
         ours = {"generations": [_k3_gen(nameByCategory={"2": "old"})]}
         snap = self._snap()

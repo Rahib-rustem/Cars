@@ -254,6 +254,43 @@ void main() {
     expect(find.textContaining('Kia M2 2020: əməliyyat elanın indiki statusuna uyğun deyil'), findsOneWidget);
   });
 
+  testWidgets('an expired listing can be reactivated and marked sold, like on web', (
+    tester,
+  ) async {
+    final listing = ManagedListing(
+      id: 4,
+      make: 'Kia',
+      model: 'Rio',
+      status: ManagedListingStatus.expired,
+      createdAt: DateTime.now().subtract(const Duration(days: 40)),
+    );
+    final management = _RecordingManagementRepository();
+    final controller = ManagedListingsController(
+      _FakeListingRepository(
+        Success(
+          ManagedListingPage(
+            items: [listing],
+            page: 0,
+            totalItems: 1,
+            hasNextPage: false,
+          ),
+        ),
+      ),
+      management,
+    )..load();
+    await pumpScreen(tester, controller);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Satıldı kimi işarələ'), findsOneWidget);
+    expect(find.text('İrəli çək'), findsNothing);
+
+    await tester.tap(find.text('Yenidən aktivləşdir'));
+    await tester.pumpAndSettle();
+
+    expect(management.bumpedIds, [4]);
+    expect(find.text('Elan yenidən aktivləşdirildi'), findsOneWidget);
+  });
+
   testWidgets('a draft card: hint and "add photos and publish", no sold/bump', (tester) async {
     await pumpDealer(tester, [dealerListing(5, ManagedListingStatus.draft)]);
 

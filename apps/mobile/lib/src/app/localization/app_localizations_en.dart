@@ -2517,6 +2517,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get managedListingBumpSuccess => 'Listing bumped';
 
   @override
+  String get managedListingReactivateAction => 'Reactivate';
+
+  @override
+  String get managedListingReactivateSuccess => 'Listing reactivated';
+
+  @override
   String get listingAvailableByOrder => 'Available by order';
 
   @override
