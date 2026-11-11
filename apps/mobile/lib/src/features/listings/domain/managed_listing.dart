@@ -58,8 +58,11 @@ final class ManagedListing {
   /// `getListingBumpEligibility` and the backend's `CarService#bumpListing`.
   static const bumpCooldown = Duration(hours: 24);
 
+  /// An expired listing comes back with the same bump (backend
+  /// `CarService#bumpListing`) — "reactivate" on web.
   bool get bumpEligible =>
-      status == ManagedListingStatus.active &&
+      (status == ManagedListingStatus.active ||
+          status == ManagedListingStatus.expired) &&
       createdAt != null &&
       DateTime.now().isAfter(nextBumpEligibleAt);
 

@@ -793,6 +793,8 @@
   "managedListingBumpAvailableAt": "Again at {time}",
   "@managedListingBumpAvailableAt": {"placeholders": {"time": {"type": "String"}}},
   "managedListingBumpSuccess": "Listing bumped",
+  "managedListingReactivateAction": "Reactivate",
+  "managedListingReactivateSuccess": "Listing reactivated",
   "listingAvailableByOrder": "Available by order",
   "listingAvailableByOrderDescription": "You are authorized to offer this make by order.",
   "listingCustomsTitle": "Customs is calculated automatically",

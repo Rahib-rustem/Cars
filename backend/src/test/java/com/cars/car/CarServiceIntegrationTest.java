@@ -48,6 +48,9 @@ class CarServiceIntegrationTest {
     @org.springframework.test.context.bean.override.mockito.MockitoBean
     private com.cars.ai.ListingModerationService listingModerationService;
 
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    private com.cars.content.FrontendRevalidateService frontendRevalidateService;
+
     private final List<Long> createdUserIds = new ArrayList<>();
     private final List<Long> createdCarIds = new ArrayList<>();
 
@@ -324,14 +327,16 @@ class CarServiceIntegrationTest {
     }
 
     @Test
-    void bumpListing_pendingListing_forbidden() {
+    void bumpListing_pendingListing_rejectedAsWrongStatus() {
         User seller = newBuyer();
         CarResponse created = create(seller, validRequest());
         backdateCreatedAt(created.getId(), 25);
 
         ApiException ex = assertThrows(
                 ApiException.class, () -> carService.bumpListing(created.getId(), seller.getId()));
-        assertEquals(ErrorCode.LISTING_NOT_OWNED, ex.getErrorCode());
+        // the owner's own listing — a status error, not "not yours"
+        assertEquals(ErrorCode.LISTING_BULK_NOT_APPLICABLE, ex.getErrorCode());
+        assertEquals(CarStatus.PENDING_REVIEW, carRepository.findById(created.getId()).orElseThrow().getStatus());
     }
 
     @Test
@@ -469,6 +474,7 @@ class CarServiceIntegrationTest {
         User seller = newBuyer();
         User stranger = newBuyer();
         CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.ACTIVE);
 
         ApiException ex = assertThrows(
                 ApiException.class,
@@ -477,6 +483,34 @@ class CarServiceIntegrationTest {
 
         CarResponse sold = carService.markAsSold(created.getId(), seller.getId());
         assertEquals(CarStatus.SOLD, sold.getStatus());
+    }
+
+    @Test
+    void markAsSold_expiredListing_becomesSold() {
+        User seller = newBuyer();
+        CarResponse created = create(seller, validRequest());
+        carService.updateStatus(created.getId(), CarStatus.EXPIRED);
+
+        assertEquals(CarStatus.SOLD, carService.markAsSold(created.getId(), seller.getId()).getStatus());
+    }
+
+    @Test
+    void markAsSold_notLiveListing_rejected_andStaysOutOfPublicView() {
+        // SOLD is publicly visible — selling a pending, rejected, draft or already-sold listing
+        // would publish it without moderation (audit 2026-11-10).
+        User seller = newBuyer();
+        for (CarStatus status : List.of(CarStatus.PENDING_REVIEW, CarStatus.REJECTED, CarStatus.DRAFT,
+                CarStatus.ARCHIVED, CarStatus.SOLD)) {
+            CarResponse created = create(seller, validRequest());
+            carService.updateStatus(created.getId(), status);
+
+            ApiException ex = assertThrows(
+                    ApiException.class,
+                    () -> carService.markAsSold(created.getId(), seller.getId()),
+                    status.name());
+            assertEquals(ErrorCode.LISTING_BULK_NOT_APPLICABLE, ex.getErrorCode(), status.name());
+            assertEquals(status, carRepository.findById(created.getId()).orElseThrow().getStatus(), status.name());
+        }
     }
 
     @Test
@@ -490,8 +524,12 @@ class CarServiceIntegrationTest {
                 () -> carService.deleteCar(created.getId(), stranger.getId(), false));
         assertEquals(ErrorCode.LISTING_NOT_OWNED, ex.getErrorCode());
 
+        org.mockito.Mockito.clearInvocations(frontendRevalidateService);
         carService.deleteCar(created.getId(), seller.getId(), false);
         assertTrue(carRepository.findById(created.getId()).isEmpty());
+        // the deleted listing leaves the cached public pages at once
+        org.mockito.Mockito.verify(frontendRevalidateService).revalidateCarListing(
+                org.mockito.ArgumentMatchers.<Car>argThat(car -> created.getId().equals(car.getId())));
     }
 
     // ─── Owner stats (detail view) ──────────────────────────────────────────

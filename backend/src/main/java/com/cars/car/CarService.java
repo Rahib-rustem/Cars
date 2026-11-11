@@ -678,6 +678,9 @@ public class CarService {
             throw ApiErrors.forbidden(ErrorCode.DEALER_PERMISSION_DENIED);
         }
 
+        // Same as every other status change: the listing must leave the cached public pages
+        // (detail, make/model/city hubs) now, not when their ISR window runs out.
+        frontendRevalidateService.revalidateCarListing(car);
         purgeStoredMedia(id);
         carRepository.delete(car);
     }
@@ -715,6 +718,10 @@ public class CarService {
         if (!dealerAccessService.canWorkOn(car, userId)) {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
+        // SOLD is publicly visible: from a pending, rejected or draft listing it would skip
+        // moderation. Only a live or an expired listing can be sold — the same rule as the
+        // "…" menu and the bulk action.
+        requireLiveOrExpired(car);
 
         car.setStatus(CarStatus.SOLD);
         Car saved = carRepository.save(car);
@@ -738,9 +745,7 @@ public class CarService {
             throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
         }
         // Live or expired listings are worth pushing to the top — not sold/pending/rejected.
-        if (car.getStatus() != CarStatus.ACTIVE && car.getStatus() != CarStatus.EXPIRED) {
-            throw ApiErrors.forbidden(ErrorCode.LISTING_NOT_OWNED);
-        }
+        requireLiveOrExpired(car);
 
         java.time.LocalDateTime anchor = car.getBumpedAt() != null ? car.getBumpedAt() : car.getCreatedAt();
         java.time.LocalDateTime nextEligibleAt = anchor.plus(BUMP_COOLDOWN);
@@ -756,6 +761,14 @@ public class CarService {
         Car saved = carRepository.save(car);
         frontendRevalidateService.revalidateCarListing(saved);
         return CarResponse.from(saved);
+    }
+
+    /** Sold/bump apply to a live or an expired listing only; anything else is a status error,
+     * not an ownership one. */
+    private static void requireLiveOrExpired(Car car) {
+        if (car.getStatus() != CarStatus.ACTIVE && car.getStatus() != CarStatus.EXPIRED) {
+            throw ApiErrors.badRequest(ErrorCode.LISTING_BULK_NOT_APPLICABLE);
+        }
     }
 
     /**

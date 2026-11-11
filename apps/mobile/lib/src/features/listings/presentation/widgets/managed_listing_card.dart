@@ -172,7 +172,9 @@ class ManagedListingCard extends StatelessWidget {
                     onPressed: busy || !listing.bumpEligible ? null : onBump,
                     icon: _actionIcon(busy, Icons.arrow_upward),
                     label: Text(
-                      listing.bumpEligible
+                      listing.status == ManagedListingStatus.expired
+                          ? context.l10n.managedListingReactivateAction
+                          : listing.bumpEligible
                           ? context.l10n.managedListingBumpAction
                           : context.l10n.managedListingBumpAvailableAt(
                               _formatDateTime(listing.nextBumpEligibleAt),

@@ -133,15 +133,16 @@ class ManagedListingsScreen extends ConsumerWidget {
               await EditListingRoute(listingId: listing.id).push<void>(context);
               await controller.load();
             },
-            onMarkSold: listing.status == ManagedListingStatus.active
+            // Live or expired — the same rule as web and the backend.
+            onMarkSold: _liveOrExpired(listing)
                 ? () => _markSold(context, controller, listing.id)
                 : null,
             onDelete: staff ? null : () => _delete(context, controller, listing.id),
             onStats: listing.stats30d == null
                 ? null
                 : () => ListingStatsRoute(listingId: listing.id).push<void>(context),
-            onBump: listing.status == ManagedListingStatus.active
-                ? () => _bump(context, controller, listing.id)
+            onBump: _liveOrExpired(listing)
+                ? () => _bump(context, controller, listing.id, listing.status)
                 : null,
           );
         }
@@ -198,16 +199,27 @@ class ManagedListingsScreen extends ConsumerWidget {
     if (!succeeded && context.mounted) _showActionError(context);
   }
 
+  static bool _liveOrExpired(ManagedListing listing) =>
+      listing.status == ManagedListingStatus.active ||
+      listing.status == ManagedListingStatus.expired;
+
   Future<void> _bump(
     BuildContext context,
     ManagedListingsController controller,
     int listingId,
+    ManagedListingStatus status,
   ) async {
     final succeeded = await controller.bump(listingId);
     if (!context.mounted) return;
     if (succeeded) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.managedListingBumpSuccess)),
+        SnackBar(
+          content: Text(
+            status == ManagedListingStatus.expired
+                ? context.l10n.managedListingReactivateSuccess
+                : context.l10n.managedListingBumpSuccess,
+          ),
+        ),
       );
     } else {
       _showActionError(context);

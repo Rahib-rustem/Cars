@@ -36,6 +36,10 @@
 
 **Silmə: HARD DELETE.** `CarStatus`-da `DELETED` yoxdur — `deleteCar`/`deleteCarAsAdmin` sətri
 tam DB-dən silir (əvvəlcə media obyektlərini S3/local-dan təmizləyir).
+**2026-11-10:** sahibin silməsi (`deleteCar`) indi ictimai keşi də təmizləyir
+(`FrontendRevalidateService.revalidateCarListing` — detal, marka/model/şəhər hub-ları).
+Əvvəl: satma/redaktə/bump təmizləyirdi, silmə yox — silinmiş elan hub səhifələrində 1 saata qədər
+(ISR `revalidate=3600`) görünür, kliklənəndə 404 açılırdı.
 
 > **Salon vs Sifarişlə — qarşılıqlı istisna (2026-08-09 real-data QA-da təsdiqlənib, bax
 > `QA_REAL_DATA_FINDINGS.md`):** `CarService.java`-da HƏM yaratma (`saveNewCar`), HƏM redaktə
@@ -72,9 +76,15 @@ redaktə formu ilə (fotolarla, `CreateCarRequest`-in öz validasiyası) saxlana
 | istənilən → `PENDING_REVIEW` | **Hər edit statusu sıfırlayır**, yenidən moderasiyaya göndərir | Sahib/admin |
 | `PENDING_REVIEW` → `ACTIVE` | AI trust-gate keçəndə avtomatik, ya da admin "Təsdiqlə" | AI/Admin |
 | `PENDING_REVIEW` → `REJECTED` | AI rədd edir, ya da admin "Rədd et" (səbəb məcburidir) | AI/Admin |
-| `ACTIVE`/istənilən → `SOLD` | Yalnız sahib | Sahib |
+| `ACTIVE`/`EXPIRED` → `SOLD` | Yalnız sahib; digər statusda 400 `listing.bulk_not_applicable` | Sahib |
 | istənilən → `ARCHIVED` | Yalnız admin | Admin |
 | istənilən → silinib | Hard delete, sahib və ya admin | Sahib/Admin |
+
+**2026-11-10 düzəliş (audit):** `PATCH /api/cars/{id}/sold` (və mobil `/sold`) statusu yoxlamırdı —
+gözləmədə, rədd edilmiş, qaralama elan da `SOLD` olurdu. `SOLD` ictimai göründüyü üçün bu, moderasiyanı
+keçmədən (hətta rədd edilmiş) elanı sayta çıxarırdı. İndi `CarService.requireLiveOrExpired`: yalnız
+`ACTIVE`/`EXPIRED` → `SOLD`, qalanı 400 `listing.bulk_not_applicable` (toplu əməliyyatla eyni qayda),
+status dəyişmir. Test: `CarServiceIntegrationTest#markAsSold_notLiveListing_rejected_andStaysOutOfPublicView`.
 
 **2026-08-17 düzəliş:** `PATCH /api/cars/{id}/status` HTTP endpoint-i silindi — heç bir keçid
 yoxlaması, bildiriş, slug regenerasiyası və ya AI event log-u olmadan istənilən statusa keçirən,
@@ -146,7 +156,9 @@ təklif etdiyi kodu təsdiqləyərək rədd etsə say artır (bax `ADMIN.md` §2
 
 ## 5. Bump (pulsuz gündəlik yuxarı çəkmə)
 
-`POST /api/cars/{id}/bump` — yalnız sahib, yalnız `ACTIVE` statuslu elan. Cooldown: **24 saat**,
+`POST /api/cars/{id}/bump` — yalnız sahib, yalnız `ACTIVE` və ya `EXPIRED` elan (`EXPIRED` → `ACTIVE`,
+"yenidən aktivləşdir"). Başqa status → 400 `listing.bulk_not_applicable` (2026-11-10-a qədər səhvən
+403 `listing.not_owned` — "elan sizin deyil" — qayıdırdı). Cooldown: **24 saat**,
 `max(createdAt, bumpedAt) + 24h`-dan hesablanır (yeni elan dərhal bump edilə bilməz — anchor
 `createdAt`-dır). Uyğun deyilsə `429 LISTING_BUMP_NOT_ELIGIBLE`, cavabda `nextEligibleAt`.
 Uğurlu olduqda `bumpedAt=indi`, frontend cache revalidasiya olunur.
@@ -298,7 +310,7 @@ daxilində dolayı əhatə var.
 | POST | `/api/cars` | `DEALER`/`BUYER`/`ADMIN` | Elan yarat |
 | PUT | `/api/cars/{id}` | eyni, sahib | Redaktə (→ `PENDING_REVIEW`) |
 | DELETE | `/api/cars/{id}` | eyni, sahib/admin | Hard delete |
-| PATCH | `/api/cars/{id}/sold` | eyni, sahib | → `SOLD` |
+| PATCH | `/api/cars/{id}/sold` | eyni, sahib | `ACTIVE`/`EXPIRED` → `SOLD` |
 | POST | `/api/cars/{id}/bump` | eyni, sahib | Pulsuz gündəlik bump |
 | GET | `/api/cars/dealer/{dealerId}` | açıq | Dealer-in ictimai vitrini |
 

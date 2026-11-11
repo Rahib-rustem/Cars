@@ -2522,6 +2522,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get managedListingBumpSuccess => 'Объявление поднято';
 
   @override
+  String get managedListingReactivateAction => 'Реактивировать';
+
+  @override
+  String get managedListingReactivateSuccess => 'Объявление реактивировано';
+
+  @override
   String get listingAvailableByOrder => 'Под заказ';
 
   @override

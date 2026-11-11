@@ -2513,6 +2513,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get managedListingBumpSuccess => 'Elan irəli çəkildi';
 
   @override
+  String get managedListingReactivateAction => 'Yenidən aktivləşdir';
+
+  @override
+  String get managedListingReactivateSuccess => 'Elan yenidən aktivləşdirildi';
+
+  @override
   String get listingAvailableByOrder => 'Sifarişlə';
 
   @override
