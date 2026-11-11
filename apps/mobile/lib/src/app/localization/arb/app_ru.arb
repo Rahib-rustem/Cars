@@ -793,6 +793,8 @@
   "managedListingBumpAvailableAt": "Снова в {time}",
   "@managedListingBumpAvailableAt": {"placeholders": {"time": {"type": "String"}}},
   "managedListingBumpSuccess": "Объявление поднято",
+  "managedListingReactivateAction": "Реактивировать",
+  "managedListingReactivateSuccess": "Объявление реактивировано",
   "listingAvailableByOrder": "Под заказ",
   "listingAvailableByOrderDescription": "У вас есть разрешение предлагать эту марку под заказ.",
   "listingCustomsTitle": "Таможня рассчитывается автоматически",

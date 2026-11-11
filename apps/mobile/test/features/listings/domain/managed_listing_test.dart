@@ -57,6 +57,28 @@ void main() {
     expect(sold.bumpEligible, isFalse);
   });
 
+  test('an expired listing is eligible — the bump reactivates it', () {
+    final expired = listing(
+      status: ManagedListingStatus.expired,
+      createdAt: DateTime.now().subtract(const Duration(days: 40)),
+    );
+
+    expect(expired.bumpEligible, isTrue);
+  });
+
+  test('pending and rejected listings are never eligible', () {
+    for (final status in [
+      ManagedListingStatus.pendingReview,
+      ManagedListingStatus.rejected,
+    ]) {
+      final other = listing(
+        status: status,
+        createdAt: DateTime.now().subtract(const Duration(days: 10)),
+      );
+      expect(other.bumpEligible, isFalse, reason: status.name);
+    }
+  });
+
   test('nextBumpEligibleAt is exactly 24h after the anchor', () {
     final anchor = DateTime(2026, 1, 1, 12);
     final listingWithBump = listing(

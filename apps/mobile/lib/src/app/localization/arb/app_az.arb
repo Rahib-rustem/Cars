@@ -816,6 +816,8 @@
   "managedListingBumpAvailableAt": "{time}-də yenidən",
   "@managedListingBumpAvailableAt": {"placeholders": {"time": {"type": "String"}}},
   "managedListingBumpSuccess": "Elan irəli çəkildi",
+  "managedListingReactivateAction": "Yenidən aktivləşdir",
+  "managedListingReactivateSuccess": "Elan yenidən aktivləşdirildi",
   "listingAvailableByOrder": "Sifarişlə",
   "listingAvailableByOrderDescription": "Bu marka üzrə sifarişlə satış icazəniz var.",
   "listingCustomsTitle": "Gömrük avtomatik hesablanır",

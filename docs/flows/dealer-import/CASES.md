@@ -12,7 +12,10 @@
 `BULK` = `…/dashboard/BulkListingHttpIntegrationTest.java` ·
 `IV` = `apps/public/src/modules/dashboard/views/ImportListingsView.test.tsx` · `MLB` = `…/views/MyListingsView.bulk.test.tsx` ·
 `MCTL` = `apps/mobile/test/features/listings/presentation/managed_listings_controller_test.dart` · `MSCR` = `…/managed_listings_screen_test.dart` ·
-`MREPO` = `…/listings/data/listing_management_repository_impl_test.dart` · `MROUTE` = `…/notifications/domain/notification_route_resolver_test.dart`
+`MREPO` = `…/listings/data/listing_management_repository_impl_test.dart` · `MROUTE` = `…/notifications/domain/notification_route_resolver_test.dart` ·
+`CSI` = `backend/src/test/java/com/cars/car/CarServiceIntegrationTest.java` ·
+`ELV` = `apps/public/src/modules/dashboard/views/EditListingView.test.tsx` · `LFS` = `…/components/create-listing/listingFormSchema.test.ts` ·
+`ML` = `apps/mobile/test/features/listings/domain/managed_listing_test.dart`
 
 ## İdxal
 
@@ -40,6 +43,8 @@
 | DI-DRF-004 | Web: qaralama redaktəyə aparır, ictimai səhifəyə yox; `?status=DRAFT` tab-ı açır | UI | WEB | `MLB#a draft links…`, `MLB#opens on the drafts tab…` | ✅ |
 | DI-DRF-005 | Mobil: qaralama kartı, "Foto əlavə et və yayımla", irəli çək yoxdur; idxal qeydi | UI | MOB | `MSCR#a draft card…`, `MSCR#dealer list shows…` | ✅ |
 | DI-DRF-006 | `LISTING_DRAFT_EXPIRING` push → Elanlarım | müsbət | MOB | `MROUTE#drafts about to be deleted…` | ✅ |
+| DI-DRF-007 | Web: nəsilsiz/modifikasiyasız/bazarsız qaralama "Dərc et" ilə göndərilir; fotosuz yenə bloklanır | müsbət/mənfi | WEB | `ELV#publishes an import draft…`, `ELV#still blocks…`, `LFS#validateListingEdit` (3 test) | ✅ |
+| DI-DRF-008 | Web: elan yüklənmirsə real səbəb (məs. "Bu elan sizə aid deyil"), "Məlumat yüklənmədi" yox | mənfi | WEB | `ELV#says why…` | ✅ |
 
 ## Kvota
 
@@ -59,10 +64,14 @@
 | DI-BLK-004 | İrəli çək: 24 saat → `bump_not_eligible` + vaxt; gözləyən → not_applicable | mənfi | BE | `BULK#bump_respectsTheDailyCooldown…` | ✅ |
 | DI-BLK-005 | Sil; təkrar id bir dəfə; 101 id → 400; alıcı → 403 | sərhəd | BE | `BULK#delete_andTheLimits` | ✅ |
 | DI-BLK-006 | Mobil endpoint eyni servis, yalnız diler | paritet | BE | `BULK#mobile_sameService_dealersOnly` | ✅ |
+| DI-BLK-007 | Tək "Satıldı" də yalnız canlı/vaxtı bitmiş: gözləyən, rədd, qaralama, arxiv, satılmış → not_applicable, status dəyişmir | təhlükəsizlik | BE | `CSI#markAsSold_notLiveListing_rejected…`, `CSI#markAsSold_expiredListing_becomesSold` | ✅ |
+| DI-BLK-008 | Tək "İrəli çək" səhv statusda not_applicable (əvvəl not_owned) | mənfi | BE | `CSI#bumpListing_pendingListing_rejectedAsWrongStatus` | ✅ |
+| DI-BLK-009 | Sahib silir → ictimai keş dərhal təmizlənir | müsbət | BE | `CSI#deleteCar_nonOwner_forbidden_owner_deletes` | ✅ |
+| DI-BLK-010 | Mobil: vaxtı bitmiş elan "Yenidən aktivləşdir" + "Satıldı" (web kimi); gözləyən/rədd uyğun deyil | paritet | MOB | `MSCR#an expired listing can be reactivated…`, `ML#an expired listing is eligible…`, `ML#pending and rejected…` | ✅ |
 | DI-BLK-007 | Web: seçim → bir sorğu; xətalar adla; hamısını seç; silmə təsdiq istəyir; qiymət önizləməsi | UI | WEB | `MLB` (4 test) | ✅ |
 | DI-BLK-008 | Web/mobil qiymət yuvarlaqlaşdırma serverlə eyni | unit | WEB, MOB | `MLB#previewPrice`, `MCTL#BulkPriceChange rounds…` | ✅ |
 | DI-BLK-009 | Mobil: uzun basma seçim, panel bir çağırış, xətalar adla | UI | MOB | `MSCR#long-press starts selection…` | ✅ |
 | DI-BLK-010 | Mobil kontroller: seçim, nəticə, uğursuz sorğuda seçim qalır | müsbət/xəta | MOB | `MCTL#bulk: …` (2 test) | ✅ |
 | DI-BLK-011 | Mobil repo: action/ids/price ötürülür, xətalar qaytarılır | müsbət | MOB | `MREPO#bulk sends…` | ✅ |
 | DI-E2E-001 | Real brauzer (stend): CSV şablonu yüklənir → 3 düz + 1 səhv sətir → önizləmə xətalı sətri göstərir → 3 qaralama → "Qaralamalara keç" → "Foto əlavə et və yayımla" görünür; qaralama salona 200, anonimə 404 | e2e | WEB | `apps/e2e/tests/dealer/import.spec.ts` | ✅ |
-| DI-E2E-002 | Qaralamaya foto əlavə edib yayımlamaq → moderasiya növbəsi (brauzerdə) | e2e | WEB | — | ❌ (yazılmayıb; yayım qaydası backend-də `DraftLifecycleIntegrationTest` ilə yoxlanır) |
+| DI-E2E-002 | Real brauzer (stend): CSV-dən 1 qaralama (nəsil/modifikasiya/bazar yoxdur) → redaktə səhifəsində 3 foto → "Yayımla" → status `PENDING_REVIEW`, 3 media. 2026-11-10: əvvəl ❌ yazılmamışdı → indi yazılıb; köhnə `EditListingView` ilə düşür (gizli bazar xətası "Yayımla"nı bloklayırdı), düzəlişlə keçir | e2e | WEB | `apps/e2e/tests/dealer/import-draft-publish.spec.ts` | ✅ |
