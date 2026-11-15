@@ -22,6 +22,15 @@ type FetchOptions = {
   tags?: string[];
 };
 
+/** A non-2xx answer from the API, with its status — so a caller can tell "does not exist" (404)
+ * from "the API is failing" (5xx, timeout) instead of treating every failure as missing. */
+export class ServerApiError extends Error {
+  constructor(public status: number, path: string) {
+    super(`API ${status}: ${path}`);
+    this.name = 'ServerApiError';
+  }
+}
+
 /**
  * Server-only API fetch for SSR / generateMetadata / sitemap.
  * Uses native fetch with ISR caching — never touches browser localStorage.
@@ -39,7 +48,7 @@ export async function serverApiGet<T>(path: string, options: FetchOptions = {}):
   });
 
   if (!res.ok) {
-    throw new Error(`API ${res.status}: ${path}`);
+    throw new ServerApiError(res.status, path);
   }
 
   return res.json() as Promise<T>;

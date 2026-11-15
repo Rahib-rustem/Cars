@@ -39,9 +39,9 @@ export class DealerImageValidationError extends Error {
 async function openDealerImage(file: File, maxBytes: number): Promise<ImageBitmap> {
   if (!file.size) throw new DealerImageValidationError('error.media.decode_failed');
   if (file.size > maxBytes) throw new DealerImageValidationError('error.media.image_too_large');
+  // the type is the bytes', not the name's: a PNG saved as .jpg is a PNG (S4, MEDIA-MOB-032)
   const type = sniffImageContentType(await readFileHeader(file, 16));
-  if (!type || (file.type && type !== file.type))
-    throw new DealerImageValidationError('error.media.unsupported_type');
+  if (!type) throw new DealerImageValidationError('error.media.unsupported_type');
   try {
     return await createImageBitmap(file);
   } catch {

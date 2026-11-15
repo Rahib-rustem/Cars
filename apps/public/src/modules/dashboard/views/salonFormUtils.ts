@@ -26,26 +26,32 @@ export type FormState = {
   offersTestDrive: boolean;
 };
 
+/**
+ * A cleared optional field is sent as "" — the server reads "" as "remove it" and a missing
+ * field as "keep the saved value". Before 2026-11-14 a cleared field was sent as undefined, so
+ * a website, e-mail, WhatsApp, salon phone, city, hours, description or logo, once saved,
+ * could never be removed (only the tagline could).
+ */
 export function toPayload(form: FormState) {
   const covers = form.coverPhotoUrls.filter(Boolean);
   const addresses = form.addresses.filter(Boolean);
   return {
     companyName: form.companyName.trim() || undefined,
-    description: form.description.trim() || undefined,
+    description: form.description.trim(),
     tagline: form.tagline.trim(),
-    logoUrl: form.logoUrl || undefined,
+    logoUrl: form.logoUrl,
     coverPhotoUrl: covers[0] || undefined,
     coverPhotoUrls: covers,
-    website: form.website.trim() || undefined,
+    website: form.website.trim(),
     address: addresses[0] || undefined,
     addresses,
-    city: form.city.trim() || undefined,
-    phone: form.phone.trim() || undefined,
-    email: form.email.trim() || undefined,
-    whatsapp: form.whatsapp.trim() || undefined,
-    workingHours: form.workingHours.trim() || undefined,
-    businessRegNo: form.businessRegNo.trim() || undefined,
-    taxId: form.taxId.trim() || undefined,
+    city: form.city.trim(),
+    phone: form.phone.trim(),
+    email: form.email.trim(),
+    whatsapp: form.whatsapp.trim(),
+    workingHours: form.workingHours.trim(),
+    businessRegNo: form.businessRegNo.trim(),
+    taxId: form.taxId.trim(),
     documents: form.documents,
     offersFinancing: form.offersFinancing,
     offersTradeIn: form.offersTradeIn,

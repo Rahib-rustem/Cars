@@ -130,7 +130,9 @@ public class ListingRuleChecker {
             messages.add("Rəng mütləqdir.");
         }
 
-        if (!StringUtils.hasText(car.getLocation())) {
+        // A by-order car is abroad: the form sends no city for it (425fc4df, 2026-11-04). Before
+        // 2026-11-14 this rule still demanded one, so every by-order listing was auto-rejected.
+        if (!Boolean.TRUE.equals(car.getAvailableByOrder()) && !StringUtils.hasText(car.getLocation())) {
             codes.add("LOCATION_REQUIRED");
             messages.add(RejectionReasons.LOCATION_REQUIRED);
         }

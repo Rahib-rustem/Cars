@@ -397,7 +397,7 @@
   "salonOffersTestDrive": "Test drive",
   "salonSaveDraft": "Save draft",
   "salonSubmit": "Submit for review",
-  "salonIncomplete": "Enter the company name and a phone number before submitting.",
+  "salonIncomplete": "Enter the company name before submitting.",
   "salonSaveError": "Could not update your salon profile. Please try again.",
   "salonActivate": "Activate",
   "salonDeactivate": "Deactivate",

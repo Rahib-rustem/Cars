@@ -18,6 +18,17 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('admin uploadFileViaPresign', () => {
+  it('a PNG saved as .jpg is presigned and PUT as image/png — the bytes decide (2026-11-15)', async () => {
+    fetchMock
+      .mockResolvedValueOnce(json(200, { uploadUrl: 'https://s3.test/u?sig', publicUrl: 'https://cdn/u.png' }))
+      .mockResolvedValueOnce(new Response(null, { status: 200 }))
+      .mockResolvedValueOnce(json(200, { publicUrl: 'https://cdn/u.png' }));
+    const png = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], 'cover.jpg', { type: 'image/jpeg' });
+    await uploadFileViaPresign(png, 'IMAGE');
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ contentType: 'image/png' });
+    expect(fetchMock.mock.calls[1][1].headers).toMatchObject({ 'Content-Type': 'image/png' });
+  });
+
   it('presign (CSRF, cookies) → S3 PUT (no cookies, no CSRF) → confirm; returns the public URL', async () => {
     fetchMock
       .mockResolvedValueOnce(json(200, { uploadUrl: 'https://s3.test/uploads/1/photos/a.jpg?sig', publicUrl: 'https://cdn/uploads/1/photos/a.jpg' }))

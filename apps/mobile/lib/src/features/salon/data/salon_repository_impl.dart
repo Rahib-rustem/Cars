@@ -107,20 +107,24 @@ final class SalonRepositoryImpl implements SalonRepository {
     }
   }
 
+  /// A cleared optional field goes out as '' — the server reads '' as "remove it" and an
+  /// absent field as "keep the saved value". Before 2026-11-14 it went out as null (dropped
+  /// from the JSON), so a saved website, phone, e-mail, WhatsApp, hours, city, about text or
+  /// logo could never be removed — same as web.
   SalonProfileRequest _toRequest(SalonProfile data) => SalonProfileRequest(
     companyName: data.companyName,
-    description: data.description,
+    description: data.description ?? '',
     tagline: data.tagline ?? '',
-    logoUrl: data.logoUrl,
+    logoUrl: data.logoUrl ?? '',
     coverPhotoUrls: data.coverPhotoUrls,
-    website: data.website,
+    website: data.website ?? '',
     addresses: data.addresses,
-    city: data.city,
-    phone: data.phone,
-    email: data.email,
-    whatsapp: data.whatsapp,
-    workingHours: data.workingHours,
-    taxId: data.taxId,
+    city: data.city ?? '',
+    phone: data.phone ?? '',
+    email: data.email ?? '',
+    whatsapp: data.whatsapp ?? '',
+    workingHours: data.workingHours ?? '',
+    taxId: data.taxId ?? '',
     offersFinancing: data.offersFinancing,
     offersTradeIn: data.offersTradeIn,
     offersWarranty: data.offersWarranty,

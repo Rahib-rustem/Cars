@@ -52,6 +52,7 @@ public class AdminService {
     private final BusinessApplicationService businessApplicationService;
     private final UserRepository userRepository;
     private final DealerVerificationRepository verificationRepository;
+    private final com.cars.dealer.DealerOperatorRepository dealerOperatorRepository;
     private final NotificationService notificationService;
     private final PasswordEncoder passwordEncoder;
     private final FrontendRevalidateService frontendRevalidateService;
@@ -119,7 +120,11 @@ public class AdminService {
         authorization.setStatus(DealerBrandAuthorizationStatus.ACTIVE);
         authorization.setReviewedBy(admin);
         authorization.setReviewedAt(LocalDateTime.now());
-        return DealerBrandAuthorizationResponse.from(dealerBrandAuthorizationRepository.save(authorization));
+        DealerBrandAuthorization saved = dealerBrandAuthorizationRepository.saveAndFlush(authorization);
+        // a new official make: its in-stock listings get Rəsmi now (not only on their next edit)
+        dealerSalonService.syncOfficialFlags(saved.getDealer());
+        revalidateDealerListings(saved.getDealer().getId());
+        return DealerBrandAuthorizationResponse.from(saved);
     }
 
     @Transactional
@@ -128,17 +133,15 @@ public class AdminService {
         authorization.setStatus(DealerBrandAuthorizationStatus.REVOKED);
         authorization.setReviewedBy(admin);
         authorization.setReviewedAt(LocalDateTime.now());
-        carRepository.clearOfficialForDealerAndMake(
-                    authorization.getDealer().getId(),
-                    authorization.getMake()
-            );
-        if (authorization.getAuthorizationType() == DealerBrandAuthorizationType.ORDER_LISTING) {
-            carRepository.clearAvailableByOrderForDealerAndMake(
-                    authorization.getDealer().getId(),
-                    authorization.getMake()
-            );
-        }
-        return DealerBrandAuthorizationResponse.from(dealerBrandAuthorizationRepository.save(authorization));
+        DealerBrandAuthorization saved = dealerBrandAuthorizationRepository.saveAndFlush(authorization);
+        // The make loses Rəsmi for good: the stamp now reads the grant, so a later edit or salon
+        // activation no longer puts it back (before 2026-11-14 it did).
+        carRepository.clearOfficialForDealerAndMake(saved.getDealer().getId(), saved.getMake());
+        // A legacy ORDER_LISTING grant no longer gates Sifarişlə. Before 2026-11-14 revoking it
+        // turned the make's by-order listings into "in stock" ones and sent them to review —
+        // a listing then claimed a car was in stock that was not.
+        revalidateDealerListings(saved.getDealer().getId());
+        return DealerBrandAuthorizationResponse.from(saved);
     }
 
     @Transactional
@@ -348,7 +351,11 @@ public class AdminService {
         Dealer saved = dealerRepository.saveAndFlush(dealer);
         if (wasActive) {
             carRepository.clearShowroomForDealer(saved.getId());
+            // Rəsmi needs a live salon too (before 2026-11-14 it stayed on the listings)
+            carRepository.clearOfficialForDealer(saved.getId());
+            revalidateDealerListings(saved.getId());
         }
+        // The team cannot act for a blocked salon — DealerAccessService checks the owner.
         return mapDealer(saved);
     }
 
@@ -357,19 +364,24 @@ public class AdminService {
         if (userRepository.existsByEmail(request.getEmail().trim().toLowerCase())) {
             throw ApiErrors.badRequest(ErrorCode.AUTH_EMAIL_IN_USE);
         }
+        String phone = requireFreeLoginPhone(request.getPhone(), null);
+        String companyName = com.cars.dealer.BusinessApplicationService.normalizeCompanyName(request.getCompanyName());
+        if (dealerRepository.existsByCompanyNameIgnoreCase(companyName)) {
+            throw ApiErrors.badRequest(ErrorCode.DEALER_COMPANY_NAME_TAKEN);
+        }
 
         User user = User.builder()
                 .firstName(request.getFirstName().trim())
                 .lastName(request.getLastName().trim())
                 .email(request.getEmail().trim().toLowerCase())
-                .phone(request.getPhone().trim())
+                .phone(phone)
                 .password(passwordEncoder.encode(request.getPassword()))
                 .role(Role.DEALER)
                 .build();
         user = userRepository.save(user);
 
         Dealer dealer = Dealer.builder()
-                .companyName(request.getCompanyName().trim())
+                .companyName(companyName)
                 .city(blankToNull(request.getCity()))
                 .website(blankToNull(request.getWebsite()))
                 .address(blankToNull(request.getAddress()))
@@ -399,7 +411,9 @@ public class AdminService {
             user.setEmail(email);
         }
         if (request.getPhone() != null && !request.getPhone().isBlank()) {
-            user.setPhone(request.getPhone().trim());
+            // the login (OTP) phone: one spelling, one account (before 2026-11-14 stored as typed,
+            // and a second account could get the same number — sign-in then failed for both)
+            user.setPhone(requireFreeLoginPhone(request.getPhone(), user.getId()));
         }
         if (request.getPassword() != null && !request.getPassword().isBlank()) {
             user.setPassword(passwordEncoder.encode(request.getPassword()));
@@ -414,18 +428,17 @@ public class AdminService {
         if (request.getBusinessType() != null) {
             dealer.setBusinessType(request.getBusinessType());
         }
+        boolean officialChanged = request.getOfficialRepresentative() != null
+                && request.getOfficialRepresentative() != dealer.isOfficialRepresentative();
         if (request.getOfficialRepresentative() != null) {
             dealer.setOfficialRepresentative(request.getOfficialRepresentative());
-            if (dealer.isSalonActive()) {
-                if (dealer.isOfficialRepresentative()) {
-                    carRepository.markOfficialForDealer(dealer.getId());
-                } else {
-                    carRepository.clearOfficialForDealer(dealer.getId());
-                }
-            }
         }
         if (request.getCompanyName() != null && !request.getCompanyName().isBlank()) {
-            dealer.setCompanyName(request.getCompanyName().trim());
+            String companyName = com.cars.dealer.BusinessApplicationService.normalizeCompanyName(request.getCompanyName());
+            if (dealerRepository.existsByCompanyNameIgnoreCaseAndIdNot(companyName, dealer.getId())) {
+                throw ApiErrors.badRequest(ErrorCode.DEALER_COMPANY_NAME_TAKEN);
+            }
+            dealer.setCompanyName(companyName);
         }
         if (request.getCity() != null) {
             dealer.setCity(blankToNull(request.getCity()));
@@ -506,16 +519,58 @@ public class AdminService {
         }
 
         userRepository.save(user);
-        return mapDealer(dealerRepository.save(dealer));
+        Dealer saved = dealerRepository.saveAndFlush(dealer);
+        if (officialChanged) {
+            // Rəsmi follows the flag AND the make grants (before 2026-11-14: every in-stock make)
+            dealerSalonService.syncOfficialFlags(saved);
+            revalidateDealerListings(saved.getId());
+        }
+        return mapDealer(saved);
     }
 
+    /**
+     * Deletes the salon through the same purge as account deletion: every listing leaves the
+     * public cache and storage, then the owner account and (cascade) the salon go. Team members
+     * fall back to buyers. Before 2026-11-14 the rows were dropped directly — listing photos
+     * stayed in storage, cached pages showed deleted cars, and an owner with an older rejected
+     * application could not be deleted at all (foreign key).
+     */
     @Transactional
     public void deleteDealer(Long id) {
         Dealer dealer = getDealerOrThrow(id);
-        Long userId = dealer.getUser().getId();
-        dealerRepository.delete(dealer);
-        dealerRepository.flush();
-        userRepository.deleteById(userId);
+        User owner = dealer.getUser();
+        dealerOperatorRepository.findByDealerIdAndStatusOrderByCreatedAtAsc(
+                        dealer.getId(), com.cars.dealer.DealerOperator.Status.ACTIVE)
+                .forEach(member -> {
+                    User u = member.getUser();
+                    if (u.getRole() == Role.DEALER) {
+                        u.setRole(Role.BUYER);
+                        userRepository.save(u);
+                    }
+                });
+        log.warn("Deleting dealer {} ({}) with owner account {}", dealer.getId(), dealer.getCompanyName(), owner.getId());
+        // purges the salon's listings (it finds them through the dealer, so the dealer row must
+        // still exist), then deletes the owner — the database cascades the salon itself
+        userDataDeletionService.purgeUserData(owner);
+    }
+
+    private void revalidateDealerListings(Long dealerId) {
+        carRepository.findByDealerId(dealerId, org.springframework.data.domain.Pageable.unpaged())
+                .forEach(frontendRevalidateService::revalidateCarListing);
+    }
+
+    /** Login phone in its one stored spelling, not used by another account. */
+    private String requireFreeLoginPhone(String raw, Long selfId) {
+        String phone = com.cars.common.AzPhone.normalize(raw == null ? null : raw.trim());
+        if (phone == null || !phone.matches("^\\+994\\d{9}$")) {
+            throw ApiErrors.badRequest(ErrorCode.VALIDATION_PHONE);
+        }
+        userRepository.findByPhone(phone)
+                .filter(other -> !other.getId().equals(selfId))
+                .ifPresent(other -> {
+                    throw ApiErrors.badRequest(ErrorCode.AUTH_PHONE_IN_USE);
+                });
+        return phone;
     }
 
     // ─────────────────────────────────────────────

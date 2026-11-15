@@ -72,6 +72,11 @@ public class BusinessApplicationService {
         List<String> makes = !officialRequested || request.makes() == null
                 ? List.of()
                 : request.makes().stream().map(String::trim).filter(s -> !s.isEmpty()).distinct().toList();
+        // Rəsmi is granted per make — "official" without a make would be approved with no grant
+        // at all (the form required one, the server did not; before 2026-11-14).
+        if (officialRequested && makes.isEmpty()) {
+            throw ApiErrors.badRequest(ErrorCode.BUSINESS_APPLICATION_MAKES_REQUIRED);
+        }
         BusinessApplication application = businessApplicationRepository
                 .findFirstByUserIdOrderByCreatedAtDesc(userId)
                 .filter(current -> current.getStatus() == BusinessApplicationStatus.PENDING)
@@ -168,10 +173,16 @@ public class BusinessApplicationService {
     @Transactional
     public BusinessApplicationResponse adminUpdate(Long id, AdminUpdateBusinessApplicationRequest request) {
         BusinessApplication application = getOrThrow(id);
-        if (application.getStatus() != BusinessApplicationStatus.PENDING) {
-            throw ApiErrors.conflict(ErrorCode.BUSINESS_APPLICATION_NOT_PENDING);
+        requirePending(application);
+        String companyName = normalizeCompanyName(request.companyName());
+        // the same uniqueness the applicant faced on submit — a correction must not take
+        // another salon's name
+        if (dealerRepository.existsByCompanyNameIgnoreCase(companyName)
+                || businessApplicationRepository.existsPendingWithCompanyNameForOtherUser(
+                        companyName, application.getUser().getId())) {
+            throw ApiErrors.badRequest(ErrorCode.DEALER_COMPANY_NAME_TAKEN);
         }
-        application.setCompanyName(request.companyName().trim());
+        application.setCompanyName(companyName);
         application.setTaxId(trimToNull(request.taxId()));
         application.setWebsite(trimToNull(request.website()));
         application.setNotes(trimToNull(request.notes()));
@@ -186,7 +197,18 @@ public class BusinessApplicationService {
     @Transactional
     public BusinessApplicationResponse approve(Long id, User admin, boolean publishNow) {
         BusinessApplication application = getOrThrow(id);
+        // Only a waiting application is decided. Before 2026-11-14 an approved one could be
+        // approved again (re-seeding the salon, resetting the admin's later Rəsmi change,
+        // re-notifying) or rejected while the dealer stayed a dealer.
+        requirePending(application);
         User user = application.getUser();
+        // One salon per person: an applicant who joined another salon's team while waiting
+        // would end up owner here and member there — every dealer request would then fail.
+        dealerRepository.findByUserId(user.getId())
+                .filter(other -> other.getUser() == null || !other.getUser().getId().equals(user.getId()))
+                .ifPresent(other -> {
+                    throw ApiErrors.conflict(ErrorCode.TEAM_ALREADY_IN_OTHER_SALON);
+                });
         Dealer dealer = application.getDealer();
         if (dealer == null) {
             dealer = dealerRepository.findOwnedByUserId(user.getId()).orElseGet(() -> {
@@ -239,6 +261,7 @@ public class BusinessApplicationService {
     @Transactional
     public BusinessApplicationResponse reject(Long id, String reason, User admin) {
         BusinessApplication application = getOrThrow(id);
+        requirePending(application);
         application.setStatus(BusinessApplicationStatus.REJECTED);
         application.setReviewNote(trimToNull(reason));
         application.setReviewedBy(admin);
@@ -384,15 +407,22 @@ public class BusinessApplicationService {
 
     private BusinessApplication getOrThrow(Long id) {
         return businessApplicationRepository.findById(id)
-                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "businessApplicationId", id));
+                .orElseThrow(() -> ApiErrors.notFound(ErrorCode.BUSINESS_APPLICATION_NOT_FOUND, "businessApplicationId", id));
     }
+
+    private static void requirePending(BusinessApplication application) {
+        if (application.getStatus() != BusinessApplicationStatus.PENDING) {
+            throw ApiErrors.conflict(ErrorCode.BUSINESS_APPLICATION_NOT_PENDING);
+        }
+    }
+
 
     private static String trimToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }
 
     /** Trim and collapse internal whitespace so " Acme   Motors " and "Acme Motors" clash. */
-    static String normalizeCompanyName(String raw) {
+    public static String normalizeCompanyName(String raw) {
         return raw == null ? "" : raw.trim().replaceAll("\\s+", " ");
     }
 

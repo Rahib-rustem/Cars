@@ -2359,7 +2359,7 @@ abstract class AppLocalizations {
   /// No description provided for @salonIncomplete.
   ///
   /// In az, this message translates to:
-  /// **'Təsdiqə göndərmək üçün şirkət adı və telefon lazımdır.'**
+  /// **'Təsdiqə göndərmək üçün şirkət adını daxil edin.'**
   String get salonIncomplete;
 
   /// No description provided for @salonSaveError.

@@ -14,6 +14,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+# Shared by backend and public so a delete / status change really purges the cached public pages
+# on the stand too (before 2026-11-14 it was unset: the backend skipped every revalidate call and a
+# deleted listing kept rendering from the Next cache). A fixed test value — never a real secret.
+E2E_REVALIDATE_SECRET="${E2E_REVALIDATE_SECRET:-e2e-stand-revalidate}"
 STATE="$ROOT/.e2e-stack"
 LOGS="$STATE/logs"
 # Overridable so a second stand (another worktree, e.g. a demo with seeded data) can run next to
@@ -62,7 +66,7 @@ start_backend() {
     ORDER_LISTINGS_ENABLED=true FIREBASE_PUSH_ENABLED=false \
     MEDIA_LOCAL_PATH="$STATE/uploads" MEDIA_LOCAL_PUBLIC_URL="http://localhost:$BACKEND_PORT/media/files" \
     FRONTEND_URL="http://localhost:$PUBLIC_PORT" ADMIN_FRONTEND_URL="http://localhost:$ADMIN_PORT" \
-    BACKEND_PUBLIC_URL="http://localhost:$BACKEND_PORT" \
+    BACKEND_PUBLIC_URL="http://localhost:$BACKEND_PORT" REVALIDATE_SECRET="$E2E_REVALIDATE_SECRET" \
     CORS_ORIGINS="http://localhost:$PUBLIC_PORT,http://localhost:$ADMIN_PORT" \
     mvn -q -Dcars.build.dir=target-e2e spring-boot:run "-Dspring-boot.run.arguments=--server.port=$BACKEND_PORT"
 }
@@ -81,6 +85,16 @@ up() {
     if listening "$p"; then echo "port $p already in use — run '$0 down' first" >&2; exit 1; fi
   done
   mkdir -p "$LOGS" "$STATE/uploads"
+  # A worktree has no node_modules of its own: @cars/shared, ui, types and api-client resolved
+  # up to the main checkout's node_modules and so to the MAIN checkout's packages — the stand ran
+  # this worktree's apps against another branch's shared code (found 2026-11-14). Link them here.
+  if [[ ! -d "$ROOT/node_modules/@cars" || -L "$ROOT/node_modules/@cars/shared" ]] && [[ -d "$ROOT/packages/shared" ]]; then
+    mkdir -p "$ROOT/node_modules/@cars"
+    for pkg in "$ROOT"/packages/*/; do
+      name="$(basename "$pkg")"
+      ln -sfn "../../packages/$name" "$ROOT/node_modules/@cars/$name"
+    done
+  fi
   # catalog photos/icons are read-only reference media — share them instead of copying 200 MB
   [[ -e "$STATE/uploads/catalog" || -L "$STATE/uploads/catalog" ]] || ln -s "$ROOT/backend/data/uploads/catalog" "$STATE/uploads/catalog"
 
@@ -92,9 +106,14 @@ up() {
 
   start_backend
 
+  # The database is fresh but the stand's own fetch cache is not: ids restart at 1, so a cached
+  # /cars/dealer/1 answer from the last run came back as this run's salon page (B2, 2026-11-15).
+  # Only the stand's dist dir (.next-e2e) — never the live .next.
+  rm -rf "$ROOT/apps/public/.next-e2e/cache/fetch-cache"
+
   start_bg public "$ROOT/apps/public" env NEXT_DIST_DIR=.next-e2e \
     API_PROXY_TARGET="http://localhost:$BACKEND_PORT" NEXT_PUBLIC_API_URL="http://localhost:$BACKEND_PORT/api" \
-    NEXT_PUBLIC_SITE_URL="http://localhost:$PUBLIC_PORT" \
+    NEXT_PUBLIC_SITE_URL="http://localhost:$PUBLIC_PORT" REVALIDATE_SECRET="$E2E_REVALIDATE_SECRET" \
     npx next dev -p "$PUBLIC_PORT"
 
   start_bg admin "$ROOT/apps/admin" env VITE_CACHE_DIR=node_modules/.vite-e2e \

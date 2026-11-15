@@ -1223,8 +1223,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get salonSubmit => 'Отправить на проверку';
 
   @override
-  String get salonIncomplete =>
-      'Перед отправкой укажите название компании и номер телефона.';
+  String get salonIncomplete => 'Перед отправкой укажите название компании.';
 
   @override
   String get salonSaveError =>

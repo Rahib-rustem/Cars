@@ -116,6 +116,25 @@ export function sniffVideoContentType(bytes: Uint8Array): string {
 }
 
 export async function readFileHeader(file: File, length = 64): Promise<Uint8Array> {
-  const buf = await file.slice(0, length).arrayBuffer();
-  return new Uint8Array(buf);
+  const head = file.slice(0, length);
+  if (typeof head.arrayBuffer === 'function') return new Uint8Array(await head.arrayBuffer());
+  // older engines (and jsdom) have no Blob#arrayBuffer — FileReader reads the same bytes
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(new Uint8Array(reader.result as ArrayBuffer));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsArrayBuffer(head);
+  });
+}
+
+/**
+ * The upload type of a file, read from its bytes — never from its name. A browser sets `file.type`
+ * from the extension, so a PNG saved as `.jpg` arrives as image/jpeg. Server (S4) and mobile
+ * (MEDIA-MOB-032) already decide by bytes; before 2026-11-15 web refused such a file
+ * ("Dəstəklənməyən fayl formatı") or declared the wrong type. Falls back to `file.type` for a
+ * format these sniffers do not know (the server then decides).
+ */
+export async function contentTypeFromBytes(file: File): Promise<string> {
+  const header = await readFileHeader(file, 64);
+  return sniffImageContentType(header) || sniffVideoContentType(header) || file.type || 'application/octet-stream';
 }

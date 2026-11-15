@@ -1,7 +1,8 @@
 # Biznes axını — vahid diler modeli
 
-> **Status:** 2026-08-30, kodla doğrulanıb (`feature/dealer-activity-type`).
-> **Mənbə:** `ImporterApplicationService`, `DealerSalonService`, `CarService`,
+> **Status:** 2026-08-30, kodla doğrulanıb (`feature/dealer-activity-type`); 2026-11-14 audit
+> düzəlişləri və kodla yenidən tutuşdurma — §16.
+> **Mənbə:** `BusinessApplicationService` (köhnə adı `ImporterApplicationService`), `DealerSalonService`, `CarService`,
 > `ListingModerationService`, public/admin/mobile formalar, Flyway V81–V83.
 > **Bu sənəd** `docs/DEALERS.md`-dəki köhnə iki-yol (SHOWROOM vs IMPORTER) modelini
 > əvəz edir. Köhnə sənəd tarixçi qalır; yeni qərar üçün buranı oxuyun.
@@ -72,7 +73,7 @@ BUYER
 Müraciət  →  PENDING
   │  admin /business-applications
   ├─ REJECTED  →  səbəb görünür  →  yenidən müraciət (yeni sətir)
-  └─ APPROVED  →  rol BUYER→DEALER, diler DRAFT, WhatsApp/ad/qeyd seed
+  └─ APPROVED  →  rol BUYER→DEALER, diler READY (2026-09-04-dən; əvvəl DRAFT), WhatsApp/ad/qeyd seed
         │
         ▼  /dashboard/verification
 Diler profili  (ad + loqo + ≥1 cover)
@@ -123,13 +124,13 @@ Strategiya sənədindəki «proqram pauzadadır» qeydi bu flag-lərdən geridə
 | Sahə | Məcburi | Qeyd |
 |---|---|---|
 | Fəaliyyət növü (`operatesSalon`) | Bəli | «Fiziki salonum var» / «Fiziki salonum yoxdur». Elan nişanına təsir etmir — yalnız profil məlumatı. Profil addımını atlamır. |
-| Rəsmi diler (`officialRequested`) | Xeyr | Checkbox. İşarələnəndə diler rəsmi distribütor kimi qeyd olunur. Marka seçimi tələb olunmur — təsdiqdən sonra bütün stok elanları «Rəsmi» nişanı alır. |
+| Rəsmi diler (`officialRequested`) | Xeyr | Checkbox. İşarələnəndə **ən azı bir marka məcburidir** — «Rəsmi» yalnız bu markalara verilir (§6). 2026-11-14-ə qədər backend markasız rəsmi müraciəti qəbul edirdi və kod nişanı markaya baxmadan bütün stoka verirdi; indi markasız → 400 `business_application.makes_required`. |
 | Şirkət adı | Bəli | |
 | VÖEN | Bəli | |
 | Veb sayt | Xeyr | |
 | Şirkət haqqında (`notes`) | Bəli | max 2000. Təsdiqdə profil «Haqqında»-ya seed olunur |
 | Ad / Soyad / E-poçt | Bəli | **Hesaba** yazılır, müraciət sətrinə yox. E-poçt unikallığı yoxlanır |
-| WhatsApp | Bəli | `+994XXXXXXXXX`. Təsdiqdə `dealer.whatsapp` boşdursa ora seed olunur |
+| WhatsApp | Xeyr | `+994XXXXXXXXX` (boşdursa yazılmır). Təsdiqdə `dealer.whatsapp` boşdursa ora seed olunur. (Bu sətir əvvəl «Bəli» deyirdi — kod `normalizeOptionalWhatsapp` ilə çoxdan optional-dır.) |
 | PDF / sənədlər | **Xeyr** | Klient `documents: []` göndərir. Köhnə sətirlərdə qalmış fayllar admində göstərilir |
 
 Şəhər/ünvan bu addımda yığılmır — profil addımındadır.
@@ -139,7 +140,7 @@ Strategiya sənədindəki «proqram pauzadadır» qeydi bu flag-lərdən geridə
 **Klient (boş):** `Bu sahə tələb olunur` (`common.fieldRequired`)
 **E-poçt:** `Düzgün email daxil edin`
 **WhatsApp:** `Düzgün mobil nömrə daxil edin (məs: 050 123 45 67).`
-**Rəsmi + boş marka:** marka sahəsi tələb olunur
+**Rəsmi + boş marka:** marka sahəsi tələb olunur (klient); backend də 400 `business_application.makes_required` (2026-11-14)
 **Backend telefon:** `^(\\+?994|0)?(50|51|55|70|77|99)\\d{7}$` → `+994` + 9 rəqəm
 **Boşluq-only ad/VÖEN:** `.trim()` sonrası boş → uğursuz
 **Artıq diler:** `409` `dealer.already_has_business_type`
@@ -171,20 +172,28 @@ Təsdiqdən sonra web `authApi.me()` çağırır ki, JWT-də `DEALER` + `dealerI
 
 1. `Dealer` yaradır / tapır; `businessType = SHOWROOM`; `operatesSalon` müraciətdən
 2. Slug (yoxdursa)
-3. Profil seed: website, notes→description, whatsapp (boşdursa), `salonStatus` NONE→**DRAFT**
+3. Profil seed: website, notes→description, whatsapp (boşdursa), `salonStatus` → **READY** (canlı deyil; sahib «Yayımla» basır)
 4. Verification sidecar: VÖEN, köhnə sənədlər
 5. Rol `BUYER` → `DEALER`
-6. `officialRequested` isə `dealer.officialRepresentative = true` təyin olunur (bütün stok elanları avtomatik Rəsmi çıxır)
+6. `officialRequested` isə `dealer.officialRepresentative = true` + müraciətdəki **hər marka üçün** `OFFICIAL_REPRESENTATIVE` qrantı (ACTIVE). «Rəsmi» yalnız bu markaların stok elanlarına (§6)
 7. Bildiriş `businessApplicationApproved`
 
 **Etmədiyi:** public profili açmır, elan hüququnu «canlı diler» etmir.
+
+**Yalnız `PENDING` müraciət qərar alır** (2026-11-14): təsdiq/imtina başqa statusda →
+409 `business_application.not_pending`. Əvvəl təsdiqlənmiş müraciət yenidən təsdiqlənə bilirdi
+(salon yenidən seed, adminin sonrakı Rəsmi qərarı köhnə müraciətlə üstələnir, bildiriş təkrar) və
+ya imtina edilə bilirdi (diler diler qalırdı, ekranda «imtina»). Müraciətçi gözləyərkən başqa
+salonun komandasına qoşulubsa təsdiq → 409 `team.already_in_other_salon` (əks halda bir nəfər iki
+salona bağlanırdı və bütün diler sorğuları 500 verirdi).
 Fiziki salon yoxdursa belə profil addımı qalır.
 
 ### İmtina
 
 Status `REJECTED`, `reviewNote` saxlanır, rol `BUYER` qalır, bildiriş gedir.
 
-Admin PENDING ikən yalnız companyName / taxId / website / notes düzəldə bilər.
+Admin PENDING ikən yalnız companyName / taxId / website / notes düzəldə bilər. Ad düzəlişi
+başqa salonun/gözləyən müraciətin adını ala bilməz (2026-11-14; əvvəl yoxlanmırdı).
 
 ---
 
@@ -198,18 +207,34 @@ Admin PENDING ikən yalnız companyName / taxId / website / notes düzəldə bil
 | Sahə | Məcburi | Limit |
 |---|---|---|
 | Şirkət adı | Bəli | |
-| Loqo | Bəli | staged fayl da sayılır |
-| Cover | Bəli, ≥1 | max 5 |
+| Loqo | Xeyr (2026-09-04-dən) | yoxdursa default ikon. Etibar nişanı (`verified`) üçün lazımdır |
+| Cover | Xeyr, max 5 | yoxdursa ad mətni. Etibar nişanı üçün ≥1 lazımdır |
 | Fəaliyyət sahəsi (`tagline`) | Xeyr | max 80. Boşdursa gizlədilir. «Rəsmi» bura yazılmamalıdır |
 | Haqqında, ünvan, saat, şəhər, telefon, VÖEN, WhatsApp, e-poçt | Xeyr | E-poçt varsa düzgün olmalıdır |
 
-Xəta açarları: `error.salon.company_required` / `logo_required` / `cover_required` /
-`email_invalid` / `tagline_too_long`.
+Xəta açarları: `error.salon.company_required` / `phone_required` / `email_invalid` /
+`tagline_too_long` / `dealer.company_name_taken`.
+
+**Salon telefonu optionaldır:** boşdursa alıcı sahibin giriş telefonunu görür; təqdim/yayım yalnız
+heç bir telefon olmadıqda dayanır. 2026-11-14-ə qədər giriş telefonu səssizcə qaralamaya,
+təsdiqdə isə salon telefonu kimi bazaya yazılırdı (DEALERS.md §3 qaydasının pozulması).
+
+**Sahəni silmək:** formada təmizlənmiş optional sahə `""` göndərilir və server onu silir;
+göndərilməyən sahə saxlanılır. 2026-11-14-ə qədər web və mobil təmizlənmiş sahəni `undefined`/`null`
+göndərirdi — sayt, e-poçt, WhatsApp, salon telefonu, şəhər, saat, haqqında, loqo bir dəfə
+yazılandan sonra silinmirdi.
+
+**Komanda:** menecerin yüklədiyi loqo/cover/sənəd onun öz faylı kimi qəbul olunur (2026-11-14-ə
+qədər yalnız sahibin faylı qəbul olunurdu — menecer yeni loqo qoya bilmirdi).
+
+**Ad unikallığı** profil dəyişikliyində də (təqdim + təsdiq) və admin redaktəsində yoxlanır.
 
 ### 5.2 Status maşını
 
 ```
 NONE/DRAFT  --submit-->  PENDING_REVIEW  --admin approve-->  READY  --activate-->  ACTIVE
+                          (approve: loqo + cover varsa həm də verified + TIER_2; yoxdursa yalnız READY —
+                           2026-11-14-ə qədər loqo/cover-siz profil təsdiqlənə bilmirdi, yalnız imtina)
                 |                          |
                 +--admin reject--> DRAFT   +--deactivate--  READY
 ACTIVE --edit+submit--> profileChangeStatus=PENDING
@@ -233,9 +258,15 @@ Fəaliyyət növü deyil. Müraciətdə checkbox + admin qrantı.
 
 Elan nişanı `Rəsmi` yalnız:
 
-- diler `ACTIVE`, və
-- həmin elanın **markası** üçün `OFFICIAL_REPRESENTATIVE` + `ACTIVE`, və
+- diler `ACTIVE` və `officialRepresentative = true`, və
+- həmin elanın **markası** üçün `OFFICIAL_REPRESENTATIVE` + `ACTIVE` qrant (müraciətdəki markalar və ya
+  admin əlavə etdiyi), marka adı böyük/kiçik hərfdən asılı deyil, və
 - elan stokdadır (`availableByOrder = false`)
+
+**2026-11-14-ə qədər** kod qranta baxmırdı (`CarService.isOfficialDealerListing`,
+`CarRepository.markOfficialForDealer`): rəsmi dilerin **istənilən** markalı stok elanı «Rəsmi» olurdu,
+qrantın ləğvi isə nişanı yalnız növbəti redaktəyə/aktivləşməyə qədər silirdi. İndi: yaratma, redaktə,
+salon aktivləşməsi, admin qrant təsdiqi (həmin anda mövcud elanlara) və ləğvi — hamısı qrantı oxuyur.
 
 Sifarişlə rəsmi elanda kart nişanı `Sifarişlə` qalır; diler kartında
 «Rəsmi nümayəndə» möhürü (`car.isOfficial`) qala bilər.
@@ -376,14 +407,16 @@ Hesab silinməsi salon yoxlaması zamanı bloklanır (`SALON_REVIEW`).
 
 ## 12. Data modeli (cari)
 
-**`importer_applications`:** `operates_salon`, `official_requested`, `whatsapp`,
+**`business_applications`** (köhnə adı `importer_applications`): `operates_salon`, `official_requested`, `whatsapp`,
 `makes`, `documents` (köhnə), `status`, `review_note`. Yeni biznes tipi həmişə SHOWROOM.
 
 **`dealers`:** `operates_salon` (V81), `tagline` VARCHAR(80) (V82), `salon_status`,
 `pending_profile`, `profile_change_status`, `verified`, `slug`, `whatsapp`.
 
 **`dealer_brand_authorizations`:** `OFFICIAL_REPRESENTATIVE` (Rəsmi). Köhnə
-`ORDER_LISTING` sətirləri qala bilər; yeni Sifarişlə onlardan asılı deyil.
+`ORDER_LISTING` sətirləri qala bilər; yeni Sifarişlə onlardan asılı deyil. Köhnə `ORDER_LISTING`
+qrantının ləğvi elanlara toxunmur — 2026-11-14-ə qədər həmin markanın sifarişlə elanlarını «stokda»
+edib yoxlamaya göndərirdi.
 
 **Miqrasiyalar:** V81 `operates_salon` (köhnə IMPORTER → false), V82 `tagline`,
 V83 `importer_applications.whatsapp`, V84 Salon stamp = canlı diler + stok.
@@ -394,9 +427,9 @@ V83 `importer_applications.whatsapp`, V84 Salon stamp = canlı diler + stok.
 
 | Metod | Path | Kim |
 |---|---|---|
-| POST/GET | `/api/dealers/me/importer-application` | BUYER (GET: BUYER\|DEALER) |
-| POST | `/api/admin/importer-applications/{id}/approve\|reject` | ADMIN |
-| PATCH | `/api/admin/importer-applications/{id}` | ADMIN, yalnız PENDING |
+| POST/GET | `/api/dealers/me/business-application` | BUYER (GET: BUYER\|DEALER) |
+| PATCH | `/api/admin/business-applications/{id}/approve\|reject` | ADMIN, yalnız PENDING (2026-11-14) |
+| PATCH | `/api/admin/business-applications/{id}` | ADMIN, yalnız PENDING |
 | GET/PUT | `/api/dealers/me/salon` | DEALER |
 | POST | `/api/dealers/me/salon/submit\|activate\|deactivate` | DEALER |
 | GET | `/api/admin/salon-reviews` | ADMIN |
@@ -406,7 +439,7 @@ V83 `importer_applications.whatsapp`, V84 Salon stamp = canlı diler + stok.
 | POST | `/api/cars/{id}/inquiries` | login |
 | PATCH | `/api/cars/{id}/sold` | satıcı |
 
-Mobile eyni qaydalar: `/api/mobile/dealers/me/importer-application`.
+Mobile eyni qaydalar: `/api/mobile/v1/dealer/me/business-application`, `/api/mobile/v1/dealer/me/salon*`.
 
 ---
 
@@ -415,7 +448,8 @@ Mobile eyni qaydalar: `/api/mobile/dealers/me/importer-application`.
 - Web: `BusinessApplicationView.tsx`, `SalonVerificationView.tsx`, `salonFormUtils.ts`, `SalonInfoCard.tsx`
 - Admin: `BusinessApplicationsView.tsx`, `ImporterApplicationSummary.tsx`, `DealersView.tsx`
 - Mobile: `business_application_screen.dart`, `salon_screen.dart`
-- Backend: `ImporterApplicationService.java`, `DealerSalonService.java`, `CarService.java`, `ListingModerationService.java`
+- Backend: `BusinessApplicationService.java`, `DealerSalonService.java`, `DealerAccessService.java`, `CarService.java`, `AdminService.java`, `ListingModerationService.java`
+- Audit testləri: `DealerFlowAuditIntegrationTest`, `CarServiceOrderListingIntegrationTest` (Rəsmi per marka)
 - Nişan: `packages/shared/src/listing-badges/index.ts`
 - i18n: `packages/shared/src/i18n/translations/{az,en,ru}.ts`, `errorMessages.ts`
 - QA seed: `scripts/seed-business-case-matrix.py`
@@ -426,6 +460,45 @@ Mobile eyni qaydalar: `/api/mobile/dealers/me/importer-application`.
 ## 15. Bilinən drift
 
 1. `docs/DEALERS.md` və `docs/MASTER.md` hələ köhnə iki-yol modeli danışır — bu sənəd üstündür.
-2. `ImporterApplicationService` şərhində «logo/cover optional» yazılıb — **səhvdir**; kod tələb edir.
+2. ~~`ImporterApplicationService` şərhində «logo/cover optional» yazılıb — səhvdir~~ — 2026-11-14 yoxlandı:
+   kod (`BusinessApplicationService`) loqo/cover tələb etmir; şərh doğrudur, bu drift qeydi səhv idi.
 3. `product-strategy.mdc` showroom-u pauzada göstərir; `flags.ts` hər ikisini `true` saxlayır.
 4. Köhnə `IMPORTER` enum / `ORDER_LISTING` qrantları DB-də qala bilər; yeni axın onları yaratmır.
+
+---
+
+## 16. Audit 2026-11-14 — tapıntılar və düzəlişlər (əvvəl → sonra)
+
+Budaq `fix/dealer-flow-audit`. Hər sətrin testi `DealerFlowAuditIntegrationTest`-dədir (Rəsmi üçün
+həm də `CarServiceOrderListingIntegrationTest`), real brauzer yoxlaması e2e-də.
+
+| # | Mövzu | Əvvəl | Sonra |
+|---|---|---|---|
+| 1 | Müraciət qərarı | İstənilən statusda təsdiq/imtina: təkrar təsdiq salonu yenidən seed edir, adminin sonrakı Rəsmi dəyişikliyini üstələyir; təsdiqlənmişə imtina — diler qalır | Yalnız `PENDING`; əks halda 409 `business_application.not_pending` |
+| 2 | Rəsmi nişanı | Rəsmi dilerin bütün stok markaları; qrant ləğvi müvəqqəti | Yalnız ACTIVE qrantı olan marka; qrant təsdiqi mövcud elanları dərhal işarələyir, ləğv qalıcıdır; markasız rəsmi müraciət 400 |
+| 3 | Köhnə `ORDER_LISTING` ləğvi | Sifarişlə elanları «stokda» + yoxlamaya | Elanlara toxunmur |
+| 4 | Bloklanmış salon | Sahib bloklanır, komanda işləməyə davam edir; Rəsmi qalır | Komanda 403 `dealer.disabled`; Rəsmi silinir, keş yenilənir |
+| 5 | Admin diler silməsi | Sətirlər birbaşa silinir: elan mediası S3-də qalır, keş köhnə, köhnə imtina olunmuş müraciəti olan sahib FK səbəbindən silinmir | Hesab silmə ilə eyni purge (`UserDataDeletionService`); komanda üzvləri BUYER olur |
+| 6 | İki salon | Gözləyən müraciətçi başqa komandaya qoşulub təsdiqlənirsə — iki salon, bütün diler sorğuları 500 | Təsdiq 409 `team.already_in_other_salon` |
+| 7 | Sahəni silmək | Web/mobil təmizlənmiş sahəni göndərmirdi — silinmirdi | `""` göndərilir, server silir |
+| 8 | Menecer faylları | Menecerin loqo/cover/sənədi rədd olunurdu | Hərəkət edən üzvün öz faylı qəbul olunur |
+| 9 | İlk profil yoxlaması | Təqdim ad+telefonla, təsdiq loqo+cover tələb edirdi — admin yalnız imtina edə bilirdi | Təsdiq olunur; `verified` yalnız loqo+cover varsa |
+| 10 | Ad unikallığı | Yalnız müraciət göndəriləndə | Həm də admin müraciət düzəlişi, profil dəyişikliyi, admin redaktəsi və yaratması |
+| 11 | Giriş telefonu (admin) | Normallaşdırılmadan, unikallıq yoxlanmadan yazılırdı | `+994XXXXXXXXX`, başqa hesabda varsa 400 `auth.phone_in_use` |
+| 12 | Salon telefonu | Giriş telefonu səssizcə salon telefonu kimi yazılırdı; mobil salon telefonu olmadan yayıma icazə vermirdi | Giriş telefonu yalnız göstərmə üçün ehtiyatdır; mobil = web = server |
+| 13 | İctimai `verified` | «Salon canlıdır» (özünü yayımlayan hər salon «doğrulanıb») — mobil diler profilində görünür | Adminin `verified` bayrağı |
+| 15 | «Aktiv et» düyməsi (`canActivate`) | Loqo **və** cover tələb edirdi, `activate()` isə yalnız ad + telefon — loqosuz/cover-siz təsdiqlənmiş salon web/mobildən heç vaxt yayımlana bilmirdi (real brauzer testində tapıldı) | `activate()` ilə eyni qayda (ad + salon və ya giriş telefonu) |
+| 16 | Admin mətnləri | Qrant ləğvi: «satıcı bu markada elan yerləşdirmə hüququnu itirəcək» (yanlış — yalnız Rəsmi gedir); müraciət xəbərdarlığı: «logo/cover qəbuldan sonra profildə doldurulur» (müraciətdə də göndərilir) | Düzgün mətn, az/en/ru |
+| 17 | Elan detalında «Rəsmi nümayəndə» möhürü (web + mobil) | Dilerin ümumi bayrağı: rəsmi BMW dilerinin Toyota elanında da «Rəsmi nümayəndə» | Yalnız elanın markası üçün aktiv qrant varsa (stok və ya sifarişlə); `CarService.toDetailResponse` |
+| 18 | Sifarişlə elan avtomatik **rədd olunurdu** (real brauzer testində tapıldı) | 2026-11-04-dən (`425fc4df`) web forması sifarişlə elan üçün şəhər göndərmir, `ListingRuleChecker` isə şəhəri hər elan üçün tələb edirdi → hər sifarişlə elan `LOCATION_REQUIRED` ilə REJECTED. Dev bazasında son 30 gündə sifarişlə elan yoxdur; prod-da həmin tarixdən sonra verilənlər yoxlanmalıdır | Sifarişlə elan üçün şəhər tələb olunmur (maşın xaricdədir); stok elan üçün qayda qalır — `ListingRuleCheckerTest` |
+| 19 | Silinmiş elan — soft 404 | «Tapılmadı» səhifəsi, amma HTTP **200**: `cars/[slug]/loading.tsx` skeleti əvvəl göndərirdi, səhifənin `notFound()`-u statusu dəyişə bilmirdi | Real **404** + `noindex`: yoxlama `cars/[slug]/layout.tsx`-də (loading sərhədindən kənar, eyni keşli `fetch`, əlavə API çağırışı yoxdur). `carsApi.getBySlug` yalnız 404-ü «yoxdur» sayır — 5xx/şəbəkə xətası atılır (əvvəl hamısı «yoxdur» olurdu; indi 404-ə çevrilsəydi API qısa dayananda bütün elanlar axtarışdan düşərdi) — `carsApi.test.ts`, e2e G2 |
+| 20 | Fayl növü adından | Web/admin loqo, örtük, elan foto/video növünü fayl adından götürürdü: `.jpg` adlı PNG (mənbənin real salon örtükləri) «Dəstəklənməyən fayl formatı» ilə rədd olunurdu, müraciət örtüksüz gedirdi. Server və mobil artıq baytlardan qərar verirdi (S4, MEDIA-MOB-032) | Hər yükləmə yolu baytlardan: `contentTypeFromBytes` (presign, PUT, `POST /media/photos`), yoxlamalar baytların tanınan növ olmasına baxır; ölçü/keyfiyyət qaydaları eyni — `docs/flows/media/FLOW.md`, MEDIA-WEB-033, e2e A4/C3 real `.jpg`-PNG faylları ilə |
+| 14 | Kiçiklər | Köhnə status endpoint `dealerVerified` = READY/ACTIVE; tapılmayan müraciət `dealer.not_found`; `publishSeededSalon` səbəbi udurdu; ölü `DealerService.submitVerificationRequest`; qrant ləğvində keş; diler siyahısında N+1; axtarışda `%`/`_` wildcard | Real `verified`; `business_application.not_found`; səbəb loq-a yazılır; ölü kod silindi; keş yenilənir; bir sorğu; hərfi mətn |
+
+- Stend əvvəl keş təmizləməni (revalidate) ümumiyyətlə sınamırdı — sirr təyin olunmurdu; indi `stack.sh` verir.
+
+Geri götürülən tapıntı: «`contactPersonName` "null null" ola bilər» — `users.first_name/last_name`
+NOT NULL-dur, bu hal mümkün deyil. Toxunulmayan, ayrıca qeyd: asinxron AI moderasiya elanı bütöv
+sətir kimi yazır; moderasiya bitməmiş admin eyni elanın bayrağını dəyişsə (məs. salonu bloklasa),
+dəyişiklik itə bilər — ümumi `Car` yazma problemi, diler axınından asılı deyil.
+

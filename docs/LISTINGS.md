@@ -40,6 +40,9 @@ tam DB-dən silir (əvvəlcə media obyektlərini S3/local-dan təmizləyir).
 (`FrontendRevalidateService.revalidateCarListing` — detal, marka/model/şəhər hub-ları).
 Əvvəl: satma/redaktə/bump təmizləyirdi, silmə yox — silinmiş elan hub səhifələrində 1 saata qədər
 (ISR `revalidate=3600`) görünür, kliklənəndə 404 açılırdı.
+**2026-11-15:** silinmiş/olmayan elanın səhifəsi real **HTTP 404** qaytarır (əvvəl «tapılmadı» + 200, soft 404 —
+detal seqmentinin `loading.tsx`-i skeleti əvvəl göndərirdi). Yoxlama `apps/public/src/app/(main)/cars/[slug]/layout.tsx`-də;
+API xətası (5xx) 404 sayılmır, xəta kimi qalır (`carsApi.getBySlug`).
 
 > **Salon vs Sifarişlə — qarşılıqlı istisna (2026-08-09 real-data QA-da təsdiqlənib, bax
 > `QA_REAL_DATA_FINDINGS.md`):** `CarService.java`-da HƏM yaratma (`saveNewCar`), HƏM redaktə

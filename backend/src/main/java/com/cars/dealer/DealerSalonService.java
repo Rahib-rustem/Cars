@@ -21,6 +21,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@lombok.extern.slf4j.Slf4j
 @Service
 @RequiredArgsConstructor
 public class DealerSalonService {
@@ -36,7 +37,26 @@ public class DealerSalonService {
 
     @Transactional(readOnly = true)
     public DealerSalonResponse getSalon(Long userId) {
-        return toSalonResponse(requireDealer(userId));
+        Dealer dealer = requireDealer(userId);
+        return forActor(toSalonResponse(dealer), dealer, userId);
+    }
+
+    /**
+     * The action flags say what THIS user may do, not just what the salon's state allows: editing,
+     * submitting and publishing need MANAGE, taking the salon offline needs OWN. Before 2026-11-14
+     * they were state-only — a manager saw "Deaktiv et" (403 on click) and a seller an editable form.
+     */
+    private DealerSalonResponse forActor(DealerSalonResponse response, Dealer dealer, Long userId) {
+        DealerTeamRole role = dealerAccessService.roleIn(dealer, userId).orElse(null);
+        if (!DealerPermission.MANAGE.allows(role)) {
+            response.setCanEdit(false);
+            response.setCanSubmit(false);
+            response.setCanActivate(false);
+        }
+        if (!DealerPermission.OWN.allows(role)) {
+            response.setCanDeactivate(false);
+        }
+        return response;
     }
 
     /** Makes previously auto-granted as ORDER_LISTING on a business application.
@@ -60,7 +80,7 @@ public class DealerSalonService {
         Dealer dealer = dealerAccessService.require(userId, DealerPermission.MANAGE);
         assertCanEdit(dealer);
 
-        SalonProfileData pending = mergeRequest(dealer.getPendingProfile(), request, dealer);
+        SalonProfileData pending = mergeRequest(dealer.getPendingProfile(), request, dealer, userId);
         dealer.setPendingProfile(pending);
 
         SalonStatus status = dealer.getSalonStatus() != null ? dealer.getSalonStatus() : SalonStatus.NONE;
@@ -75,7 +95,7 @@ public class DealerSalonService {
             }
         }
 
-        return toSalonResponse(dealerRepository.save(dealer));
+        return forActor(toSalonResponse(dealerRepository.save(dealer)), dealer, userId);
     }
 
     @Transactional
@@ -83,11 +103,12 @@ public class DealerSalonService {
         Dealer dealer = dealerAccessService.require(userId, DealerPermission.MANAGE);
         assertCanEdit(dealer);
 
-        SalonProfileData pending = mergeRequest(dealer.getPendingProfile(), request, dealer);
+        SalonProfileData pending = mergeRequest(dealer.getPendingProfile(), request, dealer, userId);
         // Same minimal gate as activate(): a name and a phone. Logo/cover are optional —
         // they fall back to the car glyph / name text everywhere, so they must never block
         // "Təsdiqə göndər" (product decision, 2026-09-04).
-        requirePublishable(pending);
+        requirePublishable(pending, dealer);
+        requireFreeCompanyName(dealer, pending.getCompanyName());
         dealer.setPendingProfile(pending);
 
         SalonStatus status = dealer.getSalonStatus() != null ? dealer.getSalonStatus() : SalonStatus.NONE;
@@ -106,7 +127,7 @@ public class DealerSalonService {
             throw ApiErrors.conflict(ErrorCode.SALON_PENDING_REVIEW);
         }
 
-        return toSalonResponse(dealerRepository.save(dealer));
+        return forActor(toSalonResponse(dealerRepository.save(dealer)), dealer, userId);
     }
 
     @Transactional
@@ -120,11 +141,11 @@ public class DealerSalonService {
         }
         // Publishing is intentionally low-friction: a name and a reachable phone are enough.
         // Missing logo/cover fall back to the car glyph / name text on every public surface.
-        requirePublishable(DealerSalonResponse.publishedFrom(dealer));
+        requirePublishable(DealerSalonResponse.publishedFrom(dealer), dealer);
         markActive(dealer);
         Dealer saved = dealerRepository.saveAndFlush(dealer);
         syncListingShowroomFlags(saved);
-        return toSalonResponse(saved);
+        return forActor(toSalonResponse(saved), dealer, userId);
     }
 
     /**
@@ -139,8 +160,11 @@ public class DealerSalonService {
             return dealer.getSalonStatus() == SalonStatus.ACTIVE;
         }
         try {
-            requirePublishable(DealerSalonResponse.publishedFrom(dealer));
+            requirePublishable(DealerSalonResponse.publishedFrom(dealer), dealer);
         } catch (RuntimeException incomplete) {
+            // not an error — the owner publishes later; keep the reason for whoever asks why
+            log.info("Salon of dealer {} left READY on approval, not publishable yet: {}",
+                    dealer.getId(), incomplete.getMessage());
             return false;
         }
         markActive(dealer);
@@ -171,7 +195,7 @@ public class DealerSalonService {
         Dealer saved = dealerRepository.saveAndFlush(dealer);
         carRepository.clearShowroomForDealer(saved.getId());
         carRepository.clearOfficialForDealer(saved.getId());
-        return toSalonResponse(saved);
+        return forActor(toSalonResponse(saved), dealer, userId);
     }
 
     @Transactional(readOnly = true)
@@ -258,24 +282,39 @@ public class DealerSalonService {
         Dealer dealer = requireDealerById(dealerId);
         SalonStatus status = dealer.getSalonStatus();
 
+        if (dealer.getPendingProfile() != null) {
+            requireFreeCompanyName(dealer, dealer.getPendingProfile().getCompanyName());
+        }
         if (status == SalonStatus.PENDING_REVIEW) {
-            requireCompleteProfile(dealer.getPendingProfile() != null
+            // Submitting needs only a name and a phone (product decision 2026-09-04), so the
+            // profile is approved on that. The verified trust badge is the heavier gate (logo +
+            // cover): granted here only when the profile has them, otherwise later through the
+            // admin's "Doğrula". Before 2026-11-14 approve demanded logo + cover outright, so a
+            // profile the dealer was allowed to send could not be approved — only rejected.
+            SalonProfileData submitted = dealer.getPendingProfile() != null
                     ? dealer.getPendingProfile()
-                    : DealerSalonResponse.publishedFrom(dealer));
+                    : DealerSalonResponse.publishedFrom(dealer);
+            boolean trustComplete = isCompleteProfile(submitted);
             preservePendingDocsFromPublished(dealer);
             applyPendingToPublished(dealer);
             dealer.setSalonStatus(SalonStatus.READY);
-            dealer.setVerified(true);
-            dealer.setTier(DealerTier.TIER_2);
-            dealer.setVerifiedAt(LocalDateTime.now());
-            dealer.setVerifiedBy(admin);
+            if (trustComplete) {
+                dealer.setVerified(true);
+                dealer.setTier(DealerTier.TIER_2);
+                dealer.setVerifiedAt(LocalDateTime.now());
+                dealer.setVerifiedBy(admin);
+            }
             dealer.setPendingProfile(null);
             dealer.setProfileChangeStatus(ProfileChangeStatus.NONE);
             dealer.setProfileRejectReason(null);
             ensureSlug(dealer);
             markVerificationApproved(dealer, admin);
             Dealer saved = dealerRepository.save(dealer);
-            notificationService.dealerVerified(saved.getUser().getId(), saved.getCompanyName());
+            if (trustComplete) {
+                notificationService.dealerVerified(saved.getUser().getId(), saved.getCompanyName());
+            } else {
+                notificationService.dealerProfileChangeApproved(saved.getUser().getId(), saved.getCompanyName());
+            }
             return toSalonResponse(saved);
         }
 
@@ -413,8 +452,15 @@ public class DealerSalonService {
         hydrateMissingDocsAndIds(dealer.getPendingProfile(), published);
     }
 
-    private SalonProfileData mergeRequest(SalonProfileData existing, SalonProfileRequest request, Dealer dealer) {
+    private SalonProfileData mergeRequest(SalonProfileData existing, SalonProfileRequest request, Dealer dealer,
+                                          Long actingUserId) {
         SalonProfileData base = existing != null ? existing : DealerSalonResponse.publishedFrom(dealer);
+        if (existing == null) {
+            // publishedFrom() shows the owner's login phone when the salon has none — a display
+            // fallback only. Before 2026-11-14 it was copied into the draft and, on approval,
+            // stored as the salon's own number (DEALERS.md §3: never merged).
+            base.setPhone(dealer.getPhone());
+        }
         applyVerificationFields(base, dealer.getId());
 
         List<String> covers;
@@ -429,13 +475,16 @@ public class DealerSalonService {
         // Preserve legacy imports, but validate every newly attached cover independently of client mediaType.
         var trustedCovers = new java.util.HashSet<>(DealerSalonResponse.resolveCoverUrls(base.getCoverPhotoUrls(), base.getCoverPhotoUrl()));
         trustedCovers.addAll(DealerSalonResponse.resolveCoverUrls(dealer.getCoverPhotoUrls(), dealer.getCoverPhotoUrl()));
+        // A new file is the acting member's own upload — the owner's or a manager's (team,
+        // 2026-11-05). Before 2026-11-14 it was checked against the owner only, so a manager's
+        // new logo, cover or document was refused.
         for (String cover : covers) {
-            if (!trustedCovers.contains(cover)) mediaService.confirmUpload(dealer.getUser().getId(), cover, "COVER");
+            if (!trustedCovers.contains(cover)) mediaService.confirmUpload(actingUserId, cover, "COVER");
         }
 
         // the logo was stored as a free string — any URL, another user's file (MEDIA-SEC-007);
-        // a new one must be this dealer's own confirmed upload
-        Long ownerId = dealer.getUser().getId();
+        // a new one must be this salon member's own confirmed upload
+        Long ownerId = actingUserId;
         String newLogo = request.getLogoUrl() == null ? null : request.getLogoUrl().trim();
         if (newLogo != null && !newLogo.isEmpty()
                 && !newLogo.equals(base.getLogoUrl()) && !newLogo.equals(dealer.getLogoUrl())) {
@@ -568,6 +617,12 @@ public class DealerSalonService {
      * that badge. NOT used by {@link #submit}/{@link #activate} any more; see
      * {@link #requirePublishable}.
      */
+    private static boolean isCompleteProfile(SalonProfileData profile) {
+        return profile != null && profile.getCompanyName() != null && !profile.getCompanyName().isBlank()
+                && profile.getLogoUrl() != null && !profile.getLogoUrl().isBlank()
+                && DealerSalonResponse.hasCover(profile);
+    }
+
     private void requireCompleteProfile(SalonProfileData profile) {
         if (profile == null || profile.getCompanyName() == null || profile.getCompanyName().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_COMPANY_REQUIRED);
@@ -589,12 +644,31 @@ public class DealerSalonService {
      * heavier) gate for the optional {@code verified}-trust-badge admin review — see
      * [[salon-review-vs-verify-systems]].
      */
-    private void requirePublishable(SalonProfileData profile) {
+    private void requirePublishable(SalonProfileData profile, Dealer dealer) {
         if (profile == null || profile.getCompanyName() == null || profile.getCompanyName().isBlank()) {
             throw ApiErrors.badRequest(ErrorCode.SALON_COMPANY_REQUIRED);
         }
-        if (profile.getPhone() == null || profile.getPhone().isBlank()) {
+        // The salon number is optional: buyers reach the owner's login phone when it is blank
+        // (DEALERS.md §3), so only a salon with neither is unreachable.
+        boolean salonPhone = profile.getPhone() != null && !profile.getPhone().isBlank();
+        boolean loginPhone = dealer.getUser() != null && dealer.getUser().getPhone() != null
+                && !dealer.getUser().getPhone().isBlank();
+        if (!salonPhone && !loginPhone) {
             throw ApiErrors.badRequest(ErrorCode.SALON_PHONE_REQUIRED);
+        }
+    }
+
+    /** One salon per public name — the rule the business application already enforces. */
+    private void requireFreeCompanyName(Dealer dealer, String companyName) {
+        if (companyName == null || companyName.isBlank()) {
+            return;
+        }
+        String name = BusinessApplicationService.normalizeCompanyName(companyName);
+        if (name.equalsIgnoreCase(BusinessApplicationService.normalizeCompanyName(dealer.getCompanyName()))) {
+            return;
+        }
+        if (dealerRepository.existsByCompanyNameIgnoreCaseAndIdNot(name, dealer.getId())) {
+            throw ApiErrors.badRequest(ErrorCode.DEALER_COMPANY_NAME_TAKEN);
         }
     }
 
@@ -602,14 +676,26 @@ public class DealerSalonService {
     private void syncListingShowroomFlags(Dealer dealer) {
         if (dealer.getSalonStatus() == SalonStatus.ACTIVE) {
             carRepository.markShowroomForDealer(dealer.getId());
-            if (dealer.isOfficialRepresentative()) {
-                carRepository.markOfficialForDealer(dealer.getId());
-            } else {
-                carRepository.clearOfficialForDealer(dealer.getId());
-            }
+            syncOfficialFlags(dealer);
         } else {
             carRepository.clearShowroomForDealer(dealer.getId());
             carRepository.clearOfficialForDealer(dealer.getId());
+        }
+    }
+
+    /**
+     * Rəsmi on the dealer's listings = live official dealer AND an ACTIVE official grant for the
+     * listing's make. Cleared first so a make that lost its grant (or a dealer no longer
+     * official) loses the badge; re-marked only where a grant exists.
+     */
+    @Transactional
+    public void syncOfficialFlags(Dealer dealer) {
+        // read before the bulk UPDATE: it clears the persistence context, detaching the dealer
+        Long dealerId = dealer.getId();
+        boolean official = dealer.getSalonStatus() == SalonStatus.ACTIVE && dealer.isOfficialRepresentative();
+        carRepository.clearOfficialForDealer(dealerId);
+        if (official) {
+            carRepository.markOfficialForDealer(dealerId);
         }
     }
 
@@ -651,8 +737,8 @@ public class DealerSalonService {
                 .taxId(src != null ? src.getTaxId() : null)
                 .documents(src != null ? src.getDocuments() : null)
                 .rejectionReason(salon.getProfileRejectReason())
-                .dealerVerified(salon.getSalonStatus() == SalonStatus.ACTIVE
-                        || salon.getSalonStatus() == SalonStatus.READY)
+                // the admin trust flag — not "the salon is published" (before 2026-11-14)
+                .dealerVerified(requireDealer(userId).isVerified())
                 .build();
     }
 

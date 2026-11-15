@@ -1219,8 +1219,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salonSubmit => 'Submit for review';
 
   @override
-  String get salonIncomplete =>
-      'Enter the company name and a phone number before submitting.';
+  String get salonIncomplete => 'Enter the company name before submitting.';
 
   @override
   String get salonSaveError =>

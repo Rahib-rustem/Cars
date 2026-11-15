@@ -1217,7 +1217,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Təsdiqə göndərmək üçün şirkət adı və telefon lazımdır.';
+      'Təsdiqə göndərmək üçün şirkət adını daxil edin.';
 
   @override
   String get salonSaveError => 'Salon profili yenilənmədi. Yenidən cəhd edin.';

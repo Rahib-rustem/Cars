@@ -51,6 +51,7 @@ public class CarService {
     private final com.cars.customs.CustomsDutyRecalculator customsDutyRecalculator;
     private final com.cars.analytics.ListingStatsRecorder listingStatsRecorder;
     private final com.cars.dealer.DealerAccessService dealerAccessService;
+    private final com.cars.dealer.DealerBrandAuthorizationRepository dealerBrandAuthorizationRepository;
     private final org.springframework.transaction.PlatformTransactionManager transactionManager;
 
     /** Match public `PUBLIC_ORDER_LISTINGS_ENABLED` — hide/reject by-order listings while MVP. */
@@ -211,6 +212,12 @@ public class CarService {
 
     private CarResponse toDetailResponse(Car car, boolean privileged) {
         CarResponse response = CarResponse.from(car);
+        // The detail page's "Rəsmi nümayəndə" seal: this dealer represents THIS listing's make
+        // (live official dealer + ACTIVE grant), in stock or by order. Before 2026-11-14 it was
+        // the dealer-wide flag, so an official BMW dealer's Toyota read "Rəsmi nümayəndə".
+        if (car.getDealer() != null) {
+            response.setDealerOfficialRepresentative(isOfficialDealerListing(car.getDealer(), false, car.getMake()));
+        }
         if (!privileged) {
             response.maskContactPhones();
         }
@@ -268,6 +275,10 @@ public class CarService {
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.USER_NOT_FOUND, "id", userId));
         listingAbuseGuard.assertCanCreate(user, request);
         Dealer dealer = dealerRepository.findByUserId(userId).orElse(null);
+        if (dealer != null) {
+            // a team member of a salon the admin has blocked may not list for it
+            dealerAccessService.require(userId, com.cars.dealer.DealerPermission.WORK);
+        }
         CarResponse created = dealer != null
                 ? saveNewCar(request, dealer, null, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey, userId)
                 : saveNewCar(request, null, user, CarStatus.PENDING_REVIEW, true, userId, mobileSubmissionKey, userId);
@@ -347,7 +358,7 @@ public class CarService {
                 .mobileSubmissionUserId(mobileSubmissionUserId)
                 .mobileSubmissionKey(mobileSubmissionKey)
                 .createdByUserId(createdByUserId)
-                .isOfficial(isOfficialDealerListing(dealer, byOrder))
+                .isOfficial(isOfficialDealerListing(dealer, byOrder, request.getMake()))
                 .hasShowroom(salonBadge)
                 .vinVerified(false)
                 .availableByOrder(byOrder)
@@ -480,7 +491,7 @@ public class CarService {
         }
         car.setContactPhone(dealer != null ? resolveDealerContactPhone(dealer) : trimToNull(request.getContactPhone()));
         car.setContactEmail(trimToNull(request.getContactEmail()));
-        car.setIsOfficial(isOfficialDealerListing(dealer, byOrder));
+        car.setIsOfficial(isOfficialDealerListing(dealer, byOrder, request.getMake()));
         car.setHasShowroom(salonShowroomFlag(dealer, byOrder));
         // Ignore client vinVerified — sellers cannot self-assert; keep existing admin/system flag.
         car.setAvailableByOrder(byOrder);
@@ -540,8 +551,18 @@ public class CarService {
         return !byOrder && dealer != null && dealer.isSalonActive();
     }
 
-    private static boolean isOfficialDealerListing(Dealer dealer, boolean byOrder) {
-        return !byOrder && dealer != null && dealer.isOfficialRepresentative() && dealer.isSalonActive();
+    /**
+     * Rəsmi: a live official dealer's in-stock listing of a make it holds an ACTIVE official grant
+     * for (the makes named in the business application, or added by an admin). Before
+     * 2026-11-14 the grant was never read — every in-stock make of an official dealer got Rəsmi.
+     */
+    private boolean isOfficialDealerListing(Dealer dealer, boolean byOrder, String make) {
+        return !byOrder && dealer != null && dealer.isOfficialRepresentative() && dealer.isSalonActive()
+                && make != null
+                && dealerBrandAuthorizationRepository.existsByDealerIdAndMakeIgnoreCaseAndAuthorizationTypeAndStatus(
+                        dealer.getId(), make.trim(),
+                        com.cars.dealer.DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE,
+                        com.cars.dealer.DealerBrandAuthorizationStatus.ACTIVE);
     }
 
     /** Sifarişlə is a per-listing tick for every live dealer — never inferred from type. */

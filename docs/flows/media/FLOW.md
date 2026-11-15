@@ -220,6 +220,13 @@ Təkrar çağırış damğalanmışları atlayır. Redaktədə dəyişməyən UR
 - Mobil: logo `LOGO`, örtük **`COVER`** kimi yüklənir (2026-10-31-dək `IMAGE` idi — MEDIA-PARITY-004 düzəldildi). Yükləmədən
   əvvəl `checkDealerImageFile`: boş / 10 MB-dan böyük / şəkil olmayan fayl öz kodu ilə dərhal rədd, sorğu getmir; növ fayl
   adından yox, baytlardan (`sniffImageContentType`). Seçici yalnız `imageQuality: 95` (iPhone HEIC → JPEG), kiçiltmə yoxdur.
+- **Web və admin də baytlardan (2026-11-15):** əvvəl web/admin növü fayl adından götürürdü (`file.type`): loqo/örtük və
+  elan foto/video yoxlaması ad ilə baytlar uyğun gəlməyəndə faylı rədd edirdi («Dəstəklənməyən fayl formatı» — real salon
+  örtükləri `.jpg` adlı PNG-dir), presign/PUT isə adın növünü bildirirdi. İndi hər yükləmə yolu eyni qaydadadır:
+  `contentTypeFromBytes` (`packages/shared/src/media/sniffMedia.ts`) növü baytlardan verir — presign `contentType`, PUT və
+  `POST /media/photos` başlığı ondan; yoxlamalar yalnız baytların tanınan şəkil/video olmasına baxır. Ölçü, piksel,
+  keyfiyyət qaydaları dəyişməyib. Testlər: `sniffMedia.test.ts`, `listingMediaRules.test.ts`, `validateDealerImageFile.test.ts`,
+  `useMediaUpload.test.ts`, admin `upload.test.ts`.
   Rədd səbəbi göstərilir: `dealerImageErrorMessage` hər media kodu üçün öz mətnini verir (əvvəl ümumi "yenilənmədi").
   Köhnə tətbiq versiyası örtüyü hələ `IMAGE` kimi göndərsə, server salonu saxlayanda onu yenidən `COVER` kimi yoxlayır.
 - Sənəd (PDF) yükləməsi **bağlıdır** (2026-10-31, INV-006): heç bir forma (web 2026-08-30-dan, app `documents: const []`)

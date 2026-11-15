@@ -17,7 +17,7 @@ export {
   type ListingImageErrorKey,
   type ListingVideoErrorKey,
 } from './validateMediaFile';
-export { sniffImageContentType, sniffVideoContentType, readFileHeader } from './sniffMedia';
+export { sniffImageContentType, sniffVideoContentType, readFileHeader, contentTypeFromBytes } from './sniffMedia';
 export { inspectImageQuality, type ImageQualityIssue } from './imageQuality';
 export { urlToImageFile } from './urlToImageFile';
 

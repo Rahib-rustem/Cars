@@ -39,6 +39,7 @@ class CarServiceOrderListingIntegrationTest {
     @Autowired private CarService carService;
     @Autowired private UserRepository userRepository;
     @Autowired private DealerRepository dealerRepository;
+    @Autowired private com.cars.dealer.DealerBrandAuthorizationRepository authorizationRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
     @Autowired private com.cars.media.MediaUploadRegistry uploadRegistry;
     @Autowired private MobileListingPolicyService mobileListingPolicyService;
@@ -334,20 +335,78 @@ class CarServiceOrderListingIntegrationTest {
                 "any live dealer in-stock listing is a Salon listing");
     }
 
+    private void grantOfficial(Dealer dealer, String make, com.cars.dealer.DealerBrandAuthorizationStatus status) {
+        com.cars.dealer.DealerBrandAuthorization grant = new com.cars.dealer.DealerBrandAuthorization();
+        grant.setDealer(dealer);
+        grant.setMake(make);
+        grant.setAuthorizationType(com.cars.dealer.DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE);
+        grant.setStatus(status);
+        authorizationRepository.save(grant);
+    }
+
     @Test
-    void officialDealer_inStockListing_stampsBothOfficialAndShowroom() {
+    void officialDealer_inStockListing_ofAGrantedMake_stampsBothOfficialAndShowroom() {
         User user = newDealerUser();
         Dealer dealer = newDealer(user, SalonStatus.ACTIVE);
         dealer.setOfficialRepresentative(true);
         dealerRepository.save(dealer);
+        grantOfficial(dealer, "BMW", com.cars.dealer.DealerBrandAuthorizationStatus.ACTIVE);
 
-        CreateCarRequest request = orderRequest("BMW");
+        CreateCarRequest request = orderRequest("bmw"); // the grant matches case-insensitively
         request.setAvailableByOrder(false);
         CarResponse created = carService.createCar(request, user.getId());
 
         assertFalse(Boolean.TRUE.equals(created.getAvailableByOrder()));
-        assertTrue(Boolean.TRUE.equals(created.getIsOfficial()), "in-stock listing of official dealer is official");
+        assertTrue(Boolean.TRUE.equals(created.getIsOfficial()), "in-stock listing of a granted make is official");
         assertTrue(Boolean.TRUE.equals(created.getHasShowroom()), "in-stock listing also gets Salon stamp");
+    }
+
+    @Test
+    void officialDealer_inStockListing_ofAMakeWithoutGrant_isNotOfficial() {
+        // Before 2026-11-14 every in-stock make of an official dealer got Rəsmi.
+        User user = newDealerUser();
+        Dealer dealer = newDealer(user, SalonStatus.ACTIVE);
+        dealer.setOfficialRepresentative(true);
+        dealerRepository.save(dealer);
+        grantOfficial(dealer, "BMW", com.cars.dealer.DealerBrandAuthorizationStatus.ACTIVE);
+
+        CreateCarRequest request = orderRequest("Toyota");
+        request.setAvailableByOrder(false);
+        CarResponse created = carService.createCar(request, user.getId());
+
+        assertFalse(Boolean.TRUE.equals(created.getIsOfficial()), "a make the dealer holds no grant for is not official");
+        assertTrue(Boolean.TRUE.equals(created.getHasShowroom()), "still a live salon's in-stock listing");
+    }
+
+    @Test
+    void officialDealer_revokedOrPendingGrant_isNotOfficial() {
+        User user = newDealerUser();
+        Dealer dealer = newDealer(user, SalonStatus.ACTIVE);
+        dealer.setOfficialRepresentative(true);
+        dealerRepository.save(dealer);
+        grantOfficial(dealer, "BMW", com.cars.dealer.DealerBrandAuthorizationStatus.REVOKED);
+        grantOfficial(dealer, "Kia", com.cars.dealer.DealerBrandAuthorizationStatus.PENDING);
+
+        CreateCarRequest bmw = orderRequest("BMW");
+        bmw.setAvailableByOrder(false);
+        CreateCarRequest kia = orderRequest("Kia");
+        kia.setAvailableByOrder(false);
+
+        assertFalse(Boolean.TRUE.equals(carService.createCar(bmw, user.getId()).getIsOfficial()));
+        assertFalse(Boolean.TRUE.equals(carService.createCar(kia, user.getId()).getIsOfficial()));
+    }
+
+    @Test
+    void grantWithoutOfficialFlag_isNotOfficial() {
+        User user = newDealerUser();
+        Dealer dealer = newDealer(user, SalonStatus.ACTIVE);
+        grantOfficial(dealer, "BMW", com.cars.dealer.DealerBrandAuthorizationStatus.ACTIVE);
+
+        CreateCarRequest request = orderRequest("BMW");
+        request.setAvailableByOrder(false);
+
+        assertFalse(Boolean.TRUE.equals(carService.createCar(request, user.getId()).getIsOfficial()),
+                "an admin who switched the dealer's Rəsmi off keeps it off, grants or not");
     }
 
     @Test

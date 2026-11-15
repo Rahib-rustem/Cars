@@ -3,8 +3,23 @@
 > **2026-08-30:** The live product is a **single dealer path**. Official is a make grant;
 > Salon chip = live dealer + in-stock listing (physical salon is optional profile info);
 > PDF is gone; WhatsApp is required on apply.
-> Read **[BUSINESS_FLOW.md](./BUSINESS_FLOW.md)** for the current model. This file still
+> Read **[BUSINESS_FLOW.md](./BUSINESS_FLOW.md)** for the current model and
+> **[flows/dealer-onboarding/FLOW.md](./flows/dealer-onboarding/FLOW.md)** (2026-11-15) for the whole
+> dealer journey step by step, verified against the code. This file still
 > describes the older SHOWROOM vs IMPORTER split and will drift if used as the source of truth.
+>
+> **2026-11-14 (audit, BUSINESS_FLOW §16) — what below no longer matches the code:**
+> - `ImporterApplicationService` / `importer_applications` / `/me/importer-application` are now
+>   `BusinessApplicationService` / `business_applications` / `/me/business-application`
+>   (`/admin/business-applications*`). Approve/reject accept only a `PENDING` application.
+> - "Rəsmi" (§12) is per make: a live official dealer's in-stock listing is official only for a
+>   make with an ACTIVE `OFFICIAL_REPRESENTATIVE` grant — before, every in-stock make.
+> - Revoking a legacy `ORDER_LISTING` grant no longer touches by-order listings.
+> - Public `verified` (§6) is `Dealer.verified` (admin trust flag) — before, `salonStatus == ACTIVE`.
+> - Salon phone (§3): the login phone is a display fallback only; it is no longer copied into
+>   `Dealer.phone`, and a salon without its own number can be submitted/published.
+> - A blocked owner (`disableDealer`) blocks the whole team (`dealer.disabled`); admin delete runs
+>   the account-deletion purge (listings, media, cache) and turns team members back into buyers.
 
 This document describes the **as-built system at the time it was written** — every field, endpoint, status
 transition and business rule below was verified against the code and the live
@@ -451,9 +466,10 @@ typecheck + lint + frontend tests + this full backend suite before any push is a
   separate product decision, not a technical blocker.
   - The dealer dashboard preview (`/dashboard/verification/preview`) is deliberately still fully
     usable even with the flag off, so a dealer can complete their profile ahead of launch.
-- **"Rəsmi" (official representative / distributor) status** — set directly on `Dealer.officialRepresentative`.
-  When true and the dealer is active, all in-stock listings automatically get `isOfficial = true` (Rəsmi),
-  without requiring make-by-make authorization. Sifarişlə listings continue to show `Sifarişlə`.
+- **"Rəsmi" (official representative / distributor) status** — `Dealer.officialRepresentative` AND an
+  ACTIVE `OFFICIAL_REPRESENTATIVE` grant for the listing's make (2026-11-14). Before: when true and the
+  dealer was active, all in-stock listings got `isOfficial = true` without any make check.
+  Sifarişlə listings continue to show `Sifarişlə`.
 - **`dealer_overrides` table** — schema exists, zero backing code. Don't reference it as a
   working feature.
 - **`/admin/verification-requests`** — legacy, unused by any current screen; see §7.

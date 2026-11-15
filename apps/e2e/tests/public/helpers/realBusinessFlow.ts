@@ -56,17 +56,34 @@ export interface RealDataManifest {
   importer: RealCompany;
 }
 
-function manifestPath(): string {
-  return process.env.QA_REAL_DATA_MANIFEST
-    ?? `${__dirname}/../../../../../scripts/data/qa-real-photos/manifest.json`;
+/** The real source data is gitignored, so a worktree checkout has none of it — fall back to the
+ * main checkout's copy (everything before `/.claude/worktrees/`) instead of finding nothing. */
+export function realDataPath(relative: string, envOverride?: string): string {
+  if (envOverride) return envOverride;
+  const repoRoot = path.resolve(__dirname, '../../../../..');
+  const here = path.join(repoRoot, relative);
+  if (fs.existsSync(here)) return here;
+  const marker = `${path.sep}.claude${path.sep}worktrees${path.sep}`;
+  const cut = repoRoot.indexOf(marker);
+  if (cut >= 0) {
+    const main = path.join(repoRoot.slice(0, cut), relative);
+    if (fs.existsSync(main)) return main;
+  }
+  return here;
 }
 
-/** The manifest is gitignored (source fixtures must never reach the repo) and CI never runs
- * prep-qa-real-photos.py, so these tests are only ever runnable locally via `npm run
- * qa:real-business` — call this at the top of a describe block so CI reports "skipped", not a
- * hard failure, for a file that was never meant to run there. */
+function manifestPath(): string {
+  return realDataPath('scripts/data/qa-real-photos/manifest.json', process.env.QA_REAL_DATA_MANIFEST);
+}
+
+/** True when the real photo set is there. CI never runs prep-qa-real-photos.py, so there the
+ * file reports "skipped". Locally a missing set is an error, not a skip: 2026-11-15 a worktree
+ * run skipped all 16 audit cases without a word and nearly passed for a green run. */
 export function manifestExists(): boolean {
-  return fs.existsSync(manifestPath());
+  const p = manifestPath();
+  if (fs.existsSync(p)) return true;
+  if (process.env.CI) return false;
+  throw new Error(`Real-data manifest not found at ${p}. Run: python3 scripts/prep-qa-real-photos.py`);
 }
 
 export function loadManifest(): RealDataManifest {

@@ -23,9 +23,15 @@ public class DealerPublicService {
 
     @Transactional(readOnly = true)
     public Page<DealerPublicResponse> getPublicDealers(String search, Pageable pageable) {
-        String q = search != null ? search.trim() : null;
-        return dealerRepository.findActivePublic(q, pageable)
-                .map(dealer -> toPublicResponse(dealer, false));
+        String q = search != null && !search.isBlank() ? escapeLike(search.trim()) : null;
+        Page<Dealer> page = dealerRepository.findActivePublic(q, pageable);
+        // one count query for the page, not one per salon (before 2026-11-14)
+        java.util.Map<Long, Long> counts = new java.util.HashMap<>();
+        if (!page.isEmpty()) {
+            carRepository.countByDealerIdsAndStatus(page.map(Dealer::getId).getContent(), CarStatus.ACTIVE)
+                    .forEach(row -> counts.put((Long) row[0], (Long) row[1]));
+        }
+        return page.map(dealer -> toPublicResponse(dealer, false, counts.getOrDefault(dealer.getId(), 0L)));
     }
 
     @Transactional(readOnly = true)
@@ -33,7 +39,7 @@ public class DealerPublicService {
         Dealer dealer = dealerRepository.findById(id)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "id", id));
         requireActive(dealer);
-        return toPublicResponse(dealer, true);
+        return toPublicResponse(dealer, true, carRepository.countByDealerIdAndStatus(dealer.getId(), CarStatus.ACTIVE));
     }
 
     @Transactional(readOnly = true)
@@ -41,7 +47,12 @@ public class DealerPublicService {
         Dealer dealer = dealerRepository.findBySlug(slug)
                 .orElseThrow(() -> ApiErrors.notFound(ErrorCode.DEALER_NOT_FOUND, "slug", slug));
         requireActive(dealer);
-        return toPublicResponse(dealer, true);
+        return toPublicResponse(dealer, true, carRepository.countByDealerIdAndStatus(dealer.getId(), CarStatus.ACTIVE));
+    }
+
+    /** "%" and "_" are search text, not wildcards ("50%" used to match every salon). */
+    private static String escapeLike(String raw) {
+        return raw.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 
     /** Every dealer is public only after the profile is published (ACTIVE). */
@@ -51,8 +62,7 @@ public class DealerPublicService {
         }
     }
 
-    private DealerPublicResponse toPublicResponse(Dealer dealer, boolean detail) {
-        long activeCount = carRepository.countByDealerIdAndStatus(dealer.getId(), CarStatus.ACTIVE);
+    private DealerPublicResponse toPublicResponse(Dealer dealer, boolean detail, long activeCount) {
         List<String> covers = DealerSalonResponse.resolveCoverUrls(
                 dealer.getCoverPhotoUrls(), dealer.getCoverPhotoUrl());
 
@@ -77,7 +87,9 @@ public class DealerPublicService {
                 .whatsapp(dealer.getWhatsapp())
                 .workingHours(dealer.getWorkingHours())
                 .slug(dealer.getSlug())
-                .verified(dealer.isSalonActive())
+                // The admin trust flag. Before 2026-11-14 this was "the salon is published", so
+                // a salon that published itself with a name and a phone read as verified.
+                .verified(dealer.isVerified())
                 .officialRepresentative(dealer.isOfficialRepresentative())
                 .tier(dealer.getTier())
                 .offersFinancing(Boolean.TRUE.equals(dealer.getOffersFinancing()))

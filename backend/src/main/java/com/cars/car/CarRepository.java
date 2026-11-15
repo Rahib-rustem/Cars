@@ -69,6 +69,11 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     // For dealer limits — active listing count
     long countByDealerIdAndStatus(Long dealerId, CarStatus status);
 
+    /** Same count for a page of salons at once: rows of [dealerId, count]. */
+    @Query("SELECT c.dealer.id, COUNT(c) FROM Car c WHERE c.dealer.id IN :dealerIds AND c.status = :status GROUP BY c.dealer.id")
+    List<Object[]> countByDealerIdsAndStatus(@Param("dealerIds") java.util.Collection<Long> dealerIds,
+                                             @Param("status") CarStatus status);
+
     /** After dealer activation — stamp Salon on in-stock listings only (never by-order). */
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("""
@@ -84,13 +89,22 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
     @Query("UPDATE Car c SET c.hasShowroom = false WHERE c.dealer.id = :dealerId AND c.hasShowroom = true")
     int clearShowroomForDealer(@Param("dealerId") Long dealerId);
 
-    /** After official dealer activation — mark in-stock listings as official. */
+    /**
+     * After official dealer activation or a grant change — mark in-stock listings as official,
+     * but only those whose make has an ACTIVE official grant (the makes named in the business
+     * application, or added by an admin). Before 2026-11-14 every in-stock make got Rəsmi.
+     */
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("""
             UPDATE Car c SET c.isOfficial = true
             WHERE c.dealer.id = :dealerId
               AND c.isOfficial = false
               AND (c.availableByOrder IS NULL OR c.availableByOrder = false)
+              AND EXISTS (SELECT 1 FROM DealerBrandAuthorization a
+                          WHERE a.dealer.id = :dealerId
+                            AND LOWER(a.make) = LOWER(c.make)
+                            AND a.authorizationType = com.cars.dealer.DealerBrandAuthorizationType.OFFICIAL_REPRESENTATIVE
+                            AND a.status = com.cars.dealer.DealerBrandAuthorizationStatus.ACTIVE)
             """)
     int markOfficialForDealer(@Param("dealerId") Long dealerId);
 
@@ -106,16 +120,6 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
               AND c.isOfficial = true
             """)
     int clearOfficialForDealerAndMake(@Param("dealerId") Long dealerId, @Param("make") String make);
-
-    @Modifying(clearAutomatically = true, flushAutomatically = true)
-    @Query("""
-            UPDATE Car c
-            SET c.availableByOrder = false, c.status = com.cars.car.CarStatus.PENDING_REVIEW
-            WHERE c.dealer.id = :dealerId
-              AND LOWER(c.make) = LOWER(:make)
-              AND c.availableByOrder = true
-            """)
-    int clearAvailableByOrderForDealerAndMake(@Param("dealerId") Long dealerId, @Param("make") String make);
 
     @Query("SELECT COALESCE(SUM(c.viewCount), 0) FROM Car c WHERE c.dealer.id = :dealerId")
     long sumViewCountByDealerId(@Param("dealerId") Long dealerId);

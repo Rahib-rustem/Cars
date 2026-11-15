@@ -40,6 +40,9 @@ public interface DealerRepository extends JpaRepository<Dealer, Long>, JpaSpecif
     /** Case-insensitive company-name uniqueness across all dealers (any status). */
     boolean existsByCompanyNameIgnoreCase(String companyName);
 
+    /** Same, ignoring the salon being renamed. */
+    boolean existsByCompanyNameIgnoreCaseAndIdNot(String companyName, Long id);
+
     Page<Dealer> findByVerified(boolean verified, Pageable pageable);
 
     Page<Dealer> findByTier(DealerTier tier, Pageable pageable);
@@ -71,9 +74,9 @@ public interface DealerRepository extends JpaRepository<Dealer, Long>, JpaSpecif
             WHERE d.salonStatus = com.cars.dealer.SalonStatus.ACTIVE
               AND (
                 :search IS NULL OR :search = ''
-                OR LOWER(d.companyName) LIKE LOWER(CONCAT('%', :search, '%'))
-                OR LOWER(COALESCE(d.city, '')) LIKE LOWER(CONCAT('%', :search, '%'))
-                OR LOWER(COALESCE(d.address, '')) LIKE LOWER(CONCAT('%', :search, '%'))
+                OR LOWER(d.companyName) LIKE LOWER(CONCAT('%', :search, '%')) ESCAPE '\\'
+                OR LOWER(COALESCE(d.city, '')) LIKE LOWER(CONCAT('%', :search, '%')) ESCAPE '\\'
+                OR LOWER(COALESCE(d.address, '')) LIKE LOWER(CONCAT('%', :search, '%')) ESCAPE '\\'
               )
             """)
     Page<Dealer> findActivePublic(
