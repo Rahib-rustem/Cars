@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { serverApiGet } from '@/shared/libs/api/server';
+import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 import { DealerCard, DealerCardSkeleton } from '../components/DealerCard';
 import { AutoServicesBanner } from '../components/AutoServicesBanner';
 import { Button, EmptyState, Input } from '@/design-system';
@@ -43,7 +43,8 @@ async function DealersGrid({
       sort: 'companyName,asc',
       ...(search ? { search } : {}),
     });
-    result = await serverApiGet<Page<DealerPublic>>(`/dealers?${qs.toString()}`);
+    // each salon card shows its listing count — refresh with the listings (`cars`)
+    result = await serverApiGet<Page<DealerPublic>>(`/dealers?${qs.toString()}`, { tags: [CACHE_TAGS.cars] });
   } catch (err) {
     console.error('[dealers-list] failed to fetch dealers:', err);
     failed = true;

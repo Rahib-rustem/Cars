@@ -9,7 +9,7 @@ import type { DealerMakeCount, DealerPublic } from '@cars/types';
 import { CarsListingSkeleton } from '@/modules/cars/components/CarsListingSkeleton';
 import { JsonLd } from '@/shared/components/seo/JsonLd';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
-import { serverApiGet } from '@/shared/libs/api/server';
+import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 import { DealerContactDetails } from '../components/DealerContactDetails';
 import { DealerCoverSlider } from '../components/DealerCoverSlider';
 import { DealerLogo } from '../components/DealerLogo';
@@ -24,7 +24,8 @@ import { DealerListingGrid } from '../components/DealerListingGrid';
 export async function getDealer(slug: string): Promise<DealerPublic | null> {
   try {
     const isId = /^\d+$/.test(slug);
-    return await serverApiGet<DealerPublic>(isId ? `/dealers/${slug}` : `/dealers/slug/${slug}`);
+    // carries activeListingCount, so a listing change (`cars`) refreshes it too
+    return await serverApiGet<DealerPublic>(isId ? `/dealers/${slug}` : `/dealers/slug/${slug}`, { tags: [CACHE_TAGS.cars] });
   } catch {
     return null;
   }
@@ -33,7 +34,7 @@ export async function getDealer(slug: string): Promise<DealerPublic | null> {
 /** The salon's live makes with counts; an empty list on any error (no chips, no make pages). */
 export async function getDealerMakes(dealerId: number): Promise<DealerMakeCount[]> {
   try {
-    return await serverApiGet<DealerMakeCount[]>(`/cars/dealer/${dealerId}/makes`);
+    return await serverApiGet<DealerMakeCount[]>(`/cars/dealer/${dealerId}/makes`, { tags: [CACHE_TAGS.cars] });
   } catch {
     return [];
   }
