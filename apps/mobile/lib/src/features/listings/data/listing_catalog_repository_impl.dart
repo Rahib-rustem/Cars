@@ -75,6 +75,7 @@ final class ListingCatalogRepositoryImpl implements ListingCatalogRepository {
             id: id,
             name: name,
             featured: item.suggested ?? false,
+            memberModels: [...?item.memberModels],
           ),
         );
       }

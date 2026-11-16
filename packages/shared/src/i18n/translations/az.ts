@@ -625,6 +625,7 @@ const az = {
   'listing.model.pick':               'Model seçin',
   'listing.model.search':             'Model axtar...',
   'listing.model.allModels':          'Bütün modellər',
+  'listing.model.matched':            '{{model}} bu qrupdadır',
   'listing.unit.km':                  'km',
   'listing.unit.mi':                  'mil',
   'listing.unit.liters':              'L',

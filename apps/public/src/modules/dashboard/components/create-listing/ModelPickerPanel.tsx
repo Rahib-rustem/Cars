@@ -27,16 +27,22 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
   const [loading, setLoading] = useState(false);
   const [showAll, setShowAll] = useState(false);
 
+  // Only the latest request may fill the list. Before 2026-11-16 the make's full list (asked for
+  // on make change) could answer after a search typed right away and overwrite it — «Cayenne GTS
+  // Coupe» typed, the whole Porsche list shown.
+  const latestRequest = useRef(0);
   const loadModels = useCallback(async (q: string) => {
     if (!makeId) return;
+    const request = ++latestRequest.current;
     setLoading(true);
     try {
       const res = await vehicleCatalogApi.pickerModelsForMake(makeId, q);
-      setModels(res.data);
-    } catch {
-      setModels([]);
+      if (request === latestRequest.current) setModels(res.data);
+    } catch (err) {
+      console.error('[model-picker] loading models failed', err);
+      if (request === latestRequest.current) setModels([]);
     } finally {
-      setLoading(false);
+      if (request === latestRequest.current) setLoading(false);
     }
   }, [makeId]);
   const loadModelsRef = useRef(loadModels);
@@ -135,8 +141,14 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
                       : 'border-gray-100 hover:border-primary-200 hover:bg-primary-50/40',
                   )}
                 >
-                  <span className="w-full min-w-0 break-words text-sm font-medium text-gray-900">
-                    {model.name}
+                  <span className="flex w-full min-w-0 flex-col gap-0.5">
+                    <span className="break-words text-sm font-medium text-gray-900">{model.name}</span>
+                    {/* found through a model inside the group («C 300» → C-Class): say which one */}
+                    {query.trim() && model.matchedModel && (
+                      <span className="break-words text-xs font-normal text-gray-500">
+                        {t('listing.model.matched', { model: model.matchedModel })}
+                      </span>
+                    )}
                   </span>
                 </Button>
               );

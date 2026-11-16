@@ -32,6 +32,7 @@
   "catalogModel": "Model",
   "catalogAllOtherMakes": "All other makes",
   "catalogAllModels": "All models",
+  "listingModelMatched": "{model} is in this group",
   "catalogFilterPriceRange": "Price (₼)",
   "catalogFilterYearRange": "Year",
   "catalogFilterPriceLabel": "Price",

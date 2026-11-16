@@ -32,6 +32,8 @@
   "catalogModel": "Model",
   "catalogAllOtherMakes": "Bütün digər markalar",
   "catalogAllModels": "Bütün modellər",
+  "listingModelMatched": "{model} bu qrupdadır",
+  "@listingModelMatched": {"placeholders": {"model": {"type": "String"}}},
   "catalogFilterPriceRange": "Qiymət (₼)",
   "catalogFilterYearRange": "İl",
   "catalogFilterPriceLabel": "Qiymət",

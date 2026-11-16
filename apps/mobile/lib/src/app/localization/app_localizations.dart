@@ -286,6 +286,12 @@ abstract class AppLocalizations {
   /// **'Bütün modellər'**
   String get catalogAllModels;
 
+  /// No description provided for @listingModelMatched.
+  ///
+  /// In az, this message translates to:
+  /// **'{model} bu qrupdadır'**
+  String listingModelMatched(String model);
+
   /// No description provided for @catalogFilterPriceRange.
   ///
   /// In az, this message translates to:

@@ -17,10 +17,28 @@ part 'vehicle_picker_model_response.g.dart';
 )
 class VehiclePickerModelResponse {
   /// Returns a new [VehiclePickerModelResponse] instance.
-  VehiclePickerModelResponse({this.id, this.name, this.series, this.suggested});
+  VehiclePickerModelResponse({
+    this.id,
+
+    this.matchedModel,
+
+    this.memberModels,
+
+    this.name,
+
+    this.series,
+
+    this.suggested,
+  });
 
   @JsonKey(name: r'id', required: false, includeIfNull: false)
   final String? id;
+
+  @JsonKey(name: r'matchedModel', required: false, includeIfNull: false)
+  final String? matchedModel;
+
+  @JsonKey(name: r'memberModels', required: false, includeIfNull: false)
+  final List<String>? memberModels;
 
   @JsonKey(name: r'name', required: false, includeIfNull: false)
   final String? name;
@@ -36,13 +54,20 @@ class VehiclePickerModelResponse {
       identical(this, other) ||
       other is VehiclePickerModelResponse &&
           other.id == id &&
+          other.matchedModel == matchedModel &&
+          other.memberModels == memberModels &&
           other.name == name &&
           other.series == series &&
           other.suggested == suggested;
 
   @override
   int get hashCode =>
-      id.hashCode + name.hashCode + series.hashCode + suggested.hashCode;
+      id.hashCode +
+      matchedModel.hashCode +
+      memberModels.hashCode +
+      name.hashCode +
+      series.hashCode +
+      suggested.hashCode;
 
   factory VehiclePickerModelResponse.fromJson(Map<String, dynamic> json) =>
       _$VehiclePickerModelResponseFromJson(json);

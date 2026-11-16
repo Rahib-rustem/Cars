@@ -106,6 +106,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogAllModels => 'All models';
 
   @override
+  String listingModelMatched(String model) {
+    return '$model is in this group';
+  }
+
+  @override
   String get catalogFilterPriceRange => 'Price (₼)';
 
   @override

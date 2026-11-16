@@ -107,6 +107,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogAllModels => 'Все модели';
 
   @override
+  String listingModelMatched(String model) {
+    return '$model входит в эту группу';
+  }
+
+  @override
   String get catalogFilterPriceRange => 'Цена (₼)';
 
   @override

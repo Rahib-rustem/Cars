@@ -106,6 +106,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogAllModels => 'Bütün modellər';
 
   @override
+  String listingModelMatched(String model) {
+    return '$model bu qrupdadır';
+  }
+
+  @override
   String get catalogFilterPriceRange => 'Qiymət (₼)';
 
   @override

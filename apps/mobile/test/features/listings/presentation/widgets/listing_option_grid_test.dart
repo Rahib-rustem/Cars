@@ -24,6 +24,60 @@ void main() {
     home: Scaffold(body: child),
   );
 
+  // 2026-11-16: a model inside a named group is offered only as the group, so
+  // typing the car's own model name («C 300», BMW «320») found nothing.
+  testWidgets('typing a model inside a group finds the group and names the '
+      'model under it; picking it picks the group', (tester) async {
+    ListingCatalogOption? picked;
+    await tester.pumpWidget(
+      app(
+        SizedBox(
+          width: 360,
+          child: ListingOptionGrid(
+            label: 'Model',
+            values: [
+              const ListingCatalogOption(
+                id: 'group-1',
+                name: 'C-Class',
+                memberModels: ['C 200', 'C 300 4MATIC'],
+              ),
+              const ListingCatalogOption(
+                id: 'group-2',
+                name: 'E-Class',
+                memberModels: ['E 200', 'E 300'],
+              ),
+              for (var i = 0; i < 8; i++)
+                ListingCatalogOption(id: 'm$i', name: 'Model $i'),
+            ],
+            selectedId: null,
+            forceIconGrid: true,
+            fallbackIcon: null,
+            onChanged: (option) => picked = option,
+          ),
+        ),
+      ),
+    );
+    expect(find.textContaining('bu qrupdadır'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'C 300');
+    await tester.pump();
+    expect(find.text('C-Class'), findsOneWidget);
+    expect(find.text('C 300 4MATIC bu qrupdadır'), findsOneWidget);
+    expect(find.text('E-Class'), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    // the group's own name matches directly — nothing named under it
+    await tester.enterText(find.byType(TextField), 'C-Cl');
+    await tester.pump();
+    expect(find.text('C-Class'), findsOneWidget);
+    expect(find.textContaining('bu qrupdadır'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'C 300');
+    await tester.pump();
+    await tester.tap(find.text('C-Class'));
+    expect(picked?.id, 'group-1');
+  });
+
   testWidgets('text-only year grid uses compact 50px rows at phone width', (
     tester,
   ) async {

@@ -611,6 +611,7 @@ const en: TranslationDictionary = {
   'listing.model.pick':               'Choose model',
   'listing.model.search':             'Search model...',
   'listing.model.allModels':          'All models',
+  'listing.model.matched':            '{{model}} is in this group',
   'listing.unit.km':                  'km',
   'listing.unit.mi':                  'mi',
   'listing.unit.liters':              'L',

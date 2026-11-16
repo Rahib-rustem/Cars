@@ -20,6 +20,10 @@ export interface VehicleModel {
 export interface VehiclePickerModel extends VehicleModel {
   series: boolean;
   suggested: boolean;
+  /** A search found this group through one of its models — that model's name (2026-11-16). */
+  matchedModel?: string | null;
+  /** A group's own models — for clients that search the list locally (mobile). */
+  memberModels?: string[] | null;
 }
 
 export interface VehicleModelGroup {

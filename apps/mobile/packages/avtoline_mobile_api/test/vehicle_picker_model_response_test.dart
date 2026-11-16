@@ -13,6 +13,16 @@ void main() {
       // TODO
     });
 
+    // String matchedModel
+    test('to test the property `matchedModel`', () async {
+      // TODO
+    });
+
+    // List<String> memberModels
+    test('to test the property `memberModels`', () async {
+      // TODO
+    });
+
     // String name
     test('to test the property `name`', () async {
       // TODO

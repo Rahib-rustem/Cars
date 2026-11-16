@@ -113,6 +113,13 @@ yalnız test setup-ı üçün saxlanılıb (HTTP-dən artıq əlçatan deyil).
 4. Moderasiya `@Async("moderationExecutor")` ilə tam ayrı thread-də işləyir — sorğu dərhal
    `PENDING_REVIEW` ilə qayıdır, nəticə yalnız bildirişlə çatdırılır.
 
+**Model seçimi (2026-11-16).** Formada qrupdakı model (Mercedes «C 300 4MATIC», BMW «320») mənbə
+formasında olduğu kimi yalnız qrupu ilə təklif olunur («C-Class», «3-series»). Əvvəl — maşının öz
+model adını yazan axtarışda heç nə tapmırdı. İndi — `GET /api/vehicle/makes/{id}/picker-models?q=`
+qrupu üzvü ilə də tapır və `matchedModel` qaytarır (web düymədə «C 300 4MATIC bu qrupdadır»);
+sorğusuz cavabda hər qrup `memberModels` daşıyır — mobil siyahını lokal axtarır və eyni sətri
+göstərir. Saxlanan model yenə qrupdur.
+
 ---
 
 ## 4. Moderasiya pipeline-ı (`ListingModerationService.moderateAfterSubmit`)

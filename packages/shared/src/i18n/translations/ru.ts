@@ -576,6 +576,7 @@ const ru: TranslationDictionary = {
   'listing.model.pick':               'Выберите модель',
   'listing.model.search':             'Поиск модели...',
   'listing.model.allModels':          'Все модели',
+  'listing.model.matched':            '{{model}} входит в эту группу',
   'listing.unit.km':                  'км',
   'listing.unit.mi':                  'миль',
   'listing.unit.liters':              'л',
