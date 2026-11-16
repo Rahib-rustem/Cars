@@ -15,6 +15,8 @@ public final class MediaImageQualityProbe {
 
     /** Laplacian variance below this → too blurry for a marketplace listing. */
     static final double MIN_SHARPNESS = 55.0;
+    /** A screenshot bar is one solid colour: at least this share of its pixels within ±4 of the median. */
+    static final double BAR_FLAT_SHARE = 0.85;
     /** Border strip as fraction of the short edge. */
     private static final double BORDER_FRAC = 0.045;
     private static final int ANALYSIS_MAX_EDGE = 320;
@@ -166,7 +168,9 @@ public final class MediaImageQualityProbe {
         boolean letterbox = top.variance < 120 && bottom.variance < 120
                 && Math.abs(top.mean - bottom.mean) < 25
                 && Math.abs(((top.mean + bottom.mean) / 2.0) - mid.mean) >= 40
-                && mid.variance > 250;
+                && mid.variance > 250
+                && flatShare(gray, 0, 0, w, bar) >= BAR_FLAT_SHARE
+                && flatShare(gray, 0, h - bar, w, bar) >= BAR_FLAT_SHARE;
 
         RegionStats left = stats(gray, 0, 0, bar, h);
         RegionStats right = stats(gray, w - bar, 0, bar, h);
@@ -174,9 +178,47 @@ public final class MediaImageQualityProbe {
         boolean pillarbox = left.variance < 120 && right.variance < 120
                 && Math.abs(left.mean - right.mean) < 25
                 && Math.abs(((left.mean + right.mean) / 2.0) - midV.mean) >= 40
-                && midV.variance > 250;
+                && midV.variance > 250
+                // before 2026-11-16 low variance alone counted: white showroom walls at both sides
+                // of a car read as pillarbox bars and real salon photos were refused as screenshots
+                && flatShare(gray, 0, 0, bar, h) >= BAR_FLAT_SHARE
+                && flatShare(gray, w - bar, 0, bar, h) >= BAR_FLAT_SHARE;
 
         return letterbox || pillarbox;
+    }
+
+    /**
+     * Share of a region's pixels within ±4 of its median. A screen's bar is one solid colour (≥ 0.89
+     * measured, even with a watermark or status-bar text in it); a white showroom wall, ceiling or
+     * floor is shaded and stays well below (0.43–0.67 on real salon photos).
+     */
+    static double flatShare(int[][] gray, int x0, int y0, int rw, int rh) {
+        int h = gray.length;
+        int w = gray[0].length;
+        int x1 = Math.min(w, Math.max(0, x0));
+        int y1 = Math.min(h, Math.max(0, y0));
+        int x2 = Math.min(w, x1 + Math.max(0, rw));
+        int y2 = Math.min(h, y1 + Math.max(0, rh));
+        int n = (x2 - x1) * (y2 - y1);
+        if (n <= 0) {
+            return 0;
+        }
+        int[] values = new int[n];
+        int i = 0;
+        for (int y = y1; y < y2; y++) {
+            for (int x = x1; x < x2; x++) {
+                values[i++] = gray[y][x];
+            }
+        }
+        java.util.Arrays.sort(values);
+        int median = values[n >> 1];
+        int flat = 0;
+        for (int v : values) {
+            if (Math.abs(v - median) <= 4) {
+                flat++;
+            }
+        }
+        return (double) flat / n;
     }
 
     private static RegionStats stats(int[][] gray, int x0, int y0, int rw, int rh) {

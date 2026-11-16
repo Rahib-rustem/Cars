@@ -74,7 +74,23 @@ function hasHeavyFrame(gray: Float64Array, w: number, h: number): boolean {
   return Math.abs(borderMean - center.mean) >= 45 && center.variance > 200;
 }
 
-function looksLikeScreenshot(gray: Float64Array, w: number, h: number): boolean {
+/** Share of a region's pixels within ±4 of its median. A screen's bar is one solid colour (≥ 0.89
+ * measured, even with a watermark or status-bar text in it); a white showroom wall, ceiling or
+ * floor is shaded and stays well below (0.43–0.67 on real salon photos). */
+function flatShare(gray: Float64Array, w: number, h: number, x0: number, y0: number, rw: number, rh: number): number {
+  const values: number[] = [];
+  for (let y = Math.max(0, y0); y < Math.min(h, y0 + rh); y++) {
+    for (let x = Math.max(0, x0); x < Math.min(w, x0 + rw); x++) values.push(gray[y * w + x]);
+  }
+  if (values.length === 0) return 0;
+  values.sort((a, b) => a - b);
+  const median = values[values.length >> 1];
+  return values.filter((v) => Math.abs(v - median) <= 4).length / values.length;
+}
+
+const BAR_FLAT_SHARE = 0.85;
+
+export function looksLikeScreenshot(gray: Float64Array, w: number, h: number): boolean {
   const bar = Math.max(3, Math.round(Math.min(w, h) * 0.08));
   if (bar * 2 >= Math.min(w, h)) return false;
 
@@ -86,7 +102,9 @@ function looksLikeScreenshot(gray: Float64Array, w: number, h: number): boolean 
     bottom.variance < 120 &&
     Math.abs(top.mean - bottom.mean) < 25 &&
     Math.abs((top.mean + bottom.mean) / 2 - mid.mean) >= 40 &&
-    mid.variance > 250;
+    mid.variance > 250 &&
+    flatShare(gray, w, h, 0, 0, w, bar) >= BAR_FLAT_SHARE &&
+    flatShare(gray, w, h, 0, h - bar, w, bar) >= BAR_FLAT_SHARE;
 
   const left = regionStats(gray, w, h, 0, 0, bar, h);
   const right = regionStats(gray, w, h, w - bar, 0, bar, h);
@@ -96,7 +114,11 @@ function looksLikeScreenshot(gray: Float64Array, w: number, h: number): boolean 
     right.variance < 120 &&
     Math.abs(left.mean - right.mean) < 25 &&
     Math.abs((left.mean + right.mean) / 2 - midV.mean) >= 40 &&
-    midV.variance > 250;
+    midV.variance > 250 &&
+    // before 2026-11-16 low variance alone counted: white showroom walls at both sides of a car
+    // read as pillarbox bars and real salon photos were refused as screenshots
+    flatShare(gray, w, h, 0, 0, bar, h) >= BAR_FLAT_SHARE &&
+    flatShare(gray, w, h, w - bar, 0, bar, h) >= BAR_FLAT_SHARE;
 
   return letterbox || pillarbox;
 }

@@ -445,6 +445,7 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 
 | Tarix | Əvvəl → indi | Commit |
 |---|---|---|
+| 2026-11-16 | Skrinşot yoxlaması (`looksLikeScreenshot`, web `imageQuality.ts` + server `MediaImageQualityProbe`) yalnız kənar zolağın dispersiyasına (< 120) baxırdı — studiyada çəkilmiş real salon fotolarında kənarlardakı ağ divar, ağ tavan və döşəmə "ekran zolağı" sayılırdı (Salam Avto-nun hər elanında 6 fotodan 2-si «Skrinşot və ekran şəkilləri qəbul edilmir» ilə düşürdü) → əlavə şərt: zolağın piksellərinin ≥ 85 %-i medianın ±4 daxilində olmalıdır (ekran zolağı tək rəngdir). Ölçülüb: 393 real fotoda divarlar 0.43–0.67, həqiqi video skrinşotunun zolaqları 0.89–1.00. Qayda yalnız sərtləşib — əvvəl keçən heç bir foto indi rədd olunmur; ölçü, keyfiyyət, foto standartı dəyişməyib | fix/dealer-audit-followups |
 | 2026-11-02 | App-da elan şəkli/videosu rədd olunanda plitə yalnız qırmızı olurdu, səbəb (`media.image_blurry`, ölçü və s.) `ListingMediaController.upload`-da itirdi → kod və `params` elementdə saxlanır, media bölməsində web-in mətni göstərilir (az/en/ru; şəkil ölçüsündə real ölçü və aralıq; şəbəkə kəsilməsi öz mətni; tanınmayan kod ümumi mətn); yenidən cəhd səbəbi silir, ləğvdə səbəb yoxdur (MEDIA-MOB-020, INV-014) | fix/mobile-upload-failure-reason |
 | 2026-10-24 | Yaradılış formasında qiymət yoxlaması yox idi → var; qonaq üçün 401 → `/login` (media axınını qırır, MEDIA-X-001) | `a1b97590` (listing-agent) |
 | 2026-10-12 | Qonaq yükləmələri təxirə salınırdı → `draft-{uuid}` ilə dərhal real; video kəsmə | `c443d606` |
