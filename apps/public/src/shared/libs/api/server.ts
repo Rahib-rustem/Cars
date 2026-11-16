@@ -5,6 +5,8 @@ export const DEFAULT_REVALIDATE_SECONDS = 60;
 
 export const CACHE_TAGS = {
   cars: 'cars',
+  /** A salon went live/offline, was blocked, deleted or its profile change approved (backend `revalidateDealer`). */
+  dealers: 'dealers',
   car: (slug: string) => `car:${slug}`,
   hubMake: (makeSlug: string) => `hub:make:${makeSlug}`,
   hubModel: (makeSlug: string, modelSlug: string) => `hub:model:${makeSlug}/${modelSlug}`,

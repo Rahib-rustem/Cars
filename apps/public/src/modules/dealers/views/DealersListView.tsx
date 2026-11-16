@@ -43,8 +43,10 @@ async function DealersGrid({
       sort: 'companyName,asc',
       ...(search ? { search } : {}),
     });
-    // each salon card shows its listing count — refresh with the listings (`cars`)
-    result = await serverApiGet<Page<DealerPublic>>(`/dealers?${qs.toString()}`, { tags: [CACHE_TAGS.cars] });
+    // which salons are live (`dealers`) and each card's listing count (`cars`)
+    result = await serverApiGet<Page<DealerPublic>>(`/dealers?${qs.toString()}`, {
+      tags: [CACHE_TAGS.dealers, CACHE_TAGS.cars],
+    });
   } catch (err) {
     console.error('[dealers-list] failed to fetch dealers:', err);
     failed = true;

@@ -153,14 +153,31 @@ export function formModelName(make: string, model: string): string {
   return group?.name ?? model;
 }
 
-export interface DealerListing { make: string; model: string; year?: number; photos: string[]; price: number; mileage: number; byOrder?: boolean }
+export interface DealerListing {
+  make: string; model: string; year?: number; photos: string[]; price: number; mileage: number; byOrder?: boolean;
+  /** Every photo must land — set for photos known to be real camera shots (no screenshot among them). */
+  allPhotosLand?: boolean;
+  /** The last photo is a real screenshot: it alone must be refused as one, every other photo lands. */
+  screenshotLast?: boolean;
+}
 
 /** A dealer publishes a listing through the real form with real photos; returns its id. */
 export async function publishDealerListing(page: Page, l: DealerListing): Promise<number> {
   await page.goto('/dashboard/create');
   await page.getByPlaceholder('Marka axtar...').fill(l.make);
   await page.getByRole('button', { name: l.make, exact: true }).click({ timeout: 30_000 });
-  await pickFirst(page, 'model', formModelName(l.make, l.model), true);
+  const group = formModelName(l.make, l.model);
+  if (group !== l.model) {
+    // the form offers a grouped model only as its group; the dealer types the car's own model name
+    // and the search finds the group through it (before 2026-11-16 «C 300» found nothing)
+    const section = page.locator('#listing-section-model');
+    await section.locator('input').first().fill(l.model);
+    const chip = section.getByRole('button', { name: group }).filter({ hasText: 'bu qrupdadır' });
+    await expect(chip.first(), `${l.make} «${l.model}» should find «${group}»`).toBeVisible({ timeout: 30_000 });
+    await chip.first().click();
+  } else {
+    await pickFirst(page, 'model', group, true);
+  }
   await pickFirst(page, 'year', l.year ? String(l.year) : undefined);
   for (const step of ['body', 'generation', 'fuelType', 'drivetrain', 'transmission']) await pickFirst(page, step);
   const mod = page.locator('#listing-section-modification');
@@ -177,7 +194,7 @@ export async function publishDealerListing(page: Page, l: DealerListing): Promis
   // message. A refusal is a finding, not noise: it is written to the report (the screenshot check
   // refuses real showroom photos — white ceiling and floor read as letterbox bars, 2026-11-15).
   const photos = page.locator('#listing-section-photos img');
-  const refusals = page.getByText(/Skrinşot və ekran şəkilləri qəbul edilmir|Şəkil çox bulanıqdır|Çərçivəli və ya bəzəkli şəkillər qəbul edilmir/);
+  const refusals = page.getByText(/Skrinşot və ekran şəkilləri qəbul edilmir|Şəkil çox bulanıqdır|Çərçivəli və ya bəzəkli şəkillər qəbul edilmir|Şəkil çox kiçik və ya çox böyükdür/);
   // settled = nothing uploading and the count unchanged across two looks (one message may stand
   // for several refused photos, so refusals are not counted one by one)
   let last = -1;
@@ -195,6 +212,14 @@ export async function publishDealerListing(page: Page, l: DealerListing): Promis
     console.warn(`[photos] ${l.make} ${l.model}: ${landed}/${l.photos.length} landed — ${why}`);
   }
   expect(landed, `${l.make} ${l.model}: the form needs at least 3 photos`).toBeGreaterThanOrEqual(3);
+  if (l.screenshotLast) {
+    expect(landed, `${l.make} ${l.model}: only the screenshot is refused`).toBe(l.photos.length - 1);
+    await expect(page.getByText('Skrinşot və ekran şəkilləri qəbul edilmir').first()).toBeVisible();
+  }
+  if (l.allPhotosLand) {
+    // real showroom shots (white walls, ceiling, floor) — refused as screenshots before 2026-11-16
+    expect(landed, `${l.make} ${l.model}: real photos refused — ${(await refusals.allInnerTexts()).join('; ')}`).toBe(l.photos.length);
+  }
   await expect(page.getByText('Yüklənir…')).toHaveCount(0, { timeout: 120_000 });
   const order = page.getByLabel('Sifarişlə');
   await expect(order).toBeVisible({ timeout: 20_000 });
@@ -209,13 +234,15 @@ export async function publishDealerListing(page: Page, l: DealerListing): Promis
 /** The admin publishes a listing from the real moderation queue (card view, the default). */
 export async function adminApproveListingInQueue(admin: Page, id: number) {
   await admin.goto('/moderation');
-  const card = admin.locator('div').filter({ hasText: `#${id}` }).filter({ has: admin.getByTitle('Təsdiqlə') }).last();
+  // exactly this id: a plain `#1` also matched the rows of #10…#17 (2026-11-16)
+  const exactId = new RegExp(`#${id}(?!\\d)`);
+  const card = admin.locator('div').filter({ hasText: exactId }).filter({ has: admin.getByTitle('Təsdiqlə') }).last();
   await expect(card).toBeVisible({ timeout: 60_000 });
   await card.getByTitle('Təsdiqlə').click();
   const confirm = admin.getByRole('dialog');
   await expect(confirm).toBeVisible();
   await confirm.getByRole('button', { name: 'Təsdiqlə' }).click();
-  await expect(admin.locator('div').filter({ hasText: `#${id}` }).filter({ has: admin.getByTitle('Təsdiqlə') })).toHaveCount(0, { timeout: 30_000 });
+  await expect(admin.locator('div').filter({ hasText: exactId }).filter({ has: admin.getByTitle('Təsdiqlə') })).toHaveCount(0, { timeout: 30_000 });
   await expect.poll(async () => (await (await admin.request.get(`/api/admin/cars/${id}`)).json()).status, { timeout: 30_000 }).toBe('ACTIVE');
 }
 

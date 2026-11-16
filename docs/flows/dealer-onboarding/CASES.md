@@ -96,6 +96,11 @@ npm run test:dealer-audit --workspace=@cars/e2e
 |---|---|---|---|
 | DO-070 | 6 salonun hamısı `/avtosalonlar`-da axtarışla tapılır (siyahı 12-li səhifələrdir); hər salon səhifəsi 200, hər elan kartında real şəkil yüklənir (`naturalWidth > 0`) | E2E-R 8 | ✅ |
 | DO-071 | Siyahıda salonların elan sayı bir sorğu ilə; axtarışda `%`/`_` hərfi mətn kimi işlənir | `AUD#publicList_…` | ✅ |
+| DO-073 | Salon yayımlanır, oflayn olur, bloklanır, silinir və ya profil dəyişikliyi təsdiqlənir → salonlar siyahısı və salon səhifəsi dərhal təzələnir (commit-dən sonra, bir dəfə; geri qaytarılan tranzaksiya heç nə göndərmir). Kia-nın təsdiqlənmiş «Haqqında»sı ziyarətçinin növbəti açılışında görünür | `DealerPublicPageListenerIntegrationTest` (3), `dealerPageCache.test.ts`, E2E-R 3 | ✅ |
+| DO-074 | Elan formunda qrupdakı modelin öz adı (Mercedes «C 300 4MATIC», BMW «320») qrupu tapır, düymədə «… bu qrupdadır» | `VehicleCatalogServiceTest#pickerModelsForMake_searchFindsTheGroupThroughOneOfItsModels`, `ModelPickerPanel.test.tsx`, mobil `listing_option_grid_test.dart`, `listing_catalog_repository_impl_test.dart`, E2E-R 4 (Salam AMG GT, Cayenne; Lider GLS; Drive Train C-Class — mənbə adı ilə axtarılır) | ✅ |
+| DO-077 | Marka seçilən kimi model axtarışı yazılır: markanın tam siyahısı axtarışdan sonra gəlsə də, axtarış nəticəsini əvəz etmir. Əvvəl (2026-11-16-ya qədər) — «Cayenne GTS Coupe» yazılıb, bütün Porsche siyahısı göstərilirdi (real brauzer qaçışında tapıldı); indi yalnız sonuncu sorğunun cavabı siyahını doldurur | `ModelPickerPanel.test.tsx` (mutasiya ilə yoxlanıb), E2E-R 4 | ✅ |
+| DO-075 | Real salon fotoları (ağ divar/tavan/döşəmə) skrinşot kimi rədd olunmur, həqiqi video skrinşotu rədd olunur | `MediaImageQualityProbeTest` (4 yeni), `imageQuality.test.ts`, E2E-R 4 (Salam Avto: 6/6) | ✅ |
+| DO-076 | Stenddə salonun açıq səhifəsi alıcının mesajını canlı alır (WS stendin backend-inə, 8080-ə yox) | E2E-R 6 | ✅ |
 | DO-072 | Elan təsdiqlənəndə, dəyişəndə və ya silinəndə salon səhifəsinin kartları, marka çipləri, aktiv elan sayı və kataloqdakı salon kartı dərhal təzələnir (`cars` teqi). Əvvəl teqsiz idi — B2 keçmiş qaçışın BMW kartını gördü | `apps/public/src/modules/dealers/dealerPageCache.test.ts`, E2E-A B2 | ✅ |
 
 ## Bloklama və silmə

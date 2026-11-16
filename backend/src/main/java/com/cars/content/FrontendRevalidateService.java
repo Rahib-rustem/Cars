@@ -102,6 +102,21 @@ public class FrontendRevalidateService {
         revalidate(new ArrayList<>(paths), new ArrayList<>(tags));
     }
 
+    /**
+     * A salon's public pages. Before 2026-11-16 nothing told the frontend when a salon went live, was
+     * taken offline, blocked, deleted or got an approved profile change — the directory and the salon
+     * page kept the old state until their 60s fallback ran out (and showed it once more after that).
+     * `cars` too: the salon's state decides which of its listings show and with which badge.
+     */
+    public void revalidateDealer(String slug) {
+        List<String> paths = new ArrayList<>();
+        paths.add("/avtosalonlar");
+        if (slug != null && !slug.isBlank()) {
+            paths.add("/avtosalonlar/" + slug);
+        }
+        revalidate(paths, List.of("dealers", "cars", "seo:sitemap"));
+    }
+
     public void revalidatePath(String path) {
         if (path == null || path.isBlank()) {
             return;

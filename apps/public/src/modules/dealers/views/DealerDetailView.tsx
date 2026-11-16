@@ -24,8 +24,10 @@ import { DealerListingGrid } from '../components/DealerListingGrid';
 export async function getDealer(slug: string): Promise<DealerPublic | null> {
   try {
     const isId = /^\d+$/.test(slug);
-    // carries activeListingCount, so a listing change (`cars`) refreshes it too
-    return await serverApiGet<DealerPublic>(isId ? `/dealers/${slug}` : `/dealers/slug/${slug}`, { tags: [CACHE_TAGS.cars] });
+    // the salon's own state (`dealers`) and its live listing count (`cars`)
+    return await serverApiGet<DealerPublic>(isId ? `/dealers/${slug}` : `/dealers/slug/${slug}`, {
+      tags: [CACHE_TAGS.dealers, CACHE_TAGS.cars],
+    });
   } catch {
     return null;
   }

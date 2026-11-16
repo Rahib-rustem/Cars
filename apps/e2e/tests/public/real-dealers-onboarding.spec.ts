@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import sharp from 'sharp';
 import { test, expect, type Page } from '@playwright/test';
 import {
   adminApplicationRow, adminApproveListingInQueue, adminApproveSalon, adminContext, invite, listingBadges,
@@ -25,7 +26,11 @@ import { realDataPath } from './helpers/realBusinessFlow';
  * (docs/E2E_STRATEGY.md). Names carry the run's suffix so the spec repeats on the same stand;
  * QA_EXACT_NAMES=1 keeps the real salon names (for one clean population of an empty stand).
  */
-interface SourceListing { make: string; model: string; year: number; mileage: number; price: number; photos: string[]; byOrder: boolean }
+interface SourceListing {
+  make: string; model: string; year: number; mileage: number; price: number; photos: string[]; byOrder: boolean;
+  /** The source's own model name when the form offers it only as its group (AMG GT 43 4MATIC+ → AMG GT). */
+  sourceModel?: string;
+}
 interface SourceDealer {
   key: string; official: boolean; makes: string[]; applicant: string; companyName: string; address: string | null;
   hours: string | null; about: string | null; logo: string | null; covers: string[]; listings: SourceListing[];
@@ -33,6 +38,20 @@ interface SourceDealer {
 
 const MANIFEST = realDataPath('scripts/data/qa-real-dealers/manifest.json', process.env.QA_REAL_DEALERS_MANIFEST);
 const exactNames = process.env.QA_EXACT_NAMES === '1';
+/**
+ * A phone screenshot of one of Drive Train's real photos: the photo as a phone shows it, full width
+ * on a black 1080×1920 screen. The source's own screenshots are all under the 640 px minimum, so
+ * the size rule refuses them before the screenshot check ever runs (2026-11-16).
+ */
+async function phoneScreenshotOf(photo: string): Promise<string> {
+  const out = test.info().outputPath('phone-screenshot.jpg');
+  const shown = await sharp(photo).resize({ width: 1080 }).toBuffer();
+  await sharp({ create: { width: 1080, height: 1920, channels: 3, background: '#000000' } })
+    .composite([{ input: shown, gravity: 'center' }])
+    .jpeg({ quality: 90 })
+    .toFile(out);
+  return out;
+}
 
 /** What happens to each salon's application — every decision path is taken by someone. */
 const PLAN: Record<string, { rejectFirst: boolean; publishNow: boolean; services: string[]; website?: string }> = {
@@ -211,6 +230,12 @@ test.describe.serial('six real salons join the platform as real users', () => {
   test('3: a salon edit — the admin rejects a thin "about", the owner rewrites it, the admin approves', async ({ browser }) => {
     const kia = byKey('kia');
     const o = await userContext(browser, owner.kia);
+    // a visitor opens the salon page first, so the old text sits in the page cache
+    const { slug } = await (await o.page.request.get('/api/dealers/me/salon')).json();
+    const visitor = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+    const v = surviveDevRestarts(await visitor.newPage());
+    await v.goto(`/avtosalonlar/${slug}`, { waitUntil: 'domcontentloaded' });
+    await expect(v.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 120_000 });
     await o.page.goto('/dashboard/verification');
     await expect(o.page.getByLabel(/^Şirkət adı/)).toBeVisible({ timeout: 60_000 });
     await openSalonSection(o.page, '^Haqqında', o.page.getByLabel(/^Haqqında/));
@@ -240,6 +265,11 @@ test.describe.serial('six real salons join the platform as real users', () => {
     await adminApproveSalon(admin, nameOf.kia);
     const salon = await (await o.page.request.get('/api/dealers/me/salon')).json();
     expect(salon.published.description).toBe(rewritten);
+    // the approval refreshes the public page at once: the visitor's very next load shows the new text
+    // (before 2026-11-16 nothing told the frontend, the cached page served the old one)
+    await v.goto(`/avtosalonlar/${slug}`, { waitUntil: 'domcontentloaded' });
+    await expect(v.getByText('Rəsmi zəmanət, orijinal ehtiyat hissələri və servis.', { exact: false }).first()).toBeVisible({ timeout: 60_000 });
+    await visitor.close();
     await actx.close();
     await o.ctx.close();
   });
@@ -248,10 +278,20 @@ test.describe.serial('six real salons join the platform as real users', () => {
     for (const d of dealers) {
       const { ctx, page } = await userContext(browser, owner[d.key]);
       listingIds[d.key] = [];
-      for (const l of d.listings) {
+      for (const [i, l] of d.listings.entries()) {
+        // Drive Train's first car also gets a real screenshot of a video from the same source salon
+        // (black bars): the form must refuse that one while every real photo lands
+        const withScreenshot = d.key === 'drivetrain' && i === 0;
+        const screenshot = withScreenshot ? await phoneScreenshotOf(l.photos[0]) : null;
         listingIds[d.key].push(await publishDealerListing(page, {
-          make: l.make, model: l.model, year: l.year, price: l.price, mileage: l.mileage,
-          photos: l.photos.slice(0, l.byOrder ? 8 : 6), byOrder: l.byOrder,
+          // the dealer types the source's own model name; a grouped one is found through its group
+          make: l.make, model: l.sourceModel ?? l.model, year: l.year, price: l.price, mileage: l.mileage,
+          photos: [...l.photos.slice(0, l.byOrder ? 8 : 6), ...(screenshot ? [screenshot] : [])],
+          byOrder: l.byOrder,
+          screenshotLast: withScreenshot,
+          // Salam Avto's studio: white walls at both sides of every car — 2 of 6 photos per listing
+          // were refused as screenshots before 2026-11-16. Drive Train has a real video screenshot.
+          allPhotosLand: d.key === 'salam',
         }));
       }
       await shot(page, `4-${d.key}-listings`);
@@ -339,6 +379,20 @@ test.describe.serial('six real salons join the platform as real users', () => {
       { buyer: phoneOf(303), carId: listingIds.mitsubishi[mitsubishi.listings.findIndex((l) => l.byOrder) >= 0 ? mitsubishi.listings.findIndex((l) => l.byOrder) : 0], text: 'Sifarişlə gətirilməsi neçə gün çəkir?', answerBy: owner.mitsubishi, answer: 'Təxminən 30–45 gün, gömrük daxil.', salon: 'mitsubishi' },
       { buyer: phoneOf(304), carId: listingIds.drivetrain[1] ?? listingIds.drivetrain[0], text: `${drivetrain.listings[1]?.model ?? drivetrain.listings[0].model} Bakıya çatdırılma qiymətə daxildir?`, answerBy: owner.drivetrain, answer: 'Bəli, çatdırılma və gömrük qiymətə daxildir.', salon: 'drivetrain' },
     ];
+    // Live notifications come from the stand's own backend: before 2026-11-16 the page dialled the
+    // real dev backend on :8080 (403) and the salon never saw a message arrive without a reload.
+    const watcher = await userContext(browser, owner.geely);
+    const socketOpened = watcher.page.waitForEvent('websocket', {
+      predicate: (ws) => ws.url().includes('/ws/notifications'), timeout: 120_000,
+    });
+    await watcher.page.goto('/dashboard', { waitUntil: 'domcontentloaded' });
+    const socket = await socketOpened;
+    expect(new URL(socket.url().replace(/^ws/, 'http')).port, socket.url()).not.toBe('8080');
+    const pushed = socket.waitForEvent('framereceived', {
+      predicate: (f) => String(f.payload).includes('"notification"') || String(f.payload).includes('"title"'),
+      timeout: 120_000,
+    });
+
     for (const c of conversations) {
       const b = await userContext(browser, c.buyer);
       const { slug } = await listingBadges(b.page, c.carId);
@@ -352,6 +406,8 @@ test.describe.serial('six real salons join the platform as real users', () => {
       await expect(b.page.getByText('Sorğunuz göndərildi!')).toBeVisible({ timeout: 30_000 });
       await b.ctx.close();
     }
+    await pushed; // the Geely owner's open page received the first buyer's message live
+    await watcher.ctx.close();
     for (const c of conversations) {
       const s = await userContext(browser, c.answerBy);
       await replyInInbox(s.page, new RegExp(c.text.slice(0, 25).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), c.answer);

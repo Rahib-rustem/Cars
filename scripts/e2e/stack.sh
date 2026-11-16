@@ -114,6 +114,7 @@ up() {
   start_bg public "$ROOT/apps/public" env NEXT_DIST_DIR=.next-e2e \
     API_PROXY_TARGET="http://localhost:$BACKEND_PORT" NEXT_PUBLIC_API_URL="http://localhost:$BACKEND_PORT/api" \
     NEXT_PUBLIC_SITE_URL="http://localhost:$PUBLIC_PORT" REVALIDATE_SECRET="$E2E_REVALIDATE_SECRET" \
+    NEXT_PUBLIC_DEV_WS_HOST="localhost:$BACKEND_PORT" \
     npx next dev -p "$PUBLIC_PORT"
 
   start_bg admin "$ROOT/apps/admin" env VITE_CACHE_DIR=node_modules/.vite-e2e \

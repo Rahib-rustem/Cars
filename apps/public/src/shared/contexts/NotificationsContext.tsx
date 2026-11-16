@@ -35,7 +35,11 @@ async function buildWsUrl(): Promise<string> {
   const isDev = process.env.NODE_ENV === 'development';
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
   if (isDev) {
-    return `${protocol}//localhost:8080/ws/notifications`;
+    // NEXT_PUBLIC_DEV_WS_HOST: a dev server whose backend isn't on :8080 (the e2e stand, 18080).
+    // Before 2026-11-16 this was fixed to :8080, so the stand's pages connected to the real dev
+    // backend instead (403) and never received a live notification.
+    const devHost = process.env.NEXT_PUBLIC_DEV_WS_HOST?.trim() || 'localhost:8080';
+    return `${protocol}//${devHost}/ws/notifications`;
   }
   const wsHost = process.env.NEXT_PUBLIC_WS_HOST;
   if (!wsHost) {

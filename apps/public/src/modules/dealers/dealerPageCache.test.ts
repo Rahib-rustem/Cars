@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const serverApiGet = vi.fn();
 vi.mock('@/shared/libs/api/server', () => ({
-  CACHE_TAGS: { cars: 'cars' },
+  CACHE_TAGS: { cars: 'cars', dealers: 'dealers' },
   serverApiGet: (...args: unknown[]) => serverApiGet(...args),
 }));
 vi.mock('@/shared/i18n/getServerT', () => ({ getServerT: async () => (key: string) => key }));
@@ -24,13 +24,13 @@ describe('the salon page refreshes with its listings', () => {
     expect(serverApiGet).toHaveBeenCalledWith(expect.stringMatching(/^\/cars\/dealer\/7\?/), { tags: ['cars'] });
   });
 
-  it('DO-072 the make chips and the salon (its live listing count) are tagged `cars`', async () => {
+  it('DO-072/DO-073 the make chips are tagged `cars`; the salon itself `dealers` + `cars`', async () => {
     serverApiGet.mockResolvedValue([]);
     await getDealerMakes(7);
     expect(serverApiGet).toHaveBeenCalledWith('/cars/dealer/7/makes', { tags: ['cars'] });
 
     serverApiGet.mockResolvedValue({ id: 7 });
     await getDealer('baku-motors');
-    expect(serverApiGet).toHaveBeenCalledWith('/dealers/slug/baku-motors', { tags: ['cars'] });
+    expect(serverApiGet).toHaveBeenCalledWith('/dealers/slug/baku-motors', { tags: ['dealers', 'cars'] });
   });
 });
