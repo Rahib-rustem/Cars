@@ -19,7 +19,7 @@ export async function GET() {
   const [info, data] = await Promise.all([loadInfoSitemapEntries(), loadSeoSitemapData()]);
   const listings = listingSitemapEntries(data);
   const hubs = hubSitemapEntries(data);
-  const pages = pagesSitemapEntries(info, newestDate(listings));
+  const pages = pagesSitemapEntries(info, newestDate(listings), data);
   const shards = listingShardCount(listings.length);
 
   const index = [

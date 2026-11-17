@@ -10,7 +10,7 @@ export function ContactView({ initialContent }: { initialContent?: InfoPageConte
   if (content.type !== 'contact') return null;
 
   return (
-    <StaticPageShell title={content.hero.title} subtitle={content.hero.subtitle}>
+    <StaticPageShell infoPage="contact" title={content.hero.title} subtitle={content.hero.subtitle}>
       <div className="grid gap-6 sm:grid-cols-2">
         {content.channels.map((ch) => (
           <div key={ch.id} className="rounded-xl border border-gray-100 bg-white p-6">

@@ -12,6 +12,8 @@ export function getSiteUrl(): string {
 }
 
 export const SITE_NAME = 'Avtoline';
+/** WebSite.alternateName — the other name people use for the site. */
+export const SITE_ALTERNATE_NAME = 'Avtoline.az';
 export const SITE_LOCALE = 'az_AZ';
 export const SITE_LANGUAGE = 'az';
 

@@ -1,6 +1,7 @@
 export {
   getSiteUrl,
   SITE_NAME,
+  SITE_ALTERNATE_NAME,
   SITE_LOCALE,
   SITE_LANGUAGE,
   SITE_SUPPORT_EMAIL,
@@ -68,6 +69,8 @@ export {
   carItemListSchema,
   collectionPageSchema,
   articleSchema,
+  webPageSchema,
+  blogSchema,
   type BreadcrumbItem,
 } from './structured-data';
 

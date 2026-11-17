@@ -7,6 +7,7 @@ import {
   defaultOgImage,
   hreflangLanguages,
   withLocale,
+  SITE_NAME,
 } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { fetchInfoPageContent } from './fetchContent';
@@ -18,7 +19,9 @@ export async function infoPageMetadata(pageId: InfoPageId, locale?: Locale): Pro
   const canonical = absoluteUrl(withLocale(resolved, path));
   const og = defaultOgImage(content.meta.title);
   return {
-    title: content.meta.title,
+    // Seeded titles already end in the brand («Haqqımızda — Avtoline»); through the layout's
+    // «%s | Avtoline» template they read «… — Avtoline | Avtoline» (seen on prod 2026-11-17).
+    title: content.meta.title.includes(SITE_NAME) ? { absolute: content.meta.title } : content.meta.title,
     description: content.meta.description,
     alternates: {
       canonical,
@@ -26,6 +29,7 @@ export async function infoPageMetadata(pageId: InfoPageId, locale?: Locale): Pro
     },
     robots: { index: true, follow: true },
     openGraph: {
+      siteName: SITE_NAME,
       title: content.meta.title,
       description: content.meta.description,
       url: canonical,

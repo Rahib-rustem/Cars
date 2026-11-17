@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { absoluteUrl, blogPostPath, defaultOgImage, hreflangLanguages, withLocale } from '@cars/shared/seo';
+import { absoluteUrl, blogPostPath, defaultOgImage, hreflangLanguages, withLocale, SITE_NAME } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { BlogPostView } from '@/modules/blog/views/BlogPostView';
 import { getAllBlogPosts, getBlogPost } from '@/modules/blog/data/posts';
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: { canonical, languages: hreflangLanguages(path) },
     robots: { index: true, follow: true },
     openGraph: {
+      siteName: SITE_NAME,
       type: 'article',
       title: post.title,
       description: post.description,

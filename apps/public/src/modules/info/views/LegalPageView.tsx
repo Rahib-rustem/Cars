@@ -27,6 +27,7 @@ export function LegalPageView({ pageId, initialContent }: LegalPageViewProps) {
 
   return (
     <StaticPageShell
+      infoPage={pageId}
       title={content.hero.title}
       subtitle={content.hero.subtitle}
       lastUpdated={content.hero.lastUpdated}

@@ -98,9 +98,30 @@ Use `<JsonLd data={…} />` (supports one object or an array).
 | `CollectionPage` + `BreadcrumbList` + `ItemList` | Make / model / city hubs |
 | `Car` + `BreadcrumbList` (Cars→Make→Model) | Car detail — the trail ends on the model hub, not the listing, so every crumb stays a crawlable link |
 | `FAQPage` | `/komek/tez-tez-verilen-suallar` |
+| `WebPage` / `AboutPage` / `ContactPage` + `BreadcrumbList` (visible crumbs) | Every info page and the customs calculator (2026-11-17) |
+| `Blog` (+ `BlogPosting` per post) + `BreadcrumbList` (visible crumbs) | `/bloq` — before 2026-11-17 the list page had none; posts already had `Article` + `BreadcrumbList` |
 | `AutoDealer` (+ `image[]`, `sameAs`, `brand[]`, `amenityFeature[]`) | Salon page and salon×make page (`/avtosalonlar/{slug}[/{make}]`) — enriched 2026-11-05; before: name/description/logo/phone/email/address only |
 
 SearchAction on `WebSite` targets `/cars?make={search_term_string}` (catalog make filter; clients should prefer hub paths when possible).
+
+**Site name in Google results (2026-11-17).** Google showed the domain («avtoline.az») instead of «Avtoline» above results. It takes the site name from the homepage `WebSite.name`, `og:site_name` and the home title together, and falls back to the domain when they are missing or disagree. Before → after:
+- `og:site_name` existed only in the root layout; every page that set its own `openGraph` (home, `/elanlar`, blog, blog post, resources, customs calculator, all info pages) replaced it whole, so the homepage had **no** `og:site_name` → every page `openGraph` now sets `siteName: SITE_NAME`.
+- `WebSite` had only `name` → also `alternateName: "Avtoline.az"` (`SITE_ALTERNATE_NAME`); `url` stays equal to the homepage canonical.
+- Home title/description were brand-first and said «thousands of listings» (prod had none) → search-intent first, like a buyer types it: «Avtoline: avtomobil almaq və satmaq — yeni və işlənmiş maşın elanları» (en/ru alike), description names private sellers, showrooms, video listings, filters, free posting (`home.meta.*`).
+- `Organization.logo` was the 1200×630 share image → the square `/icons/icon-512.png`.
+- Info pages read «Haqqımızda — Avtoline | Avtoline» (seeded title already ends in the brand, then the layout template added it again) → a title that already contains the brand is used as is (`absolute`).
+
+- Info pages (about, contact, help, legal) and the customs calculator carried **no** structured data (only FAQ had `FAQPage`) → each now has `WebPage` (`AboutPage` / `ContactPage` where it fits, `inLanguage`, `isPartOf` WebSite) via `InfoPageSchema` / `webPageSchema`, and a **visible** «Ana səhifə › {page}» trail (StaticPageShell `infoPage`, calculator header) whose `Breadcrumbs` component emits the `BreadcrumbList` — Google wants breadcrumb markup to match a trail the visitor sees.
+- `Article.publisher.logo` was the share image too → the square icon.
+
+**Sitemap (2026-11-17).** Before → after:
+- `/bloq` and its posts were in **no** sitemap → `pages.xml` lists `/bloq` + every post in az/en/ru (the pages declare those alternates), `lastmod` = publication date.
+- `/avtosalonlar` was in no sitemap → listed in `pages.xml` while at least one salon is live (an empty directory is a thin page), `lastmod` = newest salon.
+- With no listings, home and `/elanlar` took the **request time** as `lastmod` (changed on every fetch — Google learns to ignore such dates) → newest info-page date, else a fixed date. Info pages keep their real `updated_at` from the content table.
+
+**Listing status and indexing.** Only `ACTIVE` is indexable; every other status renders `noindex, follow`, a deleted listing is 404, the sitemap lists `ACTIVE` only. Never `Disallow` an old listing in robots.txt — Google then cannot read the `noindex` and keeps the URL as a bare result. The hourly auto-expiry (`expireStaleListings`) was a bulk update that told nobody → after commit it revalidates each expired page (+ sitemap/hub tags), which also pings IndexNow, like sold or deleted listings already did.
+
+After deploy, request indexing of the homepage in Search Console; Google updates the site name only after recrawling it (days to weeks) and may still show the domain for a young site.
 
 ---
 
@@ -158,6 +179,7 @@ Test: `SeoServiceTest.getSitemapEntries_acceptsNativeTimestampRows`, `asLocalDat
 
 - [ ] `generateMetadata` (or shared helper) with title, description, canonical
 - [ ] OG/Twitter images (default OG OK for non-listing pages)
+- [ ] A page-level `openGraph` replaces the layout's whole — include `siteName: SITE_NAME`
 - [ ] Correct heading outline (`h1` → `h2`…)
 - [ ] Landmarks / lists / `alt` text
 - [ ] JSON-LD if the page type warrants it (listing, FAQ, org, hub)
