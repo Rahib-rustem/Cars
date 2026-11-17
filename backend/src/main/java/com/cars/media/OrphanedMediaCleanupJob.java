@@ -37,6 +37,13 @@ import java.util.regex.Pattern;
  * On by default (since 2026-10-31 — before, it was off and in dry-run, so nothing was ever deleted).
  * {@code app.media.orphan-cleanup-dry-run=true} only logs what would go. The safety is the grace
  * period plus MediaReferenceChecker, which covers every table that stores an upload URL.
+ *
+ * <p>Only objects this environment uploaded itself — those with a media_uploads row in its own
+ * database — are ever candidates (2026-11-17). Dev and prod share one bucket: before, prod's sweep
+ * found every dev photo unreferenced in prod's (empty) database and deleted it, so all dev listing
+ * cards lost their images; dev's sweep could do the same to prod's files. Every key this server
+ * hands out is registered first (presign, guest draft, direct upload, import from URL), so an
+ * object with no row here belongs to another environment, or predates the registry, and is kept.
  */
 @Slf4j
 @Component
@@ -87,6 +94,7 @@ public class OrphanedMediaCleanupJob {
         Instant cutoff = Instant.now().minus(Duration.ofHours(graceHours));
         int scanned = 0;
         int candidates = 0;
+        int notOurs = 0;
         int deleted = 0;
         long bytesReclaimed = 0;
 
@@ -98,6 +106,10 @@ public class OrphanedMediaCleanupJob {
                 }
                 if (c.lastModified().isAfter(cutoff)) {
                     continue; // too recent — could still be an in-progress upload
+                }
+                if (uploads.isUnused(c.relativeKey())) {
+                    notOurs++;
+                    continue; // no media_uploads row here: another environment's object (shared bucket)
                 }
                 candidates++;
                 if (referenceChecker.isReferenced(c.relativeKey())) {
@@ -117,8 +129,8 @@ public class OrphanedMediaCleanupJob {
             return;
         }
 
-        log.info("Orphaned media cleanup finished: scanned={} orphanCandidates={} deleted={} bytesReclaimed={} dryRun={}",
-                scanned, candidates, deleted, bytesReclaimed, dryRun);
+        log.info("Orphaned media cleanup finished: scanned={} notRegisteredHere={} orphanCandidates={} deleted={} bytesReclaimed={} dryRun={}",
+                scanned, notOurs, candidates, deleted, bytesReclaimed, dryRun);
     }
 
     private List<Candidate> listS3Candidates() {
