@@ -260,6 +260,15 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        // the service worker must never be served from an HTTP cache, or a fixed worker would
+        // reach visitors only when that cache expires (docs/PWA.md)
+        source: '/sw.js',
+        headers: [
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Service-Worker-Allowed', value: '/' },
+        ],
+      },
+      {
         source: '/_next/static/:path*',
         headers: [
           {

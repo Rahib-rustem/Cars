@@ -139,44 +139,39 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
 }
 
 /** Sitewide Organization — use on homepage (with WebSite). */
+/** One id per site-wide entity, so every schema can point at the same Organization / WebSite. */
+export const organizationId = () => `${getSiteUrl()}/#organization`;
+export const websiteId = () => `${getSiteUrl()}/#website`;
+
 export function organizationSchema() {
   return compact({
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': organizationId(),
     name: SITE_NAME,
     url: getSiteUrl(),
-    // a square logo — the 1200×630 share image was given as the logo before 2026-11-17
-    logo: absoluteUrl('/icons/icon-512.png'),
+    // the square logo (mark + wordmark) — the 1200×630 share image was given before 2026-11-17
+    logo: absoluteUrl('/logo-512x512.png'),
     email: SITE_SUPPORT_EMAIL,
   });
 }
 
 /**
- * WebSite schema. SearchAction points at the cars catalog (make filter),
- * which matches how discovery works on Avtoline today.
+ * WebSite schema — the site name Google shows above a result. Before 2026-11-17 it repeated the
+ * Organization inline (now an `@id` reference) and carried a SearchAction for the sitelinks search
+ * box, which Google retired in November 2024 (it did nothing).
  */
 export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': websiteId(),
     // Google picks the site name shown above a result from here (with og:site_name and the
     // home title) — the domain is shown while they disagree or this is missing.
     name: SITE_NAME,
     alternateName: SITE_ALTERNATE_NAME,
     url: getSiteUrl(),
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: getSiteUrl(),
-    },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${getSiteUrl()}${withLocale(DEFAULT_LOCALE, PATH_CATALOG)}?make={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    publisher: { '@id': organizationId() },
   };
 }
 
@@ -251,11 +246,7 @@ export function webPageSchema(params: {
     description: params.description ?? undefined,
     url: absoluteUrl(params.path),
     inLanguage: params.locale,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: SITE_NAME,
-      url: getSiteUrl(),
-    },
+    isPartOf: { '@id': websiteId() },
   });
 }
 
@@ -302,7 +293,7 @@ export function articleSchema(params: {
     publisher: {
       '@type': 'Organization',
       name: SITE_NAME,
-      logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/icon-512.png') },
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/logo-512x512.png') },
     },
   });
 }

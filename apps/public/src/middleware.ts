@@ -45,6 +45,9 @@ function shouldSkipLocale(pathname: string): boolean {
     pathname === '/sitemap.xml' ||
     pathname === '/robots.txt' ||
     pathname === '/manifest.webmanifest' ||
+    // precached by the service worker: a locale redirect here would leave it a redirected
+    // response, which the browser refuses to show for a navigation (docs/PWA.md)
+    pathname === '/offline' ||
     pathname.startsWith('/dashboard') ||
     pathname.startsWith('/account') ||
     pathname === '/login'
