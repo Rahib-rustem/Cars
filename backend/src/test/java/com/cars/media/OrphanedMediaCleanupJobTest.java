@@ -45,10 +45,12 @@ class OrphanedMediaCleanupJobTest {
     @Autowired private CarRepository carRepository;
     @Autowired private CarMediaRepository carMediaRepository;
     @Autowired private JdbcTemplate jdbcTemplate;
+    @Autowired private MediaUploadRepository uploadRepository;
 
     @TempDir Path storage;
 
     private final List<Long> createdCarIds = new ArrayList<>();
+    private final List<String> registeredKeys = new ArrayList<>();
 
     @BeforeEach
     void pointJobAtIsolatedTempDir() {
@@ -66,6 +68,18 @@ class OrphanedMediaCleanupJobTest {
             jdbcTemplate.update("DELETE FROM cars WHERE id = ?", carId);
         }
         createdCarIds.clear();
+        for (String key : registeredKeys) {
+            jdbcTemplate.update("DELETE FROM media_uploads WHERE storage_key = ?", key);
+        }
+        registeredKeys.clear();
+    }
+
+    /** This environment uploaded the key itself — the media_uploads row presign/confirm would leave. */
+    private void registered(String key) {
+        uploadRepository.save(MediaUpload.builder()
+                .storageKey(key).ownerUserId(700000L).mediaType("IMAGE")
+                .status(MediaUpload.Status.CONFIRMED).build());
+        registeredKeys.add(key);
     }
 
     private Path writeFile(String relativeKey, Instant lastModified) throws IOException {
@@ -108,6 +122,7 @@ class OrphanedMediaCleanupJobTest {
         ReflectionTestUtils.setField(job, "dryRun", true);
         ReflectionTestUtils.setField(job, "graceHours", 48);
         String key = "700002/photos/" + System.nanoTime() + ".jpg";
+        registered(key);
         Path file = writeFile(key, Instant.now().minus(Duration.ofHours(72)));
 
         job.run();
@@ -121,6 +136,7 @@ class OrphanedMediaCleanupJobTest {
         ReflectionTestUtils.setField(job, "dryRun", false);
         ReflectionTestUtils.setField(job, "graceHours", 48);
         String key = "700003/photos/" + System.nanoTime() + ".jpg";
+        registered(key);
         Path file = writeFile(key, Instant.now().minus(Duration.ofHours(72)));
 
         job.run();
@@ -134,6 +150,7 @@ class OrphanedMediaCleanupJobTest {
         ReflectionTestUtils.setField(job, "dryRun", false);
         ReflectionTestUtils.setField(job, "graceHours", 48);
         String key = "700004/photos/" + System.nanoTime() + ".jpg";
+        registered(key);
         Path file = writeFile(key, Instant.now().minus(Duration.ofHours(1)));
 
         job.run();
@@ -148,6 +165,7 @@ class OrphanedMediaCleanupJobTest {
         ReflectionTestUtils.setField(job, "graceHours", 48);
         Car car = newCar();
         String key = "700005/photos/" + System.nanoTime() + ".jpg";
+        registered(key);
         Path file = writeFile(key, Instant.now().minus(Duration.ofHours(72)));
         carMediaRepository.save(CarMedia.builder()
                 .url("http://localhost:8080/media/files/" + key)
@@ -182,14 +200,17 @@ class OrphanedMediaCleanupJobTest {
         Car car = newCar();
         String referencedKey = "700006/photos/" + System.nanoTime() + "-ref.jpg";
         Path referencedFile = writeFile(referencedKey, old);
+        registered(referencedKey);
         carMediaRepository.save(CarMedia.builder()
                 .url("http://localhost:8080/media/files/" + referencedKey)
                 .s3Key(referencedKey).mediaType(MediaType.IMAGE).car(car).build());
 
         String orphanKey = "700006/photos/" + System.nanoTime() + "-orphan.jpg";
+        registered(orphanKey);
         Path orphanFile = writeFile(orphanKey, old);
 
         String recentKey = "700006/photos/" + System.nanoTime() + "-recent.jpg";
+        registered(recentKey);
         Path recentFile = writeFile(recentKey, Instant.now().minus(Duration.ofMinutes(10)));
 
         job.run();
@@ -197,5 +218,42 @@ class OrphanedMediaCleanupJobTest {
         assertTrue(Files.exists(referencedFile), "referenced file must survive");
         assertFalse(Files.exists(orphanFile), "old unreferenced file must be deleted");
         assertTrue(Files.exists(recentFile), "recent file must survive the grace period");
+    }
+
+    @Test
+    void enabledLive_keepsOldUnreferencedFile_thatThisEnvironmentNeverUploaded() throws Exception {
+        // Dev and prod share one bucket (2026-11-17): prod's sweep deleted every dev listing photo,
+        // all unreferenced in prod's database. No media_uploads row here = not ours to delete.
+        ReflectionTestUtils.setField(job, "enabled", true);
+        ReflectionTestUtils.setField(job, "dryRun", false);
+        ReflectionTestUtils.setField(job, "graceHours", 48);
+        Path photo = writeFile("700007/photos/" + System.nanoTime() + ".jpg", Instant.now().minus(Duration.ofDays(30)));
+        Path video = writeFile("700007/videos/" + System.nanoTime() + ".mp4", Instant.now().minus(Duration.ofDays(30)));
+        Path guest = writeFile("draft-" + java.util.UUID.randomUUID() + "/photos/" + System.nanoTime() + ".jpg",
+                Instant.now().minus(Duration.ofDays(30)));
+
+        job.run();
+
+        assertTrue(Files.exists(photo), "another environment's photo must survive");
+        assertTrue(Files.exists(video), "another environment's video must survive");
+        assertTrue(Files.exists(guest), "another environment's guest draft upload must survive");
+    }
+
+    @Test
+    void enabledLive_sharedStorage_deletesOnlyItsOwnOrphan_andForgetsItsRow() throws Exception {
+        ReflectionTestUtils.setField(job, "enabled", true);
+        ReflectionTestUtils.setField(job, "dryRun", false);
+        ReflectionTestUtils.setField(job, "graceHours", 48);
+        Instant old = Instant.now().minus(Duration.ofHours(72));
+        String ownKey = "700008/photos/" + System.nanoTime() + "-own.jpg";
+        Path own = writeFile(ownKey, old);
+        registered(ownKey);
+        Path foreign = writeFile("700008/photos/" + System.nanoTime() + "-foreign.jpg", old);
+
+        job.run();
+
+        assertFalse(Files.exists(own), "this environment's own abandoned upload is still swept");
+        assertTrue(uploadRepository.findByStorageKey(ownKey).isEmpty(), "its media_uploads row goes with it");
+        assertTrue(Files.exists(foreign), "the unregistered object next to it is left alone");
     }
 }
