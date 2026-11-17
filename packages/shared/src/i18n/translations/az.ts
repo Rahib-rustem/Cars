@@ -622,6 +622,7 @@ const az = {
   'listing.filters.popularMakes':     'Populyar markalar',
   'listing.filters.allMakes':         'Bütün digər markalar',
   'listing.make.search':              'Marka axtar...',
+  'listing.picker.loadFailed': 'Siyahı yüklənmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin.',
   'listing.model.pick':               'Model seçin',
   'listing.model.search':             'Model axtar...',
   'listing.model.allModels':          'Bütün modellər',
