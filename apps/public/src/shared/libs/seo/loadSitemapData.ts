@@ -1,14 +1,26 @@
 import type { ContentSitemapEntry, SitemapData } from '@cars/types';
 import { SUPPORTED_LOCALES } from '@cars/shared/i18n/runtime';
-import { absoluteUrl, PATH_CUSTOMS_CALCULATOR, withLocale } from '@cars/shared/seo';
+import {
+  absoluteUrl,
+  blogPostPath,
+  PATH_BLOG,
+  PATH_CUSTOMS_CALCULATOR,
+  PATH_SHOWROOMS,
+  withLocale,
+} from '@cars/shared/seo';
 import { SITEMAP_INFO_ROUTES } from '@cars/shared/info';
 import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '@cars/shared/product';
 import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
+import { getAllBlogPosts } from '@/modules/blog/data/posts';
 import type { SitemapUrlEntry } from './sitemapXml';
 import { SITEMAP_URL_LIMIT } from './sitemapXml';
 
 /** Bump when the calculator page's content meaningfully changes. */
 const CUSTOMS_CALCULATOR_LAST_MODIFIED = new Date('2026-10-17T00:00:00Z');
+
+/** Last time the home/catalog pages themselves changed — used only while there is no listing
+ * and no info page date to go by. */
+const STATIC_PAGES_LAST_MODIFIED = new Date('2026-11-17T00:00:00Z');
 
 const HIDDEN_INFO_PATHS = new Set(
   PUBLIC_SHOWROOM_PROGRAM_ENABLED
@@ -78,8 +90,11 @@ export async function loadSeoSitemapData(): Promise<SitemapData | null> {
 export function pagesSitemapEntries(
   info: SitemapUrlEntry[],
   newestListing?: Date | null,
+  data?: SitemapData | null,
 ): SitemapUrlEntry[] {
-  const homeLastMod = newestListing ?? new Date();
+  // Never «now»: with no listings (prod 2026-11-17) home and /elanlar got the request time, so
+  // every fetch said they had just changed — a lastmod Google learns to ignore.
+  const homeLastMod = newestListing ?? newestDate(info) ?? STATIC_PAGES_LAST_MODIFIED;
   return [
     ...expandLocales('/', {
       lastModified: homeLastMod,
@@ -99,7 +114,45 @@ export function pagesSitemapEntries(
       priority: 0.6,
     }),
     ...info,
+    ...blogSitemapEntries(),
+    ...showroomIndexEntry(data),
   ];
+}
+
+/** /bloq and every post (the pages declare az/en/ru alternates, so the sitemap lists all three).
+ * Missing from every sitemap before 2026-11-17. */
+export function blogSitemapEntries(): SitemapUrlEntry[] {
+  const posts = getAllBlogPosts();
+  if (posts.length === 0) return [];
+  return [
+    ...expandLocales(PATH_BLOG, {
+      lastModified: new Date(posts[0].publishedAt),
+      changeFrequency: 'weekly',
+      priority: 0.5,
+    }),
+    ...posts.flatMap((post) =>
+      expandLocales(blogPostPath(post.slug), {
+        lastModified: new Date(post.publishedAt),
+        changeFrequency: 'monthly',
+        priority: 0.5,
+      }),
+    ),
+  ];
+}
+
+/**
+ * /avtosalonlar — AZ-only canonical, like the salon pages. Listed only while at least one salon is
+ * live: an empty directory is a thin page. Missing from every sitemap before 2026-11-17.
+ */
+export function showroomIndexEntry(data: SitemapData | null | undefined): SitemapUrlEntry[] {
+  const salons = dealerSitemapEntries(data ?? null);
+  if (salons.length === 0) return [];
+  return [{
+    loc: absoluteUrl(PATH_SHOWROOMS),
+    lastModified: newestDate(salons) ?? undefined,
+    changeFrequency: 'daily',
+    priority: 0.7,
+  }];
 }
 
 export function hubSitemapEntries(data: SitemapData | null): SitemapUrlEntry[] {

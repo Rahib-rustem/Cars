@@ -6,7 +6,7 @@ import { PUBLIC_SHOWROOM_PROGRAM_ENABLED } from '../product/flags';
 import { withLocale } from './localeUrl';
 import { carListingSlug } from './listingSlug';
 import { listingPath, PATH_CATALOG, PATH_SHOWROOMS } from './paths';
-import { absoluteUrl, getSiteUrl, SITE_NAME, SITE_SUPPORT_EMAIL } from './site';
+import { absoluteUrl, getSiteUrl, SITE_ALTERNATE_NAME, SITE_NAME, SITE_SUPPORT_EMAIL } from './site';
 import { DEFAULT_LOCALE } from '../i18n/runtime';
 
 const tAz = getT('az');
@@ -145,7 +145,8 @@ export function organizationSchema() {
     '@type': 'Organization',
     name: SITE_NAME,
     url: getSiteUrl(),
-    logo: absoluteUrl('/og-default.jpg'),
+    // a square logo — the 1200×630 share image was given as the logo before 2026-11-17
+    logo: absoluteUrl('/icons/icon-512.png'),
     email: SITE_SUPPORT_EMAIL,
   });
 }
@@ -158,7 +159,10 @@ export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    // Google picks the site name shown above a result from here (with og:site_name and the
+    // home title) — the domain is shown while they disagree or this is missing.
     name: SITE_NAME,
+    alternateName: SITE_ALTERNATE_NAME,
     url: getSiteUrl(),
     publisher: {
       '@type': 'Organization',
@@ -229,6 +233,58 @@ export function collectionPageSchema(name: string, path: string, description?: s
   });
 }
 
+/**
+ * A plain content page (help, legal, about, contact, calculator) — before 2026-11-17 these carried
+ * no structured data at all (only the FAQ page had FAQPage).
+ */
+export function webPageSchema(params: {
+  name: string;
+  description?: string;
+  path: string;
+  locale: string;
+  type?: 'WebPage' | 'AboutPage' | 'ContactPage';
+}) {
+  return compact({
+    '@context': 'https://schema.org',
+    '@type': params.type ?? 'WebPage',
+    name: params.name,
+    description: params.description ?? undefined,
+    url: absoluteUrl(params.path),
+    inLanguage: params.locale,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: getSiteUrl(),
+    },
+  });
+}
+
+/** The /bloq list — a Blog with its posts (before 2026-11-17 the page carried no structured data). */
+export function blogSchema(params: {
+  name: string;
+  description?: string;
+  path: string;
+  locale: string;
+  posts: { title: string; description: string; path: string; publishedAt: string }[];
+}) {
+  return compact({
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: params.name,
+    description: params.description ?? undefined,
+    url: absoluteUrl(params.path),
+    inLanguage: params.locale,
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: getSiteUrl() },
+    blogPost: params.posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.description,
+      url: absoluteUrl(post.path),
+      datePublished: post.publishedAt,
+    })),
+  });
+}
+
 export function articleSchema(params: {
   title: string;
   description: string;
@@ -246,7 +302,7 @@ export function articleSchema(params: {
     publisher: {
       '@type': 'Organization',
       name: SITE_NAME,
-      logo: { '@type': 'ImageObject', url: absoluteUrl('/og-default.jpg') },
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/icons/icon-512.png') },
     },
   });
 }

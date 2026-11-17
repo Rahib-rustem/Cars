@@ -10,7 +10,7 @@ export function FaqView({ initialContent }: { initialContent?: InfoPageContent }
   if (content.type !== 'faq') return null;
 
   return (
-    <StaticPageShell title={content.hero.title} subtitle={content.hero.subtitle} wide document>
+    <StaticPageShell infoPage="faq" title={content.hero.title} subtitle={content.hero.subtitle} wide document>
       <FaqAccordion categories={content.categories} />
     </StaticPageShell>
   );

@@ -872,11 +872,43 @@ public class CarService {
     @Transactional
     public void expireStaleListings() {
         java.time.LocalDateTime cutoff = java.time.LocalDateTime.now().minus(LISTING_LIFETIME);
+        java.util.List<String> slugs = carRepository.findSlugsToExpire(cutoff);
         int expired = carRepository.expireStaleActiveListings(cutoff);
         if (expired > 0) {
             log.info("Auto-expired {} listing(s) inactive since before {}", expired, cutoff);
         }
+        // Before 2026-11-17 the bulk update told nobody: an expired page stayed cached as live (up
+        // to the 60 s fallback) and IndexNow never heard of it, unlike sold or deleted listings.
+        // After commit, or the frontend could refetch the still-ACTIVE row.
+        if (slugs.isEmpty()) {
+            return;
+        }
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    revalidateExpired(slugs);
+                }
+            });
+        } else {
+            revalidateExpired(slugs);
+        }
     }
+
+    private void revalidateExpired(java.util.List<String> slugs) {
+        for (int i = 0; i < slugs.size(); i += EXPIRY_REVALIDATE_BATCH) {
+            java.util.List<String> batch = slugs.subList(i, Math.min(i + EXPIRY_REVALIDATE_BATCH, slugs.size()));
+            java.util.List<String> paths = new java.util.ArrayList<>();
+            java.util.List<String> tags = new java.util.ArrayList<>(java.util.List.of("cars", "seo:sitemap", "seo:hubs"));
+            for (String slug : batch) {
+                paths.add("/elanlar/" + slug);
+                tags.add("car:" + slug);
+            }
+            frontendRevalidateService.revalidate(paths, tags);
+        }
+    }
+
+    private static final int EXPIRY_REVALIDATE_BATCH = 50;
 
     /** Public dealer profile — never expose non-public statuses regardless of the requested filter.
      * Phones masked; anonymous visitors browsing a dealer's storefront get the same reveal-on-demand

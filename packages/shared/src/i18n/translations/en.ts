@@ -50,10 +50,10 @@ const en: TranslationDictionary = {
   'search.resultCount.one': '{{count}} listing',
   'search.resultCount.few': '{{count}} listings',
 
-  'home.meta.title':       'Avtoline — Car marketplace',
+  'home.meta.title':       'Avtoline: buy and sell cars in Azerbaijan — new and used car listings',
   // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
   // 'home.meta.description': 'Azerbaijan\'s largest car listings platform. Find the best deal with AI-powered price analysis.',
-  'home.meta.description': 'Azerbaijan\'s car listings platform. Find the right car among thousands of listings. Posting a listing is free.',
+  'home.meta.description': 'Buy and sell new and used cars in Azerbaijan. Listings from private sellers and showrooms, video listings and handy filters. Posting a listing is free.',
   'home.h1': 'Car listings',
 
   'seo.hub.make.title': '{{make}} cars for sale',
