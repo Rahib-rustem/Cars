@@ -435,6 +435,35 @@ class CarServiceIntegrationTest {
         assertEquals(CarStatus.PENDING_REVIEW, carRepository.findById(created.getId()).orElseThrow().getStatus());
     }
 
+    @Test
+    @SuppressWarnings("unchecked")
+    void expireStaleListings_revalidatesTheExpiredPages_onlyThose() {
+        // 2026-11-17: the bulk update told nobody — the page stayed cached as live and IndexNow
+        // (pinged by the frontend revalidate route) never heard of the expiry.
+        User seller = newBuyer();
+        CarResponse stale = create(seller, validRequest());
+        carService.updateStatus(stale.getId(), CarStatus.ACTIVE);
+        backdateCreatedAt(stale.getId(), 24 * 31);
+        CarResponse fresh = create(seller, validRequest());
+        carService.updateStatus(fresh.getId(), CarStatus.ACTIVE);
+        String staleSlug = carRepository.findById(stale.getId()).orElseThrow().getSlug();
+        String freshSlug = carRepository.findById(fresh.getId()).orElseThrow().getSlug();
+        org.mockito.Mockito.clearInvocations(frontendRevalidateService);
+
+        carService.expireStaleListings();
+
+        org.mockito.ArgumentCaptor<List<String>> paths = org.mockito.ArgumentCaptor.forClass(List.class);
+        org.mockito.ArgumentCaptor<List<String>> tags = org.mockito.ArgumentCaptor.forClass(List.class);
+        org.mockito.Mockito.verify(frontendRevalidateService, org.mockito.Mockito.atLeastOnce())
+                .revalidate(paths.capture(), tags.capture());
+        List<String> allPaths = paths.getAllValues().stream().flatMap(List::stream).toList();
+        List<String> allTags = tags.getAllValues().stream().flatMap(List::stream).toList();
+        assertTrue(allPaths.contains("/elanlar/" + staleSlug), "the expired page is revalidated");
+        assertTrue(allTags.contains("car:" + staleSlug));
+        assertTrue(allTags.contains("seo:sitemap"), "the sitemap drops it");
+        assertTrue(!allPaths.contains("/elanlar/" + freshSlug), "a live listing is left alone");
+    }
+
     // ─── Dealer storefront ─────────────────────────────────────────────────
 
     @Test

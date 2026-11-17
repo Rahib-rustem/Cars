@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { absoluteUrl, defaultOgImage, hreflangLanguages, PATH_RESOURCES, withLocale } from '@cars/shared/seo';
+import { absoluteUrl, defaultOgImage, hreflangLanguages, PATH_RESOURCES, withLocale, SITE_NAME } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
 import { ResourcesView } from '@/modules/info/views/ResourcesView';
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical, languages: hreflangLanguages(PATH_RESOURCES) },
     robots: { index: true, follow: true },
-    openGraph: { title, description, url: canonical, images: [og] },
+    openGraph: { siteName: SITE_NAME, title, description, url: canonical, images: [og] },
     twitter: { card: 'summary_large_image', title, description, images: [og.url] },
   };
 }

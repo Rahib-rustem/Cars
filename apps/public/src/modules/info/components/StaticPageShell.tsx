@@ -1,8 +1,10 @@
 'use client';
 
 import { cn } from '@/design-system';
+import { INFO_PAGE_PATHS, type InfoPageId } from '@cars/shared/info';
 import { SITE_SUPPORT_EMAIL } from '@cars/shared/seo';
 import { useI18n } from '@/shared/contexts/I18nContext';
+import { localizeHref } from '@/shared/i18n/localizeHref';
 import { Breadcrumbs, type BreadcrumbItem } from '@/shared/components/Breadcrumbs';
 
 interface StaticPageShellProps {
@@ -13,11 +15,13 @@ interface StaticPageShellProps {
   className?: string;
   wide?: boolean;
   document?: boolean;
-  /**
-   * Trail for pages that sit under a real parent (e.g. blog post → blog). Top-level
-   * info pages pass nothing: their only crumb would link to the page itself.
-   */
+  /** Trail for pages that sit under a real parent (e.g. blog post → blog). */
   breadcrumbs?: BreadcrumbItem[];
+  /**
+   * A help / legal / about page: shows «Ana səhifə › {title}» (and its BreadcrumbList JSON-LD).
+   * Before 2026-11-17 these pages had no trail at all.
+   */
+  infoPage?: InfoPageId;
   /** Hide support email line (e.g. 404) */
   hideSupport?: boolean;
 }
@@ -31,10 +35,18 @@ export function StaticPageShell({
   wide = false,
   document = false,
   breadcrumbs,
+  infoPage,
   hideSupport = false,
 }: StaticPageShellProps) {
-  const { t } = useI18n();
-  const crumbs = breadcrumbs?.length ? breadcrumbs : null;
+  const { t, locale } = useI18n();
+  const crumbs = breadcrumbs?.length
+    ? breadcrumbs
+    : infoPage
+      ? [
+          { label: t('nav.home'), href: localizeHref(locale, '/') },
+          { label: title, href: localizeHref(locale, INFO_PAGE_PATHS[infoPage]) },
+        ]
+      : null;
 
   return (
     <div className={cn(document ? 'bg-white' : 'bg-gray-50')}>

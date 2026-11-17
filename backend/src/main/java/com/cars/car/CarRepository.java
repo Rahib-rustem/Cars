@@ -454,6 +454,16 @@ public interface CarRepository extends JpaRepository<Car, Long>, JpaSpecificatio
             """)
     List<Object[]> findCityModelLandingStats(@Param("status") CarStatus status);
 
+    /** Slugs {@link #expireStaleActiveListings} is about to expire — so their pages can be
+     * revalidated and search engines told (same condition). */
+    @Query("""
+            SELECT c.slug FROM Car c
+            WHERE c.status = com.cars.car.CarStatus.ACTIVE
+              AND COALESCE(c.bumpedAt, c.createdAt) < :cutoff
+              AND c.slug IS NOT NULL
+            """)
+    java.util.List<String> findSlugsToExpire(@Param("cutoff") java.time.LocalDateTime cutoff);
+
     /** Bulk-expires ACTIVE listings whose effective recency (last bump, or creation if never
      * bumped — same COALESCE as {@link Car#effectiveRecency}) is older than the cutoff. Returns
      * the number of rows flipped, for the scheduler's log line. */

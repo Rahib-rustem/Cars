@@ -53,10 +53,10 @@ const az = {
   'search.resultCount.one': '{{count}} elan',
   'search.resultCount.few': '{{count}} elan',
 
-  'home.meta.title':       'Avtoline — Avtomobil alqı-satqısı',
+  'home.meta.title':       'Avtoline: avtomobil almaq və satmaq — yeni və işlənmiş maşın elanları',
   // TEMP: AI marketing paused — restore with PUBLIC_AI_FEATURES_ENABLED
   // 'home.meta.description': 'Azərbaycanda ən böyük avtomobil elanları platforması. AI dəstəkli qiymət analizi ilə ən yaxşı sövdəni tapın.',
-  'home.meta.description': 'Azərbaycanda avtomobil elanları platforması. Minlərlə elan arasında özünüzə uyğun avtomobili tapın. Elan yerləşdirmək pulsuzdur.',
+  'home.meta.description': 'Azərbaycanda yeni və işlənmiş avtomobillərin alqı-satqısı. Fərdi satıcılar və avtosalonların elanları, video elanlar, rahat filtrlər. Elan yerləşdirmək pulsuzdur.',
   'home.h1': 'Avtomobil elanları',
 
   'seo.hub.make.title': '{{make}} almaq — qiymətlər və elanlar',

@@ -1,4 +1,7 @@
+import { PATH_CUSTOMS_CALCULATOR, withLocale } from '@cars/shared/seo';
+import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
+import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
 import { CustomsCalculatorForm } from '../components/CustomsCalculatorForm';
 
 const OFFICIAL_CALCULATOR_URL = 'https://e.customs.gov.az/for-individuals/calculator';
@@ -8,7 +11,8 @@ const OFFICIAL_CALCULATOR_URL = 'https://e.customs.gov.az/for-individuals/calcul
  * crawlable; only the calculator itself is a client island.
  */
 export async function CustomsCalculatorView() {
-  const t = await getServerT();
+  const locale = await getLocale();
+  const t = await getServerT(locale);
 
   const depends = [
     t('customs.guide.depends.engine'),
@@ -27,6 +31,17 @@ export async function CustomsCalculatorView() {
     <div className="bg-gray-50">
       <div className="border-b border-gray-100 bg-white">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+          {/* «Ana səhifə › Kalkulyator» + its BreadcrumbList (2026-11-17; before: no trail) */}
+          <Breadcrumbs
+            items={[
+              { label: t('nav.home'), href: withLocale(locale, '/') },
+              { label: t('customs.page.title'), href: withLocale(locale, PATH_CUSTOMS_CALCULATOR) },
+            ]}
+            ariaLabel={t('nav.breadcrumb')}
+            className="mb-5"
+            showHomeIcon={false}
+            moreLabel={t('nav.breadcrumbMore')}
+          />
           <h1 className="text-2xl font-bold text-gray-900 sm:text-[1.75rem]">{t('customs.page.title')}</h1>
           <p className="mt-2 max-w-2xl text-sm text-gray-600">{t('customs.page.subtitle')}</p>
         </div>

@@ -8,6 +8,7 @@ import {
   organizationSchema,
   websiteSchema,
   withLocale,
+  SITE_NAME,
 } from '@cars/shared/seo';
 import { getLocale } from '@/shared/i18n/getLocale';
 import { getServerT } from '@/shared/i18n/getServerT';
@@ -41,6 +42,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     },
     robots: { index, follow: true },
     openGraph: {
+      siteName: SITE_NAME,
       title,
       description,
       url: canonical,

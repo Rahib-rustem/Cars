@@ -12,7 +12,7 @@ export function AboutView({ initialContent }: { initialContent?: InfoPageContent
   if (content.type !== 'about') return null;
 
   return (
-    <StaticPageShell title={content.hero.title} subtitle={content.hero.subtitle}>
+    <StaticPageShell infoPage="about" title={content.hero.title} subtitle={content.hero.subtitle}>
       <section className="rounded-xl border border-gray-100 bg-white p-6">
         <h2 className="text-xl font-bold text-gray-900">{content.mission.title}</h2>
         <div className="mt-3 flex flex-col gap-2.5 text-sm leading-relaxed text-gray-600">
