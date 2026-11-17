@@ -2,6 +2,7 @@ export {
   getSiteUrl,
   SITE_NAME,
   SITE_ALTERNATE_NAME,
+  SITE_THEME_COLOR,
   SITE_LOCALE,
   SITE_LANGUAGE,
   SITE_SUPPORT_EMAIL,
@@ -70,6 +71,8 @@ export {
   collectionPageSchema,
   articleSchema,
   webPageSchema,
+  organizationId,
+  websiteId,
   blogSchema,
   type BreadcrumbItem,
 } from './structured-data';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blogSchema, organizationSchema, webPageSchema, websiteSchema } from './structured-data';
+import { blogSchema, organizationId, organizationSchema, webPageSchema, websiteId, websiteSchema } from './structured-data';
 import { getSiteUrl, SITE_ALTERNATE_NAME, SITE_NAME } from './site';
 
 // Google showed «avtoline.az» instead of «Avtoline» above results (2026-11-17). The site name
@@ -14,10 +14,19 @@ describe('site name structured data', () => {
     expect(site.url.endsWith('/')).toBe(false);
   });
 
-  it('Organization logo is the square icon, not the 1200×630 share image', () => {
+  it('WebSite and Organization are one entity graph: linked by @id, no retired SearchAction', () => {
+    const site = websiteSchema() as Record<string, unknown>;
+    const org = organizationSchema() as Record<string, unknown>;
+    expect(org['@id']).toBe(`${getSiteUrl()}/#organization`);
+    expect(site['@id']).toBe(`${getSiteUrl()}/#website`);
+    expect(site.publisher).toEqual({ '@id': organizationId() });
+    expect(site).not.toHaveProperty('potentialAction');
+  });
+
+  it('Organization logo is the square logo, not the 1200×630 share image', () => {
     const org = organizationSchema() as Record<string, unknown>;
     expect(org.name).toBe(SITE_NAME);
-    expect(org.logo).toBe(`${getSiteUrl()}/icons/icon-512.png`);
+    expect(org.logo).toBe(`${getSiteUrl()}/logo-512x512.png`);
   });
 
   it('info page WebPage carries its own url, language and the site it belongs to', () => {
@@ -25,7 +34,7 @@ describe('site name structured data', () => {
     expect(page['@type']).toBe('AboutPage');
     expect(page.url).toBe(`${getSiteUrl()}/en/haqqimizda`);
     expect(page.inLanguage).toBe('en');
-    expect(page.isPartOf).toEqual({ '@type': 'WebSite', name: SITE_NAME, url: getSiteUrl() });
+    expect(page.isPartOf).toEqual({ '@id': websiteId() });
     expect('description' in page).toBe(false);
   });
 
