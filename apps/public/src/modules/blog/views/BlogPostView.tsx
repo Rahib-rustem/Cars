@@ -26,7 +26,8 @@ export function BlogPostView({ post }: { post: BlogPost }) {
         title={post.title}
         breadcrumbs={[
           { label: t('blog.title'), href: localizeHref(locale, PATH_BLOG) },
-          { label: post.title, href: localizeHref(locale, blogPostPath(post.slug)) },
+          // the post's one real URL is the AZ one (Azerbaijani-only content)
+          { label: post.title, href: blogPostPath(post.slug) },
         ]}
       >
         <p className="text-xs text-gray-400">{formatShortDate(post.publishedAt)}</p>

@@ -115,7 +115,8 @@ SearchAction on `WebSite` targets `/cars?make={search_term_string}` (catalog mak
 - `Article.publisher.logo` was the share image too → the square icon.
 
 **Sitemap (2026-11-17).** Before → after:
-- `/bloq` and its posts were in **no** sitemap → `pages.xml` lists `/bloq` + every post in az/en/ru (the pages declare those alternates), `lastmod` = publication date.
+- `/bloq` and its posts were in **no** sitemap → `pages.xml` lists `/bloq` in az/en/ru and every post at its AZ URL, `lastmod` = publication date.
+- Blog posts are written in Azerbaijani only, yet each claimed en/ru alternates and the first sitemap fix listed `/en|ru/bloq/{slug}` too — one text on three URLs (seen live 2026-11-17) → a post's canonical is always its AZ URL, `hreflang` only `az` + `x-default`, the sitemap and the `/bloq` list (every locale) link the AZ URL.
 - `/avtosalonlar` was in no sitemap → listed in `pages.xml` while at least one salon is live (an empty directory is a thin page), `lastmod` = newest salon.
 - With no listings, home and `/elanlar` took the **request time** as `lastmod` (changed on every fetch — Google learns to ignore such dates) → newest info-page date, else a fixed date. Info pages keep their real `updated_at` from the content table.
 
