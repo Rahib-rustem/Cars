@@ -12,6 +12,8 @@ export function getSiteUrl(): string {
 }
 
 export const SITE_NAME = 'Avtoline';
+/** Brand dark of the icon set (scripts/brand/generate-brand-assets.cjs): PWA splash, title bar, theme-color. */
+export const SITE_THEME_COLOR = '#191919';
 /** WebSite.alternateName — the other name people use for the site. */
 export const SITE_ALTERNATE_NAME = 'Avtoline.az';
 export const SITE_LOCALE = 'az_AZ';
