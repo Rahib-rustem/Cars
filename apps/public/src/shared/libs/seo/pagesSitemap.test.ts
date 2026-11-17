@@ -35,14 +35,16 @@ describe('pages sitemap', () => {
     expect(a).toBeInstanceOf(Date);
   });
 
-  it('lists /bloq and every post in az/en/ru, dated by publication', () => {
+  it('lists /bloq in az/en/ru and every post at its AZ URL only, dated by publication', () => {
     const entries = pagesSitemapEntries(info, null, null);
     const posts = getAllBlogPosts();
     expect(paths(entries)).toEqual(expect.arrayContaining(['/bloq', '/en/bloq', '/ru/bloq']));
     for (const post of posts) {
       const entry = at(entries, `/bloq/${post.slug}`);
       expect(entry?.lastModified).toEqual(new Date(post.publishedAt));
-      expect(paths(entries)).toContain(`/ru/bloq/${post.slug}`);
+      // the posts are Azerbaijani-only: an en/ru URL would list the same text again
+      expect(paths(entries)).not.toContain(`/en/bloq/${post.slug}`);
+      expect(paths(entries)).not.toContain(`/ru/bloq/${post.slug}`);
     }
     expect(at(entries, '/bloq')?.lastModified).toEqual(new Date(posts[0].publishedAt));
   });

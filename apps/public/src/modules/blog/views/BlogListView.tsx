@@ -23,7 +23,7 @@ export function BlogListView({ posts }: { posts: BlogPost[] }) {
           posts: posts.map((post) => ({
             title: post.title,
             description: post.description,
-            path: localizeHref(locale, blogPostPath(post.slug)),
+            path: blogPostPath(post.slug),
             publishedAt: post.publishedAt,
           })),
         })}
@@ -40,7 +40,8 @@ export function BlogListView({ posts }: { posts: BlogPost[] }) {
           {posts.map((post) => (
             <li key={post.slug}>
               <Link
-                href={localizeHref(locale, blogPostPath(post.slug))}
+                // posts exist in Azerbaijani only — link their AZ URL from every locale's list
+                href={blogPostPath(post.slug)}
                 className="block rounded-xl border border-gray-100 bg-white p-5 transition-colors hover:border-primary-200"
               >
                 <p className="text-xs text-gray-400">{formatShortDate(post.publishedAt)}</p>

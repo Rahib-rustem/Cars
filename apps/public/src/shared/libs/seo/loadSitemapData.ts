@@ -119,8 +119,9 @@ export function pagesSitemapEntries(
   ];
 }
 
-/** /bloq and every post (the pages declare az/en/ru alternates, so the sitemap lists all three).
- * Missing from every sitemap before 2026-11-17. */
+/** /bloq in az/en/ru (its own copy is translated) and every post at its AZ URL only — the posts
+ * are written in Azerbaijani, their en/ru URLs canonicalise to it. Missing from every sitemap
+ * before 2026-11-17. */
 export function blogSitemapEntries(): SitemapUrlEntry[] {
   const posts = getAllBlogPosts();
   if (posts.length === 0) return [];
@@ -130,13 +131,12 @@ export function blogSitemapEntries(): SitemapUrlEntry[] {
       changeFrequency: 'weekly',
       priority: 0.5,
     }),
-    ...posts.flatMap((post) =>
-      expandLocales(blogPostPath(post.slug), {
-        lastModified: new Date(post.publishedAt),
-        changeFrequency: 'monthly',
-        priority: 0.5,
-      }),
-    ),
+    ...posts.map((post) => ({
+      loc: absoluteUrl(blogPostPath(post.slug)),
+      lastModified: new Date(post.publishedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.5,
+    })),
   ];
 }
 
