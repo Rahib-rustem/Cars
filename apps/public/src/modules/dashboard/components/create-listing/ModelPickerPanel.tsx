@@ -26,15 +26,19 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
   const [models, setModels] = useState<VehiclePickerModel[]>([]);
   const [loading, setLoading] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const loadModels = useCallback(async (q: string) => {
     if (!makeId) return;
     setLoading(true);
+    setLoadFailed(false);
     try {
       const res = await vehicleCatalogApi.pickerModelsForMake(makeId, q);
       setModels(res.data);
-    } catch {
+    } catch (err) {
+      console.error('[model-picker] loading models failed', err);
       setModels([]);
+      setLoadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -106,7 +110,15 @@ export function ModelPickerPanel({ makeId, makeName, value, modelId, onSelect, e
 
       {error && <p className="mb-2 text-xs text-red-600">{error}</p>}
 
-      {loading && visibleModels.length === 0 ? (
+      {/* a failed request is not «no models» (before 2026-11-17 it read «Nəticə tapılmadı») */}
+      {loadFailed && !loading ? (
+        <div role="alert" className="flex flex-col items-center gap-3 py-8 text-center">
+          <p className="text-sm text-gray-600">{t('listing.picker.loadFailed')}</p>
+          <Button type="button" variant="secondary" size="sm" onClick={() => void loadModels(query)}>
+            {t('action.retry')}
+          </Button>
+        </div>
+      ) : loading && visibleModels.length === 0 ? (
         <ChipGridSkeleton count={12} className="grid-cols-4 sm:grid-cols-4 md:grid-cols-5" />
       ) : visibleModels.length === 0 ? (
         <p className="py-8 text-center text-sm text-gray-400">{t('common.noResults')}</p>

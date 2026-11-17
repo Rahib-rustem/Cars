@@ -608,6 +608,7 @@ const en: TranslationDictionary = {
   'listing.filters.popularMakes':     'Popular makes',
   'listing.filters.allMakes':         'All other makes',
   'listing.make.search':              'Search make...',
+  'listing.picker.loadFailed': 'The list did not load. Check your connection and try again.',
   'listing.model.pick':               'Choose model',
   'listing.model.search':             'Search model...',
   'listing.model.allModels':          'All models',

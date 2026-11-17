@@ -76,6 +76,8 @@ function MakeBrowseContent({
   showAllOther,
   onShowAllOther,
   onSelect,
+  loadFailed,
+  onRetry,
 }: {
   query: string;
   makeId: string;
@@ -86,9 +88,25 @@ function MakeBrowseContent({
   showAllOther: boolean;
   onShowAllOther: () => void;
   onSelect: (make: VehicleMake) => void;
+  /** The list request itself failed — not the same as «nothing matches». */
+  loadFailed: boolean;
+  onRetry: () => void;
 }) {
   const { t } = useI18n();
   const isSearching = Boolean(query.trim());
+
+  // Before 2026-11-17 a failed request read «Nəticə tapılmadı» (search) or spun forever (the
+  // grouped list): a dealer typing «Mitsubishi» was told the make does not exist.
+  if (loadFailed && !(isSearching && results.length > 0)) {
+    return (
+      <div role="alert" className="flex flex-col items-center gap-3 py-6 text-center">
+        <p className="text-sm text-gray-600">{t('listing.picker.loadFailed')}</p>
+        <Button type="button" variant="secondary" size="sm" onClick={onRetry}>
+          {t('action.retry')}
+        </Button>
+      </div>
+    );
+  }
 
   if (loading && isSearching && results.length === 0) {
     return <ChipGridSkeleton count={12} />;
@@ -156,25 +174,36 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
     setQuery(value);
   }, [value]);
 
-  useEffect(() => {
+  const [groupedFailed, setGroupedFailed] = useState(false);
+  const [searchFailed, setSearchFailed] = useState(false);
+
+  const loadGrouped = useCallback(() => {
+    setGroupedFailed(false);
     vehicleCatalogApi.groupedMakes()
       .then((res) => {
         setPopular(res.data.popular);
         setOther(res.data.other);
       })
-      .catch(() => {
-        setPopular([]);
-        setOther([]);
+      .catch((err) => {
+        console.error('[make-picker] loading the make list failed', err);
+        setGroupedFailed(true);
       });
   }, []);
 
+  useEffect(() => {
+    loadGrouped();
+  }, [loadGrouped]);
+
   const loadMakes = useCallback(async (q: string) => {
     setLoading(true);
+    setSearchFailed(false);
     try {
       const res = await vehicleCatalogApi.searchMakes(q, 100);
       setResults(res.data);
-    } catch {
+    } catch (err) {
+      console.error('[make-picker] searching makes failed', err);
       setResults([]);
+      setSearchFailed(true);
     } finally {
       setLoading(false);
     }
@@ -222,6 +251,8 @@ export function MakePicker({ value, makeId, onSelect, error, embedded = false }:
       showAllOther={showAllOther}
       onShowAllOther={() => setShowAllOther(true)}
       onSelect={onSelect}
+      loadFailed={query.trim() ? searchFailed : groupedFailed}
+      onRetry={() => (query.trim() ? void loadMakes(query) : loadGrouped())}
     />
   );
 

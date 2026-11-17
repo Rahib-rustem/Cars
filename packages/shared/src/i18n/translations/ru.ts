@@ -573,6 +573,7 @@ const ru: TranslationDictionary = {
   'listing.filters.popularMakes':     'Популярные марки',
   'listing.filters.allMakes':         'Все остальные марки',
   'listing.make.search':              'Поиск марки...',
+  'listing.picker.loadFailed': 'Список не загрузился. Проверьте подключение и попробуйте снова.',
   'listing.model.pick':               'Выберите модель',
   'listing.model.search':             'Поиск модели...',
   'listing.model.allModels':          'Все модели',

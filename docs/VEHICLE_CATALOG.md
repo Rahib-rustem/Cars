@@ -356,6 +356,14 @@ UI shows **Populyar markalar** (12) and **all other makes** separately.
 
 **MakePicker** (create listing): grouped browse when input is empty; search when user types.
 
+**When a list request fails (2026-11-17).** Before → after: `MakePicker` turned a failed search
+into «Nəticə tapılmadı» and a failed grouped list into a skeleton that spun forever;
+`ModelPickerPanel` also showed «Nəticə tapılmadı». A real salon on dev typed «Mitsubishi» during a
+brief failure and was told the make does not exist. Now a failed request shows
+`listing.picker.loadFailed` with a «Yenidən cəhd et» button, logs the cause
+(`[make-picker] …` / `[model-picker] …`), and «no results» means only a real empty answer
+(`pickerLoadErrors.test.tsx`).
+
 **Models mirror the same idea, per make.** `vehicle_models`/`vehicle_model_groups` each carry
 their own `popular`/`sort_order` columns (same shape as `vehicle_makes`, added in V76). Grouped
 makes (Mercedes, BMW, Lexus, …) mark the flag on the **group** row (`E-Class`), never on an
