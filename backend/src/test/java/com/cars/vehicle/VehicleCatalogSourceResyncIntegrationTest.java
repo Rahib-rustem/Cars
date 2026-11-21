@@ -31,7 +31,8 @@ import static org.mockito.Mockito.verify;
  * The startup JSON → DB catalog resync against real Postgres, on a tiny fixture make of its own
  * (legacy ids 990xxx, never used by the real catalog) — every rule of scripts/resync-catalog-db.py:
  * insert, correct, never overwrite an admin edit, never re-insert an admin delete, K2, moving a
- * modification, a dry run that writes nothing, and the once-per-JSON-version startup gate.
+ * modification, deleting what the source dropped (unless an admin or a listing holds it), emptying
+ * what the JSON empties, a dry run that writes nothing, and the once-per-JSON-version startup gate.
  */
 @SpringBootTest
 class VehicleCatalogSourceResyncIntegrationTest {
@@ -57,6 +58,7 @@ class VehicleCatalogSourceResyncIntegrationTest {
 
     @AfterEach
     void cleanup() {
+        jdbc.update("DELETE FROM cars WHERE make = 'Fixture Make'");
         jdbc.update("DELETE FROM vehicle_makes WHERE legacy_source_id = ?", MAKE);  // cascades models → generations → mods
         jdbc.update("DELETE FROM vehicle_catalog_deletions WHERE legacy_source_id LIKE '990%'");
         jdbc.update("DELETE FROM vehicle_categories WHERE legacy_source_id = '990100'");
@@ -196,6 +198,145 @@ class VehicleCatalogSourceResyncIntegrationTest {
         assertEquals(1, r.counts().get("gen+"));
         assertEquals(1, r.counts().get("mod~"));
         assertEquals(genRow("II").get("id"), modRow("990302").get("generation_id"));
+    }
+
+    // ── rows the source no longer lists (RULES_VERSION 2) ────────────────────────────────────
+
+    private void listing(String generationId, String modificationId) {
+        jdbc.update("INSERT INTO cars (make, model, year, price, mileage, color, fuel_type, transmission, condition, "
+                + "generation_id, modification_id) VALUES ('Fixture Make', 'Fixture Model', 2010, 10000, 1000, "
+                + "'Ağ', 'PETROL', 'MANUAL', 'USED', ?, ?)", generationId, modificationId);
+    }
+
+    private int count(String sql, Object... args) {
+        return jdbc.queryForObject(sql, Integer.class, args);
+    }
+
+    @Test
+    void generationAndModificationTheSourceDropped_areDeleted() {
+        // Ford Escape id 2982: the source renamed «IV» to «IV (Kuga)»; the old row stayed next to the new one.
+        apply(base());
+        var r = apply(sources("Fixture Model", gen("32", "I (Kuga)", "2019 – 2024", 2019, 2024, mod("990301", "124"))));
+        assertEquals(1, r.counts().get("mod-"), r.report());
+        assertEquals(0, r.counts().get("gen-"), r.report());   // «I» was matched in order and renamed in place
+        assertEquals(0, count("SELECT count(*) FROM vehicle_modifications WHERE legacy_source_id = '990302'"));
+        assertTrue(r.report().contains("mod 990302 (1591cc/140hp): mənbədə yoxdur — silindi"), r.report());
+
+        // a second generation the source dropped outright, its modification with it
+        apply(sources("Fixture Model", gen("32", "I (Kuga)", "2019 – 2024", 2019, 2024, mod("990301", "124")),
+                gen("33", "II", "2025 – 2026", 2025, 2026, mod("990303", "160"))));
+        var dropped = apply(sources("Fixture Model", gen("32", "I (Kuga)", "2019 – 2024", 2019, 2024, mod("990301", "124"))));
+        assertEquals(1, dropped.counts().get("gen-"), dropped.report());
+        assertEquals(1, dropped.counts().get("mod-"), dropped.report());
+        assertEquals(0, count("SELECT count(*) FROM vehicle_generations g JOIN vehicle_models m ON m.id = g.model_id "
+                + "WHERE m.legacy_source_id = ? AND g.name = 'II'", MODEL));
+        assertTrue(dropped.report().contains("➖ Fixture Model: nəsil II (2025 – 2026): mənbədə yoxdur — silindi"),
+                dropped.report());
+        assertEquals(0, apply(sources("Fixture Model",
+                gen("32", "I (Kuga)", "2019 – 2024", 2019, 2024, mod("990301", "124")))).writes());
+    }
+
+    @Test
+    void k2VariantTheSourceNoLongerLists_isDeleted_theOtherStays() {
+        apply(sources("Fixture Model",
+                gen("32", "I", "2008 – 2013", 2008, 2013, mod("990301", "124")),
+                gen("32", "I (China)", "2017 – 2022", 2017, 2022, mod("990303", "128"))));
+        var r = apply(sources("Fixture Model", gen("32", "I", "2008 – 2013", 2008, 2013, mod("990301", "124"))));
+        assertEquals(1, r.counts().get("gen-"), r.report());
+        assertEquals(1, r.counts().get("mod-"), r.report());
+        assertEquals(1, count("SELECT count(*) FROM vehicle_generations g JOIN vehicle_models m ON m.id = g.model_id "
+                + "WHERE m.legacy_source_id = ?", MODEL));
+    }
+
+    @Test
+    void droppedRowsAListingUses_stay_andAreReported() {
+        apply(sources("Fixture Model", gen("32", "I", "2008 – 2013", 2008, 2013, mod("990301", "124")),
+                gen("33", "II", "2014 – 2018", 2014, 2018, mod("990303", "160"))));
+        listing("33", "990303");
+        var r = apply(sources("Fixture Model", gen("32", "I", "2008 – 2013", 2008, 2013, mod("990301", "124"))));
+        assertEquals(0, r.counts().get("gen-"), r.report());
+        assertEquals(0, r.counts().get("mod-"), r.report());
+        assertEquals(1, r.counts().get("only_db_gen"));
+        assertEquals(1, r.counts().get("only_db_mod"));
+        assertTrue(r.report().contains("mod 990303 (1591cc/160hp): mənbədə yoxdur, elanda istifadə olunur — saxlanıldı"),
+                r.report());
+        assertTrue(r.report().contains("nəsil II (2014 – 2018): mənbədə yoxdur, elanda istifadə olunur — saxlanıldı"),
+                r.report());
+    }
+
+    @Test
+    void aGenerationOnlyAListingUses_staysEvenWithoutModifications() {
+        apply(sources("Fixture Model", gen("32", "I", "2008 – 2013", 2008, 2013, mod("990301", "124")),
+                gen("33", "II", "2014 – 2018", 2014, 2018, mod("990303", "160"))));
+        listing("33", null);
+        var r = apply(sources("Fixture Model", gen("32", "I", "2008 – 2013", 2008, 2013, mod("990301", "124"))));
+        assertEquals(1, r.counts().get("mod-"), r.report());
+        assertEquals(0, r.counts().get("gen-"), r.report());
+    }
+
+    @Test
+    void droppedRowsAnAdminAddedOrEdited_stay() {
+        apply(base());
+        Object modelId = jdbc.queryForObject("SELECT id FROM vehicle_models WHERE legacy_source_id = ?", Object.class, MODEL);
+        jdbc.update("INSERT INTO vehicle_generations (legacy_source_id, model_id, name, years_label) "
+                + "VALUES ('a990900', ?, 'Admin gen', '2020 – 2021')", modelId);
+        jdbc.update("UPDATE vehicle_modifications SET updated_at = source_synced_at + interval '1 hour' "
+                + "WHERE legacy_source_id = '990302'");
+        var r = apply(sources("Fixture Model", gen("32", "I", "2008 – 2013", 2008, 2013, mod("990301", "124"))));
+        assertEquals(0, r.counts().get("gen-"), r.report());
+        assertEquals(0, r.counts().get("mod-"), r.report());
+        assertTrue(r.report().contains("Admin gen (2020 – 2021): mənbədə yoxdur, adminkada əlavə edilib"), r.report());
+        assertTrue(r.report().contains("mod 990302 (1591cc/140hp): mənbədə yoxdur, adminkada dəyişdirilib"), r.report());
+    }
+
+    @Test
+    void aModelTheJsonDoesNotCover_isNeverTouched() {
+        apply(base());
+        Object makeId = jdbc.queryForObject("SELECT id FROM vehicle_makes WHERE legacy_source_id = ?", Object.class, MAKE);
+        Long other = jdbc.queryForObject("INSERT INTO vehicle_models (legacy_source_id, make_id, name) "
+                + "VALUES ('990011', ?, 'Other Model') RETURNING id", Long.class, makeId);
+        jdbc.update("INSERT INTO vehicle_generations (legacy_source_id, model_id, name) VALUES ('40', ?, 'X')", other);
+        var r = apply(base());
+        assertEquals(0, r.writes(), r.report());
+        assertEquals(1, count("SELECT count(*) FROM vehicle_generations WHERE model_id = ?", other));
+        assertEquals(1, r.counts().get("only_db_gen"));
+        assertTrue(r.report().contains("⏸ Other Model: nəsil X (null)\n"), r.report());   // listed as before, no reason
+    }
+
+    @Test
+    void aValueTheJsonEmpties_isEmptiedInTheDb() {
+        apply(base());
+        // the source gives no volume (Ford mod 75354), and the per-body name moved to a split-off variant
+        var r = apply(sources("Fixture Model", """
+                {"id": "32", "name": "I", "yearsLabel": "2008 – 2013", "yearFrom": 2008, "yearTo": 2013,
+                 "offeredYears": [2008],
+                 "categories": [{"id": "990100", "name": "Sedan", "modifications": [%s,
+                   {"id": "990302", "optionName": "1.6 MT", "generationName": "I", "categoryId": "990100",
+                    "fuelTypeId": "990200", "engineCapacityLiters": null, "engineVolumeCc": null,
+                    "powerHp": 140, "seats": 5, "offeredYears": [2008, 2009]}]}]}"""
+                .formatted(mod("990301", "124"))));
+        assertEquals(1, r.counts().get("gen~"), r.report());
+        assertEquals(1, r.counts().get("mod~"), r.report());
+        assertNull(genRow("I").get("name_by_category"));
+        var m = modRow("990302");
+        assertNull(m.get("engine_volume_cc"));
+        assertNull(m.get("engine_capacity_liters"));
+        assertEquals(5, m.get("seats"));                         // an absent key is not a null
+        assertTrue(r.report().contains("cc '1591' → 'None'"), r.report());
+    }
+
+    @Test
+    void anAbsentSpecKey_isNotAnEmptyValue() {
+        apply(base());
+        var r = apply(sources("Fixture Model", """
+                {"id": "32", "name": "I", "yearsLabel": "2008 – 2013", "yearFrom": 2008, "yearTo": 2013,
+                 "offeredYears": [2008], "nameByCategory": {"990100": "I"},
+                 "categories": [{"id": "990100", "name": "Sedan", "modifications": [%s,
+                   {"id": "990302", "optionName": "1.6 MT", "generationName": "I", "categoryId": "990100",
+                    "fuelTypeId": "990200", "powerHp": 140, "offeredYears": [2008, 2009]}]}]}"""
+                .formatted(mod("990301", "124"))));
+        assertEquals(0, r.writes(), r.report());
+        assertEquals(1591, modRow("990302").get("engine_volume_cc"));
     }
 
     @Test

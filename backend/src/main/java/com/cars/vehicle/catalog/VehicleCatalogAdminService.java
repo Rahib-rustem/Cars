@@ -50,7 +50,7 @@ public class VehicleCatalogAdminService {
      * (scripts/export-admin-catalog-edits.py) and the API id agree from the first moment —
      * the prefix can never clash with the source's numeric ids.
      */
-    static final String ADMIN_ID_PREFIX = "a";
+    public static final String ADMIN_ID_PREFIX = "a";
 
     private void logDeletion(VehicleCatalogDeletion.Entity entity, String legacyId, String makeLegacyId,
                              String modelLegacyId, String optionType, String name, String yearsLabel) {

@@ -8,8 +8,13 @@ generations, moved modifications, new fields never reached the DB (52 makes / 22
 After: one idempotent run that
   - inserts missing models, generations and modifications;
   - updates differing fields (names, years, photos, a modification's generation/body/fuel/
-    transmission/drive/cc/hp/seats/doors) — the JSON is the source-verified truth;
-  - never deletes: rows only the DB has are listed for a second confirmation;
+    transmission/drive/cc/hp/seats/doors) — the JSON is the source-verified truth; a value the JSON
+    empties (a spec written as null, a jsonb list/map it no longer has) is emptied in the DB too;
+  - deletes a generation/modification only the DB has when the JSON covers its model, it came from
+    the source (not an admin-added "a…" row), nobody edited it in the admin catalog, no listing
+    references it and — for a generation — no modification is left under it; other DB-only rows
+    stay and are listed (before 2026-11-21 nothing was deleted, so a generation the source renamed
+    or dropped stayed on the site next to its replacement). Full runs only, not with --make-id;
   - never overwrites a row hand-edited in the admin catalog (updated_at later than the last sync,
     tracked in source_synced_at, V104) — those are listed instead;
   - keeps only the first of two generations sharing an id in one model (K2, DB unique key) and
@@ -56,6 +61,11 @@ GEN_FIELDS = ["name", "years_label", "year_from", "year_to", "photo_url", "thumb
 MOD_FIELDS = ["generation_id", "category_id", "option_name", "generation_name_snapshot", "fuel_type_option_id",
               "gear_option_id", "transmission_option_id", "engine_capacity_liters", "engine_volume_cc", "power_hp",
               "seats", "doors", "photo_url", "thumbnail_url"]
+# Specs the JSON writes as an explicit null when the source gives none (an absent key is not a value).
+NULLABLE_SPECS = {"engine_capacity_liters": "engineCapacityLiters", "engine_volume_cc": "engineVolumeCc",
+                  "power_hp": "powerHp", "seats": "seats", "doors": "doors"}
+JSONB_FIELDS = {"offered_years", "years_label_by_category", "name_by_category", "shared_modifications", "seats_options"}
+ADMIN_ID_PREFIX = "a"  # VehicleCatalogAdminService.ADMIN_ID_PREFIX
 FIELD_AZ = {"name": "ad", "years_label": "illər", "year_from": "ilk il", "year_to": "son il", "photo_url": "şəkil",
             "thumbnail_url": "kiçik şəkil", "generation_id": "nəsil", "category_id": "ban", "option_name": "variant adı",
             "generation_name_snapshot": "nəsil adı (mod)", "fuel_type_option_id": "yanacaq",
@@ -136,17 +146,24 @@ def load_json(p: Path) -> Any:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def clears(field: str, src: dict[str, Any]) -> bool:
+    """The JSON empties this field: a spec it writes as null (the source gives none — Ford mod 75354's
+    volume), or a jsonb list/map it no longer has (labels that moved to a split-off variant)."""
+    if field in JSONB_FIELDS:
+        return True
+    key = NULLABLE_SPECS.get(field)
+    return key is not None and key in src and src[key] is None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--make-id", action="append", dest="make_ids")
-    # A field missing from the JSON is never written, so the DB keeps whatever it had. --clear names a
-    # field that must follow the JSON even when the JSON has none (2026-11-03: offered_years written
-    # from a crawl that sent the year as an open range — docs/catalog-parity/ROOT-CAUSES-PLAN.md §11).
+    # Kept so old commands still run: since 2026-11-21 every jsonb field (offered_years among them)
+    # follows the JSON even when the JSON has none — see clears().
     ap.add_argument("--clear", action="append", default=[], choices=["offered_years"],
-                    help="write NULL for this field where the JSON has no value")
+                    help="no-op: the JSON's empty values are always written now")
     args = ap.parse_args()
-    clear = set(args.clear)
 
     cols = {r["column_name"] for r in query(
         "select column_name from information_schema.columns where table_name='vehicle_generations'")}
@@ -231,8 +248,8 @@ def main() -> int:
     sql: list[str] = []
     plan: dict[str, list[str]] = {}
     later: dict[str, list[str]] = {}
-    counts = {k: 0 for k in ("model+", "model~", "gen+", "gen~", "mod+", "mod~", "edited", "k2", "dupmod", "only_db_gen",
-                             "only_db_mod", "unresolved")}
+    counts = {k: 0 for k in ("model+", "model~", "gen+", "gen~", "mod+", "mod~", "gen-", "mod-", "edited", "k2",
+                             "dupmod", "only_db_gen", "only_db_mod", "unresolved")}
     now = "now()"
 
     def note(make: str, line: str, bucket: dict[str, list[str]] = plan) -> None:
@@ -242,6 +259,10 @@ def main() -> int:
     model_names.update({mo["id"]: mo["name"] for mk in catalog["makes"] for g in mk.get("modelGroups") or []
                         for mo in g.get("models") or []})
     seen_mods: dict[str, str] = {}
+    # Models the JSON covers (only their DB-only rows may be deleted) and where each DB modification
+    # ends up — a generation keeps every modification still under it.
+    covered_model_ids: set[str] = set()
+    mod_generation = {k: r["generation_id"] for k, r in mods_db.items()}
 
     for shard_path in sorted(SHARDS.glob("[0-9]*.json"), key=lambda p: int(p.stem)):
         make_id = shard_path.stem
@@ -270,6 +291,7 @@ def main() -> int:
                 model_ref = f"(SELECT id FROM vehicle_models WHERE legacy_source_id = {q(mid)})"
             else:
                 model_ref = mrow["id"]
+                covered_model_ids.add(mrow["id"])
                 if name and mrow["name"] != name:
                     if edited(mrow):
                         counts["edited"] += 1
@@ -358,7 +380,7 @@ def main() -> int:
                 else:
                     gen_ref = grow["id"]
                     diff = [f for f in GEN_FIELDS
-                            if norm(grow[f]) != norm(want[f]) and (want[f] is not None or f in clear)]
+                            if norm(grow[f]) != norm(want[f]) and (want[f] is not None or clears(f, g))]
                     if diff:
                         if edited(grow):
                             counts["edited"] += 1
@@ -415,7 +437,7 @@ def main() -> int:
                             note(make_name, f"➕ {name} {g.get('name')}: modifikasiya {label}")
                             continue
                         diff = [f for f in MOD_FIELDS[1:]
-                                if (want_m[f] is not None or f in clear) and norm(mrow_m[f]) != norm(want_m[f])]
+                                if (want_m[f] is not None or clears(f, mod)) and norm(mrow_m[f]) != norm(want_m[f])]
                         moved = str(gen_ref) != str(mrow_m["generation_id"])
                         if not diff and not moved:
                             continue
@@ -427,6 +449,7 @@ def main() -> int:
                         if moved:
                             old = gen_db_by_id.get(str(mrow_m["generation_id"]) or "", {})
                             sets.append(f"generation_id = {gen_ref}")
+                            mod_generation[mod_id] = str(gen_ref)
                         sql.append(f"UPDATE vehicle_modifications SET {', '.join(sets)}, updated_at = {now}, "
                                    f"source_synced_at = {now} WHERE id = {mrow_m['id']};")
                         counts["mod~"] += 1
@@ -441,16 +464,67 @@ def main() -> int:
                             what.append("şəkil")
                         note(make_name, f"✏️ {name} mod {mod_id} ({label}): " + "; ".join(what))
 
-    # Rows only the DB has (never deleted here).
+    # Rows only the DB has: the source no longer lists them (renamed, split or dropped). Modifications
+    # first, so a generation emptied here can go too. A --make-id run sees only part of the JSON, so
+    # it deletes nothing.
     if not args.make_ids:
-        legacy_by_model_db = {r["id"]: r for r in models_db.values()}
+        models_by_db_id = {r["id"]: r for r in models_db.values()}
+        make_names = {r["id"]: r["name"] or "" for r in makes_db.values()}
+        listed_mods = {r["modification_id"] for r in query(
+            "select distinct modification_id from cars where modification_id is not null")}
+        # a listing names its generation by API id (public_id, else source id) inside its make + model
+        listed_gens = {r["k"] for r in query("select distinct lower(make) || '|' || lower(model) || '|' || generation_id "
+                                             "as k from cars where generation_id is not null")}
+
+        def keep_reason(row: dict[str, Any], model_id: str | None, listed: bool) -> str | None:
+            """"" — the JSON does not cover its model (not worth a report line); a reason — it stays;
+            None — it may be deleted."""
+            if model_id not in covered_model_ids:
+                return ""
+            if (row["legacy_source_id"] or "").startswith(ADMIN_ID_PREFIX):
+                return "adminkada əlavə edilib"
+            if edited(row):
+                return "adminkada dəyişdirilib"
+            return "elanda istifadə olunur" if listed else None
+
+        for mod_id, r in sorted(mods_db.items()):
+            if mod_id in seen_mods:
+                continue
+            grow = gen_db_by_id.get(r["generation_id"]) or {}
+            mrow = models_by_db_id.get(grow.get("model_id")) or {}
+            make = make_names.get(mrow.get("make_id"), "?")
+            keep = keep_reason(r, grow.get("model_id"), mod_id in listed_mods)
+            what = (f"{mrow.get('name')} {grow.get('name')} mod {mod_id} "
+                    f"({norm(r['engine_volume_cc'])}cc/{norm(r['power_hp'])}hp)")
+            if keep is None:
+                sql.append(f"DELETE FROM vehicle_modifications WHERE id = {r['id']};")
+                mod_generation.pop(mod_id, None)
+                counts["mod-"] += 1
+                note(make, f"➖ {what}: mənbədə yoxdur — silindi")
+            else:
+                counts["only_db_mod"] += 1
+                if keep:
+                    note(make, f"⏸ {what}: mənbədə yoxdur, {keep} — saxlanıldı", later)
+        gens_with_mods = set(mod_generation.values())
         for r in gens_db_rows:
-            if r["id"] not in matched_gen_ids:
-                mrow = legacy_by_model_db.get(r["model_id"]) or {}
+            if r["id"] in matched_gen_ids:
+                continue
+            mrow = models_by_db_id.get(r["model_id"]) or {}
+            make = make_names.get(mrow.get("make_id"), "?")
+            api_id = r.get("public_id") or r["legacy_source_id"]
+            keep = keep_reason(r, r["model_id"],
+                               f"{make.lower()}|{(mrow.get('name') or '').lower()}|{api_id}" in listed_gens)
+            if keep is None and r["id"] in gens_with_mods:
+                keep = "altında modifikasiya qalıb"
+            what = f"{mrow.get('name')}: nəsil {r['name']} ({r['years_label']})"
+            if keep is None:
+                sql.append(f"DELETE FROM vehicle_generations WHERE id = {r['id']};")
+                counts["gen-"] += 1
+                note(make, f"➖ {what}: mənbədə yoxdur — silindi")
+            else:
                 counts["only_db_gen"] += 1
-                note("— yalnız DB-də olan nəsillər", f"⏸ model {mrow.get('name')} (id {mrow.get('legacy_source_id')}): "
-                                                      f"{r['name']} ({r['years_label']})", later)
-        counts["only_db_mod"] = sum(1 for k in mods_db if k not in seen_mods)
+                note(make if keep else "— yalnız DB-də olan nəsillər",
+                     f"⏸ {what}" + (f": mənbədə yoxdur, {keep} — saxlanıldı" if keep else ""), later)
 
     head = [
         "# K1 — JSON → DB sinxron planı",
@@ -460,11 +534,13 @@ def main() -> int:
         "",
         f"**Əlavə:** {counts['model+']} model, {counts['gen+']} nəsil, {counts['mod+']} modifikasiya · "
         f"**Düzəliş:** {counts['model~']} model, {counts['gen~']} nəsil, {counts['mod~']} modifikasiya · "
+        f"**Silindi:** {counts['gen-']} nəsil, {counts['mod-']} modifikasiya · "
         f"**Toxunulmadı:** adminkada dəyişdirilmiş {counts['edited']}, K2 {counts['k2']}, JSON-da təkrar mod {counts['dupmod']}, "
-        f"həll olunmayan istinad {counts['unresolved']} · **Yalnız DB-də (silinmir):** {counts['only_db_gen']} nəsil, "
+        f"həll olunmayan istinad {counts['unresolved']} · **Yalnız DB-də (saxlanıldı):** {counts['only_db_gen']} nəsil, "
         f"{counts['only_db_mod']} modifikasiya",
         "",
-        "➕ əlavə · ✏️ düzəliş · ✋ adminkada əl ilə dəyişdirilib, toxunulmur · 🔁 təkrar id · ⏸ yalnız DB-də, silinmir · ⚠️ keçildi",
+        "➕ əlavə · ✏️ düzəliş · ➖ mənbədə yoxdur, silindi · ✋ adminkada əl ilə dəyişdirilib, toxunulmur · 🔁 təkrar id · "
+        "⏸ yalnız DB-də, saxlanıldı · ⚠️ keçildi",
         "",
     ]
     body: list[str] = []
