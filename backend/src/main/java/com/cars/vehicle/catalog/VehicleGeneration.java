@@ -78,6 +78,15 @@ public class VehicleGeneration {
     @Column(name = "name_by_category", columnDefinition = "jsonb")
     private java.util.Map<String, String> nameByCategory;
 
+    /**
+     * Modifications of a sibling generation (same source id) the source's form also lists under this
+     * one, with the years it lists them here (V121): [{"id": sourceModId, "offeredYears": [...]}].
+     * Null → none.
+     */
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "shared_modifications", columnDefinition = "jsonb")
+    private List<java.util.Map<String, Object>> sharedModifications;
+
     @Column(name = "photo_url")
     private String photoUrl;
 
