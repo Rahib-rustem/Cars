@@ -45,6 +45,7 @@ import java.io.InputStream;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -369,8 +370,9 @@ public class VehicleCatalogService {
             }
             for (int i : twins) {
                 VehicleGenerationEntry twin = entries.get(i);
-                if (twin == donor || (twin.getCategories() != null && !twin.getCategories().isEmpty())) {
-                    continue;
+                if (twin == donor || (twin.getCategories() != null && !twin.getCategories().isEmpty())
+                        || (twin.getSharedModifications() != null && !twin.getSharedModifications().isEmpty())) {
+                    continue; // has its own, or the source's exact list (V121) — no guessing from the sibling
                 }
                 List<VehicleGenerationCategoryEntry> copies = new ArrayList<>();
                 for (VehicleGenerationCategoryEntry c : donor.getCategories()) {
@@ -391,6 +393,76 @@ public class VehicleCatalogService {
                 twin.setCategories(copies);
             }
         }
+    }
+
+    /**
+     * The source lists some modifications under both variants of a split generation (same source id),
+     * each with its own years (V121, Ford Granada «I» / «I (US)»). The row hangs under one variant; the
+     * other carries {@code sharedModifications}. Each listed one is shown under that variant as well —
+     * same id (listings keep resolving), this generation's id and name, the years listed here — in the
+     * body it belongs to. Before 2026-11-21 these were offered under one variant only: Granada «I» lost
+     * its 1972–1974 sedan.
+     */
+    static void applySharedModifications(List<VehicleGenerationEntry> entries) {
+        if (entries == null) {
+            return;
+        }
+        Map<String, VehicleModificationEntry> byId = new HashMap<>();
+        Map<String, VehicleGenerationCategoryEntry> categoryOf = new HashMap<>();
+        for (VehicleGenerationEntry g : entries) {
+            for (VehicleGenerationCategoryEntry c : g.getCategories() == null ? List.<VehicleGenerationCategoryEntry>of() : g.getCategories()) {
+                for (VehicleModificationEntry m : c.getModifications() == null ? List.<VehicleModificationEntry>of() : c.getModifications()) {
+                    if (m.getId() != null && !byId.containsKey(m.getId())) {
+                        byId.put(m.getId(), m);
+                        categoryOf.put(m.getId(), c);
+                    }
+                }
+            }
+        }
+        for (VehicleGenerationEntry g : entries) {
+            if (g.getSharedModifications() == null || g.getSharedModifications().isEmpty()) {
+                continue;
+            }
+            List<VehicleGenerationCategoryEntry> cats = g.getCategories() == null
+                    ? new ArrayList<>() : new ArrayList<>(g.getCategories());
+            for (VehicleSharedModificationEntry shared : g.getSharedModifications()) {
+                VehicleModificationEntry source = byId.get(shared.getId());
+                if (source == null) {
+                    log.warn("Generation {} lists shared modification {} that no sibling has — skipped", g.getId(), shared.getId());
+                    continue;
+                }
+                if (source.getGenerationId() != null && source.getGenerationId().equals(g.getId())) {
+                    continue; // already its own
+                }
+                VehicleGenerationCategoryEntry sourceCat = categoryOf.get(shared.getId());
+                VehicleGenerationCategoryEntry target = cats.stream()
+                        .filter(c -> java.util.Objects.equals(c.getId(), sourceCat.getId()))
+                        .findFirst().orElse(null);
+                if (target == null) {
+                    target = new VehicleGenerationCategoryEntry();
+                    target.setId(sourceCat.getId());
+                    target.setName(sourceCat.getName());
+                    target.setIcon(sourceCat.getIcon());
+                    target.setModifications(new ArrayList<>());
+                    cats.add(target);
+                } else if (!(target.getModifications() instanceof ArrayList)) {
+                    target.setModifications(new ArrayList<>(target.getModifications() == null ? List.of() : target.getModifications()));
+                }
+                VehicleModificationEntry copy = objectMapperCopy(source);
+                copy.setGenerationId(g.getId());
+                copy.setGenerationName(g.getName());
+                copy.setOfferedYears(shared.getOfferedYears());
+                target.getModifications().add(copy);
+            }
+            g.setCategories(cats);
+        }
+    }
+
+    static List<VehicleSharedModificationEntry> toSharedEntries(List<Map<String, Object>> stored) {
+        if (stored == null || stored.isEmpty()) {
+            return null;
+        }
+        return stored.stream().map(m -> COPY_MAPPER.convertValue(m, VehicleSharedModificationEntry.class)).toList();
     }
 
     private static final com.fasterxml.jackson.databind.ObjectMapper COPY_MAPPER = new com.fasterxml.jackson.databind.ObjectMapper();
@@ -948,6 +1020,7 @@ public class VehicleCatalogService {
         copy.setOfferedYears(source.getOfferedYears());
         copy.setYearsLabelByCategory(source.getYearsLabelByCategory());
         copy.setNameByCategory(source.getNameByCategory());
+        copy.setSharedModifications(source.getSharedModifications());
         copy.setPhotoUrl(source.getPhotoUrl());
         copy.setThumbnailUrl(source.getThumbnailUrl());
         if (source.getCategories() == null) {
@@ -1106,6 +1179,7 @@ public class VehicleCatalogService {
             VehicleGenerationsFile file = objectMapper.readValue(in, VehicleGenerationsFile.class);
             if (file.getModels() != null) {
                 file.getModels().forEach(VehicleCatalogService::disambiguateDuplicateGenerationIds);
+                file.getModels().forEach(m -> applySharedModifications(m.getGenerations()));
             }
             return file;
         } catch (IOException ex) {
@@ -1161,6 +1235,8 @@ public class VehicleCatalogService {
             List<VehicleGenerationEntry> genEntries = gens.stream()
                     .map(dbGen -> toGenerationEntry(dbGen, dbModel, modsByGenerationId.getOrDefault(dbGen.getId(), List.of())))
                     .toList();
+            // the source's own list first: a twin that carries it is not a guess any more
+            applySharedModifications(genEntries);
             shareModificationsBetweenSourceTwins(gens, genEntries);
             modelEntry.setGenerations(genEntries);
             modelEntries.add(modelEntry);
@@ -1184,6 +1260,7 @@ public class VehicleCatalogService {
         genEntry.setOfferedYears(dbGen.getOfferedYears());
         genEntry.setYearsLabelByCategory(dbGen.getYearsLabelByCategory());
         genEntry.setNameByCategory(dbGen.getNameByCategory());
+        genEntry.setSharedModifications(toSharedEntries(dbGen.getSharedModifications()));
         genEntry.setPhotoUrl(dbGen.getPhotoUrl());
         genEntry.setThumbnailUrl(dbGen.getThumbnailUrl());
 

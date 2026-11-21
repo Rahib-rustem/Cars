@@ -39,9 +39,24 @@ class VehicleGenerationEntry {
     private java.util.Map<String, String> yearsLabelByCategory;
     /** Name the source's form shows under a body when it differs from name (V112). */
     private java.util.Map<String, String> nameByCategory;
+    /**
+     * Modifications the source lists under this generation that live under a sibling with the same
+     * source id (V121): the source shows them under both variants (Ford Granada id 32: «I» 1972–1977
+     * and «I (US)» 1975–1980 share six engines). One row per modification, so each sibling's years are
+     * kept here and the API shows the modification under this generation too.
+     */
+    private List<VehicleSharedModificationEntry> sharedModifications;
     private String photoUrl;
     private String thumbnailUrl;
     private List<VehicleGenerationCategoryEntry> categories;
+}
+
+/** A modification of a sibling generation the source also lists under this one, with its years here. */
+@Data
+@JsonIgnoreProperties(ignoreUnknown = true)
+class VehicleSharedModificationEntry {
+    private String id;
+    private List<Integer> offeredYears;
 }
 
 @Data
