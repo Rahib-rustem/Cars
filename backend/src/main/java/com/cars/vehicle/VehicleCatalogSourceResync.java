@@ -1,5 +1,6 @@
 package com.cars.vehicle;
 
+import com.cars.vehicle.catalog.VehicleCatalogAdminService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -40,8 +41,13 @@ import java.util.regex.Pattern;
  * the old catalog after a deploy because only the dev DB had ever been resynced).
  * <ul>
  *   <li>inserts missing models, generations and modifications;</li>
- *   <li>updates differing fields — the JSON is the source-verified truth;</li>
- *   <li>never deletes: rows only the DB has are listed in the report;</li>
+ *   <li>updates differing fields — the JSON is the source-verified truth; a value the JSON empties
+ *       (a spec written as null, a jsonb list/map it no longer has) is emptied in the DB too;</li>
+ *   <li>deletes a generation or modification only the DB has when the JSON covers its model, it came
+ *       from the source (not an admin-added "a…" row), nobody edited it in the admin catalog, no
+ *       listing references it and — for a generation — no modification is left under it; every
+ *       other DB-only row stays and is listed in the report (before 2026-11-21: never deleted, so
+ *       a generation the source renamed or dropped stayed on the site next to its replacement);</li>
  *   <li>never overwrites a row hand-edited in the admin catalog (updated_at later than its last
  *       sync, V104), nor re-inserts a row an admin deleted and the JSON still has (V107);</li>
  *   <li>K2: the source reuses one generation id for two generations of a model — JSON generations
@@ -55,7 +61,7 @@ import java.util.regex.Pattern;
 public class VehicleCatalogSourceResync {
 
     /** Bump when the resync rules change, so every environment resyncs once with the new rules. */
-    static final String RULES_VERSION = "1";
+    static final String RULES_VERSION = "2";
 
     private static final String CATALOG_PATH = "data/vehicle-catalog.json";
     private static final String SHARDS_PATTERN = "classpath*:data/vehicle-generations/*.json";
@@ -71,6 +77,9 @@ public class VehicleCatalogSourceResync {
     private static final Set<String> JSONB_FIELDS =
             Set.of("offered_years", "years_label_by_category", "name_by_category", "seats_options",
                     "shared_modifications");
+    /** Specs the JSON writes as an explicit null when the source gives none (an absent key is not a value). */
+    private static final Map<String, String> NULLABLE_SPECS = Map.of("engine_capacity_liters", "engineCapacityLiters",
+            "engine_volume_cc", "engineVolumeCc", "power_hp", "powerHp", "seats", "seats", "doors", "doors");
     private static final Set<String> PHOTO_FIELDS = Set.of("photo_url", "thumbnail_url");
     private static final Set<String> REF_FIELDS =
             Set.of("category_id", "fuel_type_option_id", "gear_option_id", "transmission_option_id");
@@ -159,8 +168,8 @@ public class VehicleCatalogSourceResync {
 
         Pass(boolean apply) {
             this.apply = apply;
-            for (String k : List.of("model+", "model~", "gen+", "gen~", "mod+", "mod~", "edited", "k2", "dupmod",
-                    "only_db_gen", "only_db_mod", "unresolved")) {
+            for (String k : List.of("model+", "model~", "gen+", "gen~", "mod+", "mod~", "gen-", "mod-", "edited", "k2",
+                    "dupmod", "only_db_gen", "only_db_mod", "unresolved")) {
                 counts.put(k, 0);
             }
         }
@@ -215,6 +224,11 @@ public class VehicleCatalogSourceResync {
 
             Set<String> matchedGenIds = new HashSet<>();
             Map<String, String> seenMods = new HashMap<>();
+            // Models the JSON covers (only their DB-only rows may be deleted) and where each DB
+            // modification ends up — a generation keeps every modification still under it.
+            Set<String> coveredModelIds = new HashSet<>();
+            Map<String, String> modGeneration = new HashMap<>();
+            modsDb.forEach((k, r) -> modGeneration.put(k, String.valueOf(r.get("generation_id"))));
 
             for (var shardEntry : sources.shards().entrySet()) {
                 String makeId = String.valueOf(shardEntry.getKey());
@@ -245,6 +259,7 @@ public class VehicleCatalogSourceResync {
                         note(plan, makeName, "➕ model " + name);
                     } else {
                         modelRef = mrow.get("id");
+                        coveredModelIds.add(String.valueOf(modelRef));
                         if (name != null && !name.isEmpty() && !name.equals(mrow.get("name"))) {
                             if (edited(mrow)) {
                                 bump("edited");
@@ -304,7 +319,8 @@ public class VehicleCatalogSourceResync {
                             matchedGenIds.add(String.valueOf(grow.get("id")));
                             genRef = grow.get("id");
                             List<String> diff = GEN_FIELDS.stream()
-                                    .filter(f -> want.get(f) != null && !same(grow.get(f), want.get(f))).toList();
+                                    .filter(f -> (want.get(f) != null || clears(f, g)) && !same(grow.get(f), want.get(f)))
+                                    .toList();
                             if (!diff.isEmpty()) {
                                 if (edited(grow)) {
                                     bump("edited");
@@ -388,7 +404,8 @@ public class VehicleCatalogSourceResync {
                                     continue;
                                 }
                                 List<String> diff = MOD_FIELDS.stream()
-                                        .filter(f -> wantM.get(f) != null && !same(mrowM.get(f), wantM.get(f))).toList();
+                                        .filter(f -> (wantM.get(f) != null || clears(f, mod))
+                                                && !same(mrowM.get(f), wantM.get(f))).toList();
                                 boolean moved = !Objects.equals(String.valueOf(genRef),
                                         String.valueOf(mrowM.get("generation_id")));
                                 if (diff.isEmpty() && !moved) {
@@ -400,6 +417,7 @@ public class VehicleCatalogSourceResync {
                                     continue;
                                 }
                                 update("vehicle_modifications", diff, wantM, mrowM.get("id"), moved ? genRef : null);
+                                modGeneration.put(modId, String.valueOf(genRef));
                                 bump("mod~");
                                 List<String> what = new ArrayList<>();
                                 diff.stream().filter(f -> !PHOTO_FIELDS.contains(f) && !REF_FIELDS.contains(f))
@@ -421,19 +439,90 @@ public class VehicleCatalogSourceResync {
                 }
             }
 
-            // Rows only the DB has (never deleted here).
+            // Rows only the DB has: the source no longer lists them (renamed, split or dropped).
+            // Modifications first, so a generation emptied here can go too.
             Map<String, Map<String, Object>> modelsByDbId = new HashMap<>();
             modelsDb.values().forEach(r -> modelsByDbId.put(String.valueOf(r.get("id")), r));
-            for (var r : gensDbRows) {
-                if (!matchedGenIds.contains(String.valueOf(r.get("id")))) {
-                    var mrow = modelsByDbId.getOrDefault(String.valueOf(r.get("model_id")), Map.of());
-                    bump("only_db_gen");
-                    note(later, "— yalnız DB-də olan nəsillər", "⏸ model " + mrow.get("name") + " (id "
-                            + mrow.get("legacy_source_id") + "): " + r.get("name") + " (" + r.get("years_label") + ")");
+            Map<String, String> makeNames = new HashMap<>();
+            makesDb.values().forEach(r -> makeNames.put(String.valueOf(r.get("id")), text(r.get("name"))));
+            Set<String> listedMods = new HashSet<>(jdbc.queryForList(
+                    "SELECT DISTINCT modification_id FROM cars WHERE modification_id IS NOT NULL", String.class));
+            // a listing names its generation by API id (public_id, else source id) inside its make + model
+            Set<String> listedGens = new HashSet<>(jdbc.queryForList("SELECT DISTINCT lower(make) || '|' || "
+                    + "lower(model) || '|' || generation_id FROM cars WHERE generation_id IS NOT NULL", String.class));
+            for (var e : new TreeMap<>(modsDb).entrySet()) {
+                if (seenMods.containsKey(e.getKey())) {
+                    continue;
+                }
+                var r = e.getValue();
+                var grow = genDbById.getOrDefault(String.valueOf(r.get("generation_id")), Map.of());
+                var mrow = modelsByDbId.getOrDefault(String.valueOf(grow.get("model_id")), Map.of());
+                String make = makeNames.getOrDefault(String.valueOf(mrow.get("make_id")), "?");
+                String keep = keepReason(r, String.valueOf(grow.get("model_id")), coveredModelIds,
+                        listedMods.contains(e.getKey()));
+                String what = mrow.get("name") + " " + grow.get("name") + " mod " + e.getKey() + " ("
+                        + shown(r.get("engine_volume_cc")) + "cc/" + shown(r.get("power_hp")) + "hp)";
+                if (keep == null) {
+                    if (apply) {
+                        jdbc.update("DELETE FROM vehicle_modifications WHERE id = ?", r.get("id"));
+                    }
+                    written();
+                    modGeneration.remove(e.getKey());
+                    bump("mod-");
+                    note(plan, make, "➖ " + what + ": mənbədə yoxdur — silindi");
+                } else {
+                    bump("only_db_mod");
+                    if (!keep.isEmpty()) {
+                        note(later, make, "⏸ " + what + ": mənbədə yoxdur, " + keep + " — saxlanıldı");
+                    }
                 }
             }
-            counts.put("only_db_mod", (int) modsDb.keySet().stream().filter(k -> !seenMods.containsKey(k)).count());
+            Set<String> gensWithMods = new HashSet<>(modGeneration.values());
+            for (var r : gensDbRows) {
+                String id = String.valueOf(r.get("id"));
+                if (matchedGenIds.contains(id)) {
+                    continue;
+                }
+                var mrow = modelsByDbId.getOrDefault(String.valueOf(r.get("model_id")), Map.of());
+                String make = makeNames.getOrDefault(String.valueOf(mrow.get("make_id")), "?");
+                String apiId = text(r.get("public_id") != null ? r.get("public_id") : r.get("legacy_source_id"));
+                String keep = keepReason(r, String.valueOf(r.get("model_id")), coveredModelIds,
+                        listedGens.contains(make.toLowerCase() + "|" + text(mrow.get("name")).toLowerCase() + "|" + apiId));
+                if (keep == null && gensWithMods.contains(id)) {
+                    keep = "altında modifikasiya qalıb";
+                }
+                String what = mrow.get("name") + ": nəsil " + r.get("name") + " (" + r.get("years_label") + ")";
+                if (keep == null) {
+                    if (apply) {
+                        jdbc.update("DELETE FROM vehicle_generations WHERE id = ?", r.get("id"));
+                    }
+                    written();
+                    bump("gen-");
+                    note(plan, make, "➖ " + what + ": mənbədə yoxdur — silindi");
+                } else {
+                    bump("only_db_gen");
+                    note(later, keep.isEmpty() ? "— yalnız DB-də olan nəsillər" : make,
+                            "⏸ " + what + (keep.isEmpty() ? "" : ": mənbədə yoxdur, " + keep + " — saxlanıldı"));
+                }
+            }
             return new Result(counts, report(), writes);
+        }
+
+        /**
+         * Why a DB-only row stays: "" when the JSON does not cover its model (nothing to compare
+         * with — not worth a report line), a reason otherwise; null → it may be deleted.
+         */
+        private String keepReason(Map<String, Object> row, String modelId, Set<String> coveredModelIds, boolean listed) {
+            if (!coveredModelIds.contains(modelId)) {
+                return "";
+            }
+            if (text(row.get("legacy_source_id")).startsWith(VehicleCatalogAdminService.ADMIN_ID_PREFIX)) {
+                return "adminkada əlavə edilib";
+            }
+            if (edited(row)) {
+                return "adminkada dəyişdirilib";
+            }
+            return listed ? "elanda istifadə olunur" : null;
         }
 
         private record GenPlan(JsonNode json, Map<String, Object> row, String publicId) {
@@ -540,13 +629,14 @@ public class VehicleCatalogSourceResync {
         private String report() {
             String head = "**Əlavə:** " + counts.get("model+") + " model, " + counts.get("gen+") + " nəsil, "
                     + counts.get("mod+") + " modifikasiya · **Düzəliş:** " + counts.get("model~") + " model, "
-                    + counts.get("gen~") + " nəsil, " + counts.get("mod~") + " modifikasiya · **Toxunulmadı:** "
+                    + counts.get("gen~") + " nəsil, " + counts.get("mod~") + " modifikasiya · **Silindi:** "
+                    + counts.get("gen-") + " nəsil, " + counts.get("mod-") + " modifikasiya · **Toxunulmadı:** "
                     + "adminkada dəyişdirilmiş " + counts.get("edited") + ", K2 " + counts.get("k2")
                     + ", JSON-da təkrar mod " + counts.get("dupmod") + ", həll olunmayan istinad "
-                    + counts.get("unresolved") + " · **Yalnız DB-də (silinmir):** " + counts.get("only_db_gen")
+                    + counts.get("unresolved") + " · **Yalnız DB-də (saxlanıldı):** " + counts.get("only_db_gen")
                     + " nəsil, " + counts.get("only_db_mod") + " modifikasiya";
-            StringBuilder sb = new StringBuilder(head).append("\n\n➕ əlavə · ✏️ düzəliş · ✋ adminkada əl ilə dəyişdirilib, "
-                    + "toxunulmur · 🔁 təkrar id · ⏸ yalnız DB-də, silinmir · ⚠️ keçildi\n");
+            StringBuilder sb = new StringBuilder(head).append("\n\n➕ əlavə · ✏️ düzəliş · ➖ mənbədə yoxdur, silindi · "
+                    + "✋ adminkada əl ilə dəyişdirilib, toxunulmur · 🔁 təkrar id · ⏸ yalnız DB-də, saxlanıldı · ⚠️ keçildi\n");
             Set<String> makes = new TreeSet<>(plan.keySet());
             makes.addAll(later.keySet());
             for (String make : makes) {
@@ -587,6 +677,18 @@ public class VehicleCatalogSourceResync {
         }
         return u.toLocalDateTime().truncatedTo(ChronoUnit.SECONDS)
                 .isAfter(b.toLocalDateTime().truncatedTo(ChronoUnit.SECONDS));
+    }
+
+    /**
+     * The JSON empties this field: a spec it writes as null (the source gives none — Ford mod 75354's
+     * volume), or a jsonb list/map it no longer has (labels that moved to a split-off variant).
+     */
+    private static boolean clears(String field, JsonNode json) {
+        if (JSONB_FIELDS.contains(field)) {
+            return true;
+        }
+        String key = NULLABLE_SPECS.get(field);
+        return key != null && json.has(key) && json.get(key).isNull();
     }
 
     private static boolean has(JsonNode obj, String key) {
