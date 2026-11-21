@@ -169,3 +169,30 @@ Model səviyyəsində canlı yoxlama siyahısı: `LIVE-RECHECK-QUEUE.md`. Marka 
 
 13. **Bir modifikasiya iki nəsil variantında (2026-11-21, V121, budaq `data/catalog-ford`)**: mənbə eyni nəsil id-sini illərə görə iki adla göstərəndə (K2, bölünür) bəzi modifikasiyaları **hər iki** variantda göstərir — Ford Granada id 32 «I» (1972–1977) və «I (US)» (1975–1980) 6 mühərriki bölüşür. Əvvəl: modifikasiya sətri bir nəslə bağlıdır (`legacy_source_id` unikal), `recheck-generation-variants.py` onu bir variantda saxlayırdı («yerində qalır»), digəri o mühərrikləri itirirdi — Granada «I» 1972–1974 sedan, Territory «CX (China)» 2018–2021 heç ban göstərmirdi; köhnə `shareModificationsBetweenSourceTwins` isə boş əkizə bacısının bütün modifikasiyalarını bacısının illəri ilə köçürürdü. İndi: sətir bir variantda qalır (id dəyişmir — elanlar pozulmur), digər variant onu `sharedModifications` ([{id, offeredYears}]) siyahısında öz illəri ilə saxlayır; JSON-da `sharedModifications`, DB-də `vehicle_generations.shared_modifications`; `VehicleCatalogService.applySharedModifications` hər iki yolda (JSON, DB) onu bu nəslin altında göstərir və köhnə təxmindən əvvəl işləyir. Bölgü skripti, `resync-catalog-db.py`, Java resync və backfill sahəni daşıyır. Testlər: `VehicleGenerationIdentityTest` (5 yeni), `scripts/test_recheck_generation_variants.py` (3 yeni).
 
+
+14. **Köçürmə mənbənin sildiyini də silir, boşaltdığını da boşaldır (2026-11-21, `RULES_VERSION` 2, budaq `fix/catalog-resync-removes-stale`)**: JSON-dan çıxarılan nəsil/modifikasiya DB-də qalırdı, JSON-da boş olan dəyər DB-də köhnə dəyəri ilə qalırdı. Ford tətbiqindən sonra dev DB-də Escape «IV» və F-150 «IX» yenilərinin yanında qaldı, mod 75354-ün həcmi boşalmadı (əl ilə düzəldildi); prod DB-də də eyni idi.
+   - **Əvvəl:** backend başlanğıcdakı resync (`VehicleCatalogSourceResync`) və `resync-catalog-db.py` yalnız əlavə edir və dəyişirdi. Yalnız DB-də olan sətirlər hesabatda «⏸ silinmir» yazılırdı. JSON-da `null` olan dəyər isə ümumiyyətlə yazılmırdı (yalnız `--clear offered_years` ilə).
+   - **İndi — silinmə:** yalnız DB-də olan nəsil/modifikasiya silinir, bu şərtlərin hamısı ödənəndə:
+     - JSON onun modelini əhatə edir;
+     - mənbədən gəlib (adminkada əlavə edilmiş «a…» id-li deyil);
+     - adminkada dəyişdirilməyib;
+     - heç bir elan ona istinad etmir (`cars.modification_id`; nəsil üçün marka + model + `cars.generation_id`);
+     - nəsil üçün: altında modifikasiya qalmayıb.
+
+     Əvvəlcə modifikasiyalar, sonra boşalan nəsillər silinir. Qalanlar «⏸ mənbədə yoxdur, <səbəb> — saxlanıldı» kimi hesabatda yazılır. `--make-id` ilə qismən işlədilən skript heç nə silmir.
+   - **İndi — boşaltma:** JSON-un açıq `null` yazdığı göstərici (litr, cc, at gücü, yer, qapı) və JSON-da olmayan jsonb sahələri (`offeredYears`, ban adları/illəri, `sharedModifications`, yer variantları) DB-də də boşaldılır. JSON-da açarın özü yoxdursa, dəyər toxunulmaz qalır. `--clear` bayrağı köhnə əmrlər üçün qalır, artıq heç nə etmir.
+   - **`RULES_VERSION` "1" → "2":** hər mühit (prod daxil) yeni jar ilə bir dəfə yenidən köçürür.
+   - **Dev DB-də quru yoxlama (2026-11-21):** 9 nəsil və 19 modifikasiya silinir, 89 modifikasiyanın qapı sayı boşaldılır (BMW 218 və s., JSON-da `doors: null`). Silinənlər yoxlanılıb, hamısını mənbə başqa yerə köçürüb:
+     - Mini Countryman III → «Countryman C/S» modelləri;
+     - VW Caravelle T5 → Transporter/Multivan;
+     - Mercedes Viano W447, C 43 AMG W206, Maybach 57 I, Chevrolet Monza «I (NA Market)», Ford Escort «III», Isuzu Trooper I və s.
+
+     Bunlar 2026-10-20 yoxlamasında (`d4353eba`) JSON-dan çıxarılmışdı, DB-də isə qalmışdı. 1 nəsil saxlanıldı (Mercedes Metris — modeli JSON-da yoxdur).
+   - **Testlər:** `VehicleCatalogSourceResyncIntegrationTest` — 8 yeni test:
+     - mənbənin sildiyi nəsil və modifikasiya silinir;
+     - K2 variantı silinir;
+     - elanın istifadə etdiyi sətir qalır (2 test);
+     - admin sətri qalır;
+     - JSON-un əhatə etmədiyi modelə toxunulmur;
+     - açıq `null` boşaldılır;
+     - açarın olmaması boşaltmır.
