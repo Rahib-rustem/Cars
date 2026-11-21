@@ -62,13 +62,15 @@ public class VehicleCatalogSourceResync {
     private static final Pattern SHARD_NAME = Pattern.compile("(\\d+)\\.json");
 
     private static final List<String> GEN_FIELDS = List.of("name", "years_label", "year_from", "year_to",
-            "photo_url", "thumbnail_url", "offered_years", "years_label_by_category", "name_by_category");
+            "photo_url", "thumbnail_url", "offered_years", "years_label_by_category", "name_by_category",
+            "shared_modifications");
     private static final List<String> MOD_FIELDS = List.of("category_id", "option_name", "generation_name_snapshot",
             "fuel_type_option_id", "gear_option_id", "transmission_option_id", "engine_capacity_liters",
             "engine_volume_cc", "power_hp", "seats", "doors", "photo_url", "thumbnail_url", "seats_options",
             "offered_years");
     private static final Set<String> JSONB_FIELDS =
-            Set.of("offered_years", "years_label_by_category", "name_by_category", "seats_options");
+            Set.of("offered_years", "years_label_by_category", "name_by_category", "seats_options",
+                    "shared_modifications");
     private static final Set<String> PHOTO_FIELDS = Set.of("photo_url", "thumbnail_url");
     private static final Set<String> REF_FIELDS =
             Set.of("category_id", "fuel_type_option_id", "gear_option_id", "transmission_option_id");
@@ -81,7 +83,23 @@ public class VehicleCatalogSourceResync {
             Map.entry("engine_capacity_liters", "litr"), Map.entry("engine_volume_cc", "cc"),
             Map.entry("power_hp", "at gücü"), Map.entry("seats", "yer"), Map.entry("doors", "qapı"),
             Map.entry("offered_years", "formada göstərildiyi illər"), Map.entry("seats_options", "yer variantları"),
-            Map.entry("years_label_by_category", "bana görə illər"), Map.entry("name_by_category", "bana görə ad"));
+            Map.entry("years_label_by_category", "bana görə illər"), Map.entry("name_by_category", "bana görə ad"),
+            Map.entry("shared_modifications", "bacı nəsillə ortaq modifikasiyalar"));
+
+    /** The jsonb shape of V121's shared_modifications for an entity write (null → none). */
+    static List<Map<String, Object>> sharedModificationsColumn(List<VehicleSharedModificationEntry> shared) {
+        if (shared == null || shared.isEmpty()) {
+            return null;
+        }
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (VehicleSharedModificationEntry e : shared) {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("id", e.getId());
+            m.put("offeredYears", e.getOfferedYears());
+            out.add(m);
+        }
+        return out;
+    }
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
@@ -265,6 +283,7 @@ public class VehicleCatalogSourceResync {
                         want.put("offered_years", value(g.get("offeredYears")));
                         want.put("years_label_by_category", value(g.get("yearsLabelByCategory")));
                         want.put("name_by_category", value(g.get("nameByCategory")));
+                        want.put("shared_modifications", value(g.get("sharedModifications")));
 
                         Object genRef;
                         if (grow == null) {

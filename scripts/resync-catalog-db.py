@@ -62,7 +62,8 @@ FIELD_AZ = {"name": "ad", "years_label": "illər", "year_from": "ilk il", "year_
             "gear_option_id": "ötürücü", "transmission_option_id": "qutu", "engine_capacity_liters": "litr",
             "engine_volume_cc": "cc", "power_hp": "at gücü", "seats": "yer", "doors": "qapı",
             "offered_years": "formada göstərildiyi illər", "seats_options": "yer variantları",
-            "years_label_by_category": "bana görə illər", "name_by_category": "bana görə ad"}
+            "years_label_by_category": "bana görə illər", "name_by_category": "bana görə ad",
+            "shared_modifications": "bacı nəsillə ortaq modifikasiyalar"}
 
 
 # ── DB access ────────────────────────────────────────────────────────────────────────────────
@@ -96,9 +97,13 @@ def execute_file(sql: str) -> None:
 def jsonb_text(v: list[Any] | dict[str, Any]) -> str:
     """The text Postgres prints for a jsonb array ("[7, 8]") or object (keys shortest first, then
     bytewise — jsonb's own order) — so DB and JSON values compare equal."""
-    if isinstance(v, dict):
-        v = {k: v[k] for k in sorted(v, key=lambda k: (len(k.encode()), k.encode()))}
-    return json.dumps(v, ensure_ascii=False, separators=(", ", ": "))
+    def order(x: Any) -> Any:  # nested too: shared_modifications is a list of objects (V121)
+        if isinstance(x, dict):
+            return {k: order(x[k]) for k in sorted(x, key=lambda k: (len(k.encode()), k.encode()))}
+        if isinstance(x, list):
+            return [order(i) for i in x]
+        return x
+    return json.dumps(order(v), ensure_ascii=False, separators=(", ", ": "))
 
 
 def q(v: Any) -> str:
@@ -175,6 +180,12 @@ def main() -> int:
     elif args.apply:
         print("DB has no name_by_category column yet — start the backend once so Flyway applies V112.", file=sys.stderr)
         return 2
+    # V121: modifications of a sibling generation (same source id) the source also lists under this one
+    if "shared_modifications" in cols:
+        GEN_FIELDS.append("shared_modifications")
+    elif args.apply:
+        print("DB has no shared_modifications column yet — start the backend once so Flyway applies V121.", file=sys.stderr)
+        return 2
 
     catalog = load_json(CATALOG)
     makes_db = {r["legacy_source_id"]: r for r in query("select id, legacy_source_id, name from vehicle_makes")}
@@ -185,6 +196,7 @@ def main() -> int:
                          + ("g.offered_years, " if "offered_years" in GEN_FIELDS else "")
                          + ("g.years_label_by_category, " if "years_label_by_category" in GEN_FIELDS else "")
                          + ("g.name_by_category, " if "name_by_category" in GEN_FIELDS else "")
+                         + ("g.shared_modifications, " if "shared_modifications" in GEN_FIELDS else "")
                          + ("g.public_id" if has_public else "NULL AS public_id") + " from vehicle_generations g")
     gens_db_by_key: dict[tuple[str, str], list[dict[str, Any]]] = {}
     for r in sorted(gens_db_rows, key=lambda r: int(r["id"])):
@@ -324,7 +336,8 @@ def main() -> int:
                         "year_to": g.get("yearTo"), "photo_url": g.get("photoUrl"), "thumbnail_url": g.get("thumbnailUrl"),
                         "offered_years": g.get("offeredYears") or None,
                         "years_label_by_category": g.get("yearsLabelByCategory") or None,
-                        "name_by_category": g.get("nameByCategory") or None}
+                        "name_by_category": g.get("nameByCategory") or None,
+                        "shared_modifications": g.get("sharedModifications") or None}
                 if grow is not None:
                     matched_gen_ids.add(grow["id"])
                 if grow is None:

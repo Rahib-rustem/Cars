@@ -152,10 +152,18 @@ def split(model: dict[str, Any], gen_id: str, variants: dict[str, dict[str, Any]
         for mid in mods:
             seen_in.setdefault(mid, []).append(label)
     shared = {mid for mid, ls in seen_in.items() if len(ls) > 1}
-    for mid in sorted(shared):
-        lines.append(f"  ⚠️ mod {mid} mənbədə iki nəsildə: {seen_in[mid]} — yerində qalır")
     our_mods = {str(m.get("id")): (c, m) for c in ours.get("categories") or [] for m in c.get("modifications") or []}
     keep_label = next((l for l in variants if posting.parse_generation_label(l)[0] == ours.get("name")), None)
+    # A modification the source lists under two variants (2026-11-21, Ford Granada «I» / «I (US)»): its
+    # row stays under one of them (the kept generation when it is among them) and every other variant
+    # lists it in sharedModifications with its own years — the catalog shows it under each (V121).
+    # Before, it stayed under one variant only and the other lost those engines (Granada «I» 1972 sedan).
+    owner_of = {mid: (keep_label if keep_label in seen_in[mid] else seen_in[mid][0]) for mid in shared}
+    for mid in sorted(shared):
+        lines.append(f"  ↔ mod {mid} mənbədə iki nəsildə: {seen_in[mid]} — sətir «{owner_of[mid]}»-də, digərində ortaq siyahıda")
+    def shared_list(label: str) -> list[dict[str, Any]]:
+        return [{"id": mid, "offeredYears": sorted(by_variant[label][mid]["years"])}
+                for mid in sorted(shared) if label in seen_in[mid] and owner_of[mid] != label and mid in our_mods]
     new_gens: list[dict[str, Any]] = []
     for label, v in variants.items():
         name, years_label = posting.parse_generation_label(label)
@@ -163,7 +171,7 @@ def split(model: dict[str, Any], gen_id: str, variants: dict[str, dict[str, Any]
         missing = sorted(m for m in mods if m not in our_mods and m not in shared)
         if missing:
             lines.append(f"  ⚠️ {name} ({years_label}): mənbədəki {len(missing)} mod bizdə yoxdur — {missing[:8]} (bu skript əlavə etmir)")
-        mine = sorted(m for m in mods if m in our_mods and m not in shared)
+        mine = sorted(m for m in mods if m in our_mods and (m not in shared or owner_of[m] == label))
         lines.append(f"  - {name} ({years_label}): illər {v['years']} · ban {sorted(v['bodies'].values())} · {len(mine)} mod")
         if label == keep_label:
             continue
@@ -173,6 +181,9 @@ def split(model: dict[str, Any], gen_id: str, variants: dict[str, dict[str, Any]
                     "yearFrom": int(y_from.strip()) if y_from.strip().isdigit() else None,
                     "yearTo": int(y_to.strip()) if y_to.strip().isdigit() else None,
                     "offeredYears": v["years"], "photoUrl": None, "thumbnailUrl": None})
+        gen.pop("sharedModifications", None)
+        if shared_list(label):
+            gen["sharedModifications"] = shared_list(label)
         cats: dict[str, dict[str, Any]] = {}
         for mid in mine:
             c, m = our_mods[mid]
@@ -191,6 +202,10 @@ def split(model: dict[str, Any], gen_id: str, variants: dict[str, dict[str, Any]
     if not apply:
         return lines
     ours["offeredYears"] = variants[keep_label]["years"]
+    if shared_list(keep_label):
+        ours["sharedModifications"] = shared_list(keep_label)
+    else:
+        ours.pop("sharedModifications", None)
     # A per-body label that was really another variant now lives on that variant's own generation —
     # left here, BMW 315 1975 sedan still read "I (1934 – 1937)" after the split (2026-11-11).
     for key, field in (("nameByCategory", "name"), ("yearsLabelByCategory", "yearsLabel")):

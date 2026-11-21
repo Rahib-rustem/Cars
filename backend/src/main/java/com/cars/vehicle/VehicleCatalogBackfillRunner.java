@@ -383,6 +383,7 @@ public class VehicleCatalogBackfillRunner implements ApplicationRunner {
                                 .offeredYears(genEntry.getOfferedYears())
                                 .yearsLabelByCategory(genEntry.getYearsLabelByCategory())
                                 .nameByCategory(genEntry.getNameByCategory())
+                                .sharedModifications(VehicleCatalogSourceResync.sharedModificationsColumn(genEntry.getSharedModifications()))
                                 .photoUrl(genEntry.getPhotoUrl())
                                 .thumbnailUrl(genEntry.getThumbnailUrl())
                                 .build());
