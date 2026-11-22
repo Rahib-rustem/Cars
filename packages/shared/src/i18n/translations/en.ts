@@ -2033,6 +2033,7 @@ const en: TranslationDictionary = {
   'footer.mobileApp.appStore': 'App Store',
   'footer.mobileApp.googlePlay': 'Google Play',
   'footer.copyright':     '© {{year}} Avtoline. All rights reserved.',
+  'footer.legalEntity':   'Sole proprietor Rüstəmzadə Dünya Polad qızı · Tax ID (VÖEN) 1009849992',
 
   'page.toc':             'Contents',
   'page.lastUpdated':     'Last updated',

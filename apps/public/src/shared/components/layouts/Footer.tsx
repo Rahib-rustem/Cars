@@ -20,7 +20,9 @@ export async function Footer() {
           <FooterSeoHubs />
         </Suspense>
         <div className="mt-10 border-t border-gray-100 pt-6 text-center text-sm text-gray-500">
-          {t('footer.copyright', { year: String(year) })}
+          <p>{t('footer.copyright', { year: String(year) })}</p>
+          {/* legal name exactly as on the tax certificate: Meta business verification matches it to the site */}
+          <p className="mt-1 text-xs text-gray-400">{t('footer.legalEntity')}</p>
         </div>
       </div>
     </footer>

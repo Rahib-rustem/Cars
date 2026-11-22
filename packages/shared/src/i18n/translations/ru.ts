@@ -2032,6 +2032,7 @@ const ru: TranslationDictionary = {
   'footer.mobileApp.appStore': 'App Store',
   'footer.mobileApp.googlePlay': 'Google Play',
   'footer.copyright':     '© {{year}} Avtoline. Все права защищены.',
+  'footer.legalEntity':   'Индивидуальный предприниматель Rüstəmzadə Dünya Polad qızı · ИНН (VÖEN) 1009849992',
 
   'page.toc':             'Содержание',
   'page.lastUpdated':     'Последнее обновление',
