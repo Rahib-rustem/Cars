@@ -286,6 +286,12 @@ abstract class AppLocalizations {
   /// **'Bütün modellər'**
   String get catalogAllModels;
 
+  /// No description provided for @listingModelMatched.
+  ///
+  /// In az, this message translates to:
+  /// **'{model} bu qrupdadır'**
+  String listingModelMatched(String model);
+
   /// No description provided for @catalogFilterPriceRange.
   ///
   /// In az, this message translates to:
@@ -2359,7 +2365,7 @@ abstract class AppLocalizations {
   /// No description provided for @salonIncomplete.
   ///
   /// In az, this message translates to:
-  /// **'Təsdiqə göndərmək üçün şirkət adı və telefon lazımdır.'**
+  /// **'Təsdiqə göndərmək üçün şirkət adını daxil edin.'**
   String get salonIncomplete;
 
   /// No description provided for @salonSaveError.

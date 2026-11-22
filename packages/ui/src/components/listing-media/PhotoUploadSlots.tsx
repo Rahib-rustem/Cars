@@ -285,7 +285,8 @@ export function PhotoUploadSlots({
 
   function collectImageFiles(dt: DataTransfer | null): File[] {
     if (!dt?.files?.length) return [];
-    return Array.from(dt.files).filter((f) => f.type.startsWith('image/'));
+    // a file the OS gave no type (no extension) still goes to the bytes check, not the bin
+    return Array.from(dt.files).filter((f) => !f.type || f.type.startsWith('image/'));
   }
 
   return (

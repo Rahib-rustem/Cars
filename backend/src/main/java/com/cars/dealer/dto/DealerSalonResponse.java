@@ -43,7 +43,6 @@ public class DealerSalonResponse {
         boolean pendingReview = status == SalonStatus.PENDING_REVIEW
                 || changeStatus == ProfileChangeStatus.PENDING;
         SalonProfileData published = publishedFrom(dealer);
-        boolean profileComplete = isProfileComplete(published);
 
         return DealerSalonResponse.builder()
                 .dealerId(dealer.getId())
@@ -58,7 +57,11 @@ public class DealerSalonResponse {
                 .slug(dealer.getSlug())
                 .published(published)
                 .pending(normalizePendingCovers(dealer.getPendingProfile()))
-                .canActivate(status == SalonStatus.READY && profileComplete && changeStatus != ProfileChangeStatus.PENDING)
+                // Same gate as DealerSalonService.activate(): a name and a reachable phone (the
+                // login phone stands in). Before 2026-11-14 this asked for a logo and a cover, so
+                // a salon approved without them — which activate() accepts — never got the button.
+                .canActivate(status == SalonStatus.READY && isPublishable(published)
+                        && changeStatus != ProfileChangeStatus.PENDING)
                 .canDeactivate(status == SalonStatus.ACTIVE)
                 .canSubmit(!pendingReview && (status == SalonStatus.NONE
                         || status == SalonStatus.DRAFT
@@ -117,6 +120,11 @@ public class DealerSalonResponse {
                 .offersWarranty(Boolean.TRUE.equals(dealer.getOffersWarranty()))
                 .offersTestDrive(Boolean.TRUE.equals(dealer.getOffersTestDrive()))
                 .build();
+    }
+
+    /** Publishable = DealerSalonService#requirePublishable: a company name and a phone. */
+    public static boolean isPublishable(SalonProfileData profile) {
+        return profile != null && hasText(profile.getCompanyName()) && hasText(profile.getPhone());
     }
 
     public static boolean isProfileComplete(SalonProfileData profile) {

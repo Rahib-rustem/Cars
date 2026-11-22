@@ -59,4 +59,17 @@ describe('salon activity tagline', () => {
     expect(toPayload(form({ tagline: '  Lizing  ' })).tagline).toBe('Lizing');
     expect(toPayload(form({ tagline: '   ' })).tagline).toBe('');
   });
+
+  it('sends a cleared optional field as "" so the server removes it (2026-11-14)', () => {
+    const payload = toPayload(form({ website: '  ', phone: '', email: '', whatsapp: '', workingHours: '', city: '', description: '', logoUrl: '' }));
+    for (const key of ['website', 'phone', 'email', 'whatsapp', 'workingHours', 'city', 'description', 'logoUrl'] as const) {
+      expect(payload[key]).toBe('');
+    }
+  });
+
+  it('keeps a filled field trimmed and never blanks the company name', () => {
+    const payload = toPayload(form({ website: ' https://x.az ', companyName: '   ' }));
+    expect(payload.website).toBe('https://x.az');
+    expect(payload.companyName).toBeUndefined();
+  });
 });

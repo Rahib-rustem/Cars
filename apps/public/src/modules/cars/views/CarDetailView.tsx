@@ -102,7 +102,10 @@ export async function CarDetailView({ slug }: CarDetailViewProps) {
   // is the single source of truth for whether the info card renders. Do NOT gate this on
   // car.dealerVerified — that field is narrowly salon-only (see CarResponse.java).
   const salonDealer = car.dealerSlug ? await getDealer(car.dealerSlug) : null;
-  const isOfficialDealer = Boolean(car.dealerOfficialRepresentative || salonDealer?.officialRepresentative || car.isOfficial);
+  // Official for THIS listing's make (backend: live official dealer + an active grant for the
+  // make). Not the dealer-wide flag — before 2026-11-14 an official BMW dealer's Toyota showed
+  // the "Rəsmi nümayəndə" seal too.
+  const isOfficialDealer = Boolean(car.dealerOfficialRepresentative || car.isOfficial);
   // Same precedence as the card-level isSalonBadgeActive (packages/shared/listing-badges):
   // official and by-order both take priority over the plain Salon sticker. Previously this
   // never showed on the detail page at all (SalonInfoCard covered the identity instead) —

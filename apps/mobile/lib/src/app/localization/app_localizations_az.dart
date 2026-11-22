@@ -106,6 +106,11 @@ class AppLocalizationsAz extends AppLocalizations {
   String get catalogAllModels => 'Bütün modellər';
 
   @override
+  String listingModelMatched(String model) {
+    return '$model bu qrupdadır';
+  }
+
+  @override
   String get catalogFilterPriceRange => 'Qiymət (₼)';
 
   @override
@@ -1217,7 +1222,7 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get salonIncomplete =>
-      'Təsdiqə göndərmək üçün şirkət adı və telefon lazımdır.';
+      'Təsdiqə göndərmək üçün şirkət adını daxil edin.';
 
   @override
   String get salonSaveError => 'Salon profili yenilənmədi. Yenidən cəhd edin.';

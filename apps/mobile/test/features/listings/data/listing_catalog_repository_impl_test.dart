@@ -87,6 +87,21 @@ void main() {
     expect(makes.single.logoUrl, 'https://cdn.test/bmw.png');
   });
 
+  test('maps a model group\'s own models, so a local search for «C 300» '
+      'finds C-Class (2026-11-16)', () async {
+    final repository = ListingCatalogRepositoryImpl(
+      _RemoteWithModelGroup(),
+      const FailureMapper(),
+    );
+
+    final result = await repository.getModels('4');
+
+    final models = (result as Success<List<ListingCatalogOption>>).value;
+    expect(models.first.memberModels, ['C 200', 'C 300 4MATIC']);
+    expect(models.first.memberMatching('c 300'), 'C 300 4MATIC');
+    expect(models.last.memberModels, isEmpty);
+  });
+
   test('maps the color swatch hex', () async {
     final repository = ListingCatalogRepositoryImpl(
       _RemoteWithColorHex(),
@@ -242,6 +257,37 @@ final class _RemoteWithMakeLogo implements ListingCatalogRemoteDataSource {
   @override
   Future<List<VehiclePickerModelResponse>> getModels(String makeId) async =>
       const [];
+
+  @override
+  Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();
+  @override
+  Future<List<CityResponse>> getCities({String? search}) async => const [];
+
+  @override
+  Future<VehicleModelProfileResponse> getProfile(
+    ListingVehicleProfileQuery query,
+  ) async => VehicleModelProfileResponse();
+}
+
+final class _RemoteWithModelGroup implements ListingCatalogRemoteDataSource {
+  @override
+  Future<List<VehicleMakeResponse>> getMakes({String? search}) async =>
+      const [];
+
+  @override
+  Future<VehicleMakesGroupedResponse> getMakesGrouped() async =>
+      VehicleMakesGroupedResponse(popular: const [], other: const []);
+
+  @override
+  Future<List<VehiclePickerModelResponse>> getModels(String makeId) async => [
+    VehiclePickerModelResponse(
+      id: 'group-1',
+      name: 'C-Class',
+      series: true,
+      memberModels: const ['C 200', 'C 300 4MATIC'],
+    ),
+    VehiclePickerModelResponse(id: '77', name: 'Vito', series: false),
+  ];
 
   @override
   Future<VehicleMetaResponse> getMeta() async => VehicleMetaResponse();

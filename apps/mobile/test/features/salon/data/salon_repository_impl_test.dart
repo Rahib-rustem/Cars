@@ -119,6 +119,26 @@ void main() {
     },
   );
 
+  test(
+    'a cleared optional field goes out as an empty string so the server removes it',
+    () async {
+      final remote = _FakeRemote(response: activeResponse());
+
+      await repository(remote).submit(const SalonProfile(companyName: 'Berlin Avto Test'));
+
+      final sent = remote.lastSubmitRequest!;
+      // null was dropped from the JSON before 2026-11-14 and the old value stayed
+      expect(sent.website, '');
+      expect(sent.phone, '');
+      expect(sent.email, '');
+      expect(sent.whatsapp, '');
+      expect(sent.workingHours, '');
+      expect(sent.city, '');
+      expect(sent.description, '');
+      expect(sent.logoUrl, '');
+    },
+  );
+
   test('saveDraft maps a remote failure instead of throwing', () async {
     final result = await repository(
       _FakeRemote(saveDraftError: const _TransportError()),

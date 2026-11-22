@@ -5918,6 +5918,15 @@
           "id" : {
             "type" : "string"
           },
+          "matchedModel" : {
+            "type" : "string"
+          },
+          "memberModels" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
           "name" : {
             "type" : "string"
           },

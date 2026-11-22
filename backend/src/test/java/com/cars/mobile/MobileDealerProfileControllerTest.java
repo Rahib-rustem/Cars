@@ -70,6 +70,12 @@ class MobileDealerProfileControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.companyName").value("Mobile Profile Test Salon"))
                 .andExpect(jsonPath("$.slug").value(dealer.getSlug()))
+                // the admin trust flag, not "published" (2026-11-14) — this salon was never verified
+                .andExpect(jsonPath("$.verified").value(false));
+
+        dealer.setVerified(true);
+        dealerRepository.save(dealer);
+        mockMvc.perform(get("/api/mobile/v1/dealer/profile/{slug}", dealer.getSlug()))
                 .andExpect(jsonPath("$.verified").value(true));
     }
 

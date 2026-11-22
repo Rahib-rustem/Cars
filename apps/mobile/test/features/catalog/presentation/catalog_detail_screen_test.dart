@@ -748,6 +748,87 @@ void main() {
     },
   );
 
+  group(
+    'the "Rəsmi nümayəndə" seal follows the listing\'s make (2026-11-14)',
+    () {
+      Future<void> pumpDealerListing(
+        WidgetTester tester,
+        CatalogDetail detail,
+      ) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              catalogRepositoryProvider.overrideWithValue(
+                _DetailRepository(detail),
+              ),
+              dealerRepositoryProvider.overrideWithValue(
+                _FakeDealerRepository(
+                  const Success(
+                    DealerProfile(
+                      id: 1,
+                      companyName: 'Mitsubishi Azerbaijan',
+                      slug: 'mitsubishi-azerbaijan',
+                    ),
+                  ),
+                ),
+              ),
+              phoneDialerProvider.overrideWithValue(_FakePhoneDialer()),
+              contentSharerProvider.overrideWithValue(_FakeContentSharer()),
+              appEnvironmentProvider.overrideWithValue(
+                AppEnvironment.development,
+              ),
+            ],
+            child: MaterialApp(
+              locale: const Locale('az'),
+              theme: AppTheme.light(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: CatalogDetailScreen(listingId: detail.id),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('a by-order listing of the granted make carries the seal', (
+        tester,
+      ) async {
+        // isOfficial is false for by-order listings; the make's grant decides
+        await pumpDealerListing(
+          tester,
+          const CatalogDetail(
+            id: 21,
+            make: 'Mitsubishi',
+            model: 'L200',
+            media: [],
+            dealerSlug: 'mitsubishi-azerbaijan',
+            availableByOrder: true,
+            dealerOfficialRepresentative: true,
+          ),
+        );
+        expect(find.text('Rəsmi nümayəndə'), findsOneWidget);
+      });
+
+      testWidgets('an official dealer\'s listing of another make has no seal', (
+        tester,
+      ) async {
+        // before 2026-11-14 the dealer-wide flag put the seal on every make the salon sold
+        await pumpDealerListing(
+          tester,
+          const CatalogDetail(
+            id: 22,
+            make: 'Hyundai',
+            model: 'Tucson',
+            media: [],
+            dealerSlug: 'mitsubishi-azerbaijan',
+          ),
+        );
+        expect(find.text('Mitsubishi Azerbaijan'), findsWidgets);
+        expect(find.text('Rəsmi nümayəndə'), findsNothing);
+      });
+    },
+  );
+
   testWidgets('a sold listing shows a sold banner, a struck-through price, a '
       'greyscaled gallery, and hides the contact/inquiry actions entirely — '
       'previously a sold car rendered exactly like a live, callable one', (
@@ -841,12 +922,7 @@ void main() {
   );
 
   group('report listing', () {
-    const detail = CatalogDetail(
-      id: 42,
-      make: 'BMW',
-      model: 'X5',
-      media: [],
-    );
+    const detail = CatalogDetail(id: 42, make: 'BMW', model: 'X5', media: []);
 
     testWidgets(
       'the close button dismisses the sheet — the default drag/tap-outside '
@@ -940,7 +1016,10 @@ void main() {
         await tester.tap(find.byType(CatalogReportAction));
         await tester.pumpAndSettle();
         await _pickReportReason(tester, 'Digər');
-        await tester.enterText(find.byType(TextField), 'Saxta qiymət göstərilib');
+        await tester.enterText(
+          find.byType(TextField),
+          'Saxta qiymət göstərilib',
+        );
         await tester.tap(find.text('Göndər'));
         await tester.pumpAndSettle();
 
@@ -995,7 +1074,10 @@ void main() {
         await tester.tap(find.byType(CatalogReportAction));
         await tester.pumpAndSettle();
         await _pickReportReason(tester, 'Digər');
-        await tester.enterText(find.byType(TextField), 'Saxta qiymət göstərilib');
+        await tester.enterText(
+          find.byType(TextField),
+          'Saxta qiymət göstərilib',
+        );
         await tester.tap(find.text('Göndər'));
         await tester.pumpAndSettle();
 
@@ -1045,7 +1127,9 @@ void main() {
         expect(find.text('Siz bu elanı artıq şikayət etmisiniz'), findsNothing);
         expect(
           find.byWidgetPredicate(
-            (w) => w is Tooltip && w.message == 'Siz bu elanı artıq şikayət etmisiniz',
+            (w) =>
+                w is Tooltip &&
+                w.message == 'Siz bu elanı artıq şikayət etmisiniz',
           ),
           findsOneWidget,
         );

@@ -17,6 +17,14 @@ void main() {
       expect(publishable.isPublishable, isTrue);
     });
 
+    test('the salon phone is optional — the sign-in phone stands in for it', () {
+      expect(const SalonProfile(companyName: 'Berlin Avto Test').isPublishable, isTrue);
+    });
+
+    test('a company name is required', () {
+      expect(const SalonProfile(companyName: '  ', phone: '+994501234567').isPublishable, isFalse);
+    });
+
     test(
       'logo and cover are not required — same minimal gate as backend requirePublishable()',
       () {
@@ -47,10 +55,6 @@ void main() {
 
     test('is false when companyName is missing', () {
       expect(const SalonProfile(phone: '+994501234567').isPublishable, isFalse);
-    });
-
-    test('is false when phone is missing', () {
-      expect(const SalonProfile(companyName: 'x').isPublishable, isFalse);
     });
 
     test('is false with neither companyName nor phone', () {

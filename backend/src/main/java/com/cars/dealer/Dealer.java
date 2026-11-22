@@ -17,7 +17,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "dealers")
-@EntityListeners(AuditingEntityListener.class)
+@EntityListeners({AuditingEntityListener.class, DealerPublicPageListener.class})
 // Batches lazy Dealer proxy loads (e.g. Car.dealer across a page of search/listing results)
 // into one IN-clause query instead of one query per row — see Car.java's dealer field.
 @org.hibernate.annotations.BatchSize(size = 48)

@@ -376,7 +376,9 @@ class _Expanded extends StatelessWidget {
         ? values
         : values
               .where(
-                (value) => value.name.toLowerCase().contains(normalizedQuery),
+                (value) =>
+                    value.name.toLowerCase().contains(normalizedQuery) ||
+                    value.memberMatching(normalizedQuery) != null,
               )
               .toList();
     final hasPhotos = values.any((value) => value.photoUrl != null);
@@ -408,6 +410,7 @@ class _Expanded extends StatelessWidget {
           enabled: tappable,
           fallbackIcon: fallbackIcon,
           onSelected: onSelected,
+          query: normalizedQuery,
           // A long list (makes) fills the row edge-to-edge in even
           // columns, like a real grid; a short one (body types, usually
           // just a couple of options) sizes to its own content instead
@@ -542,6 +545,7 @@ class _IconGrid extends StatelessWidget {
     required this.onSelected,
     required this.dense,
     this.fallbackIcon,
+    this.query = '',
   });
 
   final List<ListingCatalogOption> values;
@@ -549,6 +553,13 @@ class _IconGrid extends StatelessWidget {
   final bool enabled;
   final ValueChanged<ListingCatalogOption> onSelected;
   final IconData? fallbackIcon;
+
+  /// The active search — a group found through one of its models («C 300»
+  /// → C-Class) names that model under its own name.
+  final String query;
+
+  bool get _anyMatchedMember =>
+      values.any((value) => value.memberMatching(query) != null);
 
   /// A long list (makes) is a real 4-column grid that stretches edge to
   /// edge — no leftover gap on the right the way a fixed tile width
@@ -585,6 +596,7 @@ class _IconGrid extends StatelessWidget {
                 selected: option.id == selectedId,
                 onTap: enabled ? () => onSelected(option) : null,
                 fallbackIcon: fallbackIcon,
+                matchedMember: option.memberMatching(query),
               ),
             ),
         ],
@@ -600,7 +612,8 @@ class _IconGrid extends StatelessWidget {
         mainAxisSpacing: AppSpacing.xs,
         // Taller than before — the name now wraps to 2 lines instead of
         // clipping to "Chev…"/"Land…" at 1, so each cell needs the room.
-        mainAxisExtent: _hasAnyGlyph ? 94 : 50,
+        // one more line under a group found through its model («C 300 …»)
+        mainAxisExtent: (_hasAnyGlyph ? 94 : 50) + (_anyMatchedMember ? 26 : 0),
       ),
       itemBuilder: (context, index) {
         final option = values[index];
@@ -609,6 +622,7 @@ class _IconGrid extends StatelessWidget {
           selected: option.id == selectedId,
           onTap: enabled ? () => onSelected(option) : null,
           fallbackIcon: fallbackIcon,
+          matchedMember: option.memberMatching(query),
         );
       },
     );
@@ -621,11 +635,15 @@ class _IconCard extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.fallbackIcon,
+    this.matchedMember,
   });
 
   final ListingCatalogOption option;
   final bool selected;
   final VoidCallback? onTap;
+
+  /// The group's own model the search matched — shown under the name.
+  final String? matchedMember;
 
   /// Shown in place of a missing [ListingCatalogOption.logoUrl]/[iconUrl].
   /// `null` (the default) means: no icon slot at all for a field with no
@@ -683,6 +701,18 @@ class _IconCard extends StatelessWidget {
                   context,
                 ).textTheme.labelSmall?.copyWith(fontSize: 10, height: 1.15),
               ),
+              if (matchedMember != null)
+                Text(
+                  context.l10n.listingModelMatched(matchedMember!),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    fontSize: 9,
+                    height: 1.15,
+                    color: AppColors.mutedInk,
+                  ),
+                ),
             ],
           ),
         ),

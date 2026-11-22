@@ -5,6 +5,7 @@ import {
   LISTING_MEDIA,
   DealerImageValidationError,
   validateDealerImageFile,
+  contentTypeFromBytes,
   listingImageErrorKey,
   listingVideoErrorKey,
   validateListingImageFile,
@@ -48,8 +49,8 @@ export class MediaPutError extends Error {
   }
 }
 
-async function putFile(uploadUrl: string, file: File, isLocalApiUpload: boolean): Promise<Response> {
-  const headers: Record<string, string> = { 'Content-Type': file.type };
+async function putFile(uploadUrl: string, file: File, isLocalApiUpload: boolean, contentType: string): Promise<Response> {
+  const headers: Record<string, string> = { 'Content-Type': contentType };
   return fetch(uploadUrl, {
     method: 'PUT',
     body: file,
@@ -68,11 +69,11 @@ const PUT_RETRY_DELAYS_MS = [500, 1500];
 /** A dropped connection mid-upload (common on mobile) is the most likely real cause behind a
  * bare "upload failed" — retry transient failures (network error or 5xx) before giving up. A
  * 4xx means the presigned URL/request itself is wrong; retrying won't fix that. */
-async function putFileWithRetry(uploadUrl: string, file: File, isLocalApiUpload: boolean): Promise<void> {
+async function putFileWithRetry(uploadUrl: string, file: File, isLocalApiUpload: boolean, contentType: string): Promise<void> {
   let lastError: unknown;
   for (let attempt = 0; attempt <= PUT_RETRY_DELAYS_MS.length; attempt++) {
     try {
-      const res = await putFile(uploadUrl, file, isLocalApiUpload);
+      const res = await putFile(uploadUrl, file, isLocalApiUpload, contentType);
       if (res.ok) return;
       if (res.status < 500) {
         throw new MediaPutError('server', res.status, res.statusText);
@@ -137,9 +138,11 @@ export async function uploadFileViaPresign(
   draftId?: string,
 ): Promise<string> {
   if (mediaType === 'LOGO' || mediaType === 'COVER') await validateDealerImageFile(file, mediaType);
+  // declared from the bytes, not the name (the server's key extension follows it) — same as mobile
+  const contentType = await contentTypeFromBytes(file);
   const { data } = await apiClient.post<PresignedResponse>('/media/presign', {
     filename: file.name,
-    contentType: file.type,
+    contentType,
     mediaType,
     fileSize: file.size,
     ...(draftId ? { draftId } : {}),
@@ -148,7 +151,7 @@ export async function uploadFileViaPresign(
   // Local media PUT goes through our API — send cookies + CSRF (not Bearer).
   const isLocalApiUpload =
     data.uploadUrl.includes('/api/media/local/') || data.uploadUrl.startsWith('/api/media/local/');
-  await putFileWithRetry(data.uploadUrl, file, isLocalApiUpload);
+  await putFileWithRetry(data.uploadUrl, file, isLocalApiUpload, contentType);
 
   // Server re-checks size + magic bytes (S3 PUT can ignore signed Content-Type) and, for
   // images, returns the dimensions it just decoded — cache them so the eventual create/update
@@ -177,7 +180,8 @@ const PHOTO_UPLOAD_TIMEOUT_MS = 120_000;
 export async function uploadListingPhoto(file: File, draftId?: string): Promise<string> {
   const { data } = await apiClient.post<PresignedResponse>('/media/photos', file, {
     params: draftId ? { draftId } : undefined,
-    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+    // informational — the server reads the type from the bytes — but no longer the name's guess
+    headers: { 'Content-Type': await contentTypeFromBytes(file) },
     timeout: PHOTO_UPLOAD_TIMEOUT_MS,
   });
   if (data.width != null && data.height != null) {

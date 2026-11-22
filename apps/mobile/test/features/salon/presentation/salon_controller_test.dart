@@ -90,11 +90,8 @@ void main() {
       controller.companyName = 'Berlin Avto Test';
       controller.tagline = '  Lizing  ';
 
-      expect(controller.isPublishable, isFalse);
-      expect(controller.draft.tagline, 'Lizing');
-
-      controller.phone = '+994501234567';
       expect(controller.isPublishable, isTrue);
+      expect(controller.draft.tagline, 'Lizing');
 
       controller.tagline = '   ';
       expect(controller.draft.tagline, '');
@@ -110,10 +107,9 @@ void main() {
 
       expect(controller.isPublishable, isFalse);
 
+      // a name is enough: without a salon phone, buyers reach the sign-in
+      // phone, which the server accepts (2026-11-14)
       controller.companyName = 'Berlin Avto Test';
-      expect(controller.isPublishable, isFalse);
-
-      controller.phone = '+994501234567';
       expect(controller.isPublishable, isTrue);
     },
   );
