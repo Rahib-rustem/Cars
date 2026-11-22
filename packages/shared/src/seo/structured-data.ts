@@ -150,7 +150,7 @@ export function organizationSchema() {
     '@id': organizationId(),
     name: SITE_NAME,
     url: getSiteUrl(),
-    // the square logo (mark + wordmark) — the 1200×630 share image was given before 2026-11-17
+    // the header wordmark on a white square — the 1200×630 share image was given before 2026-11-17
     logo: absoluteUrl('/logo-512x512.png'),
     email: SITE_SUPPORT_EMAIL,
   });
