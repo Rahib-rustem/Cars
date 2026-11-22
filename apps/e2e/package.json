@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "e2e": "playwright test",
-    "e2e:ui": "playwright test --ui"
+    "e2e:ui": "playwright test --ui",
+    "test:dealer-audit": "E2E_PUBLIC_URL=${E2E_PUBLIC_URL:-http://localhost:13000} E2E_ADMIN_URL=${E2E_ADMIN_URL:-http://localhost:13001} playwright test tests/public/dealer-flow-audit.spec.ts --project=public",
+    "test:real-dealers": "E2E_PUBLIC_URL=${E2E_PUBLIC_URL:-http://localhost:13000} E2E_ADMIN_URL=${E2E_ADMIN_URL:-http://localhost:13001} playwright test tests/public/real-dealers-onboarding.spec.ts --project=public"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",

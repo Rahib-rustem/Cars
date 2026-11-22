@@ -40,6 +40,9 @@ tam DB-dən silir (əvvəlcə media obyektlərini S3/local-dan təmizləyir).
 (`FrontendRevalidateService.revalidateCarListing` — detal, marka/model/şəhər hub-ları).
 Əvvəl: satma/redaktə/bump təmizləyirdi, silmə yox — silinmiş elan hub səhifələrində 1 saata qədər
 (ISR `revalidate=3600`) görünür, kliklənəndə 404 açılırdı.
+**2026-11-15:** silinmiş/olmayan elanın səhifəsi real **HTTP 404** qaytarır (əvvəl «tapılmadı» + 200, soft 404 —
+detal seqmentinin `loading.tsx`-i skeleti əvvəl göndərirdi). Yoxlama `apps/public/src/app/(main)/cars/[slug]/layout.tsx`-də;
+API xətası (5xx) 404 sayılmır, xəta kimi qalır (`carsApi.getBySlug`).
 
 > **Salon vs Sifarişlə — qarşılıqlı istisna (2026-08-09 real-data QA-da təsdiqlənib, bax
 > `QA_REAL_DATA_FINDINGS.md`):** `CarService.java`-da HƏM yaratma (`saveNewCar`), HƏM redaktə
@@ -109,6 +112,13 @@ yalnız test setup-ı üçün saxlanılıb (HTTP-dən artıq əlçatan deyil).
    (`TransactionSynchronization.afterCommit`) async moderasiya planlaşdırılır.
 4. Moderasiya `@Async("moderationExecutor")` ilə tam ayrı thread-də işləyir — sorğu dərhal
    `PENDING_REVIEW` ilə qayıdır, nəticə yalnız bildirişlə çatdırılır.
+
+**Model seçimi (2026-11-16).** Formada qrupdakı model (Mercedes «C 300 4MATIC», BMW «320») mənbə
+formasında olduğu kimi yalnız qrupu ilə təklif olunur («C-Class», «3-series»). Əvvəl — maşının öz
+model adını yazan axtarışda heç nə tapmırdı. İndi — `GET /api/vehicle/makes/{id}/picker-models?q=`
+qrupu üzvü ilə də tapır və `matchedModel` qaytarır (web düymədə «C 300 4MATIC bu qrupdadır»);
+sorğusuz cavabda hər qrup `memberModels` daşıyır — mobil siyahını lokal axtarır və eyni sətri
+göstərir. Saxlanan model yenə qrupdur.
 
 ---
 

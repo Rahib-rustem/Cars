@@ -184,6 +184,30 @@ class VehicleCatalogServiceTest {
     }
 
     @Test
+    void pickerModelsForMake_searchFindsTheGroupThroughOneOfItsModels() {
+        // 2026-11-16: «C 300» / «320» found nothing — those models are offered only as their group
+        var mercedes = vehicleCatalogService.pickerModelsForMake("4", "C 300");
+        var cClass = mercedes.stream().filter(m -> m.getName().equals("C-Class")).findFirst().orElseThrow();
+        assertTrue(cClass.isSeries());
+        assertTrue(cClass.getMatchedModel().startsWith("C 300"), cClass.getMatchedModel());
+
+        var bmw = vehicleCatalogService.pickerModelsForMake("3", "320");
+        assertEquals("320", bmw.stream().filter(m -> m.getName().equals("3-series")).findFirst().orElseThrow()
+                .getMatchedModel());
+
+        // the group's own name still matches directly — no member is named then
+        var byName = vehicleCatalogService.pickerModelsForMake("4", "C-Class");
+        assertEquals(null, byName.stream().filter(m -> m.getName().equals("C-Class")).findFirst().orElseThrow()
+                .getMatchedModel());
+        assertTrue(vehicleCatalogService.pickerModelsForMake("4", "zzz no such model").isEmpty());
+        // without a query every group carries its own models, for clients that search locally
+        var all = vehicleCatalogService.pickerModelsForMake("3", "");
+        assertTrue(all.stream().filter(m -> m.getName().equals("3-series")).findFirst().orElseThrow()
+                .getMemberModels().contains("320"));
+        assertEquals(null, all.stream().filter(m -> !m.isSeries()).findFirst().orElseThrow().getMemberModels());
+    }
+
+    @Test
     void pickerModelsForMake_popularUngroupedModelRanksAmongPopularGroups() {
         // BMW mixes real series-groups (5-series, 3-series, ...) with ungrouped flat models
         // (X5) in one picker list. X5 is curated popular (rank 3) — it must not get stuck

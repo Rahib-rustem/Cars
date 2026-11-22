@@ -56,11 +56,12 @@ final class SalonProfile {
   final bool offersTestDrive;
 
   /// Same minimal "go live" gate as backend `requirePublishable()`
-  /// (2026-09-05, replacing the old company+logo+cover check) — a name and
-  /// a phone customers can call. Logo, cover, address, hours and
-  /// description are all optional and fall back gracefully (initial/name
-  /// text) on every public surface.
-  bool get isPublishable => _hasText(companyName) && _hasText(phone);
+  /// (2026-09-05, replacing the old company+logo+cover check) — a name.
+  /// The salon phone is optional: buyers reach the owner's sign-in phone
+  /// when it is blank, and the server accepts that (2026-11-14; before, the
+  /// app demanded a salon phone that web and the server did not). Logo,
+  /// cover, address, hours and description fall back gracefully too.
+  bool get isPublishable => _hasText(companyName);
 
   /// Same optional-but-must-be-valid-if-present rule as web's
   /// `isValidOptionalEmail` — an empty email is fine, a malformed one isn't.

@@ -337,7 +337,8 @@ class _DetailContent extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           _SellerDealerCard(
             slug: detail.dealerSlug!.trim(),
-            official: detail.isOfficial,
+            // official for this listing's make (2026-11-14) — not the dealer-wide flag
+            official: detail.isOfficial || detail.dealerOfficialRepresentative,
             repository: dealerRepository,
           ),
         ],
@@ -613,7 +614,8 @@ class _SellerDealerCardState extends State<_SellerDealerCard> {
       companyName: profile.companyName,
       tagline: profile.tagline,
       description: profile.description,
-      official: widget.official || profile.officialRepresentative,
+      // the listing decides (its make's grant), not the salon's dealer-wide flag
+      official: widget.official,
       logoUrl: profile.logoUrl,
       address: profile.address,
       city: profile.city,

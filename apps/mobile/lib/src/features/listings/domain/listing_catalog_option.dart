@@ -12,6 +12,7 @@ final class ListingCatalogOption {
     this.doors,
     this.seats,
     this.seatsOptions = const [],
+    this.memberModels = const [],
   });
 
   final String id;
@@ -65,6 +66,22 @@ final class ListingCatalogOption {
   /// [seats].
   final List<int> seatsOptions;
 
+  /// A model group's own models (C-Class → «C 300 4MATIC», …), so a search
+  /// typed as the car's own model name still finds the group it is offered
+  /// as — before 2026-11-16 «C 300» found nothing. Empty for anything else.
+  final List<String> memberModels;
+
+  /// The first of [memberModels] matching [query] when the option's own
+  /// name does not — what the grid names under the group while searching.
+  String? memberMatching(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty || name.toLowerCase().contains(q)) return null;
+    for (final member in memberModels) {
+      if (member.toLowerCase().contains(q)) return member;
+    }
+    return null;
+  }
+
   /// Seat counts a seller can pick once this modification is chosen:
   /// [seatsOptions], else the single [seats], else none — web's
   /// `modificationSeatChoices`.
@@ -86,7 +103,8 @@ final class ListingCatalogOption {
       other.powerHp == powerHp &&
       other.doors == doors &&
       other.seats == seats &&
-      _sameInts(other.seatsOptions, seatsOptions);
+      _sameInts(other.seatsOptions, seatsOptions) &&
+      _sameStrings(other.memberModels, memberModels);
 
   @override
   int get hashCode => Object.hash(
@@ -98,11 +116,25 @@ final class ListingCatalogOption {
     photoUrl,
     featured,
     engineCapacityLiters,
-    Object.hash(powerHp, doors, seats, Object.hashAll(seatsOptions)),
+    Object.hash(
+      powerHp,
+      doors,
+      seats,
+      Object.hashAll(seatsOptions),
+      Object.hashAll(memberModels),
+    ),
   );
 }
 
 bool _sameInts(List<int> a, List<int> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
+}
+
+bool _sameStrings(List<String> a, List<String> b) {
   if (a.length != b.length) return false;
   for (var i = 0; i < a.length; i++) {
     if (a[i] != b[i]) return false;

@@ -49,7 +49,6 @@ describe('cover upload validation', () => {
       file(new Uint8Array()),
       file(new Uint8Array(COVER_MEDIA.maxBytes + 1)),
       file(new TextEncoder().encode('<svg/>')),
-      file(png, 'image/jpeg'),
     ])
       await expect(validateCoverFile(value)).rejects.toThrow();
     expect(decode).not.toHaveBeenCalled();
@@ -94,9 +93,16 @@ describe('logo upload validation', () => {
       [file(new Uint8Array()), 'error.media.decode_failed'],
       [file(new Uint8Array(LOGO_MEDIA.maxBytes + 1)), 'error.media.image_too_large'],
       [file(new TextEncoder().encode('<svg/>')), 'error.media.unsupported_type'],
-      [file(png, 'image/jpeg'), 'error.media.unsupported_type'],
+      [file(new TextEncoder().encode('<svg/>'), 'image/png'), 'error.media.unsupported_type'],
     ];
     for (const [value, key] of cases) await expect(validateLogoFile(value)).rejects.toMatchObject({ key });
     expect(decode).not.toHaveBeenCalled();
+  });
+  it('takes the type from the bytes, not the name: a PNG saved as .jpg is a PNG (2026-11-15)', async () => {
+    // real salon covers come like this; before, web refused them as "unsupported format"
+    const close = vi.fn();
+    vi.stubGlobal('createImageBitmap', vi.fn().mockResolvedValue({ width: 352, height: 352, close }));
+    await expect(validateLogoFile(new File([png], 'logo.jpg', { type: 'image/jpeg' }))).resolves.toBeUndefined();
+    expect(close).toHaveBeenCalled();
   });
 });

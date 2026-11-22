@@ -50,6 +50,26 @@ class ListingRuleCheckerTest {
     }
 
     @Test
+    void byOrderListingWithoutCity_isAccepted_theCarIsAbroad() {
+        // the form sends no city for a by-order car (2026-11-04); before 2026-11-14 this rule
+        // auto-rejected every by-order listing with LOCATION_REQUIRED
+        Car car = validBaseCar(7);
+        car.setAvailableByOrder(true);
+        car.setLocation(null);
+        ListingRuleChecker.RuleResult result = checker.check(car);
+        assertTrue(result.ok(), result.messageAz());
+    }
+
+    @Test
+    void inStockListingWithoutCity_isStillRejected() {
+        Car car = validBaseCar(3);
+        car.setLocation("  ");
+        ListingRuleChecker.RuleResult result = checker.check(car);
+        assertFalse(result.ok());
+        assertTrue(result.codes().contains("LOCATION_REQUIRED"));
+    }
+
+    @Test
     void acceptsCompliantListing() {
         Car car = validBaseCar(3);
         car.setDescription("Vəziyyəti yaxşıdır, bir sahibi olub.");

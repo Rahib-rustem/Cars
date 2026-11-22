@@ -682,7 +682,7 @@ function DealersTab({
   async function handleApprove(dealerId: number) {
     const ok = await confirm({
       title: t('action.approve'),
-      message: t('admin.mod.approveConfirm'),
+      message: t('admin.salon.approveConfirm'),
       confirmLabel: t('action.approve'),
       cancelLabel: t('action.cancel'),
     });
@@ -908,7 +908,7 @@ function SalonReviewsTab() {
   async function handleApprove(dealerId: number) {
     const ok = await confirm({
       title: t('action.approve'),
-      message: t('admin.mod.approveConfirm'),
+      message: t('admin.salon.approveConfirm'),
       confirmLabel: t('action.approve'),
       cancelLabel: t('action.cancel'),
     });

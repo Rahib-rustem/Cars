@@ -111,12 +111,14 @@ describe('validateListingImageFile', () => {
       .resolves.toEqual({ ok: true });
   });
 
-  it('wrong declared type, wrong bytes, or bytes that disagree with the declared type → type', async () => {
+  it('the bytes decide the type, not the name (S4, MEDIA-MOB-032; 2026-11-15)', async () => {
     bitmap(800, 700);
-    await expect(validateListingImageFile(fileOf(JPEG, 'image/gif'))).resolves.toEqual({ ok: false, error: 'type' });
+    // not an image → type, whatever the name says
     await expect(validateListingImageFile(fileOf(new TextEncoder().encode('not an image at all'), 'image/jpeg')))
       .resolves.toEqual({ ok: false, error: 'type' });
-    await expect(validateListingImageFile(fileOf(PNG, 'image/jpeg'))).resolves.toEqual({ ok: false, error: 'type' });
+    // a real JPEG / PNG under the wrong name is accepted — before 2026-11-15 web refused it
+    await expect(validateListingImageFile(fileOf(JPEG, 'image/gif'))).resolves.toEqual({ ok: true });
+    await expect(validateListingImageFile(fileOf(PNG, 'image/jpeg'))).resolves.toEqual({ ok: true });
     // no declared type (some pickers) → bytes decide
     await expect(validateListingImageFile(fileOf(PNG, ''))).resolves.toEqual({ ok: true });
   });
@@ -168,8 +170,8 @@ describe('validateListingVideoFile (no DOM: duration probe is skipped)', () => {
       .resolves.toEqual({ ok: false, error: 'size' });
   });
 
-  it('webm/avi declared, heic bytes, or plain text → type', async () => {
-    await expect(validateListingVideoFile(fileOf(ftyp('isom'), 'video/webm'))).resolves.toEqual({ ok: false, error: 'type' });
+  it('heic bytes or plain text → type; an MP4 under another name is an MP4 (bytes decide, 2026-11-15)', async () => {
+    await expect(validateListingVideoFile(fileOf(ftyp('isom'), 'video/webm'))).resolves.toEqual({ ok: true });
     await expect(validateListingVideoFile(fileOf(ftyp('heic'), 'video/mp4'))).resolves.toEqual({ ok: false, error: 'type' });
     await expect(validateListingVideoFile(fileOf(new TextEncoder().encode('just some text here'), 'video/mp4')))
       .resolves.toEqual({ ok: false, error: 'type' });

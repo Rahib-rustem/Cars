@@ -1,4 +1,4 @@
-import { DealerImageValidationError } from '@cars/shared/media';
+import { DealerImageValidationError, contentTypeFromBytes } from '@cars/shared/media';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { t } from '@/shared/utils/t';
 
@@ -66,13 +66,15 @@ export async function uploadFileViaPresign(
   mediaType: 'IMAGE' | 'VIDEO' | 'LOGO' | 'COVER' = 'IMAGE',
   trim?: VideoTrimRange,
 ): Promise<string> {
+  // declared from the bytes, not the name — same as the public site and mobile (S4, MEDIA-MOB-032)
+  const contentType = await contentTypeFromBytes(file);
   const presignRes = await fetch(`${API_URL}/media/presign`, {
     method: 'POST',
     credentials: 'include',
     headers: mutatingHeaders(),
     body: JSON.stringify({
       filename: file.name,
-      contentType: file.type,
+      contentType,
       mediaType,
       fileSize: file.size,
     }),
@@ -80,7 +82,7 @@ export async function uploadFileViaPresign(
   if (!presignRes.ok) throw await failure('presign', presignRes);
   const data = (await presignRes.json()) as PresignedResponse;
 
-  const putHeaders: Record<string, string> = { 'Content-Type': file.type };
+  const putHeaders: Record<string, string> = { 'Content-Type': contentType };
   const isLocalApiUpload =
     data.uploadUrl.includes('/api/media/local/') || data.uploadUrl.startsWith('/api/media/local/');
   if (isLocalApiUpload) {

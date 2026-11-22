@@ -9,6 +9,10 @@ part of 'vehicle_picker_model_response.dart';
 abstract class _$VehiclePickerModelResponseCWProxy {
   VehiclePickerModelResponse id(String? id);
 
+  VehiclePickerModelResponse matchedModel(String? matchedModel);
+
+  VehiclePickerModelResponse memberModels(List<String>? memberModels);
+
   VehiclePickerModelResponse name(String? name);
 
   VehiclePickerModelResponse series(bool? series);
@@ -23,6 +27,8 @@ abstract class _$VehiclePickerModelResponseCWProxy {
   /// ````
   VehiclePickerModelResponse call({
     String? id,
+    String? matchedModel,
+    List<String>? memberModels,
     String? name,
     bool? series,
     bool? suggested,
@@ -38,6 +44,14 @@ class _$VehiclePickerModelResponseCWProxyImpl
 
   @override
   VehiclePickerModelResponse id(String? id) => this(id: id);
+
+  @override
+  VehiclePickerModelResponse matchedModel(String? matchedModel) =>
+      this(matchedModel: matchedModel);
+
+  @override
+  VehiclePickerModelResponse memberModels(List<String>? memberModels) =>
+      this(memberModels: memberModels);
 
   @override
   VehiclePickerModelResponse name(String? name) => this(name: name);
@@ -58,6 +72,8 @@ class _$VehiclePickerModelResponseCWProxyImpl
   /// ````
   VehiclePickerModelResponse call({
     Object? id = const $CopyWithPlaceholder(),
+    Object? matchedModel = const $CopyWithPlaceholder(),
+    Object? memberModels = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
     Object? series = const $CopyWithPlaceholder(),
     Object? suggested = const $CopyWithPlaceholder(),
@@ -67,6 +83,14 @@ class _$VehiclePickerModelResponseCWProxyImpl
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String?,
+      matchedModel: matchedModel == const $CopyWithPlaceholder()
+          ? _value.matchedModel
+          // ignore: cast_nullable_to_non_nullable
+          : matchedModel as String?,
+      memberModels: memberModels == const $CopyWithPlaceholder()
+          ? _value.memberModels
+          // ignore: cast_nullable_to_non_nullable
+          : memberModels as List<String>?,
       name: name == const $CopyWithPlaceholder()
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
@@ -99,6 +123,11 @@ VehiclePickerModelResponse _$VehiclePickerModelResponseFromJson(
 ) => $checkedCreate('VehiclePickerModelResponse', json, ($checkedConvert) {
   final val = VehiclePickerModelResponse(
     id: $checkedConvert('id', (v) => v as String?),
+    matchedModel: $checkedConvert('matchedModel', (v) => v as String?),
+    memberModels: $checkedConvert(
+      'memberModels',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
     name: $checkedConvert('name', (v) => v as String?),
     series: $checkedConvert('series', (v) => v as bool?),
     suggested: $checkedConvert('suggested', (v) => v as bool?),
@@ -110,6 +139,8 @@ Map<String, dynamic> _$VehiclePickerModelResponseToJson(
   VehiclePickerModelResponse instance,
 ) => <String, dynamic>{
   'id': ?instance.id,
+  'matchedModel': ?instance.matchedModel,
+  'memberModels': ?instance.memberModels,
   'name': ?instance.name,
   'series': ?instance.series,
   'suggested': ?instance.suggested,

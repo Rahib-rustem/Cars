@@ -447,19 +447,14 @@ class BusinessApplicationServiceTest {
     }
 
     @Test
-    void submit_officialWithoutMakes_acceptedAndApproveSetsOfficialRepresentative() {
+    void submit_officialWithoutMakes_rejected_becauseOfficialIsGrantedPerMake() {
+        // Before 2026-11-14 this was accepted and approved with no grant at all; Rəsmi is per make.
         User buyer = newBuyer("officialnomakes");
-        User admin = newAdmin("a2c");
 
-        BusinessApplicationResponse submitted = businessApplicationService.submit(
-                buyer.getId(), showroomRequest(buyer.getEmail(), List.of(), true));
+        ApiException ex = assertThrows(ApiException.class, () -> businessApplicationService.submit(
+                buyer.getId(), showroomRequest(buyer.getEmail(), List.of(), true)));
 
-        assertTrue(submitted.officialRequested());
-
-        businessApplicationService.approve(submitted.id(), admin);
-
-        Dealer dealer = dealerRepository.findByUserId(buyer.getId()).orElseThrow();
-        assertTrue(dealer.isOfficialRepresentative(), "dealer gets officialRepresentative = true");
+        assertEquals(ErrorCode.BUSINESS_APPLICATION_MAKES_REQUIRED, ex.getErrorCode());
     }
 
     @Test

@@ -113,6 +113,24 @@ describe('discardUpload', () => {
   });
 });
 
+describe('the declared type comes from the bytes, not the name (S4, MEDIA-MOB-032; 2026-11-15)', () => {
+  const PNG = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const pngNamedJpg = () => new File([PNG], 'cover.jpg', { type: 'image/jpeg' });
+
+  it('a listing photo saved as .jpg but PNG inside goes as image/png', async () => {
+    post.mockResolvedValue({ data: { uploadUrl: PUBLIC, publicUrl: PUBLIC } });
+    await uploadListingPhoto(pngNamedJpg());
+    expect(post.mock.calls[0][2].headers).toEqual({ 'Content-Type': 'image/png' });
+  });
+
+  it('presign and PUT declare image/png for a PNG named .jpg', async () => {
+    presignThen(S3_PUT);
+    await uploadFileViaPresign(pngNamedJpg(), 'IMAGE');
+    expect(post.mock.calls[0][1]).toMatchObject({ filename: 'cover.jpg', contentType: 'image/png' });
+    expect(fetchMock.mock.calls[0][1].headers).toMatchObject({ 'Content-Type': 'image/png' });
+  });
+});
+
 describe('uploadFileViaPresign', () => {
   it('signed-in: presign body has no draftId; S3 PUT carries only Content-Type, no cookies, no CSRF', async () => {
     presignThen(S3_PUT, { width: 1024, height: 768 });

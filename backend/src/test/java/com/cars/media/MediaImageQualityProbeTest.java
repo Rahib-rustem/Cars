@@ -76,6 +76,52 @@ class MediaImageQualityProbeTest {
         assertNull(MediaImageQualityProbe.inspect(file));
     }
 
+    // 2026-11-16: low variance alone made white showroom walls read as screen bars (real Salam Avto
+    // photos refused). A screen bar is one solid colour; a wall is shaded and grainy.
+    private static final int W = 320;
+    private static final int H = 240;
+    private static final int BAR = (int) Math.round(Math.min(W, H) * 0.08);
+
+    private static double noise(int x, int y) {
+        return (Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
+    }
+
+    private static int[][] image(java.util.function.IntBinaryOperator edge, boolean sides) {
+        int[][] gray = new int[H][W];
+        for (int y = 0; y < H; y++) {
+            for (int x = 0; x < W; x++) {
+                boolean inBar = sides ? x < BAR || x >= W - BAR : y < BAR || y >= H - BAR;
+                gray[y][x] = inBar ? edge.applyAsInt(x, y) : ((x >> 2) + (y >> 2)) % 2 == 0 ? 40 : 200;
+            }
+        }
+        return gray;
+    }
+
+    @Test
+    void solidBarsAtTheSides_areAScreenshot() {
+        int[][] gray = image((x, y) -> (int) Math.round(18 + 2 * noise(x, y)), true);
+        assertTrue(MediaImageQualityProbe.looksLikeScreenshot(gray, W, H));
+    }
+
+    @Test
+    void solidBlackBarsTopAndBottom_areAScreenshot() {
+        int[][] gray = image((x, y) -> (int) Math.round(2 * Math.abs(noise(x, y))), false);
+        assertTrue(MediaImageQualityProbe.looksLikeScreenshot(gray, W, H));
+    }
+
+    @Test
+    void shadedWhiteWallsAtTheSides_areNotAScreenshot() {
+        int[][] gray = image((x, y) -> (int) Math.round(215 + 8 * Math.sin(y / 30.0) + 6 * noise(x, y)), true);
+        assertTrue(MediaImageQualityProbe.flatShare(gray, 0, 0, BAR, H) < MediaImageQualityProbe.BAR_FLAT_SHARE);
+        assertEquals(false, MediaImageQualityProbe.looksLikeScreenshot(gray, W, H));
+    }
+
+    @Test
+    void shadedCeilingAndFloor_areNotAScreenshot() {
+        int[][] gray = image((x, y) -> (int) Math.round(210 + 10 * Math.cos(x / 40.0) + 5 * noise(x, y)), false);
+        assertEquals(false, MediaImageQualityProbe.looksLikeScreenshot(gray, W, H));
+    }
+
     @Test
     void blurryFlatImageFailsSharpness() {
         int[][] gray = new int[64][64];

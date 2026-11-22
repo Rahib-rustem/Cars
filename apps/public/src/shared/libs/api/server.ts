@@ -5,6 +5,8 @@ export const DEFAULT_REVALIDATE_SECONDS = 60;
 
 export const CACHE_TAGS = {
   cars: 'cars',
+  /** A salon went live/offline, was blocked, deleted or its profile change approved (backend `revalidateDealer`). */
+  dealers: 'dealers',
   car: (slug: string) => `car:${slug}`,
   hubMake: (makeSlug: string) => `hub:make:${makeSlug}`,
   hubModel: (makeSlug: string, modelSlug: string) => `hub:model:${makeSlug}/${modelSlug}`,
@@ -21,6 +23,15 @@ type FetchOptions = {
   /** Cache tags for on-demand revalidateTag */
   tags?: string[];
 };
+
+/** A non-2xx answer from the API, with its status — so a caller can tell "does not exist" (404)
+ * from "the API is failing" (5xx, timeout) instead of treating every failure as missing. */
+export class ServerApiError extends Error {
+  constructor(public status: number, path: string) {
+    super(`API ${status}: ${path}`);
+    this.name = 'ServerApiError';
+  }
+}
 
 /**
  * Server-only API fetch for SSR / generateMetadata / sitemap.
@@ -39,7 +50,7 @@ export async function serverApiGet<T>(path: string, options: FetchOptions = {}):
   });
 
   if (!res.ok) {
-    throw new Error(`API ${res.status}: ${path}`);
+    throw new ServerApiError(res.status, path);
   }
 
   return res.json() as Promise<T>;

@@ -1,4 +1,4 @@
-import { serverApiGet } from '@/shared/libs/api/server';
+import { CACHE_TAGS, serverApiGet } from '@/shared/libs/api/server';
 import type { Car, Page } from '@cars/types';
 import { EmptyState } from '@/design-system';
 import { getServerT } from '@/shared/i18n/getServerT';
@@ -30,7 +30,9 @@ export async function DealerListingGrid({ dealerId, page = 0, make }: Props) {
       sort: 'createdAt,desc',
     });
     if (make) qs.set('make', make);
-    result = await serverApiGet<Page<Car>>(`/cars/dealer/${dealerId}?${qs.toString()}`);
+    // tagged like every other listing grid: a listing the admin approves, edits or removes revalidates
+    // `cars`, and before 2026-11-15 this grid was the one left serving the old cards
+    result = await serverApiGet<Page<Car>>(`/cars/dealer/${dealerId}?${qs.toString()}`, { tags: [CACHE_TAGS.cars] });
   } catch { /* empty state below */ }
 
   if (result.empty) {

@@ -624,9 +624,50 @@ public class VehicleCatalogService {
             assignDefaultSuggestions(items);
         }
 
-        return items.stream()
-                .filter(item -> q.isEmpty() || normalizeLabel(item.getName()).contains(q))
-                .toList();
+        // A model inside a named group is offered only as the group (as on the source's posting
+        // form), so before 2026-11-16 «C 300» or BMW «320» found nothing. Now the group carries its
+        // members (mobile searches locally) and a search finds it through them, naming the match.
+        Map<String, List<String>> memberNames = memberNamesByGroupName(make);
+        for (VehiclePickerModelResponse item : items) {
+            if (item.isSeries()) {
+                item.setMemberModels(memberNames.getOrDefault(item.getName(), List.of()));
+            }
+        }
+        if (q.isEmpty()) {
+            return items;
+        }
+        List<VehiclePickerModelResponse> found = new ArrayList<>();
+        for (VehiclePickerModelResponse item : items) {
+            if (normalizeLabel(item.getName()).contains(q)) {
+                found.add(item);
+                continue;
+            }
+            if (!item.isSeries()) {
+                continue;
+            }
+            memberNames.getOrDefault(item.getName(), List.of()).stream()
+                    .filter(name -> normalizeLabel(name).contains(q))
+                    .findFirst()
+                    .ifPresent(name -> {
+                        item.setMatchedModel(name);
+                        found.add(item);
+                    });
+        }
+        return found;
+    }
+
+    private static Map<String, List<String>> memberNamesByGroupName(VehicleMakeEntry make) {
+        Map<String, List<String>> byName = new LinkedHashMap<>();
+        if (make.getModelGroups() == null) {
+            return byName;
+        }
+        for (VehicleModelGroupEntry group : make.getModelGroups()) {
+            if (StringUtils.hasText(group.getName()) && group.getModels() != null) {
+                List<String> names = byName.computeIfAbsent(group.getName(), k -> new ArrayList<>());
+                group.getModels().forEach(model -> names.add(model.getName()));
+            }
+        }
+        return byName;
     }
 
     private static Map<String, String> groupIdByName(VehicleMakeEntry make) {

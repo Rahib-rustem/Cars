@@ -106,6 +106,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogAllModels => 'All models';
 
   @override
+  String listingModelMatched(String model) {
+    return '$model is in this group';
+  }
+
+  @override
   String get catalogFilterPriceRange => 'Price (₼)';
 
   @override
@@ -1219,8 +1224,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salonSubmit => 'Submit for review';
 
   @override
-  String get salonIncomplete =>
-      'Enter the company name and a phone number before submitting.';
+  String get salonIncomplete => 'Enter the company name before submitting.';
 
   @override
   String get salonSaveError =>

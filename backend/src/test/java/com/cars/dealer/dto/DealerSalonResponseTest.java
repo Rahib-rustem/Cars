@@ -30,6 +30,28 @@ class DealerSalonResponseTest {
     }
 
     @Test
+    void canActivate_readySalonWithoutLogoOrCover_stillOffersPublishing() {
+        // activate() needs a name and a phone only (2026-09-04); before 2026-11-14 canActivate
+        // also asked for a logo and a cover, so the web/mobile button never showed for such a salon.
+        Dealer dealer = baseDealer().user(loginUser("+994501112233", null))
+                .salonStatus(com.cars.dealer.SalonStatus.READY).build();
+
+        assertTrue(DealerSalonResponse.from(dealer).isCanActivate());
+    }
+
+    @Test
+    void canActivate_notWhileAChangeIsPending_norWhenNotReady() {
+        Dealer pending = baseDealer().user(loginUser("+994501112233", null))
+                .salonStatus(com.cars.dealer.SalonStatus.READY)
+                .profileChangeStatus(com.cars.dealer.ProfileChangeStatus.PENDING).build();
+        Dealer draft = baseDealer().user(loginUser("+994501112233", null))
+                .salonStatus(com.cars.dealer.SalonStatus.DRAFT).build();
+
+        assertFalse(DealerSalonResponse.from(pending).isCanActivate());
+        assertFalse(DealerSalonResponse.from(draft).isCanActivate());
+    }
+
+    @Test
     void publishedFrom_phoneFallsBackToLoginPhone_whenSalonPhoneBlank() {
         User user = loginUser("+994501112233", "personal@example.com");
         Dealer dealer = baseDealer().phone(null).user(user).build();

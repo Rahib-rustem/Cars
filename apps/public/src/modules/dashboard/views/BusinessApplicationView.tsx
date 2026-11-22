@@ -287,6 +287,8 @@ export function BusinessApplicationView({ embedded = false }: BusinessApplicatio
             return;
           }
         }
+        // a 5xx or a dropped connection reads as "Xəta baş verdi" — keep the real cause findable
+        console.error('[business-application] loading the application failed', err);
         setError(getApiErrorMessage(err, t('common.error'), t));
       } finally {
         if (!cancelled) setInitialLoading(false);

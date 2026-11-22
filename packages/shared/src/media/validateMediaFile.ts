@@ -65,19 +65,11 @@ export async function validateListingImageFile(file: File): Promise<MediaValidat
   if (file.size > LISTING_MEDIA.maxImageBytes) {
     return { ok: false, error: 'size' };
   }
-  if (
-    file.type &&
-    !LISTING_MEDIA.imageTypes.includes(file.type as (typeof LISTING_MEDIA.imageTypes)[number])
-  ) {
-    return { ok: false, error: 'type' };
-  }
-
+  // The type is the bytes', not the name's (S4, MEDIA-MOB-032): a PNG saved as .jpg is a PNG.
+  // Before 2026-11-15 a name/bytes mismatch was refused here — mobile and the server accepted it.
   const header = await readFileHeader(file, 16);
   const sniffed = sniffImageContentType(header);
-  if (!sniffed) {
-    return { ok: false, error: 'type' };
-  }
-  if (file.type && file.type !== sniffed) {
+  if (!sniffed || !LISTING_MEDIA.imageTypes.includes(sniffed as (typeof LISTING_MEDIA.imageTypes)[number])) {
     return { ok: false, error: 'type' };
   }
 
@@ -146,23 +138,10 @@ export async function validateListingVideoFile(file: File): Promise<VideoValidat
   if (file.size > LISTING_MEDIA.maxVideoBytes) {
     return { ok: false, error: 'size' };
   }
-  if (
-    file.type &&
-    !LISTING_MEDIA.videoTypes.includes(file.type as (typeof LISTING_MEDIA.videoTypes)[number])
-  ) {
-    return { ok: false, error: 'type' };
-  }
-
+  // by bytes, like images (S4, MEDIA-MOB-032) — the name's type no longer decides
   const header = await readFileHeader(file, 64);
   const sniffed = sniffVideoContentType(header);
-  if (!sniffed) {
-    return { ok: false, error: 'type' };
-  }
-  if (
-    file.type &&
-    sniffed !== file.type &&
-    !(LISTING_MEDIA.videoTypes as readonly string[]).includes(file.type)
-  ) {
+  if (!sniffed || !(LISTING_MEDIA.videoTypes as readonly string[]).includes(sniffed)) {
     return { ok: false, error: 'type' };
   }
 

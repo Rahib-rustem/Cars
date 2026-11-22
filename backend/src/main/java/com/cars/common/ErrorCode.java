@@ -103,6 +103,8 @@ public enum ErrorCode {
     REPLY_TEMPLATE_LIMIT_REACHED("reply_template.limit_reached"),
     REPLY_TEMPLATE_NOT_FOUND("reply_template.not_found"),
     DEALER_PERMISSION_DENIED("dealer.permission_denied"),
+    /** The salon's owner account is blocked by an admin — its team cannot act for it either. */
+    DEALER_DISABLED("dealer.disabled"),
     TEAM_LIMIT_REACHED("team.limit_reached"),
     TEAM_ALREADY_MEMBER("team.already_member"),
     TEAM_ALREADY_IN_OTHER_SALON("team.already_in_other_salon"),
@@ -197,6 +199,11 @@ public enum ErrorCode {
     // Business state
     VERIFICATION_NOT_PENDING("verification.not_pending"),
     BUSINESS_APPLICATION_NOT_PENDING("business_application.not_pending"),
+    BUSINESS_APPLICATION_NOT_FOUND("business_application.not_found"),
+    /** "Rəsmi diler" ticked without naming a make — Rəsmi is granted per make. */
+    BUSINESS_APPLICATION_MAKES_REQUIRED("business_application.makes_required"),
+    /** Another account already signs in with this phone number. */
+    AUTH_PHONE_IN_USE("auth.phone_in_use"),
     DEALER_ALREADY_VERIFIED("dealer.already_verified"),
     /** Business type is exclusive — an existing dealer can't add/switch to the other type
      * in place; they must delete their account and reapply fresh. */
