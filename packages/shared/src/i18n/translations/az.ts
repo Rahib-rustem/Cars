@@ -2059,6 +2059,7 @@ const az = {
   'footer.mobileApp.appStore': 'App Store',
   'footer.mobileApp.googlePlay': 'Google Play',
   'footer.copyright':     '© {{year}} Avtoline. Bütün hüquqlar qorunur.',
+  'footer.legalEntity':   'Fərdi sahibkar Rüstəmzadə Dünya Polad qızı · VÖEN 1009849992',
 
   'page.toc':             'Mündəricat',
   'page.lastUpdated':     'Son yenilənmə',

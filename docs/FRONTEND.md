@@ -200,7 +200,7 @@ frontend/src/
 │   │
 │   ├── layout/                       ← Layout components
 │   │   ├── Navbar.tsx                ← Top navigation
-│   │   ├── Footer.tsx                ← Footer
+│   │   ├── Footer.tsx                ← Footer (2026-11-22: copyright altında operator sətri `footer.legalEntity` — fərdi sahibkarın hüquqi adı + VÖEN, vergi şəhadətnaməsindəki kimi; əvvəl yalnız copyright idi. Meta biznes doğrulaması saytı bu adla tutuşdurur)
 │   │   ├── Sidebar.tsx               ← Dashboard sidebar
 │   │   └── MobileMenu.tsx            ← Hamburger menu
 │   │
