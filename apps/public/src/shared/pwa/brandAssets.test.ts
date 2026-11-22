@@ -33,11 +33,32 @@ describe('brand assets', () => {
     expect(Array.from({ length: n }, (_, i) => d[6 + 16 * i])).toEqual([16, 32, 48]);
   });
 
-  it('favicon.svg and logo.svg are square / vector with no live text', () => {
+  it('favicon.svg is a square vector with no live text', () => {
     const fav = fs.readFileSync(path.join(pub, 'favicon.svg'), 'utf8');
     expect(fav).toContain('viewBox="0 0 512 512"');
-    for (const f of ['favicon.svg', 'logo.svg', 'logo-dark.svg']) {
-      expect(fs.readFileSync(path.join(pub, f), 'utf8')).not.toMatch(/<text|font-family/);
+    expect(fav).not.toMatch(/<text|font-family/);
+  });
+
+  it.each([[16, 2], [32, 8]])('the road between the A legs still shows at %i px in a tab', async (n, min) => {
+    // user, 2026-11-22: «A iconun ortasında yol xətləri görünmür» — the fine dashes fell below a pixel
+    const { data } = await sharp(path.join(pub, 'favicon.svg'), { density: 300 }).resize(n, n).raw()
+      .toBuffer({ resolveWithObject: true });
+    let white = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i] > 180 && data[i + 1] > 180 && data[i + 2] > 180) white++;
+    expect(white).toBeGreaterThanOrEqual(min);
+  });
+
+  it('the logo is the header wordmark, not the favicon A: no generated logo.svg', () => {
+    // user, 2026-11-17: the A is the favicon only — the logo is the header's «Avtoline» text logo
+    expect(fs.existsSync(path.join(pub, 'logo.svg'))).toBe(false);
+    expect(fs.existsSync(path.join(pub, 'logo-dark.svg'))).toBe(false);
+    expect(fs.existsSync(path.join(pub, 'brand/avtoline-wordmark.png'))).toBe(true);
+  });
+
+  it('the square logo and the share image sit on white, like the header', async () => {
+    for (const f of ['logo-512x512.png', 'og-default.jpg']) {
+      const { data } = await sharp(path.join(pub, f)).extract({ left: 0, top: 0, width: 4, height: 4 }).raw().toBuffer({ resolveWithObject: true });
+      expect([data[0], data[1], data[2]]).toEqual([255, 255, 255]);
     }
   });
 
