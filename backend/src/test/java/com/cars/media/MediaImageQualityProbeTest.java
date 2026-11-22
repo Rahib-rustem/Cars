@@ -132,4 +132,92 @@ class MediaImageQualityProbeTest {
         }
         assertTrue(MediaImageQualityProbe.laplacianVariance(gray) < MediaImageQualityProbe.MIN_SHARPNESS);
     }
+
+    // 2026-11-22: screen pixels. A phone screenshot's status bar sat inside the fixed 8 % strip and
+    // broke the "flat bar" test, so 40 of 40 real phone screenshots passed. One-colour pixel lines
+    // edge to edge catch them; a camera's sensor noise never draws such a line.
+    private static final java.util.Random RANDOM = new java.util.Random(7);
+
+    /** Busy, noisy content like a real photo. */
+    private static int photoPixel(int x, int y) {
+        int v = ((x >> 3) + (y >> 3)) % 2 == 0 ? 70 : 170;
+        int n = RANDOM.nextInt(31) - 15;
+        int c = Math.max(0, Math.min(255, v + n));
+        return (c << 16) | (Math.max(0, Math.min(255, c + 10)) << 8) | Math.max(0, Math.min(255, c - 10));
+    }
+
+    /** A 1170×2532 phone screen: one-colour background, a status bar with text, the photo in the middle. */
+    private Path phoneScreenshot(String name, int background, int text) throws Exception {
+        int w = 1170;
+        int h = 2532;
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                img.setRGB(x, y, background);
+            }
+        }
+        Graphics2D g = img.createGraphics();
+        g.setColor(new Color(text));
+        g.setFont(g.getFont().deriveFont(48f));
+        g.drawString("9:41", 70, 90);
+        g.drawString("5G  87%", 900, 90);
+        g.dispose();
+        for (int y = 827; y < 827 + 878; y++) {
+            for (int x = 0; x < w; x++) {
+                img.setRGB(x, y, photoPixel(x, y));
+            }
+        }
+        Path file = tempDir.resolve(name);
+        ImageIO.write(img, name.endsWith(".png") ? "png" : "jpg", file.toFile());
+        return file;
+    }
+
+    @Test
+    void phoneScreenshotOnBlack_withAStatusBar_isAScreenshot() throws Exception {
+        assertEquals(MediaImageQualityProbe.QualityIssue.SCREENSHOT,
+                MediaImageQualityProbe.inspect(phoneScreenshot("dark.png", 0x000000, 0xFFFFFF)));
+    }
+
+    @Test
+    void phoneScreenshotOnWhite_sentAsJpeg_isAScreenshot() throws Exception {
+        assertEquals(MediaImageQualityProbe.QualityIssue.SCREENSHOT,
+                MediaImageQualityProbe.inspect(phoneScreenshot("light.jpg", 0xFFFFFF, 0x000000)));
+    }
+
+    @Test
+    void photoWithAClippedWhiteSkyOverAQuarterOfIt_isNotAScreenshot() throws Exception {
+        // an overexposed sky is one colour edge to edge too — it must stay under the threshold
+        int w = 1024;
+        int h = 768;
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                img.setRGB(x, y, y < h / 4 ? 0xFFFFFF : photoPixel(x, y));
+            }
+        }
+        Path file = tempDir.resolve("sky.png");
+        ImageIO.write(img, "png", file.toFile());
+        assertNull(MediaImageQualityProbe.inspect(file));
+    }
+
+    @Test
+    void uniformLineShare_countsOnlyLinesOfOneColourEdgeToEdge() {
+        int w = 100;
+        int h = 50;
+        int[] flat = new int[w * h];
+        assertEquals(2.0, MediaImageQualityProbe.uniformLineShare(flat, w, h), 1e-9);
+
+        int[] grain = new int[w * h];
+        for (int i = 0; i < grain.length; i++) {
+            int v = 200 + (i * 7919 % 9) - 4; // ±4 around 200, never one colour along a line
+            grain[i] = (v << 16) | (v << 8) | v;
+        }
+        assertEquals(0.0, MediaImageQualityProbe.uniformLineShare(grain, w, h), 1e-9);
+
+        int[] halfBar = new int[w * h];
+        for (int i = w * 10; i < grain.length; i++) {
+            halfBar[i] = grain[i];
+        }
+        assertEquals(10.0 / h, MediaImageQualityProbe.uniformLineShare(halfBar, w, h), 1e-9);
+    }
 }
