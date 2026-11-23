@@ -2,7 +2,7 @@
   "version": 1,
   "source": "cars-catalog",
   "fetchedAt": "2026-07-12T18:29:51.501140+00:00",
-  "specCount": 1645,
+  "specCount": 1638,
   "specs": {
     "3:23": {
       "makeId": "3",
@@ -24322,34 +24322,6 @@
         }
       ]
     },
-    "4:9209": {
-      "makeId": "4",
-      "makeName": "Mercedes",
-      "modelId": "9209",
-      "modelName": "E 300 d 4MATIC",
-      "years": [
-        2019
-      ],
-      "variants": [
-        {
-          "sourceFuelTypeId": "2",
-          "sourceFuelTypeName": "Dizel",
-          "fuelType": "DIESEL",
-          "engineVolume": 2000,
-          "power": 245,
-          "batteryCapacity": null,
-          "sourceTransmissionId": "2",
-          "sourceTransmissionName": "Avtomat (AT)",
-          "transmission": "AUTOMATIC"
-        }
-      ],
-      "categories": [
-        {
-          "id": "1",
-          "name": "Sedan"
-        }
-      ]
-    },
     "4:4525": {
       "makeId": "4",
       "makeName": "Mercedes",
@@ -25470,34 +25442,6 @@
         }
       ]
     },
-    "4:5506": {
-      "makeId": "4",
-      "makeName": "Mercedes",
-      "modelId": "5506",
-      "modelName": "EQE SUV",
-      "years": [
-        2023
-      ],
-      "variants": [
-        {
-          "sourceFuelTypeId": "4",
-          "sourceFuelTypeName": "Elektro",
-          "fuelType": "ELECTRIC",
-          "engineVolume": null,
-          "power": 288,
-          "batteryCapacity": 90.6,
-          "sourceTransmissionId": "6",
-          "sourceTransmissionName": "Avtomat (Reduktor)",
-          "transmission": "AUTOMATIC"
-        }
-      ],
-      "categories": [
-        {
-          "id": "21",
-          "name": "Offroader / SUV, 5 qapı"
-        }
-      ]
-    },
     "4:5509": {
       "makeId": "4",
       "makeName": "Mercedes",
@@ -26474,34 +26418,6 @@
           "fuelType": "GASOLINE",
           "engineVolume": 5500,
           "power": 388,
-          "batteryCapacity": null,
-          "sourceTransmissionId": "2",
-          "sourceTransmissionName": "Avtomat (AT)",
-          "transmission": "AUTOMATIC"
-        }
-      ],
-      "categories": [
-        {
-          "id": "21",
-          "name": "Offroader / SUV, 5 qapı"
-        }
-      ]
-    },
-    "4:668": {
-      "makeId": "4",
-      "makeName": "Mercedes",
-      "modelId": "668",
-      "modelName": "GL 550",
-      "years": [
-        2012
-      ],
-      "variants": [
-        {
-          "sourceFuelTypeId": "1",
-          "sourceFuelTypeName": "Benzin",
-          "fuelType": "GASOLINE",
-          "engineVolume": 5500,
-          "power": 571,
           "batteryCapacity": null,
           "sourceTransmissionId": "2",
           "sourceTransmissionName": "Avtomat (AT)",
@@ -27748,34 +27664,6 @@
         }
       ]
     },
-    "4:5562": {
-      "makeId": "4",
-      "makeName": "Mercedes",
-      "modelId": "5562",
-      "modelName": "GLE 450 AMG 4MATIC",
-      "years": [
-        2016
-      ],
-      "variants": [
-        {
-          "sourceFuelTypeId": "1",
-          "sourceFuelTypeName": "Benzin",
-          "fuelType": "GASOLINE",
-          "engineVolume": 3000,
-          "power": 367,
-          "batteryCapacity": null,
-          "sourceTransmissionId": "2",
-          "sourceTransmissionName": "Avtomat (AT)",
-          "transmission": "AUTOMATIC"
-        }
-      ],
-      "categories": [
-        {
-          "id": "21",
-          "name": "Offroader / SUV, 5 qapı"
-        }
-      ]
-    },
     "4:8989": {
       "makeId": "4",
       "makeName": "Mercedes",
@@ -28782,34 +28670,6 @@
           "fuelType": "DIESEL",
           "engineVolume": 3000,
           "power": 190,
-          "batteryCapacity": null,
-          "sourceTransmissionId": "2",
-          "sourceTransmissionName": "Avtomat (AT)",
-          "transmission": "AUTOMATIC"
-        }
-      ],
-      "categories": [
-        {
-          "id": "5",
-          "name": "Minivan"
-        }
-      ]
-    },
-    "4:195": {
-      "makeId": "4",
-      "makeName": "Mercedes",
-      "modelId": "195",
-      "modelName": "R 320",
-      "years": [
-        2010
-      ],
-      "variants": [
-        {
-          "sourceFuelTypeId": "2",
-          "sourceFuelTypeName": "Dizel",
-          "fuelType": "DIESEL",
-          "engineVolume": 3000,
-          "power": 224,
           "batteryCapacity": null,
           "sourceTransmissionId": "2",
           "sourceTransmissionName": "Avtomat (AT)",
@@ -44656,41 +44516,6 @@
           "engineVolume": 6208,
           "power": 591,
           "transmission": "AUTOMATIC"
-        }
-      ],
-      "categories": [
-        {
-          "id": "1",
-          "name": "Roadster"
-        }
-      ]
-    },
-    "4:1221": {
-      "makeId": "4",
-      "makeName": "Mercedes",
-      "modelId": "1221",
-      "modelName": "SSK",
-      "productionYearFrom": 1928,
-      "productionYearTo": 1932,
-      "years": [
-        1928,
-        1929,
-        1930,
-        1931,
-        1932
-      ],
-      "seats": [
-        2
-      ],
-      "doors": [
-        2
-      ],
-      "variants": [
-        {
-          "fuelType": "GASOLINE",
-          "engineVolume": 7069,
-          "power": 250,
-          "transmission": "MANUAL"
         }
       ],
       "categories": [
