@@ -38,7 +38,7 @@ function renderView() {
   );
 }
 
-const sentLink = (count: number) => az['inquiry.inbox.sentLink'].replace('{count}', String(count));
+const sentLink = (count: number) => az['inquiry.inbox.sentLink'].replace('{{count}}', String(count));
 
 describe('InquiriesView — the salon\'s single inbox', () => {
   beforeEach(() => {
