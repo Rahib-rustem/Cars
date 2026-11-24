@@ -34,7 +34,10 @@ export function NotificationBell() {
   const badgeLabel = unreadCount > 99 ? '99+' : String(unreadCount);
 
   return (
-    <div ref={rootRef} className="relative">
+    // sm+ anchors the panel under the bell; below sm the bell sits left of the avatar, so a
+    // bell-anchored panel ran off the screen's left edge (mobile audit 2026-11-23) — there it
+    // anchors to the header row (Navbar's `relative` row) and spans the screen instead.
+    <div ref={rootRef} className="sm:relative">
       <Button
         variant="ghost"
         size="icon"

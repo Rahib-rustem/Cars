@@ -1041,6 +1041,7 @@ const en: TranslationDictionary = {
   'inquiry.day.today':     'Today',
   'inquiry.day.yesterday': 'Yesterday',
   'inquiry.inbox.subtitle': 'Professional messaging with buyers',
+  'inquiry.inbox.sentLink': 'Messages you sent as a buyer ({{count}})',
   'inquiry.inbox.buyerSubtitle': 'Your conversations with sellers',
   'inquiry.inbox.myInboxSubtitle': 'All conversations about your listings',
   'inquiry.inbox.empty':   'No inquiries yet',

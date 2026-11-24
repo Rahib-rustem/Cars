@@ -108,6 +108,18 @@ describe('BottomNav', () => {
     );
   });
 
+  it('sends a dealer\'s Mesajlar to the dashboard inbox — one inbox per role, like the app', () => {
+    mockUser = { role: 'DEALER' };
+    renderNav();
+    expect(screen.getByText('Mesajlar').closest('a')).toHaveAttribute('href', '/dashboard/inquiries');
+  });
+
+  it('keeps a buyer\'s Mesajlar on /account/inquiries', () => {
+    mockUser = { role: 'BUYER' };
+    renderNav();
+    expect(screen.getByText('Mesajlar').closest('a')).toHaveAttribute('href', '/account/inquiries');
+  });
+
   it('points Kabinet at /account for an anonymous visitor', () => {
     mockUser = null;
     renderNav();

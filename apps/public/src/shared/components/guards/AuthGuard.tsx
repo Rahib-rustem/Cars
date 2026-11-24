@@ -82,12 +82,12 @@ export function AuthGuard({ children, roles, redirectTo, fallback }: AuthGuardPr
     return () => { cancelled = true; };
   }, [isLoading, user, rolesKey, loginUrl, router, login]);
 
-  if (isLoading || refreshingRole) {
+  // A missing user or a wrong role means the effect above is already redirecting — keep the
+  // placeholder up until the new page paints. These returned null before 2026-11-23, which left
+  // a blank page between "session checked" and "redirect landed" (mobile audit).
+  if (isLoading || refreshingRole || !user || (roles && !roles.includes(user.role))) {
     return <>{fallback ?? <PageSkeleton />}</>;
   }
-
-  if (!user) return null;
-  if (roles && !roles.includes(user.role)) return null;
 
   return <>{children}</>;
 }

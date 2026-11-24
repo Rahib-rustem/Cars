@@ -24,6 +24,7 @@ UI-ı. Başqasınındır: mesaj göndərmə, oxunma, bildirişlər, real vaxt (`
 | BE | mobil: `/api/mobile/v1/dashboard/inquiries/{id}`, `…/status-counts`, `…/reply-templates`; `GET /api/mobile/v1/inquiries?dealerStatus=` | Bearer | eyni `DealerInquiryService` |
 | WEB | `/dashboard/inquiries` → `InquiriesView` + `DealerInquiryBar` / `DealerTemplateBar` | | süzgəc tab-ları saylarla, siyahıda mərhələ nişanı; mərhələ/qeyd alıcı başlığının **altında**, "Şablon" mesaj sahəsinin üstündə (`InquiryChatPanel` `belowHeader` / `aboveComposer` slotları) |
 | WEB | `/dashboard/inquiries/templates` → `ReplyTemplatesView` | | boşdursa 3 nümunə |
+| WEB | Alt panel (`BottomNav`) "Mesajlar" | DEALER | salon üçün `/dashboard/inquiries`, qalanlar üçün `/account/inquiries` (2026-11-23) |
 | MOB | `InquiriesScreen` (`_StageFilter`, yazılı "Şablonlar" düyməsi), `InquiryThreadTile` (`InquiryStageChip`), `InquiryDetailScreen` (`_DealerStageBar`: mərhələ + qeyd + "Dəyiş" → `DealerInquirySheet`; mesaj sahəsinin üstündə "Şablon"), `ReplyTemplatesRoute` `/reply-templates` | | yalnız `role == DEALER` sessiyası |
 
 ## 3. Axınlar
@@ -63,6 +64,13 @@ Hər şey ikisində də var: süzgəc + saylar, nişan, mərhələ/qeyd, "Satıl
 | Mobil tətbiq: mərhələ/qeyd və şablon yalnız AppBar-da **ikon + tooltip** idi (toxunma ekranında tapılmır), qeyd söhbətdə görünmürdü; siyahıda şablonlar ikonu | Söhbətdə başlığın altında mərhələ çipi + qeyd mətni (yoxdursa "Qeyd yoxdur") + yazılı "Dəyiş"; mesaj sahəsinin üstündə yazılı "Şablon"; siyahıda yazılı "Şablonlar" |
 
 Yoxlama: web 1440 / 1024 / 390 px ekran görüntüləri (stend, test dileri), mobil — iOS simulyatorunda real render (preview giriş nöqtəsi ilə; toxunma avtomatlaşdırması yoxdur, yalnız görünüş yoxlanıb).
+
+### Mobil veb: salon üçün bir mesaj qutusu (2026-11-23, mobil-veb auditi)
+
+| Əvvəl | İndi |
+|---|---|
+| Salonun alt paneldəki "Mesajlar" düyməsi `/account/inquiries`-ə aparırdı: alıcı görünüşlü ikinci qutu, eyni söhbətlər, mərhələ və şablon yoxdur. Kabinetdə isə ayrıca "Sorğular" var idi, yəni iki qutu | "Mesajlar" salon üçün `/dashboard/inquiries`-ə aparır. Bildirişlər (`NotificationService.sellerInquiriesLink`) və mobil tətbiqin tək "Mesajlar" tabı da elə işləyir |
+| Salonun özü alıcı kimi başqa satıcıya yazdığı söhbətlərə yalnız `/account/inquiries`-dən çatmaq olurdu, amma bu, heç yerdə göstərilmirdi | "Sorğular" başlığının altında **"Alıcı kimi yazdığınız mesajlar (N)"** linki var. O, yalnız N > 0 olanda görünür (`GET /api/buyer/inquiries?size=1`). Sayı almaq alınmasa, səbəb `console.warn`-a yazılır və qutu yenə işləyir |
 
 ## 8. Təhlükəsizlik
 
