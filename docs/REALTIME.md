@@ -800,7 +800,10 @@ export function NotificationDropdown({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="absolute right-0 top-full mt-2 w-96 bg-white rounded-xl shadow-xl border border-gray-200 z-dropdown">
+    // Real component: apps/public/src/shared/components/notifications/NotificationDropdown.tsx.
+    // Below sm it spans the header row (inset-x-3) instead of hanging off the bell — anchored to
+    // the bell it ran off a phone's left edge (2026-11-23).
+    <div className="absolute inset-x-3 top-full mt-1 sm:inset-x-auto sm:right-0 sm:mt-2 sm:w-96 bg-white rounded-xl shadow-xl border border-gray-200 z-dropdown">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
         <h3 className="font-semibold text-gray-900">Notifications</h3>

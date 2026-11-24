@@ -5,7 +5,16 @@ import { usePathname } from 'next/navigation';
 import { AuthGuard } from '@/shared/components/guards/AuthGuard';
 import { DashboardSidebar } from '@/modules/dashboard/components/DashboardSidebar';
 import { Breadcrumbs } from '@/shared/components/Breadcrumbs';
-import { Button } from '@/design-system';
+import {
+  AccountFormSkeleton,
+  Button,
+  DashboardSkeleton,
+  FormPageSkeleton,
+  InquiriesLayoutSkeleton,
+  ListingRowsSkeleton,
+  SalonVerificationSkeleton,
+  Skeleton,
+} from '@/design-system';
 import { MenuIcon } from '@cars/ui/icons';
 import { useI18n } from '@/shared/contexts/I18nContext';
 
@@ -73,9 +82,63 @@ function DashboardLayoutShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** The skeleton each dashboard page's own view shows while it loads — the shell's auth
+ * placeholder uses the same one, so session check → page data → content is one continuous
+ * skeleton instead of a generic PageSkeleton followed by a different one. */
+function pageSkeletonFor(pathname: string): React.ReactNode {
+  if (pathname === '/dashboard') return <DashboardSkeleton />;
+  if (pathname.startsWith('/dashboard/inquiries/templates') || pathname.startsWith('/dashboard/team')
+    || pathname === '/dashboard/listings' || pathname.endsWith('/stats')) {
+    return (
+      <div className="space-y-4">
+        <Skeleton className="h-8 w-40" />
+        <ListingRowsSkeleton rows={4} />
+      </div>
+    );
+  }
+  if (pathname.startsWith('/dashboard/inquiries')) return <InquiriesLayoutSkeleton />;
+  if (pathname.startsWith('/dashboard/verification')) return <SalonVerificationSkeleton />;
+  if (pathname === '/dashboard/account') return <AccountFormSkeleton />;
+  return <FormPageSkeleton />;
+}
+
+/** Shown while the session/role is being checked (and while a redirect is in flight): the real
+ * shell's frame — "Kabinet" row, sidebar column, min-height section — around the page's own
+ * skeleton. Before 2026-11-23 this was AuthGuard's generic PageSkeleton, and the Kabinet row,
+ * breadcrumb and a second, different skeleton popped in after it (mobile audit). */
+function DashboardShellSkeleton() {
+  const { t } = useI18n();
+  const pathname = usePathname();
+  if (FULL_BLEED_ROUTES.includes(pathname)) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+        <SalonVerificationSkeleton />
+      </div>
+    );
+  }
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8" aria-busy="true">
+      {BREADCRUMB_LABEL_KEYS[pathname] && <Skeleton className="mb-4 h-5 w-40" />}
+      <div className="mb-4 flex items-center justify-between lg:hidden">
+        <p className="text-sm font-medium text-gray-600">{t('nav.dashboard')}</p>
+        {/* same box as the real Menyu button (Button size="sm": h-11, sm:h-8) — no row jump */}
+        <Skeleton className="h-11 w-24 rounded-lg sm:h-8" />
+      </div>
+      <div className="flex gap-6 lg:gap-8">
+        <div className="hidden w-56 shrink-0 flex-col gap-2 lg:flex">
+          {Array.from({ length: 7 }, (_, i) => (
+            <Skeleton key={i} className="h-9 w-full rounded-lg" />
+          ))}
+        </div>
+        <section className="min-h-[70vh] min-w-0 flex-1">{pageSkeletonFor(pathname)}</section>
+      </div>
+    </div>
+  );
+}
+
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
-    <AuthGuard roles={['DEALER']}>
+    <AuthGuard roles={['DEALER']} fallback={<DashboardShellSkeleton />}>
       <DashboardLayoutShell>{children}</DashboardLayoutShell>
     </AuthGuard>
   );

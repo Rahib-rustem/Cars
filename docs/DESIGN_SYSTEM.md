@@ -812,6 +812,12 @@ const columns = [
 
 ---
 
+### FilterPills (status filters)
+
+| Before (until 2026-11-23) | Now |
+|---|---|
+| `flex-wrap` at every width: on a phone the 8 listing statuses / 8 inquiry stages wrapped into 3–4 ragged rows of different-width pills (118px tall) | Below `sm`: one row (34px), scrolls sideways with the scrollbar hidden, every pill `shrink-0 whitespace-nowrap`; `sm+` wraps as before. Used by Elanlarım, Sorğular, buyer Kabinet, stats periods, bulk-price modal |
+
 ## 7. Component Library — Feedback
 
 ### Alert
@@ -827,6 +833,13 @@ const columns = [
 
 <Alert variant="warning">
   Your listing expires in 3 days. Renew to keep it visible.
+</Alert>
+
+// Two-line body: pass your own <p>s — the body wrapper is a <div> (was a <p> until 2026-11-23,
+// which made <p> inside <p> and a React hydration error on /account/profile).
+<Alert variant="warning">
+  <p>First line</p>
+  <p className="mt-1">Second line</p>
 </Alert>
 
 <Alert variant="info">
@@ -854,6 +867,17 @@ const columns = [
 ---
 
 ### Skeleton
+
+**Cabinet loading after login (2026-11-23, mobile audit, filmed every 250 ms):**
+
+| Before | Now |
+|---|---|
+| `/dashboard`: AuthGuard showed a generic `PageSkeleton`; then the "Kabinet / Menyu" row and breadcrumb popped in with a **different** skeleton (`DashboardSkeleton`), then content — two layout jumps | `DashboardShell` passes `DashboardShellSkeleton`: the real shell frame (Kabinet row, Menyu-sized box, sidebar column on lg) around the skeleton the page's own view shows (`pageSkeletonFor(pathname)`) — one continuous skeleton until content |
+| `AuthGuard` returned `null` while redirecting (no session → login, wrong role → own cabinet): a blank page | It keeps the placeholder up until the redirect lands |
+| `AccountView`: a dealer on `/account` saw a blank page while being sent to `/dashboard/account` | Shows `AccountFormSkeleton` (that page's skeleton) meanwhile |
+
+Not changed, on purpose: before hydration the header renders the guest state for a frame (see `AuthContext` — the root layout reads no cookies so the shell stays statically cacheable; SEO/TTFB). On `next dev` that frame is long; in production it is one paint.
+
 
 Always wrap data-fetching components with skeleton equivalents:
 

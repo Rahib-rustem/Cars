@@ -118,7 +118,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto] items-center gap-2 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="relative mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto] items-center gap-2 px-4 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
         {/* Visual size unchanged, tappable area expanded to ~44px via an invisible
             pseudo-element (vertical-only, avoids overlapping the switcher to its right) —
             see docs/SEO_TODO.md's mobile tap-target audit. */}

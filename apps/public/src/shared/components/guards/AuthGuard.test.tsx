@@ -89,7 +89,7 @@ describe('AuthGuard role check', () => {
     await waitFor(() => expect(me).toHaveBeenCalledTimes(2));
   });
 
-  it('an admin on a dealer page goes straight to /account — no skeleton, no /auth/me', async () => {
+  it('an admin on a dealer page goes straight to /account — no /auth/me, placeholder (not blank) until it lands', async () => {
     authHook = () => ({ user: { id: 1, role: 'ADMIN' }, isLoading: false, login: vi.fn() }) as never;
     render(
       <AuthGuard roles={['DEALER']}>
@@ -98,7 +98,9 @@ describe('AuthGuard role check', () => {
     );
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/account'));
     expect(me).not.toHaveBeenCalled();
-    expect(screen.queryByTestId('skeleton')).toBeNull();
+    // Was null (a blank page) until 2026-11-23 — the placeholder stays up during the redirect.
+    expect(screen.getByTestId('skeleton')).toBeTruthy();
+    expect(screen.queryByTestId('content')).toBeNull();
   });
 
   it('no user → login page with the return path', async () => {
@@ -110,5 +112,18 @@ describe('AuthGuard role check', () => {
     );
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/login?redirect=%2Fdashboard%2Flistings'));
     expect(me).not.toHaveBeenCalled();
+    expect(screen.getByTestId('skeleton')).toBeTruthy();
+  });
+
+  it('uses the caller\'s own placeholder while the session is checked', () => {
+    authHook = () => ({ user: null, isLoading: true, login: vi.fn() }) as never;
+    render(
+      <AuthGuard roles={['DEALER']} fallback={<div data-testid="shell-skeleton" />}>
+        <div data-testid="content" />
+      </AuthGuard>,
+    );
+    expect(screen.getByTestId('shell-skeleton')).toBeTruthy();
+    expect(screen.queryByTestId('skeleton')).toBeNull();
+    expect(screen.queryByTestId('content')).toBeNull();
   });
 });

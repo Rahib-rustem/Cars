@@ -75,6 +75,10 @@ export function BottomNav() {
   const searchHref = localizeHref(locale, PATH_SEARCH);
   const postHref = localizeHref(locale, '/elanlar/yarat');
   const kabinetHref = user ? accountHref(user.role) : '/account';
+  // One inbox per role, like the Flutter app's single Messages tab: a salon's is the dashboard
+  // inbox (stages, reply templates) — the same place its inquiry notifications already link to.
+  // It used to open /account/inquiries, a second buyer-style inbox of the same threads.
+  const messagesHref = user?.role === 'DEALER' ? '/dashboard/inquiries' : '/account/inquiries';
 
   const isMessages = path.startsWith('/account/inquiries');
   const isSearch = path === PATH_SEARCH;
@@ -113,7 +117,7 @@ export function BottomNav() {
         </Link>
 
         <NavItem
-          href="/account/inquiries"
+          href={messagesHref}
           label={t('nav.bottomMessages')}
           icon={ChatBubbleIcon}
           active={isMessages}

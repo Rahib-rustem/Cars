@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   FilterPills,
   EmptyState,
@@ -15,6 +16,7 @@ import { getApiErrorMessage } from '@cars/shared/errors';
 import { InquiryChatPanel } from '@/shared/components/InquiryChatPanel';
 import { ListingImage } from '@/shared/components/ListingImage';
 import { dashboardApi } from '../services/dashboardApi';
+import { inquiriesApi } from '@/modules/account/services/inquiriesApi';
 import { DealerInquiryBar, DealerTemplateBar } from '../components/DealerInquiryBar';
 import { AsyncStatus, InquiryFilter, INQUIRY_DEALER_STATUSES } from '@cars/types';
 import type { Inquiry, InquiryDealerStatus, Page, ReplyTemplate } from '@cars/types';
@@ -31,6 +33,9 @@ export function InquiriesView() {
   const [filter, setFilter] = useState<string>(InquiryFilter.ALL);
   const [counts, setCounts] = useState<Record<InquiryDealerStatus, number> | null>(null);
   const [templates, setTemplates] = useState<ReplyTemplate[]>([]);
+  /** Threads this salon opened as a buyer on other sellers' listings — they live in
+   * /account/inquiries, so the link to them shows only when there is at least one. */
+  const [sentCount, setSentCount] = useState(0);
   const T = t as (key: string, params?: Record<string, string>) => string;
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [threads, setThreads] = useState<Record<number, RichInquiry>>({});
@@ -48,6 +53,10 @@ export function InquiriesView() {
   useEffect(() => {
     refreshCounts();
     dashboardApi.getReplyTemplates().then(setTemplates).catch(() => setTemplates([]));
+    inquiriesApi
+      .getBuyerInquiries({ size: '1' })
+      .then((p) => setSentCount(p.totalElements))
+      .catch((err: unknown) => console.warn('Sent-inquiries count failed', err));
   }, [refreshCounts]);
 
   const FILTER_OPTIONS: FilterOption<string>[] = [
@@ -210,6 +219,14 @@ export function InquiriesView() {
       <div className={selectedId != null ? 'hidden lg:block' : 'block'}>
         <h1 className="text-2xl font-bold text-gray-900">{t('dash.inquiries')}</h1>
         <p className="mt-1 text-sm text-gray-500">{t('inquiry.inbox.subtitle')}</p>
+        {sentCount > 0 && (
+          <Link
+            href="/account/inquiries"
+            className="mt-2 inline-block text-sm font-medium text-primary-600 hover:text-primary-700"
+          >
+            {T('inquiry.inbox.sentLink', { count: String(sentCount) })} →
+          </Link>
+        )}
         <div className="mt-4">
           <FilterPills
             options={FILTER_OPTIONS}

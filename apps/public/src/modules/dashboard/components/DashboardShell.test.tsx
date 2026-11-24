@@ -20,10 +20,11 @@ vi.mock('next/link', () => ({
   ),
 }));
 
+const authState = { isLoading: false };
 vi.mock('@/shared/contexts/AuthContext', () => ({
   useAuth: () => ({
     user: { firstName: 'Rəşad', lastName: 'Məmmədov', role: 'DEALER' },
-    isLoading: false,
+    isLoading: authState.isLoading,
     isAuthenticated: true,
     login: vi.fn(),
   }),
@@ -56,6 +57,7 @@ function renderShell() {
 describe('DashboardShell breadcrumb', () => {
   beforeEach(() => {
     mockPathname = '/dashboard';
+    authState.isLoading = false;
   });
 
   it('renders a top-of-section breadcrumb (above the sidebar split) on /dashboard', async () => {
@@ -72,5 +74,29 @@ describe('DashboardShell breadcrumb', () => {
 
     await screen.findByText('page content');
     expect(screen.queryByRole('navigation', { name: az['nav.breadcrumb'] })).not.toBeInTheDocument();
+  });
+});
+
+describe('DashboardShell while the session is checked (2026-11-23 mobile audit)', () => {
+  beforeEach(() => {
+    authState.isLoading = true;
+  });
+
+  it('shows the shell\'s own frame — the Kabinet row — around a skeleton, not a generic page skeleton', () => {
+    mockPathname = '/dashboard/listings';
+    const { container } = renderShell();
+
+    expect(screen.getByText(az['nav.dashboard'])).toBeInTheDocument();
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    expect(screen.queryByText('page content')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: az['nav.menu'] })).not.toBeInTheDocument();
+  });
+
+  it('the full-bleed preview gets no Kabinet row', () => {
+    mockPathname = '/dashboard/verification/preview';
+    renderShell();
+
+    expect(screen.queryByText(az['nav.dashboard'])).not.toBeInTheDocument();
+    expect(screen.queryByText('page content')).not.toBeInTheDocument();
   });
 });
