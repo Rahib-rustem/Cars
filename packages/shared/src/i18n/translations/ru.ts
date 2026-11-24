@@ -1006,7 +1006,7 @@ const ru: TranslationDictionary = {
   'inquiry.day.today':     'Сегодня',
   'inquiry.day.yesterday': 'Вчера',
   'inquiry.inbox.subtitle': 'Переписка с покупателями',
-  'inquiry.inbox.sentLink': 'Ваши сообщения как покупателя ({count})',
+  'inquiry.inbox.sentLink': 'Ваши сообщения как покупателя ({{count}})',
   'inquiry.inbox.buyerSubtitle': 'Ваша переписка с продавцами',
   'inquiry.inbox.myInboxSubtitle': 'Вся переписка по вашим объявлениям',
   'inquiry.inbox.empty':   'Пока нет запросов',
