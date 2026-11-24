@@ -1058,6 +1058,7 @@ const az = {
   'inquiry.day.today':     'Bu gün',
   'inquiry.day.yesterday': 'Dünən',
   'inquiry.inbox.subtitle': 'Alıcılarla peşəkar yazışma',
+  'inquiry.inbox.sentLink': 'Alıcı kimi yazdığınız mesajlar ({count})',
   'inquiry.inbox.buyerSubtitle': 'Satıcılarla yazışmalarınız',
   'inquiry.inbox.myInboxSubtitle': 'Elanlarınızla bağlı bütün yazışmalar',
   'inquiry.inbox.empty':   'Hələ heç bir sorğu yoxdur',

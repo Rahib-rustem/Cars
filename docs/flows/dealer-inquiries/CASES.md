@@ -20,3 +20,6 @@
 | DQ-010 | Mobil repo: `dealerStatus` sorğuda, mərhələ kodu PATCH-də, saylar | MOB | `MREPO` (3 test) | ✅ |
 | DQ-011 | Real brauzer: salon (menecer) sorğunu "Danışıqda" mərhələsinə keçirir → tab sayları dəyişir → qeyd saxlanır ("Saxlanıldı") → şablon mesaja daxil olur → göndərilir → yenidən yükləmədən sonra mərhələ və qeyd yerindədir | WEB e2e | `apps/e2e/tests/dealer/inquiries.spec.ts` | ✅ |
 | DQ-012 | Brauzerdə: "Satıldı" → elanı satıldı etmək təklifi; alıcı sessiyasında mərhələ/qeyd görünmür | WEB e2e | — | ❌ (yazılmayıb; backend `DealerInquiry*` testləri alıcıdan gizlətməni yoxlayır) |
+| MW-001 | Salonun alt paneldəki "Mesajlar" düyməsi `/dashboard/inquiries`-ə, alıcınınkı `/account/inquiries`-ə aparır | WEB | `BottomNav.test.tsx` (2 test) + `apps/e2e/tests/dealer/mobile-chrome.spec.ts` (390px) | ✅ |
+| MW-002 | "Alıcı kimi yazdığınız mesajlar (N)" linki yalnız N > 0 olanda görünür; say sorğusu alınmasa, səbəb log-a yazılır, qutu işləyir | WEB | `InquiriesView.test.tsx` (3 test) | ✅ |
+| MW-003 | Telefonda bildiriş paneli ekranın içindədir; `/account/profile`-də `<p>` içində `<p>` yoxdur, hydration xətası yoxdur | WEB | `Alert.test.tsx` (2 test) + `mobile-chrome.spec.ts` | ✅ |

@@ -30,7 +30,9 @@ export function Alert({ variant = 'error', title, children, className }: AlertPr
       </span>
       <div className="flex-1">
         {title && <p className="font-medium">{title}</p>}
-        <p className={title ? 'mt-0.5 opacity-90' : ''}>{children}</p>
+        {/* A div, not a <p>: callers pass their own <p>s (two-line warnings), and <p> inside <p>
+            is invalid HTML — React threw a hydration error on /account/profile (2026-11-23). */}
+        <div className={title ? 'mt-0.5 opacity-90' : ''}>{children}</div>
       </div>
     </div>
   );

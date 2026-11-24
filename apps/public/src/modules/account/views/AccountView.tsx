@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/shared/contexts/AuthContext';
 import { BuyerAccountView } from '@/modules/account/views/BuyerAccountView';
+import { AccountFormSkeleton } from '@/design-system';
 
 export function AccountView() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export function AccountView() {
 
   // Auth loading UI is handled by AuthGuard fallback — avoid a second skeleton.
   if (isLoading || !user) return null;
-  if (user.role === 'DEALER') return null;
+  // A dealer is on the way to /dashboard/account — show that page's skeleton, not a blank page.
+  if (user.role === 'DEALER') return <AccountFormSkeleton />;
   return <BuyerAccountView />;
 }
