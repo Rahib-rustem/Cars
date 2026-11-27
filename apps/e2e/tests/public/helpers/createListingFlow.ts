@@ -116,7 +116,9 @@ export async function fillVehicleDetailsUpToMedia(
  * sticky bottom bar's is shown, on a desktop the other way round (CreateListingView).
  */
 export function publishButton(page: Page) {
-  return page.getByRole('button', { name: 'Elan yayımla', exact: true }).filter({ visible: true }).first();
+  // not exact: while publishing the button also holds the spinner, whose aria-label («Loading»)
+  // becomes part of the button's name («Loading Elan yayımla»)
+  return page.getByRole('button', { name: /Elan yayımla$/ }).filter({ visible: true }).first();
 }
 
 /** Every POST /api/cars the page sends — a blocked publish must send none. */
