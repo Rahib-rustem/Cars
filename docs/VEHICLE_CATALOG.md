@@ -364,6 +364,13 @@ brief failure and was told the make does not exist. Now a failed request shows
 (`[make-picker] …` / `[model-picker] …`), and «no results» means only a real empty answer
 (`pickerLoadErrors.test.tsx`).
 
+**City picker, same rule (2026-11-26).** Before → after: `CityGridPicker` (create/edit form «Şəhər»)
+dropped the error (`catch {}`) and showed «Şəhərləri götürmək mümkün olmadı. Bir az sonra cəhd edin.»
+with no button — the only way out was closing and reopening the picker; a dealer e2e run (B1) got
+stuck there after one aborted `GET /api/cities`. Now the message sits in a `role="alert"` box with
+«Yenidən cəhd et» (refetches the same query), and the cause is logged as
+`[city-picker] loading cities failed` (`CityGridPicker.test.tsx`).
+
 **Models mirror the same idea, per make.** `vehicle_models`/`vehicle_model_groups` each carry
 their own `popular`/`sort_order` columns (same shape as `vehicle_makes`, added in V76). Grouped
 makes (Mercedes, BMW, Lexus, …) mark the flag on the **group** row (`E-Class`), never on an

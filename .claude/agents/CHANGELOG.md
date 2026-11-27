@@ -44,6 +44,11 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
   role refusal stays `auth.forbidden` + INFO log. New `ErrorCode.AUTH_CSRF_INVALID`, `error.auth.csrf_invalid` az/en/ru.
 - Tests: `SecurityConfigIntegrationTest` +2, two existing assertions moved to the new code. Docs: auth FLOW §3.
 - Affects: auth-agent, media-agent (guest upload without CSRF now reads csrf_invalid), every web client error text.
+## 2026-11-26 — listing: city picker logs its load error and offers a retry — Done (branch fix/city-picker-retry, not committed)
+- `CityGridPicker` swallowed the `/api/cities` error and offered no retry (found in dealer e2e B1 on a long-lived
+  stand; not reproduced on fresh stands). Now `console.error('[city-picker] …', err)` + «Yenidən cəhd et» in a
+  `role="alert"` box, same pattern as MakePicker (2026-11-17). Test: `CityGridPicker.test.tsx` (red on the old code).
+- Affects: listing-agent, dealer-agent (same form in the dealer cabinet).
 
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
