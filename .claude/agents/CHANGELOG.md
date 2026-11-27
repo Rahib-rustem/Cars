@@ -12,6 +12,16 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-26 — listing: contact number must use an issued AZ code — Done (branch fix/phone-prefix-validation, not committed)
+- R7 (owner chose "mobile + city lines, no made-up codes"): `ValidationPatterns.AZ_CONTACT_PHONE` on
+  `CreateCarRequest.contactPhone`; web `isAzContactPhone` in the form schema; app `isAzContactPhone` +
+  inline error under the phone field (new ARB `listingContactPhoneInvalid`). Message now names city lines too.
+- `ListingImportService` normalizes the salon phone before validation (spaced salon phones failed every row).
+- Test fixtures: `DealerFixture` salon phone 58 → 50 (58 is not issued). Mobile OpenAPI contract regenerated.
+- Open: OTP `AZ_MOBILE_PHONE` lacks 010 (Azercell) and 060 (Naxtel) — not changed, asked the owner.
+- Merge note: `docs/create-listing-flow` e2e (validation.spec 23, real/wrong-choices 139) expect the old message.
+- Affects: listing-agent, dealer-agent (import, salon phone), auth-agent (only the open OTP note).
+
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
   failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`

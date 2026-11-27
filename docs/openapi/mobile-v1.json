@@ -3050,7 +3050,7 @@
           "contactPhone" : {
             "maxLength" : 40,
             "minLength" : 0,
-            "pattern" : "^\\+994\\d{9}$",
+            "pattern" : "^\\+994(10|50|51|55|60|70|77|99|12|18|2[0-6]|36)\\d{7}$",
             "type" : "string"
           },
           "country" : {

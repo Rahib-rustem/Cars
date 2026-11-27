@@ -684,6 +684,7 @@
   "listingColor": "Цвет",
   "listingContactName": "Ваше имя",
   "listingContactPhone": "Телефон (+994XXXXXXXXX)",
+  "listingContactPhoneInvalid": "Введите корректный мобильный или городской номер (напр. 050 123 45 67, 012 345 67 89).",
   "listingContactEmail": "Эл. почта (необязательно)",
   "listingLocation": "Город",
   "listingLocationPlaceholder": "Выберите город",

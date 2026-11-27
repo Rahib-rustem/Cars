@@ -224,7 +224,7 @@ const ru: TranslationDictionary = {
   'listing.validation.contactName': 'Введите ваше имя.',
   'listing.validation.contactNameProfane': 'В имени нельзя использовать оскорбления или неприемлемые слова.',
   'listing.validation.contactEmail': 'Введите корректный e-mail.',
-  'listing.validation.contactPhone': 'Введите корректный мобильный номер (напр. 050 123 45 67).',
+  'listing.validation.contactPhone': 'Введите корректный мобильный или городской номер (напр. 050 123 45 67, 012 345 67 89).',
   'listing.validation.newCondition': 'Новый автомобиль с пробегом 0 км не может быть аварийным, окрашенным или на запчасти.',
   'listing.price.outlierWarning': 'Цена выходит за пределы диапазона {min}–{max} для похожих объявлений. Объявление будет отправлено на модерацию.',
   'action.add': 'Добавить',
