@@ -164,11 +164,11 @@ test.describe.serial('six real salons join the platform as real users', () => {
         await expect(page.getByText('Müraciət göndərilib')).toBeVisible({ timeout: 30_000 });
 
         const row = await adminApplicationRow(admin, nameOf[d.key]);
-        await row.getByTitle('İmtina').click();
+        await row.getByTitle('Rədd et').click();
         const reason = 'Ünvan, əlaqə nömrəsi, loqo və salonun şəkilləri yoxdur — tam məlumatla yenidən müraciət edin.';
         const dialog = admin.getByRole('dialog');
         await dialog.getByRole('textbox').fill(reason);
-        await dialog.getByRole('button', { name: /İmtina/ }).last().click();
+        await dialog.getByRole('button', { name: 'Rədd et' }).last().click();
         await expect(admin.getByRole('row', { name: new RegExp(nameOf[d.key]) })).toHaveCount(0, { timeout: 30_000 });
 
         await page.reload();
@@ -246,11 +246,11 @@ test.describe.serial('six real salons join the platform as real users', () => {
     const { ctx: actx, page: admin } = await adminContext(browser);
     await admin.goto('/avtosalonlar');
     await admin.getByRole('row', { name: new RegExp(nameOf.kia) }).getByTitle('Baxış').click();
-    await admin.getByRole('dialog').first().getByRole('button', { name: 'İmtina' }).first().click();
+    await admin.getByRole('dialog').first().getByRole('button', { name: 'Rədd et' }).first().click();
     const reject = admin.getByRole('dialog').filter({ hasText: 'İmtina səbəbi' });
     const reason = 'Haqqında bölməsi çox qısadır — salon, xidmətlər və zəmanət barədə ətraflı yazın.';
     await reject.getByRole('textbox').fill(reason);
-    await reject.getByRole('button', { name: 'İmtina' }).last().click();
+    await reject.getByRole('button', { name: 'Rədd et' }).last().click();
     await expect(admin.getByRole('dialog')).toHaveCount(0, { timeout: 30_000 });
 
     await o.page.reload();
@@ -304,14 +304,14 @@ test.describe.serial('six real salons join the platform as real users', () => {
     for (const id of Object.values(listingIds).flat().filter((x) => x !== returned)) await adminApproveListingInQueue(admin, id);
 
     await admin.goto('/moderation');
-    const card = admin.locator('div').filter({ hasText: `#${returned}` }).filter({ has: admin.getByTitle('İmtina') }).last();
+    const card = admin.locator('div').filter({ hasText: `#${returned}` }).filter({ has: admin.getByTitle('Rədd et') }).last();
     await expect(card).toBeVisible({ timeout: 60_000 });
-    await card.getByTitle('İmtina').click();
+    await card.getByTitle('Rədd et').click();
     const dialog = admin.getByRole('dialog').filter({ hasText: 'İmtina səbəbi' });
     await dialog.getByLabel('Mesaj növü').selectOption('CUSTOM');
     const reason = 'Qiymət bazar qiymətindən xeyli aşağıdır — düzgün qiyməti yazın.';
     await dialog.getByLabel('Şəxsi mesaj').fill(reason);
-    await dialog.getByRole('button', { name: 'İmtina' }).last().click();
+    await dialog.getByRole('button', { name: 'Rədd et' }).last().click();
     await expect.poll(async () => (await (await admin.request.get(`/api/admin/cars/${returned}`)).json()).status, { timeout: 30_000 }).toBe('REJECTED');
 
     const s = await userContext(browser, owner.salam);

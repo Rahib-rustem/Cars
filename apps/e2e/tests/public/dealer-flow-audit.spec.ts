@@ -68,16 +68,16 @@ test.describe.serial('dealer flow audit — real applicant, real admin, real sal
 
     const { ctx: actx, page: admin } = await adminContext(browser);
     const row = await adminApplicationRow(admin, berlinName());
-    await row.getByTitle('İmtina').click();
+    await row.getByTitle('Rədd et').click();
     const dialog = admin.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await shot(admin, 'a3-admin-reject-dialog');
     const reason = 'Ünvan və əlaqə nömrəsi yoxdur, salonun şəkillərini əlavə edin.';
     await dialog.getByRole('textbox').fill('qısa');
     // a reason under 10 characters cannot be sent — the applicant must learn what to fix
-    await expect(dialog.getByRole('button', { name: /İmtina/ }).last()).toBeDisabled();
+    await expect(dialog.getByRole('button', { name: 'Rədd et' }).last()).toBeDisabled();
     await dialog.getByRole('textbox').fill(reason);
-    await dialog.getByRole('button', { name: /İmtina/ }).last().click();
+    await dialog.getByRole('button', { name: 'Rədd et' }).last().click();
     await expect(admin.getByRole('row', { name: new RegExp(berlinName()) })).toHaveCount(0, { timeout: 30_000 });
     await shot(admin, 'a3-admin-after-reject');
 
@@ -484,10 +484,10 @@ test.describe.serial('dealer flow audit — real applicant, real admin, real sal
     await admin.goto('/avtosalonlar');
     await admin.getByRole('row', { name: new RegExp(berlinName()) }).getByTitle('Baxış').click();
     const review = admin.getByRole('dialog').first();
-    await review.getByRole('button', { name: 'İmtina' }).first().click();
+    await review.getByRole('button', { name: 'Rədd et' }).first().click();
     const rejectDialog = admin.getByRole('dialog').filter({ hasText: 'İmtina səbəbi' });
     await rejectDialog.getByRole('textbox').fill('Təsvir çox qısadır, salon haqqında ətraflı yazın.');
-    await rejectDialog.getByRole('button', { name: 'İmtina' }).last().click();
+    await rejectDialog.getByRole('button', { name: 'Rədd et' }).last().click();
     await expect(admin.getByRole('dialog')).toHaveCount(0, { timeout: 30_000 });
 
     await o.page.reload();

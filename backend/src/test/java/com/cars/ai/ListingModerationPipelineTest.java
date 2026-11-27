@@ -5,21 +5,27 @@ import com.cars.car.CarCondition;
 import com.cars.car.CarRepository;
 import com.cars.car.CarStatus;
 import com.cars.car.FuelType;
+import com.cars.car.PriceCurrency;
 import com.cars.car.Transmission;
 import com.cars.media.CarMedia;
 import com.cars.media.CarMediaRepository;
 import com.cars.media.MediaType;
 import com.cars.media.MediaService;
+import com.cars.notification.NotificationService;
 import com.cars.user.ListingTrust;
 import com.cars.user.Role;
 import com.cars.user.User;
 import com.cars.user.UserRepository;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -28,8 +34,11 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -53,8 +62,18 @@ class ListingModerationPipelineTest {
     @MockitoBean private GeminiModerationClient geminiModerationClient;
     @MockitoBean private OpenAiModerationClient openAiModerationClient;
     @MockitoBean private MediaService mediaService;
+    @MockitoBean private PriceOutlierService priceOutlierService;
+    @MockitoSpyBean private AiUsageService aiUsageService;
+    @MockitoSpyBean private NotificationService notificationService;
+    @Autowired private ObjectMapper objectMapper;
 
     private final List<Long> createdUserIds = new ArrayList<>();
+
+    @BeforeEach
+    void noPriceAnomalyByDefault() {
+        when(priceOutlierService.assess(any(Car.class)))
+                .thenReturn(PriceOutlierService.PriceOutlierAssessment.notAvailable());
+    }
 
     @AfterEach
     void cleanUp() {
@@ -422,5 +441,82 @@ class ListingModerationPipelineTest {
 
         assertEquals(CarStatus.ACTIVE, result.getStatus());
         assertEquals(CarStatus.ACTIVE, carRepository.findById(car.getId()).orElseThrow().getStatus());
+    }
+
+    // ─── Notes written into jsonb columns (REAL-AI-004, 2026-11-26) ─────────
+
+    /** Reads a committed jsonb column back through PostgreSQL itself, not the entity copy. */
+    private JsonNode committedJson(String sql, Long carId) throws Exception {
+        String json = jdbcTemplate.queryForObject(sql, String.class, carId);
+        assertNotNull(json, "jsonb column was left empty: " + sql);
+        return objectMapper.readTree(json);
+    }
+
+    @Test
+    void priceOutlier_commitsAsValidJson_andAdminsAreNotified() throws Exception {
+        givenSafetyClean();
+        when(priceOutlierService.assess(any(Car.class))).thenReturn(
+                new PriceOutlierService.PriceOutlierAssessment(true, true, 12,
+                        BigDecimal.valueOf(38000), BigDecimal.valueOf(19000), BigDecimal.valueOf(76000),
+                        PriceCurrency.AZN, false));
+        Car car = newPendingListing(newSeller(ListingTrust.UNTRUSTED), 3);
+
+        // Before the fix PostgreSQL refused the plain-text note and this call threw on commit.
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        Car stored = carRepository.findById(car.getId()).orElseThrow();
+        assertEquals("price_outlier", stored.getModerationProvider());
+        assertEquals("REVIEW", stored.getModerationDecision());
+        assertNotNull(stored.getModerationCheckedAt());
+
+        JsonNode onCar = committedJson("SELECT moderation_raw_json::text FROM cars WHERE id = ?", car.getId());
+        assertEquals("PRICE_OUTLIER", onCar.get("kind").asText());
+        assertEquals(0, new BigDecimal("25000").compareTo(onCar.get("price").decimalValue()));
+        assertEquals(19000, onCar.get("lowerBound").asInt());
+        assertEquals(76000, onCar.get("upperBound").asInt());
+        assertEquals(12, onCar.get("comparables").asInt());
+        assertEquals("AZN", onCar.get("currency").asText());
+
+        JsonNode onEvent = committedJson(
+                "SELECT raw_json::text FROM ai_moderation_events WHERE car_id = ? AND provider = 'price_outlier'"
+                        + " AND stage = 'RULES'", car.getId());
+        assertEquals("PRICE_OUTLIER", onEvent.get("kind").asText());
+
+        verify(notificationService).listingSubmittedForReview(argThat(c -> car.getId().equals(c.getId())));
+        // never reached the paid cascade
+        verify(geminiModerationClient, never()).moderate(any(Car.class));
+    }
+
+    @Test
+    void budgetHardCap_commitsAsValidJson_andWaitsForAdmin() throws Exception {
+        givenSafetyClean();
+        doReturn(BigDecimal.valueOf(1_000_000)).when(aiUsageService).monthToDateSpend();
+        Car car = newPendingListing(newSeller(ListingTrust.UNTRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        assertEquals("budget_hard_cap", carRepository.findById(car.getId()).orElseThrow().getModerationProvider());
+        JsonNode onCar = committedJson("SELECT moderation_raw_json::text FROM cars WHERE id = ?", car.getId());
+        assertEquals("BUDGET_HARD_CAP", onCar.get("kind").asText());
+        assertTrue(onCar.get("monthToDateUsd").asDouble() >= onCar.get("hardCapUsd").asDouble());
+        verify(notificationService).listingSubmittedForReview(argThat(c -> car.getId().equals(c.getId())));
+        verify(openAiPolicyFallbackClient, never()).moderate(any(Car.class));
+    }
+
+    @Test
+    void nonJsonProviderPayload_isStoredWrapped_notFatal() throws Exception {
+        givenSafetyClean();
+        when(openAiPolicyFallbackClient.moderate(any(Car.class))).thenReturn(new PolicyModerationResult(
+                ModerationDecision.APPROVE, new BigDecimal("0.95"), "gpt_vision", null,
+                List.of(), "upstream said: not json", 100, 50, BigDecimal.ZERO, 500, true));
+        Car car = newPendingListing(newSeller(ListingTrust.UNTRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        JsonNode onCar = committedJson("SELECT moderation_raw_json::text FROM cars WHERE id = ?", car.getId());
+        assertEquals("upstream said: not json", onCar.get("text").asText());
     }
 }

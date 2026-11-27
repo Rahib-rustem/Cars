@@ -5,11 +5,9 @@ import com.cars.common.SlugService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.ArrayList;
@@ -22,8 +20,6 @@ import java.util.Set;
 @Service
 @RequiredArgsConstructor
 public class FrontendRevalidateService {
-
-    private static final RestTemplate REST = new RestTemplate();
 
     private static final Map<String, String> PAGE_PATHS = Map.ofEntries(
             Map.entry("about", "/haqqimizda"),
@@ -40,6 +36,7 @@ public class FrontendRevalidateService {
     );
 
     private final SlugService slugService;
+    private final FrontendRevalidateClient client;
 
     @Value("${app.frontend.url:http://localhost:3000}")
     private String frontendUrl;
@@ -124,6 +121,15 @@ public class FrontendRevalidateService {
         revalidate(List.of(path), List.of());
     }
 
+    /**
+     * Asks the public site to drop the given cached paths/tags — once the caller's transaction has
+     * committed (immediately when there is none), and on revalidateExecutor, so the caller never
+     * waits for the site. A rolled-back transaction revalidates nothing.
+     *
+     * @param paths public page paths, e.g. "/elanlar/toyota-camry-2019-1"
+     * @param tags  Next cache tags, e.g. "cars", "car:{slug}"
+     * @example revalidate(List.of("/elanlar"), List.of("cars"))
+     */
     public void revalidate(List<String> paths, List<String> tags) {
         if (revalidateSecret == null || revalidateSecret.isBlank()) {
             log.warn("Frontend revalidate skipped — app.frontend.revalidate-secret is empty");
@@ -149,13 +155,39 @@ public class FrontendRevalidateService {
                     }
                 }
             }
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.set("Authorization", "Bearer " + revalidateSecret);
-            REST.postForEntity(builder.toUriString(), new HttpEntity<>("{}", headers), Map.class);
-            log.info("Triggered frontend revalidate paths={} tags={}", paths, tags);
+            String url = builder.toUriString();
+            afterCommit(() -> dispatch(url));
         } catch (Exception e) {
-            log.warn("Frontend revalidate failed: {}", e.getMessage());
+            log.warn("Frontend revalidate not scheduled (paths={} tags={}): {}", paths, tags, e.toString());
+        }
+    }
+
+    /**
+     * afterCompletion(COMMITTED), not afterCommit: callers such as CarService#revalidateExpired
+     * already run inside another synchronization's afterCommit, where a newly registered
+     * afterCommit is never invoked — afterCompletion still is.
+     */
+    private static void afterCommit(Runnable task) {
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            task.run();
+            return;
+        }
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCompletion(int status) {
+                if (status == STATUS_COMMITTED) {
+                    task.run();
+                }
+            }
+        });
+    }
+
+    private void dispatch(String url) {
+        try {
+            client.post(url, revalidateSecret);
+        } catch (Exception e) {
+            // revalidateExecutor queue full / shutting down — the 60 s page fallback still applies
+            log.warn("Frontend revalidate dropped ({}): {}", url, e.toString());
         }
     }
 }

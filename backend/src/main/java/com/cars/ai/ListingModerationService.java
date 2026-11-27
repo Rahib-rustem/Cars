@@ -22,7 +22,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -102,10 +104,13 @@ public class ListingModerationService {
         PriceOutlierService.PriceOutlierAssessment priceAssessment = priceOutlierService.assess(car);
         if (priceAssessment.outlier()) {
             String note = priceAssessment.moderationNote();
+            // raw_json / moderation_raw_json are jsonb: the plain-text note there made PostgreSQL
+            // abort the whole moderation transaction — no decision, no admin notified (2026-11-26).
+            String json = priceOutlierJson(car, priceAssessment);
             logEvent(car.getId(), userId, ModerationStage.RULES, ModerationDecision.REVIEW,
                     "price_outlier", null, null, BigDecimal.ZERO, 0,
-                    List.of("PRICE_OUTLIER"), note, note);
-            return pending(car, "price_outlier", ModerationDecision.REVIEW, null, note, note);
+                    List.of("PRICE_OUTLIER"), note, json);
+            return pending(car, "price_outlier", ModerationDecision.REVIEW, null, json, note);
         }
 
         // 2) Safety (OpenAI Moderation — free, always runs regardless of Gemini's clean-approval
@@ -140,10 +145,15 @@ public class ListingModerationService {
         BigDecimal spend = aiUsageService.monthToDateSpend();
         if (spend.doubleValue() >= hardCap) {
             String note = "AI aylıq xərc tavanı ($" + hardCap + ") keçilib — admin təsdiqi tələb olunur.";
+            Map<String, Object> cap = new LinkedHashMap<>();
+            cap.put("kind", "BUDGET_HARD_CAP");
+            cap.put("hardCapUsd", hardCap);
+            cap.put("monthToDateUsd", spend);
+            String json = toJson(cap);
             logEvent(car.getId(), userId, ModerationStage.RULES, ModerationDecision.REVIEW,
                     "budget_hard_cap", null, null, BigDecimal.ZERO, 0,
-                    List.of("BUDGET_HARD_CAP"), note, note);
-            return pending(car, "budget_hard_cap", ModerationDecision.REVIEW, null, note, note);
+                    List.of("BUDGET_HARD_CAP"), note, json);
+            return pending(car, "budget_hard_cap", ModerationDecision.REVIEW, null, json, note);
         }
 
         // 3) Cost-aware policy cascade. Gemini Flash-Lite is the inexpensive first pass.
@@ -256,7 +266,7 @@ public class ListingModerationService {
             car.setModerationProvider(policy.provider());
             car.setModerationConfidence(policy.confidence());
             car.setModerationCheckedAt(LocalDateTime.now());
-            car.setModerationRawJson(policy.rawJson());
+            car.setModerationRawJson(asJsonb(policy.rawJson()));
             Car saved = carRepository.save(car);
             if (seller != null) {
                 notificationService.carApproved(seller.getId(), saved.getId(),
@@ -291,7 +301,7 @@ public class ListingModerationService {
         car.setModerationProvider(provider);
         car.setModerationConfidence(confidence);
         car.setModerationCheckedAt(LocalDateTime.now());
-        car.setModerationRawJson(rawJson);
+        car.setModerationRawJson(asJsonb(rawJson));
         Car saved = carRepository.save(car);
         User seller = saved.getSellerUser();
         if (seller != null) {
@@ -337,7 +347,7 @@ public class ListingModerationService {
         car.setModerationProvider(provider);
         car.setModerationConfidence(confidence);
         car.setModerationCheckedAt(LocalDateTime.now());
-        car.setModerationRawJson(rawJson);
+        car.setModerationRawJson(asJsonb(rawJson));
         Car saved = carRepository.save(car);
 
         User seller = saved.getSellerUser();
@@ -376,10 +386,55 @@ public class ListingModerationService {
                     .latencyMs(latencyMs)
                     .reasonCodes(reasonCodes == null ? null : objectMapper.writeValueAsString(reasonCodes))
                     .message(message)
-                    .rawJson(rawJson)
+                    .rawJson(asJsonb(rawJson))
                     .build());
         } catch (Exception e) {
             log.warn("Failed to persist moderation event: {}", e.getMessage());
+        }
+    }
+
+    /**
+     * raw_json and moderation_raw_json are jsonb columns. A non-JSON string there is not a
+     * swallowed warning: PostgreSQL aborts the transaction, so the listing loses its decision
+     * and the admin is never notified. Valid JSON passes through; anything else is kept, wrapped.
+     *
+     * @param raw provider payload or internal note, may be null
+     * @return raw itself when it is JSON, {"text": raw} otherwise, null for null/blank
+     * @example asJsonb("{\"a\":1}") → "{\"a\":1}"; asJsonb("PRICE_OUTLIER: …") → "{\"text\":\"PRICE_OUTLIER: …\"}"
+     */
+    String asJsonb(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        try {
+            objectMapper.readTree(raw);
+            return raw;
+        } catch (Exception notJson) {
+            log.warn("Moderation raw payload is not JSON, stored wrapped: {}", notJson.getMessage());
+            return toJson(Map.of("text", raw));
+        }
+    }
+
+    private String priceOutlierJson(Car car, PriceOutlierService.PriceOutlierAssessment a) {
+        Map<String, Object> json = new LinkedHashMap<>();
+        json.put("kind", "PRICE_OUTLIER");
+        json.put("price", car.getPrice());
+        json.put("currency", a.currency() == null ? null : a.currency().name());
+        json.put("median", a.median());
+        json.put("lowerBound", a.lowerBound());
+        json.put("upperBound", a.upperBound());
+        json.put("comparables", a.comparableCount());
+        json.put("conditionRelaxed", a.relaxedForCondition());
+        return toJson(json);
+    }
+
+    private String toJson(Map<String, ?> value) {
+        try {
+            return objectMapper.writeValueAsString(value);
+        } catch (Exception e) {
+            // a Map of strings/numbers always serializes; keep the column valid regardless
+            log.warn("Moderation payload serialization failed: {}", e.getMessage());
+            return null;
         }
     }
 

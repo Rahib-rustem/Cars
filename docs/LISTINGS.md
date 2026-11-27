@@ -136,6 +136,14 @@ telefon, təsvirdə əlaqə/link aşkarlanması, "ilkin ödəniş" dilində qiym
 **Mərhələ 1b — Qiymət kənarlaşması (`PriceOutlierService`)** — heç vaxt avto-rədd etmir, sadəcə
 `REVIEW`-a göndərir (median × 0.35–3.00 aralığından kənar, zədəli/rənglənmişdə aralıq 0.10-a
 qədər daralır; ən azı 5 müqayisə lazımdır, olmasa keçilir).
+`moderation_raw_json` və hadisənin `raw_json`-u JSON-dur:
+`{"kind":"PRICE_OUTLIER","price","currency","median","lowerBound","upperBound","comparables","conditionRelaxed"}`;
+admin moderasiya kartı onu «Qiymət anomaliyası: qiymət 900 AZN, gözlənilən 13 475 AZN – 115 500 AZN (median 38 500 AZN, 6 oxşar elan)»
+kimi göstərir (`priceOutlierSummary`). Aylıq AI tavanı keçiləndə: `{"kind":"BUDGET_HARD_CAP","hardCapUsd","monthToDateUsd"}`.
+- **Əvvəl (2026-11-26-dək, R4):** hər iki yol `jsonb` sütununa adi mətn yazırdı → PostgreSQL bütün moderasiya
+  tranzaksiyasını geri qaytarırdı: elan qərarsız qalırdı, admin «Yeni elan moderasiyada» bildirişi almırdı (yalnız AI açıq olanda).
+- **İndi:** bütün `jsonb` yazıları `ListingModerationService#asJsonb`-dan keçir — JSON olduğu kimi, qalan hər şey
+  `{"text": …}` kimi saxlanır; qeyd (`median=…`) hadisənin `message` sahəsindədir.
 
 **Mərhələ 2 — Təhlükəsizlik (OpenAI Moderation, `omni-moderation-latest`, pulsuz)** — mətn
 yoxlanılır (make+model+yer+təsvir). `flagged=true` → dərhal RƏDD, **Policy mərhələsi tam
