@@ -707,6 +707,7 @@
   "listingColor": "Rəng",
   "listingContactName": "Adınız",
   "listingContactPhone": "Telefon (+994XXXXXXXXX)",
+  "listingContactPhoneInvalid": "Düzgün mobil və ya şəhər nömrəsi daxil edin (məs: 050 123 45 67, 012 345 67 89).",
   "listingContactEmail": "E-poçt (istəyə bağlı)",
   "listingLocation": "Şəhər",
   "listingLocationPlaceholder": "Şəhər seçin",

@@ -8,6 +8,7 @@ import com.cars.car.MileageUnit;
 import com.cars.car.PriceCurrency;
 import com.cars.car.Transmission;
 import com.cars.common.ApiErrors;
+import com.cars.common.AzPhone;
 import com.cars.common.ApiException;
 import com.cars.common.ErrorCode;
 import com.cars.common.ratelimit.RateLimitStore;
@@ -298,7 +299,9 @@ public class ListingImportService {
         r.setDescription(v.get(ImportColumn.DESCRIPTION));
         // A dealer listing always shows the salon's own name and phone (CarService ignores the form's).
         r.setContactName(dealer.getCompanyName());
-        r.setContactPhone(dealer.getPhone());
+        // normalized first: salons often store "+994 12 345 67 89", and the request only takes
+        // +994XXXXXXXXX — every row of such a salon failed on «salon» (found 2026-11-26, R7)
+        r.setContactPhone(AzPhone.normalize(dealer.getPhone()));
 
         if (errors.isEmpty()) {
             for (ConstraintViolation<CreateCarRequest> violation : validator.validate(r)) {

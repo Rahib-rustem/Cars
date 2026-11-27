@@ -270,7 +270,7 @@ const az = {
   'listing.validation.contactName': 'Adınızı daxil edin.',
   'listing.validation.contactNameProfane': 'Adda təhqiredici və ya uyğunsuz söz ola bilməz.',
   'listing.validation.contactEmail': 'Düzgün e-mail daxil edin.',
-  'listing.validation.contactPhone': 'Düzgün mobil nömrə daxil edin (məs: 050 123 45 67).',
+  'listing.validation.contactPhone': 'Düzgün mobil və ya şəhər nömrəsi daxil edin (məs: 050 123 45 67, 012 345 67 89).',
   'listing.validation.newCondition': '0 km olan yeni avtomobil qəzalı, rənglənmiş və ya hissə üçün ola bilməz.',
   'listing.price.outlierWarning': 'Qiymət bənzər elanların {min}–{max} aralığından kənardadır. Elan moderasiyaya göndəriləcək.',
   'action.add': 'Əlavə et',

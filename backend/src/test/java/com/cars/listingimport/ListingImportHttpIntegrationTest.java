@@ -189,6 +189,35 @@ class ListingImportHttpIntegrationTest {
         assertEquals("USED", car.get("condition"));
     }
 
+    /** R7 follow-up (2026-11-26): a salon phone stored with spaces must not fail every row on «salon». */
+    @Test
+    void preview_salonPhoneWithSpaces_stillImports() throws Exception {
+        Dealer dealer = fx.dealer("Spaced");
+        jdbc.update("UPDATE dealers SET phone = '+994 12 345 67 89' WHERE id = ?", dealer.getId());
+        byte[] file = ("\uFEFF" + HEADER + "\n"
+                + "Hyundai;Elantra;2021;21500;AZN;48000;Benzin;Avtomat;Ağ;Sedan;Ön;1.6;Bakı;;;Xeyr\n")
+                .getBytes(StandardCharsets.UTF_8);
+
+        JsonNode body = previewOk(dealer.getUser(), file, "spaced.csv");
+
+        assertEquals(1, body.get("okCount").asInt(), body.toString());
+    }
+
+    /** A salon phone with a code that is not issued is named on the «salon» column, not lost. */
+    @Test
+    void preview_salonPhoneWithUnissuedCode_isRefusedOnSalon() throws Exception {
+        Dealer dealer = fx.dealer("Unissued");
+        jdbc.update("UPDATE dealers SET phone = '+994581234567' WHERE id = ?", dealer.getId());
+        byte[] file = ("\uFEFF" + HEADER + "\n"
+                + "Hyundai;Elantra;2021;21500;AZN;48000;Benzin;Avtomat;Ağ;Sedan;Ön;1.6;Bakı;;;Xeyr\n")
+                .getBytes(StandardCharsets.UTF_8);
+
+        JsonNode body = previewOk(dealer.getUser(), file, "unissued.csv");
+
+        assertEquals(0, body.get("okCount").asInt(), body.toString());
+        assertEquals("salon", body.at("/rows/0/errors/0/column").asText(), body.toString());
+    }
+
     @Test
     void preview_byOrderNotAllowed_andDuplicateRowsInOneFile() throws Exception {
         Dealer dealer = fx.dealer("Order");

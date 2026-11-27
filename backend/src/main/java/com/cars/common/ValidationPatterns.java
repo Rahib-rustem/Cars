@@ -16,4 +16,15 @@ public final class ValidationPatterns {
      * {@code 0501234567}, {@code 501234567}.
      */
     public static final String AZ_MOBILE_PHONE = "^(\\+?994|0)?(50|51|55|70|77|99)\\d{7}$";
+
+    /**
+     * A listing's contact number (stored form {@code +994} + 9 digits): a real Azerbaijani mobile
+     * or city line — salons often list a landline. Mobile 10/50/51 Azercell, 55/99 Bakcell, 70/77
+     * Nar, 60 Naxtel; fixed 12 Baku, 18 Sumqayıt, 20–26 regions, 36 Nakhchivan (national plan since
+     * 2011-08-01). Mirrored by {@code isAzContactPhone} (web) and {@code isAzContactPhone} (app).
+     * Before 2026-11-26 any 9 digits passed — 011… or 000… included (R7).
+     *
+     * @example +994501234567 ✓ · +994123456789 ✓ (Baku) · +994111234567 ✗ · +994881234567 ✗
+     */
+    public static final String AZ_CONTACT_PHONE = "^\\+994(10|50|51|55|60|70|77|99|12|18|2[0-6]|36)\\d{7}$";
 }

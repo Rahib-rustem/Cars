@@ -31,3 +31,21 @@ String parseAzPhoneInput(String raw) {
   final digits = _significantDigits(raw);
   return digits.isEmpty ? '' : '+994$digits';
 }
+
+/// The two-digit codes a listing's contact number may start with (after
+/// +994): mobile 10/50/51 Azercell, 55/99 Bakcell, 70/77 Nar, 60 Naxtel;
+/// fixed 12 Baku, 18 Sumqayıt, 20–26 regions, 36 Nakhchivan. Same list as
+/// web's `AZ_CONTACT_PHONE_CODES` and the backend's
+/// `ValidationPatterns.AZ_CONTACT_PHONE`. Before 2026-11-26 any 9 digits
+/// passed (R7).
+const azContactPhoneCodes = <String>{
+  '10', '50', '51', '55', '60', '70', '77', '99',
+  '12', '18', '20', '21', '22', '23', '24', '25', '26', '36',
+};
+
+/// Whether [raw] is a real Azerbaijani mobile or city line, in any spelling
+/// a seller types (`050 123 45 67`, `012 345 67 89`, `+994…`).
+bool isAzContactPhone(String raw) {
+  final e164 = normalizeAzPhone(raw);
+  return e164.isNotEmpty && azContactPhoneCodes.contains(e164.substring(4, 6));
+}

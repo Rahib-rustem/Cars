@@ -259,7 +259,7 @@ const en: TranslationDictionary = {
   'listing.validation.contactName': 'Enter your name.',
   'listing.validation.contactNameProfane': 'Names cannot contain insults or inappropriate words.',
   'listing.validation.contactEmail': 'Enter a valid e-mail.',
-  'listing.validation.contactPhone': 'Enter a valid mobile number (e.g. 050 123 45 67).',
+  'listing.validation.contactPhone': 'Enter a valid mobile or city number (e.g. 050 123 45 67, 012 345 67 89).',
   'listing.validation.newCondition': 'A new vehicle with 0 km cannot be damaged, repainted, or for parts.',
   'listing.price.outlierWarning': 'The price is outside the {min}–{max} range for similar listings. The listing will be sent for moderation.',
   'action.add': 'Add',

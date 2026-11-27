@@ -50,7 +50,9 @@ public class DealerFixture {
                 .password("")
                 .firstName(label)
                 .lastName("Fixture")
-                .phone("+99458" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
+                // a real code (50): 58 is not issued, and a salon's phone becomes its listings'
+                // contact number (ValidationPatterns.AZ_CONTACT_PHONE, 2026-11-26)
+                .phone("+99450" + (1000000 + ThreadLocalRandom.current().nextInt(9000000)))
                 .role(role)
                 .enabled(true)
                 .build());

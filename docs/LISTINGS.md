@@ -104,6 +104,17 @@ yalnız test setup-ı üçün saxlanılıb (HTTP-dən artıq əlçatan deyil).
 `+994XXXXXXXXX`/`ListingMediaLimits.MIN_IMAGES`–`MAX_IMAGES` arası şəkil məcburidir) →
 `CarService.saveNewCar`:
 
+**Əlaqə nömrəsi (2026-11-26, R7).** `ValidationPatterns.AZ_CONTACT_PHONE`: `+994` + verilmiş kod + 7 rəqəm.
+Mobil 10/50/51 (Azercell), 55/99 (Bakcell), 70/77 (Nar), 60 (Naxtel); şəhər 12 (Bakı), 18 (Sumqayıt),
+20–26 (regionlar), 36 (Naxçıvan) — milli nömrə planı (2011-08-01-dən). Eyni siyahı: web
+`isAzContactPhone` (`azPhone.ts`), app `isAzContactPhone` (`az_phone.dart`), mobil OpenAPI `pattern`.
+- **Əvvəl:** istənilən 9 rəqəm keçirdi (`011…`, `000…` də); mesaj «Düzgün mobil nömrə…» deyirdi.
+- **İndi:** verilməmiş kod formada, app-da (sahənin altında, əvvəl yalnız göndər düyməsi gizlənərdi) və
+  backend-də rədd olunur; mesaj «Düzgün mobil və ya şəhər nömrəsi daxil edin (məs: 050 123 45 67, 012 345 67 89).»
+- Toplu idxal salonun nömrəsini əvvəl normallaşdırır (`AzPhone.normalize`): boşluqla saxlanan salon
+  nömrəsi (`+994 12 345 67 89`; dev-də 28 salon) hər sətri «salon» sütununda yıxırdı.
+- Giriş (OTP) nömrəsi ayrıca qaydadır (`AZ_MOBILE_PHONE`, SMS üçün yalnız mobil) — dəyişməyib.
+
 1. Vəziyyət bayraqlarının uyğunluğu yoxlanılır (NEW vəziyyətdə `hasHit`/`painted`/`forParts`
    ola bilməz).
 2. Sətir saxlanılır, slug yaradılır, yeni şəkillər watermark-lanır.

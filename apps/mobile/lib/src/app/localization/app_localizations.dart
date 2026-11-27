@@ -4066,6 +4066,12 @@ abstract class AppLocalizations {
   /// **'Telefon (+994XXXXXXXXX)'**
   String get listingContactPhone;
 
+  /// No description provided for @listingContactPhoneInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Düzgün mobil və ya şəhər nömrəsi daxil edin (məs: 050 123 45 67, 012 345 67 89).'**
+  String get listingContactPhoneInvalid;
+
   /// No description provided for @listingContactEmail.
   ///
   /// In az, this message translates to:

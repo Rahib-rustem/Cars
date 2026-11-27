@@ -2163,6 +2163,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listingContactPhone => 'Phone (+994XXXXXXXXX)';
 
   @override
+  String get listingContactPhoneInvalid =>
+      'Enter a valid mobile or city number (e.g. 050 123 45 67, 012 345 67 89).';
+
+  @override
   String get listingContactEmail => 'Email (optional)';
 
   @override
