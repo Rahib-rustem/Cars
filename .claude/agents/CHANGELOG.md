@@ -71,6 +71,13 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
   A server answer with its own code still shows that message.
 - Test: `listingsLoadError.test.tsx` (2 of 3 red on the old code; the third guards the coded-message path).
 - Affects: listing-agent (cabinet), dealer-agent (dashboard listings).
+## 2026-11-26 — dealer: test-dealer seed photos from Commons, no S3 — Done (branch fix/dealer-seed-commons-photos, not committed)
+- The dev S3 bucket answers 403, so `scripts/seed/test-dealer.py` (used by the `dealer` e2e project's setup) failed on
+  its first photo. Now 18 curated sets in `scripts/seed/test-dealer-photos/` (one real car each, 3–4 photos, Commons,
+  ATTRIBUTION.md, 68 files ≈ 21 MB), copied locally; listing colour + media width/height come from the manifest.
+- Seed listings moved to the year of the pictured car: Optima 2011, Malibu 2017, X-Trail 2018, Elantra 2013.
+- `--remote-media` removed (bucket gone). Docs: E2E_STRATEGY.md.
+- Affects: dealer-agent (seed + dealer e2e), media-agent (none of the upload path changed).
 
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
