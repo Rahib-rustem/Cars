@@ -114,7 +114,7 @@ Bütün digər domenlərin endpoint-ləri `JAF`-in qurduğu identikliyə və `SC
 1. **Web:** `OAF:40-64` — `normalizeAzPhone` (`shared/utils/azPhone.ts`) 9 yerli rəqəmi `+994XXXXXXXXX`-ə çevirir; alınmasa
    `auth.error.phone` göstərir və sorğu getmir. `authApi.sendOtp` əvvəl `ensureCsrf()` (həmişə `GET /auth/csrf`), sonra `POST /api/auth/otp/send {phone}`.
    **Mobil:** `otp_controller.dart:29-52` — eyni alqoritm (`core/phone/az_phone.dart`), `POST /api/mobile/v1/auth/otp/send` (CSRF yox).
-2. DTO validasiyası: `phone` boş deyil + `^(\+?994|0)?(50|51|55|70|77|99)\d{7}$` (`common/ValidationPatterns.java:18`) → səhv olarsa 400 `validation.failed`, `errors.phone=validation.phone|validation.required`.
+2. DTO validasiyası: `phone` boş deyil + `^(\+?994|0)?(10|50|51|55|60|70|77|99)\d{7}$` (`common/ValidationPatterns.java`; 010 Azercell və 060 Naxtel 2026-11-27-də əlavə olundu — əvvəl bu kodlu istifadəçilər daxil ola bilmirdi) → səhv olarsa 400 `validation.failed`, `errors.phone=validation.phone|validation.required`.
 3. `OS.sendOtp` (`OS:87-119`):
    1. IP limiti: `OtpIpRateLimiter.isBlocked(ClientIp.from(req))` → 409 `auth.otp_rate_limit` (heç nə yazılmır).
    2. Nömrə limiti: son 10 dəqiqədə bu **sətir dəyərində** ≥3 `otp_codes` sətri → 409 `auth.otp_rate_limit` (`OS:94-98`, sərt kodlanıb, konfiqurasiya yoxdur).

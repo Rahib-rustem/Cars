@@ -17,6 +17,10 @@ class ValidationPatternsTest {
             "+994991234567", // Bakcell
             "+994701234567", // Nar Mobile
             "+994771234567", // Nar Mobile
+            "+994101234567", // Azercell 010 (2026-11-27: could not sign in before)
+            "+994601234567", // Naxtel 060 (2026-11-27: could not sign in before)
+            "0101234567",
+            "0601234567",
             // 994 without leading +
             "994501234567",
             // Local format with leading 0
@@ -31,7 +35,8 @@ class ValidationPatternsTest {
     @ParameterizedTest
     @ValueSource(strings = {
             "+994121234567",   // 012xx is a Baku landline prefix, not mobile
-            "+994601234567",   // not an issued mobile prefix
+            "+994111234567",   // 011 is not issued
+            "+994881234567",   // 088 is not a mobile code
             "+9945012345",     // too short (5 subscriber digits instead of 7)
             "+99450123456789", // too long
             "+15012345678",    // wrong country code

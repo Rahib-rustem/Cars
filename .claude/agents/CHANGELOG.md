@@ -58,6 +58,12 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 - Open: OTP `AZ_MOBILE_PHONE` lacks 010 (Azercell) and 060 (Naxtel) — not changed, asked the owner.
 - Merge note: `docs/create-listing-flow` e2e (validation.spec 23, real/wrong-choices 139) expect the old message.
 - Affects: listing-agent, dealer-agent (import, salon phone), auth-agent (only the open OTP note).
+## 2026-11-27 — auth: OTP accepts 010 (Azercell) and 060 (Naxtel) — Done (branch fix/otp-mobile-prefixes, not committed)
+- `ValidationPatterns.AZ_MOBILE_PHONE` listed 6 of the 8 issued mobile codes; 010/060 owners could not request a
+  code at all (owner OK 2026-11-27). Used by OtpRequest, OtpVerifyRequest, MobileOtpVerifyRequest.
+- Tests: ValidationPatternsTest (060 moved from "rejected" to "accepted"); e2e business-official-flow now uses 011.
+- Mobile OpenAPI contract regenerated. Docs: auth FLOW §3, BUSINESS_FLOW.
+- Affects: auth-agent, dealer-agent (business application phone).
 
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
