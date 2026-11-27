@@ -12,6 +12,13 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-26 — auth: CSRF refusals name themselves and are logged — Done (branch fix/csrf-denied-log, not committed)
+- R3: `JsonAccessDeniedHandler` answered every refusal with a silent `auth.forbidden`. Now a `CsrfException` answers
+  403 `auth.csrf_invalid` + WARN log (method, path, no-token vs mismatch, header/cookie present — never values); a
+  role refusal stays `auth.forbidden` + INFO log. New `ErrorCode.AUTH_CSRF_INVALID`, `error.auth.csrf_invalid` az/en/ru.
+- Tests: `SecurityConfigIntegrationTest` +2, two existing assertions moved to the new code. Docs: auth FLOW §3.
+- Affects: auth-agent, media-agent (guest upload without CSRF now reads csrf_invalid), every web client error text.
+
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
   failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`

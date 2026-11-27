@@ -142,7 +142,30 @@ class SecurityConfigIntegrationTest {
         mockMvc.perform(post("/api/media/presign")
                         .contentType("application/json")
                         .content("{}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("auth.csrf_invalid"));
+    }
+
+    /** R3 (2026-11-26): a stale token — cookie and header disagree — names itself too. */
+    @Test
+    @WithMockUser(roles = "BUYER")
+    void browserMutation_withMismatchedCsrf_saysCsrf_notPermission() throws Exception {
+        mockMvc.perform(post("/api/media/presign")
+                        .cookie(new Cookie("XSRF-TOKEN", "cookie-value"))
+                        .header("X-XSRF-TOKEN", "a-different-value")
+                        .contentType("application/json")
+                        .content("{}"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("auth.csrf_invalid"));
+    }
+
+    /** A real permission refusal (valid CSRF, wrong role) still answers auth.forbidden. */
+    @Test
+    @WithMockUser(roles = "BUYER")
+    void wrongRole_withValidCsrf_isStillAuthForbidden() throws Exception {
+        mockMvc.perform(get("/api/admin/cars"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("auth.forbidden"));
     }
 
     /**

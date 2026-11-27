@@ -151,7 +151,9 @@ Bütün digər domenlərin endpoint-ləri `JAF`-in qurduğu identikliyə və `SC
 5. `uid` uyğun + vaxtı keçməyib (`JU:139-145`).
 6. `iat_ms <= users.sessions_revoked_at` → cookie silinir, anonim (`JAF:87-92`, `JU:120-132`; `iat_ms` olmayan köhnə tokenlərdə tam saniyə `iat`).
 7. Principal = `User` entity, səlahiyyət `ROLE_<DB-dəki rol>` — tokendəki rol yox, DB-dəki rol işləyir.
-Anonim sorğu qorunan yola gəlsə `JsonAuthenticationEntryPoint` → 401 `auth.unauthorized`; rol çatmırsa `JsonAccessDeniedHandler` → 403 `auth.forbidden`. CSRF xətası da 403 `auth.forbidden`.
+Anonim sorğu qorunan yola gəlsə `JsonAuthenticationEntryPoint` → 401 `auth.unauthorized`; rol çatmırsa `JsonAccessDeniedHandler` → 403 `auth.forbidden` (log `INFO "Access denied METHOD PATH: …"`). CSRF xətası → 403 **`auth.csrf_invalid`** («Səhifənin sessiyası köhnəlib. Səhifəni yeniləyib yenidən cəhd edin.»), log `WARN "CSRF refused METHOD PATH — no token | token mismatch (header …, cookie …)"` (token dəyərləri yazılmır).
+- **Əvvəl (2026-11-26-dək, R3):** CSRF xətası da `auth.forbidden` qaytarırdı və heç nə loglanmırdı — köhnəlmiş səhifəli istifadəçi «icazəniz yoxdur» oxuyurdu, səbəb isə itirdi.
+- **İndi:** kod və log səbəbi ayırır; klientin 403-də bir dəfə təkrarı (`APC:111-117`) dəyişmir.
 
 ### 3.4 Refresh rotasiyası və təkrar istifadə
 

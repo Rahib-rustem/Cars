@@ -247,9 +247,10 @@ class AuthHttpIntegrationTest {
 
     @Test
     void otpSend_withoutCsrf_isForbidden() throws Exception {
+        // a CSRF refusal names itself (auth.csrf_invalid), not a permission problem (2026-11-26, R3)
         mockMvc.perform(json(post("/api/auth/otp/send"), Map.of("phone", newPhone())))
                 .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.code").value("auth.forbidden"));
+                .andExpect(jsonPath("$.code").value("auth.csrf_invalid"));
     }
 
     @Test
