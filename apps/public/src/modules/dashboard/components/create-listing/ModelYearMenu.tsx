@@ -55,6 +55,7 @@ export function ModelYearMenu({
           key={key}
           type="button"
           variant="ghost"
+          aria-pressed={active}
           onClick={() => onChange({ year: key })}
           className={cn(
             'h-10 min-h-10 items-center justify-center rounded-xl border-2 px-2 py-1.5 text-center font-normal shadow-none',
@@ -72,6 +73,7 @@ export function ModelYearMenu({
         key={key}
         type="button"
         variant="ghost"
+        aria-pressed={active}
         onClick={() => {
           onChange({ year: key });
           setOpen(false);

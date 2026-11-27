@@ -67,6 +67,7 @@ export function CityGridPicker({ value, onChange, error }: Props) {
         key={city.id}
         type="button"
         variant="ghost"
+        aria-pressed={active}
         onClick={() => selectCity(city.name)}
         className={cn(
           'h-auto justify-start gap-2 rounded-xl border-2 px-3 py-2.5 text-left font-normal shadow-none',
@@ -151,6 +152,7 @@ export function CityGridPicker({ value, onChange, error }: Props) {
                         key={city.id}
                         type="button"
                         variant="ghost"
+                        aria-pressed={active}
                         onClick={() => selectCity(city.name)}
                         className={cn(
                           'h-auto rounded-full border px-3 py-1.5 text-sm font-medium shadow-none',
