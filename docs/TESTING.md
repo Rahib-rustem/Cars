@@ -82,9 +82,22 @@ Requirements:
 
 Specs:
 - `tests/public/search-filter.spec.ts` — make suggest dropdown, SEO hub URL, filter panel.
-- `tests/public/create-listing.spec.ts` — full buyer happy path: API OTP login → picker
-  cascade (make→model→year→body→generation→fuel→drivetrain→transmission→color→market) →
-  price/mileage/city → 3-photo presigned upload → contact → publish → result modal.
+- `tests/public/create-listing/` + `tests/dealer/create-listing.spec.ts` — listing creation,
+  every case in `docs/flows/create-listing/CASES.md` (buyer, guest OTP, dealer, by-order,
+  no-catalog model, server rules, screen states, phone width). Before 2026-11-25 this was
+  `tests/public/create-listing.spec.ts` (one happy path) and
+  `create-listing-comprehensive.spec.ts` (6 validation cases that only checked "no success
+  modal" right after the click — true before the request returned, so they never failed).
+- `tests/public/create-listing/real/` + `tests/admin/real-create.spec.ts` — the same flow with
+  **real data** (REAL-* in CASES.md, 2026-11-26): real car photos (Wikimedia Commons originals,
+  `tests/fixtures/real-listings/` + `ATTRIBUTION.md`), every catalog step picked by its real label,
+  real descriptions; guest/buyer/phone/admin creation, wrong choices, posting-rule rejections,
+  admin approve and every reject reason with the seller's notifications and the public site.
+  Before, every create test used three synthetic noise images (`fixtures/car-*-hires.jpg`).
+- `tests/ai/real-ai-moderation.spec.ts` — real Gemini/OpenAI moderation (paid). Only exists as a
+  project with `E2E_AI=1`, against a stand restarted with
+  `E2E_AI_MODERATION=1 GEMINI_API_KEY=… OPENAI_API_KEY=… scripts/e2e/stack.sh restart-backend`;
+  `scripts/e2e/stack.sh restart-backend` without it turns AI off again.
 - `tests/public/edit-listing.spec.ts` — owner edits their own listing (price change);
   confirms the edit resets status to PENDING_REVIEW rather than silently staying live.
 - `tests/public/delete-listing.spec.ts` — owner deletes their own listing from `/account`;

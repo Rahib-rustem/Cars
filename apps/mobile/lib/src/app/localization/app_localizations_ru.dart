@@ -2168,6 +2168,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get listingContactPhone => 'Телефон (+994XXXXXXXXX)';
 
   @override
+  String get listingContactPhoneInvalid =>
+      'Введите корректный мобильный или городской номер (напр. 050 123 45 67, 012 345 67 89).';
+
+  @override
   String get listingContactEmail => 'Эл. почта (необязательно)';
 
   @override

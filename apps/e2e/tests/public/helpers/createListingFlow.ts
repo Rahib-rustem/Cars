@@ -33,7 +33,7 @@ const CLEAR_SELECTION_LABEL = 'Seçimi ləğv et';
  * picker or the resulting "selected chip" to show up, and only click a picker option
  * if the field isn't already filled.
  */
-async function pickFirstOption(page: Page, sectionId: string) {
+export async function pickFirstOption(page: Page, sectionId: string) {
   const section = page.locator(`#listing-section-${sectionId}`);
   await section.first().waitFor({ state: 'visible', timeout: 15000 });
 
@@ -73,10 +73,14 @@ async function maybePickModification(page: Page) {
  * Shared by the happy-path flow below and by tests that need a valid vehicle/price/location
  * but want to exercise media/contact validation on their own (invalid VIN, bad phone, etc.).
  */
+/** A step the validation cases leave unanswered — docs/flows/create-listing/CASES.md LISTING-VAL-*. */
+export type SkippedStep = 'color' | 'price' | 'mileage' | 'city';
+
 export async function fillVehicleDetailsUpToMedia(
   page: Page,
-  opts: { price?: string; mileage?: string } = {},
+  opts: { price?: string; mileage?: string; skip?: SkippedStep[] } = {},
 ): Promise<void> {
+  const skip = new Set(opts.skip ?? []);
   await page.getByPlaceholder('Marka axtar...').fill('Toyota');
   await page.getByRole('button', { name: 'Toyota', exact: true }).click({ timeout: 30000 });
 
@@ -89,16 +93,46 @@ export async function fillVehicleDetailsUpToMedia(
   await pickFirstOption(page, 'transmission');
   await maybePickModification(page);
 
-  await pickFirstOption(page, 'color');
-  await pickFirstOption(page, 'market');
+  // The market step only mounts once a colour is picked — skipping colour skips it too.
+  if (!skip.has('color')) {
+    await pickFirstOption(page, 'color');
+    await pickFirstOption(page, 'market');
+  }
 
   // Price + mileage — the only two inputMode="numeric" inputs on the page.
   const numericInputs = page.locator('input[inputmode="numeric"]');
-  await numericInputs.nth(0).fill(opts.price ?? '25000');
-  await numericInputs.nth(1).fill(opts.mileage ?? '50000'); // keeps condition = USED by default
+  if (!skip.has('price')) await numericInputs.nth(0).fill(opts.price ?? '25000');
+  // keeps condition = USED by default
+  if (!skip.has('mileage')) await numericInputs.nth(1).fill(opts.mileage ?? '50000');
 
-  await page.locator('#listing-section-location').getByRole('button', { name: 'Şəhər seçin' }).click();
-  await page.getByRole('button', { name: 'Bakı', exact: true }).first().click({ timeout: 30000 });
+  if (!skip.has('city')) {
+    await page.locator('#listing-section-location').getByRole('button', { name: 'Şəhər seçin' }).click();
+    await page.getByRole('button', { name: 'Bakı', exact: true }).first().click({ timeout: 30000 });
+  }
+}
+
+/**
+ * The publish button the user can actually press: on a phone the desktop one is hidden and the
+ * sticky bottom bar's is shown, on a desktop the other way round (CreateListingView).
+ */
+export function publishButton(page: Page) {
+  // not exact: while publishing the button also holds the spinner, whose aria-label («Loading»)
+  // becomes part of the button's name («Loading Elan yayımla»)
+  return page.getByRole('button', { name: /Elan yayımla$/ }).filter({ visible: true }).first();
+}
+
+/** Every POST /api/cars the page sends — a blocked publish must send none. */
+export function watchCreateCalls(page: Page): { count: () => number } {
+  let calls = 0;
+  page.on('request', (req) => {
+    if (req.method() === 'POST' && new URL(req.url()).pathname === '/api/cars') calls += 1;
+  });
+  return { count: () => calls };
+}
+
+/** Mileage no other listing of this seller is near (the duplicate guard: ±max(500 km, 5%)). */
+export function uniqueMileage(): string {
+  return String(20_000 + Math.floor(Math.random() * 180) * 1_500);
 }
 
 /**

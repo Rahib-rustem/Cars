@@ -104,6 +104,17 @@ yalnız test setup-ı üçün saxlanılıb (HTTP-dən artıq əlçatan deyil).
 `+994XXXXXXXXX`/`ListingMediaLimits.MIN_IMAGES`–`MAX_IMAGES` arası şəkil məcburidir) →
 `CarService.saveNewCar`:
 
+**Əlaqə nömrəsi (2026-11-26, R7).** `ValidationPatterns.AZ_CONTACT_PHONE`: `+994` + verilmiş kod + 7 rəqəm.
+Mobil 10/50/51 (Azercell), 55/99 (Bakcell), 70/77 (Nar), 60 (Naxtel); şəhər 12 (Bakı), 18 (Sumqayıt),
+20–26 (regionlar), 36 (Naxçıvan) — milli nömrə planı (2011-08-01-dən). Eyni siyahı: web
+`isAzContactPhone` (`azPhone.ts`), app `isAzContactPhone` (`az_phone.dart`), mobil OpenAPI `pattern`.
+- **Əvvəl:** istənilən 9 rəqəm keçirdi (`011…`, `000…` də); mesaj «Düzgün mobil nömrə…» deyirdi.
+- **İndi:** verilməmiş kod formada, app-da (sahənin altında, əvvəl yalnız göndər düyməsi gizlənərdi) və
+  backend-də rədd olunur; mesaj «Düzgün mobil və ya şəhər nömrəsi daxil edin (məs: 050 123 45 67, 012 345 67 89).»
+- Toplu idxal salonun nömrəsini əvvəl normallaşdırır (`AzPhone.normalize`): boşluqla saxlanan salon
+  nömrəsi (`+994 12 345 67 89`; dev-də 28 salon) hər sətri «salon» sütununda yıxırdı.
+- Giriş (OTP) nömrəsi ayrıca qaydadır (`AZ_MOBILE_PHONE`, SMS üçün yalnız mobil) — dəyişməyib.
+
 1. Vəziyyət bayraqlarının uyğunluğu yoxlanılır (NEW vəziyyətdə `hasHit`/`painted`/`forParts`
    ola bilməz).
 2. Sətir saxlanılır, slug yaradılır, yeni şəkillər watermark-lanır.
@@ -112,6 +123,19 @@ yalnız test setup-ı üçün saxlanılıb (HTTP-dən artıq əlçatan deyil).
    (`TransactionSynchronization.afterCommit`) async moderasiya planlaşdırılır.
 4. Moderasiya `@Async("moderationExecutor")` ilə tam ayrı thread-də işləyir — sorğu dərhal
    `PENDING_REVIEW` ilə qayıdır, nəticə yalnız bildirişlə çatdırılır.
+5. **Tranzaksiyalar (2026-11-26).** Moderasiya öz tranzaksiyasında işləyir; düşərsə (istənilən xəta,
+   commit zamanı DB xətası da) ehtiyat addım **təzə** tranzaksiyada elanı
+   `moderationProvider=async_error`, `moderationDecision=FAILED` ilə admin növbəsinə yazır və
+   adminlərə «Yeni elan moderasiyada» + «əl ilə yoxlama» bildirişlərini göndərir. Ehtiyat addım da
+   düşərsə səbəbi `ERROR` log-a yazılır. Hər `ai_moderation_events` sətri ayrıca (`REQUIRES_NEW`)
+   tranzaksiyada yazılır.
+   - **Əvvəl:** hər şey bir tranzaksiyada idi. Audit sətri DB xətası verəndə `logEvent`-in `catch`-i
+     onu zərərsiz göstərirdi, amma PostgreSQL tranzaksiyanı artıq ləğv etmişdi — sonrakı hər yazı,
+     ehtiyat addım da daxil, düşürdü: elan qərarsız qalırdı, admin xəbər tutmurdu (REAL-AI-004 bunun
+     bir halı idi). Commit zamanı düşən xəta isə ehtiyat addıma heç çatmırdı.
+   - **İndi:** audit sətrinin xətası yalnız log-a düşür, moderasiya qərarını verir; moderasiyanın
+     özü düşəndə elan yenə admin növbəsinə çatır. Audit sətirləri geri qaytarılan moderasiyada da
+     qalır — nə baş verdiyi görünür.
 
 **Model seçimi (2026-11-16).** Formada qrupdakı model (Mercedes «C 300 4MATIC», BMW «320») mənbə
 formasında olduğu kimi yalnız qrupu ilə təklif olunur («C-Class», «3-series»). Əvvəl — maşının öz
@@ -136,6 +160,14 @@ telefon, təsvirdə əlaqə/link aşkarlanması, "ilkin ödəniş" dilində qiym
 **Mərhələ 1b — Qiymət kənarlaşması (`PriceOutlierService`)** — heç vaxt avto-rədd etmir, sadəcə
 `REVIEW`-a göndərir (median × 0.35–3.00 aralığından kənar, zədəli/rənglənmişdə aralıq 0.10-a
 qədər daralır; ən azı 5 müqayisə lazımdır, olmasa keçilir).
+`moderation_raw_json` və hadisənin `raw_json`-u JSON-dur:
+`{"kind":"PRICE_OUTLIER","price","currency","median","lowerBound","upperBound","comparables","conditionRelaxed"}`;
+admin moderasiya kartı onu «Qiymət anomaliyası: qiymət 900 AZN, gözlənilən 13 475 AZN – 115 500 AZN (median 38 500 AZN, 6 oxşar elan)»
+kimi göstərir (`priceOutlierSummary`). Aylıq AI tavanı keçiləndə: `{"kind":"BUDGET_HARD_CAP","hardCapUsd","monthToDateUsd"}`.
+- **Əvvəl (2026-11-26-dək, R4):** hər iki yol `jsonb` sütununa adi mətn yazırdı → PostgreSQL bütün moderasiya
+  tranzaksiyasını geri qaytarırdı: elan qərarsız qalırdı, admin «Yeni elan moderasiyada» bildirişi almırdı (yalnız AI açıq olanda).
+- **İndi:** bütün `jsonb` yazıları `ListingModerationService#asJsonb`-dan keçir — JSON olduğu kimi, qalan hər şey
+  `{"text": …}` kimi saxlanır; qeyd (`median=…`) hadisənin `message` sahəsindədir.
 
 **Mərhələ 2 — Təhlükəsizlik (OpenAI Moderation, `omni-moderation-latest`, pulsuz)** — mətn
 yoxlanılır (make+model+yer+təsvir). `flagged=true` → dərhal RƏDD, **Policy mərhələsi tam

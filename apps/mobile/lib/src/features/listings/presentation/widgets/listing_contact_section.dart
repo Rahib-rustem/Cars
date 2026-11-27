@@ -23,6 +23,7 @@ class _ListingContactSectionState extends State<ListingContactSection> {
   late final TextEditingController _name;
   late final TextEditingController _phone;
   late final TextEditingController _email;
+  bool _phoneRejected = false;
 
   @override
   void initState() {
@@ -31,6 +32,9 @@ class _ListingContactSectionState extends State<ListingContactSection> {
     _name = TextEditingController(text: value.contactName);
     _phone = TextEditingController(text: value.contactPhone);
     _email = TextEditingController(text: value.contactEmail);
+    // a restored draft with a number that is not issued shows why at once
+    _phoneRejected = normalizeAzPhone(value.contactPhone).isNotEmpty &&
+        !isAzContactPhone(value.contactPhone);
   }
 
   @override
@@ -68,8 +72,16 @@ class _ListingContactSectionState extends State<ListingContactSection> {
           // phone number would never match strict validation and the
           // submit button at the bottom of the form would never appear,
           // with no error explaining why.
-          onChanged: (value) =>
-              _current().copyWith(contactPhone: parseAzPhoneInput(value)),
+          // A complete number with a code that is not issued (011…, 000…) is
+          // named under the field — otherwise the stricter check (R7,
+          // 2026-11-26) would only hide the submit button, with no reason.
+          errorText: _phoneRejected ? context.l10n.listingContactPhoneInvalid : null,
+          onChanged: (value) {
+            final rejected =
+                normalizeAzPhone(value).isNotEmpty && !isAzContactPhone(value);
+            if (rejected != _phoneRejected) setState(() => _phoneRejected = rejected);
+            return _current().copyWith(contactPhone: parseAzPhoneInput(value));
+          },
         ),
         const SizedBox(height: AppSpacing.md),
         _textField(
@@ -92,13 +104,14 @@ class _ListingContactSectionState extends State<ListingContactSection> {
     TextInputType? keyboardType,
     int? maxLength,
     int maxLines = 1,
+    String? errorText,
   }) => TextField(
     key: key,
     controller: controller,
     keyboardType: keyboardType,
     maxLength: maxLength,
     maxLines: maxLines,
-    decoration: InputDecoration(labelText: label),
+    decoration: InputDecoration(labelText: label, errorText: errorText),
     onChanged: (value) => _update(onChanged(value)),
   );
 

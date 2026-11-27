@@ -6,9 +6,12 @@ Seed one fully active TEST dealer (salon) for manual checks of the dealer featur
     python3 scripts/seed/test-dealer.py --container cars-demo-dealer-postgres \
         --uploads .e2e-stack/uploads --media-base http://localhost:28080/media/files
 
-    --remote-media   reference the dev bucket's public photo URLs instead of copying them
-                     (for a DB whose backend serves media from S3)
     --print-sql      print the SQL instead of running it (review before touching a real DB)
+
+Photos: scripts/seed/test-dealer-photos/ (one real car per set, Wikimedia Commons, free licenses —
+ATTRIBUTION.md there), copied into --uploads. Each listing's year and colour follow the car in its
+photos (test-dealer-photos.json). Before 2026-11-26 they were downloaded from the dev S3 bucket, which
+now answers 403 — the seed failed on the first photo (and --remote-media pointed at those dead URLs).
 
 Idempotent: everything tied to the seed phone numbers (+99450000010x / 11x) is deleted and
 created again — except the accounts themselves, which are kept and reset (so their sessions stay
@@ -28,11 +31,12 @@ import os
 import random
 import subprocess
 import sys
-import urllib.request
+import shutil
 from datetime import date, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PHOTO_SOURCE = "https://cars-media-dev.s3.eu-north-1.amazonaws.com/"
+PHOTO_DIR = os.path.join(HERE, "test-dealer-photos")
+# photo set → {"color": catalog colour of that car, "photos": [{"file", "width", "height"}]}
 PHOTOS = json.load(open(os.path.join(HERE, "test-dealer-photos.json")))
 
 OWNER, MANAGER, STAFF, INVITEE, MARKET = (f"+9945000001{n:02d}" for n in (1, 2, 3, 4, 5))
@@ -65,7 +69,7 @@ SPEC = {  # make|model → body, fuel, transmission, engine cc, hp, drivetrain, 
 DEALER_STOCK = [
     ("sorento20", "Kia", "Sorento", 2020, 25900, 64000, "ACTIVE", 41, "owner", "Kia|Sorento|2020"),    # below market
     ("sorento21", "Kia", "Sorento", 2021, 30500, 38000, "ACTIVE", 33, "manager", "Kia|Sorento|2021"),  # at market
-    ("optima", "Kia", "Optima", 2014, 12500, 151000, "ACTIVE", 52, "staff", "Kia|Optima|2014"),       # too few comparables
+    ("optima", "Kia", "Optima", 2011, 10500, 168000, "ACTIVE", 52, "staff", "Kia|Optima|2011"),       # too few comparables
     ("santafe", "Hyundai", "Santa Fe", 2019, 27900, 72000, "ACTIVE", 27, "owner", "Hyundai|Santa Fe|2019"),  # above
     ("sonata", "Hyundai", "Sonata", 2020, 21500, 54000, "ACTIVE", 18, "manager", "Hyundai|Sonata|2020"),
     ("camry", "Toyota", "Camry", 2019, 22500, 81000, "ACTIVE", 45, "owner", "Toyota|Camry|2019"),      # at market
@@ -74,9 +78,9 @@ DEALER_STOCK = [
     ("x5", "BMW", "X5", 2018, 42000, 88000, "ACTIVE", 24, "manager", "BMW|X5|2018"),
     ("e300", "Mercedes", "E 300", 2017, 31000, 97000, "ACTIVE", 36, "owner", "Mercedes|E 300|2017"),   # above
     ("es300h", "Lexus", "ES 300h", 2020, 32000, 61000, "ACTIVE", 14, "owner", "Lexus|ES 300h|2020"),
-    ("malibu", "Chevrolet", "Malibu", 2019, 15800, 76000, "PENDING_REVIEW", 1, "staff", "Chevrolet|Malibu|2019"),
-    ("xtrail", "Nissan", "X-Trail", 2014, 11200, 168000, "REJECTED", 4, "staff", "Nissan|X-Trail|2014"),
-    ("elantra", "Hyundai", "Elantra", 2015, 9800, 143000, "SOLD", 50, "manager", "Hyundai|Elantra|2015"),
+    ("malibu", "Chevrolet", "Malibu", 2017, 14800, 86000, "PENDING_REVIEW", 1, "staff", "Chevrolet|Malibu|2017"),
+    ("xtrail", "Nissan", "X-Trail", 2018, 19900, 74000, "REJECTED", 4, "staff", "Nissan|X-Trail|2018"),
+    ("elantra", "Hyundai", "Elantra", 2013, 9300, 151000, "SOLD", 50, "manager", "Hyundai|Elantra|2013"),
     ("corolla", "Toyota", "Corolla", 2017, 13900, 112000, "EXPIRED", 44, "owner", "Toyota|Corolla|2017"),
     # bulk-import drafts — no photos yet; the Tucson is 55 days old (deleted at 60, warned at 53)
     ("rio", "Kia", "Rio", 2023, 15500, 12000, "DRAFT", 2, "manager", None),
@@ -120,17 +124,14 @@ def slugify(text):
 
 
 def photo_urls(args, photo_set):
-    keys = PHOTOS[photo_set]
-    if args.remote_media:
-        return [PHOTO_SOURCE + k for k in keys]
+    """Copies the set's photos into the stand's media dir (once) and returns their public URLs."""
     out = []
-    for k in keys:
-        rel = "seed-test-dealer/" + k.split("/")[-1]
+    for photo in PHOTOS[photo_set]["photos"]:
+        rel = "seed-test-dealer/" + photo["file"].replace("/", "-")
         dest = os.path.join(args.uploads, rel)
         if not os.path.exists(dest):
             os.makedirs(os.path.dirname(dest), exist_ok=True)
-            with urllib.request.urlopen(PHOTO_SOURCE + k, timeout=30) as r, open(dest + ".part", "wb") as f:
-                f.write(r.read())
+            shutil.copyfile(os.path.join(PHOTO_DIR, photo["file"]), dest + ".part")
             os.replace(dest + ".part", dest)
         out.append(args.media_base.rstrip("/") + "/" + rel)
     return out
@@ -229,6 +230,8 @@ def build_sql(args):
     # ── cars ─────────────────────────────────────────────────────────────────────────────
     def car(dealer_var, make, model, year, price, mileage, status, days_ago, creator_var, photo_set, contact, key=None):
         body, fuel, trans, cc, hp, drive, color = SPEC[f"{make}|{model}"]
+        if photo_set:
+            color = PHOTOS[photo_set]["color"]  # the colour of the car in the photos
         created = f"now() - interval '{days_ago} days' - interval '{rnd.randint(1, 600)} minutes'"
         reject = q("Şəkillərdə avtomobilin dövlət nömrəsi oxunur. Nömrəni gizlədib yenidən göndərin.") if status == "REJECTED" else "NULL"
         desc = (f"{make} {model} {year}. Salonda baxmaq mümkündür. Texniki baxışdan keçib, "
@@ -248,10 +251,10 @@ def build_sql(args):
     RETURNING id INTO v_car;""")
         w(f"  UPDATE cars SET slug = v_car || '-' || {q(slugify(f'{make} {model} {year}'))} WHERE id = v_car;")
         if photo_set:
-            for i, url in enumerate(photo_urls(args, photo_set)):
+            for i, (url, photo) in enumerate(zip(photo_urls(args, photo_set), PHOTOS[photo_set]["photos"])):
                 w(f"  INSERT INTO car_media (url, s3_key, media_type, is_primary, display_order, car_id, created_at, width, height)"
-                  f" VALUES ({q(url)}, {q(url.split('/media/files/')[-1] if '/media/files/' in url else url.split('.com/')[-1])},"
-                  f" 'IMAGE', {q(i == 0)}, {i}, v_car, now(), 1024, 768);")
+                  f" VALUES ({q(url)}, {q(url.split('/media/files/')[-1])},"
+                  f" 'IMAGE', {q(i == 0)}, {i}, v_car, now(), {photo['width']}, {photo['height']});")
         if key:
             w(f"  v_cars := v_cars || jsonb_build_object({q(key)}, v_car);")
 
@@ -368,11 +371,10 @@ def main():
     ap.add_argument("--container", help="docker container running the target Postgres (db carsdb)")
     ap.add_argument("--uploads", help="backend local media dir (MEDIA_LOCAL_PATH) to copy photos into")
     ap.add_argument("--media-base", help="public URL of that dir, e.g. http://localhost:28080/media/files")
-    ap.add_argument("--remote-media", action="store_true", help="use the dev bucket's public photo URLs")
     ap.add_argument("--print-sql", action="store_true")
     args = ap.parse_args()
-    if not args.remote_media and not (args.uploads and args.media_base):
-        ap.error("--uploads and --media-base are required unless --remote-media")
+    if not (args.uploads and args.media_base):
+        ap.error("--uploads and --media-base are required")
     sql = build_sql(args)
     if args.print_sql:
         print(sql)

@@ -12,6 +12,48 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_contact_section.dart';
 
 void main() {
+  // R7 (2026-11-26): a complete number with a code that is not issued is named
+  // under the field — the stricter check must never just hide the submit button.
+  testWidgets('a number with an unissued code shows why; a city line is accepted', (
+    tester,
+  ) async {
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: _Drafts(),
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('az'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: ListingContactSection(controller: controller),
+          ),
+        ),
+      ),
+    );
+    const message =
+        'Düzgün mobil və ya şəhər nömrəsi daxil edin (məs: 050 123 45 67, 012 345 67 89).';
+    final phone = find.byKey(const Key('listingContactPhoneField'));
+
+    await tester.enterText(phone, '011 123 45');
+    await tester.pump();
+    expect(find.text(message), findsNothing, reason: 'still typing');
+
+    await tester.enterText(phone, '011 123 45 67');
+    await tester.pump();
+    expect(find.text(message), findsOneWidget);
+
+    await tester.enterText(phone, '012 345 67 89');
+    await tester.pump();
+    expect(find.text(message), findsNothing);
+    expect(controller.draft.contact.contactPhone, '+994123456789');
+  });
+
   testWidgets('contact section captures name, phone and optional email at '
       '320px — color, location and description live in their own cards', (
     tester,

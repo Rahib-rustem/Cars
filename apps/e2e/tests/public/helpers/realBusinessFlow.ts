@@ -285,10 +285,10 @@ export async function adminRejectBusinessApplication(
   await adminPage.getByPlaceholder(/[Aa]xtar/).fill(companyName);
   const row = adminPage.getByRole('row', { name: new RegExp(companyName) });
   await expect(row).toBeVisible({ timeout: 15000 });
-  await row.getByTitle('İmtina').click();
+  await row.getByTitle('Rədd et').click();
   const dialog = adminPage.getByRole('dialog');
   await dialog.getByLabel('İmtina səbəbi').fill(reason);
-  await dialog.getByRole('button', { name: 'İmtina' }).click();
+  await dialog.getByRole('button', { name: 'Rədd et' }).click();
   await expect(row).toHaveCount(0, { timeout: 15000 });
 }
 
@@ -465,11 +465,10 @@ export async function adminRejectSalonReview(
   await expect(row).toBeVisible({ timeout: 15000 });
   await row.getByTitle('Baxış').click();
   const review = adminPage.getByRole('dialog').first();
-  await review.getByRole('button', { name: 'İmtina' }).click();
+  await review.getByRole('button', { name: 'Rədd et' }).click();
   const rejectDialog = adminPage.getByRole('dialog').filter({ hasText: 'İmtina səbəbi' });
   await rejectDialog.getByLabel('İmtina səbəbi').fill(reason);
-  // Cancel and confirm are both labelled "İmtina" in AZ — confirm is the primary last button.
-  await rejectDialog.getByRole('button', { name: 'İmtina' }).last().click();
+  await rejectDialog.getByRole('button', { name: 'Rədd et' }).last().click();
   await expect(adminPage.getByRole('dialog')).toHaveCount(0, { timeout: 15000 });
 }
 

@@ -9,7 +9,7 @@ describe('RejectApplicationModal', () => {
     const onConfirm = vi.fn();
     render(<RejectApplicationModal loading={false} onClose={vi.fn()} onConfirm={onConfirm} />);
 
-    const rejectButton = screen.getByRole('button', { name: 'İmtina' });
+    const rejectButton = screen.getByRole('button', { name: 'Rədd et' });
     const textarea = screen.getByLabelText(/İmtina səbəbi/);
 
     expect(rejectButton).toBeDisabled();
@@ -31,7 +31,7 @@ describe('RejectApplicationModal', () => {
 
     await user.type(screen.getByLabelText(/İmtina səbəbi/), '          ');
 
-    expect(screen.getByRole('button', { name: 'İmtina' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Rədd et' })).toBeDisabled();
     expect(onConfirm).not.toHaveBeenCalled();
   });
 

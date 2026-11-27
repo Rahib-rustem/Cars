@@ -27,6 +27,7 @@ export function GenerationPicker({ generations, value, onChange }: Props) {
             type="button"
             variant="ghost"
             size="auto"
+            aria-pressed={selected}
             onClick={() => onChange(gen)}
             className={cn(
               'group relative min-h-0 w-full flex-col items-stretch justify-start gap-0',

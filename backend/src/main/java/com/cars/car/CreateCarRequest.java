@@ -1,6 +1,7 @@
 package com.cars.car;
 
 import com.cars.common.ValidationMessages;
+import com.cars.common.ValidationPatterns;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
@@ -74,7 +75,7 @@ public class CreateCarRequest {
     private String contactName;
 
     @NotBlank(message = ValidationMessages.REQUIRED)
-    @Pattern(regexp = "^\\+994\\d{9}$", message = ValidationMessages.PHONE)
+    @Pattern(regexp = ValidationPatterns.AZ_CONTACT_PHONE, message = ValidationMessages.PHONE)
     @Size(max = 40, message = ValidationMessages.SIZE_MAX)
     private String contactPhone;
 

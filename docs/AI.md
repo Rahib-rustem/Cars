@@ -109,7 +109,10 @@ Video frame moderation (extract frames → same policy) is **not implemented yet
 - Model override: `gemini_model`
 - Billing / MTD spend / health for Gemini + OpenAI
 
-Events: `ai_moderation_events` (stage, decision, provider, tokens, cost, latency).
+Events: `ai_moderation_events` (stage, decision, provider, tokens, cost, latency). Each row is
+written in its own transaction (2026-11-26): a failed audit row no longer aborts the moderation, and
+a moderation that fails (even on commit) is recorded as `async_error`/`FAILED` in a fresh transaction
+and reaches the admin queue — see `LISTINGS.md` §3 step 5.
 
 ---
 

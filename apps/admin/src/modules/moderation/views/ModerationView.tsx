@@ -24,7 +24,7 @@ import {
   resolveRejectReason,
   type RejectPresetId,
 } from '@/modules/moderation/components/RejectReasonFields';
-import { moderationDecisionLabel, moderationProviderLabel, confidenceLabel } from '@/modules/moderation/utils/moderationLabels';
+import { moderationDecisionLabel, moderationProviderLabel, confidenceLabel, priceOutlierSummary } from '@/modules/moderation/utils/moderationLabels';
 
 type ViewMode = 'cards' | 'table';
 
@@ -326,7 +326,7 @@ export function ModerationView() {
 
                     {car.moderationProvider === 'price_outlier' && car.moderationRawJson && (
                       <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-                        {t('admin.mod.priceOutlier')}: {car.moderationRawJson}
+                        {t('admin.mod.priceOutlier')}: {priceOutlierSummary(car.moderationRawJson)}
                       </p>
                     )}
                     {car.rejectionReason && (

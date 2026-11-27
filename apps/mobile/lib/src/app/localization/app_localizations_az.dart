@@ -2159,6 +2159,10 @@ class AppLocalizationsAz extends AppLocalizations {
   String get listingContactPhone => 'Telefon (+994XXXXXXXXX)';
 
   @override
+  String get listingContactPhoneInvalid =>
+      'Düzgün mobil və ya şəhər nömrəsi daxil edin (məs: 050 123 45 67, 012 345 67 89).';
+
+  @override
   String get listingContactEmail => 'E-poçt (istəyə bağlı)';
 
   @override
