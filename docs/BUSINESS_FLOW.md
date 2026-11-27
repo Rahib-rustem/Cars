@@ -141,7 +141,7 @@ Strategiya sənədindəki «proqram pauzadadır» qeydi bu flag-lərdən geridə
 **E-poçt:** `Düzgün email daxil edin`
 **WhatsApp:** `Düzgün mobil nömrə daxil edin (məs: 050 123 45 67).`
 **Rəsmi + boş marka:** marka sahəsi tələb olunur (klient); backend də 400 `business_application.makes_required` (2026-11-14)
-**Backend telefon:** `^(\\+?994|0)?(50|51|55|70|77|99)\\d{7}$` → `+994` + 9 rəqəm
+**Backend telefon:** `^(\\+?994|0)?(10|50|51|55|60|70|77|99)\\d{7}$` (010/060 — 2026-11-27) → `+994` + 9 rəqəm
 **Boşluq-only ad/VÖEN:** `.trim()` sonrası boş → uğursuz
 **Artıq diler:** `409` `dealer.already_has_business_type`
 **E-poçt məşğul:** `auth.email_in_use`

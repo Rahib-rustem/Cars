@@ -37,7 +37,8 @@ test.describe.skip('business official flow — real OTP', () => {
     await page.getByRole('button', { name: 'Kod al' }).click();
     await expect(page.getByText('Düzgün nömrə daxil edin')).toBeVisible();
 
-    await page.getByLabel('Mobil nömrə').fill('0601234567');
+    // 060 (Naxtel) is a real mobile code since 2026-11-27; 011 is not issued at all
+    await page.getByLabel('Mobil nömrə').fill('0111234567');
     await page.getByRole('button', { name: 'Kod al' }).click();
     await expect(page.getByText('Düzgün mobil nömrə daxil edin')).toBeVisible();
 
