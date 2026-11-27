@@ -20,6 +20,8 @@
     "./seo/localeUrl": "./src/seo/localeUrl.ts",
     "./seo/paths": "./src/seo/paths.ts",
     "./cities": "./src/cities/index.ts",
+    "./customs": "./src/customs/index.ts",
+    "./phone": "./src/phone/index.ts",
     "./listing-badges": "./src/listing-badges/index.ts",
     "./product": "./src/product/flags.ts",
     "./media": "./src/media/index.ts",

@@ -754,6 +754,8 @@ const ru: TranslationDictionary = {
   'listing.result.pendingBody':     '«{{title}}» отправлено на проверку. После проверки модератором оно будет опубликовано. О результате вы получите уведомление.',
   'listing.result.updatedTitle':    'Объявление обновлено',
   'listing.result.updatedBody':     'Изменения «{{title}}» отправлены на проверку. После проверки модератором объявление будет опубликовано. О результате вы получите уведомление.',
+  'listing.result.publishedTitle':  'Объявление опубликовано',
+  'listing.result.publishedBody':   '«{{title}}» опубликовано без проверки и уже доступно на сайте.',
   'listing.result.activeTitle':     'Объявление опубликовано',
   'listing.result.activeBody':      '«{{title}}» прошло проверку и уже активно на сайте.',
   'listing.result.rejectedTitle':   'Объявление не принято',

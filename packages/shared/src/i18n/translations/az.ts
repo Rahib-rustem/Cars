@@ -803,6 +803,8 @@ const az = {
   'listing.result.pendingBody':     '"{{title}}" yoxlama üçün göndərildi. Moderator tərəfindən yoxlanıldıqdan sonra yayımlanacaq. Nəticə barədə bildiriş alacaqsınız.',
   'listing.result.updatedTitle':    'Elan yeniləndi',
   'listing.result.updatedBody':     '"{{title}}" düzəlişləri yoxlama üçün göndərildi. Moderator tərəfindən yoxlanıldıqdan sonra yayımlanacaq. Nəticə barədə bildiriş alacaqsınız.',
+  'listing.result.publishedTitle':  'Elan dərc olundu',
+  'listing.result.publishedBody':   '"{{title}}" yoxlamaya göndərilmədən dərc olundu və artıq saytda aktivdir.',
   'listing.result.activeTitle':     'Elanınız dərc olundu',
   'listing.result.activeBody':      '"{{title}}" yoxlamadan uğurla keçdi və artıq saytda aktivdir.',
   'listing.result.rejectedTitle':   'Elan imtina edildi',

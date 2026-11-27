@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@cars/api-client": "*",
+    "@cars/listing-form": "*",
     "@cars/shared": "*",
     "@cars/types": "*",
     "@cars/ui": "*",

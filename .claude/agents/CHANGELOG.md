@@ -91,6 +91,36 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 - Six 🐞 pinned with `test.fail` (FLOW §9 #1–#4, #13, #14). Affects: listing-agent, dealer-agent (locked contact name),
   media-agent (by-order photo minimum text, guest draft claim), catalog-agent (no-catalog model engine fields).
 
+## 2026-11-25 — listing, media, dealer: create-listing form moved into `@cars/listing-form` — Planned→in progress (branch feat/shared-listing-form, not committed)
+- Owner decision: user, dealer and admin create a listing through ONE flow (same cascade, upload, validators). Step 1 of
+  docs/REUSE_MAP.md A1: `apps/public/src/modules/dashboard/components/create-listing/` (55 files) and
+  `hooks/useOrderListingEligible.ts` → `packages/listing-form/src/create-listing/` (git mv). The form gets the app's
+  API client, i18n, session, link and OTP step from `ListingFormEnvProvider`; the site supplies them in
+  `apps/public/src/modules/dashboard/components/PublicListingFormEnv.tsx`.
+- Code moved unchanged (mechanical diff): catalog calls → `src/api/catalogApi.ts`, media upload → `src/api/mediaApi.ts`
+  + `src/media/useMediaUpload.ts`, city loader → `src/api/citiesApi.ts`. Old site paths (`vehicleCatalogApi.ts`,
+  `useMediaUpload.ts`, `useLoadCities.ts`) stay and bind to the package — same instance, so `meta()` and the city
+  list are still one request per page and the image-size cache is still one map.
+- Pure utils → `@cars/shared`: `phone/azPhone`, `media/fileHash`, `customs/customsFormat`, `cities` `POPULAR_CITIES`;
+  `CustomsDutyBreakdownList` → `@cars/ui/customs` (`t` prop). Old paths re-export.
+- **media:** no upload/photo-standard behaviour change; `listing-photo-standard` review needed before merge.
+  **dealer:** salon/business views untouched (re-exports).
+- Step 2: the create flow itself → `packages/listing-form/src/CreateListingForm.tsx`; site `CreateListingView` is a
+  shell (POST /cars, contact prefill, redirect). **Admin "Yeni elan" → `/cars/new` (`AdminCreateListingView`) runs
+  the same form** (salon picker, POST /admin/cars, published at once). `CarFormModal` is edit-only now; RTK
+  `createCar` removed. Admin form client `apps/admin/src/services/client/adminHttp.ts` refreshes through the
+  panel's single `trySilentRefresh` (now exported) — a second refresher would trip refresh-token reuse
+  detection and end the admin session. **media (admin):** admin listing photos now go through `/media/photos`
+  (server processing) like the site, not presign. **auth:** only `export` added to `trySilentRefresh`,
+  `redirectToLogin`, `readAdminCsrfToken`; no behaviour change. New i18n keys `listing.result.published*`.
+- Step 3: edit → `packages/listing-form/src/EditListingForm.tsx`; site `EditListingView` is a shell; **admin edit →
+  `/cars/:id/edit` (`AdminEditListingView`)** from the cars table, the detail modal and the moderation queue.
+  `CarFormModal`, `AdminListingVideoField` (+ its test) and RTK `createCar`/`updateCar` removed.
+  **listing:** the old admin edit read `GET /admin/cars/{id}` (no `extraCodes`/`batteryCapacity`/`customsOrigin`)
+  and erased those on every admin save — the shared form reads the full `GET /cars/{id}` (admin may see any
+  status). New form field `creditRate` (admin-only, `env.allowCreditRate`; the site never sends it).
+  **media:** INV-015/INV-018 now pinned by the package's `S3*`/`VTM` and `listingFormSchema.test.ts`.
+  Unit: package 138/138, site 479/479, admin 24/24, ui 72/72, shared 127/127; type-check + lint clean. e2e not run.
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
   failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`

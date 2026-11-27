@@ -14,7 +14,7 @@
 `MCTL` = `apps/mobile/test/features/listings/presentation/managed_listings_controller_test.dart` · `MSCR` = `…/managed_listings_screen_test.dart` ·
 `MREPO` = `…/listings/data/listing_management_repository_impl_test.dart` · `MROUTE` = `…/notifications/domain/notification_route_resolver_test.dart` ·
 `CSI` = `backend/src/test/java/com/cars/car/CarServiceIntegrationTest.java` ·
-`ELV` = `apps/public/src/modules/dashboard/views/EditListingView.test.tsx` · `LFS` = `…/components/create-listing/listingFormSchema.test.ts` ·
+`ELV` = `apps/public/src/modules/dashboard/views/EditListingView.test.tsx` · `LFS` = `packages/listing-form/src/create-listing/listingFormSchema.test.ts` ·
 `ML` = `apps/mobile/test/features/listings/domain/managed_listing_test.dart`
 
 ## İdxal

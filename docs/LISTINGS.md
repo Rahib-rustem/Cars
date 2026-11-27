@@ -75,7 +75,7 @@ redaktə formu ilə (fotolarla, `CreateCarRequest`-in öz validasiyası) saxlana
 | `DRAFT` → `PENDING_REVIEW` | Redaktə formu ilə saxlamaq (foto məcburi) | Diler |
 | `DRAFT` → silinib | Sahib silir və ya 60 gün toxunulmayıb | Diler / sistem |
 | (yeni) → `PENDING_REVIEW` | Adi yaratma | İstifadəçi/dealer |
-| (yeni) → `ACTIVE` birbaşa | Admin-created (`POST /admin/cars`) — **moderasiyanı keçir** | Admin |
+| (yeni) → `ACTIVE` birbaşa | Admin-created (`POST /admin/cars`, admin "Yeni elan" = saytla eyni forma) — **moderasiyanı keçir** | Admin |
 | istənilən → `PENDING_REVIEW` | **Hər edit statusu sıfırlayır**, yenidən moderasiyaya göndərir | Sahib/admin |
 | `PENDING_REVIEW` → `ACTIVE` | AI trust-gate keçəndə avtomatik, ya da admin "Təsdiqlə" | AI/Admin |
 | `PENDING_REVIEW` → `REJECTED` | AI rədd edir, ya da admin "Rədd et" (səbəb məcburidir) | AI/Admin |
@@ -307,8 +307,16 @@ loglanır, açılışı dayandırmır. Oxşar, tənbəl (lazy) versiyası hər o
 
 ## 12. Frontend fayl xəritəsi
 
-**Elan yaratma** (`apps/public/src/modules/dashboard/`): `views/CreateListingView.tsx` (əsas
-konteyner) + `components/create-listing/` altında `Step2Specs.tsx`, `Step3Media.tsx`,
+**Elan yaratma — bir axın, hər rol** (2026-11-25): axının özü `packages/listing-form/src/CreateListingForm.tsx`-dir.
+Sayt: `apps/public/src/modules/dashboard/views/CreateListingView.tsx` (`POST /cars`, kontakt prefill, yönləndirmə;
+`components/PublicListingFormEnv.tsx` saytın API/dil/sessiyasını verir). Admin: `apps/admin/src/modules/cars/views/AdminCreateListingView.tsx`
+(`/cars/new`, salon seçimi, `POST /admin/cars` — dərhal `ACTIVE`; `components/AdminListingFormEnv.tsx`).
+**Redaktə də bir formadır:** `packages/listing-form/src/EditListingForm.tsx` — sayt `views/EditListingView.tsx`
+(`PUT /cars/{id}`), admin `apps/admin/src/modules/cars/views/AdminEditListingView.tsx` (`/cars/:id/edit`,
+`PUT /admin/cars/{id}`); ikisi də elanı tam `GET /cars/{id}`-dən oxuyur, saxlama elanı yenidən yoxlamaya göndərir.
+Əvvəl admin `CarFormModal`-da kataloqsuz, ayrıca forma ilə yaradır və redaktə edirdi — 2026-11-25-də silindi. Komponentlər
+
+`packages/listing-form/src/create-listing/` altında (2026-11-25-dək `components/create-listing/`; paket: `packages/listing-form/docs/`) `Step2Specs.tsx`, `Step3Media.tsx`,
 `Step4Review.tsx`, `ListingDetailsForm.tsx`, `ListingContactFields.tsx`,
 `ListingPriceLocationSection.tsx`, `VehicleConditionFields.tsx`, `PublishOtpModal.tsx`,
 `ListingResultModal.tsx`. Kataloq-kaskad pikerləri (bax `VEHICLE_CATALOG.md`): `MakePicker.tsx`,

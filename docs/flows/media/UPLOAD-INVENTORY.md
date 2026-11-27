@@ -12,10 +12,10 @@
 Qısaltmalar `FLOW.md`-dəkilərlə eynidir (`MS`, `MPC`, `MMC`, `LMC`, `MC`, `FU`, `UMU`, `VMF`, `S3M`, `ALMU`) +
 `SVV` = `apps/public/src/modules/dashboard/views/SalonVerificationView.tsx`,
 `BAV` = `apps/public/src/modules/dashboard/views/BusinessApplicationView.tsx`,
-`ACF` = `apps/admin/src/modules/cars/components/CarFormModal.tsx`,
+`ACF` = `apps/admin/src/modules/cars/components/CarFormModal.tsx` (**2026-11-25-də silindi** — admin elanı saytın formasında yaradır/redaktə edir),
 `ADF` = `apps/admin/src/modules/dealers/components/DealerFormModal.tsx`,
-`AUP` = `apps/admin/src/shared/media/upload.ts`,
-`ALV` = `apps/admin/src/modules/cars/components/AdminListingVideoField.tsx`,
+`AUP` = `apps/admin/src/shared/media/upload.ts` (indi yalnız `ADF` işlədir),
+`ALV` = `apps/admin/src/modules/cars/components/AdminListingVideoField.tsx` (**2026-11-25-də silindi**, video `S3M` ilə),
 `VDI` = `packages/shared/src/media/validateDealerImageFile.ts`, `RIF` = `backend/src/main/java/com/cars/media/RemoteImageFetcher.java`,
 `DIF` = `apps/mobile/lib/src/core/media/dealer_image_file.dart`,
 `VCA` = `backend/src/main/java/com/cars/vehicle/catalog/VehicleCatalogAdminService.java`.
@@ -67,8 +67,9 @@ Bu qaydalar **hər** yükləmə yerinə aiddir. İstisna yalnız §4-də ID ilə
 
 | # | Yer | Nə | `mediaType` | Endpoint | Müştəri yoxlaması | Kod |
 |---|---|---|---|---|---|---|
-| A1 | Elanlar → elan forması | elan şəkli (3–25) | IMAGE | `presign` → PUT → `confirm`; link → §U11 | `validateListingImageFile` | `ACF:248-266, 377-388` |
-| A2 | eyni | elan videosu (≤ 1) | VIDEO | `presign` → PUT → `confirm` (kəsmə ilə) | `validateListingVideoFile`; 90–600 s → başlanğıc saniyəsi yazılır, son = +90 s, kəsməni server edir | `ALV`, `ACF:394` |
+| A0 | Elanlar → **Yeni elan** (`/cars/new`) və **Redaktə** (`/cars/:id/edit`), 2026-11-25-dən | elan şəkli (3–25) / videosu (≤ 1) | IMAGE / VIDEO | saytla **eyni kod** (`@cars/listing-form`): şəkil `POST /media/photos`, video `presign` → PUT → `confirm` (kəsmə ilə); admin daxil olub, `draftId` yoxdur | web ilə eyni (`S3M`) | `apps/admin/src/modules/cars/views/AdminCreateListingView.tsx`, `AdminEditListingView.tsx`, `S3M`, `UMU` |
+| ~~A1~~ | ~~Elanlar → elan forması, şəkil~~ — 2026-11-25-dək `presign` + link (`ACF`); indi A0 | | | | | |
+| ~~A2~~ | ~~eyni, video~~ — 2026-11-25-dək `ALV`; indi A0 (`S3M`-in kəsmə axını) | | | | | |
 | A3 | Dilerlər → diler forması | loqo / örtük (+ link) | LOGO / COVER | `presign`/`confirm`, link → §U11 | `validateLogoFile` / `validateCoverFile` (web ilə eyni) | `ADF:280-305, 608, 628` |
 | A4 | Biznes müraciəti baxışı | sənədlər (köhnə məlumat) | DOCUMENT | yalnız oxuma (imzalı link) | — | `BusinessApplicationSummary.tsx:129` |
 | A5 | Kataloq → markalar | marka loqosu | — | **yükləmə yoxdur**: sərbəst mətn URL (`logoUrl`) | **yoxdur** — təxirə salınıb (INV-011) | `MakesTab.tsx:89`, `VCA:123` |
@@ -143,10 +144,10 @@ Prioritet: **P1** təhlükəsizlik · **P2** standart/paritet · **P3** keyfiyy�
 | INV-012 | P3 | `import-url` endirmə xətasının səbəbi log-a yazılmırdı | `RIF` səbəbi host ilə loglayır (yol/query yox — imzalı tokenlər ola bilər) | ✅ | kod oxunuşu |
 | INV-013 | P3 | Admin yükləmə xətası səbəbi itirirdi (MEDIA-ADMIN-001) | `AdminMediaError` + `adminMediaErrorMessage` — serverin kodu öz mətni ilə | ✅ | `ADM` (əvvəlki `it.fails` artıq adi test) |
 | INV-014 | P3 | App elan yükləməsi uğursuz olanda səbəb göstərilmir (MEDIA-MOB-020) | kod + `params` elementdə saxlanır, media bölməsində web-in mətni (az/en/ru) | ✅ 2026-11-02 | `listing_media_failure_reason_test.dart` (əvvəl skip), `listing_media_failure_text_test.dart` |
-| INV-015 | P2 | Admin elan formasında video yox idi | `ALV`: web qaydaları, 90–600 s üçün kəsmə (başlanğıc saniyəsi), serverin xəta səbəbi | ✅ | `AdminListingVideoField.test.tsx` (7 hal) |
+| INV-015 | P2 | Admin elan formasında video yox idi | `ALV`: web qaydaları, 90–600 s üçün kəsmə (başlanğıc saniyəsi), serverin xəta səbəbi | ✅ | 2026-11-25-dək `AdminListingVideoField.test.tsx` (7 hal); indi admin videosu saytın `S3M`-indədir → `S3T`/`S3S`/`VTM` |
 | INV-016 | P3 | App qalereya videosunun müddəti seçimdə yoxlanmır, kəsmə yoxdur; qonaq app-da heç nə yükləmirdi (simulyasiya) | kəsmə ekranı (web qaydaları), müddət seçimdə; qonaq web kimi `draft-{uuid}` ilə real yükləyir. Kod 2026-10-16-da `feature/mobile-media-parity`-də yazılmışdı, dev-ə birləşdirilməmişdi — audit dev üzərində olduğu üçün "yoxdur" göründü | ✅ 2026-11-02 | `MobileMediaControllerTest`, `HTTP#photos_mobile_signedIn_orGuestWithADraft_bothStoredInTheStandard`, `#mobile_bearerOrDraft_noCsrf_guestKindsOnly_discardScoped`, `#appGuestPhotos_uploadedBeforeSignIn_areHandedOverAtPublish`, `api_listing_media_uploader_test.dart`, `listing_media_coordinator_test.dart` |
 | INV-017 | P1 | Link yapışdıranda **istənilən** yükləmə xətası (dublikat, kiçik ölçü) `import-url`-ə keçirdi — rədd olunan fayl ikinci yolla yüklənirdi; yapışdırılan linkdə `validateFile` işləmirdi | `import-url` yalnız brauzer linki yükləyə bilmədikdə; yüklənən fayl `validateFile`-dan keçir | ✅ | `FUT` 2 yeni hal (mutasiya tutuldu) |
-| INV-018 | P1 | **Admin elanı redaktə edəndə sahibin videosu silinirdi**: forma `videoUrl` göndərmirdi, server redaktədə bütün medianı əvəzləyir | forma mövcud videonu hər saxlamada göndərir | ✅ | `AdminListingVideoField.test.tsx` "admin listing save carries the video" |
+| INV-018 | P1 | **Admin elanı redaktə edəndə sahibin videosu silinirdi**: forma `videoUrl` göndərmirdi, server redaktədə bütün medianı əvəzləyir | forma mövcud videonu hər saxlamada göndərir | ✅ | `packages/listing-form/src/create-listing/listingFormSchema.test.ts` "editing a saved listing re-sends what it has" (2026-11-25-dək `AdminListingVideoField.test.tsx`) |
 | INV-019 | P2 | Admin elan formasında şəkil limiti 20 idi (sayt 25) | `LISTING_MEDIA.maxImages` | ✅ | kod oxunuşu |
 | INV-020 | P3 | `docs/openapi/mobile-v1.json` `/photos` və `discard.draftId`-siz qalmışdı — `MobileOpenApiContractTest` `dev`-də sınırdı | kontrakt yeniləndi | ✅ | `MobileOpenApiContractTest` |
 
@@ -175,6 +176,8 @@ olunur, bir limit (web, app, server eyni) və müştəri yoxlaması ilə, S1–S
 
 | Tarix | Dəyişiklik | Budaq |
 |---|---|---|
+| 2026-11-25 | Admin elan **redaktəsi** də `CarFormModal`-da idi (`GET /admin/cars/{id}`-dən qurulurdu — orada `extraCodes`/`batteryCapacity`/`customsOrigin` yoxdur, ona görə hər admin saxlaması onları silirdi; video `ALV` ilə) → `/cars/:id/edit`, saytın redaktə formasının özü (`EditListingForm`), elan tam `GET /cars/{id}`-dən oxunur, `PUT /admin/cars/{id}` ilə saxlanır. `ACF`, `ALV` silindi; A1/A2 sətirləri A0-a birləşdi; INV-015/INV-018 testləri yeni yerə köçdü | feat/shared-listing-form |
+| 2026-11-25 | Admin elan **yaratma** `CarFormModal`-da idi (şəkil `presign` ilə, ayrıca `upload.ts`) → `/cars/new` səhifəsi, saytın formasının özü (`@cars/listing-form`): şəkil `/media/photos`-dan (saytdakı server emalı), yeni A0 sətri. `CarFormModal` yalnız redaktə üçün qaldı; `ACF` sətir istinadları yeniləndi (`248-266 → 237-255`, `377-388 → 345-356`, `394 → 362`) | feat/shared-listing-form |
 | 2026-11-02 | INV-014 bağlandı: app-da yükləmə xətasının səbəbi web-in mətni ilə göstərilir. Açıq: yalnız INV-011 (⏸) | fix/mobile-upload-failure-reason |
 | 2026-11-02 | INV-016 bağlandı: app video kəsmə + qonaq yükləməsi (`feature/mobile-media-parity` dev üzərinə köçürüldü, qonaq şəkli `/photos?draftId` ilə). Açıq: INV-014 (🐞), INV-011 (⏸) | feat/mobile-video-trim |
 | 2026-10-31 | INV-006 bağlandı (owner: "ok"): `DOCUMENT` yükləməsi qapalı, ölü web/app sənəd yoxlaması silindi. Açıq: INV-014, INV-016 (🐞), INV-011 (⏸) | fix/close-document-upload |
