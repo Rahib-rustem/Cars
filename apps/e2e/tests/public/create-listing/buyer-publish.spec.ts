@@ -167,9 +167,11 @@ test.describe('private seller — publish on a phone (390 × 844)', () => {
     await uploadPhotos(page, photos);
     await fillContact(page, 'Aysel Kərimova', '0509998877');
 
-    const buttons = page.getByRole('button', { name: 'Elan yayımla', exact: true });
-    await expect(buttons).toHaveCount(2);
-    await expect(buttons.filter({ visible: true })).toHaveCount(1);
+    // both buttons are in the DOM; the desktop one is display:none on a phone, which takes it out
+    // of the accessibility tree — so the role query sees one, the DOM query sees two
+    await expect(page.locator('button', { hasText: 'Elan yayımla' })).toHaveCount(2);
+    await expect(page.getByRole('button', { name: 'Elan yayımla', exact: true })).toHaveCount(1);
+    await expect(page.locator('div.fixed.bottom-0').getByRole('button', { name: 'Elan yayımla' })).toBeVisible();
     await expect(page.getByText('Bütün məlumatlar daxil edildi. Elanı dərc edə bilərsiniz.')).toBeVisible();
     // nothing on the page scrolls sideways at phone width
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
