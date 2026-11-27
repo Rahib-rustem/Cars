@@ -1218,6 +1218,7 @@ const ru: TranslationDictionary = {
   'account.greeting':       'Здравствуйте, {{name}}',
   'account.subtitle':       'Управляйте объявлениями и профилем',
   'account.myListings':     'Мои объявления',
+  'account.listings.loadFailed': 'Ваши объявления не загрузились. Проверьте подключение к интернету и попробуйте снова.',
   'account.listings.subtitle': 'Управляйте объявлениями здесь',
   'account.listings.stats': '{{total}} объявл. · {{active}} активных · {{pending}} на проверке',
   'account.inquiries':      'Сообщения',

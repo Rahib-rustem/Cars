@@ -64,6 +64,13 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 - Tests: ValidationPatternsTest (060 moved from "rejected" to "accepted"); e2e business-official-flow now uses 011.
 - Mobile OpenAPI contract regenerated. Docs: auth FLOW §3, BUSINESS_FLOW.
 - Affects: auth-agent, dealer-agent (business application phone).
+## 2026-11-27 — account + dealer: "my listings" that did not load say why and offer a retry — Done (branch fix/cabinet-listing-error-cause, not committed)
+- R6: `BuyerAccountView` (/account) and `MyListingsView` (/dashboard/listings) showed only «Xəta baş verdi» when the
+  list request got no answer — no cause, no retry, nothing logged. New `ListingsLoadError` (message + «Yenidən cəhd et»),
+  fallback `account.listings.loadFailed` (az/en/ru), `console.error('[account|dashboard] loading my listings failed', err)`.
+  A server answer with its own code still shows that message.
+- Test: `listingsLoadError.test.tsx` (2 of 3 red on the old code; the third guards the coded-message path).
+- Affects: listing-agent (cabinet), dealer-agent (dashboard listings).
 
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the

@@ -1271,6 +1271,7 @@ const az = {
   'account.greeting':       'Salam, {{name}}',
   'account.subtitle':       'Elanlarınızı və profilinizi idarə edin',
   'account.myListings':     'Elanlarım',
+  'account.listings.loadFailed': 'Elanlarınız yüklənmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin.',
   'account.listings.subtitle': 'Elanlarınızı buradan idarə edin',
   'account.listings.stats': '{{total}} elan · {{active}} aktiv · {{pending}} gözləmədə',
   'account.inquiries':      'Mesajlar',

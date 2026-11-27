@@ -1253,6 +1253,7 @@ const en: TranslationDictionary = {
   'account.greeting':       'Hello, {{name}}',
   'account.subtitle':       'Manage your listings and profile',
   'account.myListings':     'My listings',
+  'account.listings.loadFailed': 'Your listings did not load. Check your internet connection and try again.',
   'account.listings.subtitle': 'Manage your listings here',
   'account.listings.stats': '{{total}} listings · {{active}} active · {{pending}} pending',
   'account.inquiries':      'Messages',
