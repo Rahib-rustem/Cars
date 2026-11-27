@@ -418,7 +418,7 @@ rather than half-converting it.
 - `/dashboard/verification/preview` → `SalonPreviewView.tsx` / `SalonPreviewCard.tsx` — live
   preview mirroring the real public dealer page's layout; renders full-width, sidebar-free
 - `/dashboard` → `DashboardView.tsx` + `ActivityStats.tsx` (7/30-day activity cards, 2026-11-05)
-- `/dashboard/listings` → `MyListingsView.tsx` (each row: last-30-days views / phone reveals / inquiries + "Statistika")
+- `/dashboard/listings` → `MyListingsView.tsx` (each row: last-30-days views / phone reveals / inquiries + "Statistika"). A list that did not load shows `ListingsLoadError` — the server's own message, or «Elanlarınız yüklənmədi…» + «Yenidən cəhd et», cause logged as `[dashboard] …` (before 2026-11-26, R6: only «Xəta baş verdi»)
 - `/dashboard/listings/[id]/stats` → `ListingStatsView.tsx` + `DailyStatsChart.tsx` (2026-11-05)
 - `/dashboard/team` → `TeamView.tsx`; `/devet` → `TeamInvitationsView.tsx` (2026-11-05); `useDealerRole` hides what a role cannot use
 - `/dashboard/import` → `ImportListingsView.tsx` (bulk import, 2026-11-05); `MyListingsView.tsx` also has the
