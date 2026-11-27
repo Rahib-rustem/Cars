@@ -112,6 +112,19 @@ yalnız test setup-ı üçün saxlanılıb (HTTP-dən artıq əlçatan deyil).
    (`TransactionSynchronization.afterCommit`) async moderasiya planlaşdırılır.
 4. Moderasiya `@Async("moderationExecutor")` ilə tam ayrı thread-də işləyir — sorğu dərhal
    `PENDING_REVIEW` ilə qayıdır, nəticə yalnız bildirişlə çatdırılır.
+5. **Tranzaksiyalar (2026-11-26).** Moderasiya öz tranzaksiyasında işləyir; düşərsə (istənilən xəta,
+   commit zamanı DB xətası da) ehtiyat addım **təzə** tranzaksiyada elanı
+   `moderationProvider=async_error`, `moderationDecision=FAILED` ilə admin növbəsinə yazır və
+   adminlərə «Yeni elan moderasiyada» + «əl ilə yoxlama» bildirişlərini göndərir. Ehtiyat addım da
+   düşərsə səbəbi `ERROR` log-a yazılır. Hər `ai_moderation_events` sətri ayrıca (`REQUIRES_NEW`)
+   tranzaksiyada yazılır.
+   - **Əvvəl:** hər şey bir tranzaksiyada idi. Audit sətri DB xətası verəndə `logEvent`-in `catch`-i
+     onu zərərsiz göstərirdi, amma PostgreSQL tranzaksiyanı artıq ləğv etmişdi — sonrakı hər yazı,
+     ehtiyat addım da daxil, düşürdü: elan qərarsız qalırdı, admin xəbər tutmurdu (REAL-AI-004 bunun
+     bir halı idi). Commit zamanı düşən xəta isə ehtiyat addıma heç çatmırdı.
+   - **İndi:** audit sətrinin xətası yalnız log-a düşür, moderasiya qərarını verir; moderasiyanın
+     özü düşəndə elan yenə admin növbəsinə çatır. Audit sətirləri geri qaytarılan moderasiyada da
+     qalır — nə baş verdiyi görünür.
 
 **Model seçimi (2026-11-16).** Formada qrupdakı model (Mercedes «C 300 4MATIC», BMW «320») mənbə
 formasında olduğu kimi yalnız qrupu ilə təklif olunur («C-Class», «3-series»). Əvvəl — maşının öz

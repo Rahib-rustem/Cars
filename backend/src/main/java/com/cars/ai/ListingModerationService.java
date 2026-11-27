@@ -18,7 +18,10 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -42,6 +45,7 @@ public class ListingModerationService {
     private final MediaService mediaService;
     private final FrontendRevalidateService frontendRevalidateService;
     private final ObjectMapper objectMapper;
+    private final PlatformTransactionManager transactionManager;
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -51,29 +55,44 @@ public class ListingModerationService {
 
     /**
      * Runs moderation off the request thread so create/update can return PENDING immediately.
+     *
+     * <p>Moderation runs in its own transaction and the failure fallback in a fresh one. Before
+     * 2026-11-26 both shared one transaction: once a database error had aborted it (REAL-AI-004 —
+     * text into a jsonb column), the fallback ran on the dead transaction too, so the listing kept
+     * no decision and no admin was ever told.
+     *
+     * @param carId a listing already committed as PENDING_REVIEW
      */
     @Async("moderationExecutor")
-    @Transactional
     public void moderateAfterSubmitAsync(Long carId) {
-        Car car = carRepository.findById(carId).orElse(null);
-        if (car == null) {
-            log.warn("Async moderation skipped — car {} not found", carId);
-            return;
-        }
-        if (car.getStatus() != CarStatus.PENDING_REVIEW) {
-            log.info("Async moderation skipped — car {} status is {}", carId, car.getStatus());
-            return;
-        }
         try {
-            moderateAfterSubmit(car);
+            new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
+                Car car = carRepository.findById(carId).orElse(null);
+                if (car == null) {
+                    log.warn("Async moderation skipped — car {} not found", carId);
+                    return;
+                }
+                if (car.getStatus() != CarStatus.PENDING_REVIEW) {
+                    log.info("Async moderation skipped — car {} status is {}", carId, car.getStatus());
+                    return;
+                }
+                moderateAfterSubmit(car);
+            });
         } catch (Exception e) {
             log.error("Async moderation failed for car {}: {}", carId, e.getMessage(), e);
-            carRepository.findById(carId).ifPresent(c -> {
-                if (c.getStatus() == CarStatus.PENDING_REVIEW) {
-                    pending(c, "async_error", ModerationDecision.FAILED, null, null,
-                            RejectionReasons.LOG_AI_CHECK_INCOMPLETE);
-                }
-            });
+            try {
+                new TransactionTemplate(transactionManager).executeWithoutResult(status ->
+                        carRepository.findById(carId).ifPresent(c -> {
+                            if (c.getStatus() == CarStatus.PENDING_REVIEW) {
+                                pending(c, "async_error", ModerationDecision.FAILED, null, null,
+                                        RejectionReasons.LOG_AI_CHECK_INCOMPLETE);
+                            }
+                        }));
+            } catch (Exception fallbackFailure) {
+                // nothing else can reach the admin from here — keep the real cause in the log
+                log.error("Async moderation fallback also failed for car {} (listing stays undecided): {}",
+                        carId, fallbackFailure.getMessage(), fallbackFailure);
+            }
         }
     }
 
@@ -363,8 +382,12 @@ public class ListingModerationService {
     private void logEvent(Long carId, Long userId, ModerationStage stage, ModerationDecision decision,
                           String provider, Integer tokensIn, Integer tokensOut, BigDecimal costUsd,
                           Integer latencyMs, List<String> reasonCodes, String message, String rawJson) {
+        // Its own transaction: a failed audit row used to abort the caller's moderation transaction
+        // (PostgreSQL refuses every later statement), although this catch made it look harmless.
+        TransactionTemplate requiresNew = new TransactionTemplate(transactionManager);
+        requiresNew.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
         try {
-            eventRepository.save(AiModerationEvent.builder()
+            AiModerationEvent event = AiModerationEvent.builder()
                     .carId(carId)
                     .userId(userId)
                     .stage(stage)
@@ -377,9 +400,10 @@ public class ListingModerationService {
                     .reasonCodes(reasonCodes == null ? null : objectMapper.writeValueAsString(reasonCodes))
                     .message(message)
                     .rawJson(rawJson)
-                    .build());
+                    .build();
+            requiresNew.executeWithoutResult(status -> eventRepository.save(event));
         } catch (Exception e) {
-            log.warn("Failed to persist moderation event: {}", e.getMessage());
+            log.warn("Failed to persist moderation event (car {}, stage {}): {}", carId, stage, e.getMessage());
         }
     }
 

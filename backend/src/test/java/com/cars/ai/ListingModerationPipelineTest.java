@@ -10,6 +10,7 @@ import com.cars.media.CarMedia;
 import com.cars.media.CarMediaRepository;
 import com.cars.media.MediaType;
 import com.cars.media.MediaService;
+import com.cars.notification.NotificationService;
 import com.cars.user.ListingTrust;
 import com.cars.user.Role;
 import com.cars.user.User;
@@ -20,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -28,8 +30,10 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -53,6 +57,7 @@ class ListingModerationPipelineTest {
     @MockitoBean private GeminiModerationClient geminiModerationClient;
     @MockitoBean private OpenAiModerationClient openAiModerationClient;
     @MockitoBean private MediaService mediaService;
+    @MockitoSpyBean private NotificationService notificationService;
 
     private final List<Long> createdUserIds = new ArrayList<>();
 
@@ -422,5 +427,63 @@ class ListingModerationPipelineTest {
 
         assertEquals(CarStatus.ACTIVE, result.getStatus());
         assertEquals(CarStatus.ACTIVE, carRepository.findById(car.getId()).orElseThrow().getStatus());
+    }
+
+    // ─── Transaction resilience (2026-11-26) ────────────────────────────────
+
+    @Test
+    void failedAuditRow_doesNotAbortTheModeration() {
+        // ai_moderation_events.cost_usd is DECIMAL(10,6): 12345 overflows the audit row only.
+        // Before the fix that insert ran in the moderation transaction — PostgreSQL then refused
+        // every later statement and the decision was lost, although logEvent "caught" the error.
+        givenSafetyClean();
+        when(geminiModerationClient.moderate(any(Car.class))).thenReturn(new PolicyModerationResult(
+                ModerationDecision.FAILED, null, "gemini_flash", "outage", List.of("PROVIDER_UNAVAILABLE"),
+                null, 0, 0, new BigDecimal("12345"), 0, false));
+        when(openAiPolicyFallbackClient.moderate(any(Car.class)))
+                .thenReturn(policyResult(ModerationDecision.APPROVE, "0.95"));
+        Car car = newPendingListing(newSeller(ListingTrust.UNTRUSTED), 3);
+
+        Car result = moderationService.moderateAfterSubmit(car);
+
+        assertEquals(CarStatus.PENDING_REVIEW, result.getStatus());
+        Car stored = carRepository.findById(car.getId()).orElseThrow();
+        assertEquals("gpt_vision", stored.getModerationProvider());
+        assertEquals("APPROVE", stored.getModerationDecision());
+        assertNotNull(stored.getModerationCheckedAt());
+        // the rest of the audit trail is still written
+        Integer events = jdbcTemplate.queryForObject(
+                "SELECT count(*) FROM ai_moderation_events WHERE car_id = ? AND provider = 'gpt_vision'",
+                Integer.class, car.getId());
+        assertTrue(events != null && events > 0);
+    }
+
+    @Test
+    void asyncModeration_failingOnCommit_stillReachesTheAdminQueue() throws Exception {
+        // moderation_provider is VARCHAR(40): a 50-character provider fails the listing's own
+        // update at commit. Before the fix the fallback shared that transaction — the listing kept
+        // no decision and no admin was told. Now a fresh transaction records the failure.
+        givenSafetyClean();
+        String tooLong = "p".repeat(50);
+        when(openAiPolicyFallbackClient.moderate(any(Car.class))).thenReturn(new PolicyModerationResult(
+                ModerationDecision.APPROVE, new BigDecimal("0.95"), tooLong, null,
+                List.of(), "{}", 100, 50, BigDecimal.ZERO, 500, true));
+        Car car = newPendingListing(newSeller(ListingTrust.UNTRUSTED), 3);
+
+        moderationService.moderateAfterSubmitAsync(car.getId());
+
+        Car stored = null;
+        for (int i = 0; i < 100; i++) {
+            stored = carRepository.findById(car.getId()).orElseThrow();
+            if (stored.getModerationCheckedAt() != null) break;
+            Thread.sleep(100);
+        }
+        assertNotNull(stored.getModerationCheckedAt(), "the failure was never recorded — listing left undecided");
+        assertEquals(CarStatus.PENDING_REVIEW, stored.getStatus());
+        assertEquals("async_error", stored.getModerationProvider());
+        assertEquals("FAILED", stored.getModerationDecision());
+        // only the fallback sends this one (provider async_error = check incomplete); the rolled-back
+        // first attempt never reaches it for an untrusted seller's APPROVE
+        verify(notificationService).listingNeedsManualReview(argThat(c -> car.getId().equals(c.getId())));
     }
 }

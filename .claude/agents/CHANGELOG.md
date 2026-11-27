@@ -12,6 +12,16 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-26 — moderation: transaction resilience — Done (branch fix/moderation-tx-resilience, not committed)
+- `ListingModerationService.logEvent` now writes each `ai_moderation_events` row in REQUIRES_NEW; before, a
+  failed audit insert aborted the moderation transaction while its catch made it look harmless.
+- `moderateAfterSubmitAsync` runs moderation in a TransactionTemplate and the `async_error`/FAILED fallback in a
+  fresh one; before, the fallback shared the aborted transaction, and a commit-time failure skipped it entirely
+  → listing undecided, no admin notified. Fallback failure is logged with its cause.
+- Tests: `ListingModerationPipelineTest` +2 (red on the old code). Overlaps `fix/moderation-r1-r2-r4` in the same
+  file (`logEvent`) — merge that one first, then resolve here.
+- Affects: moderation-agent, listing-agent (status after a failed moderation).
+
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
   failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`
