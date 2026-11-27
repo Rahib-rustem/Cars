@@ -85,6 +85,11 @@ Filters that are **only** make, make+model, or city navigate to these paths (not
 
 If the secret is empty, invalidation is skipped (logged) and public pages rely on the 60s TTL only.
 
+The backend call goes out **after the caller's transaction commits**, on `revalidateExecutor`, with
+2 s connect / 10 s read timeouts (`FrontendRevalidateClient`). Before 2026-11-26 it was synchronous and
+timeout-less inside the transaction: admin approve/reject waited for the whole revalidation and the
+site could re-cache the not-yet-committed row. See `CONTENT.md` §4.
+
 ---
 
 ## 5. JSON-LD

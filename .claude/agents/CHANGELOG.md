@@ -12,6 +12,18 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-26 — moderation + admin + content: R4 / R1 / R2 from the real-data create-listing e2e — Done (branch fix/moderation-r1-r2-r4, not committed)
+- R4: `ListingModerationService` wrote plain text into jsonb (`raw_json`, `moderation_raw_json`) on price-outlier and
+  AI hard-cap → whole moderation transaction rolled back, no decision, no admin notification (AI-on only = prod).
+  Now structured JSON (`kind: PRICE_OUTLIER | BUDGET_HARD_CAP`) and every jsonb write goes through `asJsonb`
+  (non-JSON stored as `{"text": …}`). Admin card renders it via `priceOutlierSummary`. Note label fixed `price=`→`median=`.
+- R1: `action.reject` was «İmtina» (same as `action.cancel`) — and "Cancel"/"Отменить" in en/ru. Now «Rədd et» /
+  "Reject" / "Отклонить" — all four admin reject dialogs (listing, car detail, dealer, business application). e2e
+  selectors and `BusinessApplicationsView.test` follow.
+- R2: `FrontendRevalidateService` no longer posts inside the caller's transaction: after commit
+  (`afterCompletion(COMMITTED)`), on `revalidateExecutor`, via `FrontendRevalidateClient` (2 s connect / 10 s read).
+- Affects: moderation-agent, listing-agent, dealer-agent (reject button label), every revalidate caller (now async).
+
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
   failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`

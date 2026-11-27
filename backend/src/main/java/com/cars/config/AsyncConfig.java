@@ -19,6 +19,21 @@ public class AsyncConfig {
         return executor;
     }
 
+    /** Public-site cache revalidation (FrontendRevalidateClient). Its own small pool so a slow or
+     * unreachable frontend can only back up these calls — never moderation or an admin request.
+     * A full queue drops the call (logged by FrontendRevalidateService); the 60 s page fallback
+     * still refreshes the page. */
+    @Bean(name = "revalidateExecutor")
+    public TaskExecutor revalidateExecutor() {
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setCorePoolSize(2);
+        executor.setMaxPoolSize(4);
+        executor.setQueueCapacity(500);
+        executor.setThreadNamePrefix("frontend-revalidate-");
+        executor.initialize();
+        return executor;
+    }
+
     /** Deliberately separate from moderationExecutor and capped at 1-2 concurrent jobs — video
      * encoding is CPU-heavy (seconds to tens of seconds per clip, unlike the I/O-bound AI calls
      * and light image resizes moderationExecutor otherwise handles), so sharing that pool would
