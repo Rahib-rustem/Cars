@@ -12,6 +12,12 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-26 — listing: city picker logs its load error and offers a retry — Done (branch fix/city-picker-retry, not committed)
+- `CityGridPicker` swallowed the `/api/cities` error and offered no retry (found in dealer e2e B1 on a long-lived
+  stand; not reproduced on fresh stands). Now `console.error('[city-picker] …', err)` + «Yenidən cəhd et» in a
+  `role="alert"` box, same pattern as MakePicker (2026-11-17). Test: `CityGridPicker.test.tsx` (red on the old code).
+- Affects: listing-agent, dealer-agent (same form in the dealer cabinet).
+
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
   failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`
