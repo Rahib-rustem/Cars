@@ -360,3 +360,7 @@ Detail: the admin form never sent `videoUrl`; `CarService.replaceMedia` replaces
 admin save of a listing with a video removed it (the file was then swept as orphaned).
 Evidence: code read (`CarFormModal.toRequest`, `CarService.replaceMedia`); now pinned by
 `AdminListingVideoField.test.tsx#admin listing save carries the video`.
+Update 2026-11-25 (feat/shared-listing-form): the admin form is gone — admin edits through the site's form
+(`EditListingForm`), pinned by `listingFormSchema.test.ts#editing a saved listing re-sends what it has`. The same
+move fixed a sibling loss the old form had: it read `GET /admin/cars/{id}` (no `extraCodes`/`batteryCapacity`/
+`customsOrigin`) and so erased them on every admin save; the shared form reads the full `GET /cars/{id}`.

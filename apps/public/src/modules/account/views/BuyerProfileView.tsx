@@ -12,7 +12,7 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { accountApi, type AccountSummary, type TelegramStatus } from '../services/accountApi';
 import { AccountShell } from '../components/AccountShell';
-import { isValidOptionalEmail } from '@/modules/dashboard/components/create-listing/listingFormSchema';
+import { isValidOptionalEmail } from '@cars/listing-form/schema';
 import { formatAzPhoneDisplay } from '@/shared/utils/azPhone';
 import { AsyncStatus } from '@cars/types';
 

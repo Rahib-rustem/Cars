@@ -19,7 +19,10 @@ export default defineConfig({
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   timeout: 30_000,
   use: {
-    trace: 'retain-on-failure',
+    // A trace snapshots every action of every test and was thrown away for each pass — real CPU and
+    // memory on a laptop. Kept in CI; locally only on demand: E2E_TRACE=retain-on-failure (2026-11-27).
+    trace: (process.env.E2E_TRACE as 'on' | 'off' | 'retain-on-failure' | 'on-first-retry' | undefined)
+      ?? (process.env.CI ? 'retain-on-failure' : 'off'),
     screenshot: 'only-on-failure',
   },
   projects: [

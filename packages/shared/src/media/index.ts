@@ -29,3 +29,4 @@ export {
   validateLogoFile,
   validateDealerImageFile,
 } from './validateDealerImageFile';
+export { fileContentHash, hasHashCollision, isDuplicateImageHash } from './fileHash';

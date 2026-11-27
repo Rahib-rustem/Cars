@@ -23,7 +23,17 @@ function isAuthAttemptUrl(url: string): boolean {
   return /\/auth\/(login|register|otp\/|forgot-password|reset-password|refresh|csrf)/.test(url);
 }
 
-async function trySilentRefresh(): Promise<boolean> {
+/**
+ * Rotates the session once (POST /auth/refresh). Concurrent callers share one request: the server
+ * treats a second use of the same refresh token as theft and ends the session, so every admin
+ * client — RTK here, the listing form's axios client (`adminHttp`) — must refresh through this.
+ *
+ * @returns Whether the session was renewed.
+ *
+ * @example
+ * if (await trySilentRefresh()) return retry();
+ */
+export async function trySilentRefresh(): Promise<boolean> {
   if (!refreshPromise) {
     refreshPromise = (async () => {
       try {
@@ -50,7 +60,8 @@ async function trySilentRefresh(): Promise<boolean> {
 
 const PUBLIC_ONLY_PATHS = ['/login', '/register', '/forgot-password', '/reset-password'];
 
-function redirectToLogin() {
+/** Ends the admin session on this tab and goes to /login (unless already on a public auth page). */
+export function redirectToLogin() {
   try {
     localStorage.removeItem(TOKEN_KEY);
   } catch { /* noop */ }

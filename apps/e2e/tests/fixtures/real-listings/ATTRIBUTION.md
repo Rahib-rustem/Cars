@@ -36,3 +36,7 @@ All photos: **Bindydad123**, Wikimedia Commons, licensed **CC BY-SA 4.0**
 | `lexus-rx-2018/03.jpg` | [2018 Lexus RX 300 Special Edition (29).jpg](https://commons.wikimedia.org/wiki/File:2018_Lexus_RX_300_Special_Edition_(29).jpg) | 3264×2448, 1494 KB |
 | `lexus-rx-2018/04.jpg` | [2018 Lexus RX 300 Special Edition (44).jpg](https://commons.wikimedia.org/wiki/File:2018_Lexus_RX_300_Special_Edition_(44).jpg) | 3264×2448, 1802 KB |
 | `lexus-rx-2018/05.jpg` | [2018 Lexus RX 300 Special Edition (47).jpg](https://commons.wikimedia.org/wiki/File:2018_Lexus_RX_300_Special_Edition_(47).jpg) | 3264×2448, 2036 KB |
+
+`<car>/light/NN.jpg` are the same photos reduced to a 1280 px box (JPEG q85, aspect kept) — the copies
+the suite uploads (2026-11-27, laptop load). `<car>/NN.jpg` stay the untouched originals; only
+REAL-CRT-001 uploads them, to prove the 1024×768 standard on full-size photos.

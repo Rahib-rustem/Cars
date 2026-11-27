@@ -32,7 +32,8 @@ export const SELLER_TYPE_OPTIONS = [
   { value: 'private', labelKey: 'listing.filters.sellerPrivate' },
 ] as const;
 
-export const POPULAR_CITIES = ['Bakı', 'Gəncə', 'Sumqayıt', 'Mingəçevir', 'Şirvan', 'Naxçıvan'] as const;
+/** Moved to `@cars/shared/cities` (shared with the listing form package). */
+export { POPULAR_CITIES } from '@cars/shared/cities';
 
 /** Fallback popular makes if catalog API is unavailable */
 export const POPULAR_MAKES_FALLBACK = [

@@ -5,6 +5,31 @@
 
 ---
 
+
+## Hazır dəstlər — bir əmrlə (2026-11-27)
+
+`npm run e2e:suite -- <dəst>` (və ya `scripts/e2e/run.sh <dəst>`): stendi yüngül rejimdə qaldırır (production build,
+yaddaş tavanları, dev sayt/admin dondurulur), dəsti işlədir, stendi söndürür (dev sayt/admin açılır). Boş yaddaş 10%-dən
+aşağı düşsə qoruyucu qaçışı dayandırır. Dev backend (:8080) və kataloq yoxlaması toxunulmur. Əlavə Playwright arqumentləri
+ötürülür (`-- real -g "CRT-001"`); `E2E_KEEP_STAND=1` stendi saxlayır (bir neçə dəst ardıcıl).
+
+| Dəst | Nəyi yoxlayır | Data | Təxmini vaxt (8 GB) |
+|---|---|---|---|
+| `admin-listing` | admin "Yeni elan" ortaq forma (ADM-001), admin API qaydaları (ADM-002…007), real Lexus RX (REAL-CRT-004) | repo | ~3 dəq |
+| `create-listing` | elan yaratmanın bütün halları (sayt + admin API) | repo | ~15 dəq |
+| `real` | real şəkil/təsvirlə yaratma, səhv seçimlər, qayda imtinası, moderasiya, imtina, bildiriş (REAL-*) | repo (Commons, `fixtures/real-listings`) | ~15 dəq |
+| `dealer` | toxumlanmış test dileri (analitika, sorğular, komanda, SEO, toplu idxal) | repo (Commons, `scripts/seed/test-dealer-photos`) | ~10 dəq |
+| `dealers-real` | altı real salon + diler axını auditi | **lokal**: `scripts/data/qa-real-dealers`, `qa-real-photos` | ~20 dəq |
+
+**Şəkillər — bir dəfə tapılır, saxlanılır, internetdən təkrar axtarılmır:**
+- Repo-da (Wikimedia Commons, sərbəst lisenziya, `ATTRIBUTION.md`): `apps/e2e/tests/fixtures/real-listings/` (5 avtomobil,
+  orijinal + `light/` 1280 px) və `scripts/seed/test-dealer-photos/` (18 avtomobil, hərəsi bir real maşın).
+- Lokal, git-ə düşmür (xarici saytın datası — `.gitignore`): `scripts/data/qa-real-photos/`, `scripts/data/qa-real-dealers/`
+  **əsas qovluqda**. Worktree-lər onları avtomatik oradan oxuyur (`realDataPath`) — kopya/symlink lazım deyil. Yalnız
+  itərsə yenidən yığılır: `python3 scripts/prep-qa-real-photos.py`, `node scripts/prep-qa-real-dealers.mjs`.
+- **Əvvəl:** `qa-real-dealers` yalnız bir köhnə worktree-də idi, hər yeni worktree üçün yenidən yığılır və ya symlink
+  qoyulurdu.
+
 ## 1. Backend tests (JUnit / Mockito / @SpringBootTest)
 
 ```bash

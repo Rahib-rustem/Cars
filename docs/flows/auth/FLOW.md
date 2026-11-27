@@ -111,7 +111,7 @@ Bütün digər domenlərin endpoint-ləri `JAF`-in qurduğu identikliyə və `SC
 
 ### 3.1 OTP göndərmə (web və mobil ortaq nüvə)
 
-1. **Web:** `OAF:40-64` — `normalizeAzPhone` (`shared/utils/azPhone.ts`) 9 yerli rəqəmi `+994XXXXXXXXX`-ə çevirir; alınmasa
+1. **Web:** `OAF:40-64` — `normalizeAzPhone` (`packages/shared/src/phone/azPhone.ts`; saytda `shared/utils/azPhone.ts` onu yenidən export edir) 9 yerli rəqəmi `+994XXXXXXXXX`-ə çevirir; alınmasa
    `auth.error.phone` göstərir və sorğu getmir. `authApi.sendOtp` əvvəl `ensureCsrf()` (həmişə `GET /auth/csrf`), sonra `POST /api/auth/otp/send {phone}`.
    **Mobil:** `otp_controller.dart:29-52` — eyni alqoritm (`core/phone/az_phone.dart`), `POST /api/mobile/v1/auth/otp/send` (CSRF yox).
 2. DTO validasiyası: `phone` boş deyil + `^(\+?994|0)?(10|50|51|55|60|70|77|99)\d{7}$` (`common/ValidationPatterns.java`; 010 Azercell və 060 Naxtel 2026-11-27-də əlavə olundu — əvvəl bu kodlu istifadəçilər daxil ola bilmirdi) → səhv olarsa 400 `validation.failed`, `errors.phone=validation.phone|validation.required`.

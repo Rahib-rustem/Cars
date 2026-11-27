@@ -1,5 +1,5 @@
 import type { TranslationKey } from '@cars/shared/i18n';
-import { isValidOptionalEmail } from '@/modules/dashboard/components/create-listing/listingFormSchema';
+import { isValidOptionalEmail } from '@cars/listing-form/schema';
 
 export const TAGLINE_MAX = 80;
 

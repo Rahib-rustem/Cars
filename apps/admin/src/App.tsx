@@ -20,6 +20,8 @@ import { ForgotPasswordView } from './modules/auth/views/ForgotPasswordView';
 import { ResetPasswordView } from './modules/auth/views/ResetPasswordView';
 import { DashboardView } from './modules/dashboard/views/DashboardView';
 import { CarsView } from './modules/cars/views/CarsView';
+import { AdminCreateListingView } from './modules/cars/views/AdminCreateListingView';
+import { AdminEditListingView } from './modules/cars/views/AdminEditListingView';
 import { ModerationView } from './modules/moderation/views/ModerationView';
 import { DealersView } from './modules/dealers/views/DealersView';
 import { BusinessApplicationsView } from './modules/dealers/views/BusinessApplicationsView';
@@ -110,6 +112,22 @@ function AppRoutes() {
           element={
             <ProtectedRoute requiredPermission="cars.read">
               <CarsView />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="cars/new"
+          element={
+            <ProtectedRoute requiredPermission="cars.create">
+              <AdminCreateListingView />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="cars/:id/edit"
+          element={
+            <ProtectedRoute requiredPermission="cars.update">
+              <AdminEditListingView />
             </ProtectedRoute>
           }
         />

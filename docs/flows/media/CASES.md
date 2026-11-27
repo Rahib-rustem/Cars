@@ -18,7 +18,7 @@
 `CIVT` = `media/CoverImageValidatorTest.java` · `CUH` = `media/CoverUploadHttpTest.java` · `CDN` = `media/MediaServiceCdnUrlTest.java` ·
 `MMCT` = `media/MobileMediaControllerTest.java` · `SEC` = `config/SecurityConfigIntegrationTest.java` · `CSM` = `car/CarServiceMediaTest.java` ·
 `LMP` = `ai/ListingModerationPipelineTest.java` · `PSTD` = `media/ListingPhotoStandardTest.java` · `DIS` = `media/DealerImageStandardTest.java` · `DIF` = `apps/mobile/test/core/media/dealer_image_file_test.dart`.
-Web: `UMUT` = `apps/public/src/shared/hooks/useMediaUpload.test.ts` · `S3S` = `apps/public/src/modules/dashboard/components/create-listing/Step3Media.states.test.tsx` ·
+Web: `UMUT` = `apps/public/src/shared/hooks/useMediaUpload.test.ts` (saytın bağlantısı üzərindən paketin `mediaApi.ts`-ni yoxlayır) · `S3S` = `packages/listing-form/src/create-listing/Step3Media.states.test.tsx` ·
 `S3T` = `…/create-listing/Step3Media.test.tsx` · `VTM` = `…/create-listing/VideoTrimModal.test.tsx` · `MI18N` = `…/create-listing/mediaI18n.test.ts` ·
 `LMR` = `packages/shared/src/media/listingMediaRules.test.ts` · `VMFT` = `packages/shared/src/media/validateMediaFile.test.ts` ·
 `VDI` = `packages/shared/src/media/validateDealerImageFile.test.ts` (əvvəl `VCF`, `validateCoverFile.test.ts`) · `FUT` = `packages/ui/src/components/file-upload/FileUpload.test.tsx` ·
@@ -300,10 +300,10 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-ADMIN-004 | Lokal PUT cookie + CSRF; uğursuz PUT-dan sonra confirm yox | müsbət | ADMIN | unit | `ADM#local storage: …`, `ADM#a failing step stops the chain …` | ✅ |
 | MEDIA-ADMIN-005 | `import-url` sorğusu | müsbət | ADMIN | unit | `ADM#importMediaFromUrl posts url + mediaType …` | ✅ |
 | MEDIA-ADMIN-001 | Rədd olunan presign/confirm/import-da serverin kodu xətada qalır və öz mətni ilə göstərilir (`AdminMediaError`, `adminMediaErrorMessage`) | UI-vəziyyət | ADMIN | unit | `ADM#a refused confirm keeps the server reason …`, `ADM#a refused import and a refused presign keep their codes too` | ✅ (2026-10-31) |
-| MEDIA-ADMIN-006 | Admin elan videosu: ≤ 90 s bütöv; 5 dəq. → başlanğıc 30 s, son 120 s server kəsir; rədd səbəbi; silmə (INV-015) | müsbət | ADMIN | komponent | `AdminListingVideoField.test.tsx` | ✅ |
-| MEDIA-ADMIN-007 | Admin redaktəsi sahibin videosunu **saxlayır** (əvvəl hər saxlamada silinirdi, INV-018); silinmiş video göndərilmir | reqressiya | ADMIN | unit | `AdminListingVideoField.test.tsx#admin listing save carries the video` | ✅ |
+| MEDIA-ADMIN-006 | Admin elan videosu (INV-015) — 2026-11-25-dən admin saytın formasındadır, video saytın kəsmə axını ilə (≤ 90 s bütöv, uzun video → kəsmə pəncərəsi, rədd səbəbi, silmə) | müsbət | ADMIN | komponent | `S3T`, `S3S`, `VTM` (əvvəl `AdminListingVideoField.test.tsx`, fayl silindi) | ✅ |
+| MEDIA-ADMIN-007 | Admin redaktəsi sahibin videosunu **saxlayır** (əvvəl hər saxlamada silinirdi, INV-018); silinmiş video göndərilmir | reqressiya | ADMIN | unit | `packages/listing-form/src/create-listing/listingFormSchema.test.ts#editing a saved listing re-sends what it has` (əvvəl `AdminListingVideoField.test.tsx`) | ✅ |
 | MEDIA-ADMIN-008 | Admin video klienti kəsməni confirm-ə ötürür | müsbət | ADMIN | unit | `ADM#a video is confirmed with its trim range` | ✅ |
-| MEDIA-ADMIN-006 | Admin `CarFormModal`/`DealerFormModal` media UI (1280) | vizual | ADMIN | vizual | — | ❌ |
+| MEDIA-ADMIN-006 | Admin elan səhifələri (`/cars/new`, `/cars/:id/edit` — saytın forması) və `DealerFormModal` media UI (1280); 2026-11-25-dək `CarFormModal` | vizual | ADMIN | vizual | — | ❌ |
 
 ## Mobil
 
@@ -435,7 +435,7 @@ Skriptlər: `scratchpad/media_mutate.py` (BE), `media_mutate_web.py` (WEB/shared
 - BE (yeni): `mvn -q -f backend/pom.xml test -Dtest='MediaHttpIntegrationTest,MediaServiceAwsModeTest'` → 36 test, 0 uğursuz, 9 deaktiv (🐞).
 - BE (bütün media + əlaqəli): `mvn -q -f backend/pom.xml test -Dtest='com.cars.media.*Test,SecurityConfigIntegrationTest,CarServiceOrderListingIntegrationTest'` → 224 test, 0 uğursuz, 11 skip (9 🐞 `_BUG` + `CIVT#realCoverFixturesThroughUploadConfirmation`, `CIVT#realTurboImport` — şərtli skip).
 - BE 🐞: `… -Dtest='MediaHttpIntegrationTest#*_BUG,MediaServiceAwsModeTest#*_BUG' -Djunit.jupiter.conditions.deactivate='org.junit.*DisabledCondition'` → 9/9 uğursuz (gözlənilən; səbəblər: fayl silindi, bayt dəyişdi, 200 əvəzinə 400, imza verildi, istisna atılmadı).
-- WEB: `cd apps/public && npx vitest run src/modules/dashboard/components/create-listing src/shared/hooks/useMediaUpload.test.ts` → 15 fayl, 141 test keçir;
+- WEB: `cd apps/public && npx vitest run src/shared/hooks/useMediaUpload.test.ts` və `cd packages/listing-form && npx vitest run` (2026-11-25-dən create-listing testləri paketdədir; əvvəl: `src/modules/dashboard/components/create-listing` → 15 fayl, 141 test keçirdi);
   `cd packages/shared && npx vitest run src/media` → 3 fayl, 38; `cd packages/ui && npx vitest run src/components/listing-media src/components/file-upload` → 2 fayl, 15;
   `cd apps/admin && npx vitest run src/shared/media` → 1 fayl, 5. Cəmi 14 `it.fails` (🐞) — keçməsi xətanın hələ olduğunu təsdiq edir.
 - MOB: `cd apps/mobile && flutter test test/features/listings test/features/business test/features/salon` → 323 keçdi, 3 skip (🐞); `--run-skipped` ilə 🐞 faylları uğursuz (gözlənilən). Qeyd: `pubspec.yaml`-da `assets/qa/` qovluğu bu worktree-də yoxdur (xəbərdarlıq, testlərə təsir etmir).
