@@ -49,6 +49,16 @@ export default defineConfig({
       testDir: path.resolve(rootDir, 'tests/admin'),
       use: { ...devices['Desktop Chrome'], baseURL: ADMIN_URL },
     },
+    // Real AI moderation (REAL-AI-*, docs/flows/create-listing/CASES.md): paid Gemini/OpenAI calls
+    // and not deterministic, so the project exists only when asked for — E2E_AI=1 against a stand
+    // whose backend runs with AI_MODERATION_ENABLED=true and the dev keys.
+    ...(process.env.E2E_AI === '1'
+      ? [{
+          name: 'ai',
+          testDir: path.resolve(rootDir, 'tests/ai'),
+          use: { ...devices['Desktop Chrome'], baseURL: PUBLIC_URL },
+        }]
+      : []),
   ],
   webServer: [
     {

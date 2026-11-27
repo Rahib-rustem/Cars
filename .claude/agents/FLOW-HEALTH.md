@@ -159,7 +159,81 @@ Detail: the new trim screen (`listing_video_trim_screen.dart`) drives a real `Vi
 Evidence: searched `test/` for any `video_player`/`VideoPlayerPlatform` usage — none found; confirmed via package inspection that `video_player_platform_interface` exports no test double.
 
 ## listing
-(no entries yet — add as found)
+All found 2026-11-25 while writing `docs/flows/create-listing/FLOW.md` + `CASES.md` (code read; the e2e tests that
+pin them are written but not run yet — owner's instruction). Numbers are FLOW §9.
+
+### Weakness — the create-listing validation e2e cases could never fail
+Domain: listing-agent
+Status: Fixed (branch docs/create-listing-flow, not run yet)
+Flow: create-listing publish
+Detail: the 6 cases in `create-listing-comprehensive.spec.ts` asserted `expect(modal).not.toBeVisible()` right after the
+click — true at that instant, before the request returned, so they passed even when the listing was published. The
+"negative price" case typed "-500", which the field turns into "500" (a valid price). Replaced by
+`tests/public/create-listing/validation.spec.ts`: exact message + no POST /api/cars.
+Evidence: `parseGroupedDigits` strips "-" (`packages/shared/src/index.ts:305`); Playwright's negated visibility passes at once.
+
+### Weakness — dealer form shows the person's name in the locked contact field (🐞 #1)
+Domain: listing-agent / dealer-agent
+Status: Open
+Flow: create-listing (dealer)
+Detail: `mergeContactPrefill` keeps the first value; the session name ("Rauf Test (sahib)") wins over the salon name,
+while the server stores the salon name. The locked field promises one thing, the listing shows another.
+Evidence: `CreateListingView.tsx:102-127`, `listingFormSchema.ts:417`; e2e `LISTING-DLR-002` (`test.fail`).
+
+### Weakness — by-order photo minimum shown as 3 (🐞 #2) and the photo error rendered twice (🐞 #3)
+Domain: listing-agent / media-agent
+Status: Open
+Flow: create-listing media step
+Detail: by-order needs 7 photos but the gallery hint, the warning and the error all say "Minimum 3". The same error
+alert is rendered by both CreateListingView and Step3Media.
+Evidence: `Step3Media.tsx:376,387,392`, `CreateListingView.tsx:381`; e2e `LISTING-ORD-004`, `LISTING-VAL-012` (`test.fail`).
+
+### Weakness — no-catalog model: picking the gearbox hides engine/horsepower that are still required (🐞 #4, probable)
+Domain: listing-agent / catalog-agent
+Status: Open (unconfirmed — test not run)
+Flow: create-listing vehicle step, model without generations
+Detail: `EngineSpecCascade` renders only while `!(fuelType && transmission)`; `validateStep1` still requires engine size
+and horsepower — their messages would have no field to sit on.
+Evidence: `ListingDetailsForm.tsx:1045`, `listingFormSchema.ts:186-187`; e2e `LISTING-NOCAT-002` (`test.fail`).
+
+### Weakness — limit texts hard-code the private-seller numbers; order_not_authorized names the wrong cause
+Domain: listing-agent
+Status: Open
+Flow: create-listing errors
+Detail: `listing.create.limitsNote`, `error.listing.create_rate_limit`, `error.listing.pending_limit` say 5/10/5; an
+active salon's limits are 50/200/50. `error.listing.order_not_authorized` says "for this make" — the check is
+"private seller or salon not live", it never looks at the make.
+Evidence: `ListingAbuseGuard.java:63-81`, `CarService.java:591-593`, `errorMessages.ts:87,92,97`.
+
+### Weakness — open trust gaps on create
+Domain: listing-agent / media-agent
+Status: Open (owner decision needed)
+Flow: create-listing publish
+Detail: (a) a guest draft upload (`ownerUserId=null`) can be claimed by any publishing account — the draftId is not
+checked (`MediaUploadRegistry.java:175`); (b) a private seller may show any contact number, not tied to the verified
+one; (c) the server does not require a city; (d) no client limit on the description (server 4000 incl. HTML, error
+names no field); (e) web has no idempotency key — a retry after a timeout relies on the duplicate guard.
+Evidence: FLOW §8, §9 #7, #11, #12; e2e `LISTING-GST-005`, `LISTING-API-010` document today's behaviour.
+
+### Weakness — the admin panel has its own, duplicated listing form — and it likely cannot create at all (🐞 #13, #14)
+Domain: listing-agent (admin UI)
+Status: Open — owner decision 2026-11-25: one create flow for users and admin; approach awaits OK
+Flow: create-listing (admin)
+Detail: `apps/admin/.../CarFormModal.tsx` re-implements the form: free-text make/model/colour (no catalog ids), no
+generation/modification/market, no condition flags, no currency, presign upload without the duplicate-photo guard,
+its own validation. Its `toRequest` never sends contactName/contactPhone, which `CreateCarRequest` requires → saving
+from the panel answers 400. `createCarAsAdmin` has no backend test.
+Evidence: `CarFormModal.tsx:36-66,140-176`, `CreateCarRequest.java:72-79`, `AdminController.java:58-61`; e2e
+`LISTING-ADM-001`, `LISTING-ADM-002` (`test.fail`).
+
+### Positive — the server owns every trust-bearing field
+Domain: listing-agent
+Status: Confirmed-good (code read; e2e written)
+Flow: create-listing publish
+Detail: dealer name/phone, Salon/Rəsmi/VIN badges, status and by-order costs are computed server-side whatever the
+client sends; a failed media claim rolls the whole create back.
+Evidence: `CarService.java:321-325,361-363,607-627`, `MediaUploadRegistry.java:163-183`; `CSOL`, e2e `LISTING-DLR-003`,
+`LISTING-API-008`, `LISTING-SEC-003`.
 
 ## auth
 All found 2026-10-24 while writing `docs/flows/auth/FLOW.md` + `CASES.md`. Each 🐞 has an
