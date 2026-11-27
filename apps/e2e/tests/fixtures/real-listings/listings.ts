@@ -36,12 +36,19 @@ export interface RealCar {
   mileage: number;
   city: string;
   description: string;
-  /** Absolute paths, in upload order — the first becomes the main photo. */
+  /**
+   * Absolute paths, in upload order — the first becomes the main photo. The same real photos,
+   * reduced to 1280 px (light/): still above the 1024 standard, so the server's resize runs, at
+   * ~270 KB instead of ~2.5 MB per upload — the full-size uploads were a large part of why an
+   * e2e run froze an 8 GB laptop (2026-11-27).
+   */
   photos: string[];
+  /** The untouched Commons originals (3264×2448 / 4000×3000) — only for checks of the photo standard. */
+  originals: string[];
 }
 
-function photosOf(key: string): string[] {
-  const dir = path.join(DIR, key);
+function photosOf(key: string, sub = ''): string[] {
+  const dir = path.join(DIR, key, sub);
   return fs.readdirSync(dir).filter((f) => f.endsWith('.jpg')).sort().map((f) => path.join(dir, f));
 }
 
@@ -68,7 +75,8 @@ export const CAMRY: RealCar = {
     'çəkilməyib. Mühərrik yağı və filtrlər bu yaxınlarda dəyişdirilib, təkərlər təzədir. Əlavələr: arxa ' +
     'görüntü kamerası, dəri salon, elektrik oturacaqlar, adaptiv kruiz-kontrol. Ciddi alıcıya yerində ' +
     'razılaşma olacaq.',
-  photos: photosOf('toyota-camry-2019'),
+  photos: photosOf('toyota-camry-2019', 'light'),
+  originals: photosOf('toyota-camry-2019'),
 };
 
 export const SPORTAGE: RealCar = {
@@ -92,7 +100,8 @@ export const SPORTAGE: RealCar = {
     'Ailə maşını olub, ehtiyatla sürülüb. Servis tarixçəsi tamdır, son baxış iki ay əvvəl olub. Salon ' +
     'səliqəlidir, baqaj genişdir. Qış və yay təkər dəsti verilir. Barter mümkündür, yalnız yeni model ' +
     'krossoverlə.',
-  photos: photosOf('kia-sportage-2019'),
+  photos: photosOf('kia-sportage-2019', 'light'),
+  originals: photosOf('kia-sportage-2019'),
 };
 
 export const IONIQ: RealCar = {
@@ -116,7 +125,8 @@ export const IONIQ: RealCar = {
     'Hibrid, şəhərdə yanacaq sərfi təxminən dörd litrdir. Batareya tam sağlamdır, diaqnostikadan keçib. ' +
     'Koreyadan gətirilib, gömrük rüsumu ödənilib. Oturacaqlar dəridir, ön oturacaqlar isidilir. Hər iki ' +
     'açarı var.',
-  photos: photosOf('hyundai-ioniq-2018'),
+  photos: photosOf('hyundai-ioniq-2018', 'light'),
+  originals: photosOf('hyundai-ioniq-2018'),
 };
 
 export const MAZDA6: RealCar = {
@@ -139,7 +149,8 @@ export const MAZDA6: RealCar = {
   description:
     'Çox səliqəli maşındır, ikinci sahibiyəm. Mühərrik və sürətlər qutusu problemsiz işləyir. Bəzi ' +
     'detallarda kiçik cızıqlar var, şəkillərdə görünür. Kondisioner və multimedia işləkdir.',
-  photos: photosOf('mazda-6-2019'),
+  photos: photosOf('mazda-6-2019', 'light'),
+  originals: photosOf('mazda-6-2019'),
 };
 
 export const LEXUS_RX: RealCar = {
@@ -162,7 +173,8 @@ export const LEXUS_RX: RealCar = {
   description:
     'Tam ötürücülü, dilerdə servis olunub. Komplektasiya: dəri salon, ventilyasiyalı oturacaqlar, dairəvi ' +
     'görüntü kamerası, elektrik baqaj qapağı. Vəziyyəti yeni kimidir, heç bir xərc tələb etmir.',
-  photos: photosOf('lexus-rx-2018'),
+  photos: photosOf('lexus-rx-2018', 'light'),
+  originals: photosOf('lexus-rx-2018'),
 };
 
 /**

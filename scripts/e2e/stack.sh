@@ -16,7 +16,19 @@
 #   E2E_AI_MODERATION=1 GEMINI_API_KEY=… OPENAI_API_KEY=… scripts/e2e/stack.sh restart-backend
 # turns AI moderation on and passes just those two keys from the caller's environment (never a
 # file). Without E2E_AI_MODERATION=1 the keys are ignored and AI stays off.
+#
+# Faster, lighter public site: E2E_NEXT_PROD=1 scripts/e2e/stack.sh up builds it once
+# (next build) and serves it with next start instead of next dev. A code change in apps/public
+# then needs a new `down` + `up`.
+#
+# On a small machine (8 GB) next to the dev stack: E2E_LIGHT=1 = E2E_NEXT_PROD plus memory caps
+# (backend JVM 768 MB, next build 1.5 GB, next start 512 MB) and low CPU priority (nice), so the
+# laptop stays usable (2026-11-27: two stacks in dev mode pushed it to 26 GB of swap and froze it).
 set -euo pipefail
+
+LIGHT=${E2E_LIGHT:-}
+[[ "$LIGHT" == "1" ]] && E2E_NEXT_PROD=1
+NICE=(); [[ "$LIGHT" == "1" ]] && NICE=(nice -n 15)
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 # Shared by backend and public so a delete / status change really purges the cached public pages
@@ -53,7 +65,7 @@ wait_http() { # url label timeout_s
 
 start_bg() { # name dir cmd...
   local name=$1 dir=$2; shift 2
-  ( cd "$dir" && nohup "$@" >"$LOGS/$name.log" 2>&1 & echo $! >"$STATE/$name.pid" )
+  ( cd "$dir" && nohup ${NICE[@]+"${NICE[@]}"} "$@" >"$LOGS/$name.log" 2>&1 & echo $! >"$STATE/$name.pid" )
 }
 
 kill_tree() { # pid
@@ -63,6 +75,7 @@ kill_tree() { # pid
 }
 
 start_backend() {
+  local jvm=(); [[ "$LIGHT" == "1" ]] && jvm=("-Dspring-boot.run.jvmArguments=-Xmx768m -XX:+UseSerialGC")
   local ai=(AI_MODERATION_ENABLED=false)
   if [[ "${E2E_AI_MODERATION:-}" == "1" ]]; then
     [[ -n "${GEMINI_API_KEY:-}" || -n "${OPENAI_API_KEY:-}" ]] || { echo "E2E_AI_MODERATION=1 needs GEMINI_API_KEY and/or OPENAI_API_KEY in the environment" >&2; exit 1; }
@@ -79,7 +92,9 @@ start_backend() {
     FRONTEND_URL="http://localhost:$PUBLIC_PORT" ADMIN_FRONTEND_URL="http://localhost:$ADMIN_PORT" \
     BACKEND_PUBLIC_URL="http://localhost:$BACKEND_PORT" REVALIDATE_SECRET="$E2E_REVALIDATE_SECRET" \
     CORS_ORIGINS="http://localhost:$PUBLIC_PORT,http://localhost:$ADMIN_PORT" \
-    mvn -q -Dcars.build.dir=target-e2e spring-boot:run "-Dspring-boot.run.arguments=--server.port=$BACKEND_PORT"
+    MAVEN_OPTS="$([[ "$LIGHT" == "1" ]] && echo "-Xmx512m")" \
+    mvn -q -Dcars.build.dir=target-e2e spring-boot:run "-Dspring-boot.run.arguments=--server.port=$BACKEND_PORT" \
+    ${jvm[@]+"${jvm[@]}"}
 }
 
 restart_backend() { # after a backend code change (e.g. a deliberate-break / red-proof run)
@@ -91,7 +106,38 @@ restart_backend() { # after a backend code change (e.g. a deliberate-break / red
   wait_http "http://localhost:$BACKEND_PORT/api/vehicle/makes/popular" "backend" 420
 }
 
+# E2E_LIGHT: freeze the dev site and admin (:3000/:3001) while the stand runs — SIGSTOP, not kill:
+# they run under one `concurrently --kill-others-on-fail` with the dev backend, so ending them would
+# also end :8080, which the catalog check needs. A frozen process holds no CPU and lets the OS page
+# its memory out; `down` thaws them. The dev backend (:8080) is never touched.
+DEV_PAUSED="$STATE/paused-dev.pids"
+pause_dev_web() {
+  [[ "$LIGHT" == "1" ]] || return 0
+  local pids=() p pid parent
+  for p in 3000 3001; do
+    for pid in $(lsof -tiTCP:"$p" -sTCP:LISTEN 2>/dev/null); do
+      pids+=("$pid")
+      parent=$(ps -o ppid= -p "$pid" | tr -d ' ')
+      ps -o command= -p "$parent" 2>/dev/null | grep -qE "next|vite" && pids+=("$parent")
+      for c in $(pgrep -P "$pid" 2>/dev/null); do pids+=("$c"); done
+    done
+  done
+  [[ ${#pids[@]} -gt 0 ]] || return 0
+  mkdir -p "$STATE"
+  printf '%s\n' "${pids[@]}" | sort -u >>"$DEV_PAUSED"
+  kill -STOP "${pids[@]}" 2>/dev/null || true
+  echo "dev site/admin frozen (${#pids[@]} processes) — thawed by '$0 down'"
+}
+resume_dev_web() {
+  [[ -f "$DEV_PAUSED" ]] || return 0
+  # shellcheck disable=SC2046
+  kill -CONT $(sort -u "$DEV_PAUSED") 2>/dev/null || true
+  rm -f "$DEV_PAUSED"
+  echo "dev site/admin thawed"
+}
+
 up() {
+  pause_dev_web
   for p in $PG_PORT $BACKEND_PORT $PUBLIC_PORT $ADMIN_PORT; do
     if listening "$p"; then echo "port $p already in use — run '$0 down' first" >&2; exit 1; fi
   done
@@ -122,11 +168,27 @@ up() {
   # Only the stand's dist dir (.next-e2e) — never the live .next.
   rm -rf "$ROOT/apps/public/.next-e2e/cache/fetch-cache"
 
-  start_bg public "$ROOT/apps/public" env NEXT_DIST_DIR=.next-e2e \
-    API_PROXY_TARGET="http://localhost:$BACKEND_PORT" NEXT_PUBLIC_API_URL="http://localhost:$BACKEND_PORT/api" \
-    NEXT_PUBLIC_SITE_URL="http://localhost:$PUBLIC_PORT" REVALIDATE_SECRET="$E2E_REVALIDATE_SECRET" \
-    NEXT_PUBLIC_DEV_WS_HOST="localhost:$BACKEND_PORT" \
-    npx next dev -p "$PUBLIC_PORT"
+  local public_env=(NEXT_DIST_DIR=.next-e2e
+    API_PROXY_TARGET="http://localhost:$BACKEND_PORT" NEXT_PUBLIC_API_URL="http://localhost:$BACKEND_PORT/api"
+    NEXT_PUBLIC_SITE_URL="http://localhost:$PUBLIC_PORT" REVALIDATE_SECRET="$E2E_REVALIDATE_SECRET"
+    NEXT_PUBLIC_DEV_WS_HOST="localhost:$BACKEND_PORT"
+    # production CSP (next build) only allows media from known hosts — the stand serves photos and
+    # catalog icons from its own backend, so name it, or every <img> on :18080 is blocked
+    MEDIA_CDN_BASE_URL="http://localhost:$BACKEND_PORT/media/files"
+    CATALOG_MEDIA_PUBLIC_BASE_URL="http://localhost:$BACKEND_PORT/media/files")
+  if [[ "${E2E_NEXT_PROD:-}" == "1" ]]; then
+    # Production build, once, then `next start`: no per-page compile while tests run. In dev mode
+    # an 8 GB machine running the dev stack too went deep into swap and a page took 10 s–7 min to
+    # compile (2026-11-27). Builds into this checkout's .next-e2e only — never the live .next.
+    echo "building public (next build → .next-e2e) …"
+    (cd "$ROOT/apps/public" && env "${public_env[@]}" NODE_OPTIONS="--max-old-space-size=1536" \
+      ${NICE[@]+"${NICE[@]}"} npx next build >"$LOGS/public-build.log" 2>&1) \
+      || { echo "✗ public build failed — see $LOGS/public-build.log" >&2; exit 1; }
+    start_bg public "$ROOT/apps/public" env "${public_env[@]}" NODE_OPTIONS="--max-old-space-size=512" \
+      npx next start -p "$PUBLIC_PORT"
+  else
+    start_bg public "$ROOT/apps/public" env "${public_env[@]}" npx next dev -p "$PUBLIC_PORT"
+  fi
 
   start_bg admin "$ROOT/apps/admin" env VITE_CACHE_DIR=node_modules/.vite-e2e \
     API_PROXY_TARGET="http://localhost:$BACKEND_PORT" \
@@ -151,6 +213,7 @@ down() {
   done
   docker rm -f "$PG_CONTAINER" >/dev/null 2>&1 || true
   rm -rf "$STATE/uploads/listings" "$STATE/uploads/drafts" 2>/dev/null || true
+  resume_dev_web
   echo "e2e stand down"
 }
 

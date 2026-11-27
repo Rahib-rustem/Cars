@@ -91,6 +91,18 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 - Six 🐞 pinned with `test.fail` (FLOW §9 #1–#4, #13, #14). Affects: listing-agent, dealer-agent (locked contact name),
   media-agent (by-order photo minimum text, guest draft claim), catalog-agent (no-catalog model engine fields).
 
+## 2026-11-27 — e2e: light stand mode, local traces off, light real photos — Done (branch chore/e2e-stand-prod-build, not committed)
+- `E2E_LIGHT=1 scripts/e2e/stack.sh up`: public site from `next build` + `next start`, memory caps, nice, dev site/admin
+  frozen (SIGSTOP, thawed by `down`; :8080 untouched — catalog check). Prod CSP: stand media hosts passed in.
+- Playwright `trace` off locally (`E2E_TRACE` to enable), unchanged in CI.
+- Real-listing fixtures: `light/` 1280 px copies used by the suite; originals only in REAL-CRT-001.
+- Measured: 28 create-listing/admin tests 5.6 min at 22–28 % free memory (was 40–50 min, 26 GB swap, frozen laptop).
+- Ready suites in one command: `npm run e2e:suite -- <admin-listing|create-listing|real|dealer|dealers-real>`
+  (`scripts/e2e/run.sh`: light stand up → suite → down, memory guard). Docs: TESTING.md § Hazır dəstlər.
+- Local real-data sets (source-site data, gitignored): `qa-real-dealers` copied from the old dealer-audit worktree to
+  the main checkout's `scripts/data/` (manifest paths rewritten) — every worktree finds it there via `realDataPath`.
+- Affects: every agent that runs e2e locally.
+
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
   failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`
