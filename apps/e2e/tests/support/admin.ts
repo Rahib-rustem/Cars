@@ -38,3 +38,15 @@ export async function rejectListing(admin: APIRequestContext, carId: number, rea
   const res = await admin.patch(`/api/admin/cars/${carId}/reject`, { headers: await csrf(admin), data: { reason } });
   if (!res.ok()) throw new Error(`reject ${carId} failed (${res.status()}): ${await res.text()}`);
 }
+
+/** Signs the e2e admin into `page`'s own context (the admin SPA reads the session cookies on boot). */
+export async function signInAdmin(page: import('@playwright/test').Page): Promise<void> {
+  const { registrationAllowed } = await (await page.request.get('/api/auth/admin/setup-status')).json();
+  const res = registrationAllowed
+    ? await page.request.post('/api/auth/admin/register', {
+      headers: await csrf(page.request),
+      data: { firstName: 'E2E', lastName: 'Admin', ...E2E_ADMIN, phone: `+99450${Math.floor(1000000 + Math.random() * 8999999)}` },
+    })
+    : await page.request.post('/api/auth/login', { headers: await csrf(page.request), data: E2E_ADMIN });
+  if (!res.ok()) throw new Error(`admin sign-in failed (${res.status()}): ${await res.text()}`);
+}

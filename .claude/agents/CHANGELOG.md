@@ -78,6 +78,18 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 - Seed listings moved to the year of the pictured car: Optima 2011, Malibu 2017, X-Trail 2018, Elantra 2013.
 - `--remote-media` removed (bucket gone). Docs: E2E_STRATEGY.md.
 - Affects: dealer-agent (seed + dealer e2e), media-agent (none of the upload path changed).
+## 2026-11-25 — listing: create-listing FLOW + CASES and the full e2e flow — Done, not run (branch docs/create-listing-flow)
+- New `docs/flows/create-listing/FLOW.md` + `CASES.md` (101 cases), written from the code. No app code changed.
+- E2E: new `apps/e2e/tests/public/create-listing/` (buyer, validation, guest, API rules, screen states, no-catalog
+  model) and `apps/e2e/tests/dealer/create-listing.spec.ts`; `helpers/createListingFlow.ts` gains `skip`,
+  `publishButton`, `watchCreateCalls`, `uniqueMileage`, exported `pickFirstOption`; new `helpers/listingApi.ts`.
+  Removed `create-listing.spec.ts` (superseded by LISTING-PUB-001) and `create-listing-comprehensive.spec.ts`
+  (assertions that could never fail — FLOW-HEALTH listing). Not run, per owner instruction.
+- Admin side added the same day (owner: "bütün case-lər" includes admin): FLOW §2 role × entry matrix, §3.7 admin form vs user
+  flow, §3.8 moderation end, §9 #13–14; `LISTING-ADM-*` (15); e2e `public/create-listing/admin-api.spec.ts`,
+  `admin/create-listing.spec.ts`; `support/admin.ts` gains `signInAdmin`. Owner rule: admin creates through the user flow.
+- Six 🐞 pinned with `test.fail` (FLOW §9 #1–#4, #13, #14). Affects: listing-agent, dealer-agent (locked contact name),
+  media-agent (by-order photo minimum text, guest draft claim), catalog-agent (no-catalog model engine fields).
 
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
