@@ -98,6 +98,9 @@ describe('Step3Media — photo step states', () => {
     await userEvent.upload(imageInput(), photo());
     expect(await screen.findByText(az['listing.media.uploading'])).toBeInTheDocument();
     expect(tiles()).toEqual([]); // the preview is never the local file
+    // «Yüklənir…» shows while the file is still being checked — under load the upload call (which
+    // hands us `finish`) can come later; wait for it instead of racing it (flaked in the pre-push run)
+    await waitFor(() => expect(uploadListingPhoto).toHaveBeenCalled());
     finish('http://s/1/photos/a.jpg');
     await waitFor(() => expect(form().imageUrls).toEqual(['http://s/1/photos/a.jpg']));
     await waitFor(() => expect(screen.queryByText(az['listing.media.uploading'])).toBeNull(), { timeout: 2000 });
@@ -171,7 +174,7 @@ describe('Step3Media — photo step states', () => {
     await userEvent.click(screen.getAllByRole('button', { name: az['listing.media.remove'] })[0]);
     expect(form().imageUrls).not.toContain('http://s/1/photos/c.jpg');
     expect(form().imageUrls).toHaveLength(2);
-  });
+  }, 15_000); // pure clicks, but the pre-push run tests every package at once — 5 s was not enough
 
   it.each([undefined, 'd3333333-3333-3333-3333-333333333333'])(
     'removing a photo uploaded on this visit deletes it on the server at once (draftId %s); a listing\'s existing photo is not',
@@ -179,7 +182,7 @@ describe('Step3Media — photo step states', () => {
       uploadListingPhoto.mockResolvedValue('http://s/1/photos/new.jpg');
       const { form } = renderStep3({ draftId, initial: { imageUrls: ['http://s/1/photos/existing.jpg'] } });
       await userEvent.upload(imageInput(), photo());
-      await waitFor(() => expect(form().imageUrls).toEqual(['http://s/1/photos/existing.jpg', 'http://s/1/photos/new.jpg']));
+      await waitFor(() => expect(form().imageUrls).toEqual(['http://s/1/photos/existing.jpg', 'http://s/1/photos/new.jpg']), { timeout: 4000 });
       await waitFor(() => expect(screen.queryByText(az['listing.media.uploading'])).toBeNull(), { timeout: 2000 });
 
       await userEvent.click(screen.getAllByRole('button', { name: az['listing.media.remove'] })[1]);
