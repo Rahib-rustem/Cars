@@ -85,6 +85,7 @@ export function BodyTypeMenu({
               type="button"
               variant="ghost"
               size="auto"
+              aria-pressed={selected}
               onClick={() => onChange(opt.name, opt.id)}
               className={cn(
                 'group flex-col items-center gap-1.5 overflow-hidden rounded-xl border-2 bg-white px-2 py-2.5 text-center font-normal shadow-none',

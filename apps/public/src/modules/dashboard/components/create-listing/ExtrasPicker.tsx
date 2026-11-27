@@ -31,6 +31,7 @@ export function ExtrasPicker({ options, value, onChange }: Props) {
             key={option.id}
             type="button"
             variant="ghost"
+            aria-pressed={selected}
             onClick={() => toggle(option.id)}
             className={cn(
               'h-auto rounded-full border px-4 py-2.5 text-sm font-medium shadow-none',

@@ -32,6 +32,12 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 - Tests: `ListingModerationPipelineTest` +2 (red on the old code). Overlaps `fix/moderation-r1-r2-r4` in the same
   file (`logEvent`) — merge that one first, then resolve here.
 - Affects: moderation-agent, listing-agent (status after a failed moderation).
+## 2026-11-26 — listing: create-form choice buttons expose aria-pressed — Done (branch fix/chip-aria-pressed, not committed)
+- R5: `ChipPicker`, `ExtrasPicker`, `BodyTypeMenu`, `GenerationPicker`, `ModificationPicker`, `ModelYearMenu` (both
+  layouts), `CityGridPicker` (grid + popular) now set `aria-pressed`; only `ColorMenu` did before. Markup and
+  behaviour otherwise unchanged. Test: `selectionPressedState.test.tsx`. Docs: `DESIGN_SYSTEM.md` §12.
+- e2e may now assert `aria-pressed="true"` instead of reading classes.
+- Affects: listing-agent (create form), any e2e that picks chips.
 
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
