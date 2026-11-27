@@ -11,6 +11,8 @@ public enum ErrorCode {
     AUTH_ACCOUNT_DISABLED("auth.account_disabled"),
     AUTH_UNAUTHORIZED("auth.unauthorized"),
     AUTH_FORBIDDEN("auth.forbidden"),
+    /** Missing or stale CSRF token — not a permission problem; a reload fixes it. */
+    AUTH_CSRF_INVALID("auth.csrf_invalid"),
     AUTH_EMAIL_IN_USE("auth.email_in_use"),
     AUTH_RESET_TOKEN_INVALID("auth.reset_token_invalid"),
     AUTH_RESET_TOKEN_EXPIRED("auth.reset_token_expired"),
