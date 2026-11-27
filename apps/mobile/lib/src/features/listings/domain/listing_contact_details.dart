@@ -36,7 +36,7 @@ final class ListingContactDetails {
   bool get isValid =>
       contactName.trim().isNotEmpty &&
       contactName.trim().length <= 120 &&
-      normalizeAzPhone(contactPhone).isNotEmpty &&
+      isAzContactPhone(contactPhone) &&
       contactEmail.trim().length <= 255 &&
       (contactEmail.trim().isEmpty ||
           _emailPattern.hasMatch(contactEmail.trim())) &&

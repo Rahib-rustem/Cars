@@ -420,7 +420,7 @@ class MediaHttpIntegrationTest {
 
         mockMvc.perform(post("/api/media/draft").with(ip(newIp())))
                 .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.code").value("auth.forbidden"));
+                .andExpect(jsonPath("$.code").value("auth.csrf_invalid"));
     }
 
     @Test

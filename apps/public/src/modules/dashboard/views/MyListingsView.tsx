@@ -17,6 +17,7 @@ import { ListingActionsMenu } from '../components/ListingActionsMenu';
 import { BulkPriceModal } from '../components/BulkPriceModal';
 import { canManage, useDealerRole } from '../hooks/useDealerRole';
 import { BumpListingButton } from '@/shared/components/BumpListingButton';
+import { ListingsLoadError } from '../components/ListingsLoadError';
 import { MyListingsFilter } from '@cars/types';
 import type { BulkListingAction, BulkListingResult, Car, Page } from '@cars/types';
 import type { FilterOption } from '@/design-system';
@@ -101,7 +102,9 @@ export function MyListingsView() {
       })
       .catch((err: unknown) => {
         if (loadGen.current !== gen) return;
-        setErrorMessage(getApiErrorMessage(err, t('common.error'), t));
+        // the cause stays in the console; the dealer gets a reason and a retry (R6, 2026-11-26)
+        console.error('[dashboard] loading my listings failed', err);
+        setErrorMessage(getApiErrorMessage(err, t('account.listings.loadFailed'), t));
       })
       .finally(() => {
         if (loadGen.current !== gen) return;
@@ -200,7 +203,7 @@ export function MyListingsView() {
         onChange={(v) => setFilter(v as MyListingsFilter)}
       />
 
-      {errorMessage && <Alert variant="error">{errorMessage}</Alert>}
+      {errorMessage && <ListingsLoadError message={errorMessage} onRetry={load} />}
 
       {loading ? (
         <ListingRowsSkeleton rows={6} />

@@ -114,7 +114,7 @@ Bütün digər domenlərin endpoint-ləri `JAF`-in qurduğu identikliyə və `SC
 1. **Web:** `OAF:40-64` — `normalizeAzPhone` (`shared/utils/azPhone.ts`) 9 yerli rəqəmi `+994XXXXXXXXX`-ə çevirir; alınmasa
    `auth.error.phone` göstərir və sorğu getmir. `authApi.sendOtp` əvvəl `ensureCsrf()` (həmişə `GET /auth/csrf`), sonra `POST /api/auth/otp/send {phone}`.
    **Mobil:** `otp_controller.dart:29-52` — eyni alqoritm (`core/phone/az_phone.dart`), `POST /api/mobile/v1/auth/otp/send` (CSRF yox).
-2. DTO validasiyası: `phone` boş deyil + `^(\+?994|0)?(50|51|55|70|77|99)\d{7}$` (`common/ValidationPatterns.java:18`) → səhv olarsa 400 `validation.failed`, `errors.phone=validation.phone|validation.required`.
+2. DTO validasiyası: `phone` boş deyil + `^(\+?994|0)?(10|50|51|55|60|70|77|99)\d{7}$` (`common/ValidationPatterns.java`; 010 Azercell və 060 Naxtel 2026-11-27-də əlavə olundu — əvvəl bu kodlu istifadəçilər daxil ola bilmirdi) → səhv olarsa 400 `validation.failed`, `errors.phone=validation.phone|validation.required`.
 3. `OS.sendOtp` (`OS:87-119`):
    1. IP limiti: `OtpIpRateLimiter.isBlocked(ClientIp.from(req))` → 409 `auth.otp_rate_limit` (heç nə yazılmır).
    2. Nömrə limiti: son 10 dəqiqədə bu **sətir dəyərində** ≥3 `otp_codes` sətri → 409 `auth.otp_rate_limit` (`OS:94-98`, sərt kodlanıb, konfiqurasiya yoxdur).
@@ -151,7 +151,9 @@ Bütün digər domenlərin endpoint-ləri `JAF`-in qurduğu identikliyə və `SC
 5. `uid` uyğun + vaxtı keçməyib (`JU:139-145`).
 6. `iat_ms <= users.sessions_revoked_at` → cookie silinir, anonim (`JAF:87-92`, `JU:120-132`; `iat_ms` olmayan köhnə tokenlərdə tam saniyə `iat`).
 7. Principal = `User` entity, səlahiyyət `ROLE_<DB-dəki rol>` — tokendəki rol yox, DB-dəki rol işləyir.
-Anonim sorğu qorunan yola gəlsə `JsonAuthenticationEntryPoint` → 401 `auth.unauthorized`; rol çatmırsa `JsonAccessDeniedHandler` → 403 `auth.forbidden`. CSRF xətası da 403 `auth.forbidden`.
+Anonim sorğu qorunan yola gəlsə `JsonAuthenticationEntryPoint` → 401 `auth.unauthorized`; rol çatmırsa `JsonAccessDeniedHandler` → 403 `auth.forbidden` (log `INFO "Access denied METHOD PATH: …"`). CSRF xətası → 403 **`auth.csrf_invalid`** («Səhifənin sessiyası köhnəlib. Səhifəni yeniləyib yenidən cəhd edin.»), log `WARN "CSRF refused METHOD PATH — no token | token mismatch (header …, cookie …)"` (token dəyərləri yazılmır).
+- **Əvvəl (2026-11-26-dək, R3):** CSRF xətası da `auth.forbidden` qaytarırdı və heç nə loglanmırdı — köhnəlmiş səhifəli istifadəçi «icazəniz yoxdur» oxuyurdu, səbəb isə itirdi.
+- **İndi:** kod və log səbəbi ayırır; klientin 403-də bir dəfə təkrarı (`APC:111-117`) dəyişmir.
 
 ### 3.4 Refresh rotasiyası və təkrar istifadə
 

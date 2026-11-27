@@ -205,11 +205,12 @@ export function isValidOptionalEmail(raw: string): boolean {
 
 import {
   formatAzPhoneDisplay,
+  isAzContactPhone,
   normalizeAzPhone,
   parseAzPhoneInput,
 } from '@/shared/utils/azPhone';
 
-export { formatAzPhoneDisplay, normalizeAzPhone, parseAzPhoneInput };
+export { formatAzPhoneDisplay, isAzContactPhone, normalizeAzPhone, parseAzPhoneInput };
 
 export function validateStep2(f: ListingFormState): string[] {
   const errors: string[] = [];
@@ -228,7 +229,7 @@ export function validateStep2(f: ListingFormState): string[] {
   } else if (containsProfanePersonName(f.contactName)) {
     errors.push('contactNameProfane');
   }
-  if (!normalizeAzPhone(f.contactPhone)) errors.push('contactPhone');
+  if (!isAzContactPhone(f.contactPhone)) errors.push('contactPhone');
   if (f.availableByOrder && orderListingMissingFields(f).length > 0) errors.push('orderSpecs');
   if (f.availableByOrder && !f.customsOrigin) errors.push('customsOrigin');
   return errors;

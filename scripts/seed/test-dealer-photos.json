@@ -1,134 +1,432 @@
 {
- "Kia|Sorento|2020": [
-  "uploads/1/photos/efff4c52-5682-4e4f-b5a5-d83eacdb3721.jpg",
-  "uploads/1/photos/7bdf9a0e-e83e-4c15-ac47-644bb3c8990b.jpg",
-  "uploads/1/photos/d5d46835-0fc5-4760-93fd-a7817bd81846.jpg",
-  "uploads/1/photos/b3d84691-d029-4998-9b14-c316f2a9a421.jpg"
- ],
- "Kia|Sorento|2021": [
-  "uploads/1/photos/f3a05a53-6f2c-4f03-90a5-fffcbe877833.jpg",
-  "uploads/1/photos/cd8681bd-c2ba-4422-ab94-847cdb0db5d8.jpg",
-  "uploads/1/photos/69f58082-2274-44c5-88c6-2558ab53709f.jpg",
-  "uploads/1/photos/4a582542-d89c-4500-8565-e1bbbc21f27e.jpg"
- ],
- "Kia|Sorento|2019": [
-  "uploads/1/photos/b0c8259a-b3b4-432e-bb27-11a8a9c1b72a.jpg",
-  "uploads/1/photos/b87d89a1-c6f7-4a60-b29b-895d55d8d4f7.jpg",
-  "uploads/1/photos/33650a8d-a8e7-4d0b-9142-305babb949e3.jpg",
-  "uploads/1/photos/83be4ab2-bbf5-45ae-af57-ec9d0b910b57.jpg"
- ],
- "Kia|Sorento|2022": [
-  "uploads/1/photos/7218a1d4-d612-472a-b901-b27d8a0292fc.jpg",
-  "uploads/1/photos/3eb935dd-80ee-4143-87ae-c6cc61b58976.jpg",
-  "uploads/1/photos/b9836a7a-46ab-4318-b380-1f09b25331d8.jpg",
-  "uploads/1/photos/d86e1db7-e649-43d3-9e0d-62abba73211a.jpg"
- ],
- "Kia|Optima|2014": [
-  "uploads/1/photos/c2c65df0-1ba9-4a06-81e6-5932c8335453.jpg",
-  "uploads/1/photos/c67064d6-67e3-4c4f-b88e-d3655e674540.jpg",
-  "uploads/1/photos/84e9fbe5-76ff-4ad2-a5ee-b53940160d40.jpg",
-  "uploads/1/photos/0f8b9524-8784-474d-a1fd-53d0c2fafcf0.jpg"
- ],
- "Hyundai|Santa Fe|2019": [
-  "uploads/1/photos/87bcc5b0-348c-42c6-9f2d-f738da8ca498.jpg",
-  "uploads/1/photos/ba0848f4-0d01-431a-a9e0-5e04d6394efa.jpg",
-  "uploads/1/photos/00366876-e50b-4b4a-8642-b1fcaf6ea6e6.jpg",
-  "uploads/1/photos/fc348efa-4723-419c-a58f-f7a33f4fcb01.jpg"
- ],
- "Hyundai|Santa Fe|2015": [
-  "uploads/1/photos/bf12f9c5-8a46-440d-9108-c5c9b89a3d8c.jpg",
-  "uploads/1/photos/ec885dec-21cb-449b-93d2-7a9b48955cad.jpg",
-  "uploads/1/photos/1dba22e6-40ce-44c8-9e48-d1a81cae3f71.jpg",
-  "uploads/1/photos/34d9c6d4-b461-4d61-8373-05c67653bace.jpg"
- ],
- "Hyundai|Sonata|2020": [
-  "uploads/1/photos/b64d9f14-3e8f-4d36-b59e-a6ef3733c857.jpg",
-  "uploads/1/photos/56cb8c49-12a9-4368-a85f-b2531e860e30.jpg",
-  "uploads/1/photos/e3a53f1c-1af8-46c2-912e-2274be7fa278.jpg",
-  "uploads/1/photos/428e8e37-6b3b-41d4-a0d2-33b21f86cd19.jpg"
- ],
- "Toyota|Camry|2019": [
-  "uploads/1/photos/b7de4fa6-4188-4746-a19a-6f5e25bc3879.jpg",
-  "uploads/1/photos/1a81803c-063f-4560-a829-dd6d67992402.jpg",
-  "uploads/1/photos/6c731e61-b318-4b4e-b811-aff1f8d9c857.jpg",
-  "uploads/1/photos/209e36e0-8561-45ec-bee1-cdfcf332467a.jpg"
- ],
- "Toyota|Camry|2015": [
-  "uploads/1/photos/68cd8b62-3413-42c0-98f7-df4d3726f717.jpg",
-  "uploads/1/photos/40e1884f-f793-4096-84e1-c5e682f088a6.jpg",
-  "uploads/1/photos/92245d81-c3bd-45ca-b6f1-3d8a7d20af8b.jpg",
-  "uploads/1/photos/c55845f8-db98-4495-a6fe-b985c0aa3d4a.jpg"
- ],
- "Toyota|Highlander|2022": [
-  "uploads/1/photos/9419fe5a-398f-46ef-a578-4172360ac4de.jpg",
-  "uploads/1/photos/66663a47-e51b-4558-887b-59bd83ab6ef3.jpg",
-  "uploads/1/photos/55ea8685-7ccd-4a90-b063-734ad7f81e57.jpg",
-  "uploads/1/photos/b45ec621-9b42-4f1c-adcf-2c83d892ac3b.jpg"
- ],
- "BMW|528|2014": [
-  "uploads/1/photos/37f29017-4f0f-45fa-9834-238583f4f9f4.jpg",
-  "uploads/1/photos/b1758eff-51dc-41b0-89e1-488e07357cf1.jpg",
-  "uploads/1/photos/04334095-dad8-4c9f-9464-4561ce6c8c79.jpg",
-  "uploads/1/photos/be2079b9-0176-48d4-893e-0a1d0d3104ea.jpg"
- ],
- "BMW|528|2013": [
-  "uploads/1/photos/fbdca7a3-c6fa-4a99-8b56-313ea6916730.jpg",
-  "uploads/1/photos/f2c52a09-3de6-4d8a-8a0d-2a1eb0467444.jpg",
-  "uploads/1/photos/b4ff2dee-1d19-4bda-b5c0-7eef3ecb768c.jpg",
-  "uploads/1/photos/e68da787-688e-49f7-8c9f-5a6b72c7c725.jpg"
- ],
- "BMW|528|2015": [
-  "uploads/1/photos/fbdbd28c-d674-4b00-bdcd-4d97f3d0583a.jpg",
-  "uploads/1/photos/a79b34cf-c451-401b-a0e9-194819229870.jpg",
-  "uploads/1/photos/382f6b82-bf69-4b5b-a008-860e3e6c15f2.jpg",
-  "uploads/1/photos/ecb20fd9-853f-4c2b-a82c-8a74d026b644.jpg"
- ],
- "BMW|X5|2018": [
-  "uploads/1/photos/45140afa-fdee-4bf7-b5cb-a9c7dca2f046.jpg",
-  "uploads/1/photos/38ce4921-b59b-47ff-bd16-33f2ae60d56f.jpg",
-  "uploads/1/photos/22d3969f-4053-4194-9954-473977dfd2a1.jpg",
-  "uploads/1/photos/dd2a81e7-05f0-47dd-bbff-610df877cc47.jpg"
- ],
- "Mercedes|E 300|2017": [
-  "uploads/1/photos/43e0a4ff-d11d-4ad1-99fd-91355478fd4c.jpg",
-  "uploads/1/photos/477489ed-3deb-4d9d-9d30-66a129d33a75.jpg",
-  "uploads/1/photos/ecee62cb-60ae-4983-9a1d-e153c4bdd9a8.jpg",
-  "uploads/1/photos/0cc61379-55a0-49a2-b91f-e25554f20e24.jpg"
- ],
- "Mercedes|C 300|2019": [
-  "uploads/1/photos/69c427ee-3920-4cc8-80a1-067332334f4e.jpg",
-  "uploads/1/photos/8f4b0560-ceb4-43e1-a1ed-933841b9e6d8.jpg",
-  "uploads/1/photos/e8df8455-981f-4ad1-95c2-e791c44cd8e9.jpg",
-  "uploads/1/photos/9da60432-1f56-4be8-b538-3abec0567da3.jpg"
- ],
- "Lexus|ES 300h|2020": [
-  "uploads/1/photos/eb818cd7-0eff-42ba-9fb9-23da56406b48.jpg",
-  "uploads/1/photos/8cdcb73c-851c-487a-a680-30a0da3849bd.jpg",
-  "uploads/1/photos/b3098dd9-e786-4c3b-9eaa-6cf1780db8c3.jpg",
-  "uploads/1/photos/667500fa-f8d8-4700-bc1c-0a3e4a9277de.jpg"
- ],
- "Chevrolet|Malibu|2019": [
-  "uploads/1/photos/e98ed804-4823-4230-a5d1-a6986b833740.jpg",
-  "uploads/1/photos/97a3197b-f759-40ad-bb94-56b2e1868f19.jpg",
-  "uploads/1/photos/d5d29f3e-96bd-4392-87e7-ac681e8d1f50.jpg",
-  "uploads/1/photos/3b8fef72-d448-4e97-bc0c-f31a966e1d51.jpg"
- ],
- "Nissan|X-Trail|2014": [
-  "uploads/1/photos/784b17bb-c522-4c5b-8ede-d4eaaac01a2e.jpg",
-  "uploads/1/photos/ac8ce6a6-b484-4cda-a9cb-451076981e62.jpg",
-  "uploads/1/photos/e7ebe5c4-7875-48b9-86f7-67889eaa21f2.jpg",
-  "uploads/1/photos/a01f5ae6-3a50-4473-a297-f77e6d4df033.jpg"
- ],
- "Hyundai|Elantra|2015": [
-  "uploads/1/photos/cbba5ecc-a074-401e-8395-de291817672d.jpg",
-  "uploads/1/photos/bdd8974c-22eb-44ed-bf33-e9a82e33ba2d.jpg",
-  "uploads/1/photos/39561552-1031-4a52-afc5-0268c119faba.jpg",
-  "uploads/1/photos/0a49a984-7000-4744-9493-f9e3e1dc4649.jpg"
- ],
- "Toyota|Corolla|2017": [
-  "uploads/1/photos/55825534-1866-49bd-842a-4813a992b437.jpg",
-  "uploads/1/photos/ddbd9bf9-2e54-4e3b-81a4-18ccc701379a.jpg",
-  "uploads/1/photos/b9a2d985-4ebc-4d21-8210-c10a5a0dd6fd.jpg",
-  "uploads/1/photos/0d496ad6-f167-4321-9a24-3a8678fad52f.jpg"
- ]
+ "Kia|Sorento|2020": {
+  "color": "Ağ",
+  "photos": [
+   {
+    "file": "kia-sorento-2020/1.jpg",
+    "width": 1024,
+    "height": 606
+   },
+   {
+    "file": "kia-sorento-2020/2.jpg",
+    "width": 1024,
+    "height": 405
+   },
+   {
+    "file": "kia-sorento-2020/3.jpg",
+    "width": 1024,
+    "height": 618
+   },
+   {
+    "file": "kia-sorento-2020/4.jpg",
+    "width": 1024,
+    "height": 497
+   }
+  ]
+ },
+ "Kia|Sorento|2021": {
+  "color": "Qara",
+  "photos": [
+   {
+    "file": "kia-sorento-2021/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "kia-sorento-2021/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "kia-sorento-2021/3.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "kia-sorento-2021/4.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "Kia|Optima|2011": {
+  "color": "Gümüşü",
+  "photos": [
+   {
+    "file": "kia-optima-2011/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "kia-optima-2011/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "kia-optima-2011/3.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "Hyundai|Santa Fe|2019": {
+  "color": "Qırmızı",
+  "photos": [
+   {
+    "file": "hyundai-santa-fe-2019/1.jpg",
+    "width": 1024,
+    "height": 682
+   },
+   {
+    "file": "hyundai-santa-fe-2019/2.jpg",
+    "width": 1024,
+    "height": 682
+   },
+   {
+    "file": "hyundai-santa-fe-2019/3.jpg",
+    "width": 1024,
+    "height": 682
+   },
+   {
+    "file": "hyundai-santa-fe-2019/4.jpg",
+    "width": 1024,
+    "height": 682
+   }
+  ]
+ },
+ "Hyundai|Sonata|2020": {
+  "color": "Boz",
+  "photos": [
+   {
+    "file": "hyundai-sonata-2020/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "hyundai-sonata-2020/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "hyundai-sonata-2020/3.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "hyundai-sonata-2020/4.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "Toyota|Camry|2019": {
+  "color": "Qara",
+  "photos": [
+   {
+    "file": "toyota-camry-2019/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "toyota-camry-2019/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "toyota-camry-2019/3.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "toyota-camry-2019/4.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "Toyota|Highlander|2022": {
+  "color": "Gümüşü",
+  "photos": [
+   {
+    "file": "toyota-highlander-2022/1.jpg",
+    "width": 1024,
+    "height": 646
+   },
+   {
+    "file": "toyota-highlander-2022/2.jpg",
+    "width": 1024,
+    "height": 592
+   },
+   {
+    "file": "toyota-highlander-2022/3.jpg",
+    "width": 1024,
+    "height": 683
+   },
+   {
+    "file": "toyota-highlander-2022/4.jpg",
+    "width": 1024,
+    "height": 683
+   }
+  ]
+ },
+ "BMW|528|2013": {
+  "color": "Qara",
+  "photos": [
+   {
+    "file": "bmw-528-2013/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "bmw-528-2013/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "bmw-528-2013/3.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "BMW|528|2014": {
+  "color": "Yaş Asfalt",
+  "photos": [
+   {
+    "file": "bmw-528-2014/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "bmw-528-2014/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "bmw-528-2014/3.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "bmw-528-2014/4.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "BMW|528|2015": {
+  "color": "Yaşıl",
+  "photos": [
+   {
+    "file": "bmw-528-2015/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "bmw-528-2015/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "bmw-528-2015/3.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "bmw-528-2015/4.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "BMW|X5|2018": {
+  "color": "Qara",
+  "photos": [
+   {
+    "file": "bmw-x5-2018/1.jpg",
+    "width": 1024,
+    "height": 682
+   },
+   {
+    "file": "bmw-x5-2018/2.jpg",
+    "width": 1024,
+    "height": 682
+   },
+   {
+    "file": "bmw-x5-2018/3.jpg",
+    "width": 1024,
+    "height": 682
+   },
+   {
+    "file": "bmw-x5-2018/4.jpg",
+    "width": 1024,
+    "height": 682
+   }
+  ]
+ },
+ "Mercedes|E 300|2017": {
+  "color": "Boz",
+  "photos": [
+   {
+    "file": "mercedes-e-300-2017/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "mercedes-e-300-2017/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "mercedes-e-300-2017/3.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "mercedes-e-300-2017/4.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "Mercedes|C 300|2019": {
+  "color": "Qara",
+  "photos": [
+   {
+    "file": "mercedes-c-300-2019/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "mercedes-c-300-2019/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "mercedes-c-300-2019/3.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "mercedes-c-300-2019/4.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "Lexus|ES 300h|2020": {
+  "color": "Göy",
+  "photos": [
+   {
+    "file": "lexus-es-300h-2020/1.jpg",
+    "width": 1024,
+    "height": 455
+   },
+   {
+    "file": "lexus-es-300h-2020/2.jpg",
+    "width": 1024,
+    "height": 489
+   },
+   {
+    "file": "lexus-es-300h-2020/3.jpg",
+    "width": 1024,
+    "height": 482
+   }
+  ]
+ },
+ "Chevrolet|Malibu|2017": {
+  "color": "Ağ",
+  "photos": [
+   {
+    "file": "chevrolet-malibu-2017/1.jpg",
+    "width": 1024,
+    "height": 764
+   },
+   {
+    "file": "chevrolet-malibu-2017/2.jpg",
+    "width": 1024,
+    "height": 764
+   },
+   {
+    "file": "chevrolet-malibu-2017/3.jpg",
+    "width": 1024,
+    "height": 764
+   },
+   {
+    "file": "chevrolet-malibu-2017/4.jpg",
+    "width": 1024,
+    "height": 764
+   }
+  ]
+ },
+ "Nissan|X-Trail|2018": {
+  "color": "Gümüşü",
+  "photos": [
+   {
+    "file": "nissan-x-trail-2018/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "nissan-x-trail-2018/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "nissan-x-trail-2018/3.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "nissan-x-trail-2018/4.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "Hyundai|Elantra|2013": {
+  "color": "Qara",
+  "photos": [
+   {
+    "file": "hyundai-elantra-2013/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "hyundai-elantra-2013/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "hyundai-elantra-2013/3.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "hyundai-elantra-2013/4.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ },
+ "Toyota|Corolla|2017": {
+  "color": "Ağ",
+  "photos": [
+   {
+    "file": "toyota-corolla-2017/1.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "toyota-corolla-2017/2.jpg",
+    "width": 1024,
+    "height": 768
+   },
+   {
+    "file": "toyota-corolla-2017/3.jpg",
+    "width": 1024,
+    "height": 768
+   }
+  ]
+ }
 }

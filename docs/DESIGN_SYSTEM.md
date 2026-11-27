@@ -1236,7 +1236,17 @@ All components comply with WCAG 2.1 AA:
 <Modal title="Confirm Delete" isOpen={open} onClose={onClose}>
   ...
 </Modal>
+
+// A button that is a choice (chip, card, year, city) says whether it is chosen — colour alone
+// is invisible to a screen reader
+<Button aria-pressed={selected} onClick={() => onChange(option)}>{option.name}</Button>
 ```
+
+**Selection buttons (2026-11-26).** In the create-listing form every choice button carries
+`aria-pressed`: `ChipPicker` (market, fuel, drivetrain, transmission), `ExtrasPicker`, `BodyTypeMenu`,
+`GenerationPicker`, `ModificationPicker`, `ModelYearMenu`, `CityGridPicker`, `ColorMenu`.
+Before, only `ColorMenu` did — the others showed the choice by colour only, and e2e tests had to read
+CSS classes (finding R5 of the real-data create-listing e2e).
 
 ### Keyboard Navigation
 - `Tab` / `Shift+Tab`: Navigate between focusable elements

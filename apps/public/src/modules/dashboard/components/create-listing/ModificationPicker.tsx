@@ -30,6 +30,7 @@ export function ModificationPicker({ modifications, value, onChange }: Props) {
             key={mod.id}
             type="button"
             variant="ghost"
+            aria-pressed={selected}
             onClick={() => onChange(mod)}
             className={cn(
               'group flex h-auto min-h-[88px] flex-col items-center justify-center gap-1.5 rounded-xl border-2 bg-white px-3 py-4 text-center font-normal shadow-none',

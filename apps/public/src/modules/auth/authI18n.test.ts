@@ -13,6 +13,7 @@ const AUTH_PREFIXES = ['auth.', 'account.security.', 'error.auth.'];
 const BACKEND_AUTH_CODES = [
   // ErrorCode.java AUTH_* + the ones auth endpoints answer with (FLOW.md §6)
   'auth.invalid_credentials', 'auth.account_disabled', 'auth.unauthorized', 'auth.forbidden',
+  'auth.csrf_invalid',
   'auth.email_in_use', 'auth.reset_token_invalid', 'auth.reset_token_expired',
   'auth.password_login_admin_only', 'auth.otp_invalid', 'auth.otp_expired',
   'auth.otp_limit_exceeded', 'auth.otp_rate_limit', 'auth.login_rate_limit',

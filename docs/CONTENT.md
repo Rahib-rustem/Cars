@@ -92,6 +92,18 @@ dəyişməmiş məzmun** qaytarılır — pozğun regex heç vaxt canlı səhif�
 Sirr boşdursa **sakitcə keçilir** (istisna atmır); HTTP xətası da sadəcə warning kimi loglanır —
 revalidasiya heç vaxt çağıran əməliyyatı sındırmır.
 
+**Nə vaxt və harada göndərilir (2026-11-26-dan):** çağıranın tranzaksiyası **commit olunandan sonra**
+(tranzaksiya yoxdursa dərhal), `revalidateExecutor` thread-ində (`FrontendRevalidateClient`,
+connect 2 s / read 10 s — `app.frontend.revalidate-connect-timeout-ms`, `…-read-timeout-ms`).
+Rollback olan tranzaksiya heç nə revalidasiya etmir.
+- **Əvvəl:** sinxron `new RestTemplate()` (timeout yox), tranzaksiyanın içində — admin təsdiqi/imtinası
+  saytın bütün revalidasiyasını gözləyirdi (e2e stenddə 17–36 s), sayt ilişsəydi admin sorğusu da
+  ilişərdi; üstəlik sayt hələ commit olunmamış köhnə sətri yenidən keşə ala bilərdi.
+- **İndi:** admin cavabı dərhal qayıdır; revalidasiya bir neçə yüz ms sonra gedir. Növbə doludursa
+  (`500`) çağırış atılır və loglanır — səhifə 60 s fallback ilə yenə təzələnir.
+- Qeydiyyat `afterCompletion(COMMITTED)` ilə edilir, `afterCommit` ilə yox: `CarService#revalidateExpired`
+  kimi çağıranlar artıq başqa `afterCommit`-in içindədir və orada yeni `afterCommit` heç vaxt çağırılmır.
+
 **Kim çağırır:**
 - `ContentPageService` — publish/unpublish/delete/reseed
 - `CarService` — elan yaradıl/yenilən/status dəyişəndə (5 nöqtə)

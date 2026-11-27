@@ -33,7 +33,10 @@ export function CityGridPicker({ value, onChange, error }: Props) {
     try {
       const data = await loadCities(search);
       setCities(data);
-    } catch {
+    } catch (err) {
+      // Before 2026-11-26 the cause was dropped and the message had no way out but closing the
+      // picker; an aborted /api/cities left a dealer's form stuck on «Şəhər» (e2e B1).
+      console.error('[city-picker] loading cities failed', err);
       setCities([]);
       setLoadError(t('admin.cars.citiesLoadError'));
     } finally {
@@ -67,6 +70,7 @@ export function CityGridPicker({ value, onChange, error }: Props) {
         key={city.id}
         type="button"
         variant="ghost"
+        aria-pressed={active}
         onClick={() => selectCity(city.name)}
         className={cn(
           'h-auto justify-start gap-2 rounded-xl border-2 px-3 py-2.5 text-left font-normal shadow-none',
@@ -135,9 +139,15 @@ export function CityGridPicker({ value, onChange, error }: Props) {
           )}
 
           {!loading && loadError && (
-            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              {loadError}
-            </p>
+            <div
+              role="alert"
+              className="flex flex-col items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p className="text-sm text-red-700">{loadError}</p>
+              <Button type="button" variant="secondary" size="sm" onClick={() => void fetchCities(query)}>
+                {t('action.retry')}
+              </Button>
+            </div>
           )}
 
           {!loading && !loadError && (
@@ -151,6 +161,7 @@ export function CityGridPicker({ value, onChange, error }: Props) {
                         key={city.id}
                         type="button"
                         variant="ghost"
+                        aria-pressed={active}
                         onClick={() => selectCity(city.name)}
                         className={cn(
                           'h-auto rounded-full border px-3 py-1.5 text-sm font-medium shadow-none',

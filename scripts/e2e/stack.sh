@@ -11,6 +11,11 @@
 # tmpfs, own backend build dir (target-e2e), own Next dist dir (.next-e2e), own vite cache.
 # Does NOT read .env.local — no AWS, AI, WhatsApp, Telegram, SMS or email credentials can reach
 # the test stand; media is stored locally under .e2e-stack/uploads.
+#
+# One explicit exception, for the real-AI moderation suite only (REAL-AI-*, paid calls):
+#   E2E_AI_MODERATION=1 GEMINI_API_KEY=… OPENAI_API_KEY=… scripts/e2e/stack.sh restart-backend
+# turns AI moderation on and passes just those two keys from the caller's environment (never a
+# file). Without E2E_AI_MODERATION=1 the keys are ignored and AI stays off.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -58,11 +63,17 @@ kill_tree() { # pid
 }
 
 start_backend() {
+  local ai=(AI_MODERATION_ENABLED=false)
+  if [[ "${E2E_AI_MODERATION:-}" == "1" ]]; then
+    [[ -n "${GEMINI_API_KEY:-}" || -n "${OPENAI_API_KEY:-}" ]] || { echo "E2E_AI_MODERATION=1 needs GEMINI_API_KEY and/or OPENAI_API_KEY in the environment" >&2; exit 1; }
+    ai=(AI_MODERATION_ENABLED=true GEMINI_API_KEY="${GEMINI_API_KEY:-}" OPENAI_API_KEY="${OPENAI_API_KEY:-}")
+    echo "⚠ AI moderation ON for this stand (paid calls)"
+  fi
   start_bg backend "$ROOT/backend" env -i PATH="$PATH" HOME="$HOME" JAVA_HOME="${JAVA_HOME:-}" \
     SPRING_PROFILES_ACTIVE=dev \
     DB_HOST=localhost DB_PORT=$PG_PORT DB_NAME=carsdb DB_USERNAME=postgres DB_PASSWORD=postgres \
     AWS_ENABLED=false EMAIL_ENABLED=false SMS_ENABLED=false REDIS_ENABLED=false \
-    AI_MODERATION_ENABLED=false OTP_EXPOSE_CODE=true OTP_IP_MAX_SENDS=1000 \
+    "${ai[@]}" OTP_EXPOSE_CODE=true OTP_IP_MAX_SENDS=1000 \
     ORDER_LISTINGS_ENABLED=true FIREBASE_PUSH_ENABLED=false \
     MEDIA_LOCAL_PATH="$STATE/uploads" MEDIA_LOCAL_PUBLIC_URL="http://localhost:$BACKEND_PORT/media/files" \
     FRONTEND_URL="http://localhost:$PUBLIC_PORT" ADMIN_FRONTEND_URL="http://localhost:$ADMIN_PORT" \

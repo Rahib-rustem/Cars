@@ -12,6 +12,85 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-26 — moderation + admin + content: R4 / R1 / R2 from the real-data create-listing e2e — Done (branch fix/moderation-r1-r2-r4, not committed)
+- R4: `ListingModerationService` wrote plain text into jsonb (`raw_json`, `moderation_raw_json`) on price-outlier and
+  AI hard-cap → whole moderation transaction rolled back, no decision, no admin notification (AI-on only = prod).
+  Now structured JSON (`kind: PRICE_OUTLIER | BUDGET_HARD_CAP`) and every jsonb write goes through `asJsonb`
+  (non-JSON stored as `{"text": …}`). Admin card renders it via `priceOutlierSummary`. Note label fixed `price=`→`median=`.
+- R1: `action.reject` was «İmtina» (same as `action.cancel`) — and "Cancel"/"Отменить" in en/ru. Now «Rədd et» /
+  "Reject" / "Отклонить" — all four admin reject dialogs (listing, car detail, dealer, business application). e2e
+  selectors and `BusinessApplicationsView.test` follow.
+- R2: `FrontendRevalidateService` no longer posts inside the caller's transaction: after commit
+  (`afterCompletion(COMMITTED)`), on `revalidateExecutor`, via `FrontendRevalidateClient` (2 s connect / 10 s read).
+- Affects: moderation-agent, listing-agent, dealer-agent (reject button label), every revalidate caller (now async).
+## 2026-11-26 — moderation: transaction resilience — Done (branch fix/moderation-tx-resilience, not committed)
+- `ListingModerationService.logEvent` now writes each `ai_moderation_events` row in REQUIRES_NEW; before, a
+  failed audit insert aborted the moderation transaction while its catch made it look harmless.
+- `moderateAfterSubmitAsync` runs moderation in a TransactionTemplate and the `async_error`/FAILED fallback in a
+  fresh one; before, the fallback shared the aborted transaction, and a commit-time failure skipped it entirely
+  → listing undecided, no admin notified. Fallback failure is logged with its cause.
+- Tests: `ListingModerationPipelineTest` +2 (red on the old code). Overlaps `fix/moderation-r1-r2-r4` in the same
+  file (`logEvent`) — merge that one first, then resolve here.
+- Affects: moderation-agent, listing-agent (status after a failed moderation).
+## 2026-11-26 — listing: create-form choice buttons expose aria-pressed — Done (branch fix/chip-aria-pressed, not committed)
+- R5: `ChipPicker`, `ExtrasPicker`, `BodyTypeMenu`, `GenerationPicker`, `ModificationPicker`, `ModelYearMenu` (both
+  layouts), `CityGridPicker` (grid + popular) now set `aria-pressed`; only `ColorMenu` did before. Markup and
+  behaviour otherwise unchanged. Test: `selectionPressedState.test.tsx`. Docs: `DESIGN_SYSTEM.md` §12.
+- e2e may now assert `aria-pressed="true"` instead of reading classes.
+- Affects: listing-agent (create form), any e2e that picks chips.
+## 2026-11-26 — auth: CSRF refusals name themselves and are logged — Done (branch fix/csrf-denied-log, not committed)
+- R3: `JsonAccessDeniedHandler` answered every refusal with a silent `auth.forbidden`. Now a `CsrfException` answers
+  403 `auth.csrf_invalid` + WARN log (method, path, no-token vs mismatch, header/cookie present — never values); a
+  role refusal stays `auth.forbidden` + INFO log. New `ErrorCode.AUTH_CSRF_INVALID`, `error.auth.csrf_invalid` az/en/ru.
+- Tests: `SecurityConfigIntegrationTest` +2, two existing assertions moved to the new code. Docs: auth FLOW §3.
+- Affects: auth-agent, media-agent (guest upload without CSRF now reads csrf_invalid), every web client error text.
+## 2026-11-26 — listing: city picker logs its load error and offers a retry — Done (branch fix/city-picker-retry, not committed)
+- `CityGridPicker` swallowed the `/api/cities` error and offered no retry (found in dealer e2e B1 on a long-lived
+  stand; not reproduced on fresh stands). Now `console.error('[city-picker] …', err)` + «Yenidən cəhd et» in a
+  `role="alert"` box, same pattern as MakePicker (2026-11-17). Test: `CityGridPicker.test.tsx` (red on the old code).
+- Affects: listing-agent, dealer-agent (same form in the dealer cabinet).
+## 2026-11-26 — listing: contact number must use an issued AZ code — Done (branch fix/phone-prefix-validation, not committed)
+- R7 (owner chose "mobile + city lines, no made-up codes"): `ValidationPatterns.AZ_CONTACT_PHONE` on
+  `CreateCarRequest.contactPhone`; web `isAzContactPhone` in the form schema; app `isAzContactPhone` +
+  inline error under the phone field (new ARB `listingContactPhoneInvalid`). Message now names city lines too.
+- `ListingImportService` normalizes the salon phone before validation (spaced salon phones failed every row).
+- Test fixtures: `DealerFixture` salon phone 58 → 50 (58 is not issued). Mobile OpenAPI contract regenerated.
+- Open: OTP `AZ_MOBILE_PHONE` lacks 010 (Azercell) and 060 (Naxtel) — not changed, asked the owner.
+- Merge note: `docs/create-listing-flow` e2e (validation.spec 23, real/wrong-choices 139) expect the old message.
+- Affects: listing-agent, dealer-agent (import, salon phone), auth-agent (only the open OTP note).
+## 2026-11-27 — auth: OTP accepts 010 (Azercell) and 060 (Naxtel) — Done (branch fix/otp-mobile-prefixes, not committed)
+- `ValidationPatterns.AZ_MOBILE_PHONE` listed 6 of the 8 issued mobile codes; 010/060 owners could not request a
+  code at all (owner OK 2026-11-27). Used by OtpRequest, OtpVerifyRequest, MobileOtpVerifyRequest.
+- Tests: ValidationPatternsTest (060 moved from "rejected" to "accepted"); e2e business-official-flow now uses 011.
+- Mobile OpenAPI contract regenerated. Docs: auth FLOW §3, BUSINESS_FLOW.
+- Affects: auth-agent, dealer-agent (business application phone).
+## 2026-11-27 — account + dealer: "my listings" that did not load say why and offer a retry — Done (branch fix/cabinet-listing-error-cause, not committed)
+- R6: `BuyerAccountView` (/account) and `MyListingsView` (/dashboard/listings) showed only «Xəta baş verdi» when the
+  list request got no answer — no cause, no retry, nothing logged. New `ListingsLoadError` (message + «Yenidən cəhd et»),
+  fallback `account.listings.loadFailed` (az/en/ru), `console.error('[account|dashboard] loading my listings failed', err)`.
+  A server answer with its own code still shows that message.
+- Test: `listingsLoadError.test.tsx` (2 of 3 red on the old code; the third guards the coded-message path).
+- Affects: listing-agent (cabinet), dealer-agent (dashboard listings).
+## 2026-11-26 — dealer: test-dealer seed photos from Commons, no S3 — Done (branch fix/dealer-seed-commons-photos, not committed)
+- The dev S3 bucket answers 403, so `scripts/seed/test-dealer.py` (used by the `dealer` e2e project's setup) failed on
+  its first photo. Now 18 curated sets in `scripts/seed/test-dealer-photos/` (one real car each, 3–4 photos, Commons,
+  ATTRIBUTION.md, 68 files ≈ 21 MB), copied locally; listing colour + media width/height come from the manifest.
+- Seed listings moved to the year of the pictured car: Optima 2011, Malibu 2017, X-Trail 2018, Elantra 2013.
+- `--remote-media` removed (bucket gone). Docs: E2E_STRATEGY.md.
+- Affects: dealer-agent (seed + dealer e2e), media-agent (none of the upload path changed).
+## 2026-11-25 — listing: create-listing FLOW + CASES and the full e2e flow — Done, not run (branch docs/create-listing-flow)
+- New `docs/flows/create-listing/FLOW.md` + `CASES.md` (101 cases), written from the code. No app code changed.
+- E2E: new `apps/e2e/tests/public/create-listing/` (buyer, validation, guest, API rules, screen states, no-catalog
+  model) and `apps/e2e/tests/dealer/create-listing.spec.ts`; `helpers/createListingFlow.ts` gains `skip`,
+  `publishButton`, `watchCreateCalls`, `uniqueMileage`, exported `pickFirstOption`; new `helpers/listingApi.ts`.
+  Removed `create-listing.spec.ts` (superseded by LISTING-PUB-001) and `create-listing-comprehensive.spec.ts`
+  (assertions that could never fail — FLOW-HEALTH listing). Not run, per owner instruction.
+- Admin side added the same day (owner: "bütün case-lər" includes admin): FLOW §2 role × entry matrix, §3.7 admin form vs user
+  flow, §3.8 moderation end, §9 #13–14; `LISTING-ADM-*` (15); e2e `public/create-listing/admin-api.spec.ts`,
+  `admin/create-listing.spec.ts`; `support/admin.ts` gains `signInAdmin`. Owner rule: admin creates through the user flow.
+- Six 🐞 pinned with `test.fail` (FLOW §9 #1–#4, #13, #14). Affects: listing-agent, dealer-agent (locked contact name),
+  media-agent (by-order photo minimum text, guest draft claim), catalog-agent (no-catalog model engine fields).
+
 ## 2026-11-02 — media: app shows why a listing upload failed — Done (branch fix/mobile-upload-failure-reason)
 - MEDIA-MOB-020 / INV-014: `ListingMediaController.upload` caught every error and kept only `failed`. Now the
   failed item carries `ListingMediaFailure` (server code + params via `FailureMapper`), and `ListingMediaSection`

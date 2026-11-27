@@ -96,7 +96,7 @@ public class PriceOutlierService {
         }
 
         public String moderationNote() {
-            return "PRICE_OUTLIER: price=" + medianSafe()
+            return "PRICE_OUTLIER: median=" + medianSafe()
                     + ", expectedRange=" + lowerBound + "-" + upperBound + " " + currency
                     + ", comparables=" + comparableCount
                     + (relaxedForCondition ? ", conditionRelaxed=true" : "");

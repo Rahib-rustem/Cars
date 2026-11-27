@@ -4,6 +4,7 @@ export const ERROR_I18N_KEYS = {
   'auth.account_disabled': 'error.auth.account_disabled',
   'auth.unauthorized': 'error.auth.unauthorized',
   'auth.forbidden': 'error.auth.forbidden',
+  'auth.csrf_invalid': 'error.auth.csrf_invalid',
   'auth.email_in_use': 'error.auth.email_in_use',
   'auth.reset_token_invalid': 'error.auth.reset_token_invalid',
   'auth.reset_token_expired': 'error.auth.reset_token_expired',

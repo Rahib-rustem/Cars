@@ -1,3 +1,4 @@
+import { formatPrice } from '@cars/shared';
 import { t } from '@/shared/utils/t';
 
 export function moderationDecisionLabel(decision: string | null | undefined): string {
@@ -25,6 +26,36 @@ export function moderationProviderLabel(provider: string | null | undefined): st
     case 'disabled': return t('admin.mod.aiProvider.disabled');
     default: return provider || null;
   }
+}
+
+/**
+ * Readable price-anomaly line for a moderation card, from the listing's moderationRawJson
+ * (written by ListingModerationService as {"kind":"PRICE_OUTLIER", price, currency, median,
+ * lowerBound, upperBound, comparables}).
+ *
+ * @param rawJson the car's moderationRawJson
+ * @returns the translated range line, the raw text if it is not that JSON, or null when empty
+ * @example priceOutlierSummary('{"kind":"PRICE_OUTLIER","price":900,"currency":"AZN","median":38000,"lowerBound":19000,"upperBound":76000,"comparables":12}')
+ *   // → 'qiymət 900 AZN, gözlənilən 19 000 AZN – 76 000 AZN (median 38 000 AZN, 12 oxşar elan)'
+ */
+export function priceOutlierSummary(rawJson: string | null | undefined): string | null {
+  if (!rawJson) return null;
+  let data: Record<string, unknown>;
+  try {
+    data = JSON.parse(rawJson);
+  } catch {
+    return rawJson;
+  }
+  if (data?.kind !== 'PRICE_OUTLIER') return typeof data?.text === 'string' ? data.text : rawJson;
+  const currency = typeof data.currency === 'string' ? data.currency : 'AZN';
+  const money = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? formatPrice(v, currency) : '—');
+  return t('admin.mod.priceOutlier.range', {
+    price: money(data.price),
+    lower: money(data.lowerBound),
+    upper: money(data.upperBound),
+    median: money(data.median),
+    count: String(data.comparables ?? '—'),
+  });
 }
 
 export function confidenceLabel(value: number | null | undefined): string | null {

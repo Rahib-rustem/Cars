@@ -7,7 +7,6 @@ import {
   Badge,
   FilterPills,
   EmptyState,
-  Alert,
   ListingRowsSkeleton,
   BuyerAccountSkeleton,
 } from '@/design-system';
@@ -20,6 +19,7 @@ import { getApiErrorMessage } from '@cars/shared/errors';
 import { localizeModerationReason } from '@cars/shared/i18n/moderationReason';
 import { accountApi, type AccountSummary } from '../services/accountApi';
 import { ListingActionsMenu } from '@/modules/dashboard/components/ListingActionsMenu';
+import { ListingsLoadError } from '@/modules/dashboard/components/ListingsLoadError';
 import { AccountShell } from '../components/AccountShell';
 import { MyListingsFilter } from '@cars/types';
 import type { Car, Page } from '@cars/types';
@@ -94,7 +94,9 @@ export function BuyerAccountView() {
       })
       .catch((err: unknown) => {
         if (loadGen.current !== gen) return;
-        setErrorMessage(getApiErrorMessage(err, t('common.error'), t));
+        // the cause stays in the console; the seller gets a reason and a retry (R6, 2026-11-26)
+        console.error('[account] loading my listings failed', err);
+        setErrorMessage(getApiErrorMessage(err, t('account.listings.loadFailed'), t));
       })
       .finally(() => {
         if (loadGen.current !== gen) return;
@@ -128,7 +130,7 @@ export function BuyerAccountView() {
   }, [latestNotificationId, notifications, loadListings]);
 
   if (loading && !page) return <BuyerAccountSkeleton />;
-  if (errorMessage && !page) return <Alert variant="error">{errorMessage}</Alert>;
+  if (errorMessage && !page) return <ListingsLoadError message={errorMessage} onRetry={loadListings} />;
 
   return (
     <AccountShell
@@ -155,7 +157,7 @@ export function BuyerAccountView() {
           />
         </div>
 
-        {errorMessage ? <Alert variant="error">{errorMessage}</Alert> : null}
+        {errorMessage ? <ListingsLoadError message={errorMessage} onRetry={loadListings} /> : null}
 
         {loading ? (
           <ListingRowsSkeleton rows={5} />

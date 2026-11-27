@@ -85,7 +85,7 @@ Bütün əməliyyat bir transaction-dadır.
 | Fayl | Rolu |
 |---|---|
 | `views/AccountView.tsx` | Marşrut girişi — `DEALER`-i `/dashboard/account`-a yönləndirir, qalanına (`BUYER`, `ADMIN`) `BuyerAccountView` göstərir. **Əvvəl** `ADMIN` də dashboard-a göndərilirdi, dashboard guard-ı (yalnız DEALER) isə onu geri `/account`-a qaytarırdı — dövrə (2026-10-23) |
-| `views/BuyerAccountView.tsx` | `/account` — əsas "mənim elanlarım" görünüşü (status filtri, görüntü sayı) |
+| `views/BuyerAccountView.tsx` | `/account` — əsas "mənim elanlarım" görünüşü (status filtri, görüntü sayı). Siyahı yüklənməyəndə `ListingsLoadError`: serverin öz kodlu mesajı, kod yoxdursa (cavab gəlmədi, 5xx) «Elanlarınız yüklənmədi. İnternet bağlantısını yoxlayıb yenidən cəhd edin.» + «Yenidən cəhd et»; səbəb `console.error("[account] …")`. **Əvvəl (2026-11-26-dək, R6):** yalnız «Xəta baş verdi» — səbəbsiz, düyməsiz, loqsuz |
 | `views/BuyerProfileView.tsx` | `/account/profile` — şəxsi məlumat formu, Telegram statusu |
 | `views/BuyerInquiriesView.tsx` | `/account` mesajlar tabı — bax `INQUIRY.md` |
 | `views/DealerAccountView.tsx` | Dealer-in hesab məlumatı: ad, soyad, istəyə bağlı email (parol bölməsi 2026-11-05-də silindi — giriş yalnız OTP); salon sahələri burada DEYİL, bax `DEALERS.md` |
