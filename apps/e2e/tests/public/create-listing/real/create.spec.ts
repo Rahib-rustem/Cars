@@ -28,7 +28,8 @@ test('REAL-CRT-001 — private seller, desktop: 2019 Toyota Camry from search to
   await page.goto('/elanlar/yarat');
 
   await fillVehicle(page, CAMRY);
-  const urls = await uploadRealPhotos(page, CAMRY.photos);
+  // the full-size originals: this case is the one that proves the 1024×768 standard on real photos
+  const urls = await uploadRealPhotos(page, CAMRY.originals);
 
   // the seller makes the side view (2nd photo) the main one — the first tile is the main photo and
   // has no "Əsas şəkil et", so the first such button belongs to the 2nd photo

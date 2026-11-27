@@ -21,6 +21,7 @@
     "type-check": "turbo type-check",
     "test": "turbo test",
     "test:e2e": "npm run e2e --workspace=@cars/e2e",
+    "e2e:suite": "bash scripts/e2e/run.sh",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
     "db:logs": "docker compose logs -f postgres",
