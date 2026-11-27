@@ -172,7 +172,8 @@ test.describe('private seller — publish on a phone (390 × 844)', () => {
     await expect(page.locator('button', { hasText: 'Elan yayımla' })).toHaveCount(2);
     await expect(page.getByRole('button', { name: 'Elan yayımla', exact: true })).toHaveCount(1);
     await expect(page.locator('div.fixed.bottom-0').getByRole('button', { name: 'Elan yayımla' })).toBeVisible();
-    await expect(page.getByText('Bütün məlumatlar daxil edildi. Elanı dərc edə bilərsiniz.')).toBeVisible();
+    // the same line shows in the progress header and in the sticky bar — the bar is what a phone user reads
+    await expect(page.locator('div.fixed.bottom-0').getByText('Bütün məlumatlar daxil edildi. Elanı dərc edə bilərsiniz.')).toBeVisible();
     // nothing on the page scrolls sideways at phone width
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
