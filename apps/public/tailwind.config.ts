@@ -5,6 +5,7 @@ const config: Config = {
   content: [
     './src/**/*.{ts,tsx}',
     '../../packages/ui/src/**/*.{ts,tsx}',
+    '../../packages/listing-form/src/**/*.{ts,tsx}',
   ],
   theme: {
     extend: {

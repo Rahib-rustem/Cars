@@ -789,6 +789,8 @@ const en: TranslationDictionary = {
   'listing.result.pendingBody':     '"{{title}}" was submitted for review. It will be published after a moderator checks it. You will be notified of the result.',
   'listing.result.updatedTitle':    'Listing updated',
   'listing.result.updatedBody':     'Changes to "{{title}}" were submitted for review. It will be published after a moderator checks it. You will be notified of the result.',
+  'listing.result.publishedTitle':  'Listing published',
+  'listing.result.publishedBody':   '"{{title}}" was published without review and is now live on the site.',
   'listing.result.activeTitle':     'Your listing is live',
   'listing.result.activeBody':      '"{{title}}" passed review and is now active on the site.',
   'listing.result.rejectedTitle':   'Listing was not accepted',

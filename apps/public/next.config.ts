@@ -171,7 +171,7 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR?.trim() || '.next',
   poweredByHeader: false,
   compress: true,
-  transpilePackages: ['@cars/ui', '@cars/shared', '@cars/api-client', '@cars/types'],
+  transpilePackages: ['@cars/ui', '@cars/shared', '@cars/api-client', '@cars/types', '@cars/listing-form'],
   // Dev: put metadata in <head> synchronously — avoids hydration mismatch on the
   // streaming metadata wrapper (<div hidden><Suspense>) when extensions modify the DOM.
   htmlLimitedBots: isDev ? /.*/ : undefined,

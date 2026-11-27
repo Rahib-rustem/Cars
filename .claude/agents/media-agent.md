@@ -64,9 +64,9 @@ coverage minimums and done-criteria: `docs/flows/README.md`; the finished auth p
 - `dto/` — `PresignRequest`/`PresignResponse`, `ConfirmUploadRequest`, `DiscardUploadRequest`, `ImportUrlRequest`, `MediaDraftResponse`, `CarMediaResponse`.
 
 **Frontend — public web**:
-- `apps/public/src/modules/dashboard/components/create-listing/Step3Media.tsx` — upload orchestration (the one place `ensureDraftId` gets threaded in).
-- `apps/public/src/modules/dashboard/components/create-listing/VideoTrimModal.tsx` — trim UI (filmstrip, scrub handles, processing/retry state).
-- `apps/public/src/shared/hooks/useMediaUpload.ts` — the actual presign/PUT/confirm HTTP calls.
+- `packages/listing-form/src/create-listing/Step3Media.tsx` (was `apps/public/src/modules/dashboard/components/create-listing/`, moved 2026-11-25) — upload orchestration (the one place `ensureDraftId` gets threaded in).
+- `packages/listing-form/src/create-listing/VideoTrimModal.tsx` — trim UI (filmstrip, scrub handles, processing/retry state).
+- `packages/listing-form/src/api/mediaApi.ts` — the actual presign/PUT/confirm HTTP calls (shared with admin); `apps/public/src/shared/hooks/useMediaUpload.ts` binds it to the site's client and keeps the old import path.
 
 **Shared UI package** (`packages/ui/src/components/listing-media/`):
 - `ListingMediaGallery`, `MediaPreviewLightbox` (+ its own test), `PhotoUploadSlots`, `VideoUploadSlot`, `ListingMediaGuide` — used by both the create-listing flow and the review step; check all of these before assuming a gallery change only affects one call site.

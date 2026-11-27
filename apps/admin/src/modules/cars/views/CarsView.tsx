@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   useGetCarsQuery,
   useBulkArchiveCarsMutation,
@@ -19,7 +20,6 @@ import { BulkActionBar } from '@/shared/components/BulkActionBar';
 import { PermissionGate } from '@/shared/components/PermissionGate';
 import { IconAction } from '@/shared/components/IconAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
-import { CarFormModal } from '@/modules/cars/components/CarFormModal';
 import { CarDetailModal } from '@/modules/cars/components/CarDetailModal';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 
@@ -67,8 +67,9 @@ export function CarsView() {
   const canSelect = canUpdate || canDelete;
   const [status, setStatus] = useState<CarStatus | ''>('');
   const [selected, setSelected] = useState<Array<string | number>>([]);
-  const [creating, setCreating] = useState(false);
-  const [editing, setEditing] = useState<AdminCar | null>(null);
+  // "Yeni elan" and "Redaktə" open the same create/edit flow users and dealers use
+  // (cars/new, cars/:id/edit — @cars/listing-form)
+  const navigate = useNavigate();
   const [viewingId, setViewingId] = useState<number | null>(null);
   const table = useServerTable(20);
   const { setPage } = table;
@@ -222,7 +223,7 @@ export function CarsView() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900">{t('admin.cars.title')}</h1>
         <PermissionGate permission="cars.create">
-          <Button onClick={() => setCreating(true)}>{t('admin.cars.create')}</Button>
+          <Button onClick={() => navigate('/cars/new')}>{t('admin.cars.create')}</Button>
         </PermissionGate>
       </div>
 
@@ -257,7 +258,7 @@ export function CarsView() {
               <EyeIcon size={16} />
             </IconAction>
             <PermissionGate permission="cars.update">
-              <IconAction title={t('action.edit')} onClick={() => setEditing(car)}>
+              <IconAction title={t('action.edit')} onClick={() => navigate(`/cars/${car.id}/edit`)}>
                 <EditIcon size={16} />
               </IconAction>
             </PermissionGate>
@@ -291,20 +292,13 @@ export function CarsView() {
         }
       />
 
-      {creating && <CarFormModal onClose={() => setCreating(false)} />}
-      {editing && (
-        <CarFormModal
-          car={editing}
-          onClose={() => setEditing(null)}
-        />
-      )}
       {viewingId != null && (
         <CarDetailModal
           carId={viewingId}
           onClose={() => setViewingId(null)}
           onEdit={(car) => {
             setViewingId(null);
-            setEditing(car);
+            navigate(`/cars/${car.id}/edit`);
           }}
         />
       )}

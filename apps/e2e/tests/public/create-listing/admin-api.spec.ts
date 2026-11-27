@@ -40,13 +40,14 @@ test.describe('admin creates a listing — server rules', () => {
     expect(await anonymousGet(`/api/cars/${created.id}`)).toBe(200);
   });
 
-  test('LISTING-ADM-002 — the body the admin panel form sends today (no contact name/phone) creates the listing', async () => {
-    // 🐞 FLOW §9 #13: CarFormModal.toRequest never sends contactName/contactPhone, CreateCarRequest
-    // requires both — so saving from the panel answers 400 validation.failed.
-    test.fail(true, 'BUG LISTING-ADM-002: the admin form omits the contact fields the server requires');
-    const { contactName: _n, contactPhone: _p, ...formBody } = listingBody(await uploadThreePhotos(admin));
-    const res = await adminCreate(admin, formBody);
-    expect(res.status(), await res.text()).toBe(201);
+  test('LISTING-ADM-002 — a body without contact name/phone is refused, exactly like a user\'s', async () => {
+    // Until 2026-11-27 the panel's own CarFormModal sent exactly this body and every save answered
+    // 400 (FLOW §9 #13). The shared form always sends both (REAL-CRT-004 proves it in the browser);
+    // the server rule stays: no contact, no listing — for an admin too.
+    const { contactName: _n, contactPhone: _p, ...noContact } = listingBody(await uploadThreePhotos(admin));
+    const res = await adminCreate(admin, noContact);
+    expect(res.status(), await res.text()).toBe(400);
+    expect(Object.keys((await res.json()).errors)).toEqual(expect.arrayContaining(['contactName', 'contactPhone']));
   });
 
   test('LISTING-ADM-004 — the same validators as a user: photos, new + damage, insulting name, phone format', async () => {

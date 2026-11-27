@@ -208,8 +208,8 @@ Sahibin qaydası (2026-11-25): admin elanı **istifadəçi necə yaradırsa elə
 
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
-| LISTING-ADM-001 | Admin paneli "Yeni elan" → istifadəçinin eyni forması açılır (kataloq kaskadı, eyni yükləmə, eyni mesajlar) | uyğunluq | ADMIN | e2e | `ADMU#LISTING-ADM-001` | 🐞 (FLOW §9 #14 — ayrıca sərbəst mətnli forma) |
-| LISTING-ADM-002 | Panelin göndərdiyi gövdə ilə elan yaranır | müsbət | ADMIN/BE | e2e (API) | `ADMA#LISTING-ADM-002` (forma kimi əlaqəsiz gövdə) | 🐞 (FLOW §9 #13 — 400) |
+| LISTING-ADM-001 | Admin paneli "Yeni elan" → istifadəçinin eyni forması açılır (kataloq kaskadı, eyni yükləmə, eyni mesajlar) | uyğunluq | ADMIN | e2e | `ADMU#LISTING-ADM-001` | ✅ (2026-11-27 — ortaq forma; FLOW §9 #14 düzəldi) |
+| LISTING-ADM-002 | Kontaktsız gövdə istifadəçininki kimi 400 ilə rədd olunur (ortaq forma kontaktı həmişə göndərir — REAL-CRT-004) | mənfi | ADMIN/BE | e2e (API) | `ADMA#LISTING-ADM-002` | ✅ (2026-11-27; əvvəl köhnə formanın 400-ü — FLOW §9 #13) |
 | LISTING-ADM-003 | Düzgün admin elanı dərhal `ACTIVE`, anonimə görünür | müsbət | E2E | e2e (API) | `ADMA#LISTING-ADM-003` | 📝 |
 | LISTING-ADM-004 | Admin üçün də eyni validatorlar: şəkil sayı, nömrə formatı, yeni+zədə, təhqiramiz ad | mənfi | E2E | e2e (API) | `ADMA#LISTING-ADM-004` | 📝 |
 | LISTING-ADM-005 | Admin elanı istifadəçiyə bağlayır (`userId`) → elan onun kabinetindədir, onun öz yükləmələri işlənə bilər | müsbət | E2E | e2e (API) | `ADMA#LISTING-ADM-005` | 📝 |
@@ -354,3 +354,4 @@ annotasiya ilə qeyd edir (`make-list-load-failed`); yekun qaçışda 0 dəfə.
 | 2026-11-26 | AI açıq (`E2E_AI_MODERATION=1`, dev Gemini/OpenAI açarları): `E2E_AI=1 npx playwright test --project=ai --workers=1` | 3 keçdi, 1 🐞: AI-001 Gemini APPROVE (əminlik 1.0), yeni satıcı → admin növbəsi; AI-002 Mazda fotoları Toyota elanında → GPT vision REVIEW; AI-003 hədə → OpenAI moderation REJECT; AI-004 → R4. Stend sonra AI söndürülü vəziyyətə qaytarıldı. |
 | 2026-11-26 | stend `fix/moderation-r1-r2-r4` (dev + R1/R2/R4), AI söndürülü: real public dəsti | 1-ci qaçış (soyuq): 23 keçdi, 2 düşdü (CRT-001 `/account` soyuq kompilyasiyası 5 s-dən uzun; REJ-010 DELETE Next proxy-də 5.2 s gözlədi — backend silmişdi), 4 serial atlandı; həmin 2 fayl isti stenddə **15/15**. REJ-012 ✅ (R1). Təsdiq/imtina 0.2–5.6 s (əvvəl 17–36 s, R2). CRT-004 işlədilmədi — admin ortaq forması dev-də yoxdur (`feat/shared-listing-form`). |
 | 2026-11-26 | eyni stend, AI açıq (yalnız AI-004) | ✅ 1/1: 5 müqayisə Camry Gemini APPROVE → admin təsdiqi; 900 AZN Camry → `price_outlier` REVIEW, JSON `kind=PRICE_OUTLIER`, adminə "Yeni elan moderasiyada", kartda oxunaqlı aralıq (R4). |
+| 2026-11-27 | stend `feat/shared-listing-form-v2` (ortaq forma + bugünkü dev), `E2E_LIGHT=1` | admin `create-listing` + `real-create`, `admin-api`, `real/create`, `buyer-publish`, `guest`, `validation`: **28/28 keçdi** (CRT-001 əvvəl prod CSP-nin :18080 şəkillərini bloklamasına görə düşdü — stend düzəldi, sonra 3/3). ADM-001 və ADM-002 ✅. |

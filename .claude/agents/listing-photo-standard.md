@@ -22,8 +22,8 @@ Reply in Azerbaijani, short and plain.
    (4000×3000→1024×768, 3000×4000→576×768, 1920×1080→1024×576, no enlargement) and the JPEG header
    (baseline, no EXIF, quality 87). A diff that edits these numbers without an owner decision in the
    document's log is a ❌, even if the test passes.
-3. **No client-side shaping.** Web: nothing in `apps/public/src/modules/dashboard/components/create-listing/`,
-   `apps/public/src/shared/hooks/useMediaUpload.ts` or `packages/shared/src/media/` resizes, re-encodes or crops
+3. **No client-side shaping.** Web: nothing in `packages/listing-form/src/` (the create-listing form and its upload code,
+   moved there from `apps/public` on 2026-11-25), `apps/public/src/shared/hooks/useMediaUpload.ts` or `packages/shared/src/media/` resizes, re-encodes or crops
    a listing photo (canvas `drawImage`+`toBlob`, `createImageBitmap` resize, a `resizeImage*` helper).
    Listing photos are sent raw with `uploadListingPhoto` → `POST /api/media/photos`.
    Mobile: `apps/mobile/lib/src/features/listings/data/image_picker_listing_media_picker.dart` has no

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   useGetModerationQueueQuery,
   useApproveCarMutation,
@@ -17,7 +18,7 @@ import { IconAction } from '@/shared/components/IconAction';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { Modal, useConfirm, useToast } from '@cars/ui/overlays';
 import { CarDetailModal } from '@/modules/cars/components/CarDetailModal';
-import { CarFormModal } from '@/modules/cars/components/CarFormModal';
+import type { AdminEditListingState } from '@/modules/cars/views/AdminEditListingView';
 import {
   DEFAULT_REJECT_PRESET,
   RejectReasonFields,
@@ -71,7 +72,8 @@ export function ModerationView() {
   const [rejectPreset, setRejectPreset] = useState<RejectPresetId>(DEFAULT_REJECT_PRESET);
   const [customRejectReason, setCustomRejectReason] = useState('');
   const [viewingId, setViewingId] = useState<number | null>(null);
-  const [editing, setEditing] = useState<AdminCar | null>(null);
+  // "Redaktə" opens the seller's own edit form (cars/:id/edit) and comes back to the queue
+  const navigate = useNavigate();
 
   function openReject(id: number) {
     setRejectTarget(id);
@@ -421,11 +423,10 @@ export function ModerationView() {
           onClose={() => setViewingId(null)}
           onEdit={(car) => {
             setViewingId(null);
-            setEditing(car);
+            navigate(`/cars/${car.id}/edit`, { state: { from: '/moderation' } satisfies AdminEditListingState });
           }}
         />
       )}
-      {editing && <CarFormModal car={editing} onClose={() => setEditing(null)} />}
     </div>
   );
 }

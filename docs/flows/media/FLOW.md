@@ -14,8 +14,8 @@ Qısaltmalar: `MS` = `backend/src/main/java/com/cars/media/MediaService.java`,
 `LML` = `…/media/ListingMediaLimits.java`, `CIV` = `…/media/CoverImageValidator.java`,
 `CS` = `backend/src/main/java/com/cars/car/CarService.java`, `SC` = `…/config/SecurityConfig.java`,
 `BAS` = `…/dealer/BusinessApplicationService.java`, `DSS` = `…/dealer/DealerSalonService.java`,
-`S3M` = `apps/public/src/modules/dashboard/components/create-listing/Step3Media.tsx`,
-`UMU` = `apps/public/src/shared/hooks/useMediaUpload.ts`, `CLV` = `apps/public/src/modules/dashboard/views/CreateListingView.tsx`,
+`S3M` = `packages/listing-form/src/create-listing/Step3Media.tsx`,
+`UMU` = `packages/listing-form/src/api/mediaApi.ts` (saytın `apps/public/src/shared/hooks/useMediaUpload.ts` faylı ona bağlanır; yükləmə vəziyyəti hook-u `packages/listing-form/src/media/useMediaUpload.ts`), `CLV` = `apps/public/src/modules/dashboard/views/CreateListingView.tsx`,
 `VMF` = `packages/shared/src/media/validateMediaFile.ts`,
 `FU` = `packages/ui/src/components/file-upload/FileUpload.tsx`,
 `ALMU` = `apps/mobile/lib/src/features/listings/data/api_listing_media_uploader.dart`.
@@ -95,13 +95,16 @@ Media-nı **saxlayan** (domenin istehlakçısı olan) endpoint-lər: `POST/PUT /
 
 ### 2.4 Admin panel (apps/admin)
 
-`src/shared/media/upload.ts` — eyni presign/PUT/confirm (fetch ilə); `CarFormModal.tsx:247` (elan şəkilləri,
-admin-in öz `{adminId}/photos/...` qovluğunda), `DealerFormModal.tsx:284-288` (logo/örtük + `import-url`).
-Xəta: `AdminMediaError` (addım, status, serverin gövdəsi) → `adminMediaErrorMessage` — serverin kodu öz mətni ilə
-(2026-10-31-dək `'presign failed'` / `'upload failed'` / `'confirm failed'`, MEDIA-ADMIN-001). Elan forması videonu
-`AdminListingVideoField` ilə yükləyir (web qaydaları, 90–600 s üçün başlanğıc saniyəsi + server kəsməsi) və mövcud
-videonu hər saxlamada göndərir — əvvəl admin redaktəsi sahibin videosunu silirdi (INV-018). Diler forması loqo/örtüyü
-`validateLogoFile`/`validateCoverFile` ilə yoxlayır. Siyahı: [`UPLOAD-INVENTORY.md`](UPLOAD-INVENTORY.md) §2.2.
+**Elan — yeni və redaktə** (`/cars/new`, `/cars/:id/edit`, 2026-11-25-dən): saytın formasının özü (`@cars/listing-form`,
+`S3M`/`UMU`) — şəkil `/media/photos`-dan (admin-in öz `{adminId}/photos/...` qovluğunda; elana bağlanarkən server
+`actingUserId` ilə qəbul edir), video presign/confirm + saytın kəsmə axını, admin klienti
+`apps/admin/src/services/client/adminHttp.ts` (sessiyanı panelin tək `trySilentRefresh`-i yeniləyir). Redaktə mövcud
+videonu hər saxlamada göndərir (INV-018, `listingToForm` → `formToRequest`). 2026-11-25-dək admin elan forması ayrı idi
+(`CarFormModal` + `AdminListingVideoField`, presign ilə) — silindi.
+**Diler forması:** `src/shared/media/upload.ts` — eyni presign/PUT/confirm (fetch ilə); `DealerFormModal.tsx:284-288`
+(logo/örtük + `import-url`). Xəta: `AdminMediaError` (addım, status, serverin gövdəsi) → `adminMediaErrorMessage` —
+serverin kodu öz mətni ilə (2026-10-31-dək `'presign failed'` / `'upload failed'` / `'confirm failed'`, MEDIA-ADMIN-001).
+Diler forması loqo/örtüyü `validateLogoFile`/`validateCoverFile` ilə yoxlayır. Siyahı: [`UPLOAD-INVENTORY.md`](UPLOAD-INVENTORY.md) §2.2.
 
 ## 3. Axınlar addım-addım
 
@@ -136,10 +139,10 @@ videonu hər saxlamada göndərir — əvvəl admin redaktəsi sahibin videosunu
 
 ### 3.2 Video — web (kəsmə ilə)
 
-1. `S3M.handleUploadVideo` (`S3M:244-252`): `validateListingVideoFile` (`VMF:149-186`: 200 MB, MIME, ftyp brendi —
+1. `S3M.handleUploadVideo` (`S3M:241-249`): `validateListingVideoFile` (`VMF:149-186`: 200 MB, MIME, ftyp brendi —
    HEIC/M4A rədd, `<video>` ilə müddət); 5 s-dən qısa və ya 600 s-dən uzun → xəta, modal açılmır.
 2. Hər etibarlı seçimdə `VideoTrimModal` açılır (≤ 90 s olsa da). Defolt seçim `[0, min(müddət, 90)]`.
-3. `handleTrimConfirm` (`S3M:258-277`): seçim tam mənbədirsə (±0,05 s) **trim parametri göndərilmir**; əks halda
+3. `handleTrimConfirm` (`S3M:255-274`): seçim tam mənbədirsə (±0,05 s) **trim parametri göndərilmir**; əks halda
    `trimStartSeconds/trimEndSeconds` confirm-ə əlavə olunur. Draft eyni.
 4. Backend `resolveVideoTrim` (`MS:1579-1616`): mənbə 5…90 s → trim nəzərə alınmır; 90…600 s → trim **tələb**
    (`media.video_trim_required`), aralıq 5…90 s və mənbə daxilində (+0,5 s tolerans) olmalıdır
@@ -329,7 +332,7 @@ yükləmədə yeni draft). **Mobil:** media faylları sahib/elan qovluğunda, la
 ## 6. Xətalar
 
 Cavab `{status, code, params?, timestamp}`; ölçü xətalarında `params` (məs. `width,height,min,max`). Web mətni:
-`resolveMediaUploadErrorMessage` (`UMU:99-111`) → şəbəkə/saxlanc → `getApiErrorMessage` (`ERROR_I18N_KEYS[code] ?? error.<code>`),
+`resolveMediaUploadErrorMessage` (`UMU:119-131`) → şəbəkə/saxlanc → `getApiErrorMessage` (`ERROR_I18N_KEYS[code] ?? error.<code>`),
 tapılmasa fallback "Yükləmə uğursuz oldu. Yenidən cəhd edin.". Mobil: elan mediasında `listingMediaFailureText` — eyni kodlara web-in mətnləri (2026-11-02-dən; əvvəl yalnız qırmızı plitə, MEDIA-MOB-020);
 logo/örtükdə `FailureMapper`.
 
@@ -417,7 +420,7 @@ bu güzəştin real zərərini göstərir, owner qərarı yenilənməlidir.**
 |---|---|---|---|
 | MEDIA-X-001 | qonaq qiymət yazan kimi `/login`-ə atılır (media axını qırılır) | `usePriceAssessment.tsx:38`, `SC` (qayda yoxdur) — **listing-agent / auth-agent** | `POST /api/cars/price-assessment`-i permitAll et və ya çağırışı `skipAuthRedirect` ilə et |
 | MEDIA-WEB-020 | qonaq logo linki yapışdıranda `/login`-ə atılır | `FU:217-255` | `deferUpload`-da linki pending kimi saxla, `flush()`-da yüklə |
-| MEDIA-WEB-012 | PUT 4xx də təkrarlanır | `UMU:71-93` | 4xx-i `catch`-dan kənarda at (və ya `catch`-da `MediaPutError(server,<500)`-ü yenidən at) |
+| MEDIA-WEB-012 | PUT 4xx də təkrarlanır | `UMU:79-101` | 4xx-i `catch`-dan kənarda at (və ya `catch`-da `MediaPutError(server,<500)`-ü yenidən at) |
 | MEDIA-I18N-004 | 5 media kodunun mətni yoxdur | `errorMessages.ts`, `mapApiError.ts` | az/en/ru `error.media.video_trim_*`, `draft_required`, `draft_rate_limit` əlavə et |
 | MEDIA-I18N-005 | sənəd limiti mətndə 10 MB, kodda 3 MB | `errorMessages.ts` | mətni 3 MB et |
 | ~~MEDIA-MOB-020~~ | düzəldildi 2026-11-02 (fix/mobile-upload-failure-reason) | — | — |
@@ -448,6 +451,7 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 
 | Tarix | Əvvəl → indi | Commit |
 |---|---|---|
+| 2026-11-25 | Web yükləmə kodu saytda idi (`apps/public/src/shared/hooks/useMediaUpload.ts`, `…/components/create-listing/Step3Media.tsx`) → `@cars/listing-form` paketinə köçdü (`src/api/mediaApi.ts`, `src/media/useMediaUpload.ts`, `src/create-listing/Step3Media.tsx`), admin də eyni kodu işlədəcək. **Davranış dəyişməyib:** sorğular, retry, CSRF, timeout, ölçü keşi eynidir (mexaniki diff ilə yoxlanıb); `S3M`/`UMU` sətir istinadları yeni fayllara uyğunlaşdırıldı. Foto standartı dəyişməyib | feat/shared-listing-form |
 | 2026-11-22 | **Skrinşot yoxlaması (ekran pikselləri).** Kənardan 8 %-lik sabit zolağa baxılırdı; telefon skrinşotunda status bar (saat, batareya) həmin zolağın içində olduğu üçün zolaq "tək rəngli" sayılmırdı → real Chromium-da çəkilmiş 84 həqiqi skrinşotdan 67-si keçirdi (telefonda qara/ağ fonlu baxış 40/40, sosial şəbəkə postu 20/20, saytımızın elan səhifəsi 4/4). İndi əlavə qayda: kənardan kənara tək rəngli piksel sətirləri/hündürlük + sütunları/en (kanal üzrə fərq ≤ 6, şəkil ən çox 2048 px-ə qədər **hamarlaşdırmadan** seçilir — kamera səs-küyü qalsın) ≥ **0.33** → skrinşot (`SCREEN_LINE_SHARE`, web `imageQuality.ts` ilə eyni). Ölçmə: 798 real elan fotosu ≤ 0.25, gecə ekspozisiyasına qaraldılmış nüsxələri ≤ 0.28; skrinşotlar ≥ 0.36 (PNG və WhatsApp kimi JPEG q70, 1600 px). **Əvvəl → indi:** skrinşot rədd 17/84 → 80/84 (JPEG nüsxələrdə də 80/84); real foto rədd 8/798 → 8/798 (16-11 divar düzəlişindən sonra; ondan əvvəl 19/798) (7 ağ çərçivəli kollaj + 1 video skrinşotu, əvvəlki kimi), qaraldılmış 1 → 1, 1.4× işıqlandırılmış 18 → 18; yalnız 1.9× həddən artıq işıqlandırılmış (səması tamamilə ağ) nüsxələrdə 41 → 46. Web və backend 5 dəstin hər faylında eyni qərar verir. **Tutulmayan:** saytın (ağ fonlu səhifə) skrinşotu — ağ səthləri piksel-piksel ağ studiya / həddən artıq işıqlı fotoya bənzəyir; "tək rəngli blok" qaydası sınandı və işıqlı fotolarda 66/798 səhv rədd verdiyi üçün götürülmədi. Ölçü, keyfiyyət, foto standartı dəyişməyib | feat/screenshot-pixel-check |
 | 2026-11-16 | Skrinşot yoxlaması (`looksLikeScreenshot`, web `imageQuality.ts` + server `MediaImageQualityProbe`) yalnız kənar zolağın dispersiyasına (< 120) baxırdı — studiyada çəkilmiş real salon fotolarında kənarlardakı ağ divar, ağ tavan və döşəmə "ekran zolağı" sayılırdı (Salam Avto-nun hər elanında 6 fotodan 2-si «Skrinşot və ekran şəkilləri qəbul edilmir» ilə düşürdü) → əlavə şərt: zolağın piksellərinin ≥ 85 %-i medianın ±4 daxilində olmalıdır (ekran zolağı tək rəngdir). Ölçülüb: 393 real fotoda divarlar 0.43–0.67, həqiqi video skrinşotunun zolaqları 0.89–1.00. Qayda yalnız sərtləşib — əvvəl keçən heç bir foto indi rədd olunmur; ölçü, keyfiyyət, foto standartı dəyişməyib | fix/dealer-audit-followups |
 | 2026-11-02 | App-da elan şəkli/videosu rədd olunanda plitə yalnız qırmızı olurdu, səbəb (`media.image_blurry`, ölçü və s.) `ListingMediaController.upload`-da itirdi → kod və `params` elementdə saxlanır, media bölməsində web-in mətni göstərilir (az/en/ru; şəkil ölçüsündə real ölçü və aralıq; şəbəkə kəsilməsi öz mətni; tanınmayan kod ümumi mətn); yenidən cəhd səbəbi silir, ləğvdə səbəb yoxdur (MEDIA-MOB-020, INV-014) | fix/mobile-upload-failure-reason |

@@ -10,7 +10,7 @@ import { useAuth } from '@/shared/contexts/AuthContext';
 import { AsyncStatus } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { accountApi } from '@/modules/account/services/accountApi';
-import { isValidOptionalEmail } from '@/modules/dashboard/components/create-listing/listingFormSchema';
+import { isValidOptionalEmail } from '@cars/listing-form/schema';
 
 interface Props {
   showDashboardBreadcrumb?: boolean;

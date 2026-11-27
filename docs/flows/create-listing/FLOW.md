@@ -201,7 +201,7 @@ Fərqlər:
 | Vəziyyət | yürüşdən hesablanır | əl ilə seçilir (`:354`) |
 | Zədə/rəng/hissə bayraqları | var | **yoxdur** |
 | Valyuta, yürüş vahidi | var | **yoxdur** (həmişə AZN, km) |
-| Əlaqə adı / nömrəsi | məcburi | **forma göndərmir**, server isə `@NotBlank` tələb edir (`CCR:72-79`) → koda görə paneldən yaratma həmişə 400 `validation.failed` (🐞 §9 #13) |
+| Əlaqə adı / nömrəsi | məcburi | **forma göndərmir**, server isə `@NotBlank` tələb edir (`CCR:72-79`) → koda görə paneldən yaratma həmişə 400 `validation.failed` (§9 #13 — 2026-11-27 ortaq forma ilə düzəldi) |
 | Şəkil yükləmə | `POST /api/media/photos` (xam fayl, bir sorğu), eyni şəkil iki dəfə bloku, sıra/örtük | `uploadFileViaPresign` presign → PUT → confirm (`apps/admin/src/shared/media/upload.ts`), təkrar bloku yoxdur |
 | Validasiya | `LFS` (§5.1) | öz `toRequest` (`:140-176`): yalnız yanacaq/qutu/vəziyyət və şəkil sayı |
 | Sifarişlə | dilerə, 7 şəkil, mənşə | `customsIncluded` seçimi (2026-11-04-də istifadəçidən çıxarılıb) |
@@ -339,8 +339,8 @@ Bu bölmədəki 🐞 hallar **kod oxunuşu ilə tapılıb**, testi yazılıb (`t
 | 9 | Elektrik avtomobil kataloqsuz yolda mühərrik həcmi tələb edir | `LFS:186` (yanacağa baxmır) | yoxlanmalı (mənbə formasına görə) |
 | 10 | Prod backend-də `ORDER_LISTINGS_ENABLED` təyin olunmayıbsa, web "Sifarişlə" göstərir, server 400 qaytarır | §5.2 | prod env yoxlanmayıb (credential yoxdur) |
 | 11 | Server şəhəri tələb etmir (web edir) | §5.1 | qərar lazımdır |
-| 13 | 🐞 Admin paneli forması əlaqə adı/nömrəsi göndərmir, server tələb edir → paneldən elan yaratmaq koda görə həmişə 400 `validation.failed` ("Məlumatlar düzgün deyil") | `CarFormModal.tsx` (contact sahəsi yoxdur), `CCR:72-79`, `AdminController.java:58-61` `@Valid` | LISTING-ADM-002 |
-| 14 | Admin forması istifadəçi axınının təkrarıdır (sərbəst mətnli marka/model, ayrı yükləmə, ayrı validasiya) — sahibin qərarı: tək axın | §3.7 | qərar verilib, yanaşma təsdiq gözləyir |
+| 13 | ✅ **Düzəldi 2026-11-27.** Əvvəl: admin paneli forması (`CarFormModal`) əlaqə adı/nömrəsi göndərmirdi, server tələb edir → paneldən yaratma həmişə 400. İndi: admin ortaq formadan (`@cars/listing-form`) istifadə edir, kontakt göndərilir; server qaydası (kontaktsız gövdə → 400) `LISTING-ADM-002` ilə yoxlanılır | `packages/listing-form`, `apps/admin/src/modules/cars/views/AdminCreateListingView.tsx` | düzəldi |
+| 14 | ✅ **Düzəldi 2026-11-27.** Əvvəl: admin forması istifadəçi axınının təkrarı idi (sərbəst mətnli marka/model, ayrı yükləmə, ayrı validasiya). İndi: tək axın — `/cars/new` və `/cars/:id/edit` saytın eyni formasıdır (kataloq kaskadı, eyni yükləmə, eyni yoxlamalar) | `packages/listing-form`, `LISTING-ADM-001`, `REAL-CRT-004` | düzəldi |
 | 12 | Web-də idempotentlik açarı yoxdur; şəbəkə timeout-u sonrası "yenidən cəhd" ikinci elan yarada bilər (server birincini saxlayıbsa) — təkrar-elan qoruyucusu (409) bunu adətən tutur | `CLV:282`, `LAG:110-118` | açıq |
 
 ## 10. Dəyişiklik tarixçəsi
