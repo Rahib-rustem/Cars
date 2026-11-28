@@ -113,6 +113,52 @@ void main() {
     expect(drafts.value?.contact.contactEmail, 'rahib@example.com');
     expect(controller.canContinueContactStep, isTrue);
   });
+
+  // LISTING-MOB-007 (FLOW §9 #16): a dealer's listing carries the salon's name
+  // and phone (the server stores them) — the form shows them, locked, as web.
+  testWidgets('a dealer sees the salon name/phone, locked and saved to the draft; '
+      'a private seller keeps editable fields', (tester) async {
+    final drafts = _Drafts();
+    final controller = ListingFormController(
+      ownerId: 42,
+      catalog: const _Catalog(),
+      drafts: drafts,
+      autoSelectDelay: Duration.zero,
+    );
+    await controller.initialize();
+    Widget app(({String name, String phone})? salon) => MaterialApp(
+          locale: const Locale('az'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: ListingContactSection(controller: controller, salonContact: salon),
+            ),
+          ),
+        );
+    TextField field(String key) => tester.widget<TextField>(find.byKey(Key(key)));
+    const lockedNote = 'Salon adı və nömrəsi elan üzrə dəyişdirilə bilmir.';
+
+    // private seller (or the salon not loaded yet): editable, nothing prefilled
+    await tester.pumpWidget(app(null));
+    expect(field('listingContactNameField').enabled, isTrue);
+    expect(find.text(lockedNote), findsNothing);
+    await tester.enterText(find.byKey(const Key('listingContactNameField')), 'Rahib');
+    await tester.pumpAndSettle();
+
+    // the salon arrives (an async load on the screen) → it replaces the typed name
+    await tester.pumpWidget(app((name: 'Avtoline Test Motors', phone: '050 000 01 01')));
+    await tester.pumpAndSettle();
+    expect(field('listingContactNameField').enabled, isFalse);
+    expect(field('listingContactPhoneField').enabled, isFalse);
+    expect(field('listingContactEmailField').enabled, isTrue, reason: 'email stays the seller\'s');
+    expect(find.text(lockedNote), findsNWidgets(2));
+    expect(field('listingContactNameField').controller!.text, 'Avtoline Test Motors');
+    expect(drafts.value?.contact.contactName, 'Avtoline Test Motors');
+    expect(drafts.value?.contact.contactPhone, '+994500000101');
+    expect(controller.canContinueContactStep, isTrue);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 final class _Catalog implements ListingCatalogRepository {

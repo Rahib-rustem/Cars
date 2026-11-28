@@ -59,11 +59,17 @@ test.describe('salon owner', () => {
   });
 
   test('LISTING-DLR-002 — the locked name field shows the salon name the listing will carry', async ({ page }) => {
-    // 🐞 FLOW §9 #1: mergeContactPrefill keeps the first value — the owner's own name from the
-    // session — so the locked field reads "Rauf Test (sahib)" while the server stores the salon name.
-    test.fail(true, 'BUG LISTING-DLR-002: the locked contact name shows the person, not the salon');
+    // FLOW §9 #1 (fixed 2026-11-27): the field used to read the owner's own name from the session.
     await readyDealerForm(page);
     await expect(page.getByLabel('Adınız *')).toHaveValue(SALON);
+  });
+
+  test('LISTING-DLR-009 — the info note names the active salon\'s own limits (50/200/50), not 5/10/5 alone', async ({ page }) => {
+    // FLOW §9 #5 (fixed 2026-11-28): a salon read the private seller's numbers.
+    await open(page, '/elanlar/yarat');
+    await page.getByRole('button', { name: 'Elan yerləşdirmə haqqında' }).click();
+    const note = page.getByRole('note', { name: 'Elan yerləşdirmə haqqında' });
+    await expect(note.getByText(/Aktiv salon: saatda 50, gündə 200 yeni elan; eyni anda ən çox 50 gözləmədə\./)).toBeVisible();
   });
 
   test('LISTING-DLR-003 — a client that sends another name, number or the Rəsmi badge is overruled by the server', async ({ page }) => {
@@ -122,9 +128,9 @@ test.describe('salon owner', () => {
     await page.getByLabel('Sifarişlə').check();
     await publishButton(page).click();
     expect(calls.count()).toBe(0);
-    // 🐞 FLOW §9 #2: the message is the generic "Minimum 3, maksimum 25 şəkil" — wrong for by-order.
-    test.fail(true, 'BUG LISTING-ORD-004: by-order photo minimum is shown as 3');
-    await expect(page.getByText(/7/).filter({ hasText: /şəkil/ }).first()).toBeVisible({ timeout: 5_000 });
+    // FLOW §9 #2 (fixed 2026-11-27): the message used to be the generic "Minimum 3, maksimum 25 şəkil".
+    await expect(page.getByText('Sifarişlə elan üçün 7–25 şəkil əlavə edin.', { exact: true })).toHaveCount(1);
+    await expect(page.getByText(/Minimum 3/)).toHaveCount(0);
   });
 });
 

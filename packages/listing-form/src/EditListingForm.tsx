@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Alert, Button, FormPageSkeleton } from '@cars/ui/components';
-import { RichTextEditor, getRichTextEditorLabels } from '@cars/ui/rich-text-editor';
 import { AsyncStatus, type Car, type CreateCarRequest, type VehicleMeta } from '@cars/types';
 import { getApiErrorMessage } from '@cars/shared/errors';
 import { useListingFormI18n } from './env/ListingFormEnv';
+import { ListingDescriptionField } from './create-listing/ListingDescriptionField';
 import {
   EMPTY_FORM,
   formToRequest,
@@ -220,13 +220,7 @@ export function EditListingForm({ listingId, load, submit, onDone, breadcrumb }:
 
       <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
         <h2 className="mb-4 text-sm font-semibold text-gray-900">{t('car.description')}</h2>
-        <RichTextEditor
-          placeholder={t('car.description.placeholder')}
-          value={form.description}
-          onChange={(description) => patch({ description })}
-          labels={getRichTextEditorLabels(t)}
-          minHeight={140}
-        />
+        <ListingDescriptionField value={form.description} onChange={(description) => patch({ description })} />
       </section>
 
       {submitError && <Alert variant="error">{submitError}</Alert>}

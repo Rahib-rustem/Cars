@@ -106,9 +106,37 @@ test.describe('create-listing — client validation', () => {
     expect(calls.count()).toBe(0);
   });
 
+  test('LISTING-VAL-017 — a description over 4000 characters: the counter and the reason, nothing sent', async ({ page }) => {
+    // FLOW §9 #7 (fixed 2026-11-28): the form had no limit and the server's 400 did not name the field.
+    test.setTimeout(120_000);
+    await authenticateBuyer(page);
+    const calls = watchCreateCalls(page);
+    await page.goto('/elanlar/yarat');
+    await fillVehicleDetailsUpToMedia(page, { mileage: uniqueMileage() });
+    await uploadPhotos(page, VALID_PHOTOS);
+    await nameInput(page).fill('Test Uzun Təsvir');
+    await phoneInput(page).fill('0501234571');
+    const editor = page.locator('#listing-section-description [contenteditable="true"]');
+    await editor.fill('a'.repeat(4001)); // + <p></p> = 4008 characters, as the server counts them
+    const counter = page.getByTestId('listing-description-counter');
+    await expect(counter).toHaveText('4008 / 4000 simvol (format daxil)');
+
+    await publishButton(page).click();
+
+    await expect(page.getByText('Təsvir çox uzundur: ən çox 4000 simvol (format daxil). Mətni qısaldın.')).toBeVisible();
+    await expect(page.locator('#listing-section-description')).toBeInViewport();
+    expect(calls.count()).toBe(0);
+
+    // shortened under the limit → the message goes and publish goes through
+    await editor.fill('Təmiz, qəzasız maşın.');
+    await expect(page.getByText(/Təsvir çox uzundur/)).toHaveCount(0);
+    await publishButton(page).click();
+    await expect(page.getByRole('heading', { name: 'Elan yaradıldı' })).toBeVisible({ timeout: 30_000 });
+    expect(calls.count()).toBe(1);
+  });
+
   test('LISTING-VAL-012 — fewer than 3 photos: one clear message, nothing sent', async ({ page }) => {
-    // 🐞 FLOW §9 #3: CreateListingView and Step3Media both render the same alert — two red boxes.
-    test.fail(true, 'BUG LISTING-VAL-012: the minimum-photos error is rendered twice');
+    // FLOW §9 #3 (fixed 2026-11-27): the form and Step3Media both rendered the same alert — two red boxes.
     await authenticateBuyer(page);
     const calls = watchCreateCalls(page);
     await page.goto('/elanlar/yarat');

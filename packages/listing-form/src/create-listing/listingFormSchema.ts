@@ -220,6 +220,9 @@ import {
 
 export { formatAzPhoneDisplay, isAzContactPhone, normalizeAzPhone, parseAzPhoneInput };
 
+/** Server limit on the description, formatting (HTML) included — `CreateCarRequest` `@Size(max = 4000)`. */
+export const LISTING_DESCRIPTION_MAX = 4000;
+
 export function validateStep2(f: ListingFormState): string[] {
   const errors: string[] = [];
   if (!f.price || Number(f.price) <= 0) errors.push('price');
@@ -240,6 +243,7 @@ export function validateStep2(f: ListingFormState): string[] {
   if (!isAzContactPhone(f.contactPhone)) errors.push('contactPhone');
   if (f.availableByOrder && orderListingMissingFields(f).length > 0) errors.push('orderSpecs');
   if (f.availableByOrder && !f.customsOrigin) errors.push('customsOrigin');
+  if (f.description.length > LISTING_DESCRIPTION_MAX) errors.push('description');
   return errors;
 }
 
@@ -312,7 +316,7 @@ export function validateStep3(f: ListingFormState): string[] {
   const errors: string[] = [];
   // Guest pending files are already represented as blob URLs in imageUrls.
   const imageCount = f.imageUrls.length;
-  const minImages = f.availableByOrder ? 7 : LISTING_MEDIA.minImages;
+  const minImages = f.availableByOrder ? LISTING_MEDIA.minImagesByOrder : LISTING_MEDIA.minImages;
   if (imageCount < minImages || imageCount > LISTING_MEDIA.maxImages) errors.push('photos');
   return errors;
 }

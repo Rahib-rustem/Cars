@@ -26,6 +26,7 @@ export { EditListingForm, type EditListingFormProps } from './EditListingForm';
 export { ColorMenu } from './create-listing/ColorMenu';
 export { CreateListingProgress } from './create-listing/CreateListingProgress';
 export { ListingContactFields } from './create-listing/ListingContactFields';
+export { ListingDescriptionField } from './create-listing/ListingDescriptionField';
 export { ListingDetailsForm } from './create-listing/ListingDetailsForm';
 export { ListingPriceLocationSection } from './create-listing/ListingPriceLocationSection';
 export { ListingResultModal } from './create-listing/ListingResultModal';

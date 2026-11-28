@@ -12,6 +12,7 @@ import com.cars.common.ListingHtmlSanitizer;
 import com.cars.common.PersonNameGuard;
 import com.cars.media.CarMedia;
 import com.cars.media.CarMediaRepository;
+import com.cars.media.ListingMediaLimits;
 import com.cars.media.MediaService;
 import com.cars.media.MediaType;
 import com.cars.notification.NotificationService;
@@ -591,7 +592,7 @@ public class CarService {
         if (dealer == null || !isEligibleOrderBusiness(dealer)) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_NOT_AUTHORIZED);
         }
-        if (requirePhotos && (request.getImageUrls() == null || request.getImageUrls().size() < 7)) {
+        if (requirePhotos && (request.getImageUrls() == null || request.getImageUrls().size() < ListingMediaLimits.MIN_IMAGES_BY_ORDER)) {
             throw ApiErrors.badRequest(ErrorCode.LISTING_ORDER_MIN_PHOTOS);
         }
         // The costs block is optional ("add customs and shipping to the price?"), so nothing

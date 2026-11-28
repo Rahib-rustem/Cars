@@ -1975,6 +1975,10 @@ class AppLocalizationsAz extends AppLocalizations {
       'Limitlər: saatda 5, gündə 10 yeni elan; eyni anda ən çox 5 gözləmədə.';
 
   @override
+  String get listingLimitsNoteDealer =>
+      'Aktiv salon: saatda 50, gündə 200 yeni elan; eyni anda ən çox 50 gözləmədə. Salon hələ aktiv deyilsə: saatda 5, gündə 10, ən çox 5 gözləmədə.';
+
+  @override
   String get listingInfoDescription =>
       'Məlumatları doldurun, şəkilləri yükləyin və elanı yoxlayın. Komissiya yoxdur.';
 
@@ -2161,6 +2165,10 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get listingContactPhoneInvalid =>
       'Düzgün mobil və ya şəhər nömrəsi daxil edin (məs: 050 123 45 67, 012 345 67 89).';
+
+  @override
+  String get listingContactDealerLocked =>
+      'Salon adı və nömrəsi elan üzrə dəyişdirilə bilmir.';
 
   @override
   String get listingContactEmail => 'E-poçt (istəyə bağlı)';
@@ -2415,6 +2423,69 @@ class AppLocalizationsAz extends AppLocalizations {
   @override
   String get listingSubmitError =>
       'Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin.';
+
+  @override
+  String get listingSubmitErrorRateLimit =>
+      'Elan yaratma limitinə çatdınız (saatlıq və ya gündəlik). Bir az sonra yenidən cəhd edin.';
+
+  @override
+  String get listingSubmitErrorPendingLimit =>
+      'Gözləmədə olan elan limitinə çatdınız. Mövcud elanlar yoxlanılana qədər gözləyin.';
+
+  @override
+  String get listingSubmitErrorDuplicate =>
+      'Bu avtomobil üçün oxşar elan artıq mövcuddur.';
+
+  @override
+  String get listingSubmitErrorAccountDisabled =>
+      'Hesabınız deaktiv edilib — elan yerləşdirmək olmur.';
+
+  @override
+  String get listingSubmitErrorDealerDisabled =>
+      'Bu salonun hesabı admin tərəfindən bloklanıb — salon adından əməliyyat etmək olmur.';
+
+  @override
+  String get listingSubmitErrorDealerPermission =>
+      'Bu əməliyyat sizin rolunuz üçün deyil — salonun sahibi və ya menecerindən xahiş edin.';
+
+  @override
+  String get listingSubmitErrorOrderNotAuthorized =>
+      'Bu marka üçün sifarişlə elan vermək səlahiyyətiniz yoxdur.';
+
+  @override
+  String get listingSubmitErrorOrderDisabled =>
+      'Sifarişlə elanlar hazırda aktiv deyil.';
+
+  @override
+  String get listingSubmitErrorOrderMinPhotos =>
+      'Sifarişlə elan üçün ən azı 7 şəkil lazımdır.';
+
+  @override
+  String get listingSubmitErrorNewConditionConflict =>
+      '0 km olan yeni avtomobil qəzalı, rənglənmiş və ya hissə üçün ola bilməz.';
+
+  @override
+  String get listingSubmitErrorNameProfane =>
+      'Adda təhqiredici və ya uyğunsuz söz ola bilməz.';
+
+  @override
+  String get listingSubmitErrorNotOwned => 'Bu elan sizə aid deyil.';
+
+  @override
+  String get listingSubmitErrorMediaNotAuthorized =>
+      'Şəkillərdən biri bu elana əlavə edilə bilmir. Şəkilləri silib yenidən yükləyin.';
+
+  @override
+  String get listingSubmitErrorInvalid =>
+      'Bəzi məlumatlar server tərəfindən qəbul edilmədi. Sahələri yoxlayıb yenidən cəhd edin.';
+
+  @override
+  String get listingSubmitErrorNetwork =>
+      'İnternet bağlantısı yoxdur. Bağlantını yoxlayıb yenidən cəhd edin.';
+
+  @override
+  String get listingSubmitErrorSessionExpired =>
+      'Sessiyanın vaxtı bitib. Yenidən daxil olub elanı göndərin.';
 
   @override
   String get listingSubmitLoginPrompt =>

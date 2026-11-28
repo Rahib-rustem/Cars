@@ -10,10 +10,19 @@ import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listi
 /// "Əlaqə məlumatları" card — name, phone and an optional email. Color
 /// lives in its own "Görünüş" card, and location/description moved to
 /// the price/description cards.
+///
+/// A dealer's name and phone are the salon's ([salonContact]): shown, saved
+/// to the draft and locked — the server stores the salon's on every dealer
+/// listing anyway, same as web's `dealerLocked` contact fields.
 class ListingContactSection extends StatefulWidget {
-  const ListingContactSection({required this.controller, super.key});
+  const ListingContactSection({
+    required this.controller,
+    this.salonContact,
+    super.key,
+  });
 
   final ListingFormController controller;
+  final ({String name, String phone})? salonContact;
 
   @override
   State<ListingContactSection> createState() => _ListingContactSectionState();
@@ -35,6 +44,30 @@ class _ListingContactSectionState extends State<ListingContactSection> {
     // a restored draft with a number that is not issued shows why at once
     _phoneRejected = normalizeAzPhone(value.contactPhone).isNotEmpty &&
         !isAzContactPhone(value.contactPhone);
+    _applySalonContact();
+  }
+
+  @override
+  void didUpdateWidget(ListingContactSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.salonContact != widget.salonContact) _applySalonContact();
+  }
+
+  void _applySalonContact() {
+    final salon = widget.salonContact;
+    if (salon == null) return;
+    final phone = parseAzPhoneInput(salon.phone);
+    _name.text = salon.name;
+    _phone.text = phone;
+    _phoneRejected = false;
+    // after this frame: called from initState/didUpdateWidget, i.e. mid-build
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final current = _current();
+      if (current.contactName != salon.name || current.contactPhone != phone) {
+        _update(current.copyWith(contactName: salon.name, contactPhone: phone));
+      }
+    });
   }
 
   @override
@@ -47,6 +80,7 @@ class _ListingContactSectionState extends State<ListingContactSection> {
 
   @override
   Widget build(BuildContext context) {
+    final locked = widget.salonContact != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -57,6 +91,7 @@ class _ListingContactSectionState extends State<ListingContactSection> {
           controller: _name,
           label: context.l10n.listingContactName,
           maxLength: 120,
+          locked: locked,
           onChanged: (value) => _current().copyWith(contactName: value),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -65,6 +100,7 @@ class _ListingContactSectionState extends State<ListingContactSection> {
           controller: _phone,
           label: context.l10n.listingContactPhone,
           keyboardType: TextInputType.phone,
+          locked: locked,
           // The visible field keeps whatever the user actually typed
           // (070 834 66 69, 0708346669, +994708346669 — anything), but
           // what's stored is always normalized to +994… first, same as
@@ -105,13 +141,19 @@ class _ListingContactSectionState extends State<ListingContactSection> {
     int? maxLength,
     int maxLines = 1,
     String? errorText,
+    bool locked = false,
   }) => TextField(
     key: key,
     controller: controller,
     keyboardType: keyboardType,
     maxLength: maxLength,
     maxLines: maxLines,
-    decoration: InputDecoration(labelText: label, errorText: errorText),
+    enabled: !locked,
+    decoration: InputDecoration(
+      labelText: label,
+      errorText: errorText,
+      helperText: locked ? context.l10n.listingContactDealerLocked : null,
+    ),
     onChanged: (value) => _update(onChanged(value)),
   );
 

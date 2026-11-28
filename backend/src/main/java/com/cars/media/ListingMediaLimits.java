@@ -6,6 +6,8 @@ package com.cars.media;
 public final class ListingMediaLimits {
 
     public static final int MIN_IMAGES = 3;
+    /** A by-order (Sifarişlə) listing must show the car from more angles (web: LISTING_MEDIA.minImagesByOrder). */
+    public static final int MIN_IMAGES_BY_ORDER = 7;
     public static final int MAX_IMAGES = 25;
     public static final int MAX_VIDEOS = 1;
 

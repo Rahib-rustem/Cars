@@ -4,11 +4,11 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { InfoIcon } from '@cars/ui/icons';
 import { useDismissOnOutside } from '@cars/ui/hooks/useDismissOnOutside';
 import { Alert, Button, cn } from '@cars/ui';
-import { RichTextEditor, getRichTextEditorLabels } from '@cars/ui/rich-text-editor';
 import { AsyncStatus, type AuthResponse, type Car, type CreateCarRequest, type Role } from '@cars/types';
 import { getApiErrorMessage, isNetworkOrTimeoutError } from '@cars/shared/errors';
 import { splitDisplayName } from '@cars/shared';
 import { useListingFormEnv } from './env/ListingFormEnv';
+import { ListingDescriptionField } from './create-listing/ListingDescriptionField';
 import {
   EMPTY_FORM,
   classifyCascadePatch,
@@ -273,7 +273,9 @@ export function CreateListingForm({
               ? 'listing-section-photos'
               : priceError
                 ? 'listing-section-price'
-                : null;
+                : allErrors.includes('description')
+                  ? 'listing-section-description'
+                  : null;
           if (targetId) {
             document.getElementById(targetId)?.scrollIntoView({
               behavior: 'smooth',
@@ -308,7 +310,6 @@ export function CreateListingForm({
       if (imageUrls.length === 0) {
         setFieldErrors(['photos']);
         setValidationAttempt((n) => n + 1);
-        setSubmitError(t('listing.validation.photos'));
         setSubmitStatus(AsyncStatus.ERROR);
         document.getElementById('listing-section-photos')?.scrollIntoView({
           behavior: 'smooth',
@@ -383,7 +384,13 @@ export function CreateListingForm({
                 <span aria-hidden="true" className="absolute -top-1.5 right-3.5 h-3 w-3 rotate-45 border-l border-t border-gray-200 bg-white" />
                 <p className="mb-2 font-semibold text-gray-900">{t('listing.create.infoTitle')}</p>
                 <p>{t('listing.create.subtitle')}</p>
-                <p className="mt-2">{t('listing.create.limitsNote')}</p>
+                {/* an admin's listings skip the volume limits (createCarAsAdmin), so the note is not theirs;
+                    a dealer's active salon has its own (ListingAbuseGuard salon quotas) */}
+                {user?.role !== 'ADMIN' && (
+                  <p className="mt-2">
+                    {t(user?.role === 'DEALER' ? 'listing.create.limitsNoteDealer' : 'listing.create.limitsNote')}
+                  </p>
+                )}
               </div>
             )}
           </div>
@@ -416,11 +423,7 @@ export function CreateListingForm({
                 {t('listing.publish.guestHint')}
               </Alert>
             )}
-            {fieldErrors.includes('photos') && (
-              <Alert variant="error" className="mb-4">
-                {t('listing.validation.photos')}
-              </Alert>
-            )}
+            {/* the photo error itself is Step3Media's — one message, next to the photos */}
             <Step3Media
               form={form}
               errors={fieldErrors}
@@ -435,15 +438,9 @@ export function CreateListingForm({
         )}
 
         {sectionsUnlocked && (
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
+          <div id="listing-section-description" className="scroll-mt-28 rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
             <h2 className="mb-4 text-lg font-semibold text-gray-900">{t('car.description')}</h2>
-            <RichTextEditor
-              placeholder={t('car.description.placeholder')}
-              value={form.description}
-              onChange={(description) => patch({ description })}
-              labels={getRichTextEditorLabels(t)}
-              minHeight={140}
-            />
+            <ListingDescriptionField value={form.description} onChange={(description) => patch({ description })} />
           </div>
         )}
 
