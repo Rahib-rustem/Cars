@@ -1388,7 +1388,7 @@ public class MediaService {
     private static int minEdgePxFor(String kind) {
         return switch (kind) {
             case "LOGO" -> ListingMediaLimits.MIN_LOGO_EDGE_PX;
-            case "COVER" -> ListingMediaLimits.MIN_COVER_EDGE_PX;
+            // COVER never gets here: it is checked by CoverImageValidator (≥ 1010×323 + ratio)
             default -> ListingMediaLimits.MIN_IMAGE_EDGE_PX;
         };
     }

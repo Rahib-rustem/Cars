@@ -34,7 +34,8 @@ public final class CoverImageValidator {
                 if (orientation >= 5 && orientation <= 8) {
                     int swap = width; width = height; height = swap;
                 }
-                if (width < MIN_WIDTH || height < MIN_HEIGHT || width > 10_000 || height > 10_000
+                if (width < MIN_WIDTH || height < MIN_HEIGHT
+                        || width > ListingMediaLimits.MAX_IMAGE_EDGE_PX || height > ListingMediaLimits.MAX_IMAGE_EDGE_PX
                         || (long) width * height > MAX_PIXELS)
                     throw ApiErrors.badRequest(ErrorCode.MEDIA_COVER_DIMENSIONS);
                 if (!DealerImageStandard.coverRatioOk(width, height))

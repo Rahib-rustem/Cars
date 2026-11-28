@@ -1,7 +1,8 @@
 package com.cars.media;
 
 /**
- * Listing media rules — keep in sync with {@code LISTING_MEDIA} in packages/shared.
+ * Listing media rules — keep in sync with {@code LISTING_MEDIA} in packages/shared and the mobile app;
+ * MediaLimitsParityTest fails when the copies differ (docs/flows/media/FLOW.md §5).
  */
 public final class ListingMediaLimits {
 
@@ -20,9 +21,7 @@ public final class ListingMediaLimits {
     public static final long MAX_IMAGE_PIXELS = 40_000_000L;
     /** Business logos are legitimately small (brand marks, favicons) — don't hold them to listing-photo size. */
     public static final int MIN_LOGO_EDGE_PX = 120;
-    /** Salon cover/banner photos are wide-format by design (e.g. 1500x500) — their short edge
-     * is expected to be much smaller than a listing photo's, so they get their own floor. */
-    public static final int MIN_COVER_EDGE_PX = 300;
+    // Salon covers have their own rule (≥ 1010×323, 2020:646 ± 5 %) in CoverImageValidator.
 
     public static final int MIN_VIDEO_SECONDS = 5;
     public static final int MAX_VIDEO_SECONDS = 90;

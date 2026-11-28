@@ -12,6 +12,16 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-27 — media: one comparison of the three image kinds + limits parity test — Done (branch chore/media-rules-single-table)
+- `ListingMediaLimits.MIN_COVER_EDGE_PX = 300` removed: it was never reached (COVER is checked by `CoverImageValidator`,
+  ≥ 1010×323 + 2020:646 ± 5 %) and misled readers. `CoverImageValidator` uses `MAX_IMAGE_EDGE_PX` instead of a literal
+  10 000 — same behaviour. No rule changed.
+- New `MediaLimitsParityTest`: server limits vs web/admin (`packages/shared/src/media`) vs app (`listing_media_asset.dart`,
+  `dealer_image_file.dart`); fails when a copy drifts (MEDIA-RULE-015).
+- Docs: `docs/flows/media/FLOW.md` §5.1 side-by-side table (listing photo / cover / logo: minimum, ratio, stored copy,
+  preview, server rule), history row; CASES MEDIA-RULE-015.
+- Affects: media-agent, dealer-agent (cover/logo), listing-agent.
+
 ## 2026-11-26 — moderation + admin + content: R4 / R1 / R2 from the real-data create-listing e2e — Done (branch fix/moderation-r1-r2-r4, not committed)
 - R4: `ListingModerationService` wrote plain text into jsonb (`raw_json`, `moderation_raw_json`) on price-outlier and
   AI hard-cap → whole moderation transaction rolled back, no decision, no admin notification (AI-on only = prod).
