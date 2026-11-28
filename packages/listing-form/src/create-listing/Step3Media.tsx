@@ -56,6 +56,7 @@ export function Step3Media({
 }: Props) {
   const { t } = useListingFormI18n();
   const { uploadListingPhoto, discardUpload } = useMediaApi();
+  const minImages = form.availableByOrder ? LISTING_MEDIA.minImagesByOrder : LISTING_MEDIA.minImages;
   const [uploadingUrls, setUploadingUrls] = useState<string[]>([]);
   // Set when a picked video is over 90s and needs the user to choose a window before upload.
   const [trimCandidate, setTrimCandidate] = useState<{ file: File; durationSeconds: number } | null>(null);
@@ -370,7 +371,7 @@ export function Step3Media({
         imageUrls={form.imageUrls}
         videoUrl={form.videoUrl}
         maxImages={LISTING_MEDIA.maxImages}
-        minImages={LISTING_MEDIA.minImages}
+        minImages={minImages}
         uploading={uploading || uploadingUrls.length > 0}
         uploadingUrls={uploadingUrls}
         uploadProgress={progress ? `${t('listing.media.uploading')} (${progress})` : undefined}
@@ -381,12 +382,16 @@ export function Step3Media({
         onUploadVideo={handleUploadVideo}
       />
 
-      {form.imageUrls.length < LISTING_MEDIA.minImages && (
-        <Alert variant="warning">{t('listing.media.minPhotosWarning')}</Alert>
+      {form.imageUrls.length < minImages && !errors.includes('photos') && (
+        <Alert variant="warning">
+          {t(form.availableByOrder ? 'listing.media.minPhotosWarningByOrder' : 'listing.media.minPhotosWarning')}
+        </Alert>
       )}
 
       {errors.includes('photos') && (
-        <Alert variant="error">{t('listing.validation.photos')}</Alert>
+        <Alert variant="error">
+          {t(form.availableByOrder ? 'listing.validation.photosByOrder' : 'listing.validation.photos')}
+        </Alert>
       )}
 
       {trimCandidate && (

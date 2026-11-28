@@ -12,8 +12,8 @@ interface CreateListingViewProps {
 
 /**
  * The site's contact prefill for a signed-in seller: the session's name/phone, then the account
- * summary, then (a dealer) the salon's name/phone — each source optional, a failed one keeps what
- * the earlier ones gave.
+ * summary; a dealer's salon name/phone replace both (the server stores the salon's). Each source
+ * is optional — a failed one keeps what the earlier ones gave.
  *
  * @param user - The signed-in user from the session.
  * @returns `contactName` / `contactPhone` to prefill (either may be missing).
@@ -38,10 +38,11 @@ async function loadSiteContactPrefill(user: Parameters<typeof contactPrefillFrom
   if (user.role === 'DEALER') {
     try {
       const dealer = await dashboardApi.getMyProfile();
-      prefill = mergeContactPrefill(prefill, {
-        name: dealer.companyName || null,
-        phone: dealer.phone || null,
-      });
+      // The salon's name/phone win over the person's: the server stores the salon's on every dealer listing.
+      prefill = mergeContactPrefill(
+        { contactName: dealer.companyName || undefined, contactPhone: dealer.phone || undefined },
+        { name: prefill.contactName, phone: prefill.contactPhone },
+      );
     } catch {
       /* keep prior prefill */
     }

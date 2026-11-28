@@ -172,6 +172,10 @@ up() {
     API_PROXY_TARGET="http://localhost:$BACKEND_PORT" NEXT_PUBLIC_API_URL="http://localhost:$BACKEND_PORT/api"
     NEXT_PUBLIC_SITE_URL="http://localhost:$PUBLIC_PORT" REVALIDATE_SECRET="$E2E_REVALIDATE_SECRET"
     NEXT_PUBLIC_DEV_WS_HOST="localhost:$BACKEND_PORT"
+    # the production build (E2E_NEXT_PROD / E2E_LIGHT) reads NEXT_PUBLIC_WS_HOST instead (ticket auth,
+    # as on prod). Without it the page dialled its own :13000, which serves no socket — no live
+    # notification ever arrived and REAL-REJ-009 waited 45 s for one (2026-11-27)
+    NEXT_PUBLIC_WS_HOST="localhost:$BACKEND_PORT"
     # production CSP (next build) only allows media from known hosts — the stand serves photos and
     # catalog icons from its own backend, so name it, or every <img> on :18080 is blocked
     MEDIA_CDN_BASE_URL="http://localhost:$BACKEND_PORT/media/files"

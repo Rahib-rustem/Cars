@@ -19,7 +19,7 @@ export function MainLayout() {
       <Sidebar mobileOpen={mobileNavOpen} onMobileClose={() => setMobileNavOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <TopBar onMenuClick={() => setMobileNavOpen(true)} />
-        <main ref={mainRef} className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <main ref={mainRef} className="flex-1 overflow-y-auto p-4 [--listing-form-sticky-top:-1rem] sm:p-6 sm:[--listing-form-sticky-top:-1.5rem]">
           <Outlet />
         </main>
       </div>

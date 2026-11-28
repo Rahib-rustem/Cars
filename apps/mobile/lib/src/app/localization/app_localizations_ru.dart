@@ -1985,6 +1985,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Лимиты: 5 в час, 10 в сутки; одновременно на модерации — не более 5.';
 
   @override
+  String get listingLimitsNoteDealer =>
+      'Активный салон: 50 в час, 200 в сутки; одновременно на модерации — не более 50. Салон ещё не активен: 5 в час, 10 в сутки, не более 5 на модерации.';
+
+  @override
   String get listingInfoDescription =>
       'Заполните данные, загрузите фотографии и проверьте объявление. Комиссии нет.';
 
@@ -2170,6 +2174,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get listingContactPhoneInvalid =>
       'Введите корректный мобильный или городской номер (напр. 050 123 45 67, 012 345 67 89).';
+
+  @override
+  String get listingContactDealerLocked =>
+      'Название и номер салона нельзя менять в объявлении.';
 
   @override
   String get listingContactEmail => 'Эл. почта (необязательно)';
@@ -2424,6 +2432,69 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get listingSubmitError =>
       'Объявление не отправлено. Проверьте данные и подключение, затем повторите попытку.';
+
+  @override
+  String get listingSubmitErrorRateLimit =>
+      'Достигнут лимит создания объявлений (в час или в сутки). Попробуйте позже.';
+
+  @override
+  String get listingSubmitErrorPendingLimit =>
+      'Достигнут лимит объявлений на проверке. Дождитесь проверки текущих.';
+
+  @override
+  String get listingSubmitErrorDuplicate =>
+      'Похожее объявление для этого автомобиля уже существует.';
+
+  @override
+  String get listingSubmitErrorAccountDisabled =>
+      'Ваш аккаунт отключён — размещать объявления нельзя.';
+
+  @override
+  String get listingSubmitErrorDealerDisabled =>
+      'Аккаунт этого салона заблокирован администратором — действовать от имени салона нельзя.';
+
+  @override
+  String get listingSubmitErrorDealerPermission =>
+      'Вашей роли это недоступно — обратитесь к владельцу или менеджеру салона.';
+
+  @override
+  String get listingSubmitErrorOrderNotAuthorized =>
+      'У вас нет права размещать объявления «на заказ» для этой марки.';
+
+  @override
+  String get listingSubmitErrorOrderDisabled =>
+      'Объявления «на заказ» сейчас недоступны.';
+
+  @override
+  String get listingSubmitErrorOrderMinPhotos =>
+      'Для объявления «на заказ» требуется минимум 7 фотографий.';
+
+  @override
+  String get listingSubmitErrorNewConditionConflict =>
+      'Новый автомобиль с пробегом 0 км не может быть аварийным, окрашенным или на запчасти.';
+
+  @override
+  String get listingSubmitErrorNameProfane =>
+      'В имени нельзя использовать оскорбления или неприемлемые слова.';
+
+  @override
+  String get listingSubmitErrorNotOwned => 'Это объявление вам не принадлежит.';
+
+  @override
+  String get listingSubmitErrorMediaNotAuthorized =>
+      'Одно из фото нельзя прикрепить к этому объявлению. Удалите фото и загрузите их заново.';
+
+  @override
+  String get listingSubmitErrorInvalid =>
+      'Сервер не принял некоторые данные. Проверьте поля и попробуйте снова.';
+
+  @override
+  String get listingSubmitErrorNetwork =>
+      'Нет подключения к интернету. Проверьте соединение и попробуйте снова.';
+
+  @override
+  String get listingSubmitErrorSessionExpired =>
+      'Сессия истекла. Войдите снова и отправьте объявление.';
 
   @override
   String get listingSubmitLoginPrompt =>

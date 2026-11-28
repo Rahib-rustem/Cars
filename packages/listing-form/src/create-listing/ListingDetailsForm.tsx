@@ -418,6 +418,15 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
   const transmissionAnswered = Boolean(form.transmissionId) || !(profile?.transmissions?.length);
   const showModification = showTransmission && transmissionAnswered && hasMods;
   const showEngineSpecs = !hasCascade && bodySelected;
+  // The no-catalog block folds into chips only once every answer it asks for is in (FLOW §9 #4):
+  // folding on fuel + gearbox alone hid an empty engine/horsepower — and the messages naming them.
+  // It stays open while the seller is typing in it, so the last keystroke doesn't fold it away.
+  const [engineSpecsFocused, setEngineSpecsFocused] = useState(false);
+  const engineSpecsAnswered = Boolean(
+    form.fuelType && form.transmission && form.engineSize.trim() && form.horsepower.trim(),
+  );
+  const engineSpecsOpen = showEngineSpecs && (!engineSpecsAnswered || engineSpecsFocused);
+  const engineSpecsFolded = showEngineSpecs && !engineSpecsOpen;
 
   const vehicleCoreReady = hasCascade
     ? Boolean(
@@ -863,9 +872,9 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
         || (showColorBlock && seatChoices.length > 0)) && (
         <FormGroup title={t('listing.create.step.specs')}>
           {(form.fuelTypeId || form.drivetrainId || form.transmissionId || form.modificationId
-            || (!hasCascade && Boolean(form.fuelType && form.transmission))) && (
+            || engineSpecsFolded) && (
             <SelectedChipRow>
-              {form.fuelTypeId || (!hasCascade && form.fuelType) ? (
+              {form.fuelTypeId || engineSpecsFolded ? (
                 <SelectedChip
                   id="fuelType"
                   fieldLabel={t('car.fuel')}
@@ -905,7 +914,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                   }}
                 />
               ) : null}
-              {form.transmissionId || (!hasCascade && form.transmission) ? (
+              {form.transmissionId || engineSpecsFolded ? (
                 <SelectedChip
                   id="transmission"
                   fieldLabel={t('car.transmission')}
@@ -1043,7 +1052,14 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
             />
           )}
 
-          {showEngineSpecs && !(form.fuelType && form.transmission) && (
+          {engineSpecsOpen && (
+            <div
+              // only a text field holds it open — a chip click is a finished answer
+              onFocus={(e) => setEngineSpecsFocused(e.target instanceof HTMLInputElement)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setEngineSpecsFocused(false);
+              }}
+            >
             <FormSection id="engineSpecs" label={t('listing.create.step.specs')} error={err('fuelType') || err('transmission')}>
               <EngineSpecCascade
                 fuelType={form.fuelType}
@@ -1059,6 +1075,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                 engineVolumes={meta?.engineVolumes}
               />
             </FormSection>
+            </div>
           )}
 
           {/* Models with no generation/modification catalog data (EngineSpecCascade above

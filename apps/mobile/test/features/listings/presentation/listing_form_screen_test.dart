@@ -28,6 +28,11 @@ import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_form_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_controller.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_policy.dart';
+import 'package:avtoline_mobile/src/features/listings/domain/listing_policy_repository.dart';
+import 'package:avtoline_mobile/src/features/salon/domain/salon_profile.dart';
+import 'package:avtoline_mobile/src/features/salon/domain/salon_repository.dart';
+import 'package:avtoline_mobile/src/features/salon/presentation/salon_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_controller.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_customs_preview.dart';
@@ -205,6 +210,38 @@ void main() {
       expect(find.textContaining('Limitlər:'), findsNothing);
     },
   );
+
+  // LISTING-MOB-007 / FLOW §9 #16: a dealer's form loads the salon for its locked
+  // contact, and the ⓘ note names the salon quotas (FLOW §9 #5), not 5/10/5 alone.
+  testWidgets('a dealer: the salon is loaded and the info note shows the salon limits', (
+    tester,
+  ) async {
+    final salon = _Salon();
+    final container = ProviderContainer(
+      overrides: [
+        listingCatalogRepositoryProvider.overrideWithValue(const _Catalog()),
+        listingDraftStoreProvider.overrideWithValue(_Drafts()),
+        listingRepositoryProvider.overrideWithValue(_Repo()),
+        authRepositoryProvider.overrideWithValue(
+          const _FakeAuth(user: AuthUser(id: 7, phone: '+994500000101', role: 'DEALER')),
+        ),
+        salonRepositoryProvider.overrideWithValue(salon),
+        listingPolicyRepositoryProvider.overrideWithValue(const _Policy()),
+        appEnvironmentProvider.overrideWithValue(AppEnvironment.development),
+        listingFormControllerProvider.overrideWith(_instantAutoSelectForm),
+      ],
+    );
+    addTearDown(container.dispose);
+    await container.read(sessionControllerProvider).restore();
+    await tester.pumpWidget(_app(container, const ListingFormScreen()));
+    await tester.pumpAndSettle();
+    expect(salon.calls, 1);
+
+    await tester.tap(find.byTooltip('Elan yerləşdirmə haqqında'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Aktiv salon: saatda 50, gündə 200'), findsOneWidget);
+    expect(find.text('Limitlər: saatda 5, gündə 10 yeni elan; eyni anda ən çox 5 gözləmədə.'), findsNothing);
+  });
 
   testWidgets('editing an existing listing still requires signing in first', (
     tester,
@@ -818,8 +855,12 @@ final class _Repo implements ListingRepository {
 }
 
 final class _FakeAuth implements AuthRepository {
+  const _FakeAuth({this.user});
+
+  final AuthUser? user;
+
   @override
-  Future<Result<AuthUser?>> restoreSession() async => const Success(null);
+  Future<Result<AuthUser?>> restoreSession() async => Success(user);
   @override
   Future<void> clearLocalSession() async {}
   @override
@@ -836,4 +877,35 @@ final class _FakeAuth implements AuthRepository {
     required String phone,
     required String code,
   }) async => const Success(AuthUser(id: 1, phone: '+994501112233'));
+}
+
+final class _Salon implements SalonRepository {
+  int calls = 0;
+
+  @override
+  Future<Result<DealerSalon>> getSalon() async {
+    calls++;
+    return const Success(DealerSalon(
+      dealerId: 1,
+      status: SalonStatus.active,
+      profileChangeStatus: SalonProfileChangeStatus.none,
+      verified: false,
+      tier: SalonTier.tier1,
+      published: SalonProfile(companyName: 'Avtoline Test Motors', phone: '+994500000101'),
+      canActivate: false,
+      canDeactivate: true,
+      canSubmit: false,
+      canEdit: true,
+    ));
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
+}
+
+final class _Policy implements ListingPolicyRepository {
+  const _Policy();
+
+  @override
+  Future<Result<ListingPolicy>> getPolicy() async => const Success(ListingPolicy.personal);
 }

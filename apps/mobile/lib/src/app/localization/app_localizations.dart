@@ -3718,6 +3718,12 @@ abstract class AppLocalizations {
   /// **'Limitlər: saatda 5, gündə 10 yeni elan; eyni anda ən çox 5 gözləmədə.'**
   String get listingLimitsNote;
 
+  /// No description provided for @listingLimitsNoteDealer.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv salon: saatda 50, gündə 200 yeni elan; eyni anda ən çox 50 gözləmədə. Salon hələ aktiv deyilsə: saatda 5, gündə 10, ən çox 5 gözləmədə.'**
+  String get listingLimitsNoteDealer;
+
   /// No description provided for @listingInfoDescription.
   ///
   /// In az, this message translates to:
@@ -4071,6 +4077,12 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Düzgün mobil və ya şəhər nömrəsi daxil edin (məs: 050 123 45 67, 012 345 67 89).'**
   String get listingContactPhoneInvalid;
+
+  /// No description provided for @listingContactDealerLocked.
+  ///
+  /// In az, this message translates to:
+  /// **'Salon adı və nömrəsi elan üzrə dəyişdirilə bilmir.'**
+  String get listingContactDealerLocked;
 
   /// No description provided for @listingContactEmail.
   ///
@@ -4514,6 +4526,102 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Elan göndərilmədi. Məlumatları və internet bağlantısını yoxlayıb yenidən cəhd edin.'**
   String get listingSubmitError;
+
+  /// No description provided for @listingSubmitErrorRateLimit.
+  ///
+  /// In az, this message translates to:
+  /// **'Elan yaratma limitinə çatdınız (saatlıq və ya gündəlik). Bir az sonra yenidən cəhd edin.'**
+  String get listingSubmitErrorRateLimit;
+
+  /// No description provided for @listingSubmitErrorPendingLimit.
+  ///
+  /// In az, this message translates to:
+  /// **'Gözləmədə olan elan limitinə çatdınız. Mövcud elanlar yoxlanılana qədər gözləyin.'**
+  String get listingSubmitErrorPendingLimit;
+
+  /// No description provided for @listingSubmitErrorDuplicate.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu avtomobil üçün oxşar elan artıq mövcuddur.'**
+  String get listingSubmitErrorDuplicate;
+
+  /// No description provided for @listingSubmitErrorAccountDisabled.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabınız deaktiv edilib — elan yerləşdirmək olmur.'**
+  String get listingSubmitErrorAccountDisabled;
+
+  /// No description provided for @listingSubmitErrorDealerDisabled.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu salonun hesabı admin tərəfindən bloklanıb — salon adından əməliyyat etmək olmur.'**
+  String get listingSubmitErrorDealerDisabled;
+
+  /// No description provided for @listingSubmitErrorDealerPermission.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu əməliyyat sizin rolunuz üçün deyil — salonun sahibi və ya menecerindən xahiş edin.'**
+  String get listingSubmitErrorDealerPermission;
+
+  /// No description provided for @listingSubmitErrorOrderNotAuthorized.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu marka üçün sifarişlə elan vermək səlahiyyətiniz yoxdur.'**
+  String get listingSubmitErrorOrderNotAuthorized;
+
+  /// No description provided for @listingSubmitErrorOrderDisabled.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişlə elanlar hazırda aktiv deyil.'**
+  String get listingSubmitErrorOrderDisabled;
+
+  /// No description provided for @listingSubmitErrorOrderMinPhotos.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişlə elan üçün ən azı 7 şəkil lazımdır.'**
+  String get listingSubmitErrorOrderMinPhotos;
+
+  /// No description provided for @listingSubmitErrorNewConditionConflict.
+  ///
+  /// In az, this message translates to:
+  /// **'0 km olan yeni avtomobil qəzalı, rənglənmiş və ya hissə üçün ola bilməz.'**
+  String get listingSubmitErrorNewConditionConflict;
+
+  /// No description provided for @listingSubmitErrorNameProfane.
+  ///
+  /// In az, this message translates to:
+  /// **'Adda təhqiredici və ya uyğunsuz söz ola bilməz.'**
+  String get listingSubmitErrorNameProfane;
+
+  /// No description provided for @listingSubmitErrorNotOwned.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu elan sizə aid deyil.'**
+  String get listingSubmitErrorNotOwned;
+
+  /// No description provided for @listingSubmitErrorMediaNotAuthorized.
+  ///
+  /// In az, this message translates to:
+  /// **'Şəkillərdən biri bu elana əlavə edilə bilmir. Şəkilləri silib yenidən yükləyin.'**
+  String get listingSubmitErrorMediaNotAuthorized;
+
+  /// No description provided for @listingSubmitErrorInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Bəzi məlumatlar server tərəfindən qəbul edilmədi. Sahələri yoxlayıb yenidən cəhd edin.'**
+  String get listingSubmitErrorInvalid;
+
+  /// No description provided for @listingSubmitErrorNetwork.
+  ///
+  /// In az, this message translates to:
+  /// **'İnternet bağlantısı yoxdur. Bağlantını yoxlayıb yenidən cəhd edin.'**
+  String get listingSubmitErrorNetwork;
+
+  /// No description provided for @listingSubmitErrorSessionExpired.
+  ///
+  /// In az, this message translates to:
+  /// **'Sessiyanın vaxtı bitib. Yenidən daxil olub elanı göndərin.'**
+  String get listingSubmitErrorSessionExpired;
 
   /// No description provided for @listingSubmitLoginPrompt.
   ///

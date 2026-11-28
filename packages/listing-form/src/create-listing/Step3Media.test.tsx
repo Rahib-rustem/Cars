@@ -257,3 +257,35 @@ describe('Step3Media — video trim flow', () => {
     });
   });
 });
+
+/** FLOW §9 #2 / #3 (2026-11-27): the photo-count message names the rule that applies, once. */
+describe('Step3Media — photo-count message', () => {
+  const photos = (n: number) => Array.from({ length: n }, (_, i) => `https://cdn.test/p${i}.jpg`);
+  function renderWith(patch: Partial<ListingFormState>, errors: string[]) {
+    render(
+      <ListingFormTestEnv dictionary={az}>
+        <Step3Media form={form(patch)} errors={errors} onChange={vi.fn()} ensureDraftId={makeEnsureDraftId()} />
+      </ListingFormTestEnv>,
+    );
+  }
+
+  it('a by-order listing with 4 photos asks for 7, not 3', () => {
+    renderWith({ availableByOrder: true, imageUrls: photos(4) }, []);
+    expect(screen.getByText(az['listing.media.minPhotosWarningByOrder'])).toBeInTheDocument();
+    expect(screen.queryByText(az['listing.media.minPhotosWarning'])).not.toBeInTheDocument();
+  });
+
+  it('a by-order publish attempt shows the 7–25 error once, without the yellow hint next to it', () => {
+    renderWith({ availableByOrder: true, imageUrls: photos(4) }, ['photos']);
+    expect(screen.getAllByText(az['listing.validation.photosByOrder'])).toHaveLength(1);
+    expect(screen.queryByText(az['listing.validation.photos'])).not.toBeInTheDocument();
+    expect(screen.queryByText(az['listing.media.minPhotosWarningByOrder'])).not.toBeInTheDocument();
+  });
+
+  it('a regular listing keeps the 3–25 rule and needs no hint at 3 photos', () => {
+    renderWith({ imageUrls: photos(3) }, []);
+    expect(screen.queryByText(az['listing.media.minPhotosWarning'])).not.toBeInTheDocument();
+    renderWith({ imageUrls: photos(2) }, ['photos']);
+    expect(screen.getAllByText(az['listing.validation.photos'])).toHaveLength(1);
+  });
+});

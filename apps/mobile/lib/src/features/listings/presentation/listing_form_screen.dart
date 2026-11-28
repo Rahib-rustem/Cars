@@ -11,6 +11,7 @@ import 'package:avtoline_mobile/src/features/auth/presentation/session/session_c
 import 'package:avtoline_mobile/src/features/listings/domain/listing_vehicle_selection.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_media_coordinator.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/listing_providers.dart';
+import 'package:avtoline_mobile/src/features/listings/presentation/listing_submit_failure_text.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_vehicle_section.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_appearance_section.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_market_section.dart';
@@ -23,6 +24,8 @@ import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listi
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_video_trim_screen.dart';
 import 'package:avtoline_mobile/src/features/listings/domain/listing_media_asset.dart';
 import 'package:avtoline_mobile/src/features/listings/presentation/widgets/listing_review_section.dart';
+import 'package:avtoline_mobile/src/features/salon/presentation/salon_providers.dart';
+import 'package:avtoline_mobile/src/core/result/result.dart';
 
 /// A single continuously scrolling page — no per-step "next" button. Each
 /// section reveals the next one as soon as its prerequisites are met, and
@@ -73,10 +76,42 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
   /// well after this build already ran).
   String? _trimHandledForLocalId;
 
+  /// A dealer's salon name/phone — what the server stores on every dealer
+  /// listing (CarService: companyName; salon phone, else the sign-in
+  /// phone). Null for a private seller, or while/if the salon can't be
+  /// loaded: the fields then stay the seller's own, as on web.
+  ({String name, String phone})? _salonContact;
+
   int _initialOwnerId() {
     final session = ref.read(sessionControllerProvider);
     if (session.status == SessionStatus.authenticated) return session.user!.id;
     return _isEdit ? -1 : anonymousListingOwnerId;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadSalonContact());
+  }
+
+  Future<void> _loadSalonContact() async {
+    final user = ref.read(sessionControllerProvider).user;
+    if (user == null || user.role != 'DEALER') return;
+    final result = await ref.read(salonRepositoryProvider).getSalon();
+    if (!mounted) return;
+    switch (result) {
+      case Success(value: final salon):
+        final name = salon.published.companyName?.trim() ?? '';
+        final salonPhone = salon.published.phone?.trim() ?? '';
+        if (name.isEmpty) return;
+        setState(() => _salonContact = (
+              name: name,
+              phone: salonPhone.isNotEmpty ? salonPhone : user.phone,
+            ));
+      case Failure(failure: final failure):
+        // the fields stay editable; the server still stores the salon's
+        debugPrint('listing form: salon contact not loaded — $failure');
+    }
   }
 
   @override
@@ -331,7 +366,12 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                         const SizedBox(height: AppSpacing.sm),
                         Text(context.l10n.listingInfoDescription),
                         const SizedBox(height: AppSpacing.sm),
-                        Text(context.l10n.listingLimitsNote),
+                        // an active salon has its own quotas (ListingAbuseGuard)
+                        Text(
+                          session.user?.role == 'DEALER'
+                              ? context.l10n.listingLimitsNoteDealer
+                              : context.l10n.listingLimitsNote,
+                        ),
                       ],
                     ),
                   ),
@@ -415,7 +455,10 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
                   const SizedBox(height: AppSpacing.lg),
                   KeyedSubtree(
                     key: _contactKey,
-                    child: ListingContactSection(controller: controller),
+                    child: ListingContactSection(
+                      controller: controller,
+                      salonContact: _salonContact,
+                    ),
                   ),
                 ],
                 if (contactReady) ...[
@@ -467,7 +510,10 @@ class _ListingFormScreenState extends ConsumerState<ListingFormScreen> {
       minimumImages: form.minimumImages,
     );
     if (!mounted) return null;
-    return ok ? null : context.l10n.listingSubmitError;
+    if (ok) return null;
+    // the real cause stays visible to whoever debugs it, even when it has no text of its own
+    debugPrint('listing submit failed: ${submit.failure?.code} (${submit.failure?.statusCode})');
+    return listingSubmitFailureText(context.l10n, submit.failure);
   }
 
   String _title(BuildContext context) => widget.listingId == null

@@ -291,17 +291,24 @@ export async function adminPage(browser: Browser): Promise<Page> {
 /**
  * A write over HTTP in the page's own session, with a fresh CSRF token. The open page fetches
  * /api/auth/csrf on its own and replaces the cookie, so a token read a moment earlier can be stale;
- * the server then answers a silent 403 `auth.forbidden` (CSRF failures are not logged —
- * JsonAccessDeniedHandler). One retry with a new token, exactly like the site's api-client does.
+ * the server then answers 403 `auth.csrf_invalid` (logged as "CSRF refused … token mismatch").
+ * Up to three tries with a new token each (the site's api-client retries once).
  */
 async function writeWithCsrf(
   page: Page,
   send: (headers: Record<string, string>) => Promise<import('@playwright/test').APIResponse>,
 ): Promise<import('@playwright/test').APIResponse> {
-  const first = await send(await apiCsrf(page.request));
-  if (first.status() !== 403) return first;
-  test.info().annotations.push({ type: 'csrf-retry', description: `${first.url()} answered 403 once; retried with a new token` });
-  return send(await apiCsrf(page.request));
+  // Since the stand's live notifications work (2026-11-28) the open page's own requests can rotate
+  // XSRF-TOKEN in the shared cookie jar right between our GET /auth/csrf and the write — twice
+  // within 30 ms was seen. So: let the page settle, then up to three tries, each with a fresh token.
+  await page.waitForLoadState('networkidle').catch(() => undefined);
+  let res = await send(await apiCsrf(page.request));
+  for (let attempt = 2; attempt <= 3 && res.status() === 403; attempt++) {
+    test.info().annotations.push({ type: 'csrf-retry', description: `${res.url()} answered 403; try ${attempt} with a new token` });
+    await page.waitForTimeout(500);
+    res = await send(await apiCsrf(page.request));
+  }
+  return res;
 }
 
 /** Owner creates a listing over HTTP with the car's real photos (for moderation cases). */

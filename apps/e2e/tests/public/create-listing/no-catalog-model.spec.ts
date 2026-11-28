@@ -108,7 +108,7 @@ test.describe('create-listing — model without catalog generations', () => {
     await specs.getByRole('button', { name: 'Benzin', exact: true }).click();
     await specs.getByPlaceholder('150').waitFor();
     // hp and engine untouched — but the gearbox must still be chosen for the rest of the form to open
-    test.fail(true, 'BUG LISTING-NOCAT-002 (FLOW §9 #4): choosing the gearbox hides the engine/horsepower block, so their messages have nowhere to show');
+    // FLOW §9 #4 (fixed 2026-11-27): choosing the gearbox used to fold the block with engine/hp empty
     await specs.getByRole('button', { name: 'Avtomat', exact: true }).click();
     await restOfTheForm(page);
 

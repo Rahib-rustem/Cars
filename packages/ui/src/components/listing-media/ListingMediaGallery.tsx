@@ -112,7 +112,9 @@ export function ListingMediaGallery({
   }
 
   return (
-    <div className={cn('space-y-8', className)}>
+    // relative: keeps the sr-only file inputs (position: absolute) inside the gallery — without it they
+    // land at the page root and stretch a fixed-height shell (admin) far past the screen
+    <div className={cn('relative space-y-8', className)}>
       <PhotoUploadSlots
         imageUrls={imageUrls}
         maxImages={maxImages}
