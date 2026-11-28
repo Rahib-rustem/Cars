@@ -137,7 +137,10 @@ function buildProductionCsp(): string {
   // in the console). Confirmed live: browsers do NOT treat an https:// source as covering
   // wss:// here despite what the Fetch spec's scheme-upgrade note suggests — list both explicitly.
   const wsHost = process.env.NEXT_PUBLIC_WS_HOST?.trim();
-  const wsConnectHost = wsHost ? `https://${wsHost} wss://${wsHost}` : '';
+  // A plain-http local stand (scripts/e2e/stack.sh) dials ws://, which wss:// does not cover —
+  // allowed for a localhost host only, never a real one.
+  const wsLocal = wsHost && /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(wsHost) ? ` ws://${wsHost}` : '';
+  const wsConnectHost = wsHost ? `https://${wsHost} wss://${wsHost}${wsLocal}` : '';
 
   // Only widen the CSP for Google Analytics when it's actually configured.
   const gaEnabled = !!process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();

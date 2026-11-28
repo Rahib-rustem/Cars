@@ -2,6 +2,8 @@
 
 export const LISTING_MEDIA = {
   minImages: 3,
+  /** A by-order (Sifarişlə) listing needs more angles — server: ListingMediaLimits.MIN_IMAGES_BY_ORDER. */
+  minImagesByOrder: 7,
   maxImages: 25,
   maxVideos: 1,
   maxImageBytes: 10 * 1024 * 1024,

@@ -12,6 +12,28 @@ Shared, append-only log for the domain agents in this directory (`catalog-agent`
 
 ```
 
+## 2026-11-28 — listing + media + dealer + mobile: create-listing known bugs — Done (branch fix/create-listing-known-bugs, not committed)
+- Web dealer contact: the salon's name/phone now win over the person's in the prefill (`CreateListingView`).
+- By-order minimum 7 photos in one constant: `LISTING_MEDIA.minImagesByOrder` (web) / `ListingMediaLimits.MIN_IMAGES_BY_ORDER`
+  (server, was a `< 7` literal in `CarService`). Form shows "minimum 7" and the photo error once (was twice, and "Minimum 3").
+- No-catalog model: the engine block folds only when all four answers are filled.
+- Shared form inside a scrolling container (admin `<main>`): `scrollToListingSection` scrolls the nearest scroll parent;
+  `ListingMediaGallery`/`FileUpload` roots are `relative` (their `sr-only` inputs stretched the admin page to 2621 px);
+  sticky bar uses `--listing-form-sticky-top`. `@cars/ui` `Tabs` scrolls horizontally (admin catalog only user).
+- Admin limit: owner's decision — none (server already skipped `ListingAbuseGuard` in `createCarAsAdmin`); the info note
+  no longer shows "Limitlər: saatda 5…" to role ADMIN.
+- Mobile dealer contact: `ListingFormScreen` loads the salon for a DEALER session; `ListingContactSection(salonContact:)`
+  fills and locks name/phone (new l10n key `listingContactDealerLocked`, az/en/ru).
+- Guest draft claim (LISTING-SEC-006): left as is by decision — sending the draftId does not help, it is inside the photo URL.
+  A real fix needs a separate draft secret (DB + server + web + mobile). Media domain: not touched.
+- Limit texts (FLOW §9 #5): ⓘ note has a dealer variant (`listing.create.limitsNoteDealer` / mobile `listingLimitsNoteDealer`,
+  active salon 50/200/50); the 429 messages no longer carry numbers (always true, also for import-draft publish).
+- Description (FLOW §9 #7): `ListingDescriptionField` (create + edit) — counter, error over `LISTING_DESCRIPTION_MAX` = 4000
+  (HTML included, = server `@Size`), `validateStep2` blocks publish with `description`.
+- Mobile submit errors (FLOW §9 #19): `listingSubmitFailureText` maps the server code to web's words (was one generic line for every failure); unknown code keeps the general line and is logged.
+- e2e stand: `NEXT_PUBLIC_WS_HOST` set, CSP allows `ws://` for a localhost WS host only (prod is wss, unaffected).
+- Affects: listing-agent, media-agent (gallery/FileUpload `relative` only), dealer-agent (contact), auth-agent (none — ws-ticket fine).
+
 ## 2026-11-26 — moderation + admin + content: R4 / R1 / R2 from the real-data create-listing e2e — Done (branch fix/moderation-r1-r2-r4, not committed)
 - R4: `ListingModerationService` wrote plain text into jsonb (`raw_json`, `moderation_raw_json`) on price-outlier and
   AI hard-cap → whole moderation transaction rolled back, no decision, no admin notification (AI-on only = prod).

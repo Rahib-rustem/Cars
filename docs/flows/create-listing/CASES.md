@@ -6,7 +6,7 @@
 ## Xülasə
 
 - **Son yoxlama:** 2026-11-25, budaq `docs/create-listing-flow`.
-- **Cəmi hal:** 116 (+5 təkrar istinad sətri) — ✅ 23 · ✅ BE + 📝 E2E 7 · 📝 60 · 🐞 6 · ⚠️ 4 · ❌ 15 · 🚫 1.
+- **Cəmi hal:** 120 (+5 təkrar istinad sətri) — ✅ 35 · ✅ BE + 📝 E2E 7 · 📝 60 · 🐞 2 · ⚠️ 4 · ❌ 11 · 🚫 1.
   2026-11-25: əvvəl admin tərəfi yox idi (101 hal) → `ADM` qrupu əlavə olundu (15 hal).
 - **📝 = yazılıb, hələ işlədilməyib.** Sahibin göstərişi ilə (2026-11-25: "test axını qur amma işlətmə") yeni e2e
   testləri qaçırılmayıb; README §3-ün tələb etdiyi qırmızı→yaşıl (mutasiya) sübutu da hələ yoxdur. İlk qaçışdan sonra
@@ -64,7 +64,7 @@ Mobil (`apps/mobile/test/features/listings/…`): `LSCT` = `presentation/listing
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
 | LISTING-NOCAT-001 | Nəsli olmayan model → yanacaq/mühərrik/at gücü/qutu soruşulur, mühərrik cc ilə saxlanır, `generationId` boş | müsbət | E2E | e2e | `NC#LISTING-NOCAT-001` (model stenddən API ilə tapılır, tapılmasa xəta) | 📝 |
-| LISTING-NOCAT-002 | Mühərrik və at gücü boş → hər ikisinin mesajı görünür, sorğu yoxdur | mənfi | E2E | e2e | `NC#LISTING-NOCAT-002` | 🐞 (FLOW §9 #4, `test.fail`) |
+| LISTING-NOCAT-002 | Mühərrik və at gücü boş → hər ikisinin mesajı görünür, sorğu yoxdur | mənfi | E2E | e2e | `NC#LISTING-NOCAT-002` | ✅ (2026-11-27 — FLOW §9 #4 düzəldi) |
 | LISTING-NOCAT-003 | Elektrik avtomobil kataloqsuz yolda mühərrik həcmi tələb olunmamalıdır (sifarişlə kalkulyatorunda olmur) | kənar | WEB | unit | `LFST#lets an electric car skip the engine size` yalnız sifarişlə üçündür; `validateStep1` üçün test yoxdur | ❌ (FLOW §9 #9) |
 
 ## Klient validasiyası — `VAL`
@@ -82,12 +82,12 @@ Mobil (`apps/mobile/test/features/listings/…`): `LSCT` = `presentation/listing
 | LISTING-VAL-009 | Qiymət 0 → qiymət mesajı | kənar | E2E | e2e | `VAL#LISTING-VAL-009…011, 013` | 📝 |
 | LISTING-VAL-010 | Səhv nömrə ("123") → "Düzgün mobil nömrə daxil edin (məs: 050 123 45 67)." | mənfi | E2E | e2e | eyni test | 📝 |
 | LISTING-VAL-011 | Səhv VIN → "VIN kod 17 simvol olmalıdır (I, O, Q hərfləri olmadan)."; təhqiramiz ad → öz mesajı | mənfi | E2E | e2e | eyni test | 📝 |
-| LISTING-VAL-012 | 3-dən az şəkil → mesaj **bir dəfə** görünür, sorğu yoxdur | mənfi | E2E | e2e | `VAL#LISTING-VAL-012` | 🐞 (FLOW §9 #3, iki dəfə görünür) |
+| LISTING-VAL-012 | 3-dən az şəkil → mesaj **bir dəfə** görünür, sorğu yoxdur | mənfi | E2E | e2e | `VAL#LISTING-VAL-012` | ✅ (2026-11-27 — FLOW §9 #3 düzəldi, bir dəfə) |
 | LISTING-VAL-013 | Qiymət sahəsinə "-" yazmaq olmur ("-500" → "500") | kənar | E2E | e2e | `VAL#LISTING-VAL-009…011, 013` | 📝 |
 | LISTING-VAL-014 | Yürüş 0 (yeni) + "Vuruğu var" → "0 km olan yeni avtomobil…" mesajı, sorğu yoxdur | mənfi | E2E | e2e | `VAL#LISTING-VAL-014` | 📝 |
 | LISTING-VAL-015 | Tək səhv sahə düzəldilir → mesaj itir, eyni forma bir sorğu ilə dərc olunur | müsbət | E2E | e2e | `VAL#LISTING-VAL-015` | 📝 |
 | LISTING-VAL-016 | Validasiya qaydaları: VIN normallaşdırma, şərtlər, sifarişlə tələbləri, redaktədə kilidli sahələr | unit | WEB | unit | `LFST#*` (17 test) | ✅ |
-| LISTING-VAL-017 | Təsvir 4000 simvoldan uzun → formada xəbərdarlıq/sayğac | kənar | WEB | — | — (klient limiti yoxdur, FLOW §9 #7) | ❌ |
+| LISTING-VAL-017 | Təsvir 4000 simvoldan uzun → formada xəbərdarlıq/sayğac | kənar | WEB | unit+e2e | `ListingDescriptionField.test` + `VAL#LISTING-VAL-017` (4008/4000, mesaj, sorğu yox; qısaldınca dərc) | ✅ (2026-11-28 — FLOW §9 #7) |
 
 ## Qiymət, nişanlar, təsvir — `PRC`
 
@@ -133,12 +133,13 @@ Mobil (`apps/mobile/test/features/listings/…`): `LSCT` = `presentation/listing
 | ID | Hal | Növ | Platforma | Səviyyə | Test | Vəziyyət |
 |---|---|---|---|---|---|---|
 | LISTING-DLR-001 | Sahib dərc edir → ad = salon adı, nömrə = salon nömrəsi, "Salon" nişanı, sahələr deaktiv, `/dashboard/listings` | müsbət | E2E | e2e | `DLR#LISTING-DLR-001` | 📝 |
-| LISTING-DLR-002 | Deaktiv "Adınız" sahəsi salon adını göstərir | UI-vəziyyət | E2E | e2e | `DLR#LISTING-DLR-002` | 🐞 (FLOW §9 #1, `test.fail`) |
+| LISTING-DLR-002 | Deaktiv "Adınız" sahəsi salon adını göstərir | UI-vəziyyət | E2E | e2e | `DLR#LISTING-DLR-002` | ✅ (2026-11-27 — FLOW §9 #1 düzəldi) |
 | LISTING-DLR-003 | Klient başqa ad/nömrə/Rəsmi/VIN-yoxlanılıb göndərir → server salonunkunu yazır, nişanları özü hesablayır | təhlükəsizlik | E2E | e2e (API) | `DLR#LISTING-DLR-003` | 📝 |
 | LISTING-DLR-004 | Komanda üzvü (satıcı) salon adından dərc edir, elan kimin yaratdığını saxlayır | müsbət | E2E | e2e | `DLR#LISTING-DLR-004` | 📝 |
 | LISTING-DLR-005 | Diler `/elanlar/yarat`-dan dərc edir → yenə `/dashboard/listings` | müsbət | E2E | e2e | `DLR#LISTING-DLR-005` | 📝 |
 | LISTING-DLR-006 | Aktiv salon: "Salon" var; aktiv olmayan salon: yoxdur | müsbət | BE | inteqrasiya | `CSOL#activeShowroom_inStockListing_isNotForcedByOrder_andGetsSalonChip`, `CSOL#inactiveDealer_inStockListing_hasNoSalonChip` | ✅ |
 | LISTING-DLR-007 | Rəsmi yalnız həmin marka üçün aktiv icazə ilə; ləğv/gözləyən icazə və ya bayraqsız icazə → yox | təhlükəsizlik | BE | inteqrasiya | `CSOL#officialDealer_*` (4 test), `CSOL#grantWithoutOfficialFlag_isNotOfficial` | ✅ |
+| LISTING-DLR-009 | ⓘ qeydi dilerə aktiv salonun limitini (50/200/50) göstərir | i18n | E2E | e2e | `DLR#LISTING-DLR-009` | ✅ (2026-11-28) |
 | LISTING-DLR-008 | Bloklanmış salonun üzvü yarada bilmir → 403 `dealer.disabled` | təhlükəsizlik | BE | inteqrasiya | — (yaratma üçün ayrıca test yoxdur; `DealerAccessService` testləri başqa əməliyyatlar üçün) | ❌ |
 
 ## Sifarişlə — `ORD`
@@ -148,7 +149,7 @@ Mobil (`apps/mobile/test/features/listings/…`): `LSCT` = `presentation/listing
 | LISTING-ORD-001 | Diler 7 şəkillə sifarişlə → şəhər yox, mənşə `OTHER`, gömrük daxil deyil, nəqliyyat daxil, "Salon" yox | müsbət | E2E | e2e | `DLR#LISTING-ORD-001`, `OPB#*` | 📝 |
 | LISTING-ORD-002 | "Sifarişlə" seçiləndə şəhər sualı yox olur, xərclər bloku görünür | UI-vəziyyət | E2E | e2e | `DLR#LISTING-ORD-002` | 📝 |
 | LISTING-ORD-003 | Server: sifarişlə < 7 şəkil → 400 `listing.order_min_photos` | mənfi | E2E | e2e (API) | `DLR#LISTING-ORD-003` | 📝 |
-| LISTING-ORD-004 | Forma: sifarişlə 3 şəkil → mesaj 7 şəkil deyir, sorğu yoxdur | mənfi | E2E | e2e | `DLR#LISTING-ORD-004` | 🐞 (FLOW §9 #2, `test.fail`) |
+| LISTING-ORD-004 | Forma: sifarişlə 3 şəkil → mesaj 7 şəkil deyir, sorğu yoxdur | mənfi | E2E | e2e | `DLR#LISTING-ORD-004` + `Step3Media.test` | ✅ (2026-11-27 — FLOW §9 #2 düzəldi) |
 | LISTING-ORD-005 | Şəxsi satıcıya "Sifarişlə" göstərilmir | təhlükəsizlik | E2E | e2e | `BP#LISTING-PUB-001` | 📝 |
 | LISTING-ORD-006 | Server: şəxsi satıcı sifarişlə → 400 `listing.order_not_authorized`; bayraq söndürülü → `listing.order_disabled` | təhlükəsizlik | E2E/BE | e2e + inteqrasiya | `API#LISTING-API-005`, `CSIT#createCar_byOrder_rejectedWhileFeatureFlagOff`, `CSOL#inactiveShowroom_cannotMarkAsOrderListing`, `CSOL#draftShowroom_cannotMarkAsOrderListing` | ✅ (BE) · 📝 (E2E) |
 | LISTING-ORD-007 | Sifarişlə kalkulyator sahələri (il, yanacaq, mühərrik, qiymət) dolana qədər kilidli; mənşə məcburi | mənfi | WEB | unit/komponent | `LFST#needs year, fuel type…`, `#blocks a by-order listing…`, `#a by-order listing needs an origin…`, `LOCF#*` | ✅ |
@@ -172,7 +173,7 @@ Mobil (`apps/mobile/test/features/listings/…`): `LSCT` = `presentation/listing
 | LISTING-API-012 | Aktiv salon: saatda 6-cı normaldır, 50-ci yox; gözləmə limiti 50; şəxsi satıcı 5/10/5; bloklanmış hesab kvotadan əvvəl rədd | limit | BE | inteqrasiya | `LAGS#*` (4 test) | ✅ |
 | LISTING-API-013 | Moderasiya imtinası yalnız zibil məzmunda xəbərdarlıq yazır, forma səhvlərində yox | limit | BE | unit | `LAGT#*` (2 test) | ✅ |
 | LISTING-API-014 | Batareya tutumu saxlanır və istəyə bağlıdır | müsbət | BE | inteqrasiya | `CSIT#createCar_batteryCapacity_roundTripsAndStaysOptional` | ✅ |
-| LISTING-API-015 | Limit mətnləri aktiv salon üçün düzgün rəqəmi göstərir (50/200/50) | i18n | WEB | — | — (mətnlər sabit 5/10/5, FLOW §9 #5) | ❌ |
+| LISTING-API-015 | Limit mətnləri aktiv salon üçün düzgün rəqəmi göstərir (50/200/50) | i18n | WEB+MOB | e2e+widget | `DLR#LISTING-DLR-009`, `listing_form_screen_test` (diler) | ✅ (2026-11-28 — FLOW §9 #5) |
 
 ## Təhlükəsizlik — `SEC`
 
@@ -183,7 +184,7 @@ Mobil (`apps/mobile/test/features/listings/…`): `LSCT` = `presentation/listing
 | LISTING-SEC-003 | Başqa satıcının təsdiqlənmiş şəkli → 403 `media.not_authorized`, bütün yaratma geri qaytarılır, öz şəkillər sonra işləyir | təhlükəsizlik | E2E | e2e (API) | `API#LISTING-SEC-003` | 📝 |
 | LISTING-SEC-004 | Bir elanda olan şəkil ikinci elana qoşula bilmir | təhlükəsizlik | E2E | e2e (API) | `API#LISTING-SEC-004` | 📝 |
 | LISTING-SEC-005 | Bizim yükləmə olmayan URL → 4xx `media.*` | təhlükəsizlik | E2E | e2e (API) | `API#LISTING-SEC-005` | 📝 |
-| LISTING-SEC-006 | Başqasının qonaq draft URL-i dərc edən hesab tərəfindən qoşula bilir (draftId yoxlanmır) | təhlükəsizlik | BE | — | — (FLOW §8 açıq risk; qərar lazımdır) | ❌ |
+| LISTING-SEC-006 | Başqasının qonaq draft URL-i dərc edən hesab tərəfindən qoşula bilir (draftId yoxlanmır) | təhlükəsizlik | BE | — | — (FLOW §8 açıq risk; qərar 2026-11-28: **qalsın** — draftId foto URL-inin içindədir, ona görə "draftId-ni sorğuda göndər" qorumur; real düzəliş ayrıca gizli açar = DB + server + web + mobil, risk/həcm böyük) | ❌ |
 | LISTING-SEC-007 | Başqasının elanını redaktə → 403 | təhlükəsizlik | BE | inteqrasiya | `CSIT#updateCar_byNonOwner_forbidden` (redaktə axını) | ✅ |
 
 ## Ekran vəziyyətləri — `UI`
@@ -216,12 +217,14 @@ Sahibin qaydası (2026-11-25): admin elanı **istifadəçi necə yaradırsa elə
 | LISTING-ADM-006 | Admin istifadəçinin yükləməsini başqasının (öz) elanına qoşa bilmir → 403 `media.not_authorized` | təhlükəsizlik | E2E | e2e (API) | `ADMA#LISTING-ADM-006` | 📝 |
 | LISTING-ADM-007 | Admin olmayan `/api/admin/cars` → 403 | təhlükəsizlik | E2E | e2e (API) | `ADMA#LISTING-ADM-007` | 📝 |
 | LISTING-ADM-008 | Admin elanı salona bağlayır (`dealerId`) → salon adı/nömrəsi, Salon/Rəsmi nişanları diler axını ilə eyni | müsbət | E2E | — | — (seed-li diler yalnız `dealer` layihəsində; yazılmayıb) | ❌ |
-| LISTING-ADM-009 | Admin yaratmasında limit və təkrar-elan qoruyucusu yoxdur (`LAG` çağırılmır) — qəsdəndir, yoxsa? | limit | BE | — | — (qərar lazımdır) | ❌ |
+| LISTING-ADM-009 | Admin yaratmasında limit və təkrar-elan qoruyucusu yoxdur (`LAG` çağırılmır) — **qəsdəndir** (sahibin qərarı 2026-11-28: admin üçün limit olmamalıdır) | limit | BE+ADMIN | e2e | `ADMU#LISTING-ADM-017` (formada limit mətni adminə göstərilmir) | ✅ |
 | LISTING-ADM-010 | İstifadəçinin yeni elanı admin növbəsində (`PENDING_REVIEW`), anonimə 404 | müsbət | E2E | e2e (API) | `ADMA#LISTING-ADM-010` | 📝 |
 | LISTING-ADM-011 | Admin təsdiqləyir → `ACTIVE`, anonimə görünür, satıcı canlı görür | müsbət | E2E | e2e (API) | `ADMA#LISTING-ADM-011` | 📝 |
 | LISTING-ADM-012 | Admin səbəblə imtina edir → `REJECTED`, anonimə 404, satıcı səbəbi görür | müsbət | E2E | e2e (API) | `ADMA#LISTING-ADM-012` | 📝 |
 | LISTING-ADM-013 | Təsdiqdə şəkillərə su nişanı vurulur | uyğunluq | BE | — | [media CASES](../media/CASES.md) (`watermarkApprovedListing`) | ⚠️ bu axında ayrıca hal yoxdur |
 | LISTING-ADM-014 | Admin real brauzerdə moderasiya kartından təsdiqləyir | müsbət | E2E | e2e | `DFA` (`dealer-flow-audit.spec.ts`, diler elanı; şəxsi satıcı üçün yox) | ⚠️ |
+| LISTING-ADM-016 | Admin qabığında forma özü sürüşəndə sidebar/üst panel yerində qalır, səhifə ekrandan uzun olmur, yapışqan panel `<main>`-in üstünə yapışır (1366×768, 1024×768, 390×844) | UI-vəziyyət | ADMIN | e2e | `ADMU#LISTING-ADM-016` | ✅ (2026-11-27 — FLOW §9 #15) |
+| LISTING-ADM-017 | Məlumat qeydində adminə "Limitlər: saatda 5…" göstərilmir (adminin limiti yoxdur) | UI-vəziyyət | ADMIN | e2e | `ADMU#LISTING-ADM-017` | ✅ (2026-11-28) |
 | LISTING-ADM-015 | Birləşmədən sonra: adminə xas seçimlər (salon/istifadəçiyə bağla, dərhal dərc) ortaq formada | uyğunluq | ADMIN | — | — (kod hələ yoxdur) | ❌ |
 
 ## Mobil tətbiq — `MOB`
@@ -236,7 +239,8 @@ Mobil ekranlar real cihazda/simulyatorda avtomatik toxunuşla yoxlanmır — bu 
 | LISTING-MOB-004 | Nömrə, VIN, qiymət/yürüş/vəziyyət sərhədləri backend ilə eynidir | uyğunluq | MOB | unit | `AZP#*`, `LDT#matches backend contact validation boundaries`, `#…VIN…` (4 test), `#matches backend price mileage and condition boundaries` | ✅ |
 | LISTING-MOB-005 | Kaskad: marka/model dəyişəndə asılı seçimlər sıfırlanır, gecikmiş cavab sonuncu seçimi üstələmir | paralellik | MOB | unit | `LFCT#late model response cannot overwrite the latest make`, `#profile cascade resets dependent selections…`, `LFST-M#clearing the make also clears…` | ✅ |
 | LISTING-MOB-006 | Qonaq formanı doldurur, dərcdə OTP alt vərəqi; redaktə əvvəlcədən giriş tələb edir | müsbət | MOB | widget | `LFST-M#editing an existing listing still requires signing in first` (yalnız redaktə); qonaq dərci üçün test yoxdur | ⚠️ |
-| LISTING-MOB-007 | Diler əlaqə sahələri kilidlidir və salon adını göstərir | uyğunluq | MOB | — | — | ❌ |
+| LISTING-MOB-007 | Diler əlaqə sahələri kilidlidir və salon adını göstərir | uyğunluq | MOB | widget | `listing_contact_section_test.dart` (diler: kilidli, salon adı/nömrəsi draft-a yazılır; şəxsi satıcı: açıq) | ✅ (2026-11-28 — FLOW §9 #16; real cihazda yoxlanmayıb) |
+| LISTING-MOB-008 | Göndərmə xətası səbəbi deyir (limit, təkrar, bloklanmış hesab/salon, sifarişlə qaydaları, internet yoxdur…), web ilə eyni sözlər | xəta | MOB | unit | `listing_submit_failure_text_test.dart` | ✅ (2026-11-28 — FLOW §9 #19) |
 
 ## Real data ilə uçdan-uca — `REAL`
 

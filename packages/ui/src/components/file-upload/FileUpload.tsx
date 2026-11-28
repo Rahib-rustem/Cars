@@ -360,7 +360,8 @@ function FileUploadInner(
   );
 
   return (
-    <div className={cn('space-y-1.5', className)}>
+    // relative: holds the sr-only (absolute) input inside the field, not at the page root
+    <div className={cn('relative space-y-1.5', className)}>
       <input
         ref={inputRef}
         type="file"

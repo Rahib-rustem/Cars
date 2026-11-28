@@ -45,7 +45,11 @@ export function CreateListingProgress({ steps, onStepClick }: Props) {
   };
 
   return (
-    <div className="sticky top-0 z-30 -mx-1 border-b border-gray-200/80 bg-white/95 px-1 py-3 backdrop-blur-sm supports-[backdrop-filter]:bg-white/90">
+    // data-listing-progress: scrollToSection measures it; --listing-form-sticky-top lets a padded
+    // scroll container (admin <main>) pull the bar flush to its top edge instead of leaving a gap
+    <div
+      data-listing-progress
+      className="sticky top-[var(--listing-form-sticky-top,0px)] z-30 -mx-1 border-b border-gray-200/80 bg-white/95 px-1 py-3 backdrop-blur-sm supports-[backdrop-filter]:bg-white/90">
       <div className="mb-2 flex items-center justify-between gap-2">
         <p className="text-xs font-medium text-gray-600">
           {t('listing.create.progress.label', {

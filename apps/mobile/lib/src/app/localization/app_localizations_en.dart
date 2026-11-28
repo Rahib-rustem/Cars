@@ -1980,6 +1980,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Limits: 5 per hour, 10 per day; at most 5 pending review at once.';
 
   @override
+  String get listingLimitsNoteDealer =>
+      'Active showroom: 50 per hour, 200 per day; at most 50 pending review at once. Showroom not active yet: 5 per hour, 10 per day, at most 5 pending.';
+
+  @override
   String get listingInfoDescription =>
       'Fill in the details, upload photos and review your ad. There are no fees.';
 
@@ -2165,6 +2169,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listingContactPhoneInvalid =>
       'Enter a valid mobile or city number (e.g. 050 123 45 67, 012 345 67 89).';
+
+  @override
+  String get listingContactDealerLocked =>
+      'The showroom\'s name and number can\'t be changed per listing.';
 
   @override
   String get listingContactEmail => 'Email (optional)';
@@ -2419,6 +2427,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get listingSubmitError =>
       'The listing was not submitted. Check the details and your connection, then try again.';
+
+  @override
+  String get listingSubmitErrorRateLimit =>
+      'You have reached the listing create limit (hourly or daily). Please try again later.';
+
+  @override
+  String get listingSubmitErrorPendingLimit =>
+      'You have reached the pending listings limit. Wait until current listings are reviewed.';
+
+  @override
+  String get listingSubmitErrorDuplicate =>
+      'A similar listing for this vehicle already exists.';
+
+  @override
+  String get listingSubmitErrorAccountDisabled =>
+      'Your account is disabled — you cannot post listings.';
+
+  @override
+  String get listingSubmitErrorDealerDisabled =>
+      'This salon\'s account has been blocked by an admin — no one can act for the salon.';
+
+  @override
+  String get listingSubmitErrorDealerPermission =>
+      'Your role cannot do this — ask the salon\'s owner or a manager.';
+
+  @override
+  String get listingSubmitErrorOrderNotAuthorized =>
+      'You are not authorized to post by-order listings for this make.';
+
+  @override
+  String get listingSubmitErrorOrderDisabled =>
+      'By-order listings are currently unavailable.';
+
+  @override
+  String get listingSubmitErrorOrderMinPhotos =>
+      'By-order listings require at least 7 photos.';
+
+  @override
+  String get listingSubmitErrorNewConditionConflict =>
+      'A new vehicle with 0 km cannot be damaged, repainted, or for parts.';
+
+  @override
+  String get listingSubmitErrorNameProfane =>
+      'Names cannot contain insults or inappropriate words.';
+
+  @override
+  String get listingSubmitErrorNotOwned => 'You do not own this listing.';
+
+  @override
+  String get listingSubmitErrorMediaNotAuthorized =>
+      'One of the photos cannot be attached to this listing. Remove the photos and upload them again.';
+
+  @override
+  String get listingSubmitErrorInvalid =>
+      'Some details were not accepted by the server. Check the fields and try again.';
+
+  @override
+  String get listingSubmitErrorNetwork =>
+      'No internet connection. Check your connection and try again.';
+
+  @override
+  String get listingSubmitErrorSessionExpired =>
+      'Your session has expired. Sign in again and send the listing.';
 
   @override
   String get listingSubmitLoginPrompt =>
