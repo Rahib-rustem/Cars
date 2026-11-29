@@ -230,6 +230,7 @@ E2E (`apps/e2e/tests/public/…`): `E2EG` = `media/media-guest-security.spec.ts`
 | MEDIA-RULE-011 | Örtük (klient və server): ≥ 1010×323, ≤ 10 000, ≤ 40 MP, 10 MB, saxta/kəsilmiş fayl | mənfi | WEB + BE | unit + inteqrasiya | `VDI#*`, `CIVT#*`, `CUH#putAndConfirmEnforceBackendRulesWithoutFrontend`, `VAL#confirm_coverPhoto_*` | ✅ |
 | MEDIA-RULE-012 | Logo qısa kənar ≥ 120, keyfiyyət yoxlaması yox; LOGO/COVER presign qəbul | müsbət | BE | inteqrasiya | `VAL#presign_logoAndCoverMediaTypes_accepted` | ⚠️ logo confirm ölçü həddinin öz testi yoxdur |
 | MEDIA-RULE-013 | Real brauzer: JPG/PNG/WebP/640 qəbul; 600×450 və 45 MP rədd; 12 MB dərhal rədd (heç nə göndərilmir, 2026-10-30-dan); .jpg adlı mətn və PDF rədd; dublikat rədd | müsbət | E2E | e2e | `E2EL#JPG, PNG, WebP and an exactly-640px photo …`, `E2EL#rejects ${name} …`, `E2EL#a 12 MB photo is refused at once …`, `E2EL#a text file named .jpg and a PDF …`, `E2EL#the same photo twice …` | ✅ |
+| MEDIA-RULE-015 | Server, web/admin və app nüsxələrindəki limitlər eynidir (elan şəkli/video, örtük, logo); üç növ öz qaydasını saxlayır (örtük və logo 640 həddinə tabe deyil; 1024×768, 352×352) | uyğunluq | BE + WEB + MOB | unit | `MediaLimitsParityTest#*` | ✅ |
 
 ## Web — yükləmə klienti (`useMediaUpload`)
 

@@ -329,6 +329,29 @@ yükləmədə yeni draft). **Mobil:** media faylları sahib/elan qovluğunda, la
 | Web PUT təkrarı | kod | 500 ms, 1500 ms | |
 | Mobil Dio | kod | connect 15 s, send/receive 30 s | böyük videoda send timeout riski — yoxlanmayıb |
 
+### 5.1 Elan şəkli, örtük, logo — yan-yana (bir baxışda)
+
+Üç növün qaydası **ayrıdır**; eyni olan yalnız təhlükəsizlik hədləridir (ölçü, kənar, piksel, tip).
+
+| | Elan şəkli (`IMAGE`) | Örtük (`COVER`) | Logo (`LOGO`) |
+|---|---|---|---|
+| Minimum | qısa kənar ≥ 640 px | ≥ 1010 × 323 px | qısa kənar ≥ 120 px |
+| Nisbət | sərbəst | 2020:646 ± 5 % (EXIF fırlanmasına görə göstərilən ölçüdə) | sərbəst |
+| Maksimum (hamısında eyni) | ≤ 10 MB, kənar ≤ 10 000 px, ≤ 40 MP | eyni | eyni |
+| Tip (baytlardan, addan yox) | jpeg / png / webp | eyni | eyni |
+| Keyfiyyət yoxlaması (bulanıq / çərçivə / ekran şəkli) | var | yox | yox |
+| Saxlanan nüsxə | 1024×768 çərçivəyə kiçildilir, JPEG 87, EXIF yox (`ListingPhotoStandard`) | piksellərə toxunulmur, yalnız metadata silinir (`DealerImageStandard.cleanCover`) | 352×352 ağ kvadrata sığdırılır, JPEG 87 (`DealerImageStandard.encodeLogo`) |
+| Say | 3–25 şəkil + 1 video | 1 | 1 |
+| Önizləmə | yalnız serverin saxladığı nüsxə (yerli fayl göstərilmir) | forma göndərilənə qədər brauzerdəki yerli fayl (`deferUpload`) | eyni |
+| Server qaydası | `MS.assertImageDimensions` + `assertImageQuality` | `CoverImageValidator` | `MS.assertImageDimensions` (≥ 120) |
+
+**Rəqəmlərin yeri — mənbə serverdir.** Klient faylı göndərmədən yoxladığı üçün rəqəmlər üç yerdə yazılıb:
+server (`ListingMediaLimits`, `CoverImageValidator`, `DealerImageStandard`), web/admin
+(`packages/shared/src/media/constants.ts` — `LISTING_MEDIA`, `validateDealerImageFile.ts` — `COVER_MEDIA` / `LOGO_MEDIA`;
+sayt və admin bu bir faylı işlədir) və app (`listing_media_asset.dart`, `core/media/dealer_image_file.dart`).
+`MediaLimitsParityTest` (backend) üç nüsxəni tutuşdurur: biri dəyişib digəri unudularsa, test düşür (MEDIA-RULE-015).
+App elan şəklinin piksel hədlərini (640 / 10 000 / 40 MP) özü yoxlamır — son söz serverindir.
+
 ## 6. Xətalar
 
 Cavab `{status, code, params?, timestamp}`; ölçü xətalarında `params` (məs. `width,height,min,max`). Web mətni:
@@ -471,3 +494,4 @@ müdafiə. Lokal `LMC` üçün ekvivalent: `Files.write(..., CREATE_NEW)`.
 | 2026-11-02 | App-da video kəsmə yox idi (qalereyadan > 90 s video serverdə rədd olunurdu, müddət seçimdə yoxlanmırdı), qonaq heç nə yükləmirdi (550 ms simulyasiya, real yükləmə OTP-dən sonra) → kəsmə ekranı (web qaydaları: 5–90 s, 600 s-ə qədər kəsmə ilə), müddət seçimdə oxunur; qonaq seçimdə real yükləyir: mobil `draft`, `photos?draftId=`, presign/confirm/discard `draftId` ilə, qonaq yalnız IMAGE/VIDEO (web ilə eyni servis). Kod 2026-10-16-da `feature/mobile-media-parity`-də yazılmışdı, dev-ə birləşdirilməmişdi; indi qonaq şəkli web kimi `/photos`-dan gedir (orada presign idi) | feat/mobile-video-trim |
 | 2026-10-31 | Sənəd (PDF) yükləməsi heç bir formada yox idi, amma presign `DOCUMENT` (3 MB PDF) daxil olmuş hər kəsə açıq idi → presign və confirm `DOCUMENT`-i rədd edir (`UPLOADABLE_KINDS`), köhnə sənədlər oxunur; ölü web/app sənəd yoxlaması silindi (INV-006) | fix/close-document-upload |
 | 2026-11-17 | Dev və prod eyni bucket-i (`cars-media-dev`) işlədir; təmizləmə işi yalnız **öz bazasında** istinad axtarırdı → prod-un işi (bazasında elan yoxdur) dev-in bütün elan şəkillərini sahibsiz sayıb sildi, dev kartları şəkilsiz qaldı (46/46 şəkil 403, yeni yükləmə isə 200 — icazə yox, silinmə); dev-in işi də prod fayllarını silə bilərdi → iş yalnız bu mühitin `media_uploads` qeydi olan obyektləri silir, qalanlarına toxunmur. Qeydiyyatdan əvvəlki köhnə sahibsiz fayllar artıq avtomatik silinmir (2026-10-31-dən əvvəlki kimi). Prod-da qüvvəyə minməsi üçün deploy lazımdır; o vaxta qədər prod-da `MEDIA_ORPHAN_CLEANUP_ENABLED=false`. Silinmiş dev şəkilləri qayıtmır (bucket versioning yoxdursa). Bucket-lərin ayrılması (TODO-7) yenə də lazımdır | fix/media-cleanup-own-uploads |
+| 2026-11-27 | `ListingMediaLimits.MIN_COVER_EDGE_PX = 300` heç vaxt işləmirdi (örtük `CoverImageValidator`-a gedir, ≥ 1010×323), oxuyanı çaşdırırdı; örtük yoxlamasında 10 000 əllə yazılmışdı; server / web / app rəqəmləri əllə üç yerdə idi, tutuşduran test yox idi → sabit silindi, örtük `MAX_IMAGE_EDGE_PX`-i işlədir (davranış eynidir), `MediaLimitsParityTest` əlavə olundu, §5.1 müqayisə cədvəli | chore/media-rules-single-table |
