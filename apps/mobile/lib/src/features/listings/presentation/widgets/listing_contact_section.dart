@@ -146,7 +146,8 @@ class _ListingContactSectionState extends State<ListingContactSection> {
     key: key,
     controller: controller,
     keyboardType: keyboardType,
-    maxLength: maxLength,
+    // a locked field has nothing to count, and its counter cut the "locked" note short
+    maxLength: locked ? null : maxLength,
     maxLines: maxLines,
     enabled: !locked,
     decoration: InputDecoration(
