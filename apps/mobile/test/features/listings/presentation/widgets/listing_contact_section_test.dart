@@ -154,6 +154,8 @@ void main() {
     expect(field('listingContactEmailField').enabled, isTrue, reason: 'email stays the seller\'s');
     expect(find.text(lockedNote), findsNWidgets(2));
     expect(field('listingContactNameField').controller!.text, 'Avtoline Test Motors');
+    expect(field('listingContactNameField').maxLength, isNull, reason: 'no counter beside the locked note');
+    expect(find.text('20/120'), findsNothing);
     expect(drafts.value?.contact.contactName, 'Avtoline Test Motors');
     expect(drafts.value?.contact.contactPhone, '+994500000101');
     expect(controller.canContinueContactStep, isTrue);
