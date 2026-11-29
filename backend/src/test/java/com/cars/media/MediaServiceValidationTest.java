@@ -351,7 +351,7 @@ class MediaServiceValidationTest {
      * Regression for the reported production bug: a 1500x615 salon cover/banner photo was
      * rejected with media.image_dimensions (min 640) because confirmUpload always applied the
      * listing-photo 640px floor, even to wide-format cover images that are short by design.
-     * COVER now gets its own, lower MIN_COVER_EDGE_PX floor — while the exact same dimensions
+     * COVER now gets its own rule (CoverImageValidator: ≥ 1010×323, 2020:646 ± 5 %) — while the exact same dimensions
      * must still fail for a plain "IMAGE" (car listing photos are untouched by this fix).
      */
     @Test
