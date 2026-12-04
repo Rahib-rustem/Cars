@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Asks for each secret one by one and writes it into deploy/.env (values are not echoed).
+# Empty answer = keep the current value. Run on the server as root:
+#   bash /opt/avtoline/deploy/set-secrets.sh
+set -euo pipefail
+
+ENV_FILE="$(cd "$(dirname "$0")" && pwd)/.env"
+[[ -f "$ENV_FILE" ]] || { echo "deploy/.env yoxdur"; exit 1; }
+
+ask() { # $1 = variable, $2 = question
+  local key="$1" val current
+  current="$(grep -E "^${key}=" "$ENV_FILE" | cut -d= -f2- || true)"
+  if [[ -n "$current" && "$current" != *"<"* ]]; then status="(indi: DOLU)"; else status="(indi: BOŞ)"; fi
+  echo
+  echo "── $2 $status"
+  read -rsp "   Yapışdırın və Enter basın (keçmək üçün sadəcə Enter): " val; echo
+  val="$(printf '%s' "$val" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+  if [[ -z "$val" ]]; then echo "   keçildi"; return; fi
+  K="$key" V="$val" awk 'BEGIN{k=ENVIRON["K"]; v=ENVIRON["V"]; done=0}
+    index($0, k"=")==1 {print k"="v; done=1; next} {print}
+    END{if(!done) print k"="v}' "$ENV_FILE" > "$ENV_FILE.tmp"
+  chmod 600 "$ENV_FILE.tmp"; mv "$ENV_FILE.tmp" "$ENV_FILE"
+  echo "   ✓ yazıldı (${#val} simvol)"
+}
+
+echo "Avtoline — sirlərin daxil edilməsi. Yazdığınız ekranda görünməyəcək."
+ask S3_ENDPOINT           "1/8  R2: S3 endpoint (https://....r2.cloudflarestorage.com)"
+ask S3_ACCESS_KEY_ID      "2/8  R2: Access Key ID"
+ask S3_SECRET_ACCESS_KEY  "3/8  R2: Secret Access Key"
+ask AWS_ACCESS_KEY_ID     "4/8  AWS (SMS): AWS_ACCESS_KEY_ID"
+ask AWS_SECRET_ACCESS_KEY "5/8  AWS (SMS): AWS_SECRET_ACCESS_KEY"
+ask SMTP_USERNAME         "6/8  Zoho mail: SMTP_USERNAME"
+ask SMTP_PASSWORD         "7/8  Zoho mail: SMTP_PASSWORD"
+ask GEMINI_API_KEY        "8/8  Gemini: GEMINI_API_KEY"
+echo
+echo "Hazırdır. Claude-a \"env hazırdır\" yazın."
