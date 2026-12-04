@@ -30,7 +30,8 @@ ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     AWS_S3_BUCKET=$AWS_S3_BUCKET \
     AWS_REGION=$AWS_REGION \
     NODE_OPTIONS=--max-old-space-size=3072
-RUN npm run build --workspace=@cars/public && npm prune --omit=dev --no-audit --no-fund
+# No `npm prune --omit=dev`: `next start` loads next.config.ts at runtime and needs typescript.
+RUN npm run build --workspace=@cars/public
 
 FROM node:20-bookworm-slim
 WORKDIR /app
