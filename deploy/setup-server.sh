@@ -12,7 +12,13 @@ echo "== packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
 apt-get upgrade -y
-apt-get install -y ca-certificates curl gnupg ufw fail2ban unattended-upgrades rclone git
+apt-get install -y ca-certificates curl gnupg ufw fail2ban unattended-upgrades git
+
+# rclone from upstream: Ubuntu's package (1.60) gets "501 NotImplemented" on R2 uploads.
+if ! rclone version 2>/dev/null | head -1 | grep -qE 'v1\.(6[5-9]|[7-9][0-9])'; then
+  curl -fsSL -o /tmp/rclone.deb https://downloads.rclone.org/rclone-current-linux-amd64.deb
+  dpkg -i /tmp/rclone.deb && rm -f /tmp/rclone.deb
+fi
 
 echo "== docker (official repository)"
 if ! command -v docker >/dev/null; then
