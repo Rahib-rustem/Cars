@@ -16,6 +16,16 @@ ask() { # $1 = variable, $2 = question
   read -rsp "   Yapışdırın və Enter basın (keçmək üçün sadəcə Enter): " val; echo
   val="$(printf '%s' "$val" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
   if [[ -z "$val" ]]; then echo "   keçildi"; return; fi
+  local pattern=""
+  case "$key" in
+    S3_ENDPOINT)          pattern='^https://[0-9a-f]{32}\.(eu\.)?r2\.cloudflarestorage\.com/?$' ;;
+    S3_ACCESS_KEY_ID)     pattern='^[0-9a-f]{32}$' ;;
+    S3_SECRET_ACCESS_KEY) pattern='^[0-9a-f]{64}$' ;;
+  esac
+  if [[ -n "$pattern" ]] && ! [[ "$val" =~ $pattern ]]; then
+    echo "   ✗ Bu, R2 dəyərinə oxşamır (${#val} simvol). Yazılmadı — yenidən cəhd edin."
+    ask "$key" "$2"; return
+  fi
   K="$key" V="$val" awk 'BEGIN{k=ENVIRON["K"]; v=ENVIRON["V"]; done=0}
     index($0, k"=")==1 {print k"="v; done=1; next} {print}
     END{if(!done) print k"="v}' "$ENV_FILE" > "$ENV_FILE.tmp"
