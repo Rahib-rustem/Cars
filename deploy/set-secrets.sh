@@ -24,6 +24,13 @@ ask() { # $1 = variable, $2 = question
 }
 
 echo "Avtoline — sirlərin daxil edilməsi. Yazdığınız ekranda görünməyəcək."
+echo "Yapışdırandan sonra \"✓ yazıldı\" özü çıxırsa, əlavə Enter basmayın."
+
+# Only one variable: bash set-secrets.sh S3_SECRET_ACCESS_KEY
+if [[ $# -gt 0 ]]; then
+  for k in "$@"; do ask "$k" "$k"; done
+  exit 0
+fi
 ask S3_ENDPOINT           "1/8  R2: S3 endpoint (https://....r2.cloudflarestorage.com)"
 ask S3_ACCESS_KEY_ID      "2/8  R2: Access Key ID"
 ask S3_SECRET_ACCESS_KEY  "3/8  R2: Secret Access Key"
