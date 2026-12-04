@@ -62,7 +62,8 @@ echo "== cron: daily DB backup (03:30 UTC) + autoheal (every minute)"
 chmod +x "$REPO_DIR/deploy/backup.sh" "$REPO_DIR/deploy/autoheal.sh"
 BACKUP_LINE="30 3 * * * $REPO_DIR/deploy/backup.sh >> /var/log/avtoline-backup.log 2>&1"
 HEAL_LINE="* * * * * $REPO_DIR/deploy/autoheal.sh >> /var/log/avtoline-autoheal.log 2>&1"
-( crontab -l 2>/dev/null | grep -v -e 'deploy/backup.sh' -e 'deploy/autoheal.sh' ; echo "$BACKUP_LINE" ; echo "$HEAL_LINE" ) | crontab -
+# "|| true": on a fresh server there is no crontab yet, and grep on empty input exits 1
+( { crontab -l 2>/dev/null | grep -v -e 'deploy/backup.sh' -e 'deploy/autoheal.sh' ; } || true ; echo "$BACKUP_LINE" ; echo "$HEAL_LINE" ) | crontab -
 
 # keep the two cron logs small
 cat > /etc/logrotate.d/avtoline <<'ROT'
