@@ -78,6 +78,11 @@ services:
       dockerfile: deploy/public.Dockerfile
       args: *public-build-args
     restart: unless-stopped
+    # next/image fetches media.avtoline.az server-side; resolve via Cloudflare's own DNS so a fresh
+    # record is visible at once (the host's 8.8.8.8 can hold a negative cache for ~30 min).
+    dns:
+      - 1.1.1.1
+      - 1.0.0.1
     env_file: .env
     environment:
       NODE_ENV: production
