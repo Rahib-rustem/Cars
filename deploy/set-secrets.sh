@@ -4,7 +4,8 @@
 #   bash /opt/avtoline/deploy/set-secrets.sh
 set -euo pipefail
 
-ENV_FILE="$(cd "$(dirname "$0")" && pwd)/.env"
+# Another file (e.g. the local dev env): ENV_FILE=.env.local bash deploy/set-secrets.sh S3_ENDPOINT ...
+ENV_FILE="${ENV_FILE:-$(cd "$(dirname "$0")" && pwd)/.env}"
 [[ -f "$ENV_FILE" ]] || { echo "deploy/.env yoxdur"; exit 1; }
 
 ask() { # $1 = variable, $2 = question
