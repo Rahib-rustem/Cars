@@ -51,3 +51,7 @@ docs/catalog-parity/RESYNC-PLAN.md
 .next-e2e
 .e2e-stack/
 apps/e2e/fixtures/media/
+
+# Self-hosted deploy (deploy/): server secrets and TLS keys never go to git
+deploy/.env
+deploy/certs/

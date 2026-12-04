@@ -109,10 +109,21 @@ function buildProductionCsp(): string {
     ''
   ).trim();
 
+  // S3-compatible storage (e.g. Cloudflare R2) — same S3_ENDPOINT the backend presigns against.
+  // The browser PUTs uploads straight to it, so connect-src must allow its origin.
+  const storageEndpoint = (process.env.S3_ENDPOINT || process.env.NEXT_PUBLIC_S3_ENDPOINT || '').trim();
+
   const mediaHosts = new Set<string>(['https://*.amazonaws.com']);
   if (bucket) {
     mediaHosts.add(`https://${bucket}.s3.${region}.amazonaws.com`);
     mediaHosts.add(`https://${bucket}.s3.amazonaws.com`);
+  }
+  if (storageEndpoint) {
+    try {
+      mediaHosts.add(new URL(storageEndpoint).origin);
+    } catch {
+      /* ignore invalid */
+    }
   }
   if (catalogBase) {
     try {
