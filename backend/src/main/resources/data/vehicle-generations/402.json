@@ -667,7 +667,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 190,
                   "seats": 7,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
                   "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg"
                 },
@@ -690,7 +690,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 197,
                   "seats": 7,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
                   "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg"
                 },
@@ -713,7 +713,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 197,
                   "seats": 7,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
                   "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg"
                 }
@@ -760,7 +760,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 156,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/1ea861798e07194d9c59.jpg",
                   "thumbnailUrl": "catalog/photos/1ea861798e07194d9c59.jpg"
                 },
@@ -783,7 +783,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 197,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/1ea861798e07194d9c59.jpg",
                   "thumbnailUrl": "catalog/photos/1ea861798e07194d9c59.jpg"
                 }
@@ -830,7 +830,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 271,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/f98a87809605aad599fd.jpg",
                   "thumbnailUrl": "catalog/photos/f98a87809605aad599fd.jpg"
                 }
@@ -894,7 +894,7 @@
                   "transmissionId": "3",
                   "transmissionName": "Avtomat (Robot)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/28d2d15326c1c61846d7.jpg",
                   "thumbnailUrl": "catalog/photos/28d2d15326c1c61846d7.jpg",
                   "engineCapacityLiters": 1.5,

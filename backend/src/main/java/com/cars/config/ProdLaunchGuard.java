@@ -35,6 +35,8 @@ public class ProdLaunchGuard implements ApplicationRunner {
     private final boolean smsEnabled;
     private final boolean awsEnabled;
     private final String s3Bucket;
+    private final String storageEndpoint;
+    private final String mediaCdnBaseUrl;
     private final boolean redisEnabled;
     private final String redisHost;
     private final String jwtSecret;
@@ -47,6 +49,8 @@ public class ProdLaunchGuard implements ApplicationRunner {
             @Value("${app.sms.enabled:false}") boolean smsEnabled,
             @Value("${app.aws.enabled:false}") boolean awsEnabled,
             @Value("${app.aws.s3.bucket-name:}") String s3Bucket,
+            @Value("${app.storage.s3.endpoint:}") String storageEndpoint,
+            @Value("${app.media.cdn-base-url:}") String mediaCdnBaseUrl,
             @Value("${app.redis.enabled:false}") boolean redisEnabled,
             @Value("${spring.data.redis.host:localhost}") String redisHost,
             @Value("${app.jwt.secret:}") String jwtSecret,
@@ -58,6 +62,8 @@ public class ProdLaunchGuard implements ApplicationRunner {
         this.smsEnabled = smsEnabled;
         this.awsEnabled = awsEnabled;
         this.s3Bucket = s3Bucket;
+        this.storageEndpoint = storageEndpoint;
+        this.mediaCdnBaseUrl = mediaCdnBaseUrl;
         this.redisEnabled = redisEnabled;
         this.redisHost = redisHost;
         this.jwtSecret = jwtSecret;
@@ -79,6 +85,10 @@ public class ProdLaunchGuard implements ApplicationRunner {
         }
         if (s3Bucket == null || s3Bucket.isBlank()) {
             problems.add("AWS_S3_BUCKET is empty — listing photo uploads will fail");
+        }
+        if (storageEndpoint != null && !storageEndpoint.isBlank()
+                && (mediaCdnBaseUrl == null || mediaCdnBaseUrl.isBlank())) {
+            problems.add("S3_ENDPOINT is set (e.g. R2) but MEDIA_CDN_BASE_URL is empty — new media URLs would point at amazonaws.com");
         }
         if (redisEnabled && isLocalRedisHost(redisHost)) {
             problems.add("REDIS_ENABLED=true but REDIS_HOST is localhost/empty — set ElastiCache endpoint");

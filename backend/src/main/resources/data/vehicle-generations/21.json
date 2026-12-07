@@ -1778,7 +1778,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 188,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/4c8680e17040cdd8ea1a.jpg",
                   "thumbnailUrl": "catalog/photos/4c8680e17040cdd8ea1a.jpg"
                 }

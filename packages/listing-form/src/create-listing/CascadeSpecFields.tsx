@@ -1,7 +1,7 @@
 'use client';
 
 import type { FuelType, Transmission, VehicleMeta, VehicleModelProfile } from '@cars/types';
-import { Button, cn, Input } from '@cars/ui';
+import { Button, cn } from '@cars/ui';
 import { useListingFormI18n } from '../env/ListingFormEnv';
 import { ChipPicker } from './ChipPicker';
 import { ExtrasPicker } from './ExtrasPicker';
@@ -123,27 +123,15 @@ export function CascadeSpecFields({ form, profile, meta, errors, onChange }: Pro
                     : form.engineSize,
                 horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
                 seats: seatsAfterModificationPick(mod, form.seats),
-                doors: mod.doors != null ? String(mod.doors) : form.doors,
+                doors: mod.doors != null ? String(mod.doors) : '',
               });
             }}
           />
         </div>
       )}
 
-      {/* A handful of catalog modifications (mostly rare/exotic makes) don't carry a doors
-          value — istifadəçi: "hazır data gəlmirsə manual input göstəririk" — only shows when
-          the catalog genuinely left it blank, same fix as the create-listing form's. */}
-      {form.modificationId && !form.doors.trim() && (
-        <Input
-          label={t('car.doors')}
-          type="number"
-          placeholder={t('listing.placeholder.doors')}
-          min={2}
-          max={6}
-          value={form.doors}
-          onChange={(e) => onChange({ doors: e.target.value })}
-        />
-      )}
+      {/* No doors input: as on the source, the door count comes only from the body name
+          via the modification; a body without one (Sedan, Kupe…) is not asked. */}
 
       <div className="space-y-2">
         <p className="text-sm font-medium text-gray-700">{t('listing.create.seats')}</p>

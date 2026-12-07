@@ -601,7 +601,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 125,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/43822e40eeb621f65c42.jpg",
                   "thumbnailUrl": "catalog/photos/43822e40eeb621f65c42.jpg"
                 },
@@ -624,7 +624,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 125,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/43822e40eeb621f65c42.jpg",
                   "thumbnailUrl": "catalog/photos/43822e40eeb621f65c42.jpg"
                 }

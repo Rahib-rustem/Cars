@@ -235,7 +235,7 @@
                   "engineVolumeCc": 2200,
                   "powerHp": 175,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/c9947a17a1b740e959fa.jpg",
                   "thumbnailUrl": "catalog/photos/c9947a17a1b740e959fa.jpg"
                 },
@@ -258,7 +258,7 @@
                   "engineVolumeCc": 2200,
                   "powerHp": 175,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/c9947a17a1b740e959fa.jpg",
                   "thumbnailUrl": "catalog/photos/c9947a17a1b740e959fa.jpg"
                 }

@@ -91,7 +91,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 197,
                   "seats": 7,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/2c239bd735002fc262da.jpg",
                   "thumbnailUrl": "catalog/photos/2c239bd735002fc262da.jpg"
                 }

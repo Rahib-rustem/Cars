@@ -184,9 +184,9 @@ final class ListingVehicleSelection {
             ? ''
             : (value.powerHp != null ? value.powerHp.toString() : horsepower),
         batteryCapacity: batteryCapacity,
-        doors: value == null
-            ? ''
-            : (value.doors != null ? value.doors.toString() : doors),
+        // Doors only from the picked modification, as on the source: the count is part
+        // of the body name ("Hetçbek, 5 qapı"); a body without one (Sedan…) has none.
+        doors: value?.doors?.toString() ?? '',
         seats: _seatsAfterModificationPick(value, seats),
       );
 

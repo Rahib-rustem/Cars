@@ -1,0 +1,39 @@
+# Build context for deploy/ images (OVH / self-hosted). Keep secrets and heavy local dirs out.
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+.git
+.github
+.husky
+.claude
+.cursor
+.worktrees
+.e2e-stack
+.vscode
+**/.DS_Store
+
+# secrets — never baked into an image
+.env
+.env.*
+!.env.example
+!.env.production.example
+deploy/.env
+deploy/certs
+
+# backend build outputs (any -Dcars.build.dir variant)
+backend/target*
+backend/data
+
+# not needed by any image
+apps/mobile
+apps/e2e/test-results
+apps/e2e/playwright-report
+artifacts
+reports
+qa
+data
+docs
+tasks
+infra
+scripts

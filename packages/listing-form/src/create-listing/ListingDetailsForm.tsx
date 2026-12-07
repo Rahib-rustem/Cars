@@ -1028,7 +1028,7 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
                     engineSize: mod.engineCapacityLiters != null ? String(mod.engineCapacityLiters) : form.engineSize,
                     horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
                     seats: seatsAfterModificationPick(mod, form.seats),
-                    doors: mod.doors != null ? String(mod.doors) : form.doors,
+                    doors: mod.doors != null ? String(mod.doors) : '',
                     color: '',
                   })
                 }
@@ -1036,21 +1036,9 @@ export function ListingDetailsForm({ form, errors, validationAttempt = 0, cascad
             </FormSection>
           )}
 
-          {/* A handful of catalog modifications (mostly rare/exotic makes) don't carry a
-              doors value — istifadəçi: "hazır data gəlmirsə manual input göstəririk" — this
-              is the one spot that previously broke that rule: neither auto-filled nor
-              manually enterable. Only shows when the catalog genuinely left it blank. */}
-          {showModification && form.modificationId && !form.doors.trim() && (
-            <Input
-              label={t('car.doors')}
-              type="number"
-              placeholder={t('listing.placeholder.doors')}
-              min={2}
-              max={6}
-              value={form.doors}
-              onChange={(e) => onChange({ doors: e.target.value })}
-            />
-          )}
+          {/* No doors input: as on the source, the door count comes only from the body name
+              ("Hetçbek, 5 qapı" → 5, via the modification). A body without one (Sedan, Kupe…)
+              has no door step on the source, so none is asked here either. */}
 
           {engineSpecsOpen && (
             <div
