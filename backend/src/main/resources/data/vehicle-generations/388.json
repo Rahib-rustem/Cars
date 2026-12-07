@@ -682,7 +682,7 @@
                   "engineVolumeCc": 1989,
                   "powerHp": 224,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/9d7af4d8fc07adda9863.jpg",
                   "thumbnailUrl": "catalog/thumbs/0cc8b57ff5c7d7e2f166.jpg"
                 }
@@ -1167,7 +1167,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 344,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
                   "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
                 },
@@ -1190,7 +1190,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 344,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
                   "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
                 },
@@ -1213,7 +1213,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 344,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
                   "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
                 },
@@ -1236,7 +1236,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 619,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
                   "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
                 },
@@ -1259,7 +1259,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 619,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/34870adb54066f90a91f.jpg",
                   "thumbnailUrl": "catalog/photos/34870adb54066f90a91f.jpg"
                 }

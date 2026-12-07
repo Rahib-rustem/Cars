@@ -3837,7 +3837,7 @@
                   "transmissionId": "1",
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 4,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3ac21737af19cbebedad.jpg",
                   "thumbnailUrl": "catalog/photos/3ac21737af19cbebedad.jpg",
                   "engineCapacityLiters": 1.6,
@@ -3860,7 +3860,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3ac21737af19cbebedad.jpg",
                   "thumbnailUrl": "catalog/photos/3ac21737af19cbebedad.jpg",
                   "engineCapacityLiters": 1.6,
@@ -3883,7 +3883,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 4,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3ac21737af19cbebedad.jpg",
                   "thumbnailUrl": "catalog/photos/3ac21737af19cbebedad.jpg",
                   "engineCapacityLiters": 2.0,
@@ -3906,7 +3906,7 @@
                   "transmissionId": "1",
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 4,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3ac21737af19cbebedad.jpg",
                   "thumbnailUrl": "catalog/photos/3ac21737af19cbebedad.jpg",
                   "engineCapacityLiters": 2.0,
@@ -3946,7 +3946,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3e6df5b3d1a4e2ab9daa.jpg",
                   "thumbnailUrl": "catalog/photos/3e6df5b3d1a4e2ab9daa.jpg",
                   "engineCapacityLiters": 2.0,
@@ -3969,7 +3969,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3e6df5b3d1a4e2ab9daa.jpg",
                   "thumbnailUrl": "catalog/photos/3e6df5b3d1a4e2ab9daa.jpg",
                   "engineCapacityLiters": 2.0,
@@ -4009,7 +4009,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "thumbnailUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "engineCapacityLiters": 2.0,
@@ -4032,7 +4032,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "thumbnailUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "engineCapacityLiters": 2.0,
@@ -4055,7 +4055,7 @@
                   "transmissionId": "3",
                   "transmissionName": "Avtomat (Robot)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "thumbnailUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "engineCapacityLiters": 2.0,
@@ -4078,7 +4078,7 @@
                   "transmissionId": "1",
                   "transmissionName": "Mexaniki (MT)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "thumbnailUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "engineCapacityLiters": 2.0,
@@ -4101,7 +4101,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "thumbnailUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "engineCapacityLiters": 2.0,
@@ -4124,7 +4124,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "thumbnailUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "engineCapacityLiters": 2.0,
@@ -4147,7 +4147,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "thumbnailUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "engineCapacityLiters": 2.0,
@@ -4170,7 +4170,7 @@
                   "transmissionId": "2",
                   "transmissionName": "Avtomat (AT)",
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "thumbnailUrl": "catalog/photos/70d822865c13e6383cd4.jpg",
                   "engineCapacityLiters": 1.5,
@@ -4265,7 +4265,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 204,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/c51193ed3b80f769b8eb.jpg",
                   "thumbnailUrl": "catalog/photos/c51193ed3b80f769b8eb.jpg"
                 }
@@ -4295,7 +4295,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 204,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/2c0fa57fbda1e07a8b91.jpg",
                   "thumbnailUrl": "catalog/photos/2c0fa57fbda1e07a8b91.jpg"
                 }
@@ -4336,7 +4336,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 178,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3e024ac70a472b692a49.jpg",
                   "thumbnailUrl": "catalog/photos/3e024ac70a472b692a49.jpg"
                 },
@@ -4359,7 +4359,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 192,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3e024ac70a472b692a49.jpg",
                   "thumbnailUrl": "catalog/photos/3e024ac70a472b692a49.jpg"
                 },
@@ -4382,7 +4382,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 178,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3e024ac70a472b692a49.jpg",
                   "thumbnailUrl": "catalog/photos/3e024ac70a472b692a49.jpg"
                 },
@@ -4405,7 +4405,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 192,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3e024ac70a472b692a49.jpg",
                   "thumbnailUrl": "catalog/photos/3e024ac70a472b692a49.jpg"
                 }
@@ -4435,7 +4435,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 178,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/4be16938e20b911f193f.jpg",
                   "thumbnailUrl": "catalog/photos/4be16938e20b911f193f.jpg"
                 },
@@ -4458,7 +4458,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 192,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/4be16938e20b911f193f.jpg",
                   "thumbnailUrl": "catalog/photos/4be16938e20b911f193f.jpg"
                 },
@@ -4481,7 +4481,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 178,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/4be16938e20b911f193f.jpg",
                   "thumbnailUrl": "catalog/photos/4be16938e20b911f193f.jpg"
                 },
@@ -4504,7 +4504,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 192,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/4be16938e20b911f193f.jpg",
                   "thumbnailUrl": "catalog/photos/4be16938e20b911f193f.jpg"
                 }
@@ -4644,7 +4644,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 192,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/d0c01384511a08b582fb.jpg",
                   "thumbnailUrl": "catalog/photos/d0c01384511a08b582fb.jpg"
                 },
@@ -4667,7 +4667,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 192,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/d0c01384511a08b582fb.jpg",
                   "thumbnailUrl": "catalog/photos/d0c01384511a08b582fb.jpg"
                 }
@@ -4697,7 +4697,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 192,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg",
                   "thumbnailUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg"
                 },
@@ -4720,7 +4720,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 231,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg",
                   "thumbnailUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg"
                 },
@@ -4743,7 +4743,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 192,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg",
                   "thumbnailUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg"
                 },
@@ -4766,7 +4766,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 231,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg",
                   "thumbnailUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg"
                 }
@@ -4906,7 +4906,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 163,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/4adafba6d90ecf599f55.jpg",
                   "thumbnailUrl": "catalog/photos/4adafba6d90ecf599f55.jpg"
                 },
@@ -4929,7 +4929,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 170,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/4adafba6d90ecf599f55.jpg",
                   "thumbnailUrl": "catalog/photos/4adafba6d90ecf599f55.jpg"
                 },
@@ -4952,7 +4952,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 170,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/4adafba6d90ecf599f55.jpg",
                   "thumbnailUrl": "catalog/photos/4adafba6d90ecf599f55.jpg"
                 }
@@ -4999,7 +4999,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 175,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/1c2439beb99d98796e1f.jpg",
                   "thumbnailUrl": "catalog/photos/1c2439beb99d98796e1f.jpg"
                 },
@@ -5022,7 +5022,7 @@
                   "engineVolumeCc": 1600,
                   "powerHp": 175,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/1c2439beb99d98796e1f.jpg",
                   "thumbnailUrl": "catalog/photos/1c2439beb99d98796e1f.jpg"
                 }
@@ -5069,7 +5069,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 170,
                   "seats": 4,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg",
                   "thumbnailUrl": "catalog/photos/e3ac11cbf57faa8d18c4.jpg"
                 }

@@ -3843,7 +3843,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 204,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/cef71d9811f241cd8678.jpg",
                   "thumbnailUrl": "catalog/photos/cef71d9811f241cd8678.jpg"
                 },
@@ -3907,7 +3907,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 204,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/044c998b980f1a975c5c.jpg",
                   "thumbnailUrl": "catalog/photos/044c998b980f1a975c5c.jpg"
                 }
@@ -3954,7 +3954,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 197,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/daf2a3f6b1225ba13ac2.jpg",
                   "thumbnailUrl": "catalog/photos/daf2a3f6b1225ba13ac2.jpg"
                 }
@@ -4001,7 +4001,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 687,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/54c345b2be186c6445fd.jpg",
                   "thumbnailUrl": "catalog/photos/54c345b2be186c6445fd.jpg"
                 }
@@ -4042,7 +4042,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 687,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/0c3eca80a49561e373ff.jpg",
                   "thumbnailUrl": "catalog/photos/0c3eca80a49561e373ff.jpg"
                 }
@@ -4089,7 +4089,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 952,
                   "seats": 7,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/fb4dab89546d290785a4.jpg",
                   "thumbnailUrl": "catalog/photos/fb4dab89546d290785a4.jpg"
                 }
@@ -4276,7 +4276,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 530,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg",
                   "thumbnailUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg"
                 },
@@ -4299,7 +4299,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 231,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg",
                   "thumbnailUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg"
                 },
@@ -4322,7 +4322,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 313,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg",
                   "thumbnailUrl": "catalog/photos/e204edc0a8bb1cb434c9.jpg"
                 }
@@ -4439,7 +4439,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 422,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg",
                   "thumbnailUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg"
                 },
@@ -4462,7 +4462,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 218,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg",
                   "thumbnailUrl": "catalog/photos/2c3cf950a9258d7ad02d.jpg"
                 }
@@ -4765,7 +4765,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 428,
                   "seats": 7,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
                   "thumbnailUrl": "catalog/photos/3d130c91a505e1ec9643.jpg"
                 },
@@ -4788,7 +4788,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 700,
                   "seats": 7,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
                   "thumbnailUrl": "catalog/photos/3d130c91a505e1ec9643.jpg"
                 },
@@ -4811,7 +4811,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 102,
                   "seats": 7,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
                   "thumbnailUrl": "catalog/photos/3d130c91a505e1ec9643.jpg"
                 },
@@ -4834,7 +4834,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 680,
                   "seats": 7,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/3d130c91a505e1ec9643.jpg",
                   "thumbnailUrl": "catalog/photos/3d130c91a505e1ec9643.jpg"
                 }
@@ -4881,7 +4881,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 231,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
                   "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
                 },
@@ -4904,7 +4904,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 245,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
                   "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
                 },
@@ -4927,7 +4927,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 218,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
                   "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
                 },
@@ -4950,7 +4950,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 218,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
                   "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
                 },
@@ -4973,7 +4973,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 319,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg",
                   "thumbnailUrl": "catalog/photos/b0bd191309af5a4d5fcd.jpg"
                 }
@@ -5020,7 +5020,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 490,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg",
                   "thumbnailUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg"
                 },
@@ -5043,7 +5043,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 272,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg",
                   "thumbnailUrl": "catalog/photos/49b3ce9e46ca3a756037.jpg"
                 }
@@ -5090,7 +5090,7 @@
                   "engineVolumeCc": 2000,
                   "powerHp": 197,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/f0af72cbcba43b045b77.jpg",
                   "thumbnailUrl": "catalog/photos/f0af72cbcba43b045b77.jpg"
                 }

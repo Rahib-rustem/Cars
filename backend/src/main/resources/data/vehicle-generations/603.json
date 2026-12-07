@@ -469,7 +469,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 156,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/0a50175210782d20113e.jpg",
                   "thumbnailUrl": "catalog/photos/0a50175210782d20113e.jpg"
                 },
@@ -492,7 +492,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 156,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/0a50175210782d20113e.jpg",
                   "thumbnailUrl": "catalog/photos/0a50175210782d20113e.jpg"
                 },
@@ -515,7 +515,7 @@
                   "engineVolumeCc": 1500,
                   "powerHp": 156,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/0a50175210782d20113e.jpg",
                   "thumbnailUrl": "catalog/photos/0a50175210782d20113e.jpg"
                 }

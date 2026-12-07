@@ -91,7 +91,7 @@
                   "engineVolumeCc": 1100,
                   "powerHp": 57,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/c352789ffd6414f387c5.jpg",
                   "thumbnailUrl": "catalog/photos/c352789ffd6414f387c5.jpg"
                 }

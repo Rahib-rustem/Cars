@@ -3597,7 +3597,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 71,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/200245f70cd152e4fd06.jpg",
                   "thumbnailUrl": "catalog/photos/200245f70cd152e4fd06.jpg"
                 },
@@ -3620,7 +3620,7 @@
                   "engineVolumeCc": null,
                   "powerHp": 107,
                   "seats": 5,
-                  "doors": null,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/200245f70cd152e4fd06.jpg",
                   "thumbnailUrl": "catalog/photos/200245f70cd152e4fd06.jpg"
                 }
