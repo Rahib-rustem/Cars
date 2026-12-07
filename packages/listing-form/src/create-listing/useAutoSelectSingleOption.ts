@@ -214,7 +214,7 @@ function nextSingleAutoSelect({
         engineSize: mod.engineCapacityLiters != null ? String(mod.engineCapacityLiters) : form.engineSize,
         horsepower: mod.powerHp != null ? String(mod.powerHp) : form.horsepower,
         seats: seatsAfterModificationPick(mod, form.seats),
-        doors: mod.doors != null ? String(mod.doors) : form.doors,
+        doors: mod.doors != null ? String(mod.doors) : '',
       };
     }
 

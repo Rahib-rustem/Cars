@@ -34,9 +34,10 @@ void main() {
     expect(updated.fuelTypeName, 'Elektro');
   });
 
-  test('engineSize, horsepower, batteryCapacity, doors and seats survive '
+  test('engineSize, horsepower, batteryCapacity and seats survive '
       'every select* cascade step — free entry/manual pick, never reset by '
-      'an earlier catalog field changing', () {
+      'an earlier catalog field changing; doors come only from the picked '
+      'modification, as on the source', () {
     final selection = const ListingVehicleSelection(
       engineSize: '2.0',
       horsepower: '150',
@@ -62,7 +63,7 @@ void main() {
     expect(afterCascade.engineSize, '2.0');
     expect(afterCascade.horsepower, '150');
     expect(afterCascade.batteryCapacity, '75.5');
-    expect(afterCascade.doors, '4');
+    expect(afterCascade.doors, '');
     expect(afterCascade.seats, '5');
   });
 
@@ -182,7 +183,8 @@ void main() {
   });
 
   test('a modification with no structured spec data at all leaves a '
-      'previously-typed/picked engine size/horsepower/doors/seats alone', () {
+      'previously-typed/picked engine size/horsepower/seats alone; doors come '
+      'only from the modification, as on the source', () {
     const selection = ListingVehicleSelection(
       engineSize: '1.6',
       horsepower: '120',
@@ -196,7 +198,7 @@ void main() {
 
     expect(withModification.engineSize, '1.6');
     expect(withModification.horsepower, '120');
-    expect(withModification.doors, '4');
+    expect(withModification.doors, '');
     expect(withModification.seats, '5');
   });
 
