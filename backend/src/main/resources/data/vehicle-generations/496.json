@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "59789",
-                  "optionName": "",
+                  "optionName": "3.0 l / 306 a.g.",
                   "modelId": "7454",
                   "modelName": "Vintage",
                   "generationId": "32",
@@ -46,10 +46,21 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/9792f060dd67a2be532a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/71e24eb0361946bae176.jpg"
+                  "thumbnailUrl": "catalog/thumbs/71e24eb0361946bae176.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016
           ]
         }
       ]

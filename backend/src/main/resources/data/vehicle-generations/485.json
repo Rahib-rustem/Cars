@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "57797",
-                  "optionName": "",
+                  "optionName": "2.0 l / 300 a.g.",
                   "modelId": "7430",
                   "modelName": "Atom",
                   "generationId": "32",
@@ -46,10 +46,31 @@
                   "seats": 2,
                   "doors": null,
                   "photoUrl": "catalog/photos/d4eb816f873ff68782e2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9c138da4f87d2a687c74.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9c138da4f87d2a687c74.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002
           ]
         }
       ]

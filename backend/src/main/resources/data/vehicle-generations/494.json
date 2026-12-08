@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "71093",
-                  "optionName": "1.8 MT 106 WB",
+                  "optionName": "1.8 l / 67 a.g.",
                   "modelId": "7452",
                   "modelName": "CF",
                   "generationId": "32",
@@ -46,11 +46,32 @@
                   "seats": 12,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4d024563fcad5d7c8003.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ac312229204937a905ea.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ac312229204937a905ea.jpg",
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984
+                  ]
                 },
                 {
                   "id": "71092",
-                  "optionName": "1.8 D MT 106 WB",
+                  "optionName": "1.8 l / 52 a.g.",
                   "modelId": "7452",
                   "modelName": "CF",
                   "generationId": "32",
@@ -70,11 +91,32 @@
                   "seats": 12,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4d024563fcad5d7c8003.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ac312229204937a905ea.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ac312229204937a905ea.jpg",
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984
+                  ]
                 },
                 {
                   "id": "71091",
-                  "optionName": "1.8 D AT 106 WB",
+                  "optionName": "1.8 l / 52 a.g.",
                   "modelId": "7452",
                   "modelName": "CF",
                   "generationId": "32",
@@ -94,10 +136,181 @@
                   "seats": 12,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4d024563fcad5d7c8003.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ac312229204937a905ea.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ac312229204937a905ea.jpg",
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984
+                  ]
+                },
+                {
+                  "id": "71090",
+                  "optionName": "1.8 l / 67 a.g.",
+                  "modelId": "7452",
+                  "modelName": "CF",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 12,
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e2e1f54a232b939b4982.jpg",
+                  "thumbnailUrl": "catalog/photos/e2e1f54a232b939b4982.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 67
+                },
+                {
+                  "id": "71094",
+                  "optionName": "2.3 l / 81 a.g.",
+                  "modelId": "7452",
+                  "modelName": "CF",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 12,
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e2e1f54a232b939b4982.jpg",
+                  "thumbnailUrl": "catalog/photos/e2e1f54a232b939b4982.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 81
+                },
+                {
+                  "id": "71095",
+                  "optionName": "2.5 l / 62 a.g.",
+                  "modelId": "7452",
+                  "modelName": "CF",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 12,
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e2e1f54a232b939b4982.jpg",
+                  "thumbnailUrl": "catalog/photos/e2e1f54a232b939b4982.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 62
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984
           ]
         },
         {
@@ -116,7 +329,7 @@
               "modifications": [
                 {
                   "id": "71097",
-                  "optionName": "1.8 MT LWB",
+                  "optionName": "1.8 l / 67 a.g.",
                   "modelId": "7452",
                   "modelName": "CF",
                   "generationId": "45",
@@ -136,11 +349,21 @@
                   "seats": 12,
                   "doors": 4,
                   "photoUrl": "catalog/photos/24bb2c890f4c6755cd5c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2a6908babd1fde4c74ec.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2a6908babd1fde4c74ec.jpg",
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988
+                  ]
                 },
                 {
                   "id": "71099",
-                  "optionName": "2.3 D AT LWB",
+                  "optionName": "2.3 l / 61 a.g.",
                   "modelId": "7452",
                   "modelName": "CF",
                   "generationId": "45",
@@ -160,10 +383,93 @@
                   "seats": 12,
                   "doors": 4,
                   "photoUrl": "catalog/photos/24bb2c890f4c6755cd5c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2a6908babd1fde4c74ec.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2a6908babd1fde4c74ec.jpg",
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988
+                  ]
+                },
+                {
+                  "id": "71096",
+                  "optionName": "1.8 l / 67 a.g.",
+                  "modelId": "7452",
+                  "modelName": "CF",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 12,
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/82aaa576bc1837cc75a9.jpg",
+                  "thumbnailUrl": "catalog/photos/82aaa576bc1837cc75a9.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 67
+                },
+                {
+                  "id": "71098",
+                  "optionName": "2.3 l / 78 a.g.",
+                  "modelId": "7452",
+                  "modelName": "CF",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 12,
+                  "seatsOptions": [
+                    12
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/82aaa576bc1837cc75a9.jpg",
+                  "thumbnailUrl": "catalog/photos/82aaa576bc1837cc75a9.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 78
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1984,
+            1985,
+            1986,
+            1987,
+            1988
           ]
         }
       ]

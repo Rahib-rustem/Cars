@@ -28,7 +28,7 @@
               "modifications": [
                 {
                   "id": "59692",
-                  "optionName": "",
+                  "optionName": "4.4 l / 354 a.g.",
                   "modelId": "2947",
                   "modelName": "Arnage",
                   "generationId": "32",
@@ -48,10 +48,60 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/80b2007a9ed067b3144b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/134266157a349abef71b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/134266157a349abef71b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ]
+                },
+                {
+                  "id": "59693",
+                  "optionName": "6.8 l / 405 a.g.",
+                  "modelId": "2947",
+                  "modelName": "Arnage",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c00ce1ef42f22e5a50bc.jpg",
+                  "thumbnailUrl": "catalog/photos/c00ce1ef42f22e5a50bc.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 405
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1998,
+            1999,
+            2000,
+            2001,
+            2002
           ]
         },
         {
@@ -70,7 +120,7 @@
               "modifications": [
                 {
                   "id": "59694",
-                  "optionName": "",
+                  "optionName": "6.8 l / 405 a.g.",
                   "modelId": "2947",
                   "modelName": "Arnage",
                   "generationId": "44",
@@ -90,10 +140,143 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/804315cc798ff65fe17a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/22e0c5fd3dcd4654fda9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/22e0c5fd3dcd4654fda9.jpg",
+                  "seatsOptions": [
+                    4,
+                    5
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ]
+                },
+                {
+                  "id": "59695",
+                  "optionName": "6.8 l / 457 a.g.",
+                  "modelId": "2947",
+                  "modelName": "Arnage",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4,
+                    5
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c356b179d6634ac9626b.jpg",
+                  "thumbnailUrl": "catalog/photos/c356b179d6634ac9626b.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 457
+                },
+                {
+                  "id": "59697",
+                  "optionName": "6.8 l / 500 a.g.",
+                  "modelId": "2947",
+                  "modelName": "Arnage",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c356b179d6634ac9626b.jpg",
+                  "thumbnailUrl": "catalog/photos/c356b179d6634ac9626b.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 500
+                },
+                {
+                  "id": "59698",
+                  "optionName": "6.8 l / 507 a.g.",
+                  "modelId": "2947",
+                  "modelName": "Arnage",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c356b179d6634ac9626b.jpg",
+                  "thumbnailUrl": "catalog/photos/c356b179d6634ac9626b.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 507
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009
           ]
         }
       ]
@@ -118,7 +301,7 @@
               "modifications": [
                 {
                   "id": "59699",
-                  "optionName": "",
+                  "optionName": "6.8 l / 389 a.g.",
                   "modelId": "2592",
                   "modelName": "Azure",
                   "generationId": "32",
@@ -138,10 +321,109 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/24d2ca38145f146c9d87.jpg",
-                  "thumbnailUrl": "catalog/thumbs/013fa2795ecad09d3b99.jpg"
+                  "thumbnailUrl": "catalog/thumbs/013fa2795ecad09d3b99.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ]
+                },
+                {
+                  "id": "59700",
+                  "optionName": "6.8 l / 408 a.g.",
+                  "modelId": "2592",
+                  "modelName": "Azure",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/34f95a5bfa93738faea9.jpg",
+                  "thumbnailUrl": "catalog/photos/34f95a5bfa93738faea9.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 408
+                },
+                {
+                  "id": "59702",
+                  "optionName": "6.8 l / 426 a.g.",
+                  "modelId": "2592",
+                  "modelName": "Azure",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/34f95a5bfa93738faea9.jpg",
+                  "thumbnailUrl": "catalog/photos/34f95a5bfa93738faea9.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 426
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003
           ]
         },
         {
@@ -160,7 +442,7 @@
               "modifications": [
                 {
                   "id": "59703",
-                  "optionName": "",
+                  "optionName": "6.8 l / 457 a.g.",
                   "modelId": "2592",
                   "modelName": "Azure",
                   "generationId": "45",
@@ -180,10 +462,60 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/60d61292090a337cb0b3.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fa253c96f9775ad70f1b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/fa253c96f9775ad70f1b.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ]
+                },
+                {
+                  "id": "59705",
+                  "optionName": "6.8 l / 507 a.g.",
+                  "modelId": "2592",
+                  "modelName": "Azure",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4ccf89d491fb955dbd0a.jpg",
+                  "thumbnailUrl": "catalog/photos/4ccf89d491fb955dbd0a.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 507
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2005,
+            2006,
+            2007,
+            2008,
+            2009
           ]
         }
       ]
@@ -208,7 +540,7 @@
               "modifications": [
                 {
                   "id": "59707",
-                  "optionName": "",
+                  "optionName": "4.0 l / 550 a.g.",
                   "modelId": "2511",
                   "modelName": "Bentayga",
                   "generationId": "32",
@@ -228,11 +560,22 @@
                   "seats": 4,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1548cac7c0651716e4c1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5a13ea9dab3487c35c37.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5a13ea9dab3487c35c37.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
                 },
                 {
                   "id": "59706",
-                  "optionName": "",
+                  "optionName": "4.0 l / 435 a.g.",
                   "modelId": "2511",
                   "modelName": "Bentayga",
                   "generationId": "32",
@@ -249,19 +592,106 @@
                   "engineCapacityLiters": 4.0,
                   "engineVolumeCc": 3956,
                   "powerHp": 435,
-                  "seats": null,
+                  "seats": 4,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1548cac7c0651716e4c1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5a13ea9dab3487c35c37.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5a13ea9dab3487c35c37.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "59708",
+                  "optionName": "6.0 l / 608 a.g.",
+                  "modelId": "2511",
+                  "modelName": "Bentayga",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c0c218cae4de7794f119.jpg",
+                  "thumbnailUrl": "catalog/photos/c0c218cae4de7794f119.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 608
+                },
+                {
+                  "id": "59709",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "2511",
+                  "modelName": "Bentayga",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c0c218cae4de7794f119.jpg",
+                  "thumbnailUrl": "catalog/photos/c0c218cae4de7794f119.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/98efe81da2a1fc8d15cf.jpg",
@@ -274,7 +704,7 @@
               "modifications": [
                 {
                   "id": "59710",
-                  "optionName": "V6 PHEV",
+                  "optionName": "3.0 l / 462 a.g.",
                   "modelId": "2511",
                   "modelName": "Bentayga",
                   "generationId": "44",
@@ -294,11 +724,23 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/98efe81da2a1fc8d15cf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f1e221535e18dbcfaa44.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f1e221535e18dbcfaa44.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "79399",
-                  "optionName": "",
+                  "optionName": "3.0 l / 17.3 kWh / 449 a.g.",
                   "modelId": "2511",
                   "modelName": "Bentayga",
                   "generationId": "44",
@@ -318,10 +760,137 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/98efe81da2a1fc8d15cf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f1e221535e18dbcfaa44.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f1e221535e18dbcfaa44.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 17.3,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "59711",
+                  "optionName": "4.0 l / 550 a.g.",
+                  "modelId": "2511",
+                  "modelName": "Bentayga",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f608ff9a9375b1697733.jpg",
+                  "thumbnailUrl": "catalog/photos/f608ff9a9375b1697733.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 550
+                },
+                {
+                  "id": "83913",
+                  "optionName": "4.0 l / 650 a.g.",
+                  "modelId": "2511",
+                  "modelName": "Bentayga",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f608ff9a9375b1697733.jpg",
+                  "thumbnailUrl": "catalog/photos/f608ff9a9375b1697733.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 650
+                },
+                {
+                  "id": "59712",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "2511",
+                  "modelName": "Bentayga",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f608ff9a9375b1697733.jpg",
+                  "thumbnailUrl": "catalog/photos/f608ff9a9375b1697733.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -346,7 +915,7 @@
               "modifications": [
                 {
                   "id": "59713",
-                  "optionName": "",
+                  "optionName": "6.8 l / 248 a.g.",
                   "modelId": "2593",
                   "modelName": "Brooklands",
                   "generationId": "32",
@@ -366,10 +935,66 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/21c15d12500bc2b2ce7a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6f377b8d232dc0a1d506.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6f377b8d232dc0a1d506.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998
+                  ]
+                },
+                {
+                  "id": "59714",
+                  "optionName": "6.8 l / 305 a.g.",
+                  "modelId": "2593",
+                  "modelName": "Brooklands",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3f5659c5249f7500bb81.jpg",
+                  "thumbnailUrl": "catalog/photos/3f5659c5249f7500bb81.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 305
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998
           ]
         },
         {
@@ -388,7 +1013,7 @@
               "modifications": [
                 {
                   "id": "59715",
-                  "optionName": "",
+                  "optionName": "6.8 l / 537 a.g.",
                   "modelId": "2593",
                   "modelName": "Brooklands",
                   "generationId": "45",
@@ -408,10 +1033,27 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/21d4ce42e953ab7e1de0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/acc4179ea00fc3f67e01.jpg"
+                  "thumbnailUrl": "catalog/thumbs/acc4179ea00fc3f67e01.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2007,
+            2008,
+            2009,
+            2010,
+            2011
           ]
         }
       ]
@@ -436,7 +1078,7 @@
               "modifications": [
                 {
                   "id": "59716",
-                  "optionName": "",
+                  "optionName": "6.8 l / 240 a.g.",
                   "modelId": "4416",
                   "modelName": "Continental",
                   "generationId": "32",
@@ -456,7 +1098,32 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/d2fc97bc314a3209324d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ebfe4c0d0c3840310ff3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ebfe4c0d0c3840310ff3.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ]
                 }
               ]
             },
@@ -467,7 +1134,7 @@
               "modifications": [
                 {
                   "id": "59717",
-                  "optionName": "",
+                  "optionName": "6.8 l / 325 a.g.",
                   "modelId": "4416",
                   "modelName": "Continental",
                   "generationId": "32",
@@ -487,10 +1154,201 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/62fdda3ceff9fa94f405.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4bc948fd8ef069aa3994.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4bc948fd8ef069aa3994.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ]
+                },
+                {
+                  "id": "59719",
+                  "optionName": "6.8 l / 360 a.g.",
+                  "modelId": "4416",
+                  "modelName": "Continental",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/162fc4bafb83c7a7d12c.jpg",
+                  "thumbnailUrl": "catalog/photos/162fc4bafb83c7a7d12c.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 360
+                },
+                {
+                  "id": "59721",
+                  "optionName": "6.8 l / 389 a.g.",
+                  "modelId": "4416",
+                  "modelName": "Continental",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/162fc4bafb83c7a7d12c.jpg",
+                  "thumbnailUrl": "catalog/photos/162fc4bafb83c7a7d12c.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 389
+                },
+                {
+                  "id": "59723",
+                  "optionName": "6.8 l / 426 a.g.",
+                  "modelId": "4416",
+                  "modelName": "Continental",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/162fc4bafb83c7a7d12c.jpg",
+                  "thumbnailUrl": "catalog/photos/162fc4bafb83c7a7d12c.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 426
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003
           ]
         }
       ]
@@ -515,7 +1373,7 @@
               "modifications": [
                 {
                   "id": "32786",
-                  "optionName": "",
+                  "optionName": "6.0 l / 560 a.g.",
                   "modelId": "4178",
                   "modelName": "Continental Flying Spur",
                   "generationId": "32",
@@ -535,10 +1393,71 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/dd81b4ece53a206e2542.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f67482ef9caf97af7c67.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f67482ef9caf97af7c67.jpg",
+                  "seatsOptions": [
+                    4,
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ]
+                },
+                {
+                  "id": "32787",
+                  "optionName": "6.0 l / 610 a.g.",
+                  "modelId": "4178",
+                  "modelName": "Continental Flying Spur",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4,
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/efc0ef07716cd2115f21.jpg",
+                  "thumbnailUrl": "catalog/photos/efc0ef07716cd2115f21.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 610
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012
           ]
         }
       ]
@@ -563,7 +1482,7 @@
               "modifications": [
                 {
                   "id": "59724",
-                  "optionName": "",
+                  "optionName": "6.0 l / 552 a.g.",
                   "modelId": "367",
                   "modelName": "Continental GT",
                   "generationId": "32",
@@ -583,7 +1502,132 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/1a6101ba7056732dadbc.jpg",
-                  "thumbnailUrl": "catalog/thumbs/922c8fcbba984f2cbf64.jpg"
+                  "thumbnailUrl": "catalog/thumbs/922c8fcbba984f2cbf64.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ]
+                },
+                {
+                  "id": "59727",
+                  "optionName": "6.0 l / 560 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0f31a451c9d73a5faff7.jpg",
+                  "thumbnailUrl": "catalog/photos/0f31a451c9d73a5faff7.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 560
+                },
+                {
+                  "id": "59730",
+                  "optionName": "6.0 l / 610 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0f31a451c9d73a5faff7.jpg",
+                  "thumbnailUrl": "catalog/photos/0f31a451c9d73a5faff7.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 610
+                },
+                {
+                  "id": "59732",
+                  "optionName": "6.0 l / 630 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0f31a451c9d73a5faff7.jpg",
+                  "thumbnailUrl": "catalog/photos/0f31a451c9d73a5faff7.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 630
                 }
               ]
             },
@@ -594,7 +1638,7 @@
               "modifications": [
                 {
                   "id": "59725",
-                  "optionName": "",
+                  "optionName": "6.0 l / 552 a.g.",
                   "modelId": "367",
                   "modelName": "Continental GT",
                   "generationId": "32",
@@ -614,10 +1658,72 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/034059a97285e6791a0e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/92a936cab1e1af78c5b9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/92a936cab1e1af78c5b9.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ]
+                },
+                {
+                  "id": "59728",
+                  "optionName": "6.0 l / 600 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/61c147743194f9df299d.jpg",
+                  "thumbnailUrl": "catalog/photos/61c147743194f9df299d.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 600
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011
           ]
         },
         {
@@ -636,7 +1742,7 @@
               "modifications": [
                 {
                   "id": "59735",
-                  "optionName": "",
+                  "optionName": "4.0 l / 507 a.g.",
                   "modelId": "367",
                   "modelName": "Continental GT",
                   "generationId": "45",
@@ -656,10 +1762,225 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/30aea6c4c7eaef879ab3.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2602a7427b42a7d30b2d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2602a7427b42a7d30b2d.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "59737",
+                  "optionName": "4.0 l / 528 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "thumbnailUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 528
+                },
+                {
+                  "id": "59738",
+                  "optionName": "4.0 l / 580 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "thumbnailUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 580
+                },
+                {
+                  "id": "10876",
+                  "optionName": "6.0 l / 560 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "thumbnailUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 560
+                },
+                {
+                  "id": "59741",
+                  "optionName": "6.0 l / 575 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "thumbnailUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 575
+                },
+                {
+                  "id": "59743",
+                  "optionName": "6.0 l / 625 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "thumbnailUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 625
+                },
+                {
+                  "id": "59746",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "thumbnailUrl": "catalog/photos/8e02b094f9936b692d45.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
           ]
         },
         {
@@ -678,7 +1999,7 @@
               "modifications": [
                 {
                   "id": "59748",
-                  "optionName": "",
+                  "optionName": "4.0 l / 507 a.g.",
                   "modelId": "367",
                   "modelName": "Continental GT",
                   "generationId": "46",
@@ -698,10 +2019,147 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/d9cff550743f55cf47f2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/03bdc5d8ce68671f272c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/03bdc5d8ce68671f272c.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "59750",
+                  "optionName": "4.0 l / 528 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/46eb983a1ad2059e5a35.jpg",
+                  "thumbnailUrl": "catalog/photos/46eb983a1ad2059e5a35.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 528
+                },
+                {
+                  "id": "59752",
+                  "optionName": "6.0 l / 590 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/46eb983a1ad2059e5a35.jpg",
+                  "thumbnailUrl": "catalog/photos/46eb983a1ad2059e5a35.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 590
+                },
+                {
+                  "id": "59753",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/46eb983a1ad2059e5a35.jpg",
+                  "thumbnailUrl": "catalog/photos/46eb983a1ad2059e5a35.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
+                },
+                {
+                  "id": "59756",
+                  "optionName": "6.0 l / 710 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/46eb983a1ad2059e5a35.jpg",
+                  "thumbnailUrl": "catalog/photos/46eb983a1ad2059e5a35.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 710
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017
           ]
         },
         {
@@ -720,7 +2178,7 @@
               "modifications": [
                 {
                   "id": "7082",
-                  "optionName": "V8",
+                  "optionName": "4.0 l / 549 a.g.",
                   "modelId": "367",
                   "modelName": "Continental GT",
                   "generationId": "17",
@@ -740,7 +2198,239 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/6d8d1389b4e12a91d6ce.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4f21628efe052c27aec7.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4f21628efe052c27aec7.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "7085",
+                  "optionName": "4.0 l / 550 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8c32d1058627aa84f19.jpg",
+                  "thumbnailUrl": "catalog/photos/a8c32d1058627aa84f19.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 550
+                },
+                {
+                  "id": "7088",
+                  "optionName": "6.0 l / 634 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8c32d1058627aa84f19.jpg",
+                  "thumbnailUrl": "catalog/photos/a8c32d1058627aa84f19.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 634
+                },
+                {
+                  "id": "7090",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8c32d1058627aa84f19.jpg",
+                  "thumbnailUrl": "catalog/photos/a8c32d1058627aa84f19.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
+                },
+                {
+                  "id": "7093",
+                  "optionName": "6.0 l / 659 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a8c32d1058627aa84f19.jpg",
+                  "thumbnailUrl": "catalog/photos/a8c32d1058627aa84f19.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 659
+                }
+              ]
+            }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ]
+        },
+        {
+          "id": "18",
+          "name": "IV",
+          "yearsLabel": "2026 – 2026",
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/1626684d963a2b46c1b9.jpg",
+          "thumbnailUrl": "catalog/thumbs/a9f8e6afbeb5a5597c77.jpg",
+          "offeredYears": [
+            2026
+          ],
+          "sharedModifications": [
+            {
+              "id": "79615",
+              "offeredYears": [
+                2026
+              ]
+            },
+            {
+              "id": "83049",
+              "offeredYears": [
+                2026
+              ]
+            }
+          ],
+          "categories": [
+            {
+              "id": "3",
+              "name": "Kupe",
+              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
+              "modifications": [
+                {
+                  "id": "83916",
+                  "optionName": "4.0 l / 25.9 kWh / 680 a.g.",
+                  "modelId": "367",
+                  "modelName": "Continental GT",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 3996,
+                  "powerHp": 680,
+                  "seats": 4,
+                  "doors": 2,
+                  "photoUrl": "catalog/photos/1626684d963a2b46c1b9.jpg",
+                  "thumbnailUrl": "catalog/thumbs/a9f8e6afbeb5a5597c77.jpg",
+                  "offeredYears": [
+                    2026
+                  ],
+                  "seatsOptions": [
+                    4
+                  ]
                 }
               ]
             }
@@ -749,7 +2439,7 @@
         {
           "id": "18",
           "name": "IV",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/fd01056a00e709940070.jpg",
@@ -761,32 +2451,8 @@
               "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
               "modifications": [
                 {
-                  "id": "83916",
-                  "optionName": "GT S 4.0 Plug-in Hybrid",
-                  "modelId": "367",
-                  "modelName": "Continental GT",
-                  "generationId": "18",
-                  "generationName": "IV",
-                  "categoryId": "3",
-                  "categoryName": "Kupe",
-                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
-                  "fuelTypeId": "6",
-                  "fuelTypeName": "Plug-in Hibrid",
-                  "gearId": "3",
-                  "gearName": "Tam",
-                  "transmissionId": "3",
-                  "transmissionName": "Avtomat (Robot)",
-                  "engineCapacityLiters": 4.0,
-                  "engineVolumeCc": 3996,
-                  "powerHp": 680,
-                  "seats": 4,
-                  "doors": 2,
-                  "photoUrl": "catalog/photos/1626684d963a2b46c1b9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a9f8e6afbeb5a5597c77.jpg"
-                },
-                {
                   "id": "83049",
-                  "optionName": "",
+                  "optionName": "4.0 l / 25.9 kWh / 682 a.g.",
                   "modelId": "367",
                   "modelName": "Continental GT",
                   "generationId": "18",
@@ -806,76 +2472,52 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/fd01056a00e709940070.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fe5b1075ef8b928c82f7.jpg"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "18",
-          "name": "IV",
-          "yearsLabel": "2026 – i.z.",
-          "yearFrom": 2026,
-          "yearTo": 2026,
-          "photoUrl": "catalog/photos/1626684d963a2b46c1b9.jpg",
-          "thumbnailUrl": "catalog/thumbs/a9f8e6afbeb5a5597c77.jpg",
-          "categories": [
-            {
-              "id": "3",
-              "name": "Kupe",
-              "icon": "catalog/icons/5511bb5488ad77b1dac6.png",
-              "modifications": [
-                {
-                  "id": "83916",
-                  "optionName": "GT S 4.0 Plug-in Hybrid",
-                  "modelId": "367",
-                  "modelName": "Continental GT",
-                  "generationId": "18",
-                  "generationName": "IV",
-                  "categoryId": "3",
-                  "categoryName": "Kupe",
-                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
-                  "fuelTypeId": "6",
-                  "fuelTypeName": "Plug-in Hibrid",
-                  "gearId": "3",
-                  "gearName": "Tam",
-                  "transmissionId": "3",
-                  "transmissionName": "Avtomat (Robot)",
-                  "engineCapacityLiters": 4.0,
-                  "engineVolumeCc": 3996,
-                  "powerHp": 680,
-                  "seats": 4,
-                  "doors": 2,
-                  "photoUrl": "catalog/photos/1626684d963a2b46c1b9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a9f8e6afbeb5a5597c77.jpg"
+                  "thumbnailUrl": "catalog/thumbs/fe5b1075ef8b928c82f7.jpg",
+                  "offeredYears": [
+                    2024,
+                    2025
+                  ],
+                  "seatsOptions": [
+                    2
+                  ]
                 },
                 {
-                  "id": "83049",
-                  "optionName": "",
+                  "id": "79615",
+                  "optionName": "4.0 l / 25.9 kWh / 782 a.g.",
                   "modelId": "367",
                   "modelName": "Continental GT",
                   "generationId": "18",
                   "generationName": "IV",
                   "categoryId": "3",
                   "categoryName": "Kupe",
-                  "categoryIcon": "catalog/icons/5511bb5488ad77b1dac6.png",
                   "fuelTypeId": "5",
                   "fuelTypeName": "Hibrid",
                   "gearId": "3",
                   "gearName": "Tam",
                   "transmissionId": "3",
                   "transmissionName": "Avtomat (Robot)",
-                  "engineCapacityLiters": 4.0,
-                  "engineVolumeCc": 3996,
-                  "powerHp": 682,
                   "seats": 2,
-                  "doors": 2,
-                  "photoUrl": "catalog/photos/fd01056a00e709940070.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fe5b1075ef8b928c82f7.jpg"
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bb17bddb6ef140468e7b.jpg",
+                  "thumbnailUrl": "catalog/photos/bb17bddb6ef140468e7b.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "batteryCapacity": 25.9,
+                  "powerHp": 782
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025
           ]
         }
       ]
@@ -900,7 +2542,7 @@
               "modifications": [
                 {
                   "id": "59726",
-                  "optionName": "",
+                  "optionName": "6.0 l / 560 a.g.",
                   "modelId": "8775",
                   "modelName": "Continental GTC",
                   "generationId": "32",
@@ -920,10 +2562,109 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/caf812296ec751241d5f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e98bf64e0c8cc258f840.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e98bf64e0c8cc258f840.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ]
+                },
+                {
+                  "id": "59729",
+                  "optionName": "6.0 l / 610 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/37dd01e81443d6d352e6.jpg",
+                  "thumbnailUrl": "catalog/photos/37dd01e81443d6d352e6.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 610
+                },
+                {
+                  "id": "59731",
+                  "optionName": "6.0 l / 630 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/37dd01e81443d6d352e6.jpg",
+                  "thumbnailUrl": "catalog/photos/37dd01e81443d6d352e6.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 630
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011
           ]
         },
         {
@@ -942,7 +2683,7 @@
               "modifications": [
                 {
                   "id": "59733",
-                  "optionName": "",
+                  "optionName": "4.0 l / 507 a.g.",
                   "modelId": "8775",
                   "modelName": "Continental GTC",
                   "generationId": "45",
@@ -962,10 +2703,159 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/2781bf69aef1679e7315.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7874109e33b38e9a35d1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7874109e33b38e9a35d1.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "59736",
+                  "optionName": "4.0 l / 528 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1075c8176031cb4929a9.jpg",
+                  "thumbnailUrl": "catalog/photos/1075c8176031cb4929a9.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 528
+                },
+                {
+                  "id": "59740",
+                  "optionName": "6.0 l / 575 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1075c8176031cb4929a9.jpg",
+                  "thumbnailUrl": "catalog/photos/1075c8176031cb4929a9.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 575
+                },
+                {
+                  "id": "59742",
+                  "optionName": "6.0 l / 625 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1075c8176031cb4929a9.jpg",
+                  "thumbnailUrl": "catalog/photos/1075c8176031cb4929a9.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 625
+                },
+                {
+                  "id": "59744",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1075c8176031cb4929a9.jpg",
+                  "thumbnailUrl": "catalog/photos/1075c8176031cb4929a9.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
           ]
         },
         {
@@ -984,7 +2874,7 @@
               "modifications": [
                 {
                   "id": "59747",
-                  "optionName": "",
+                  "optionName": "4.0 l / 507 a.g.",
                   "modelId": "8775",
                   "modelName": "Continental GTC",
                   "generationId": "46",
@@ -1004,10 +2894,147 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/639dd127af4c4e8576e4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8a6acc1fb0e21fb8ec00.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8a6acc1fb0e21fb8ec00.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "59749",
+                  "optionName": "4.0 l / 528 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ffd6dde98f95ea336bfa.jpg",
+                  "thumbnailUrl": "catalog/photos/ffd6dde98f95ea336bfa.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 528
+                },
+                {
+                  "id": "59751",
+                  "optionName": "6.0 l / 590 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ffd6dde98f95ea336bfa.jpg",
+                  "thumbnailUrl": "catalog/photos/ffd6dde98f95ea336bfa.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 590
+                },
+                {
+                  "id": "10889",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ffd6dde98f95ea336bfa.jpg",
+                  "thumbnailUrl": "catalog/photos/ffd6dde98f95ea336bfa.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
+                },
+                {
+                  "id": "59754",
+                  "optionName": "6.0 l / 710 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ffd6dde98f95ea336bfa.jpg",
+                  "thumbnailUrl": "catalog/photos/ffd6dde98f95ea336bfa.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 710
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017
           ]
         },
         {
@@ -1026,7 +3053,7 @@
               "modifications": [
                 {
                   "id": "7084",
-                  "optionName": "V8",
+                  "optionName": "4.0 l / 549 a.g.",
                   "modelId": "8775",
                   "modelName": "Continental GTC",
                   "generationId": "17",
@@ -1046,16 +3073,183 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/3e4d2fa78bd86a4e6ba6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9dcb2b3e74d064550086.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9dcb2b3e74d064550086.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "7083",
+                  "optionName": "4.0 l / 550 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d6bf0215186b4e911faa.jpg",
+                  "thumbnailUrl": "catalog/photos/d6bf0215186b4e911faa.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 550
+                },
+                {
+                  "id": "7086",
+                  "optionName": "6.0 l / 634 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d6bf0215186b4e911faa.jpg",
+                  "thumbnailUrl": "catalog/photos/d6bf0215186b4e911faa.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 634
+                },
+                {
+                  "id": "7089",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d6bf0215186b4e911faa.jpg",
+                  "thumbnailUrl": "catalog/photos/d6bf0215186b4e911faa.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
+                },
+                {
+                  "id": "7092",
+                  "optionName": "6.0 l / 659 a.g.",
+                  "modelId": "8775",
+                  "modelName": "Continental GTC",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d6bf0215186b4e911faa.jpg",
+                  "thumbnailUrl": "catalog/photos/d6bf0215186b4e911faa.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 659
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
           ]
         },
         {
           "id": "18",
           "name": "IV",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/764021b0899b70e4c185.jpg",
@@ -1068,7 +3262,7 @@
               "modifications": [
                 {
                   "id": "79616",
-                  "optionName": "",
+                  "optionName": "4.0 l / 25.9 kWh / 782 a.g.",
                   "modelId": "8775",
                   "modelName": "Continental GTC",
                   "generationId": "18",
@@ -1088,10 +3282,24 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/764021b0899b70e4c185.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a1700d30779309737bd0.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a1700d30779309737bd0.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 25.9,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -1164,7 +3372,7 @@
               "modifications": [
                 {
                   "id": "10899",
-                  "optionName": "",
+                  "optionName": "6.0 l / 560 a.g.",
                   "modelId": "2595",
                   "modelName": "Flying Spur",
                   "generationId": "32",
@@ -1184,10 +3392,72 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/dd81b4ece53a206e2542.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f67482ef9caf97af7c67.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f67482ef9caf97af7c67.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ]
+                },
+                {
+                  "id": "10895",
+                  "optionName": "6.0 l / 610 a.g.",
+                  "modelId": "2595",
+                  "modelName": "Flying Spur",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/efc0ef07716cd2115f21.jpg",
+                  "thumbnailUrl": "catalog/photos/efc0ef07716cd2115f21.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 610
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013
           ]
         },
         {
@@ -1206,7 +3476,7 @@
               "modifications": [
                 {
                   "id": "10901",
-                  "optionName": "",
+                  "optionName": "4.0 l / 507 a.g.",
                   "modelId": "2595",
                   "modelName": "Flying Spur",
                   "generationId": "45",
@@ -1226,16 +3496,142 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/bcf7e8c1565c56c09d93.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a45fe2db8612ed2d8d78.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a45fe2db8612ed2d8d78.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "59757",
+                  "optionName": "4.0 l / 528 a.g.",
+                  "modelId": "2595",
+                  "modelName": "Flying Spur",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b1669adbc68e381b922.jpg",
+                  "thumbnailUrl": "catalog/photos/5b1669adbc68e381b922.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "powerHp": 528
+                },
+                {
+                  "id": "59758",
+                  "optionName": "6.0 l / 625 a.g.",
+                  "modelId": "2595",
+                  "modelName": "Flying Spur",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b1669adbc68e381b922.jpg",
+                  "thumbnailUrl": "catalog/photos/5b1669adbc68e381b922.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 625
+                },
+                {
+                  "id": "59759",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "2595",
+                  "modelName": "Flying Spur",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b1669adbc68e381b922.jpg",
+                  "thumbnailUrl": "catalog/photos/5b1669adbc68e381b922.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019
           ]
         },
         {
           "id": "17",
           "name": "III",
-          "yearsLabel": "2019 – i.z.",
+          "yearsLabel": "2019 – 2026",
           "yearFrom": 2019,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/4e893535033f9ec84b6f.jpg",
@@ -1248,7 +3644,7 @@
               "modifications": [
                 {
                   "id": "7096",
-                  "optionName": "V8",
+                  "optionName": "4.0 l / 550 a.g.",
                   "modelId": "2595",
                   "modelName": "Flying Spur",
                   "generationId": "17",
@@ -1268,11 +3664,24 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4e893535033f9ec84b6f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b8bfd304381d66dd7feb.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b8bfd304381d66dd7feb.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "7095",
-                  "optionName": "V6 PHEV",
+                  "optionName": "2.9 l / 18.0 kWh / 544 a.g.",
                   "modelId": "2595",
                   "modelName": "Flying Spur",
                   "generationId": "17",
@@ -1292,16 +3701,76 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4e893535033f9ec84b6f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b8bfd304381d66dd7feb.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b8bfd304381d66dd7feb.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 18.0,
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "7097",
+                  "optionName": "6.0 l / 635 a.g.",
+                  "modelId": "2595",
+                  "modelName": "Flying Spur",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/dee3d2488eb2d3d5883f.jpg",
+                  "thumbnailUrl": "catalog/photos/dee3d2488eb2d3d5883f.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 635
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "18",
           "name": "IV",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/cbe2ce523e5191341040.jpg",
@@ -1314,7 +3783,7 @@
               "modifications": [
                 {
                   "id": "81221",
-                  "optionName": "",
+                  "optionName": "4.0 l / 25.9 kWh / 680 a.g.",
                   "modelId": "2595",
                   "modelName": "Flying Spur",
                   "generationId": "18",
@@ -1334,10 +3803,56 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/cbe2ce523e5191341040.jpg",
-                  "thumbnailUrl": "catalog/thumbs/42c66bafb8353cedf4c5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/42c66bafb8353cedf4c5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 25.9,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81222",
+                  "optionName": "4.0 l / 25.9 kWh / 782 a.g.",
+                  "modelId": "2595",
+                  "modelName": "Flying Spur",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b3bc2bde3c8b693cd68d.jpg",
+                  "thumbnailUrl": "catalog/photos/b3bc2bde3c8b693cd68d.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "batteryCapacity": 25.9,
+                  "powerHp": 782
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -1428,7 +3943,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1e9907062239e0b5a4de.jpg",
@@ -1441,7 +3956,7 @@
               "modifications": [
                 {
                   "id": "75012",
-                  "optionName": "",
+                  "optionName": "6.0 l / 659 a.g.",
                   "modelId": "8034",
                   "modelName": "Mulliner Bacalar",
                   "generationId": "32",
@@ -1461,10 +3976,29 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/1e9907062239e0b5a4de.jpg",
-                  "thumbnailUrl": "catalog/thumbs/58d7448caa6209479873.jpg"
+                  "thumbnailUrl": "catalog/thumbs/58d7448caa6209479873.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -1476,7 +4010,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1296f0dbb936756d9ca4.jpg",
@@ -1489,7 +4023,7 @@
               "modifications": [
                 {
                   "id": "78515",
-                  "optionName": "",
+                  "optionName": "6.0 l / 750 a.g.",
                   "modelId": "8155",
                   "modelName": "Mulliner Batur",
                   "generationId": "32",
@@ -1509,7 +4043,17 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/573431ab2eeb137b6449.jpg",
-                  "thumbnailUrl": "catalog/thumbs/53e6c17177c69ab8af38.jpg"
+                  "thumbnailUrl": "catalog/thumbs/53e6c17177c69ab8af38.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             },
@@ -1520,7 +4064,7 @@
               "modifications": [
                 {
                   "id": "78513",
-                  "optionName": "",
+                  "optionName": "6.0 l / 750 a.g.",
                   "modelId": "8155",
                   "modelName": "Mulliner Batur",
                   "generationId": "32",
@@ -1540,10 +4084,27 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/1296f0dbb936756d9ca4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3cd5eb207a86a60b057e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3cd5eb207a86a60b057e.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -1568,7 +4129,7 @@
               "modifications": [
                 {
                   "id": "10894",
-                  "optionName": "",
+                  "optionName": "6.8 l / 218 a.g.",
                   "modelId": "1386",
                   "modelName": "Mulsanne",
                   "generationId": "32",
@@ -1588,10 +4149,87 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/2b40291f0000a2d1ceab.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9e1e3659692a75b99813.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9e1e3659692a75b99813.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ]
+                },
+                {
+                  "id": "59701",
+                  "optionName": "6.8 l / 295 a.g.",
+                  "modelId": "1386",
+                  "modelName": "Mulsanne",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/24e9deda64e8cdd6a3b4.jpg",
+                  "thumbnailUrl": "catalog/photos/24e9deda64e8cdd6a3b4.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 295
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993
           ]
         },
         {
@@ -1610,7 +4248,7 @@
               "modifications": [
                 {
                   "id": "59760",
-                  "optionName": "",
+                  "optionName": "6.8 l / 512 a.g.",
                   "modelId": "1386",
                   "modelName": "Mulsanne",
                   "generationId": "45",
@@ -1630,10 +4268,66 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/fc2c08653627cc71f46f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/258ee57602282047b514.jpg"
+                  "thumbnailUrl": "catalog/thumbs/258ee57602282047b514.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ]
+                },
+                {
+                  "id": "59761",
+                  "optionName": "6.8 l / 537 a.g.",
+                  "modelId": "1386",
+                  "modelName": "Mulsanne",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/25e9ac599d3923023c7e.jpg",
+                  "thumbnailUrl": "catalog/photos/25e9ac599d3923023c7e.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 537
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
           ]
         },
         {
@@ -1652,7 +4346,7 @@
               "modifications": [
                 {
                   "id": "10906",
-                  "optionName": "",
+                  "optionName": "6.8 l / 512 a.g.",
                   "modelId": "1386",
                   "modelName": "Mulsanne",
                   "generationId": "46",
@@ -1672,10 +4366,60 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/9890e874eab7712a97cb.jpg",
-                  "thumbnailUrl": "catalog/thumbs/80b436afa5061b03f500.jpg"
+                  "thumbnailUrl": "catalog/thumbs/80b436afa5061b03f500.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "59762",
+                  "optionName": "6.8 l / 537 a.g.",
+                  "modelId": "1386",
+                  "modelName": "Mulsanne",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d0314eda6a8cb8cf9ea4.jpg",
+                  "thumbnailUrl": "catalog/photos/d0314eda6a8cb8cf9ea4.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 537
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -1700,7 +4444,7 @@
               "modifications": [
                 {
                   "id": "59764",
-                  "optionName": "",
+                  "optionName": "4.6 l / 130 a.g.",
                   "modelId": "6073",
                   "modelName": "R Type",
                   "generationId": "32",
@@ -1720,7 +4464,48 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/9dbed4ee5c0c710890ed.jpg",
-                  "thumbnailUrl": "catalog/thumbs/238323892834a1da5111.jpg"
+                  "thumbnailUrl": "catalog/thumbs/238323892834a1da5111.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955
+                  ]
+                },
+                {
+                  "id": "59763",
+                  "optionName": "4.6 l / 130 a.g.",
+                  "modelId": "6073",
+                  "modelName": "R Type",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fbb29b3f0abb9f36a970.jpg",
+                  "thumbnailUrl": "catalog/photos/fbb29b3f0abb9f36a970.jpg",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4600,
+                  "powerHp": 130
                 }
               ]
             },
@@ -1731,7 +4516,7 @@
               "modifications": [
                 {
                   "id": "59734",
-                  "optionName": "",
+                  "optionName": "4.6 l / 130 a.g.",
                   "modelId": "6073",
                   "modelName": "R Type",
                   "generationId": "32",
@@ -1751,7 +4536,48 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/d3c43d0f1857ba8ef5b0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/73c7f51638e44301658a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/73c7f51638e44301658a.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955
+                  ]
+                },
+                {
+                  "id": "59722",
+                  "optionName": "4.6 l / 130 a.g.",
+                  "modelId": "6073",
+                  "modelName": "R Type",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5c1b50ecccf68a519565.jpg",
+                  "thumbnailUrl": "catalog/photos/5c1b50ecccf68a519565.jpg",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4600,
+                  "powerHp": 130
                 }
               ]
             },
@@ -1762,7 +4588,7 @@
               "modifications": [
                 {
                   "id": "59739",
-                  "optionName": "",
+                  "optionName": "4.6 l / 130 a.g.",
                   "modelId": "6073",
                   "modelName": "R Type",
                   "generationId": "32",
@@ -1782,10 +4608,57 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/d98991ca88abec7e895f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3646e7ace7b507fe444f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3646e7ace7b507fe444f.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955
+                  ]
+                },
+                {
+                  "id": "10897",
+                  "optionName": "4.6 l / 130 a.g.",
+                  "modelId": "6073",
+                  "modelName": "R Type",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44a8eb69276f1dede2bc.jpg",
+                  "thumbnailUrl": "catalog/photos/44a8eb69276f1dede2bc.jpg",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4600,
+                  "powerHp": 130
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1952,
+            1953,
+            1954,
+            1955
           ]
         }
       ]
@@ -2066,7 +4939,7 @@
               "modifications": [
                 {
                   "id": "57816",
-                  "optionName": "",
+                  "optionName": "6.2 l / 260 a.g.",
                   "modelId": "6075",
                   "modelName": "T-Series",
                   "generationId": "32",
@@ -2086,7 +4959,72 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/87f738ef7f7515ca4289.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bb352273ede95f2ff3b2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bb352273ede95f2ff3b2.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980
+                  ]
+                },
+                {
+                  "id": "59745",
+                  "optionName": "6.8 l / 295 a.g.",
+                  "modelId": "6075",
+                  "modelName": "T-Series",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3124e8fa2dc00a44da41.jpg",
+                  "thumbnailUrl": "catalog/photos/3124e8fa2dc00a44da41.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 295
                 }
               ]
             },
@@ -2097,7 +5035,7 @@
               "modifications": [
                 {
                   "id": "59687",
-                  "optionName": "",
+                  "optionName": "6.2 l / 260 a.g.",
                   "modelId": "6075",
                   "modelName": "T-Series",
                   "generationId": "32",
@@ -2117,10 +5055,93 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/53caf0cea021156bd8c5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cc30b999fcc70e5a2c14.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cc30b999fcc70e5a2c14.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980
+                  ]
+                },
+                {
+                  "id": "10884",
+                  "optionName": "6.8 l / 295 a.g.",
+                  "modelId": "6075",
+                  "modelName": "T-Series",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8ee7ac6024c2e069c7e9.jpg",
+                  "thumbnailUrl": "catalog/photos/8ee7ac6024c2e069c7e9.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 295
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980
           ]
         }
       ]
@@ -2132,7 +5153,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2026 – i.z.",
+          "yearsLabel": "2026 – 2026",
           "yearFrom": 2026,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/465512eadc92f384c9ce.jpg",
@@ -2145,7 +5166,7 @@
               "modifications": [
                 {
                   "id": "83992",
-                  "optionName": "Torcal",
+                  "optionName": "113.0 kWh / 821 a.g.",
                   "modelId": "9549",
                   "modelName": "Torcal",
                   "generationId": "32",
@@ -2165,10 +5186,48 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/465512eadc92f384c9ce.jpg",
-                  "thumbnailUrl": "catalog/thumbs/72c4c8418625c53db860.jpg"
+                  "thumbnailUrl": "catalog/thumbs/72c4c8418625c53db860.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 113.0,
+                  "offeredYears": [
+                    2026
+                  ]
+                },
+                {
+                  "id": "83993",
+                  "optionName": "113.0 kWh / 888 a.g.",
+                  "modelId": "9549",
+                  "modelName": "Torcal",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f97e49f18045d6e15ade.jpg",
+                  "thumbnailUrl": "catalog/photos/f97e49f18045d6e15ade.jpg",
+                  "batteryCapacity": 113.0,
+                  "powerHp": 888
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2026
           ]
         }
       ]
@@ -2193,7 +5252,7 @@
               "modifications": [
                 {
                   "id": "59772",
-                  "optionName": "",
+                  "optionName": "6.8 l / 299 a.g.",
                   "modelId": "6076",
                   "modelName": "Turbo R",
                   "generationId": "32",
@@ -2213,10 +5272,348 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/de9d99a7e444e0d92d3b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ea687fe65aec4e7c769e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ea687fe65aec4e7c769e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ]
+                },
+                {
+                  "id": "59774",
+                  "optionName": "6.8 l / 313 a.g.",
+                  "modelId": "6076",
+                  "modelName": "Turbo R",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "thumbnailUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 313
+                },
+                {
+                  "id": "59775",
+                  "optionName": "6.8 l / 320 a.g.",
+                  "modelId": "6076",
+                  "modelName": "Turbo R",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "thumbnailUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 320
+                },
+                {
+                  "id": "59776",
+                  "optionName": "6.8 l / 330 a.g.",
+                  "modelId": "6076",
+                  "modelName": "Turbo R",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "thumbnailUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 330
+                },
+                {
+                  "id": "59777",
+                  "optionName": "6.8 l / 333 a.g.",
+                  "modelId": "6076",
+                  "modelName": "Turbo R",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "thumbnailUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 333
+                },
+                {
+                  "id": "59779",
+                  "optionName": "6.8 l / 360 a.g.",
+                  "modelId": "6076",
+                  "modelName": "Turbo R",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "thumbnailUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 360
+                },
+                {
+                  "id": "59780",
+                  "optionName": "6.8 l / 389 a.g.",
+                  "modelId": "6076",
+                  "modelName": "Turbo R",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "thumbnailUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 389
+                },
+                {
+                  "id": "59781",
+                  "optionName": "6.8 l / 404 a.g.",
+                  "modelId": "6076",
+                  "modelName": "Turbo R",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "thumbnailUrl": "catalog/photos/0269e6da988a5acb7b18.jpg",
+                  "engineCapacityLiters": 6.8,
+                  "engineVolumeCc": 6800,
+                  "powerHp": 404
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999
           ]
         }
       ]

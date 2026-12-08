@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/d7cf661221494bb8a6db.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "80838",
-                  "optionName": "",
+                  "optionName": "343 a.g.",
                   "modelId": "8576",
                   "modelName": "06",
                   "generationId": "32",
@@ -46,11 +46,18 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/d7cf661221494bb8a6db.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2375a230ac0d1c620fdc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2375a230ac0d1c620fdc.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "80840",
-                  "optionName": "",
+                  "optionName": "1.5 l / 31.7 kWh / 314 a.g.",
                   "modelId": "8576",
                   "modelName": "06",
                   "generationId": "32",
@@ -70,10 +77,50 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/d7cf661221494bb8a6db.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2375a230ac0d1c620fdc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2375a230ac0d1c620fdc.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 31.7,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80839",
+                  "optionName": "598 a.g.",
+                  "modelId": "8576",
+                  "modelName": "06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d17fe769ebb34a29d925.jpg",
+                  "thumbnailUrl": "catalog/photos/d17fe769ebb34a29d925.jpg",
+                  "powerHp": 598
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -85,7 +132,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/fd0a78f769d7b243188c.jpg",
@@ -98,7 +145,7 @@
               "modifications": [
                 {
                   "id": "74904",
-                  "optionName": "",
+                  "optionName": "82.16 kWh / 343 a.g.",
                   "modelId": "7980",
                   "modelName": "07",
                   "generationId": "32",
@@ -118,11 +165,20 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fd0a78f769d7b243188c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b88843382c2e9d79f69b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b88843382c2e9d79f69b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 82.16,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "74902",
-                  "optionName": "",
+                  "optionName": "1.5 l / 39.05 kWh / 314 a.g.",
                   "modelId": "7980",
                   "modelName": "07",
                   "generationId": "32",
@@ -142,10 +198,86 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fd0a78f769d7b243188c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b88843382c2e9d79f69b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b88843382c2e9d79f69b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 39.05,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "74905",
+                  "optionName": "82.16 kWh / 598 a.g.",
+                  "modelId": "7980",
+                  "modelName": "07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0f9bc5b824af441bbbd0.jpg",
+                  "thumbnailUrl": "catalog/photos/0f9bc5b824af441bbbd0.jpg",
+                  "batteryCapacity": 82.16,
+                  "powerHp": 598
+                },
+                {
+                  "id": "74903",
+                  "optionName": "1.5 l / 39.05 kWh / 492 a.g.",
+                  "modelId": "7980",
+                  "modelName": "07",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0f9bc5b824af441bbbd0.jpg",
+                  "thumbnailUrl": "catalog/photos/0f9bc5b824af441bbbd0.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 39.05,
+                  "powerHp": 492
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -157,7 +289,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/7d12569edeb02406aa2c.jpg",
@@ -170,7 +302,7 @@
               "modifications": [
                 {
                   "id": "70781",
-                  "optionName": "Long Range",
+                  "optionName": "116.79 kWh / 313 a.g.",
                   "modelId": "4782",
                   "modelName": "11",
                   "generationId": "32",
@@ -190,16 +322,69 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7d12569edeb02406aa2c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7f67219f5286209ec433.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7f67219f5286209ec433.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 116.79,
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "70780",
+                  "optionName": "116.79 kWh / 578 a.g.",
+                  "modelId": "4782",
+                  "modelName": "11",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/67ebc867051776cfeae8.jpg",
+                  "thumbnailUrl": "catalog/photos/67ebc867051776cfeae8.jpg",
+                  "batteryCapacity": 116.79,
+                  "powerHp": 578
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/35df949b2b3aff9c9a9e.jpg",
@@ -212,7 +397,7 @@
               "modifications": [
                 {
                   "id": "81040",
-                  "optionName": "",
+                  "optionName": "116.79 kWh / 322 a.g.",
                   "modelId": "4782",
                   "modelName": "11",
                   "generationId": "44",
@@ -232,11 +417,20 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/35df949b2b3aff9c9a9e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/72f91fb6e43d8083a1e7.jpg"
+                  "thumbnailUrl": "catalog/thumbs/72f91fb6e43d8083a1e7.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 116.79,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "81042",
-                  "optionName": "",
+                  "optionName": "1.5 l / 39.05 kWh / 314 a.g.",
                   "modelId": "4782",
                   "modelName": "11",
                   "generationId": "44",
@@ -248,18 +442,62 @@
                   "fuelTypeName": "Plug-in Hibrid",
                   "gearId": "1",
                   "gearName": "Arxa",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1497,
                   "powerHp": 314,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/35df949b2b3aff9c9a9e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/72f91fb6e43d8083a1e7.jpg"
+                  "thumbnailUrl": "catalog/thumbs/72f91fb6e43d8083a1e7.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 39.05,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81041",
+                  "optionName": "116.79 kWh / 547 a.g.",
+                  "modelId": "4782",
+                  "modelName": "11",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/aa87aff6ac01b48dba37.jpg",
+                  "thumbnailUrl": "catalog/photos/aa87aff6ac01b48dba37.jpg",
+                  "batteryCapacity": 116.79,
+                  "powerHp": 547
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -271,7 +509,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/49ec6c50d7326254478d.jpg",
@@ -284,7 +522,7 @@
               "modifications": [
                 {
                   "id": "70975",
-                  "optionName": "94.5 kWh 700 Luxury",
+                  "optionName": "94.5 kWh / 313 a.g.",
                   "modelId": "5221",
                   "modelName": "12",
                   "generationId": "32",
@@ -304,11 +542,21 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/49ec6c50d7326254478d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1621f7c318c1f89a44c8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1621f7c318c1f89a44c8.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 94.5,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "81000",
-                  "optionName": "",
+                  "optionName": "1.5 l / 52.01 kWh / 314 a.g.",
                   "modelId": "5221",
                   "modelName": "12",
                   "generationId": "32",
@@ -328,10 +576,119 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/49ec6c50d7326254478d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1621f7c318c1f89a44c8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1621f7c318c1f89a44c8.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 52.01,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81001",
+                  "optionName": "94.53 kWh / 322 a.g.",
+                  "modelId": "5221",
+                  "modelName": "12",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/72646a77cf208b7523fd.jpg",
+                  "thumbnailUrl": "catalog/photos/72646a77cf208b7523fd.jpg",
+                  "batteryCapacity": 94.53,
+                  "powerHp": 322
+                },
+                {
+                  "id": "81002",
+                  "optionName": "94.53 kWh / 547 a.g.",
+                  "modelId": "5221",
+                  "modelName": "12",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/72646a77cf208b7523fd.jpg",
+                  "thumbnailUrl": "catalog/photos/72646a77cf208b7523fd.jpg",
+                  "batteryCapacity": 94.53,
+                  "powerHp": 547
+                },
+                {
+                  "id": "70976",
+                  "optionName": "94.5 kWh / 578 a.g.",
+                  "modelId": "5221",
+                  "modelName": "12",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/72646a77cf208b7523fd.jpg",
+                  "thumbnailUrl": "catalog/photos/72646a77cf208b7523fd.jpg",
+                  "batteryCapacity": 94.5,
+                  "powerHp": 578
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

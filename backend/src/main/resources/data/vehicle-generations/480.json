@@ -74,7 +74,7 @@
               "modifications": [
                 {
                   "id": "7948",
-                  "optionName": "",
+                  "optionName": "2.5 l / 57 a.g.",
                   "modelId": "7406",
                   "modelName": "2.5 Liter",
                   "generationId": "32",
@@ -94,7 +94,16 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/bcbb1237eb677b6ecc31.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e3aaf724b667ec646c25.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e3aaf724b667ec646c25.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1937,
+                    1938,
+                    1939,
+                    1940
+                  ]
                 }
               ]
             },
@@ -105,7 +114,7 @@
               "modifications": [
                 {
                   "id": "57311",
-                  "optionName": "",
+                  "optionName": "2.5 l / 57 a.g.",
                   "modelId": "7406",
                   "modelName": "2.5 Liter",
                   "generationId": "32",
@@ -125,10 +134,57 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/8951f227ba245a5f3e22.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5be904264c0745c1dbc3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5be904264c0745c1dbc3.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1937,
+                    1938,
+                    1939,
+                    1940
+                  ]
+                },
+                {
+                  "id": "57312",
+                  "optionName": "2.5 l / 79 a.g.",
+                  "modelId": "7406",
+                  "modelName": "2.5 Liter",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1937,
+                    1938,
+                    1939,
+                    1940
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8dcd712a34d94a1b4e40.jpg",
+                  "thumbnailUrl": "catalog/photos/8dcd712a34d94a1b4e40.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 79
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1937,
+            1938,
+            1939,
+            1940
           ]
         }
       ]
@@ -153,7 +209,7 @@
               "modifications": [
                 {
                   "id": "57313",
-                  "optionName": "",
+                  "optionName": "1.0 l / 11 a.g.",
                   "modelId": "7407",
                   "modelName": "5/11 PS",
                   "generationId": "32",
@@ -173,10 +229,19 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/30d9d63d738dd002b4b5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9e2c79ac804fc8955ffe.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9e2c79ac804fc8955ffe.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1910
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1910
           ]
         }
       ]
@@ -393,7 +458,7 @@
               "modifications": [
                 {
                   "id": "57243",
-                  "optionName": "",
+                  "optionName": "2.9 l / 60 a.g.",
                   "modelId": "7412",
                   "modelName": "Diplomat",
                   "generationId": "32",
@@ -413,10 +478,51 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/c7df598e861f21e16d85.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b5361a4f9cb9fe9ecb02.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b5361a4f9cb9fe9ecb02.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1934,
+                    1935
+                  ]
+                },
+                {
+                  "id": "57314",
+                  "optionName": "2.9 l / 65 a.g.",
+                  "modelId": "7412",
+                  "modelName": "Diplomat",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1934,
+                    1935
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9624ff6e5b8db19fb165.jpg",
+                  "thumbnailUrl": "catalog/photos/9624ff6e5b8db19fb165.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 65
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1934,
+            1935
           ]
         },
         {
@@ -435,7 +541,7 @@
               "modifications": [
                 {
                   "id": "57315",
-                  "optionName": "",
+                  "optionName": "2.9 l / 60 a.g.",
                   "modelId": "7412",
                   "modelName": "Diplomat",
                   "generationId": "45",
@@ -455,10 +561,54 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/d2a2cb61467a7e1721e4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c4a82731144a1ce1c85a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c4a82731144a1ce1c85a.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1934,
+                    1935,
+                    1936
+                  ]
+                },
+                {
+                  "id": "57316",
+                  "optionName": "2.9 l / 65 a.g.",
+                  "modelId": "7412",
+                  "modelName": "Diplomat",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1934,
+                    1935,
+                    1936
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/14ecae35b62d1d7392e0.jpg",
+                  "thumbnailUrl": "catalog/photos/14ecae35b62d1d7392e0.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 65
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1934,
+            1935,
+            1936
           ]
         },
         {
@@ -477,7 +627,7 @@
               "modifications": [
                 {
                   "id": "57318",
-                  "optionName": "",
+                  "optionName": "2.9 l / 60 a.g.",
                   "modelId": "7412",
                   "modelName": "Diplomat",
                   "generationId": "17",
@@ -497,10 +647,57 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4173e838eaf361fa7680.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7c466a7a000361fe592b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7c466a7a000361fe592b.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1935,
+                    1936,
+                    1937,
+                    1938
+                  ]
+                },
+                {
+                  "id": "57317",
+                  "optionName": "2.9 l / 65 a.g.",
+                  "modelId": "7412",
+                  "modelName": "Diplomat",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1935,
+                    1936,
+                    1937,
+                    1938
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a7509a914b72bcd6e943.jpg",
+                  "thumbnailUrl": "catalog/photos/a7509a914b72bcd6e943.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 65
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1935,
+            1936,
+            1937,
+            1938
           ]
         }
       ]
@@ -573,7 +770,7 @@
               "modifications": [
                 {
                   "id": "57320",
-                  "optionName": "",
+                  "optionName": "2.9 l / 59 a.g.",
                   "modelId": "7414",
                   "modelName": "Standard",
                   "generationId": "20",
@@ -593,7 +790,20 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/98d054b4d3b1dc6ca33e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/28340ed4ec759dec48af.jpg"
+                  "thumbnailUrl": "catalog/thumbs/28340ed4ec759dec48af.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1927,
+                    1928,
+                    1929,
+                    1930,
+                    1931,
+                    1932,
+                    1933,
+                    1934
+                  ]
                 }
               ]
             },
@@ -604,7 +814,7 @@
               "modifications": [
                 {
                   "id": "7872",
-                  "optionName": "",
+                  "optionName": "2.5 l / 44 a.g.",
                   "modelId": "7414",
                   "modelName": "Standard",
                   "generationId": "20",
@@ -624,10 +834,69 @@
                   "seats": 6,
                   "doors": 4,
                   "photoUrl": "catalog/photos/41edc9d7c31d52f0994b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4e2e510e9646d033b0c9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4e2e510e9646d033b0c9.jpg",
+                  "seatsOptions": [
+                    6
+                  ],
+                  "offeredYears": [
+                    1927,
+                    1928,
+                    1929,
+                    1930,
+                    1931,
+                    1932,
+                    1933,
+                    1934
+                  ]
+                },
+                {
+                  "id": "57126",
+                  "optionName": "2.9 l / 59 a.g.",
+                  "modelId": "7414",
+                  "modelName": "Standard",
+                  "generationId": "20",
+                  "generationName": "VI",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 6,
+                  "seatsOptions": [
+                    6
+                  ],
+                  "offeredYears": [
+                    1927,
+                    1928,
+                    1929,
+                    1930,
+                    1931,
+                    1932,
+                    1933,
+                    1934
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/04f9a424d5c324537f67.jpg",
+                  "thumbnailUrl": "catalog/photos/04f9a424d5c324537f67.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 59
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1927,
+            1928,
+            1929,
+            1930,
+            1931,
+            1932,
+            1933,
+            1934
           ]
         },
         {
@@ -646,7 +915,7 @@
               "modifications": [
                 {
                   "id": "50591",
-                  "optionName": "",
+                  "optionName": "3.9 l / 69 a.g.",
                   "modelId": "7414",
                   "modelName": "Standard",
                   "generationId": "24",
@@ -666,7 +935,52 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/e4e715ef9501fa948b4b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9d0bfef042c73e3baa61.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9d0bfef042c73e3baa61.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1928,
+                    1929,
+                    1930,
+                    1931,
+                    1932,
+                    1933
+                  ]
+                },
+                {
+                  "id": "57251",
+                  "optionName": "3.9 l / 79 a.g.",
+                  "modelId": "7414",
+                  "modelName": "Standard",
+                  "generationId": "24",
+                  "generationName": "VIII",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1928,
+                    1929,
+                    1930,
+                    1931,
+                    1932,
+                    1933
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8008f1421ae0a91f82da.jpg",
+                  "thumbnailUrl": "catalog/photos/8008f1421ae0a91f82da.jpg",
+                  "engineCapacityLiters": 3.9,
+                  "engineVolumeCc": 3900,
+                  "powerHp": 79
                 }
               ]
             },
@@ -677,7 +991,7 @@
               "modifications": [
                 {
                   "id": "50780",
-                  "optionName": "",
+                  "optionName": "3.9 l / 69 a.g.",
                   "modelId": "7414",
                   "modelName": "Standard",
                   "generationId": "24",
@@ -697,10 +1011,63 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/afe11beadd4a9b36e60b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/93daefde170f8b3b34d3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/93daefde170f8b3b34d3.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1928,
+                    1929,
+                    1930,
+                    1931,
+                    1932,
+                    1933
+                  ]
+                },
+                {
+                  "id": "50644",
+                  "optionName": "3.9 l / 79 a.g.",
+                  "modelId": "7414",
+                  "modelName": "Standard",
+                  "generationId": "24",
+                  "generationName": "VIII",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1928,
+                    1929,
+                    1930,
+                    1931,
+                    1932,
+                    1933
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c8c5f26054aabdf09ae1.jpg",
+                  "thumbnailUrl": "catalog/photos/c8c5f26054aabdf09ae1.jpg",
+                  "engineCapacityLiters": 3.9,
+                  "engineVolumeCc": 3900,
+                  "powerHp": 79
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1928,
+            1929,
+            1930,
+            1931,
+            1932,
+            1933
           ]
         }
       ]
@@ -725,7 +1092,7 @@
               "modifications": [
                 {
                   "id": "52270",
-                  "optionName": "",
+                  "optionName": "1.0 l / 25 a.g.",
                   "modelId": "7415",
                   "modelName": "Trumpf Junior",
                   "generationId": "32",
@@ -745,7 +1112,20 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/d546ad4fd8e2c4bb43a8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b51b72aa297a1996a113.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b51b72aa297a1996a113.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1934,
+                    1935,
+                    1936,
+                    1937,
+                    1938,
+                    1939,
+                    1940,
+                    1941
+                  ]
                 }
               ]
             },
@@ -756,7 +1136,7 @@
               "modifications": [
                 {
                   "id": "50006",
-                  "optionName": "",
+                  "optionName": "1.0 l / 25 a.g.",
                   "modelId": "7415",
                   "modelName": "Trumpf Junior",
                   "generationId": "32",
@@ -776,10 +1156,33 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/22bc2770d1faff116c03.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fcb54ed8651e7ed53c1e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/fcb54ed8651e7ed53c1e.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1934,
+                    1935,
+                    1936,
+                    1937,
+                    1938,
+                    1939,
+                    1940,
+                    1941
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1934,
+            1935,
+            1936,
+            1937,
+            1938,
+            1939,
+            1940,
+            1941
           ]
         }
       ]

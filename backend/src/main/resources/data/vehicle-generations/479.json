@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "49221",
-                  "optionName": "",
+                  "optionName": "1.5 l / 12 a.g.",
                   "modelId": "7390",
                   "modelName": "12 HP Tourer",
                   "generationId": "32",
@@ -46,10 +46,69 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/6703cc6c5c0ef0a275c4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b0c22554d1b4901f57bf.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b0c22554d1b4901f57bf.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1920,
+                    1921,
+                    1922,
+                    1923,
+                    1924,
+                    1925,
+                    1926,
+                    1927
+                  ]
+                },
+                {
+                  "id": "50037",
+                  "optionName": "2.0 l / 12 a.g.",
+                  "modelId": "7390",
+                  "modelName": "12 HP Tourer",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1920,
+                    1921,
+                    1922,
+                    1923,
+                    1924,
+                    1925,
+                    1926,
+                    1927
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c37b3aa063b24c6444e2.jpg",
+                  "thumbnailUrl": "catalog/photos/c37b3aa063b24c6444e2.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 12
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1920,
+            1921,
+            1922,
+            1923,
+            1924,
+            1925,
+            1926,
+            1927
           ]
         }
       ]
@@ -74,7 +133,7 @@
               "modifications": [
                 {
                   "id": "57158",
-                  "optionName": "",
+                  "optionName": "2.0 l / 74 a.g.",
                   "modelId": "7391",
                   "modelName": "2-Litre Sports Tourer",
                   "generationId": "32",
@@ -94,10 +153,37 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/ae082f5833345fc6d5fe.jpg",
-                  "thumbnailUrl": "catalog/thumbs/312e29579fedf85ce28c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/312e29579fedf85ce28c.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1947,
+                    1948,
+                    1949,
+                    1950,
+                    1951,
+                    1952,
+                    1953,
+                    1954,
+                    1955,
+                    1956
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1947,
+            1948,
+            1949,
+            1950,
+            1951,
+            1952,
+            1953,
+            1954,
+            1955,
+            1956
           ]
         }
       ]
@@ -122,7 +208,7 @@
               "modifications": [
                 {
                   "id": "57159",
-                  "optionName": "",
+                  "optionName": "3.0 l / 138 a.g.",
                   "modelId": "7392",
                   "modelName": "3000ME",
                   "generationId": "32",
@@ -142,10 +228,29 @@
                   "seats": 2,
                   "doors": null,
                   "photoUrl": "catalog/photos/77569134f632e0460387.jpg",
-                  "thumbnailUrl": "catalog/thumbs/84cddcab828a55f493c3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/84cddcab828a55f493c3.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1979,
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984
           ]
         }
       ]
@@ -218,7 +323,7 @@
               "modifications": [
                 {
                   "id": "57153",
-                  "optionName": "",
+                  "optionName": "7.0 l / 425 a.g.",
                   "modelId": "7394",
                   "modelName": "427/428/429",
                   "generationId": "4833",
@@ -238,10 +343,19 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/ed48be7e1e4107c9ef75.jpg",
-                  "thumbnailUrl": "catalog/thumbs/34a3cb87baf3bda14b85.jpg"
+                  "thumbnailUrl": "catalog/thumbs/34a3cb87baf3bda14b85.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1965
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1965
           ]
         },
         {
@@ -260,7 +374,7 @@
               "modifications": [
                 {
                   "id": "7723",
-                  "optionName": "",
+                  "optionName": "7.0 l / 345 a.g.",
                   "modelId": "7394",
                   "modelName": "427/428/429",
                   "generationId": "4834",
@@ -280,7 +394,56 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/d0067bcf7b8a5ff9ccbc.jpg",
-                  "thumbnailUrl": "catalog/thumbs/debead6e8494211fb40e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/debead6e8494211fb40e.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973
+                  ]
+                },
+                {
+                  "id": "57154",
+                  "optionName": "7.0 l / 345 a.g.",
+                  "modelId": "7394",
+                  "modelName": "427/428/429",
+                  "generationId": "4834",
+                  "generationName": "428",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8a70d8cf5672a74f6f79.jpg",
+                  "thumbnailUrl": "catalog/photos/8a70d8cf5672a74f6f79.jpg",
+                  "engineCapacityLiters": 7.0,
+                  "engineVolumeCc": 7000,
+                  "powerHp": 345
                 }
               ]
             },
@@ -291,7 +454,7 @@
               "modifications": [
                 {
                   "id": "57141",
-                  "optionName": "",
+                  "optionName": "7.0 l / 345 a.g.",
                   "modelId": "7394",
                   "modelName": "427/428/429",
                   "generationId": "4834",
@@ -311,10 +474,69 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/b67727e4a506624cc750.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f43d361f6b01942008c2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f43d361f6b01942008c2.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973
+                  ]
+                },
+                {
+                  "id": "57058",
+                  "optionName": "7.0 l / 345 a.g.",
+                  "modelId": "7394",
+                  "modelName": "427/428/429",
+                  "generationId": "4834",
+                  "generationName": "428",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f5ac9b9eba27ea8f959f.jpg",
+                  "thumbnailUrl": "catalog/photos/f5ac9b9eba27ea8f959f.jpg",
+                  "engineCapacityLiters": 7.0,
+                  "engineVolumeCc": 7000,
+                  "powerHp": 345
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973
           ]
         },
         {
@@ -333,7 +555,7 @@
               "modifications": [
                 {
                   "id": "57157",
-                  "optionName": "",
+                  "optionName": "7.0 l / 345 a.g.",
                   "modelId": "7394",
                   "modelName": "427/428/429",
                   "generationId": "4835",
@@ -353,10 +575,54 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/dc978af13d5747bdba59.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6b5c8af00f6538233bcc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6b5c8af00f6538233bcc.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1971,
+                    1972,
+                    1973
+                  ]
+                },
+                {
+                  "id": "57156",
+                  "optionName": "7.0 l / 345 a.g.",
+                  "modelId": "7394",
+                  "modelName": "427/428/429",
+                  "generationId": "4835",
+                  "generationName": "428 II",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1971,
+                    1972,
+                    1973
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2d78f581d3c859b25ba4.jpg",
+                  "thumbnailUrl": "catalog/photos/2d78f581d3c859b25ba4.jpg",
+                  "engineCapacityLiters": 7.0,
+                  "engineVolumeCc": 7000,
+                  "powerHp": 345
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1971,
+            1972,
+            1973
           ]
         }
       ]
@@ -381,7 +647,7 @@
               "modifications": [
                 {
                   "id": "57161",
-                  "optionName": "",
+                  "optionName": "2.0 l / 100 a.g.",
                   "modelId": "7395",
                   "modelName": "Ace",
                   "generationId": "32",
@@ -401,10 +667,25 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/8f1e1dc2352077ede661.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6c3139b07a1dad4ce7e6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6c3139b07a1dad4ce7e6.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1953,
+                    1954,
+                    1955,
+                    1956
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1953,
+            1954,
+            1955,
+            1956
           ]
         },
         {
@@ -423,7 +704,7 @@
               "modifications": [
                 {
                   "id": "57167",
-                  "optionName": "",
+                  "optionName": "2.0 l / 120 a.g.",
                   "modelId": "7395",
                   "modelName": "Ace",
                   "generationId": "45",
@@ -443,10 +724,29 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/25acb5d2e00e2b825819.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e60a981326974a2a9aaf.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e60a981326974a2a9aaf.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1957,
+                    1958,
+                    1959,
+                    1960,
+                    1961,
+                    1962
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1957,
+            1958,
+            1959,
+            1960,
+            1961,
+            1962
           ]
         },
         {
@@ -465,7 +765,7 @@
               "modifications": [
                 {
                   "id": "57170",
-                  "optionName": "",
+                  "optionName": "2.6 l / 170 a.g.",
                   "modelId": "7395",
                   "modelName": "Ace",
                   "generationId": "17",
@@ -485,10 +785,23 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/78e0380dc4afd73b6e42.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bd98349c54ad928fe3a7.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bd98349c54ad928fe3a7.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1961,
+            1962,
+            1963
           ]
         },
         {
@@ -507,7 +820,7 @@
               "modifications": [
                 {
                   "id": "52321",
-                  "optionName": "",
+                  "optionName": "4.9 l / 225 a.g.",
                   "modelId": "7395",
                   "modelName": "Ace",
                   "generationId": "18",
@@ -527,10 +840,57 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/db928348764ffb4ab014.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b1040e8906e78b2a5aa6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b1040e8906e78b2a5aa6.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ]
+                },
+                {
+                  "id": "49219",
+                  "optionName": "4.9 l / 225 a.g.",
+                  "modelId": "7395",
+                  "modelName": "Ace",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/db2df4e92898c4c02cd4.jpg",
+                  "thumbnailUrl": "catalog/photos/db2df4e92898c4c02cd4.jpg",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4900,
+                  "powerHp": 225
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1993,
+            1994,
+            1995,
+            1996
           ]
         },
         {
@@ -549,7 +909,7 @@
               "modifications": [
                 {
                   "id": "56715",
-                  "optionName": "",
+                  "optionName": "2.9 l / 195 a.g.",
                   "modelId": "7395",
                   "modelName": "Ace",
                   "generationId": "19",
@@ -569,10 +929,185 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/eadfbf14562addc0ae8d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/330b676e3592b78e5ffa.jpg"
+                  "thumbnailUrl": "catalog/thumbs/330b676e3592b78e5ffa.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1997,
+                    1998,
+                    1999,
+                    2000
+                  ]
+                },
+                {
+                  "id": "56714",
+                  "optionName": "2.9 l / 195 a.g.",
+                  "modelId": "7395",
+                  "modelName": "Ace",
+                  "generationId": "19",
+                  "generationName": "V (V8)",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1997,
+                    1998,
+                    1999,
+                    2000
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "thumbnailUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 195
+                },
+                {
+                  "id": "57171",
+                  "optionName": "4.9 l / 260 a.g.",
+                  "modelId": "7395",
+                  "modelName": "Ace",
+                  "generationId": "19",
+                  "generationName": "V (V8)",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1997,
+                    1998,
+                    1999,
+                    2000
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "thumbnailUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4900,
+                  "powerHp": 260
+                },
+                {
+                  "id": "7743",
+                  "optionName": "3.0 l / 223 a.g.",
+                  "modelId": "7395",
+                  "modelName": "Ace",
+                  "generationId": "19",
+                  "generationName": "V (V8)",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1997,
+                    1998,
+                    1999,
+                    2000
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "thumbnailUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 223
+                },
+                {
+                  "id": "57173",
+                  "optionName": "3.5 l / 354 a.g.",
+                  "modelId": "7395",
+                  "modelName": "Ace",
+                  "generationId": "19",
+                  "generationName": "V (V8)",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1997,
+                    1998,
+                    1999,
+                    2000
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "thumbnailUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 354
+                },
+                {
+                  "id": "57172",
+                  "optionName": "4.6 l / 326 a.g.",
+                  "modelId": "7395",
+                  "modelName": "Ace",
+                  "generationId": "19",
+                  "generationName": "V (V8)",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1997,
+                    1998,
+                    1999,
+                    2000
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "thumbnailUrl": "catalog/photos/07fadd063d5bbf1f4c76.jpg",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4600,
+                  "powerHp": 326
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1997,
+            1998,
+            1999,
+            2000
           ]
         }
       ]
@@ -597,7 +1132,7 @@
               "modifications": [
                 {
                   "id": "57162",
-                  "optionName": "",
+                  "optionName": "2.0 l / 90 a.g.",
                   "modelId": "7396",
                   "modelName": "Aceca",
                   "generationId": "32",
@@ -617,10 +1152,37 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/915a03aafcf975fab35c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e993c99eafe7ec0609a4.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e993c99eafe7ec0609a4.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1954,
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960,
+                    1961,
+                    1962,
+                    1963
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1954,
+            1955,
+            1956,
+            1957,
+            1958,
+            1959,
+            1960,
+            1961,
+            1962,
+            1963
           ]
         },
         {
@@ -639,7 +1201,7 @@
               "modifications": [
                 {
                   "id": "57169",
-                  "optionName": "",
+                  "optionName": "3.5 l / 354 a.g.",
                   "modelId": "7396",
                   "modelName": "Aceca",
                   "generationId": "45",
@@ -659,10 +1221,54 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/1e8d2fac14c63ddeb28b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cf5258c193687683d8a3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cf5258c193687683d8a3.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000
+                  ]
+                },
+                {
+                  "id": "57168",
+                  "optionName": "4.6 l / 326 a.g.",
+                  "modelId": "7396",
+                  "modelName": "Aceca",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44ef5f6f8d8364e7496a.jpg",
+                  "thumbnailUrl": "catalog/photos/44ef5f6f8d8364e7496a.jpg",
+                  "engineCapacityLiters": 4.6,
+                  "engineVolumeCc": 4600,
+                  "powerHp": 326
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1998,
+            1999,
+            2000
           ]
         }
       ]
@@ -687,7 +1293,7 @@
               "modifications": [
                 {
                   "id": "57163",
-                  "optionName": "",
+                  "optionName": "2.0 l / 65 a.g.",
                   "modelId": "7397",
                   "modelName": "Acedes-Magna",
                   "generationId": "32",
@@ -707,10 +1313,19 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1920d19644fcd06d84b0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/98faf9fb3c132f4d5a7e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/98faf9fb3c132f4d5a7e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1929
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1929
           ]
         }
       ]
@@ -735,7 +1350,7 @@
               "modifications": [
                 {
                   "id": "22591",
-                  "optionName": "",
+                  "optionName": "5.0 l / 350 a.g.",
                   "modelId": "7398",
                   "modelName": "Centenary Eight",
                   "generationId": "32",
@@ -755,10 +1370,19 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/6f87465bf4dc5481546f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/aace9e8834cd4be540e8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/aace9e8834cd4be540e8.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1965
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1965
           ]
         }
       ]
@@ -783,7 +1407,7 @@
               "modifications": [
                 {
                   "id": "55735",
-                  "optionName": "",
+                  "optionName": "4.3 l / 260 a.g.",
                   "modelId": "7399",
                   "modelName": "Cobra",
                   "generationId": "258",
@@ -803,10 +1427,51 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/001ef845592b05471bcf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/86699cf982e96e206ef2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/86699cf982e96e206ef2.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1962,
+                    1963
+                  ]
+                },
+                {
+                  "id": "7477",
+                  "optionName": "4.8 l / 306 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "258",
+                  "generationName": "Mk I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1962,
+                    1963
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8364e64cd18affba4328.jpg",
+                  "thumbnailUrl": "catalog/photos/8364e64cd18affba4328.jpg",
+                  "engineCapacityLiters": 4.8,
+                  "engineVolumeCc": 4800,
+                  "powerHp": 306
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1962,
+            1963
           ]
         },
         {
@@ -825,7 +1490,7 @@
               "modifications": [
                 {
                   "id": "7542",
-                  "optionName": "",
+                  "optionName": "4.8 l / 306 a.g.",
                   "modelId": "7399",
                   "modelName": "Cobra",
                   "generationId": "259",
@@ -845,10 +1510,23 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/3f01efb2c755c12ed087.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9a12903d1d6e7047e0bc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9a12903d1d6e7047e0bc.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1963,
+                    1964,
+                    1965
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1963,
+            1964,
+            1965
           ]
         },
         {
@@ -867,7 +1545,7 @@
               "modifications": [
                 {
                   "id": "11499",
-                  "optionName": "",
+                  "optionName": "4.7 l / 390 a.g.",
                   "modelId": "7399",
                   "modelName": "Cobra",
                   "generationId": "32",
@@ -887,10 +1565,19 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/e845248c5cd92aec78cf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/006a65549ba2e184d0e2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/006a65549ba2e184d0e2.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1964
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1964
           ]
         },
         {
@@ -909,7 +1596,7 @@
               "modifications": [
                 {
                   "id": "30903",
-                  "optionName": "",
+                  "optionName": "7.0 l / 416 a.g.",
                   "modelId": "7399",
                   "modelName": "Cobra",
                   "generationId": "260",
@@ -929,10 +1616,54 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/5863ab76b9aae9be8b87.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a2f72cc99222424ceba8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a2f72cc99222424ceba8.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1965,
+                    1966,
+                    1967
+                  ]
+                },
+                {
+                  "id": "56713",
+                  "optionName": "7.0 l / 425 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "260",
+                  "generationName": "Mk III",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1965,
+                    1966,
+                    1967
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/49408b21c1e032c1f256.jpg",
+                  "thumbnailUrl": "catalog/photos/49408b21c1e032c1f256.jpg",
+                  "engineCapacityLiters": 7.0,
+                  "engineVolumeCc": 7000,
+                  "powerHp": 425
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1965,
+            1966,
+            1967
           ]
         },
         {
@@ -951,7 +1682,7 @@
               "modifications": [
                 {
                   "id": "57174",
-                  "optionName": "",
+                  "optionName": "4.9 l / 228 a.g.",
                   "modelId": "7399",
                   "modelName": "Cobra",
                   "generationId": "5474",
@@ -971,10 +1702,241 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/aa307dd3da14cff36ead.jpg",
-                  "thumbnailUrl": "catalog/thumbs/aae8ef516b4b314ff73a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/aae8ef516b4b314ff73a.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ]
+                },
+                {
+                  "id": "57175",
+                  "optionName": "4.9 l / 250 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "5474",
+                  "generationName": "Mk IV",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "thumbnailUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4900,
+                  "powerHp": 250
+                },
+                {
+                  "id": "57176",
+                  "optionName": "4.9 l / 326 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "5474",
+                  "generationName": "Mk IV",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "thumbnailUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4900,
+                  "powerHp": 326
+                },
+                {
+                  "id": "57177",
+                  "optionName": "4.9 l / 340 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "5474",
+                  "generationName": "Mk IV",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "thumbnailUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4900,
+                  "powerHp": 340
+                },
+                {
+                  "id": "57178",
+                  "optionName": "4.9 l / 370 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "5474",
+                  "generationName": "Mk IV",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "thumbnailUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4900,
+                  "powerHp": 370
+                },
+                {
+                  "id": "30904",
+                  "optionName": "7.0 l / 425 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "5474",
+                  "generationName": "Mk IV",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "thumbnailUrl": "catalog/photos/a879251acf137cd538f2.jpg",
+                  "engineCapacityLiters": 7.0,
+                  "engineVolumeCc": 7000,
+                  "powerHp": 425
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001
           ]
         },
         {
@@ -993,7 +1955,7 @@
               "modifications": [
                 {
                   "id": "57179",
-                  "optionName": "",
+                  "optionName": "4.9 l / 340 a.g.",
                   "modelId": "7399",
                   "modelName": "Cobra",
                   "generationId": "5475",
@@ -1013,10 +1975,72 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/85e0ca31191d303ccc0f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/635384ac44bb0a3d4ca6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/635384ac44bb0a3d4ca6.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007
+                  ]
+                },
+                {
+                  "id": "57180",
+                  "optionName": "4.9 l / 370 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "5475",
+                  "generationName": "Mk V",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/987e3184416a2e07bae4.jpg",
+                  "thumbnailUrl": "catalog/photos/987e3184416a2e07bae4.jpg",
+                  "engineCapacityLiters": 4.9,
+                  "engineVolumeCc": 4900,
+                  "powerHp": 370
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007
           ]
         },
         {
@@ -1035,7 +2059,7 @@
               "modifications": [
                 {
                   "id": "57181",
-                  "optionName": "",
+                  "optionName": "6.2 l / 437 a.g.",
                   "modelId": "7399",
                   "modelName": "Cobra",
                   "generationId": "5476",
@@ -1055,10 +2079,116 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/b580e45f505bddccfd13.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b6d5699a2e32b97673a8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b6d5699a2e32b97673a8.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "57183",
+                  "optionName": "6.2 l / 647 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "5476",
+                  "generationName": "Mk VI",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/354ee4ac2744e40b30d2.jpg",
+                  "thumbnailUrl": "catalog/photos/354ee4ac2744e40b30d2.jpg",
+                  "engineCapacityLiters": 6.2,
+                  "engineVolumeCc": 6200,
+                  "powerHp": 647
+                },
+                {
+                  "id": "57184",
+                  "optionName": "6.2 l / 780 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "5476",
+                  "generationName": "Mk VI",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/354ee4ac2744e40b30d2.jpg",
+                  "thumbnailUrl": "catalog/photos/354ee4ac2744e40b30d2.jpg",
+                  "engineCapacityLiters": 6.2,
+                  "engineVolumeCc": 6200,
+                  "powerHp": 780
+                },
+                {
+                  "id": "57182",
+                  "optionName": "7.2 l / 640 a.g.",
+                  "modelId": "7399",
+                  "modelName": "Cobra",
+                  "generationId": "5476",
+                  "generationName": "Mk VI",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/354ee4ac2744e40b30d2.jpg",
+                  "thumbnailUrl": "catalog/photos/354ee4ac2744e40b30d2.jpg",
+                  "engineCapacityLiters": 7.2,
+                  "engineVolumeCc": 7200,
+                  "powerHp": 640
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015
           ]
         }
       ]
@@ -1070,7 +2200,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/ca390c4a751a228af703.jpg",
@@ -1083,7 +2213,7 @@
               "modifications": [
                 {
                   "id": "81046",
-                  "optionName": "",
+                  "optionName": "5.0 l / 460 a.g.",
                   "modelId": "8687",
                   "modelName": "Cobra GT",
                   "generationId": "32",
@@ -1103,10 +2233,121 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/ca390c4a751a228af703.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0f45446e7a6fd36741d6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0f45446e7a6fd36741d6.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81047",
+                  "optionName": "5.0 l / 460 a.g.",
+                  "modelId": "8687",
+                  "modelName": "Cobra GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/68d72259057374fd858f.jpg",
+                  "thumbnailUrl": "catalog/photos/68d72259057374fd858f.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 460
+                },
+                {
+                  "id": "81049",
+                  "optionName": "5.0 l / 663 a.g.",
+                  "modelId": "8687",
+                  "modelName": "Cobra GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/68d72259057374fd858f.jpg",
+                  "thumbnailUrl": "catalog/photos/68d72259057374fd858f.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 663
+                },
+                {
+                  "id": "81048",
+                  "optionName": "5.0 l / 663 a.g.",
+                  "modelId": "8687",
+                  "modelName": "Cobra GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/68d72259057374fd858f.jpg",
+                  "thumbnailUrl": "catalog/photos/68d72259057374fd858f.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 663
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -1131,7 +2372,7 @@
               "modifications": [
                 {
                   "id": "56464",
-                  "optionName": "",
+                  "optionName": "2.0 l / 75 a.g.",
                   "modelId": "7400",
                   "modelName": "Greyhound",
                   "generationId": "32",
@@ -1151,10 +2392,126 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/e97c8cf9791f0a988182.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3b49a3fa57a836fff929.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3b49a3fa57a836fff929.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1959,
+                    1960,
+                    1961,
+                    1962,
+                    1963
+                  ]
+                },
+                {
+                  "id": "57165",
+                  "optionName": "2.0 l / 125 a.g.",
+                  "modelId": "7400",
+                  "modelName": "Greyhound",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1959,
+                    1960,
+                    1961,
+                    1962,
+                    1963
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ab425489c5aca53bd0ae.jpg",
+                  "thumbnailUrl": "catalog/photos/ab425489c5aca53bd0ae.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 125
+                },
+                {
+                  "id": "57164",
+                  "optionName": "2.2 l / 105 a.g.",
+                  "modelId": "7400",
+                  "modelName": "Greyhound",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1959,
+                    1960,
+                    1961,
+                    1962,
+                    1963
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ab425489c5aca53bd0ae.jpg",
+                  "thumbnailUrl": "catalog/photos/ab425489c5aca53bd0ae.jpg",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 105
+                },
+                {
+                  "id": "57166",
+                  "optionName": "2.6 l / 179 a.g.",
+                  "modelId": "7400",
+                  "modelName": "Greyhound",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1959,
+                    1960,
+                    1961,
+                    1962,
+                    1963
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ab425489c5aca53bd0ae.jpg",
+                  "thumbnailUrl": "catalog/photos/ab425489c5aca53bd0ae.jpg",
+                  "engineCapacityLiters": 2.6,
+                  "engineVolumeCc": 2600,
+                  "powerHp": 179
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1959,
+            1960,
+            1961,
+            1962,
+            1963
           ]
         }
       ]
@@ -1179,7 +2536,7 @@
               "modifications": [
                 {
                   "id": "57150",
-                  "optionName": "",
+                  "optionName": "2.0 l / 80 a.g.",
                   "modelId": "7401",
                   "modelName": "Six",
                   "generationId": "45",
@@ -1199,10 +2556,19 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/8dea983e1cd105f7041c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7213313fae7e4cb3304b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7213313fae7e4cb3304b.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1937
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1937
           ]
         },
         {
@@ -1221,7 +2587,7 @@
               "modifications": [
                 {
                   "id": "57149",
-                  "optionName": "",
+                  "optionName": "2.0 l / 70 a.g.",
                   "modelId": "7401",
                   "modelName": "Six",
                   "generationId": "32",
@@ -1241,10 +2607,19 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/ca5318f9ced7a4d0546a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3da9da4af941bf541a65.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3da9da4af941bf541a65.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1938
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1938
           ]
         },
         {
@@ -1263,7 +2638,7 @@
               "modifications": [
                 {
                   "id": "57151",
-                  "optionName": "",
+                  "optionName": "2.0 l / 90 a.g.",
                   "modelId": "7401",
                   "modelName": "Six",
                   "generationId": "17",
@@ -1283,10 +2658,21 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/681d1031b893fa5eb212.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fc23becc2d058939bd4e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/fc23becc2d058939bd4e.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1938,
+                    1939
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1938,
+            1939
           ]
         }
       ]

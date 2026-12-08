@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2016 – i.z.",
+          "yearsLabel": "2016 – 2026",
           "yearFrom": 2016,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/0ac9b5161cf00de77475.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "7081",
-                  "optionName": "",
+                  "optionName": "0.2 l / 13 a.g.",
                   "modelId": "7344",
                   "modelName": "Qute",
                   "generationId": "32",
@@ -46,10 +46,39 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/0ac9b5161cf00de77475.jpg",
-                  "thumbnailUrl": "catalog/thumbs/977cc4a14e570070a008.jpg"
+                  "thumbnailUrl": "catalog/thumbs/977cc4a14e570070a008.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

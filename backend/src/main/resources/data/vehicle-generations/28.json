@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/a0cfae3a3c59e35e4cfc.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "81061",
-                  "optionName": "",
+                  "optionName": "1.5 l / 190 a.g.",
                   "modelId": "8689",
                   "modelName": "ADX",
                   "generationId": "32",
@@ -46,10 +46,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a0cfae3a3c59e35e4cfc.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bc117b223a87899c2810.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bc117b223a87899c2810.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81062",
+                  "optionName": "1.5 l / 190 a.g.",
+                  "modelId": "8689",
+                  "modelName": "ADX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6f05bfd5f4c18471d303.jpg",
+                  "thumbnailUrl": "catalog/photos/6f05bfd5f4c18471d303.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 190
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -74,7 +118,7 @@
               "modifications": [
                 {
                   "id": "4282",
-                  "optionName": "",
+                  "optionName": "1.5 l / 180 a.g.",
                   "modelId": "6381",
                   "modelName": "CDX",
                   "generationId": "32",
@@ -94,11 +138,21 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/226fe555ffcd1ee8758e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/be8ee590754781d1f99e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/be8ee590754781d1f99e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
                 },
                 {
                   "id": "3728",
-                  "optionName": "",
+                  "optionName": "2.0 l / 1.3 kWh / 214 a.g.",
                   "modelId": "6381",
                   "modelName": "CDX",
                   "generationId": "32",
@@ -118,10 +172,61 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/226fe555ffcd1ee8758e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/be8ee590754781d1f99e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/be8ee590754781d1f99e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 1.3,
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "80017",
+                  "optionName": "1.5 l / 180 a.g.",
+                  "modelId": "6381",
+                  "modelName": "CDX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/313aa81b0a223392f22a.jpg",
+                  "thumbnailUrl": "catalog/photos/313aa81b0a223392f22a.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 180
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -146,7 +251,7 @@
               "modifications": [
                 {
                   "id": "57191",
-                  "optionName": "",
+                  "optionName": "2.2 l / 147 a.g.",
                   "modelId": "6382",
                   "modelName": "CL",
                   "generationId": "32",
@@ -166,10 +271,153 @@
                   "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/a604b6ad434cc95f99d3.jpg",
-                  "thumbnailUrl": "catalog/thumbs/52e7830ec93eb2619a9b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/52e7830ec93eb2619a9b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ]
+                },
+                {
+                  "id": "57187",
+                  "optionName": "2.2 l / 147 a.g.",
+                  "modelId": "6382",
+                  "modelName": "CL",
+                  "generationId": "32",
+                  "generationName": "I (YA1)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fd048ecd7304dadeeb2f.jpg",
+                  "thumbnailUrl": "catalog/photos/fd048ecd7304dadeeb2f.jpg",
+                  "engineCapacityLiters": 2.2,
+                  "engineVolumeCc": 2200,
+                  "powerHp": 147
+                },
+                {
+                  "id": "7818",
+                  "optionName": "2.3 l / 152 a.g.",
+                  "modelId": "6382",
+                  "modelName": "CL",
+                  "generationId": "32",
+                  "generationName": "I (YA1)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fd048ecd7304dadeeb2f.jpg",
+                  "thumbnailUrl": "catalog/photos/fd048ecd7304dadeeb2f.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 152
+                },
+                {
+                  "id": "57190",
+                  "optionName": "3.0 l / 203 a.g.",
+                  "modelId": "6382",
+                  "modelName": "CL",
+                  "generationId": "32",
+                  "generationName": "I (YA1)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fd048ecd7304dadeeb2f.jpg",
+                  "thumbnailUrl": "catalog/photos/fd048ecd7304dadeeb2f.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 203
+                },
+                {
+                  "id": "57185",
+                  "optionName": "2.3 l / 152 a.g.",
+                  "modelId": "6382",
+                  "modelName": "CL",
+                  "generationId": "32",
+                  "generationName": "I (YA1)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fd048ecd7304dadeeb2f.jpg",
+                  "thumbnailUrl": "catalog/photos/fd048ecd7304dadeeb2f.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 152
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1996,
+            1997,
+            1998,
+            1999
           ]
         },
         {
@@ -188,7 +436,7 @@
               "modifications": [
                 {
                   "id": "57194",
-                  "optionName": "",
+                  "optionName": "3.2 l / 225 a.g.",
                   "modelId": "6382",
                   "modelName": "CL",
                   "generationId": "45",
@@ -208,10 +456,121 @@
                   "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/980ae6596620bfb5eb85.jpg",
-                  "thumbnailUrl": "catalog/thumbs/dbf637e872b9cc5f73a1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/dbf637e872b9cc5f73a1.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ]
+                },
+                {
+                  "id": "57195",
+                  "optionName": "3.2 l / 225 a.g.",
+                  "modelId": "6382",
+                  "modelName": "CL",
+                  "generationId": "45",
+                  "generationName": "II (YA4)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/02bceb2086aabce8e6b4.jpg",
+                  "thumbnailUrl": "catalog/photos/02bceb2086aabce8e6b4.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 225
+                },
+                {
+                  "id": "57193",
+                  "optionName": "3.2 l / 260 a.g.",
+                  "modelId": "6382",
+                  "modelName": "CL",
+                  "generationId": "45",
+                  "generationName": "II (YA4)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/02bceb2086aabce8e6b4.jpg",
+                  "thumbnailUrl": "catalog/photos/02bceb2086aabce8e6b4.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 260
+                },
+                {
+                  "id": "57192",
+                  "optionName": "3.2 l / 260 a.g.",
+                  "modelId": "6382",
+                  "modelName": "CL",
+                  "generationId": "45",
+                  "generationName": "II (YA4)",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/02bceb2086aabce8e6b4.jpg",
+                  "thumbnailUrl": "catalog/photos/02bceb2086aabce8e6b4.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 260
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2000,
+            2001,
+            2002,
+            2003
           ]
         }
       ]
@@ -236,7 +595,7 @@
               "modifications": [
                 {
                   "id": "57198",
-                  "optionName": "",
+                  "optionName": "2.0 l / 155 a.g.",
                   "modelId": "6383",
                   "modelName": "CSX",
                   "generationId": "32",
@@ -256,10 +615,101 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/b2c755badccdc67b358b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8c62e4b49f29790d2d9f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8c62e4b49f29790d2d9f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ]
+                },
+                {
+                  "id": "57196",
+                  "optionName": "2.0 l / 155 a.g.",
+                  "modelId": "6383",
+                  "modelName": "CSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8c1275751ff6ff807e8c.jpg",
+                  "thumbnailUrl": "catalog/photos/8c1275751ff6ff807e8c.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 155
+                },
+                {
+                  "id": "57197",
+                  "optionName": "2.0 l / 197 a.g.",
+                  "modelId": "6383",
+                  "modelName": "CSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8c1275751ff6ff807e8c.jpg",
+                  "thumbnailUrl": "catalog/photos/8c1275751ff6ff807e8c.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011
           ]
         }
       ]
@@ -284,7 +734,7 @@
               "modifications": [
                 {
                   "id": "57199",
-                  "optionName": "",
+                  "optionName": "1.6 l / 127 a.g.",
                   "modelId": "6384",
                   "modelName": "EL",
                   "generationId": "32",
@@ -304,10 +754,57 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/3ede32e477df3208a8d6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/92940ca8852cb95cf368.jpg"
+                  "thumbnailUrl": "catalog/thumbs/92940ca8852cb95cf368.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1997,
+                    1998,
+                    1999,
+                    2000
+                  ]
+                },
+                {
+                  "id": "57200",
+                  "optionName": "1.6 l / 127 a.g.",
+                  "modelId": "6384",
+                  "modelName": "EL",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1997,
+                    1998,
+                    1999,
+                    2000
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9fa827f1f969870cf53a.jpg",
+                  "thumbnailUrl": "catalog/photos/9fa827f1f969870cf53a.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 127
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1997,
+            1998,
+            1999,
+            2000
           ]
         },
         {
@@ -326,7 +823,7 @@
               "modifications": [
                 {
                   "id": "57201",
-                  "optionName": "",
+                  "optionName": "1.7 l / 127 a.g.",
                   "modelId": "6384",
                   "modelName": "EL",
                   "generationId": "45",
@@ -346,10 +843,63 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/ab0327373873c691d614.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ea15378ac17258bdc893.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ea15378ac17258bdc893.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ]
+                },
+                {
+                  "id": "57186",
+                  "optionName": "1.7 l / 127 a.g.",
+                  "modelId": "6384",
+                  "modelName": "EL",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cf436795e8ab6af146ab.jpg",
+                  "thumbnailUrl": "catalog/photos/cf436795e8ab6af146ab.jpg",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 127
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
           ]
         }
       ]
@@ -374,7 +924,7 @@
               "modifications": [
                 {
                   "id": "7833",
-                  "optionName": "",
+                  "optionName": "2.0 l / 150 a.g.",
                   "modelId": "2321",
                   "modelName": "ILX",
                   "generationId": "32",
@@ -394,11 +944,20 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/5d4040c50a0c113abbf6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e5394f23637c77dad8b5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e5394f23637c77dad8b5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
                 },
                 {
                   "id": "57202",
-                  "optionName": "",
+                  "optionName": "1.5 l / 20.0 kWh / 113 a.g.",
                   "modelId": "2321",
                   "modelName": "ILX",
                   "generationId": "32",
@@ -418,10 +977,58 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/5d4040c50a0c113abbf6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e5394f23637c77dad8b5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e5394f23637c77dad8b5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 20.0,
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "7834",
+                  "optionName": "2.4 l / 201 a.g.",
+                  "modelId": "2321",
+                  "modelName": "ILX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ea22c9ca73e349b5c3f1.jpg",
+                  "thumbnailUrl": "catalog/photos/ea22c9ca73e349b5c3f1.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 201
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2012,
+            2013,
+            2014,
+            2015
           ]
         },
         {
@@ -440,7 +1047,7 @@
               "modifications": [
                 {
                   "id": "6605",
-                  "optionName": "",
+                  "optionName": "2.4 l / 201 a.g.",
                   "modelId": "2321",
                   "modelName": "ILX",
                   "generationId": "44",
@@ -460,10 +1067,25 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/a3cead24d1c2772775a2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/89526a381ff146ed4a4d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/89526a381ff146ed4a4d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017,
+            2018
           ]
         },
         {
@@ -482,7 +1104,7 @@
               "modifications": [
                 {
                   "id": "6606",
-                  "optionName": "",
+                  "optionName": "2.4 l / 201 a.g.",
                   "modelId": "2321",
                   "modelName": "ILX",
                   "generationId": "241",
@@ -502,10 +1124,27 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/6881c85b52bda4c5fc4d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ec1880bd98f01e660c03.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ec1880bd98f01e660c03.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         }
       ]
@@ -530,7 +1169,7 @@
               "modifications": [
                 {
                   "id": "26932",
-                  "optionName": "",
+                  "optionName": "1.5 l / 85 a.g.",
                   "modelId": "6385",
                   "modelName": "Integra",
                   "generationId": "32",
@@ -550,7 +1189,120 @@
                   "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/ea920b181d86311cae6f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9a27f366abe422d2c815.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9a27f366abe422d2c815.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ]
+                },
+                {
+                  "id": "25",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/853287b4f5c835c91e43.jpg",
+                  "thumbnailUrl": "catalog/photos/853287b4f5c835c91e43.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "26933",
+                  "optionName": "1.5 l / 85 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/853287b4f5c835c91e43.jpg",
+                  "thumbnailUrl": "catalog/photos/853287b4f5c835c91e43.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 85
+                },
+                {
+                  "id": "26",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/853287b4f5c835c91e43.jpg",
+                  "thumbnailUrl": "catalog/photos/853287b4f5c835c91e43.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
                 }
               ]
             },
@@ -561,7 +1313,7 @@
               "modifications": [
                 {
                   "id": "57188",
-                  "optionName": "",
+                  "optionName": "1.5 l / 85 a.g.",
                   "modelId": "6385",
                   "modelName": "Integra",
                   "generationId": "32",
@@ -581,10 +1333,131 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a0f323343c74255461e0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3ddf361bb75cbde3b495.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3ddf361bb75cbde3b495.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ]
+                },
+                {
+                  "id": "57203",
+                  "optionName": "1.5 l / 85 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c3a15534409e6e9cd15e.jpg",
+                  "thumbnailUrl": "catalog/photos/c3a15534409e6e9cd15e.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 85
+                },
+                {
+                  "id": "57204",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c3a15534409e6e9cd15e.jpg",
+                  "thumbnailUrl": "catalog/photos/c3a15534409e6e9cd15e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "57205",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c3a15534409e6e9cd15e.jpg",
+                  "thumbnailUrl": "catalog/photos/c3a15534409e6e9cd15e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990
           ]
         },
         {
@@ -603,7 +1476,7 @@
               "modifications": [
                 {
                   "id": "28",
-                  "optionName": "",
+                  "optionName": "1.8 l / 140 a.g.",
                   "modelId": "6385",
                   "modelName": "Integra",
                   "generationId": "45",
@@ -623,7 +1496,50 @@
                   "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/941130f8b9f7378503e6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/19040c8d4a48aa4c9e4c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/19040c8d4a48aa4c9e4c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ]
+                },
+                {
+                  "id": "27",
+                  "optionName": "1.8 l / 140 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/a1b9d463e5ac1bda8728.jpg",
+                  "thumbnailUrl": "catalog/photos/a1b9d463e5ac1bda8728.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 140
                 }
               ]
             },
@@ -634,7 +1550,7 @@
               "modifications": [
                 {
                   "id": "57206",
-                  "optionName": "",
+                  "optionName": "1.8 l / 140 a.g.",
                   "modelId": "6385",
                   "modelName": "Integra",
                   "generationId": "45",
@@ -654,10 +1570,60 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/25d0c3a4f98bcd39d375.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9a52f18b423c3ea8003a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9a52f18b423c3ea8003a.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ]
+                },
+                {
+                  "id": "57207",
+                  "optionName": "1.8 l / 140 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ca45a22f6ab64b2305cf.jpg",
+                  "thumbnailUrl": "catalog/photos/ca45a22f6ab64b2305cf.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 140
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1989,
+            1990,
+            1991,
+            1992,
+            1993
           ]
         },
         {
@@ -676,7 +1642,7 @@
               "modifications": [
                 {
                   "id": "57209",
-                  "optionName": "",
+                  "optionName": "1.8 l / 142 a.g.",
                   "modelId": "6385",
                   "modelName": "Integra",
                   "generationId": "17",
@@ -696,7 +1662,169 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/483340b42f04205007d1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e27c9328e582d2c3b789.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e27c9328e582d2c3b789.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ]
+                },
+                {
+                  "id": "57212",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/79cbd0a573783f010be6.jpg",
+                  "thumbnailUrl": "catalog/photos/79cbd0a573783f010be6.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
+                },
+                {
+                  "id": "57208",
+                  "optionName": "1.8 l / 197 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/79cbd0a573783f010be6.jpg",
+                  "thumbnailUrl": "catalog/photos/79cbd0a573783f010be6.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 197
+                },
+                {
+                  "id": "57211",
+                  "optionName": "1.8 l / 142 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/79cbd0a573783f010be6.jpg",
+                  "thumbnailUrl": "catalog/photos/79cbd0a573783f010be6.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 142
+                },
+                {
+                  "id": "57213",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/79cbd0a573783f010be6.jpg",
+                  "thumbnailUrl": "catalog/photos/79cbd0a573783f010be6.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
                 }
               ]
             },
@@ -707,7 +1835,7 @@
               "modifications": [
                 {
                   "id": "57217",
-                  "optionName": "",
+                  "optionName": "1.8 l / 142 a.g.",
                   "modelId": "6385",
                   "modelName": "Integra",
                   "generationId": "17",
@@ -727,16 +1855,152 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/319f889a79118ee2b1cb.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fcde8e612b365d9b1f4c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/fcde8e612b365d9b1f4c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ]
+                },
+                {
+                  "id": "57218",
+                  "optionName": "1.8 l / 142 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/08c8eb2beda9a8ecf922.jpg",
+                  "thumbnailUrl": "catalog/photos/08c8eb2beda9a8ecf922.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 142
+                },
+                {
+                  "id": "57214",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/08c8eb2beda9a8ecf922.jpg",
+                  "thumbnailUrl": "catalog/photos/08c8eb2beda9a8ecf922.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
+                },
+                {
+                  "id": "57216",
+                  "optionName": "1.8 l / 197 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/08c8eb2beda9a8ecf922.jpg",
+                  "thumbnailUrl": "catalog/photos/08c8eb2beda9a8ecf922.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001
           ]
         },
         {
           "id": "18",
           "name": "IV",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/7ea78ce4253d8c866b0b.jpg",
@@ -749,7 +2013,7 @@
               "modifications": [
                 {
                   "id": "57219",
-                  "optionName": "",
+                  "optionName": "1.5 l / 200 a.g.",
                   "modelId": "6385",
                   "modelName": "Integra",
                   "generationId": "18",
@@ -769,10 +2033,93 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7ea78ce4253d8c866b0b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6710b99069b4efaa653e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6710b99069b4efaa653e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81053",
+                  "optionName": "2.0 l / 320 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bf117a2eb5b88963cf0b.jpg",
+                  "thumbnailUrl": "catalog/photos/bf117a2eb5b88963cf0b.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 320
+                },
+                {
+                  "id": "57220",
+                  "optionName": "1.5 l / 200 a.g.",
+                  "modelId": "6385",
+                  "modelName": "Integra",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bf117a2eb5b88963cf0b.jpg",
+                  "thumbnailUrl": "catalog/photos/bf117a2eb5b88963cf0b.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 200
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -797,7 +2144,7 @@
               "modifications": [
                 {
                   "id": "57222",
-                  "optionName": "",
+                  "optionName": "2.7 l / 161 a.g.",
                   "modelId": "6386",
                   "modelName": "Legend",
                   "generationId": "32",
@@ -817,7 +2164,50 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/310b930d0629396170d4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0045eaaed3a3a1e3902a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0045eaaed3a3a1e3902a.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ]
+                },
+                {
+                  "id": "57221",
+                  "optionName": "2.7 l / 161 a.g.",
+                  "modelId": "6386",
+                  "modelName": "Legend",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/35f03fbe00ee0c67ed06.jpg",
+                  "thumbnailUrl": "catalog/photos/35f03fbe00ee0c67ed06.jpg",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2700,
+                  "powerHp": 161
                 }
               ]
             },
@@ -828,7 +2218,7 @@
               "modifications": [
                 {
                   "id": "57225",
-                  "optionName": "",
+                  "optionName": "2.5 l / 151 a.g.",
                   "modelId": "6386",
                   "modelName": "Legend",
                   "generationId": "32",
@@ -848,10 +2238,126 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/af11aaec7b57fbac04fd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bdfdab079352e57ed2d7.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bdfdab079352e57ed2d7.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ]
+                },
+                {
+                  "id": "57210",
+                  "optionName": "2.5 l / 151 a.g.",
+                  "modelId": "6386",
+                  "modelName": "Legend",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0cfcad524bf27994ccc2.jpg",
+                  "thumbnailUrl": "catalog/photos/0cfcad524bf27994ccc2.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 151
+                },
+                {
+                  "id": "57224",
+                  "optionName": "2.7 l / 161 a.g.",
+                  "modelId": "6386",
+                  "modelName": "Legend",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0cfcad524bf27994ccc2.jpg",
+                  "thumbnailUrl": "catalog/photos/0cfcad524bf27994ccc2.jpg",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2700,
+                  "powerHp": 161
+                },
+                {
+                  "id": "57223",
+                  "optionName": "2.7 l / 161 a.g.",
+                  "modelId": "6386",
+                  "modelName": "Legend",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0cfcad524bf27994ccc2.jpg",
+                  "thumbnailUrl": "catalog/photos/0cfcad524bf27994ccc2.jpg",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2700,
+                  "powerHp": 161
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1986,
+            1987,
+            1988,
+            1989,
+            1990
           ]
         },
         {
@@ -870,7 +2376,7 @@
               "modifications": [
                 {
                   "id": "57231",
-                  "optionName": "",
+                  "optionName": "3.2 l / 204 a.g.",
                   "modelId": "6386",
                   "modelName": "Legend",
                   "generationId": "45",
@@ -890,7 +2396,124 @@
                   "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/c2fe4601ab885dab3bcf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/db6368ec1cd24a38d875.jpg"
+                  "thumbnailUrl": "catalog/thumbs/db6368ec1cd24a38d875.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ]
+                },
+                {
+                  "id": "57228",
+                  "optionName": "3.2 l / 230 a.g.",
+                  "modelId": "6386",
+                  "modelName": "Legend",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a798654fba9cf0db141a.jpg",
+                  "thumbnailUrl": "catalog/photos/a798654fba9cf0db141a.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 230
+                },
+                {
+                  "id": "57227",
+                  "optionName": "3.2 l / 204 a.g.",
+                  "modelId": "6386",
+                  "modelName": "Legend",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a798654fba9cf0db141a.jpg",
+                  "thumbnailUrl": "catalog/photos/a798654fba9cf0db141a.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 204
+                },
+                {
+                  "id": "57226",
+                  "optionName": "3.2 l / 230 a.g.",
+                  "modelId": "6386",
+                  "modelName": "Legend",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a798654fba9cf0db141a.jpg",
+                  "thumbnailUrl": "catalog/photos/a798654fba9cf0db141a.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 230
                 }
               ]
             },
@@ -901,7 +2524,7 @@
               "modifications": [
                 {
                   "id": "57232",
-                  "optionName": "",
+                  "optionName": "3.2 l / 204 a.g.",
                   "modelId": "6386",
                   "modelName": "Legend",
                   "generationId": "45",
@@ -921,10 +2544,66 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/f3504435ed5eac3a32d9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/95af3218fb8593f8311d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/95af3218fb8593f8311d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ]
+                },
+                {
+                  "id": "57233",
+                  "optionName": "3.2 l / 204 a.g.",
+                  "modelId": "6386",
+                  "modelName": "Legend",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/838c78ec137a7f1054ad.jpg",
+                  "thumbnailUrl": "catalog/photos/838c78ec137a7f1054ad.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 204
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996
           ]
         }
       ]
@@ -933,48 +2612,6 @@
       "modelId": "317",
       "modelName": "MDX",
       "generations": [
-        {
-          "categories": [
-            {
-              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
-              "id": "21",
-              "modifications": [
-                {
-                  "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "doors": 5,
-                  "engineCapacityLiters": 3.5,
-                  "engineVolumeCc": 3471,
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "3",
-                  "gearName": "Tam",
-                  "generationId": "32",
-                  "generationName": "I",
-                  "id": "83872",
-                  "modelId": "317",
-                  "modelName": "MDX",
-                  "optionName": "3.5 AWD AT",
-                  "photoUrl": "catalog/photos/758f136041f8ff33e46e.jpg",
-                  "powerHp": 240,
-                  "seats": 5,
-                  "thumbnailUrl": "catalog/thumbs/b45e37f80a9160b49d2c.jpg",
-                  "transmissionId": "2",
-                  "transmissionName": "Avtomat (AT)"
-                }
-              ],
-              "name": "Offroader / SUV, 5 qapı"
-            }
-          ],
-          "id": "32",
-          "name": "I",
-          "photoUrl": "catalog/photos/758f136041f8ff33e46e.jpg",
-          "thumbnailUrl": "catalog/thumbs/b45e37f80a9160b49d2c.jpg",
-          "yearFrom": 2000,
-          "yearTo": 2003,
-          "yearsLabel": "2000 – 2003"
-        },
         {
           "id": "32",
           "name": "I (YD1)",
@@ -991,7 +2628,7 @@
               "modifications": [
                 {
                   "id": "8549",
-                  "optionName": "",
+                  "optionName": "3.5 l / 228 a.g.",
                   "modelId": "317",
                   "modelName": "MDX",
                   "generationId": "32",
@@ -1011,10 +2648,134 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/31ce63e2ec768168cf7d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/58ee298944d36e806c31.jpg"
+                  "thumbnailUrl": "catalog/thumbs/58ee298944d36e806c31.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ]
+                },
+                {
+                  "id": "3377",
+                  "optionName": "3.5 l / 240 a.g.",
+                  "modelId": "317",
+                  "modelName": "MDX",
+                  "generationId": "32",
+                  "generationName": "I (YD1)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/75cc8ffbe0161732cabd.jpg",
+                  "thumbnailUrl": "catalog/photos/75cc8ffbe0161732cabd.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 240
+                },
+                {
+                  "id": "8548",
+                  "optionName": "3.5 l / 260 a.g.",
+                  "modelId": "317",
+                  "modelName": "MDX",
+                  "generationId": "32",
+                  "generationName": "I (YD1)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/75cc8ffbe0161732cabd.jpg",
+                  "thumbnailUrl": "catalog/photos/75cc8ffbe0161732cabd.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 260
+                },
+                {
+                  "id": "83872",
+                  "optionName": "3.5 l / 240 a.g.",
+                  "modelId": "317",
+                  "modelName": "MDX",
+                  "generationId": "32",
+                  "generationName": "I (YD1)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/75cc8ffbe0161732cabd.jpg",
+                  "thumbnailUrl": "catalog/photos/75cc8ffbe0161732cabd.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 240
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006
           ]
         },
         {
@@ -1033,7 +2794,7 @@
               "modifications": [
                 {
                   "id": "8550",
-                  "optionName": "",
+                  "optionName": "3.7 l / 300 a.g.",
                   "modelId": "317",
                   "modelName": "MDX",
                   "generationId": "45",
@@ -1053,10 +2814,27 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0ec8cd83163c03a601aa.jpg",
-                  "thumbnailUrl": "catalog/thumbs/707a257d1467029cd7b9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/707a257d1467029cd7b9.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
           ]
         },
         {
@@ -1075,7 +2853,7 @@
               "modifications": [
                 {
                   "id": "74557",
-                  "optionName": "",
+                  "optionName": "3.7 l / 300 a.g.",
                   "modelId": "317",
                   "modelName": "MDX",
                   "generationId": "46",
@@ -1095,10 +2873,25 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0947018fefb48489549e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1d3978440a18e4a8474d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1d3978440a18e4a8474d.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2010,
+            2011,
+            2012,
+            2013
           ]
         },
         {
@@ -1117,7 +2910,7 @@
               "modifications": [
                 {
                   "id": "8551",
-                  "optionName": "",
+                  "optionName": "3.5 l / 290 a.g.",
                   "modelId": "317",
                   "modelName": "MDX",
                   "generationId": "17",
@@ -1137,10 +2930,54 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/656e24edbbfa9cf99638.jpg",
-                  "thumbnailUrl": "catalog/thumbs/805e8263282146b6da61.jpg"
+                  "thumbnailUrl": "catalog/thumbs/805e8263282146b6da61.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "8553",
+                  "optionName": "3.5 l / 290 a.g.",
+                  "modelId": "317",
+                  "modelName": "MDX",
+                  "generationId": "17",
+                  "generationName": "III (YD3)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/7fd68867b8a9725d2987.jpg",
+                  "thumbnailUrl": "catalog/photos/7fd68867b8a9725d2987.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 290
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015
           ]
         },
         {
@@ -1159,7 +2996,7 @@
               "modifications": [
                 {
                   "id": "8554",
-                  "optionName": "Techno",
+                  "optionName": "3.5 l / 290 a.g.",
                   "modelId": "317",
                   "modelName": "MDX",
                   "generationId": "281",
@@ -1179,10 +3016,21 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/204fa7b9d73e49d4260e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8ba8b08bcaf162a6562f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8ba8b08bcaf162a6562f.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016
           ]
         },
         {
@@ -1201,7 +3049,7 @@
               "modifications": [
                 {
                   "id": "57234",
-                  "optionName": "",
+                  "optionName": "3.5 l / 290 a.g.",
                   "modelId": "317",
                   "modelName": "MDX",
                   "generationId": "296",
@@ -1221,11 +3069,21 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/68c02519bd8d8918ec8d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0a5c6c0f6ae95cb911e1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0a5c6c0f6ae95cb911e1.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
                 },
                 {
                   "id": "32290",
-                  "optionName": "",
+                  "optionName": "3.0 l / 1.3 kWh / 321 a.g.",
                   "modelId": "317",
                   "modelName": "MDX",
                   "generationId": "296",
@@ -1245,16 +3103,67 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/68c02519bd8d8918ec8d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0a5c6c0f6ae95cb911e1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0a5c6c0f6ae95cb911e1.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "batteryCapacity": 1.3,
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "57235",
+                  "optionName": "3.5 l / 290 a.g.",
+                  "modelId": "317",
+                  "modelName": "MDX",
+                  "generationId": "296",
+                  "generationName": "III Restaylinq 2 (YD3)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a7ddd05abd38fdd0a033.jpg",
+                  "thumbnailUrl": "catalog/photos/a7ddd05abd38fdd0a033.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 290
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
           ]
         },
         {
           "id": "18",
           "name": "IV",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/56c9b540fb197b621fc6.jpg",
@@ -1267,7 +3176,7 @@
               "modifications": [
                 {
                   "id": "8555",
-                  "optionName": "",
+                  "optionName": "3.0 l / 290 a.g.",
                   "modelId": "317",
                   "modelName": "MDX",
                   "generationId": "18",
@@ -1287,10 +3196,97 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/56c9b540fb197b621fc6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e8d82c46ee9c164c6c81.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e8d82c46ee9c164c6c81.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "8552",
+                  "optionName": "3.0 l / 290 a.g.",
+                  "modelId": "317",
+                  "modelName": "MDX",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4a9fca4c73e964c2d11f.jpg",
+                  "thumbnailUrl": "catalog/photos/4a9fca4c73e964c2d11f.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 290
+                },
+                {
+                  "id": "8556",
+                  "optionName": "3.0 l / 355 a.g.",
+                  "modelId": "317",
+                  "modelName": "MDX",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4a9fca4c73e964c2d11f.jpg",
+                  "thumbnailUrl": "catalog/photos/4a9fca4c73e964c2d11f.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 355
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -1315,7 +3311,7 @@
               "modifications": [
                 {
                   "id": "7877",
-                  "optionName": "",
+                  "optionName": "3.0 l / 256 a.g.",
                   "modelId": "6387",
                   "modelName": "NSX",
                   "generationId": "32",
@@ -1335,10 +3331,125 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/2aecf6f3540e27ad61ed.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5aceb81718816bc3f1a5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5aceb81718816bc3f1a5.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ]
+                },
+                {
+                  "id": "57236",
+                  "optionName": "3.0 l / 274 a.g.",
+                  "modelId": "6387",
+                  "modelName": "NSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4ad794e25059fd78f5aa.jpg",
+                  "thumbnailUrl": "catalog/photos/4ad794e25059fd78f5aa.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 274
+                },
+                {
+                  "id": "57238",
+                  "optionName": "3.2 l / 280 a.g.",
+                  "modelId": "6387",
+                  "modelName": "NSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4ad794e25059fd78f5aa.jpg",
+                  "thumbnailUrl": "catalog/photos/4ad794e25059fd78f5aa.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 280
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002
           ]
         },
         {
@@ -1357,7 +3468,7 @@
               "modifications": [
                 {
                   "id": "57239",
-                  "optionName": "",
+                  "optionName": "3.0 l / 256 a.g.",
                   "modelId": "6387",
                   "modelName": "NSX",
                   "generationId": "44",
@@ -1377,10 +3488,89 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/405b31ac0c8acc8e36a2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/52f6ab307077188bfcc3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/52f6ab307077188bfcc3.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ]
+                },
+                {
+                  "id": "7882",
+                  "optionName": "3.2 l / 280 a.g.",
+                  "modelId": "6387",
+                  "modelName": "NSX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2130bb56d4a451d31f55.jpg",
+                  "thumbnailUrl": "catalog/photos/2130bb56d4a451d31f55.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 280
+                },
+                {
+                  "id": "57240",
+                  "optionName": "3.2 l / 294 a.g.",
+                  "modelId": "6387",
+                  "modelName": "NSX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2130bb56d4a451d31f55.jpg",
+                  "thumbnailUrl": "catalog/photos/2130bb56d4a451d31f55.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 294
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2002,
+            2003,
+            2004,
+            2005
           ]
         },
         {
@@ -1399,7 +3589,7 @@
               "modifications": [
                 {
                   "id": "1637",
-                  "optionName": "",
+                  "optionName": "3.5 l / 1.3 kWh / 573 a.g.",
                   "modelId": "6387",
                   "modelName": "NSX",
                   "generationId": "45",
@@ -1419,10 +3609,71 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/3e5a169a35b48aa8260e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5431559a6f2b65f2c5dc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5431559a6f2b65f2c5dc.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "batteryCapacity": 1.3,
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "80385",
+                  "optionName": "3.5 l / 1.3 kWh / 608 a.g.",
+                  "modelId": "6387",
+                  "modelName": "NSX",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d5b9eb71e51485d33756.jpg",
+                  "thumbnailUrl": "catalog/photos/d5b9eb71e51485d33756.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "batteryCapacity": 1.3,
+                  "powerHp": 608
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         {
@@ -1441,7 +3692,7 @@
               "modifications": [
                 {
                   "id": "70858",
-                  "optionName": "3.5 DCT SH-AWD NSX Type S",
+                  "optionName": "3.5 l / 1.3 kWh / 520 a.g.",
                   "modelId": "6387",
                   "modelName": "NSX",
                   "generationId": "449",
@@ -1461,10 +3712,22 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/3dbdec44fc7e05da0d29.jpg",
-                  "thumbnailUrl": "catalog/thumbs/628320d518955a26e1ca.jpg"
+                  "thumbnailUrl": "catalog/thumbs/628320d518955a26e1ca.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "batteryCapacity": 1.3,
+                  "offeredYears": [
+                    2021,
+                    2022
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022
           ]
         }
       ]
@@ -1489,7 +3752,7 @@
               "modifications": [
                 {
                   "id": "57242",
-                  "optionName": "",
+                  "optionName": "2.3 l / 240 a.g.",
                   "modelId": "1227",
                   "modelName": "RDX",
                   "generationId": "32",
@@ -1509,10 +3772,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/48a799e85284cf5fb81e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2e95f3a991cc87d7f669.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2e95f3a991cc87d7f669.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ]
+                },
+                {
+                  "id": "57241",
+                  "optionName": "2.3 l / 240 a.g.",
+                  "modelId": "1227",
+                  "modelName": "RDX",
+                  "generationId": "32",
+                  "generationName": "I (TB1)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/67d149e87444b8bf94a4.jpg",
+                  "thumbnailUrl": "catalog/photos/67d149e87444b8bf94a4.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 240
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2006,
+            2007,
+            2008,
+            2009
           ]
         },
         {
@@ -1531,7 +3841,7 @@
               "modifications": [
                 {
                   "id": "57244",
-                  "optionName": "",
+                  "optionName": "2.3 l / 240 a.g.",
                   "modelId": "1227",
                   "modelName": "RDX",
                   "generationId": "44",
@@ -1551,10 +3861,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d8012ca832c534f16830.jpg",
-                  "thumbnailUrl": "catalog/thumbs/65bad688ce0d9924c886.jpg"
+                  "thumbnailUrl": "catalog/thumbs/65bad688ce0d9924c886.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ]
+                },
+                {
+                  "id": "57245",
+                  "optionName": "2.3 l / 240 a.g.",
+                  "modelId": "1227",
+                  "modelName": "RDX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (TB1/2)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/d62c007b4e4384a557fe.jpg",
+                  "thumbnailUrl": "catalog/photos/d62c007b4e4384a557fe.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 240
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2009,
+            2010,
+            2011,
+            2012
           ]
         },
         {
@@ -1573,7 +3930,7 @@
               "modifications": [
                 {
                   "id": "57246",
-                  "optionName": "",
+                  "optionName": "3.5 l / 277 a.g.",
                   "modelId": "1227",
                   "modelName": "RDX",
                   "generationId": "45",
@@ -1593,10 +3950,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cf55fd4d6b107fe041ff.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a8ad6417368ec9ecb564.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a8ad6417368ec9ecb564.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "57248",
+                  "optionName": "3.5 l / 277 a.g.",
+                  "modelId": "1227",
+                  "modelName": "RDX",
+                  "generationId": "45",
+                  "generationName": "II (TB4)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b98a754e18c7c70cb793.jpg",
+                  "thumbnailUrl": "catalog/photos/b98a754e18c7c70cb793.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 277
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015
           ]
         },
         {
@@ -1615,7 +4016,7 @@
               "modifications": [
                 {
                   "id": "57252",
-                  "optionName": "",
+                  "optionName": "3.5 l / 283 a.g.",
                   "modelId": "1227",
                   "modelName": "RDX",
                   "generationId": "46",
@@ -1635,10 +4036,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ad719b30e46cbf8d7f22.jpg",
-                  "thumbnailUrl": "catalog/thumbs/144bb99b19f504004809.jpg"
+                  "thumbnailUrl": "catalog/thumbs/144bb99b19f504004809.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ]
+                },
+                {
+                  "id": "57250",
+                  "optionName": "3.5 l / 283 a.g.",
+                  "modelId": "1227",
+                  "modelName": "RDX",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq (TB3/4)",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8e063475fc93967064f8.jpg",
+                  "thumbnailUrl": "catalog/photos/8e063475fc93967064f8.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 283
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017,
+            2018
           ]
         },
         {
@@ -1657,7 +4105,7 @@
               "modifications": [
                 {
                   "id": "57253",
-                  "optionName": "",
+                  "optionName": "2.0 l / 272 a.g.",
                   "modelId": "1227",
                   "modelName": "RDX",
                   "generationId": "17",
@@ -1677,16 +4125,63 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/dc9d8dc2d6fe9342842f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/01171169c0186250758f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/01171169c0186250758f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ]
+                },
+                {
+                  "id": "57254",
+                  "optionName": "2.0 l / 272 a.g.",
+                  "modelId": "1227",
+                  "modelName": "RDX",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c3091fa2ff41d65d3f0f.jpg",
+                  "thumbnailUrl": "catalog/photos/c3091fa2ff41d65d3f0f.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 272
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021
           ]
         },
         {
           "id": "281",
           "name": "III Restaylinq",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/f72a43475b89c67c796b.jpg",
@@ -1699,7 +4194,7 @@
               "modifications": [
                 {
                   "id": "70859",
-                  "optionName": "2.0 AT A-Spec",
+                  "optionName": "2.0 l / 272 a.g.",
                   "modelId": "1227",
                   "modelName": "RDX",
                   "generationId": "281",
@@ -1719,10 +4214,63 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f72a43475b89c67c796b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/79a37526244ad31ed6cb.jpg"
+                  "thumbnailUrl": "catalog/thumbs/79a37526244ad31ed6cb.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "70860",
+                  "optionName": "2.0 l / 272 a.g.",
+                  "modelId": "1227",
+                  "modelName": "RDX",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/fa93aa04cde6d5612e88.jpg",
+                  "thumbnailUrl": "catalog/photos/fa93aa04cde6d5612e88.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 272
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -1731,6 +4279,61 @@
       "modelId": "6388",
       "modelName": "RL",
       "generations": [
+        {
+          "id": "32",
+          "name": "I (KA9)",
+          "yearsLabel": "1995 – 1998",
+          "photoUrl": "catalog/photos/cb2bd36061986c09c1f6.jpg",
+          "thumbnailUrl": "catalog/photos/cb2bd36061986c09c1f6.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "modifications": [
+                {
+                  "id": "57255",
+                  "optionName": "3.5 l / 210 a.g.",
+                  "modelId": "6388",
+                  "modelName": "RL",
+                  "generationId": "32",
+                  "generationName": "I (KA9)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cb2bd36061986c09c1f6.jpg",
+                  "thumbnailUrl": "catalog/photos/cb2bd36061986c09c1f6.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 210
+                }
+              ]
+            }
+          ],
+          "yearFrom": 1995,
+          "yearTo": 1998,
+          "offeredYears": [
+            1995,
+            1996,
+            1997,
+            1998
+          ]
+        },
         {
           "id": "44",
           "name": "I Restaylinq (KA9)",
@@ -1747,7 +4350,7 @@
               "modifications": [
                 {
                   "id": "57257",
-                  "optionName": "",
+                  "optionName": "3.5 l / 210 a.g.",
                   "modelId": "6388",
                   "modelName": "RL",
                   "generationId": "44",
@@ -1767,10 +4370,66 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/8f282adb5dc83d89327c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/67ecc5d2de5d02019514.jpg"
+                  "thumbnailUrl": "catalog/thumbs/67ecc5d2de5d02019514.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004
+                  ]
+                },
+                {
+                  "id": "57258",
+                  "optionName": "3.5 l / 228 a.g.",
+                  "modelId": "6388",
+                  "modelName": "RL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (KA9)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fc8e53163319733a9227.jpg",
+                  "thumbnailUrl": "catalog/photos/fc8e53163319733a9227.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 228
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004
           ]
         },
         {
@@ -1789,7 +4448,7 @@
               "modifications": [
                 {
                   "id": "57259",
-                  "optionName": "",
+                  "optionName": "3.5 l / 294 a.g.",
                   "modelId": "6388",
                   "modelName": "RL",
                   "generationId": "45",
@@ -1809,10 +4468,60 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/8fbe59ff188548b1a017.jpg",
-                  "thumbnailUrl": "catalog/thumbs/285807ce1a5a3adcdb25.jpg"
+                  "thumbnailUrl": "catalog/thumbs/285807ce1a5a3adcdb25.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008
+                  ]
+                },
+                {
+                  "id": "7897",
+                  "optionName": "3.5 l / 304 a.g.",
+                  "modelId": "6388",
+                  "modelName": "RL",
+                  "generationId": "45",
+                  "generationName": "II (KB1)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ea7ff6b212c81454e68a.jpg",
+                  "thumbnailUrl": "catalog/photos/ea7ff6b212c81454e68a.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 304
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2004,
+            2005,
+            2006,
+            2007,
+            2008
           ]
         },
         {
@@ -1831,7 +4540,7 @@
               "modifications": [
                 {
                   "id": "57260",
-                  "optionName": "",
+                  "optionName": "3.7 l / 305 a.g.",
                   "modelId": "6388",
                   "modelName": "RL",
                   "generationId": "46",
@@ -1851,10 +4560,27 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/e970f2a4add9108ce563.jpg",
-                  "thumbnailUrl": "catalog/thumbs/56eaaebad6e49a8cff19.jpg"
+                  "thumbnailUrl": "catalog/thumbs/56eaaebad6e49a8cff19.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2008,
+            2009,
+            2010,
+            2011,
+            2012
           ]
         }
       ]
@@ -1879,7 +4605,7 @@
               "modifications": [
                 {
                   "id": "57261",
-                  "optionName": "",
+                  "optionName": "3.5 l / 310 a.g.",
                   "modelId": "6389",
                   "modelName": "RLX",
                   "generationId": "32",
@@ -1899,11 +4625,21 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/a99463e676b4ac0dba92.jpg",
-                  "thumbnailUrl": "catalog/thumbs/aedd727532aa7869b70d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/aedd727532aa7869b70d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
                 },
                 {
                   "id": "6607",
-                  "optionName": "Sport Hybrid",
+                  "optionName": "3.5 l / 1.3 kWh / 377 a.g.",
                   "modelId": "6389",
                   "modelName": "RLX",
                   "generationId": "32",
@@ -1923,10 +4659,116 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/a99463e676b4ac0dba92.jpg",
-                  "thumbnailUrl": "catalog/thumbs/aedd727532aa7869b70d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/aedd727532aa7869b70d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 1.3,
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2017 – 2020",
+          "photoUrl": "catalog/photos/bbf6989ede09b33cea79.jpg",
+          "thumbnailUrl": "catalog/photos/bbf6989ede09b33cea79.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "modifications": [
+                {
+                  "id": "6609",
+                  "optionName": "3.5 l / 1.3 kWh / 377 a.g.",
+                  "modelId": "6389",
+                  "modelName": "RLX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bbf6989ede09b33cea79.jpg",
+                  "thumbnailUrl": "catalog/photos/bbf6989ede09b33cea79.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "batteryCapacity": 1.3,
+                  "powerHp": 377
+                },
+                {
+                  "id": "57262",
+                  "optionName": "3.5 l / 310 a.g.",
+                  "modelId": "6389",
+                  "modelName": "RLX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bbf6989ede09b33cea79.jpg",
+                  "thumbnailUrl": "catalog/photos/bbf6989ede09b33cea79.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 310
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2017,
+          "yearTo": 2020,
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -1951,7 +4793,7 @@
               "modifications": [
                 {
                   "id": "57263",
-                  "optionName": "",
+                  "optionName": "2.0 l / 160 a.g.",
                   "modelId": "983",
                   "modelName": "RSX",
                   "generationId": "32",
@@ -1971,10 +4813,121 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/e42248a4a38701d81bd4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/031b7835a054b8cfe329.jpg"
+                  "thumbnailUrl": "catalog/thumbs/031b7835a054b8cfe329.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2001,
+                    2002,
+                    2003,
+                    2004
+                  ]
+                },
+                {
+                  "id": "57264",
+                  "optionName": "2.0 l / 203 a.g.",
+                  "modelId": "983",
+                  "modelName": "RSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2001,
+                    2002,
+                    2003,
+                    2004
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44fb1ff1b4e2abddfcae.jpg",
+                  "thumbnailUrl": "catalog/photos/44fb1ff1b4e2abddfcae.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 203
+                },
+                {
+                  "id": "57265",
+                  "optionName": "2.0 l / 212 a.g.",
+                  "modelId": "983",
+                  "modelName": "RSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2001,
+                    2002,
+                    2003,
+                    2004
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44fb1ff1b4e2abddfcae.jpg",
+                  "thumbnailUrl": "catalog/photos/44fb1ff1b4e2abddfcae.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 212
+                },
+                {
+                  "id": "7901",
+                  "optionName": "2.0 l / 160 a.g.",
+                  "modelId": "983",
+                  "modelName": "RSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2001,
+                    2002,
+                    2003,
+                    2004
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/44fb1ff1b4e2abddfcae.jpg",
+                  "thumbnailUrl": "catalog/photos/44fb1ff1b4e2abddfcae.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 160
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2001,
+            2002,
+            2003,
+            2004
           ]
         },
         {
@@ -1993,7 +4946,7 @@
               "modifications": [
                 {
                   "id": "57267",
-                  "optionName": "",
+                  "optionName": "2.0 l / 162 a.g.",
                   "modelId": "983",
                   "modelName": "RSX",
                   "generationId": "44",
@@ -2013,10 +4966,116 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/9c66f58b6872373518e2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/349d5ccc380c3d7268bb.jpg"
+                  "thumbnailUrl": "catalog/thumbs/349d5ccc380c3d7268bb.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006
+                  ]
+                },
+                {
+                  "id": "57269",
+                  "optionName": "2.0 l / 203 a.g.",
+                  "modelId": "983",
+                  "modelName": "RSX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f05798405af1324b13d8.jpg",
+                  "thumbnailUrl": "catalog/photos/f05798405af1324b13d8.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 203
+                },
+                {
+                  "id": "57268",
+                  "optionName": "2.0 l / 212 a.g.",
+                  "modelId": "983",
+                  "modelName": "RSX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f05798405af1324b13d8.jpg",
+                  "thumbnailUrl": "catalog/photos/f05798405af1324b13d8.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 212
+                },
+                {
+                  "id": "57270",
+                  "optionName": "2.0 l / 162 a.g.",
+                  "modelId": "983",
+                  "modelName": "RSX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f05798405af1324b13d8.jpg",
+                  "thumbnailUrl": "catalog/photos/f05798405af1324b13d8.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 162
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2004,
+            2005,
+            2006
           ]
         }
       ]
@@ -2041,7 +5100,7 @@
               "modifications": [
                 {
                   "id": "57273",
-                  "optionName": "",
+                  "optionName": "3.2 l / 190 a.g.",
                   "modelId": "6390",
                   "modelName": "SLX",
                   "generationId": "32",
@@ -2061,10 +5120,126 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2803e193cf83f13ab98f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/eac85ac7ae15d53e7993.jpg"
+                  "thumbnailUrl": "catalog/thumbs/eac85ac7ae15d53e7993.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ]
+                },
+                {
+                  "id": "57272",
+                  "optionName": "3.5 l / 215 a.g.",
+                  "modelId": "6390",
+                  "modelName": "SLX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/cfa6a20d15fbb2e98edf.jpg",
+                  "thumbnailUrl": "catalog/photos/cfa6a20d15fbb2e98edf.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 215
+                },
+                {
+                  "id": "57271",
+                  "optionName": "3.2 l / 190 a.g.",
+                  "modelId": "6390",
+                  "modelName": "SLX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/cfa6a20d15fbb2e98edf.jpg",
+                  "thumbnailUrl": "catalog/photos/cfa6a20d15fbb2e98edf.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 190
+                },
+                {
+                  "id": "57274",
+                  "optionName": "3.5 l / 215 a.g.",
+                  "modelId": "6390",
+                  "modelName": "SLX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/cfa6a20d15fbb2e98edf.jpg",
+                  "thumbnailUrl": "catalog/photos/cfa6a20d15fbb2e98edf.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 215
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1995,
+            1996,
+            1997,
+            1998,
+            1999
           ]
         }
       ]
@@ -2089,7 +5264,7 @@
               "modifications": [
                 {
                   "id": "57275",
-                  "optionName": "",
+                  "optionName": "2.5 l / 176 a.g.",
                   "modelId": "750",
                   "modelName": "TL",
                   "generationId": "32",
@@ -2109,10 +5284,57 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/e1fbf88875c0de7aa6a1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/76b055ad01c5487e4ad5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/76b055ad01c5487e4ad5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998
+                  ]
+                },
+                {
+                  "id": "57276",
+                  "optionName": "3.2 l / 200 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1995,
+                    1996,
+                    1997,
+                    1998
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/00a7bdd0f0cc0177153d.jpg",
+                  "thumbnailUrl": "catalog/photos/00a7bdd0f0cc0177153d.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 200
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1995,
+            1996,
+            1997,
+            1998
           ]
         },
         {
@@ -2131,7 +5353,7 @@
               "modifications": [
                 {
                   "id": "57277",
-                  "optionName": "",
+                  "optionName": "3.2 l / 225 a.g.",
                   "modelId": "750",
                   "modelName": "TL",
                   "generationId": "45",
@@ -2151,10 +5373,25 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/6ad515a38b0f05963149.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6f157e452e8677d9e0ce.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6f157e452e8677d9e0ce.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1998,
+            1999,
+            2000,
+            2001
           ]
         },
         {
@@ -2173,7 +5410,7 @@
               "modifications": [
                 {
                   "id": "57279",
-                  "optionName": "",
+                  "optionName": "3.2 l / 225 a.g.",
                   "modelId": "750",
                   "modelName": "TL",
                   "generationId": "46",
@@ -2193,10 +5430,54 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/226440c6d257ba4aff90.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d7d6e75ce587eba24275.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d7d6e75ce587eba24275.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2001,
+                    2002,
+                    2003
+                  ]
+                },
+                {
+                  "id": "57278",
+                  "optionName": "3.2 l / 260 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2001,
+                    2002,
+                    2003
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3db86acca3265d982609.jpg",
+                  "thumbnailUrl": "catalog/photos/3db86acca3265d982609.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 260
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2001,
+            2002,
+            2003
           ]
         },
         {
@@ -2215,7 +5496,7 @@
               "modifications": [
                 {
                   "id": "57281",
-                  "optionName": "",
+                  "optionName": "3.2 l / 258 a.g.",
                   "modelId": "750",
                   "modelName": "TL",
                   "generationId": "17",
@@ -2235,10 +5516,121 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/25a734e435b22d2d65ee.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3a91d05baf652e0b8594.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3a91d05baf652e0b8594.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ]
+                },
+                {
+                  "id": "57283",
+                  "optionName": "3.2 l / 258 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cdd80ff63b50cf3d0865.jpg",
+                  "thumbnailUrl": "catalog/photos/cdd80ff63b50cf3d0865.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 258
+                },
+                {
+                  "id": "57280",
+                  "optionName": "3.2 l / 270 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cdd80ff63b50cf3d0865.jpg",
+                  "thumbnailUrl": "catalog/photos/cdd80ff63b50cf3d0865.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 270
+                },
+                {
+                  "id": "57282",
+                  "optionName": "3.2 l / 270 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/cdd80ff63b50cf3d0865.jpg",
+                  "thumbnailUrl": "catalog/photos/cdd80ff63b50cf3d0865.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 270
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2003,
+            2004,
+            2005,
+            2006
           ]
         },
         {
@@ -2257,7 +5649,7 @@
               "modifications": [
                 {
                   "id": "57284",
-                  "optionName": "",
+                  "optionName": "3.2 l / 258 a.g.",
                   "modelId": "750",
                   "modelName": "TL",
                   "generationId": "281",
@@ -2277,10 +5669,116 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/c9917fde6b4d5b0f4c93.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9a4400eafa0ac43afb7e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9a4400eafa0ac43afb7e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008
+                  ]
+                },
+                {
+                  "id": "57286",
+                  "optionName": "3.2 l / 258 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe760dc14a1c37694a3f.jpg",
+                  "thumbnailUrl": "catalog/photos/fe760dc14a1c37694a3f.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 258
+                },
+                {
+                  "id": "57288",
+                  "optionName": "3.5 l / 286 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe760dc14a1c37694a3f.jpg",
+                  "thumbnailUrl": "catalog/photos/fe760dc14a1c37694a3f.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 286
+                },
+                {
+                  "id": "57287",
+                  "optionName": "3.5 l / 286 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "281",
+                  "generationName": "III Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe760dc14a1c37694a3f.jpg",
+                  "thumbnailUrl": "catalog/photos/fe760dc14a1c37694a3f.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 286
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2006,
+            2007,
+            2008
           ]
         },
         {
@@ -2299,7 +5797,7 @@
               "modifications": [
                 {
                   "id": "57290",
-                  "optionName": "",
+                  "optionName": "3.5 l / 280 a.g.",
                   "modelId": "750",
                   "modelName": "TL",
                   "generationId": "18",
@@ -2319,10 +5817,89 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/ca1a4bb0fe38e0752c2c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cb78e4272c12fc1642de.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cb78e4272c12fc1642de.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ]
+                },
+                {
+                  "id": "57289",
+                  "optionName": "3.7 l / 305 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/83720d3d367476e14afd.jpg",
+                  "thumbnailUrl": "catalog/photos/83720d3d367476e14afd.jpg",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3700,
+                  "powerHp": 305
+                },
+                {
+                  "id": "57291",
+                  "optionName": "3.7 l / 305 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/83720d3d367476e14afd.jpg",
+                  "thumbnailUrl": "catalog/photos/83720d3d367476e14afd.jpg",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3700,
+                  "powerHp": 305
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2008,
+            2009,
+            2010,
+            2011
           ]
         },
         {
@@ -2341,7 +5918,7 @@
               "modifications": [
                 {
                   "id": "57293",
-                  "optionName": "",
+                  "optionName": "3.5 l / 280 a.g.",
                   "modelId": "750",
                   "modelName": "TL",
                   "generationId": "232",
@@ -2361,10 +5938,89 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4e8514c9ad6b068fcd41.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3c41f3c641284e953722.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3c41f3c641284e953722.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ]
+                },
+                {
+                  "id": "57285",
+                  "optionName": "3.7 l / 305 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bb2eec67e5c9732b5ccc.jpg",
+                  "thumbnailUrl": "catalog/photos/bb2eec67e5c9732b5ccc.jpg",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3700,
+                  "powerHp": 305
+                },
+                {
+                  "id": "57292",
+                  "optionName": "3.7 l / 305 a.g.",
+                  "modelId": "750",
+                  "modelName": "TL",
+                  "generationId": "232",
+                  "generationName": "IV Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bb2eec67e5c9732b5ccc.jpg",
+                  "thumbnailUrl": "catalog/photos/bb2eec67e5c9732b5ccc.jpg",
+                  "engineCapacityLiters": 3.7,
+                  "engineVolumeCc": 3700,
+                  "powerHp": 305
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2011,
+            2012,
+            2013,
+            2014
           ]
         }
       ]
@@ -2389,7 +6045,7 @@
               "modifications": [
                 {
                   "id": "6612",
-                  "optionName": "",
+                  "optionName": "2.4 l / 208 a.g.",
                   "modelId": "6391",
                   "modelName": "TLX",
                   "generationId": "32",
@@ -2409,10 +6065,89 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1d24a9037cda186f2b98.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ae40906378298d4f299c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ae40906378298d4f299c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "7934",
+                  "optionName": "3.5 l / 290 a.g.",
+                  "modelId": "6391",
+                  "modelName": "TLX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ffcd851d9e8574982a1d.jpg",
+                  "thumbnailUrl": "catalog/photos/ffcd851d9e8574982a1d.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 290
+                },
+                {
+                  "id": "57295",
+                  "optionName": "3.5 l / 290 a.g.",
+                  "modelId": "6391",
+                  "modelName": "TLX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ffcd851d9e8574982a1d.jpg",
+                  "thumbnailUrl": "catalog/photos/ffcd851d9e8574982a1d.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 290
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2014,
+            2015,
+            2016,
+            2017
           ]
         },
         {
@@ -2431,7 +6166,7 @@
               "modifications": [
                 {
                   "id": "6613",
-                  "optionName": "",
+                  "optionName": "2.4 l / 209 a.g.",
                   "modelId": "6391",
                   "modelName": "TLX",
                   "generationId": "44",
@@ -2451,16 +6186,95 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/249d6f9e91e232547505.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f1b0c8a18bb2b9166440.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f1b0c8a18bb2b9166440.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "57296",
+                  "optionName": "3.5 l / 294 a.g.",
+                  "modelId": "6391",
+                  "modelName": "TLX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2cb02c2c45813b3c8332.jpg",
+                  "thumbnailUrl": "catalog/photos/2cb02c2c45813b3c8332.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 294
+                },
+                {
+                  "id": "57297",
+                  "optionName": "3.5 l / 294 a.g.",
+                  "modelId": "6391",
+                  "modelName": "TLX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2cb02c2c45813b3c8332.jpg",
+                  "thumbnailUrl": "catalog/photos/2cb02c2c45813b3c8332.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 294
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/5bf4a514bff2d04211ba.jpg",
@@ -2473,7 +6287,7 @@
               "modifications": [
                 {
                   "id": "57266",
-                  "optionName": "",
+                  "optionName": "2.0 l / 272 a.g.",
                   "modelId": "6391",
                   "modelName": "TLX",
                   "generationId": "45",
@@ -2493,10 +6307,101 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/5bf4a514bff2d04211ba.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2a49fc044e830493fd51.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2a49fc044e830493fd51.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "57298",
+                  "optionName": "2.0 l / 272 a.g.",
+                  "modelId": "6391",
+                  "modelName": "TLX",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f4f9991547e0576c23a8.jpg",
+                  "thumbnailUrl": "catalog/photos/f4f9991547e0576c23a8.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 272
+                },
+                {
+                  "id": "57299",
+                  "optionName": "3.0 l / 355 a.g.",
+                  "modelId": "6391",
+                  "modelName": "TLX",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f4f9991547e0576c23a8.jpg",
+                  "thumbnailUrl": "catalog/photos/f4f9991547e0576c23a8.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 355
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -2521,7 +6426,7 @@
               "modifications": [
                 {
                   "id": "57300",
-                  "optionName": "",
+                  "optionName": "2.4 l / 200 a.g.",
                   "modelId": "827",
                   "modelName": "TSX",
                   "generationId": "32",
@@ -2541,10 +6446,131 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/5154054dbeaab93ea890.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6610d432b4636058b820.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6610d432b4636058b820.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008
+                  ]
+                },
+                {
+                  "id": "57302",
+                  "optionName": "2.4 l / 200 a.g.",
+                  "modelId": "827",
+                  "modelName": "TSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/686fcb437cd21c84e7cd.jpg",
+                  "thumbnailUrl": "catalog/photos/686fcb437cd21c84e7cd.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 200
+                },
+                {
+                  "id": "57303",
+                  "optionName": "2.4 l / 205 a.g.",
+                  "modelId": "827",
+                  "modelName": "TSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/686fcb437cd21c84e7cd.jpg",
+                  "thumbnailUrl": "catalog/photos/686fcb437cd21c84e7cd.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 205
+                },
+                {
+                  "id": "57301",
+                  "optionName": "2.4 l / 205 a.g.",
+                  "modelId": "827",
+                  "modelName": "TSX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/686fcb437cd21c84e7cd.jpg",
+                  "thumbnailUrl": "catalog/photos/686fcb437cd21c84e7cd.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 205
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008
           ]
         },
         {
@@ -2563,7 +6589,7 @@
               "modifications": [
                 {
                   "id": "57304",
-                  "optionName": "",
+                  "optionName": "2.4 l / 201 a.g.",
                   "modelId": "827",
                   "modelName": "TSX",
                   "generationId": "45",
@@ -2583,7 +6609,89 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/195a99b3b4c6257e47d2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/686dba8b513bcdf4f5c1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/686dba8b513bcdf4f5c1.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ]
+                },
+                {
+                  "id": "57305",
+                  "optionName": "2.4 l / 201 a.g.",
+                  "modelId": "827",
+                  "modelName": "TSX",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3df7f026dea339b6f3ef.jpg",
+                  "thumbnailUrl": "catalog/photos/3df7f026dea339b6f3ef.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 201
+                },
+                {
+                  "id": "57306",
+                  "optionName": "3.5 l / 280 a.g.",
+                  "modelId": "827",
+                  "modelName": "TSX",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3df7f026dea339b6f3ef.jpg",
+                  "thumbnailUrl": "catalog/photos/3df7f026dea339b6f3ef.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 280
                 }
               ]
             },
@@ -2594,7 +6702,7 @@
               "modifications": [
                 {
                   "id": "57307",
-                  "optionName": "",
+                  "optionName": "2.4 l / 201 a.g.",
                   "modelId": "827",
                   "modelName": "TSX",
                   "generationId": "45",
@@ -2614,10 +6722,66 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/54086718ee7adbc82883.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3696dc9c69106281e19d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3696dc9c69106281e19d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ]
+                },
+                {
+                  "id": "57308",
+                  "optionName": "3.5 l / 280 a.g.",
+                  "modelId": "827",
+                  "modelName": "TSX",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/fbe42284f6b22faee049.jpg",
+                  "thumbnailUrl": "catalog/photos/fbe42284f6b22faee049.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 280
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014
           ]
         }
       ]
@@ -2642,7 +6806,7 @@
               "modifications": [
                 {
                   "id": "7947",
-                  "optionName": "",
+                  "optionName": "2.0 l / 165 a.g.",
                   "modelId": "6392",
                   "modelName": "Vigor",
                   "generationId": "32",
@@ -2662,10 +6826,57 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/894f03570568743f310f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7816fa8590e23a9fa382.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7816fa8590e23a9fa382.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ]
+                },
+                {
+                  "id": "57309",
+                  "optionName": "2.5 l / 190 a.g.",
+                  "modelId": "6392",
+                  "modelName": "Vigor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1e9685e54a788f99ad77.jpg",
+                  "thumbnailUrl": "catalog/photos/1e9685e54a788f99ad77.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 190
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1991,
+            1992,
+            1993,
+            1994
           ]
         }
       ]
@@ -2690,7 +6901,7 @@
               "modifications": [
                 {
                   "id": "57310",
-                  "optionName": "",
+                  "optionName": "3.7 l / 300 a.g.",
                   "modelId": "1022",
                   "modelName": "ZDX",
                   "generationId": "32",
@@ -2710,16 +6921,33 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/37a9cdb09b3c0ac4ff7b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d6a80444af1b60c72842.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d6a80444af1b60c72842.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/c007c54df497a031df19.jpg",
@@ -2732,7 +6960,7 @@
               "modifications": [
                 {
                   "id": "83089",
-                  "optionName": "",
+                  "optionName": "102.0 kWh / 358 a.g.",
                   "modelId": "1022",
                   "modelName": "ZDX",
                   "generationId": "45",
@@ -2752,10 +6980,84 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c007c54df497a031df19.jpg",
-                  "thumbnailUrl": "catalog/thumbs/38ed57ca3ed6b95776e0.jpg"
+                  "thumbnailUrl": "catalog/thumbs/38ed57ca3ed6b95776e0.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 102.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83091",
+                  "optionName": "102.0 kWh / 499 a.g.",
+                  "modelId": "1022",
+                  "modelName": "ZDX",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/99346278a7c1a41e0d4a.jpg",
+                  "thumbnailUrl": "catalog/photos/99346278a7c1a41e0d4a.jpg",
+                  "batteryCapacity": 102.0,
+                  "powerHp": 499
+                },
+                {
+                  "id": "83090",
+                  "optionName": "102.0 kWh / 490 a.g.",
+                  "modelId": "1022",
+                  "modelName": "ZDX",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/99346278a7c1a41e0d4a.jpg",
+                  "thumbnailUrl": "catalog/photos/99346278a7c1a41e0d4a.jpg",
+                  "batteryCapacity": 102.0,
+                  "powerHp": 490
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]

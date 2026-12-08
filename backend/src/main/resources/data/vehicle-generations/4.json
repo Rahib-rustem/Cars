@@ -6,7 +6,7 @@
   "fetchedAt": "2026-10-18T18:23:20.393007+00:00",
   "fetchStatus": "ok",
   "note": "Full autocatalog tree with modification discovery.",
-  "modelCount": 625,
+  "modelCount": 626,
   "models": [
     {
       "modelId": "5345",
@@ -3033,7 +3033,7 @@
               "modifications": [
                 {
                   "id": "18212",
-                  "optionName": "200CE",
+                  "optionName": "2.0 l / 122 a.g.",
                   "modelId": "516",
                   "modelName": "200 CE",
                   "generationId": "32",
@@ -3053,7 +3053,24 @@
                   "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/817a8264512c79247a19.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c5d763706ede6e87e4e6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c5d763706ede6e87e4e6.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "18215",
@@ -3079,7 +3096,21 @@
                   "thumbnailUrl": "catalog/photos/355d53967725826e9881.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 136
+                  "powerHp": 136,
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "18213",
@@ -3105,7 +3136,21 @@
                   "thumbnailUrl": "catalog/photos/355d53967725826e9881.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 122
+                  "powerHp": 122,
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "18214",
@@ -3131,10 +3176,38 @@
                   "thumbnailUrl": "catalog/photos/355d53967725826e9881.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 136
+                  "powerHp": 136,
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995
           ]
         }
       ]
@@ -3159,7 +3232,7 @@
               "modifications": [
                 {
                   "id": "43035",
-                  "optionName": "200",
+                  "optionName": "2.0 l / 105 a.g.",
                   "modelId": "5347",
                   "modelName": "200 E",
                   "generationId": "32",
@@ -3179,10 +3252,401 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/70e10a1eadbcc10d4b8d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/96df97346b82e19b4bf6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/96df97346b82e19b4bf6.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
+                },
+                {
+                  "id": "43526",
+                  "optionName": "2.0 l / 105 a.g.",
+                  "modelId": "5347",
+                  "modelName": "200 E",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 105
+                },
+                {
+                  "id": "28969",
+                  "optionName": "2.0 l / 109 a.g.",
+                  "modelId": "5347",
+                  "modelName": "200 E",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 109
+                },
+                {
+                  "id": "42531",
+                  "optionName": "2.0 l / 118 a.g.",
+                  "modelId": "5347",
+                  "modelName": "200 E",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 118
+                },
+                {
+                  "id": "13084",
+                  "optionName": "2.0 l / 122 a.g.",
+                  "modelId": "5347",
+                  "modelName": "200 E",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 122
+                },
+                {
+                  "id": "28976",
+                  "optionName": "2.0 l / 136 a.g.",
+                  "modelId": "5347",
+                  "modelName": "200 E",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 136
+                },
+                {
+                  "id": "28970",
+                  "optionName": "2.0 l / 109 a.g.",
+                  "modelId": "5347",
+                  "modelName": "200 E",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 109
+                },
+                {
+                  "id": "13082",
+                  "optionName": "2.0 l / 118 a.g.",
+                  "modelId": "5347",
+                  "modelName": "200 E",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 118
+                },
+                {
+                  "id": "13083",
+                  "optionName": "2.0 l / 122 a.g.",
+                  "modelId": "5347",
+                  "modelName": "200 E",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 122
+                },
+                {
+                  "id": "28974",
+                  "optionName": "2.0 l / 136 a.g.",
+                  "modelId": "5347",
+                  "modelName": "200 E",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 136
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995
           ]
         }
       ]
@@ -3207,7 +3671,7 @@
               "modifications": [
                 {
                   "id": "28967",
-                  "optionName": "200T",
+                  "optionName": "2.0 l / 105 a.g.",
                   "modelId": "5348",
                   "modelName": "200 T",
                   "generationId": "32",
@@ -3227,10 +3691,161 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1a4d52510c066948affc.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a02e5ef5c8fc50368acd.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a02e5ef5c8fc50368acd.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
+                },
+                {
+                  "id": "46045",
+                  "optionName": "2.0 l / 109 a.g.",
+                  "modelId": "5348",
+                  "modelName": "200 T",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
+                  "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 109
+                },
+                {
+                  "id": "28968",
+                  "optionName": "2.0 l / 105 a.g.",
+                  "modelId": "5348",
+                  "modelName": "200 T",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
+                  "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 105
+                },
+                {
+                  "id": "45730",
+                  "optionName": "2.0 l / 109 a.g.",
+                  "modelId": "5348",
+                  "modelName": "200 T",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
+                  "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 109
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995
           ]
         }
       ]
@@ -74186,7 +74801,24 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 72
+                  "powerHp": 72,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "13086",
@@ -74209,7 +74841,24 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 75
+                  "powerHp": 75,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "54610",
@@ -74232,7 +74881,24 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 72
+                  "powerHp": 72,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "13085",
@@ -74255,13 +74921,44 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 75
+                  "powerHp": 75,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 }
               ]
             }
           ],
           "yearFrom": 1984,
-          "yearTo": 1995
+          "yearTo": 1995,
+          "offeredYears": [
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995
+          ]
         }
       ]
     },
@@ -74301,7 +74998,24 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 118
+                  "powerHp": 118,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "32716",
@@ -74324,7 +75038,24 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 122
+                  "powerHp": 122,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "28978",
@@ -74347,7 +75078,24 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 136
+                  "powerHp": 136,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "28972",
@@ -74370,7 +75118,24 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 118
+                  "powerHp": 118,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "32717",
@@ -74393,7 +75158,24 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 122
+                  "powerHp": 122,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 },
                 {
                   "id": "54197",
@@ -74416,13 +75198,44 @@
                   "thumbnailUrl": "catalog/photos/c7e43ed9083a41d4bb8a.jpg",
                   "engineCapacityLiters": 2.0,
                   "engineVolumeCc": 2000,
-                  "powerHp": 136
+                  "powerHp": 136,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 }
               ]
             }
           ],
           "yearFrom": 1984,
-          "yearTo": 1995
+          "yearTo": 1995,
+          "offeredYears": [
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995
+          ]
         }
       ]
     },
@@ -170433,6 +171246,338 @@
             2018,
             2019,
             2020
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "3309",
+      "modelName": "200 D",
+      "generations": [
+        {
+          "id": "3519",
+          "name": "Second Series",
+          "yearsLabel": "1965 – 1968",
+          "photoUrl": "catalog/photos/52c8653a2a0f5bc7aaf6.jpg",
+          "thumbnailUrl": "catalog/photos/52c8653a2a0f5bc7aaf6.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "modifications": [
+                {
+                  "id": "51192",
+                  "optionName": "2.0 l / 55 a.g.",
+                  "modelId": "3309",
+                  "modelName": "200 D",
+                  "generationId": "3519",
+                  "generationName": "Second Series",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1965,
+                    1966,
+                    1967,
+                    1968
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/52c8653a2a0f5bc7aaf6.jpg",
+                  "thumbnailUrl": "catalog/photos/52c8653a2a0f5bc7aaf6.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 55
+                }
+              ]
+            }
+          ],
+          "yearFrom": 1965,
+          "yearTo": 1968,
+          "offeredYears": [
+            1965,
+            1966,
+            1967,
+            1968
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I (W124)",
+          "yearsLabel": "1984 – 1995",
+          "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+          "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+          "categories": [
+            {
+              "id": "1",
+              "name": "Sedan",
+              "modifications": [
+                {
+                  "id": "54211",
+                  "optionName": "2.0 l / 72 a.g.",
+                  "modelId": "3309",
+                  "modelName": "200 D",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 72
+                },
+                {
+                  "id": "49599",
+                  "optionName": "2.0 l / 75 a.g.",
+                  "modelId": "3309",
+                  "modelName": "200 D",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 75
+                },
+                {
+                  "id": "83027",
+                  "optionName": "2.3 l / 98 a.g.",
+                  "modelId": "3309",
+                  "modelName": "200 D",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 98
+                },
+                {
+                  "id": "28981",
+                  "optionName": "2.0 l / 72 a.g.",
+                  "modelId": "3309",
+                  "modelName": "200 D",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 72
+                },
+                {
+                  "id": "49805",
+                  "optionName": "2.0 l / 75 a.g.",
+                  "modelId": "3309",
+                  "modelName": "200 D",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 75
+                },
+                {
+                  "id": "83026",
+                  "optionName": "2.3 l / 98 a.g.",
+                  "modelId": "3309",
+                  "modelName": "200 D",
+                  "generationId": "32",
+                  "generationName": "I (W124)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "thumbnailUrl": "catalog/photos/f3159cfe3d9c4ee54c95.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 98
+                }
+              ]
+            }
+          ],
+          "yearFrom": 1984,
+          "yearTo": 1995,
+          "offeredYears": [
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995
           ]
         }
       ]

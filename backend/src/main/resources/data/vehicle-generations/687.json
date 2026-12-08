@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/c7a24f4f1b5e87ce696a.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "78395",
-                  "optionName": "",
+                  "optionName": "2.5 l / 128 a.g.",
                   "modelId": "8116",
                   "modelName": "Work",
                   "generationId": "32",
@@ -46,16 +46,29 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/c7a24f4f1b5e87ce696a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8e7c8751c9a4a28fc122.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8e7c8751c9a4a28fc122.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/7e8bc9e8134c503a5760.jpg",
@@ -68,7 +81,7 @@
               "modifications": [
                 {
                   "id": "83095",
-                  "optionName": "",
+                  "optionName": "128.0 l / 2 a.g.",
                   "modelId": "8116",
                   "modelName": "Work",
                   "generationId": "44",
@@ -83,15 +96,26 @@
                   "transmissionId": "1",
                   "transmissionName": "Mexaniki (MT)",
                   "engineCapacityLiters": 128.0,
-                  "engineVolumeCc": 2478,
+                  "engineVolumeCc": 128000,
                   "powerHp": 2,
                   "seats": 4,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7e8bc9e8134c503a5760.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f4e19628e8c8684acbd0.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f4e19628e8c8684acbd0.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
