@@ -28,7 +28,7 @@
               "modifications": [
                 {
                   "id": "79617",
-                  "optionName": "",
+                  "optionName": "2.4 l / 211 a.g.",
                   "modelId": "8269",
                   "modelName": "212",
                   "generationId": "32",
@@ -46,18 +46,33 @@
                   "engineVolumeCc": 2378,
                   "powerHp": 211,
                   "seats": 5,
-                  "doors": 4,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/608b6de653c667f4d298.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f5fcee6a3bcbf5c6c56e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f5fcee6a3bcbf5c6c56e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/ab2af5cb9da4125b4b09.jpg",
@@ -70,7 +85,7 @@
               "modifications": [
                 {
                   "id": "79618",
-                  "optionName": "",
+                  "optionName": "2.0 l / 252 a.g.",
                   "modelId": "8269",
                   "modelName": "212",
                   "generationId": "45",
@@ -90,11 +105,19 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ab2af5cb9da4125b4b09.jpg",
-                  "thumbnailUrl": "catalog/thumbs/796ff3377a79c5abae9f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/796ff3377a79c5abae9f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "83130",
-                  "optionName": "",
+                  "optionName": "2.0 l / 170 a.g.",
                   "modelId": "8269",
                   "modelName": "212",
                   "generationId": "45",
@@ -114,10 +137,23 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ab2af5cb9da4125b4b09.jpg",
-                  "thumbnailUrl": "catalog/thumbs/796ff3377a79c5abae9f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/796ff3377a79c5abae9f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -129,7 +165,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/6ebe4557f6346f099e5b.jpg",
@@ -142,7 +178,7 @@
               "modifications": [
                 {
                   "id": "84007",
-                  "optionName": "",
+                  "optionName": "2.3 l / 190 a.g.",
                   "modelId": "9550",
                   "modelName": "212 P01",
                   "generationId": "32",
@@ -162,10 +198,23 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6ebe4557f6346f099e5b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/65588306961b1a256d6e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/65588306961b1a256d6e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -177,7 +226,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/dbcd9ccaa71f18ef6da1.jpg",
@@ -190,7 +239,7 @@
               "modifications": [
                 {
                   "id": "78412",
-                  "optionName": "",
+                  "optionName": "41.86 kWh / 82 a.g.",
                   "modelId": "8121",
                   "modelName": "Ace M7",
                   "generationId": "32",
@@ -210,10 +259,30 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/dbcd9ccaa71f18ef6da1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8cfa7358ebe6e2ac7256.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8cfa7358ebe6e2ac7256.jpg",
+                  "seatsOptions": [
+                    5,
+                    7,
+                    9
+                  ],
+                  "batteryCapacity": 41.86,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -225,7 +294,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/7f484b66838d03483f80.jpg",
@@ -238,7 +307,7 @@
               "modifications": [
                 {
                   "id": "70977",
-                  "optionName": "2.0 MT Energy",
+                  "optionName": "2.0 l / 144 a.g.",
                   "modelId": "7262",
                   "modelName": "Calorie",
                   "generationId": "32",
@@ -258,10 +327,27 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/7f484b66838d03483f80.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e5f32a8717b5337cbf18.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e5f32a8717b5337cbf18.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -273,7 +359,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/03845448a3977cec2b57.jpg",
@@ -286,7 +372,7 @@
               "modifications": [
                 {
                   "id": "81155",
-                  "optionName": "",
+                  "optionName": "17.28 kWh / 34 a.g.",
                   "modelId": "8732",
                   "modelName": "Jiabao",
                   "generationId": "32",
@@ -306,11 +392,21 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/03845448a3977cec2b57.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9e5edbd9a686b54c891e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9e5edbd9a686b54c891e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 17.28,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "81153",
-                  "optionName": "",
+                  "optionName": "10.88 kWh / 34 a.g.",
                   "modelId": "8732",
                   "modelName": "Jiabao",
                   "generationId": "32",
@@ -330,10 +426,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/03845448a3977cec2b57.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9e5edbd9a686b54c891e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9e5edbd9a686b54c891e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 10.88,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81154",
+                  "optionName": "15.12 kWh / 34 a.g.",
+                  "modelId": "8732",
+                  "modelName": "Jiabao",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c92d28211342710a3ce5.jpg",
+                  "thumbnailUrl": "catalog/photos/c92d28211342710a3ce5.jpg",
+                  "batteryCapacity": 15.12,
+                  "powerHp": 34
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -345,7 +488,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/287a7041f16f5a8b2df8.jpg",
@@ -358,7 +501,7 @@
               "modifications": [
                 {
                   "id": "83132",
-                  "optionName": "",
+                  "optionName": "2.0 l / 144 a.g.",
                   "modelId": "9056",
                   "modelName": "MPV",
                   "generationId": "32",
@@ -378,10 +521,53 @@
                   "seats": 2,
                   "doors": 4,
                   "photoUrl": "catalog/photos/287a7041f16f5a8b2df8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a62bc110918c08675877.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a62bc110918c08675877.jpg",
+                  "seatsOptions": [
+                    2,
+                    7
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83133",
+                  "optionName": "2.0 l / 144 a.g.",
+                  "modelId": "9056",
+                  "modelName": "MPV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2,
+                    7
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3839bc82443701969795.jpg",
+                  "thumbnailUrl": "catalog/photos/3839bc82443701969795.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 144
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]

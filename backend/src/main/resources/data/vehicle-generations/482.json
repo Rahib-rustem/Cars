@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "57336",
-                  "optionName": "",
+                  "optionName": "1.1 l / 95 a.g.",
                   "modelId": "7418",
                   "modelName": "A110",
                   "generationId": "32",
@@ -46,16 +46,642 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/b0d2e7d5b83b32d2df1d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f87ef05f32b62c7281cc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f87ef05f32b62c7281cc.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ]
+                },
+                {
+                  "id": "57215",
+                  "optionName": "1.3 l / 68 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 68
+                },
+                {
+                  "id": "7624",
+                  "optionName": "1.3 l / 73 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 73
+                },
+                {
+                  "id": "57139",
+                  "optionName": "1.3 l / 81 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 81
+                },
+                {
+                  "id": "56740",
+                  "optionName": "1.3 l / 103 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 103
+                },
+                {
+                  "id": "10561",
+                  "optionName": "1.3 l / 110 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 110
+                },
+                {
+                  "id": "10637",
+                  "optionName": "1.3 l / 132 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.3,
+                  "engineVolumeCc": 1300,
+                  "powerHp": 132
+                },
+                {
+                  "id": "7866",
+                  "optionName": "1.5 l / 70 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 70
+                },
+                {
+                  "id": "58874",
+                  "optionName": "1.5 l / 90 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 90
+                },
+                {
+                  "id": "58791",
+                  "optionName": "1.6 l / 95 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 95
+                },
+                {
+                  "id": "58879",
+                  "optionName": "1.6 l / 102 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 102
+                },
+                {
+                  "id": "58106",
+                  "optionName": "1.6 l / 127 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 127
+                },
+                {
+                  "id": "58243",
+                  "optionName": "1.6 l / 138 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 138
+                },
+                {
+                  "id": "58250",
+                  "optionName": "1.6 l / 140 a.g.",
+                  "modelId": "7418",
+                  "modelName": "A110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1961,
+                    1962,
+                    1963,
+                    1964,
+                    1965,
+                    1966,
+                    1967,
+                    1968,
+                    1969,
+                    1970,
+                    1971,
+                    1972,
+                    1973,
+                    1974,
+                    1975,
+                    1976,
+                    1977
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "thumbnailUrl": "catalog/photos/f0964fd1773072839122.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 140
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2017 – i.z.",
+          "yearsLabel": "2017 – 2026",
           "yearFrom": 2017,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/f2320186c0a5e9e99c69.jpg",
@@ -68,7 +694,7 @@
               "modifications": [
                 {
                   "id": "7080",
-                  "optionName": "",
+                  "optionName": "1.8 l / 252 a.g.",
                   "modelId": "7418",
                   "modelName": "A110",
                   "generationId": "45",
@@ -88,10 +714,37 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/f2320186c0a5e9e99c69.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cb3e28a4f44488f663ca.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cb3e28a4f44488f663ca.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -103,7 +756,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/085674a4e6475f1c9db9.jpg",
@@ -116,7 +769,7 @@
               "modifications": [
                 {
                   "id": "79560",
-                  "optionName": "",
+                  "optionName": "52.0 kWh / 180 a.g.",
                   "modelId": "8262",
                   "modelName": "A290",
                   "generationId": "32",
@@ -136,10 +789,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/085674a4e6475f1c9db9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/33eb89ba55a3755e5159.jpg"
+                  "thumbnailUrl": "catalog/thumbs/33eb89ba55a3755e5159.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 52.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79561",
+                  "optionName": "52.0 kWh / 220 a.g.",
+                  "modelId": "8262",
+                  "modelName": "A290",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/82c4a1f6bd9138449e11.jpg",
+                  "thumbnailUrl": "catalog/photos/82c4a1f6bd9138449e11.jpg",
+                  "batteryCapacity": 52.0,
+                  "powerHp": 220
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -164,7 +861,7 @@
               "modifications": [
                 {
                   "id": "10801",
-                  "optionName": "",
+                  "optionName": "1.6 l / 125 a.g.",
                   "modelId": "7419",
                   "modelName": "A310",
                   "generationId": "32",
@@ -184,10 +881,23 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/15b0de3e15f11247e3fe.jpg",
-                  "thumbnailUrl": "catalog/thumbs/156ac1869162c58023ce.jpg"
+                  "thumbnailUrl": "catalog/thumbs/156ac1869162c58023ce.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1971,
+                    1972,
+                    1973
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1971,
+            1972,
+            1973
           ]
         },
         {
@@ -206,7 +916,7 @@
               "modifications": [
                 {
                   "id": "59419",
-                  "optionName": "",
+                  "optionName": "1.6 l / 95 a.g.",
                   "modelId": "7419",
                   "modelName": "A310",
                   "generationId": "44",
@@ -226,10 +936,57 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/22e19ab0d43038aa8058.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5409c45183eda60de544.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5409c45183eda60de544.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1973,
+                    1974,
+                    1975,
+                    1976
+                  ]
+                },
+                {
+                  "id": "59342",
+                  "optionName": "1.6 l / 127 a.g.",
+                  "modelId": "7419",
+                  "modelName": "A310",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1973,
+                    1974,
+                    1975,
+                    1976
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3ea15895c2135feb997b.jpg",
+                  "thumbnailUrl": "catalog/photos/3ea15895c2135feb997b.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 127
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1973,
+            1974,
+            1975,
+            1976
           ]
         },
         {
@@ -248,7 +1005,7 @@
               "modifications": [
                 {
                   "id": "59426",
-                  "optionName": "",
+                  "optionName": "2.7 l / 150 a.g.",
                   "modelId": "7419",
                   "modelName": "A310",
                   "generationId": "45",
@@ -268,10 +1025,27 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/42105b27615f9df13bcc.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7ca9325974d74f96344b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7ca9325974d74f96344b.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1976,
+                    1977,
+                    1978,
+                    1979,
+                    1980
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1976,
+            1977,
+            1978,
+            1979,
+            1980
           ]
         },
         {
@@ -290,7 +1064,7 @@
               "modifications": [
                 {
                   "id": "59665",
-                  "optionName": "",
+                  "optionName": "2.7 l / 150 a.g.",
                   "modelId": "7419",
                   "modelName": "A310",
                   "generationId": "46",
@@ -310,10 +1084,60 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/f471d6a5f5b379429c9f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c1ac82fce2f8b9a48fa5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c1ac82fce2f8b9a48fa5.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1981,
+                    1982,
+                    1983,
+                    1984,
+                    1985
+                  ]
+                },
+                {
+                  "id": "59666",
+                  "optionName": "2.8 l / 193 a.g.",
+                  "modelId": "7419",
+                  "modelName": "A310",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1981,
+                    1982,
+                    1983,
+                    1984,
+                    1985
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/382fd61ea6343d18326a.jpg",
+                  "thumbnailUrl": "catalog/photos/382fd61ea6343d18326a.jpg",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 193
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1981,
+            1982,
+            1983,
+            1984,
+            1985
           ]
         }
       ]
@@ -325,7 +1149,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/389c542d7a827d11f936.jpg",
@@ -338,7 +1162,7 @@
               "modifications": [
                 {
                   "id": "83093",
-                  "optionName": "",
+                  "optionName": "89.0 kWh / 400 a.g.",
                   "modelId": "9053",
                   "modelName": "A390",
                   "generationId": "32",
@@ -358,10 +1182,51 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/389c542d7a827d11f936.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f7ac810c3baa184a4ef9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f7ac810c3baa184a4ef9.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 89.0,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83094",
+                  "optionName": "89.0 kWh / 470 a.g.",
+                  "modelId": "9053",
+                  "modelName": "A390",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4cfd1b2a67ab0a46448c.jpg",
+                  "thumbnailUrl": "catalog/photos/4cfd1b2a67ab0a46448c.jpg",
+                  "batteryCapacity": 89.0,
+                  "powerHp": 470
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -386,7 +1251,7 @@
               "modifications": [
                 {
                   "id": "59667",
-                  "optionName": "",
+                  "optionName": "3.0 l / 250 a.g.",
                   "modelId": "7420",
                   "modelName": "A610",
                   "generationId": "32",
@@ -406,10 +1271,60 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/734e8cb694175c062a52.jpg",
-                  "thumbnailUrl": "catalog/thumbs/751dc82011f97fa71969.jpg"
+                  "thumbnailUrl": "catalog/thumbs/751dc82011f97fa71969.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
+                },
+                {
+                  "id": "59668",
+                  "optionName": "3.0 l / 280 a.g.",
+                  "modelId": "7420",
+                  "modelName": "A610",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/61f4accb8c6e9029b7ad.jpg",
+                  "thumbnailUrl": "catalog/photos/61f4accb8c6e9029b7ad.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 280
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1991,
+            1992,
+            1993,
+            1994,
+            1995
           ]
         }
       ]
@@ -434,7 +1349,7 @@
               "modifications": [
                 {
                   "id": "59669",
-                  "optionName": "",
+                  "optionName": "2.5 l / 185 a.g.",
                   "modelId": "7421",
                   "modelName": "GTA",
                   "generationId": "32",
@@ -454,10 +1369,97 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/64b9fe5345e6b07ce7a6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/098627047d7a4f21359d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/098627047d7a4f21359d.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ]
+                },
+                {
+                  "id": "59670",
+                  "optionName": "2.5 l / 200 a.g.",
+                  "modelId": "7421",
+                  "modelName": "GTA",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e839f9639bb66d3ab4cb.jpg",
+                  "thumbnailUrl": "catalog/photos/e839f9639bb66d3ab4cb.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 200
+                },
+                {
+                  "id": "59672",
+                  "optionName": "2.9 l / 160 a.g.",
+                  "modelId": "7421",
+                  "modelName": "GTA",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e839f9639bb66d3ab4cb.jpg",
+                  "thumbnailUrl": "catalog/photos/e839f9639bb66d3ab4cb.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 160
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990
           ]
         }
       ]

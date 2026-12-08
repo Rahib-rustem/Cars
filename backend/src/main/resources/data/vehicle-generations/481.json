@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2019 – i.z.",
+          "yearsLabel": "2019 – 2026",
           "yearFrom": 2019,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/dd7c36ad5a3513892180.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "59680",
-                  "optionName": "63 kWh",
+                  "optionName": "63.0 kWh / 201 a.g.",
                   "modelId": "7416",
                   "modelName": "U5",
                   "generationId": "32",
@@ -46,10 +46,34 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/dd7c36ad5a3513892180.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3e057b31ac6a7a8bcf46.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3e057b31ac6a7a8bcf46.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 63.0,
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -61,7 +85,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/b8328eb6a11165626d29.jpg",
@@ -74,7 +98,7 @@
               "modifications": [
                 {
                   "id": "51017",
-                  "optionName": "",
+                  "optionName": "63.0 kWh / 218 a.g.",
                   "modelId": "7417",
                   "modelName": "U6",
                   "generationId": "32",
@@ -94,10 +118,63 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/b8328eb6a11165626d29.jpg",
-                  "thumbnailUrl": "catalog/thumbs/477e18d870d8e863e6f1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/477e18d870d8e863e6f1.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 63.0,
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80410",
+                  "optionName": "72.0 kWh / 218 a.g.",
+                  "modelId": "7417",
+                  "modelName": "U6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b834485e0c4ff665ec6f.jpg",
+                  "thumbnailUrl": "catalog/photos/b834485e0c4ff665ec6f.jpg",
+                  "batteryCapacity": 72.0,
+                  "powerHp": 218
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

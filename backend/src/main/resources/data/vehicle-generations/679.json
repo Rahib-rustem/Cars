@@ -4,7 +4,7 @@
   "makeId": "679",
   "makeName": "Baojun",
   "fetchedAt": "2026-07-17T11:15:38.260208+00:00",
-  "modelCount": 8,
+  "modelCount": 9,
   "models": [
     {
       "modelId": "8266",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "79601",
-                  "optionName": "",
+                  "optionName": "1.5 l / 112 a.g.",
                   "modelId": "8266",
                   "modelName": "510",
                   "generationId": "32",
@@ -46,10 +46,51 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b4d710150e09cdaea398.jpg",
-                  "thumbnailUrl": "catalog/thumbs/03877957a9772f1ae1ba.jpg"
+                  "thumbnailUrl": "catalog/thumbs/03877957a9772f1ae1ba.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018
+                  ]
+                },
+                {
+                  "id": "79600",
+                  "optionName": "1.5 l / 112 a.g.",
+                  "modelId": "8266",
+                  "modelName": "510",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/5dc06c24569811f0db80.jpg",
+                  "thumbnailUrl": "catalog/photos/5dc06c24569811f0db80.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 112
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018
           ]
         },
         {
@@ -68,7 +109,7 @@
               "modifications": [
                 {
                   "id": "79602",
-                  "optionName": "",
+                  "optionName": "1.5 l / 99 a.g.",
                   "modelId": "8266",
                   "modelName": "510",
                   "generationId": "44",
@@ -88,10 +129,233 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ffb49086ad3e0872f0c5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/40be0ca1392bfef1400b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/40be0ca1392bfef1400b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ]
+                },
+                {
+                  "id": "79608",
+                  "optionName": "1.5 l / 99 a.g.",
+                  "modelId": "8266",
+                  "modelName": "510",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "thumbnailUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 99
+                },
+                {
+                  "id": "79609",
+                  "optionName": "1.5 l / 105 a.g.",
+                  "modelId": "8266",
+                  "modelName": "510",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "thumbnailUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 105
+                },
+                {
+                  "id": "79610",
+                  "optionName": "1.5 l / 105 a.g.",
+                  "modelId": "8266",
+                  "modelName": "510",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "thumbnailUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 105
+                },
+                {
+                  "id": "79612",
+                  "optionName": "1.5 l / 112 a.g.",
+                  "modelId": "8266",
+                  "modelName": "510",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "thumbnailUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 112
+                },
+                {
+                  "id": "79611",
+                  "optionName": "1.5 l / 105 a.g.",
+                  "modelId": "8266",
+                  "modelName": "510",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "thumbnailUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 105
+                },
+                {
+                  "id": "79613",
+                  "optionName": "1.5 l / 112 a.g.",
+                  "modelId": "8266",
+                  "modelName": "510",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "thumbnailUrl": "catalog/photos/f06cdfaf6ccbd52add30.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 112
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
           ]
         }
       ]
@@ -116,7 +380,7 @@
               "modifications": [
                 {
                   "id": "81207",
-                  "optionName": "",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "8748",
                   "modelName": "530",
                   "generationId": "32",
@@ -136,10 +400,111 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f7e82e1dc3c3d7af58e1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4c81cd781db651dbcb62.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4c81cd781db651dbcb62.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "81209",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "8748",
+                  "modelName": "530",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/185e4c21424bbb144062.jpg",
+                  "thumbnailUrl": "catalog/photos/185e4c21424bbb144062.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
+                },
+                {
+                  "id": "81210",
+                  "optionName": "1.8 l / 137 a.g.",
+                  "modelId": "8748",
+                  "modelName": "530",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/185e4c21424bbb144062.jpg",
+                  "thumbnailUrl": "catalog/photos/185e4c21424bbb144062.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 137
+                },
+                {
+                  "id": "81208",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "8748",
+                  "modelName": "530",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/185e4c21424bbb144062.jpg",
+                  "thumbnailUrl": "catalog/photos/185e4c21424bbb144062.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019
           ]
         },
         {
@@ -158,7 +523,7 @@
               "modifications": [
                 {
                   "id": "81212",
-                  "optionName": "",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "8748",
                   "modelName": "530",
                   "generationId": "44",
@@ -178,10 +543,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8816d226f0f238794f22.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d298bfee8d73166412bd.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d298bfee8d73166412bd.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ]
+                },
+                {
+                  "id": "81211",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "8748",
+                  "modelName": "530",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e197e8cff54fa02eb5f0.jpg",
+                  "thumbnailUrl": "catalog/photos/e197e8cff54fa02eb5f0.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021
           ]
         }
       ]
@@ -206,7 +615,7 @@
               "modifications": [
                 {
                   "id": "80064",
-                  "optionName": "",
+                  "optionName": "14.9 kWh / 39 a.g.",
                   "modelId": "8310",
                   "modelName": "E100",
                   "generationId": "32",
@@ -226,10 +635,28 @@
                   "seats": 2,
                   "doors": 3,
                   "photoUrl": "catalog/photos/0e83ee0241d2ccda754c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f43c7a71e5fe32956aba.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f43c7a71e5fe32956aba.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "batteryCapacity": 14.9,
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021
           ]
         }
       ]
@@ -254,7 +681,7 @@
               "modifications": [
                 {
                   "id": "81213",
-                  "optionName": "",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "8749",
                   "modelName": "RC-6",
                   "generationId": "32",
@@ -274,10 +701,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fdb7d325ccaa51e3cd15.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5ef4d7dbf94e6879a803.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5ef4d7dbf94e6879a803.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ]
+                },
+                {
+                  "id": "81214",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "8749",
+                  "modelName": "RC-6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d2562606756fb6f4c702.jpg",
+                  "thumbnailUrl": "catalog/photos/d2562606756fb6f4c702.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021
           ]
         }
       ]
@@ -302,7 +773,7 @@
               "modifications": [
                 {
                   "id": "80067",
-                  "optionName": "",
+                  "optionName": "1.5 l / 99 a.g.",
                   "modelId": "8311",
                   "modelName": "RM-5",
                   "generationId": "32",
@@ -322,10 +793,124 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/605ea1f95552178f05e2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/94efc680b6aeff15978c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/94efc680b6aeff15978c.jpg",
+                  "seatsOptions": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ]
+                },
+                {
+                  "id": "80068",
+                  "optionName": "1.5 l / 99 a.g.",
+                  "modelId": "8311",
+                  "modelName": "RM-5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ede3a4c3c1fa72678dfd.jpg",
+                  "thumbnailUrl": "catalog/photos/ede3a4c3c1fa72678dfd.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 99
+                },
+                {
+                  "id": "80065",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "8311",
+                  "modelName": "RM-5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ede3a4c3c1fa72678dfd.jpg",
+                  "thumbnailUrl": "catalog/photos/ede3a4c3c1fa72678dfd.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
+                },
+                {
+                  "id": "80066",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "8311",
+                  "modelName": "RM-5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ede3a4c3c1fa72678dfd.jpg",
+                  "thumbnailUrl": "catalog/photos/ede3a4c3c1fa72678dfd.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021
           ]
         }
       ]
@@ -350,7 +935,7 @@
               "modifications": [
                 {
                   "id": "81215",
-                  "optionName": "",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "8750",
                   "modelName": "Valli",
                   "generationId": "32",
@@ -370,10 +955,51 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6ff13c20e90322564725.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8d38ba504ac848cae7fb.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8d38ba504ac848cae7fb.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "81216",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "8750",
+                  "modelName": "Valli",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b9e451b7101413f861ef.jpg",
+                  "thumbnailUrl": "catalog/photos/b9e451b7101413f861ef.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022
           ]
         }
       ]
@@ -385,7 +1011,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/01b909ad2c9b010c224e.jpg",
@@ -398,7 +1024,7 @@
               "modifications": [
                 {
                   "id": "83137",
-                  "optionName": "",
+                  "optionName": "1.5 l / 20.5 kWh / 218 a.g.",
                   "modelId": "9059",
                   "modelName": "Xiangjing",
                   "generationId": "32",
@@ -418,10 +1044,22 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/01b909ad2c9b010c224e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e9d26c2051febe2add3b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e9d26c2051febe2add3b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 20.5,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -433,7 +1071,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/23551c764b7d7b6e3a09.jpg",
@@ -446,7 +1084,7 @@
               "modifications": [
                 {
                   "id": "75009",
-                  "optionName": "Ultimate",
+                  "optionName": "41.9 kWh / 102 a.g.",
                   "modelId": "8032",
                   "modelName": "Yep Plus",
                   "generationId": "32",
@@ -466,10 +1104,24 @@
                   "seats": 4,
                   "doors": 5,
                   "photoUrl": "catalog/photos/23551c764b7d7b6e3a09.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8bc2fef9e4112124aca6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8bc2fef9e4112124aca6.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 41.9,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]

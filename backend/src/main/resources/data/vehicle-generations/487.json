@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2019 – i.z.",
+          "yearsLabel": "2019 – 2026",
           "yearFrom": 2019,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/4d2614f665c6c24c8337.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "23149",
-                  "optionName": "ЕМП-4125",
+                  "optionName": "4.4 l / 4.5 kWh / 598 a.g.",
                   "modelId": "7432",
                   "modelName": "Arsenal",
                   "generationId": "32",
@@ -43,13 +43,38 @@
                   "engineCapacityLiters": 4.4,
                   "engineVolumeCc": 4400,
                   "powerHp": 598,
-                  "seats": null,
+                  "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4d2614f665c6c24c8337.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d0e1b0e3d45c44590cd8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d0e1b0e3d45c44590cd8.jpg",
+                  "seatsOptions": [
+                    7,
+                    8
+                  ],
+                  "batteryCapacity": 4.5,
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -61,7 +86,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/081e3f229d6d5ac97b95.jpg",
@@ -74,7 +99,7 @@
               "modifications": [
                 {
                   "id": "8331",
-                  "optionName": "4124",
+                  "optionName": "4.4 l / 4.5 kWh / 598 a.g.",
                   "modelId": "7433",
                   "modelName": "Komendant",
                   "generationId": "32",
@@ -94,10 +119,29 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/081e3f229d6d5ac97b95.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1adff5995e81f0ce5973.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1adff5995e81f0ce5973.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "batteryCapacity": 4.5,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -109,7 +153,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/efbd62edbe7689df00f2.jpg",
@@ -122,7 +166,7 @@
               "modifications": [
                 {
                   "id": "83131",
-                  "optionName": "",
+                  "optionName": "4.4 l / 4.5 kWh / 598 a.g.",
                   "modelId": "9055",
                   "modelName": "Lafet",
                   "generationId": "32",
@@ -140,12 +184,32 @@
                   "engineVolumeCc": 4400,
                   "powerHp": 598,
                   "seats": 3,
-                  "doors": 2,
+                  "doors": 3,
                   "photoUrl": "catalog/photos/efbd62edbe7689df00f2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e4747a0c99aefec83d2c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e4747a0c99aefec83d2c.jpg",
+                  "seatsOptions": [
+                    3
+                  ],
+                  "batteryCapacity": 4.5,
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -157,7 +221,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2018 – i.z.",
+          "yearsLabel": "2018 – 2026",
           "yearFrom": 2018,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/c7d00edc47ebbe615705.jpg",
@@ -170,7 +234,7 @@
               "modifications": [
                 {
                   "id": "59636",
-                  "optionName": "412314",
+                  "optionName": "4.4 l / 4.5 kWh / 598 a.g.",
                   "modelId": "7434",
                   "modelName": "Senat",
                   "generationId": "32",
@@ -190,7 +254,22 @@
                   "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/d05e3fbbdac02a9aa607.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bad8721ac12c1a0280e0.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bad8721ac12c1a0280e0.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 4.5,
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             },
@@ -201,7 +280,7 @@
               "modifications": [
                 {
                   "id": "59637",
-                  "optionName": "41231 L700",
+                  "optionName": "4.4 l / 4.5 kWh / 598 a.g.",
                   "modelId": "7434",
                   "modelName": "Senat",
                   "generationId": "32",
@@ -221,7 +300,22 @@
                   "seats": 6,
                   "doors": 4,
                   "photoUrl": "catalog/photos/bd7420b27aabb50d2f82.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f4cdfe54b37fe8614370.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f4cdfe54b37fe8614370.jpg",
+                  "seatsOptions": [
+                    6
+                  ],
+                  "batteryCapacity": 4.5,
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             },
@@ -232,7 +326,7 @@
               "modifications": [
                 {
                   "id": "59635",
-                  "optionName": "4123 S600",
+                  "optionName": "4.4 l / 4.5 kWh / 598 a.g.",
                   "modelId": "7434",
                   "modelName": "Senat",
                   "generationId": "32",
@@ -252,16 +346,43 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/c7d00edc47ebbe615705.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c0e8b42b92af5499825f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c0e8b42b92af5499825f.jpg",
+                  "seatsOptions": [
+                    4,
+                    5
+                  ],
+                  "batteryCapacity": 4.5,
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/5e654a7154ca9eb1cc5a.jpg",
@@ -274,7 +395,7 @@
               "modifications": [
                 {
                   "id": "74661",
-                  "optionName": "",
+                  "optionName": "4.4 l / 4.5 kWh / 598 a.g.",
                   "modelId": "7434",
                   "modelName": "Senat",
                   "generationId": "44",
@@ -294,7 +415,16 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/44077818188febb6f24b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0427a3c6fb2024ebc8db.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0427a3c6fb2024ebc8db.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 4.5,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             },
@@ -305,7 +435,7 @@
               "modifications": [
                 {
                   "id": "74662",
-                  "optionName": "",
+                  "optionName": "4.4 l / 4.5 kWh / 598 a.g.",
                   "modelId": "7434",
                   "modelName": "Senat",
                   "generationId": "44",
@@ -325,10 +455,24 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/5e654a7154ca9eb1cc5a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/87db5f323e488bc41b87.jpg"
+                  "thumbnailUrl": "catalog/thumbs/87db5f323e488bc41b87.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 4.5,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]

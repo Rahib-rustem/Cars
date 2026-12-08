@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2016 – i.z.",
+          "yearsLabel": "2016 – 2026",
           "yearFrom": 2016,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/9c8a620276419bec8dda.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "60942",
-                  "optionName": "",
+                  "optionName": "66.6 kWh / 603 a.g.",
                   "modelId": "7423",
                   "modelName": "7",
                   "generationId": "32",
@@ -46,10 +46,40 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/9c8a620276419bec8dda.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7796aa7c022b13e0f268.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7796aa7c022b13e0f268.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "batteryCapacity": 66.6,
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -61,7 +91,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/34c44c05d82ea12f0e1f.jpg",
@@ -74,7 +104,7 @@
               "modifications": [
                 {
                   "id": "78397",
-                  "optionName": "",
+                  "optionName": "65.0 kWh / 252 a.g.",
                   "modelId": "8117",
                   "modelName": "Alpha S5",
                   "generationId": "32",
@@ -94,10 +124,84 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/34c44c05d82ea12f0e1f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fd8bcf5fee5cc6135a94.jpg"
+                  "thumbnailUrl": "catalog/thumbs/fd8bcf5fee5cc6135a94.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 65.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "78398",
+                  "optionName": "79.2 kWh / 272 a.g.",
+                  "modelId": "8117",
+                  "modelName": "Alpha S5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/43aa9c238cb88838ac5a.jpg",
+                  "thumbnailUrl": "catalog/photos/43aa9c238cb88838ac5a.jpg",
+                  "batteryCapacity": 79.2,
+                  "powerHp": 272
+                },
+                {
+                  "id": "78396",
+                  "optionName": "79.2 kWh / 530 a.g.",
+                  "modelId": "8117",
+                  "modelName": "Alpha S5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/43aa9c238cb88838ac5a.jpg",
+                  "thumbnailUrl": "catalog/photos/43aa9c238cb88838ac5a.jpg",
+                  "batteryCapacity": 79.2,
+                  "powerHp": 530
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -109,7 +213,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/262458d212c22599623d.jpg",
@@ -122,7 +226,7 @@
               "modifications": [
                 {
                   "id": "70959",
-                  "optionName": "65 kWh 520 Air",
+                  "optionName": "65.0 kWh / 252 a.g.",
                   "modelId": "7424",
                   "modelName": "Alpha T5",
                   "generationId": "32",
@@ -142,10 +246,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/262458d212c22599623d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3b5403d5eb75cb62f527.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3b5403d5eb75cb62f527.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 65.0,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "70960",
+                  "optionName": "79.2 kWh / 272 a.g.",
+                  "modelId": "7424",
+                  "modelName": "Alpha T5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c330d3d99ab6fb21cc7a.jpg",
+                  "thumbnailUrl": "catalog/photos/c330d3d99ab6fb21cc7a.jpg",
+                  "batteryCapacity": 79.2,
+                  "powerHp": 272
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -157,7 +308,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/eb88436a1382d983db8c.jpg",
@@ -170,7 +321,7 @@
               "modifications": [
                 {
                   "id": "55723",
-                  "optionName": "Track",
+                  "optionName": "85.0 kWh / 1 020 a.g.",
                   "modelId": "7425",
                   "modelName": "GT",
                   "generationId": "32",
@@ -186,14 +337,70 @@
                   "transmissionName": "Avtomat (Reduktor)",
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
-                  "powerHp": 1020,
+                  "powerHp": 20,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/eb88436a1382d983db8c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bb146149b2b66e787b15.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bb146149b2b66e787b15.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "batteryCapacity": 85.0,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "47474",
+                  "optionName": "85.0 kWh / 1 600 a.g.",
+                  "modelId": "7425",
+                  "modelName": "GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/587dd4f6229b3e75649c.jpg",
+                  "thumbnailUrl": "catalog/photos/587dd4f6229b3e75649c.jpg",
+                  "batteryCapacity": 85.0,
+                  "powerHp": 600
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -205,7 +412,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/37c572db2aa82ce39fa1.jpg",
@@ -218,7 +425,7 @@
               "modifications": [
                 {
                   "id": "70961",
-                  "optionName": "58.86 kWh Family",
+                  "optionName": "58.86 kWh / 163 a.g.",
                   "modelId": "7426",
                   "modelName": "Kaola",
                   "generationId": "32",
@@ -238,10 +445,26 @@
                   "seats": 4,
                   "doors": 5,
                   "photoUrl": "catalog/photos/37c572db2aa82ce39fa1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9b4a8acb87fa1cb19b40.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9b4a8acb87fa1cb19b40.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 58.86,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -266,7 +489,7 @@
               "modifications": [
                 {
                   "id": "19997",
-                  "optionName": "",
+                  "optionName": "16.4 kWh / 49 a.g.",
                   "modelId": "7427",
                   "modelName": "Lite",
                   "generationId": "32",
@@ -286,10 +509,26 @@
                   "seats": 2,
                   "doors": 3,
                   "photoUrl": "catalog/photos/4beea59660a20cc8e443.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ddb48c034526fde4d8c9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ddb48c034526fde4d8c9.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "batteryCapacity": 16.4,
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -301,7 +540,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/87a056d0a85c70917e32.jpg",
@@ -314,7 +553,7 @@
               "modifications": [
                 {
                   "id": "83099",
-                  "optionName": "",
+                  "optionName": "42.3 kWh / 95 a.g.",
                   "modelId": "9054",
                   "modelName": "T1",
                   "generationId": "32",
@@ -334,10 +573,51 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/87a056d0a85c70917e32.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a3246972cea8e9fc0a54.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a3246972cea8e9fc0a54.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 42.3,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83100",
+                  "optionName": "33.4 kWh / 129 a.g.",
+                  "modelId": "9054",
+                  "modelName": "T1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bf0060821e1918c41a8a.jpg",
+                  "thumbnailUrl": "catalog/photos/bf0060821e1918c41a8a.jpg",
+                  "batteryCapacity": 33.4,
+                  "powerHp": 129
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -349,7 +629,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/d9d8885888bdb419293b.jpg",
@@ -362,7 +642,7 @@
               "modifications": [
                 {
                   "id": "70962",
-                  "optionName": "65.6 kWh 525 Forest Edition 160kW",
+                  "optionName": "65.6 kWh / 218 a.g.",
                   "modelId": "7428",
                   "modelName": "α-S (Alpha-S)",
                   "generationId": "32",
@@ -382,10 +662,119 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d9d8885888bdb419293b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/27c6a322aa986f6d1775.jpg"
+                  "thumbnailUrl": "catalog/thumbs/27c6a322aa986f6d1775.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 65.6,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "70963",
+                  "optionName": "65.6 kWh / 238 a.g.",
+                  "modelId": "7428",
+                  "modelName": "α-S (Alpha-S)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/214b18662734c824d7c3.jpg",
+                  "thumbnailUrl": "catalog/photos/214b18662734c824d7c3.jpg",
+                  "batteryCapacity": 65.6,
+                  "powerHp": 238
+                },
+                {
+                  "id": "70965",
+                  "optionName": "93.6 kWh / 435 a.g.",
+                  "modelId": "7428",
+                  "modelName": "α-S (Alpha-S)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/214b18662734c824d7c3.jpg",
+                  "thumbnailUrl": "catalog/photos/214b18662734c824d7c3.jpg",
+                  "batteryCapacity": 93.6,
+                  "powerHp": 435
+                },
+                {
+                  "id": "70964",
+                  "optionName": "74.5 kWh / 643 a.g.",
+                  "modelId": "7428",
+                  "modelName": "α-S (Alpha-S)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/214b18662734c824d7c3.jpg",
+                  "thumbnailUrl": "catalog/photos/214b18662734c824d7c3.jpg",
+                  "batteryCapacity": 74.5,
+                  "powerHp": 643
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -397,7 +786,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/c489adc5c6fcd7863869.jpg",
@@ -410,7 +799,7 @@
               "modifications": [
                 {
                   "id": "59682",
-                  "optionName": "653S",
+                  "optionName": "93.6 kWh / 218 a.g.",
                   "modelId": "7429",
                   "modelName": "α-T (Alpha-T)",
                   "generationId": "32",
@@ -430,10 +819,66 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c489adc5c6fcd7863869.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b03c8b199e3fa9eb4c6a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b03c8b199e3fa9eb4c6a.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 93.6,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "59681",
+                  "optionName": "93.6 kWh / 436 a.g.",
+                  "modelId": "7429",
+                  "modelName": "α-T (Alpha-T)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/3e11fa83fa1e06ca2fdd.jpg",
+                  "thumbnailUrl": "catalog/photos/3e11fa83fa1e06ca2fdd.jpg",
+                  "batteryCapacity": 93.6,
+                  "powerHp": 436
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

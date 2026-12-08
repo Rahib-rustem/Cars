@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "57125",
-                  "optionName": "",
+                  "optionName": "1.4 l / 170 a.g.",
                   "modelId": "4079",
                   "modelName": "124 Spider",
                   "generationId": "32",
@@ -46,10 +46,60 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/3694162eee75f0a2d4ac.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7bf97c48313344228977.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7bf97c48313344228977.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "6603",
+                  "optionName": "1.4 l / 170 a.g.",
+                  "modelId": "4079",
+                  "modelName": "124 Spider",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1c82a3705698975c7287.jpg",
+                  "thumbnailUrl": "catalog/photos/1c82a3705698975c7287.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 170
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -74,7 +124,7 @@
               "modifications": [
                 {
                   "id": "79192",
-                  "optionName": "",
+                  "optionName": "1.4 l / 135 a.g.",
                   "modelId": "7339",
                   "modelName": "500",
                   "generationId": "32",
@@ -94,7 +144,132 @@
                   "seats": 4,
                   "doors": 3,
                   "photoUrl": "catalog/photos/e2cfdae6ce029c35d2ee.jpg",
-                  "thumbnailUrl": "catalog/thumbs/58b2493d6576684d925a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/58b2493d6576684d925a.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "22",
+                  "optionName": "1.4 l / 162 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/c25d45024bbc41519a16.jpg",
+                  "thumbnailUrl": "catalog/photos/c25d45024bbc41519a16.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 162
+                },
+                {
+                  "id": "30263",
+                  "optionName": "1.4 l / 140 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/c25d45024bbc41519a16.jpg",
+                  "thumbnailUrl": "catalog/photos/c25d45024bbc41519a16.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 140
+                },
+                {
+                  "id": "19",
+                  "optionName": "1.4 l / 135 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/c25d45024bbc41519a16.jpg",
+                  "thumbnailUrl": "catalog/photos/c25d45024bbc41519a16.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 135
                 }
               ]
             },
@@ -105,7 +280,7 @@
               "modifications": [
                 {
                   "id": "7759",
-                  "optionName": "",
+                  "optionName": "1.4 l / 135 a.g.",
                   "modelId": "7339",
                   "modelName": "500",
                   "generationId": "32",
@@ -125,10 +300,220 @@
                   "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/118325f6e286a1364c39.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7323af2e1e2f35b10677.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7323af2e1e2f35b10677.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "34383",
+                  "optionName": "1.4 l / 135 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "thumbnailUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 135
+                },
+                {
+                  "id": "34382",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "thumbnailUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "57128",
+                  "optionName": "1.4 l / 135 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "thumbnailUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 135
+                },
+                {
+                  "id": "34381",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "thumbnailUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "34384",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "thumbnailUrl": "catalog/photos/3e7988bdc8efa79621ee.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
           ]
         },
         {
@@ -147,7 +532,7 @@
               "modifications": [
                 {
                   "id": "79193",
-                  "optionName": "",
+                  "optionName": "1.4 l / 145 a.g.",
                   "modelId": "7339",
                   "modelName": "500",
                   "generationId": "44",
@@ -167,7 +552,364 @@
                   "seats": 4,
                   "doors": 3,
                   "photoUrl": "catalog/photos/49d08c273394b10bff4a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d0d029d80e71860edbe8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d0d029d80e71860edbe8.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "79202",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "thumbnailUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "79197",
+                  "optionName": "1.4 l / 162 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "thumbnailUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 162
+                },
+                {
+                  "id": "79198",
+                  "optionName": "1.4 l / 165 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "thumbnailUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 165
+                },
+                {
+                  "id": "79200",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "thumbnailUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180
+                },
+                {
+                  "id": "79194",
+                  "optionName": "1.4 l / 145 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "thumbnailUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 145
+                },
+                {
+                  "id": "79196",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "thumbnailUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "79199",
+                  "optionName": "1.4 l / 165 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "thumbnailUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 165
+                },
+                {
+                  "id": "79201",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "thumbnailUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180
+                },
+                {
+                  "id": "79195",
+                  "optionName": "1.4 l / 159 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "thumbnailUrl": "catalog/photos/1c3c1b692fbeeb282826.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 159
                 }
               ]
             },
@@ -178,7 +920,7 @@
               "modifications": [
                 {
                   "id": "79250",
-                  "optionName": "",
+                  "optionName": "1.4 l / 145 a.g.",
                   "modelId": "7339",
                   "modelName": "500",
                   "generationId": "44",
@@ -198,10 +940,303 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/15960586fede03078021.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9e29bc91c278b69d1fa7.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9e29bc91c278b69d1fa7.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "79247",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "thumbnailUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "79249",
+                  "optionName": "1.4 l / 165 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "thumbnailUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 165
+                },
+                {
+                  "id": "79251",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "thumbnailUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180
+                },
+                {
+                  "id": "79253",
+                  "optionName": "1.4 l / 190 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "thumbnailUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 190
+                },
+                {
+                  "id": "79246",
+                  "optionName": "1.4 l / 145 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "thumbnailUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 145
+                },
+                {
+                  "id": "79248",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "thumbnailUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "79252",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7339",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "thumbnailUrl": "catalog/photos/6cc3927c064dad35ba0e.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
           ]
         }
       ]
@@ -226,7 +1261,7 @@
               "modifications": [
                 {
                   "id": "81650",
-                  "optionName": "Standart",
+                  "optionName": "1.4 l / 145 a.g.",
                   "modelId": "3367",
                   "modelName": "595",
                   "generationId": "32",
@@ -246,10 +1281,126 @@
                   "seats": 4,
                   "doors": 3,
                   "photoUrl": "catalog/photos/dd6f32230d98f24dc363.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a3983bac7ee6ceeccc6f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a3983bac7ee6ceeccc6f.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ]
+                },
+                {
+                  "id": "81651",
+                  "optionName": "1.4 l / 165 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/5088b048a0f4fcf1b715.jpg",
+                  "thumbnailUrl": "catalog/photos/5088b048a0f4fcf1b715.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 165
+                },
+                {
+                  "id": "81653",
+                  "optionName": "1.4 l / 145 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/5088b048a0f4fcf1b715.jpg",
+                  "thumbnailUrl": "catalog/photos/5088b048a0f4fcf1b715.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 145
+                },
+                {
+                  "id": "81654",
+                  "optionName": "1.4 l / 165 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/5088b048a0f4fcf1b715.jpg",
+                  "thumbnailUrl": "catalog/photos/5088b048a0f4fcf1b715.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 165
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
           ]
         },
         {
@@ -267,30 +1418,6 @@
               "icon": "catalog/icons/e550db26c8d5d9817494.png",
               "modifications": [
                 {
-                  "id": "82913",
-                  "optionName": "",
-                  "modelId": "3367",
-                  "modelName": "595",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "63",
-                  "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "1",
-                  "transmissionName": "Mexaniki (MT)",
-                  "engineCapacityLiters": 1.4,
-                  "engineVolumeCc": 1368,
-                  "powerHp": 145,
-                  "seats": 4,
-                  "doors": 2,
-                  "photoUrl": "catalog/photos/db62e487a8f4ddbacd4c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/03fd57b8fd8ed310204b.jpg"
-                },
-                {
                   "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
                   "categoryId": "63",
                   "categoryName": "Hetçbek, 3 qapı",
@@ -306,13 +1433,130 @@
                   "id": "83859",
                   "modelId": "3367",
                   "modelName": "595",
-                  "optionName": "595 Pista",
+                  "optionName": "1.4 l / 160 a.g.",
                   "photoUrl": "catalog/photos/dd002f75b127f5d8e96b.jpg",
                   "powerHp": 160,
                   "seats": 4,
                   "thumbnailUrl": "catalog/thumbs/8dfdaf5f0914b06e0986.jpg",
                   "transmissionId": "1",
-                  "transmissionName": "Mexaniki (MT)"
+                  "transmissionName": "Mexaniki (MT)",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "83858",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/406e71ee7e8fbf298371.jpg",
+                  "thumbnailUrl": "catalog/photos/406e71ee7e8fbf298371.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "83860",
+                  "optionName": "1.4 l / 165 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/406e71ee7e8fbf298371.jpg",
+                  "thumbnailUrl": "catalog/photos/406e71ee7e8fbf298371.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 165
+                },
+                {
+                  "id": "83861",
+                  "optionName": "1.4 l / 165 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/406e71ee7e8fbf298371.jpg",
+                  "thumbnailUrl": "catalog/photos/406e71ee7e8fbf298371.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 165
                 }
               ]
             },
@@ -336,17 +1580,213 @@
                   "id": "82913",
                   "modelId": "3367",
                   "modelName": "595",
-                  "optionName": "",
+                  "optionName": "1.4 l / 145 a.g.",
                   "photoUrl": "catalog/photos/db62e487a8f4ddbacd4c.jpg",
                   "powerHp": 145,
                   "seats": 4,
                   "thumbnailUrl": "catalog/thumbs/03fd57b8fd8ed310204b.jpg",
                   "transmissionId": "1",
-                  "transmissionName": "Mexaniki (MT)"
+                  "transmissionName": "Mexaniki (MT)",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "82914",
+                  "optionName": "1.4 l / 145 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "thumbnailUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 145
+                },
+                {
+                  "id": "82915",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "thumbnailUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "82918",
+                  "optionName": "1.4 l / 165 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "thumbnailUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 165
+                },
+                {
+                  "id": "82916",
+                  "optionName": "1.4 l / 160 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "thumbnailUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 160
+                },
+                {
+                  "id": "82917",
+                  "optionName": "1.4 l / 165 a.g.",
+                  "modelId": "3367",
+                  "modelName": "595",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "thumbnailUrl": "catalog/photos/329ad214e3ca11d915c9.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 165
                 }
               ],
               "name": "Kabriolet"
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         }
       ]
@@ -358,7 +1798,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/630c3df2dcd2c1d04c1c.jpg",
@@ -371,7 +1811,7 @@
               "modifications": [
                 {
                   "id": "81056",
-                  "optionName": "",
+                  "optionName": "54.0 kWh / 238 a.g.",
                   "modelId": "8688",
                   "modelName": "600e",
                   "generationId": "32",
@@ -391,10 +1831,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/630c3df2dcd2c1d04c1c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/058f12a02bea9315de94.jpg"
+                  "thumbnailUrl": "catalog/thumbs/058f12a02bea9315de94.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 54.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81057",
+                  "optionName": "54.0 kWh / 281 a.g.",
+                  "modelId": "8688",
+                  "modelName": "600e",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/5461aa269eb37ced3a7a.jpg",
+                  "thumbnailUrl": "catalog/photos/5461aa269eb37ced3a7a.jpg",
+                  "batteryCapacity": 54.0,
+                  "powerHp": 281
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -419,7 +1903,7 @@
               "modifications": [
                 {
                   "id": "24",
-                  "optionName": "695 Abarth",
+                  "optionName": "1.4 l / 187 a.g.",
                   "modelId": "4080",
                   "modelName": "695",
                   "generationId": "45",
@@ -439,10 +1923,35 @@
                   "seats": 4,
                   "doors": 3,
                   "photoUrl": "catalog/photos/f6c860f4c66b34a01cf4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4a42a0f3a267c5605f19.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4a42a0f3a267c5605f19.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
           ]
         }
       ]
@@ -500,123 +2009,6 @@
       "modelName": "595 Competizione",
       "generations": [
         {
-          "id": "44",
-          "name": "I Restaylinq",
-          "yearsLabel": "2016 – 2022",
-          "yearFrom": 2016,
-          "yearTo": 2022,
-          "photoUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
-          "thumbnailUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
-          "categories": [
-            {
-              "id": "63",
-              "name": "Hetçbek, 3 qapı",
-              "icon": null,
-              "modifications": [
-                {
-                  "id": "83862",
-                  "optionName": "1.4 l / 180 a.g.",
-                  "modelId": "7340",
-                  "modelName": "595 Competizione",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "63",
-                  "categoryName": "Hetçbek, 3 qapı",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "1",
-                  "transmissionName": "Mexaniki (MT)",
-                  "engineCapacityLiters": 1.4,
-                  "engineVolumeCc": 1400,
-                  "powerHp": 180,
-                  "seats": 4,
-                  "doors": 3,
-                  "photoUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
-                  "thumbnailUrl": "catalog/photos/35ef7927417f415c84c5.jpg"
-                },
-                {
-                  "id": "83863",
-                  "optionName": "1.4 l / 180 a.g.",
-                  "modelId": "7340",
-                  "modelName": "595 Competizione",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "63",
-                  "categoryName": "Hetçbek, 3 qapı",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "3",
-                  "transmissionName": "Avtomat (Robot)",
-                  "engineCapacityLiters": 1.4,
-                  "engineVolumeCc": 1400,
-                  "powerHp": 180,
-                  "seats": 4,
-                  "doors": 3,
-                  "photoUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
-                  "thumbnailUrl": "catalog/photos/35ef7927417f415c84c5.jpg"
-                }
-              ]
-            },
-            {
-              "id": "11",
-              "name": "Kabriolet",
-              "icon": null,
-              "modifications": [
-                {
-                  "id": "82920",
-                  "optionName": "1.4 l / 180 a.g.",
-                  "modelId": "7340",
-                  "modelName": "595 Competizione",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "11",
-                  "categoryName": "Kabriolet",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "1",
-                  "transmissionName": "Mexaniki (MT)",
-                  "engineCapacityLiters": 1.4,
-                  "engineVolumeCc": 1400,
-                  "powerHp": 180,
-                  "seats": 4,
-                  "doors": null,
-                  "photoUrl": "catalog/photos/85eec729e976ec0aeac0.jpg",
-                  "thumbnailUrl": "catalog/photos/85eec729e976ec0aeac0.jpg"
-                },
-                {
-                  "id": "82919",
-                  "optionName": "1.4 l / 180 a.g.",
-                  "modelId": "7340",
-                  "modelName": "595 Competizione",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "11",
-                  "categoryName": "Kabriolet",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "3",
-                  "transmissionName": "Avtomat (Robot)",
-                  "engineCapacityLiters": 1.4,
-                  "engineVolumeCc": 1400,
-                  "powerHp": 180,
-                  "seats": 4,
-                  "doors": null,
-                  "photoUrl": "catalog/photos/85eec729e976ec0aeac0.jpg",
-                  "thumbnailUrl": "catalog/photos/85eec729e976ec0aeac0.jpg"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "32",
           "name": "I",
           "yearsLabel": "2012 – 2016",
@@ -651,7 +2043,17 @@
                   "seats": 4,
                   "doors": 3,
                   "photoUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg",
-                  "thumbnailUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg"
+                  "thumbnailUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ]
                 },
                 {
                   "id": "81655",
@@ -674,10 +2076,201 @@
                   "seats": 4,
                   "doors": 3,
                   "photoUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg",
-                  "thumbnailUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg"
+                  "thumbnailUrl": "catalog/photos/c548bd73cbb20bee02a7.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2016 – 2022",
+          "yearFrom": 2016,
+          "yearTo": 2022,
+          "photoUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+          "thumbnailUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83862",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+                  "thumbnailUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "83863",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+                  "thumbnailUrl": "catalog/photos/35ef7927417f415c84c5.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "11",
+              "name": "Kabriolet",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "82920",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/85eec729e976ec0aeac0.jpg",
+                  "thumbnailUrl": "catalog/photos/85eec729e976ec0aeac0.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "82919",
+                  "optionName": "1.4 l / 180 a.g.",
+                  "modelId": "7340",
+                  "modelName": "595 Competizione",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 180,
+                  "seats": 4,
+                  "doors": null,
+                  "photoUrl": "catalog/photos/85eec729e976ec0aeac0.jpg",
+                  "thumbnailUrl": "catalog/photos/85eec729e976ec0aeac0.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                }
+              ]
+            }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         }
       ]
