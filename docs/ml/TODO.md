@@ -46,8 +46,8 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | Id | Task | Acceptance criteria | Deps | Size | Status |
 |---|---|---|---|---|---|
 | ML-INT-01 | `contracts/ml-events/` JSON Schemas v1 + examples for all 5 event types | Schemas validate examples; reviewed by backend owner | — | S | 🔄 6 schemas, 9 valid + 13 invalid examples and contract tests done; awaiting backend-owner review |
-| ML-INT-02 | Spring: Flyway `ml_outbox_events`, `MlOutboxPublisher`, feature flag | Unit + JUnit contract test vs schemas; flag default off | INT-01 | M | ⬜ |
-| ML-INT-03 | Spring: publish from moderation stages, admin decisions, deletions (listing, draft expiry, account) in same TX | Integration test: rollback of moderation TX ⇒ no event; every path emits | INT-02 | M | ⬜ |
+| ML-INT-02 | Spring: Flyway `ml_outbox_events`, `MlOutboxPublisher` (savepoint-isolated, never throws), feature flag | Unit + JUnit contract test vs schemas; flag default off; OBS-01…OBS-05 green | INT-01 | M | ⬜ |
+| ML-INT-03 | Spring: publish from moderation stages, admin decisions, deletions (listing, draft expiry, account) — same TX, savepoint | Rollback of moderation TX ⇒ no event; broken outbox ⇒ identical moderation outcome; every path emits; existing Spring tests unchanged and green | INT-02 | M | ⬜ |
 | ML-INT-04 | Spring: revision counter per listing submission | Resubmit increments; covered by test | INT-02 | S | ⬜ |
 | ML-ING-01 | Outbox poller: SKIP LOCKED, leader lock, batching, backoff, DEAD state | ING-01…ING-11 green | FND-07, INT-01 | L | ⬜ |
 | ML-ING-02 | Intake use cases → snapshots, snapshot_media, labels(LLM/ADMIN/SELLER) | ING-12, LBL-01, LBL-02, LBL-08 green | ING-01, DATA-01 | M | ⬜ |
@@ -57,6 +57,7 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | ML-MED-01 | Media fetch + normalise (magic bytes, EXIF, RGB, limits), sha256, pHash, dataset copy | MED-01…MED-11, MED-16 green | ING-02 | L | ⬜ |
 | ML-MED-02 | Video frame extraction (ffmpeg, sampling policy, timeouts) | MED-12…MED-15 green | MED-01 | M | ⬜ |
 | ML-ERA-01 | Erasure use cases + R2 ref-count deletion + erasure_log | ERA-01…ERA-05 green; lag metric | ING-02, MED-01 | M | ⬜ |
+| ML-ERA-02 | Daily reconciliation: erase ML data of listings/users that no longer exist in Spring (covers lost erasure events) | ERA-07 green | ERA-01 | S | ⬜ |
 | ML-OPS-01 | Enable outbox flag in prod; 7-day soak | Exit criteria of M1 met | all above | S | ⬜ |
 | ML-OPS-04 | Legal: ToS/privacy update for ML use of listing content; retention of models trained on erased data | Written sign-off; ToS updated on site | — | M | ⬜ |
 

@@ -6,7 +6,7 @@
 
 ## Summary
 
-109 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 99. This file is updated in the same
+115 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 105. This file is updated in the same
 commit as the code that covers a case.
 
 ## ING — Event intake
@@ -26,6 +26,19 @@ commit as the code that covers a case.
 | ING-11 | DB transient error mid-batch | Transaction rolled back; retried with backoff | I | 📝 |
 | ING-12 | Listing resubmitted after edit | New revision → new snapshot; old snapshot and labels untouched | U, I | 📝 |
 | ING-13 | Spring outbox flag disabled | No events, ML idle, readiness still OK | E | 📝 |
+
+## OBS — Observer guarantee (Spring side)
+
+ML is an observer only: the existing listing, moderation, admin and deletion flow must not change.
+These cases are Spring tests (JUnit) written with ML-INT-02/03.
+
+| Id | Case | Expected behaviour | Test | Status |
+|---|---|---|---|---|
+| OBS-01 | Flag `app.ml.outbox.enabled=false` (default) | No outbox row, no extra query; behaviour identical to before ML | Spring unit | 📝 |
+| OBS-02 | Outbox INSERT fails (table missing, constraint, lock timeout) | Savepoint rolled back, failure logged and counted; moderation / admin / delete commit with the same outcome and response | Spring integration | 📝 |
+| OBS-03 | Payload cannot be serialised or fails the schema | Event skipped and logged; caller unaffected (publisher never throws) | Spring unit | 📝 |
+| OBS-04 | Moderation transaction rolls back for its own reasons | No outbox row (no event for something that did not happen) | Spring integration | 📝 |
+| OBS-05 | ML service down for hours | Spring unaffected; rows accumulate; ML catches up in order | E | 📝 |
 
 ## MED — Media handling
 
@@ -125,6 +138,7 @@ commit as the code that covers a case.
 | ERA-04 | Erasure event arrives before the listing was ever ingested | Recorded; later events for it ignored | U | 📝 |
 | ERA-05 | Erasure fails midway (R2 error) | Retried; `erasure_log.status` reflects partial state; alert on lag | I | 📝 |
 | ERA-06 | Raw text / seller id in logs | Never (log-scrubbing test on captured logs) | U `tests/unit/test_logging.py` | ✅ |
+| ERA-07 | Erasure event lost (outbox insert failed) | Daily reconciliation erases the orphaned ML data within 24 h | I | 📝 |
 
 ## VIS — Vision pipeline
 

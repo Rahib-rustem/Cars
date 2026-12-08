@@ -41,9 +41,9 @@ flowchart LR
   TRAIN[Training<br/>Mac / Runpod, offline]
   ADMINUI[Admin panel<br/>accuracy dashboard]
 
-  MOD -- same transaction --> OB
-  ADM -- same transaction --> OB
-  DEL -- same transaction --> OB
+  MOD -- same TX, savepoint --> OB
+  ADM -- same TX, savepoint --> OB
+  DEL -- same TX, savepoint --> OB
   OB -- SKIP LOCKED poll --> CONS
   CONS --> DB
   CONS --> Q --> WRK
@@ -82,8 +82,8 @@ sequenceDiagram
 
   S->>M: moderateAfterSubmitAsync(carId)
   M->>M: RULES → SAFETY → POLICY → TRUST_GATE
-  M->>O: INSERT listing.submitted (snapshot) [same TX]
-  M->>O: INSERT moderation.decided (per stage) [same TX]
+  M->>O: INSERT listing.submitted (snapshot) [same TX, savepoint]
+  M->>O: INSERT moderation.decided (per stage) [same TX, savepoint]
   C->>O: SELECT … FOR UPDATE SKIP LOCKED
   C->>D: ingest_events (unique event_id) + listing_snapshots + labels(LLM)
   C->>W: Celery: process_snapshot(snapshot_id)
@@ -96,15 +96,20 @@ sequenceDiagram
 ```
 
 Rules:
+- **ML is an observer only.** The existing flow (create, rules/Gemini moderation, admin decision,
+  deletion, API responses, UI) is unchanged; ML never blocks, delays or alters an outcome.
 - Spring's moderation outcome **never** waits for or depends on ML.
-- The outbox write is a plain INSERT in the moderation transaction: if it fails, the transaction
-  rolls back, so no event is ever lost; there is no network call, so its failure rate equals the DB's.
+- The outbox write is one INSERT in the moderation transaction, isolated by a savepoint: if the
+  moderation rolls back, the event goes with it; if the INSERT fails, only the savepoint rolls back,
+  the failure is logged and counted, and moderation commits exactly as it would without ML
+  ([ADR-0002](adr/0002-outbox-integration.md)). There is no network call.
+- With `app.ml.outbox.enabled=false` (default) the publisher does nothing at all.
 - If ML is down, events accumulate in the outbox and are processed in order when it returns.
 
 ### 3.2 Admin decision → label
 
 ```
-Admin approve/reject → ai_moderation_events(stage=ADMIN) + outbox admin.decided [same TX]
+Admin approve/reject → ai_moderation_events(stage=ADMIN) + outbox admin.decided [same TX, savepoint]
 → consumer → labels(source=ADMIN, subject=snapshot) → stats refreshed
 ```
 
@@ -114,7 +119,8 @@ the new label supersedes the old one via `superseded_by`; history is never delet
 ### 3.3 Listing / account deleted → erasure
 
 ```
-Spring deletes → outbox listing.erased | user.erased [same TX]
+Spring deletes → outbox listing.erased | user.erased [same TX, savepoint]
+             (a lost erasure event is caught by the daily reconciliation job, ML-ERA-02)
 → consumer → erasure task:
    1. delete (or anonymise) ml.listing_snapshots, labels, predictions tied to the subject
    2. delete ml-dataset/ copies from R2 whose reference count drops to zero
@@ -181,7 +187,7 @@ Phase 2 opens only after the gates in [MODEL_LIFECYCLE §5](MODEL_LIFECYCLE.md#5
 | Change | Location | Notes |
 |---|---|---|
 | `ml_outbox_events` table | Flyway migration | [DATA_MODEL §2](DATA_MODEL.md#2-public-schema-owned-by-spring) |
-| `MlOutboxPublisher` | new `com.cars.ml` package | INSERT only; payload validated against the JSON Schema |
-| Publish calls in moderation, admin decision and deletion paths | `ListingModerationService`, `AdminService`, deletion services | Same transaction |
+| `MlOutboxPublisher` | new `com.cars.ml` package | INSERT only, inside a savepoint; never throws to the caller; no-op when the flag is off |
+| Publish calls in moderation, admin decision and deletion paths | `ListingModerationService`, `AdminService`, deletion services | One added call per path; no existing logic, order or response changes |
 | `AdminMlController` | `com.cars.admin` | Stats proxy, new `ML_READ` permission |
 | Feature flag `app.ml.outbox.enabled` | `application.yml` | Default `false`; enabled in prod when ML is deployed |
