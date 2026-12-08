@@ -98,6 +98,54 @@ services:
       start_period: 60s
     mem_limit: ${PUBLIC_MEM_LIMIT:-1536m}
 
+  # ── ML service (docs/ml) ─────────────────────────────────────────────────────────────────
+  # Behind the "ml" profile: a plain `docker compose up -d` never starts it. Enable with
+  #   docker compose -f deploy/docker-compose.yml --env-file deploy/.env --profile ml up -d
+  # One-time DB role: ml/sql/create_ml_role.sql. Internal network only — no Caddy route, no ports.
+  ml-migrate:
+    profiles: ["ml"]
+    build:
+      context: ../ml
+    image: avtoline-ml:${ML_IMAGE_TAG:-latest}
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    environment: &ml-env
+      ML_ENVIRONMENT: production
+      ML_DB_HOST: postgres
+      ML_DB_PORT: "5432"
+      ML_DB_NAME: ${DB_NAME}
+      ML_DB_USER: ${ML_DB_USERNAME:-ml}
+      # Empty defaults keep the non-ML deploy valid; the service itself refuses to start in
+      # production without them (avtoline_ml.config.Settings).
+      ML_DB_PASSWORD: ${ML_DB_PASSWORD:-}
+      ML_REDIS_HOST: redis
+      ML_REDIS_PASSWORD: ${REDIS_PASSWORD}
+      ML_INTERNAL_TOKENS: ${ML_INTERNAL_TOKENS:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 256m
+
+  ml-api:
+    profiles: ["ml"]
+    image: avtoline-ml:${ML_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment: *ml-env
+    depends_on:
+      ml-migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: ${ML_API_MEM_LIMIT:-512m}
+
   caddy:
     build:
       context: ..
