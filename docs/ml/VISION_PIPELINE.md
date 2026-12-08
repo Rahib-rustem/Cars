@@ -1,0 +1,191 @@
+# Vision Pipeline
+
+> Related: [DATA_MODEL §3.7](DATA_MODEL.md#task-catalogue) · [MODEL_LIFECYCLE](MODEL_LIFECYCLE.md) · [ADR-0007](adr/0007-detection-first-shared-backbone.md) · [ADR-0008](adr/0008-image-first-listing-form.md)
+
+## 1. Purpose
+
+The vision pipeline turns listing photos into structured facts:
+
+1. **Is this really a vehicle, and what exactly is in the photo?** (object detection)
+2. **Which part of the vehicle is shown?** (view: front, rear, interior, dashboard …)
+3. **Which vehicle is it?** (make → model → generation → year range, body type)
+4. **What does it look like?** (exterior colour, later interior colour)
+5. **Is the photo acceptable?** (quality, screenshots, watermarks, text/phone numbers in the image, plates)
+
+These facts serve two products:
+- **Moderation** (now): reject non-vehicle, unsafe or fraudulent photos with minimal admin work.
+- **Image-first listing creation** (future, [ADR-0008](adr/0008-image-first-listing-form.md)): the seller
+  uploads photos first and the form is pre-filled from them.
+
+**Current priority: model training.** The image-first form is designed now so data and models are built
+for it, but the form itself changes only when the models meet the release gates.
+
+## 2. Per-image flow
+
+```
+image
+ │
+ ├─ S0  Technical checks (no ML): decode, size, blur (Laplacian variance), exposure, sha256/pHash duplicates
+ │
+ ├─ S1  Safety (whole image): image.nsfw, image.violence
+ │
+ ├─ S2  Object detection (whole image): image.detection
+ │        classes: car, truck, bus, motorcycle, person, licence_plate*, text_region*, logo_watermark*
+ │        → primary vehicle = largest box whose centre is in the central 60 % of the frame
+ │        → primary crop (box + 10 % margin)                     (* = trained by us, later)
+ │
+ ├─ S3  Shared backbone on (a) whole image and (b) primary crop → embeddings
+ │        heads on the whole-image embedding: image.view, image.quality
+ │        heads on the crop embedding (exterior views only): image.make, image.model,
+ │                                         image.generation, image.color, image.body_type
+ │
+ └─ S4  Post-processing: plate blurring for dataset copies, OCR on text_region boxes (image.ocr)
+```
+
+### Listing-level aggregation (per snapshot)
+
+| Output | Rule |
+|---|---|
+| `listing.is_vehicle` | At least one image with view ∈ exterior views and a vehicle detection above threshold |
+| `listing.identity` | Confidence-weighted vote over exterior images for make/model/generation; hierarchical consistency enforced (model must belong to make) |
+| `listing.color` | Vote over exterior images; top-2 kept when the margin is small |
+| `listing.same_vehicle` | Pairwise embedding similarity of exterior crops; outlier image → "mixed vehicles" flag |
+| `listing.seller_mismatch` | Predicted identity contradicts the seller's catalogue choice with high confidence |
+| `listing.photo_coverage` | Which views are present (front, rear, side, dashboard, odometer …) → seller advice, cover choice |
+| `listing.cover_suggestion` | Best front-3/4 exterior image by quality score |
+| `listing.duplicate_photos` | Same pHash in another seller's listing → fraud signal |
+
+## 3. Tasks and classes
+
+### 3.1 `image.detection` — what is in the photo
+
+- Start: pretrained **RT-DETR** or **D-FINE** (Apache-2.0) trained on COCO; uses COCO classes
+  `car`, `truck`, `bus`, `motorcycle`, `person` without any training.
+- Later fine-tune adds `licence_plate`, `text_region` (phone numbers written on paper or the car),
+  `logo_watermark` — requires ~1 000–2 000 images with drawn boxes.
+- **Not used:** Ultralytics YOLO (AGPL-3.0, see [ADR-0005](adr/0005-licensing-policy.md)).
+
+### 3.2 `image.view` — which part of the vehicle (first model we train)
+
+| Group | Classes |
+|---|---|
+| Exterior | `front`, `front_left`, `front_right`, `left`, `right`, `rear`, `rear_left`, `rear_right` |
+| Interior | `dashboard`, `instrument_cluster` (odometer), `front_seats`, `rear_seats`, `trunk`, `roof_sunroof`, `steering_wheel_closeup` |
+| Details | `engine_bay`, `wheel_rim`, `lights`, `badge`, `damage_closeup`, `undercarriage` |
+| Other | `document`, `other_vehicle`, `not_vehicle` |
+
+Notes:
+- "left/right" means the **vehicle's** left/right (driver-side convention documented in the annotation guide).
+- Horizontal-flip augmentation **must swap** left/right labels (`front_left ↔ front_right`, …).
+- Labels: CLIP zero-shot pre-labels → human verification in Label Studio → fine-tune.
+- Data needed: 200–500 verified images per class (~5–10 k images total).
+
+### 3.3 `image.make`, `image.model`, `image.generation` — which vehicle
+
+- Input: primary crop of exterior views only.
+- Hierarchical heads: make → model (masked to the predicted make's models) → generation (masked to the model's generations).
+  Output ids are always **our catalogue ids**.
+- Year is not predicted directly: generation gives a year range (e.g. 2018–2021); restyling is a separate generation in our catalogue.
+- Labels: the seller's catalogue choice (weak label, ~5–10 % noise) + admin corrections + annotator audit.
+- Classes with < 50 listings are trained as `other` and the model abstains (no autofill) for them.
+- Twins and rebadges (e.g. Chevrolet/Daewoo, Lada/Renault, Toyota/Lexus platform siblings) are tracked as
+  known confusion pairs; abstain unless the badge is visible.
+- Rollout order: make first, then models of the most frequent makes, then generations.
+
+### 3.4 `image.color` — exterior colour
+
+- Input: primary crop, exterior views. Classes = our catalogue colours.
+- Labels: seller's colour choice. Known confusions (silver/grey, white/pearl, dark blue/black) → top-2 output.
+- Edge cases: two-tone, wrapped/matte, dirty or snow-covered cars, night photos → abstain if low confidence.
+
+### 3.5 `image.body_type`
+
+- Input: primary crop. Classes = catalogue body types (sedan, hatchback, SUV, wagon, coupe, pickup, minivan …).
+- Labels derived from the seller's catalogue modification (body type is known per modification).
+- Also used as a consistency check for make/model predictions.
+
+### 3.6 `image.quality`
+
+- Classes: `ok`, `blurry`, `too_dark`, `screenshot`, `photo_of_screen`, `collage`, `watermark_other_site`, `stock_or_render`.
+- S0 metrics handle blur/exposure without ML; the model covers the rest.
+
+### 3.7 `image.ocr` (later)
+
+- Text recognition on `text_region` and `instrument_cluster` crops: phone numbers in images (rule evasion),
+  odometer reading vs. declared mileage.
+- Engine: open OCR (licence-checked, e.g. PaddleOCR Apache-2.0).
+
+### 3.8 Later tasks
+
+`image.damage` (visible damage vs. "not damaged" claim), `image.interior_color`, `image.steering_side`.
+
+## 4. Model design
+
+One **shared image backbone** produces an embedding once per image/crop; small task heads sit on top
+([ADR-0007](adr/0007-detection-first-shared-backbone.md)).
+
+| Component | Choice | Licence |
+|---|---|---|
+| Detector | RT-DETR / D-FINE (COCO-pretrained) | Apache-2.0 |
+| Backbone (phase 1) | OpenCLIP ViT-B/32 image encoder (frozen) | MIT |
+| Backbone (later) | ConvNeXt-T / EVA-02 via `timm`, fine-tuned — weights checked individually | per model card |
+| Heads | Linear / 2-layer MLP per task, trained on cached embeddings | ours |
+| Safety | Separate NSFW classifier (different data domain) | Apache-2.0 |
+
+Training approach in steps:
+1. **Linear probe**: backbone frozen, embeddings cached once, heads trained in minutes on CPU/Mac.
+2. **Partial fine-tune**: unfreeze the last blocks when probe accuracy plateaus (GPU, Runpod).
+3. **Distillation/quantisation**: int8 ONNX for CPU serving, parity-tested.
+
+Cost on CPU per image (target): detector ~60 ms + backbone ×2 (image + crop) ~80 ms + heads < 5 ms.
+
+## 5. Training data — where it comes from
+
+| Source | Usable for | Constraint |
+|---|---|---|
+| Our listings (photos + seller choices) | all tasks | Main source; volume is currently low |
+| Admin decisions | moderation labels | Automatic |
+| Annotators (Label Studio) | view, quality, golden sets, boxes | Time cost |
+| Partner dealers' photo archives | make/model/colour/view | Only with written consent and a licence to use for training |
+| Own photography (team at dealerships/markets) | view, make/model | Consent of the owner; plates blurred |
+| Public datasets | only those with commercial licences | Stanford Cars, CompCars, VMMRdb are research/non-commercial → **not used** |
+| Third-party marketplaces (e.g. turbo.az) | — | **Never** |
+
+The bottleneck is data volume, not compute. The plan therefore starts with tasks that need little
+data (view, colour, body type, make) and adds model/generation as listings accumulate.
+
+## 6. Training order
+
+| # | Task | Needs training? | Starts when |
+|---|---|---|---|
+| 1 | `image.detection` (COCO classes), `image.nsfw` | No — pretrained | Immediately |
+| 2 | `image.view` | Yes — first own model | ~5 k verified images |
+| 3 | `image.body_type`, `image.color` | Yes — seller labels | ~3 k listings |
+| 4 | `image.quality` | Yes | ~2 k labelled images |
+| 5 | `image.detection` + plate/text/logo | Yes — boxes | ~1–2 k boxed images |
+| 6 | `image.make` | Yes | ≥ 50 listings for the top makes |
+| 7 | `image.model`, `image.generation` | Yes | per model, ≥ 50 listings |
+| 8 | `image.ocr`, `image.damage` | Yes | after 1–7 |
+
+## 7. Future: image-first listing form
+
+See [ADR-0008](adr/0008-image-first-listing-form.md). Summary:
+
+```
+1. Seller uploads photos (first step of the form)
+2. Upload-time checks: safety, is-vehicle, quality → blocking only at very high confidence
+3. Vision pipeline → listing-level identity, colour, body type, coverage
+4. Form pre-filled with confidence-dependent UX:
+     ≥ high threshold   → field filled, marked "detected from photos", seller can change
+     medium             → top-3 suggestions, seller picks
+     low / abstain      → field empty, normal catalogue picker
+5. Seller confirms or corrects every pre-filled field
+6. Corrections are stored as labels (strongest seller signal) → next training round
+```
+
+Rules: the seller always has the final word; nothing is published from predictions alone; the
+old form remains available behind a flag until the new flow proves better (completion rate, time to
+publish, correction rate).
+
+Metrics that decide the switch: autofill acceptance rate per field, correction rate, form completion
+time, listing completion rate, moderation reject rate.
