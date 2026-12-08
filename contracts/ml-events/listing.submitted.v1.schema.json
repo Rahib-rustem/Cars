@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:avtoline:ml-events:listing.submitted:v1",
+  "title": "listing.submitted v1",
+  "description": "Emitted in the same transaction when a listing enters moderation (create or edit-resubmit). Carries the full listing state (event-carried state transfer) so ML never reads Spring tables. Media are referenced only by storage key in our own bucket; URLs are never sent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "carId",
+    "revision",
+    "sellerId",
+    "sellerType",
+    "submittedAt",
+    "vehicle",
+    "price",
+    "conditionFlags",
+    "description",
+    "media"
+  ],
+  "properties": {
+    "carId": { "$ref": "#/$defs/id" },
+    "revision": {
+      "description": "Per-listing submission counter; 1 on create, +1 on every resubmit.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "sellerId": {
+      "description": "Owner user id. Pseudonymised by ML on intake (HMAC) and never stored raw.",
+      "$ref": "#/$defs/id"
+    },
+    "sellerType": { "type": "string", "enum": ["PRIVATE", "DEALER"] },
+    "submittedAt": { "type": "string", "format": "date-time" },
+    "vehicle": { "$ref": "#/$defs/vehicle" },
+    "price": { "$ref": "#/$defs/price" },
+    "conditionFlags": { "$ref": "#/$defs/conditionFlags" },
+    "description": {
+      "description": "Raw seller text; masked by ML (phones, e-mails, links) before storage.",
+      "type": ["string", "null"],
+      "maxLength": 4000
+    },
+    "media": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/media" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "integer", "minimum": 1 },
+    "shortText": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "optionalShortText": { "type": ["string", "null"], "minLength": 1, "maxLength": 100 },
+    "optionalPositiveInt": { "type": ["integer", "null"], "minimum": 1 },
+    "vehicle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "make",
+        "model",
+        "year",
+        "mileage",
+        "mileageUnit",
+        "color",
+        "fuelType",
+        "transmission"
+      ],
+      "properties": {
+        "make": { "$ref": "#/$defs/shortText" },
+        "model": { "$ref": "#/$defs/shortText" },
+        "generationId": {
+          "description": "Catalog generation id, when the seller picked one.",
+          "$ref": "#/$defs/optionalShortText"
+        },
+        "modificationId": { "$ref": "#/$defs/optionalShortText" },
+        "marketId": { "$ref": "#/$defs/optionalShortText" },
+        "year": { "type": "integer", "minimum": 1900, "maximum": 2030 },
+        "mileage": { "type": "integer", "minimum": 0 },
+        "mileageUnit": { "type": "string", "enum": ["km", "mi"] },
+        "color": { "$ref": "#/$defs/shortText" },
+        "bodyType": { "$ref": "#/$defs/optionalShortText" },
+        "fuelType": {
+          "type": "string",
+          "enum": ["GASOLINE", "DIESEL", "ELECTRIC", "HYBRID", "PLUG_IN_HYBRID", "LPG", "CNG"]
+        },
+        "transmission": {
+          "type": "string",
+          "enum": ["MANUAL", "AUTOMATIC", "SEMI_AUTOMATIC", "CVT"]
+        },
+        "drivetrain": { "$ref": "#/$defs/optionalShortText" },
+        "condition": {
+          "type": ["string", "null"],
+          "enum": ["NEW", "USED", "CERTIFIED_PRE_OWNED", null]
+        },
+        "engineSizeCc": { "$ref": "#/$defs/optionalPositiveInt" },
+        "horsepower": { "$ref": "#/$defs/optionalPositiveInt" },
+        "doors": { "$ref": "#/$defs/optionalPositiveInt" },
+        "seats": { "$ref": "#/$defs/optionalPositiveInt" }
+      }
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency", "amountAzn"],
+      "properties": {
+        "amount": { "type": "number", "exclusiveMinimum": 0 },
+        "currency": { "type": "string", "enum": ["AZN", "USD", "EUR"] },
+        "amountAzn": {
+          "description": "Amount converted to AZN at submission time; null when no rate was available.",
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "conditionFlags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hasHit", "painted", "forParts"],
+      "properties": {
+        "hasHit": { "type": "boolean" },
+        "painted": { "type": "boolean" },
+        "forParts": { "type": "boolean" }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "kind", "s3Key", "contentType", "bytes", "isPrimary"],
+      "properties": {
+        "position": { "type": "integer", "minimum": 0 },
+        "kind": { "type": "string", "enum": ["IMAGE", "VIDEO"] },
+        "s3Key": {
+          "description": "Object key in our own media bucket. A relative key, never a URL: no scheme, no host, no leading slash, no '..'.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_./-]*$"
+        },
+        "contentType": {
+          "type": "string",
+          "pattern": "^(image|video)/[a-z0-9.+-]+$"
+        },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "width": { "$ref": "#/$defs/optionalPositiveInt" },
+        "height": { "$ref": "#/$defs/optionalPositiveInt" },
+        "isPrimary": { "type": "boolean" }
+      }
+    }
+  }
+}

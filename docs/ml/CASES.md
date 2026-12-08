@@ -6,7 +6,7 @@
 
 ## Summary
 
-104 cases: ✅ 5 (M0: API-01, API-02, API-05, API-06, ERA-06) · 📝 99. This file is updated in the same
+109 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 99. This file is updated in the same
 commit as the code that covers a case.
 
 ## ING — Event intake
@@ -162,3 +162,8 @@ commit as the code that covers a case.
 | API-05 | Not ready (dependency down, schema not migrated; later: models loading) | `/readyz` 503; `/healthz` 200 | U `test_health.py`, I `test_readiness.py` | ✅ |
 | API-06 | OpenAPI changed without snapshot update | Contract test fails | C `tests/contract/test_openapi_snapshot.py` | ✅ |
 | API-07 | Breaking event-schema change without version bump | CI fails | C | 📝 |
+| API-08 | Event schema is not valid draft 2020-12, or its `$id` does not match the file name | Contract test fails | C `tests/contract/test_event_schemas.py` | ✅ |
+| API-09 | Media referenced by URL or by a path with `..` instead of an own-bucket key | Payload rejected by the schema | C `test_event_schemas.py` | ✅ |
+| API-10 | Spring sends a field outside the contract (contact phone, raw moderation message) | Payload rejected (closed objects); Spring contract test fails | C `test_event_schemas.py` | ✅ |
+| API-11 | Spring adds a Java enum constant (fuel type, stage, decision…) without a schema change | Enum-parity test fails | C `test_event_schemas.py` | ✅ |
+| API-12 | An invalid example fails for a different reason than intended | Test pins the expected keyword per example and fails | C `test_event_schemas.py` | ✅ |

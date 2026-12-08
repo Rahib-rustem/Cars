@@ -22,12 +22,14 @@ dev = [
     "httpx2>=2.18.1",
     "hypothesis>=6.170.33",
     "import-linter>=2.17",
+    "jsonschema[format-nongpl]>=4.26.0",
     "mypy>=2.4.1",
     "pip-licenses>=6.0.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
     "testcontainers[postgres,redis]>=4.15.0",
+    "types-jsonschema>=4.26.0.20261006",
 ]
 
 [build-system]

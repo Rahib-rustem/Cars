@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:avtoline:ml-events:moderation.decided:v1",
+  "title": "moderation.decided v1",
+  "description": "One event per automated moderation stage, mirroring a row of ai_moderation_events (stage != ADMIN). The free-text message and raw provider JSON are never sent: they may contain personal data and ML does not need them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "carId",
+    "revision",
+    "moderationEventId",
+    "stage",
+    "provider",
+    "decision",
+    "confidence",
+    "reasonCodes",
+    "decidedAt"
+  ],
+  "properties": {
+    "carId": { "type": "integer", "minimum": 1 },
+    "revision": { "type": "integer", "minimum": 1 },
+    "moderationEventId": {
+      "description": "ai_moderation_events.id",
+      "type": "integer",
+      "minimum": 1
+    },
+    "stage": { "type": "string", "enum": ["RULES", "SAFETY", "POLICY", "TRUST_GATE"] },
+    "provider": {
+      "description": "Who decided at this stage, e.g. rules, gemini.",
+      "type": ["string", "null"],
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "decision": { "type": "string", "enum": ["APPROVE", "REJECT", "REVIEW", "FAILED"] },
+    "confidence": {
+      "description": "Provider confidence when it reports one.",
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "reasonCodes": { "$ref": "#/$defs/reasonCodes" },
+    "decidedAt": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "reasonCodes": {
+      "description": "Machine reason codes as stored by Spring (e.g. NOT_A_CAR, PRICE_OUTLIER). Never free text.",
+      "type": "array",
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 64 }
+    }
+  }
+}

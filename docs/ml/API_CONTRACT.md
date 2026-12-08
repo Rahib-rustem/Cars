@@ -54,24 +54,35 @@ Emitted when a listing enters moderation (create or edit-resubmit), in the same 
   "sellerType": "PRIVATE",
   "submittedAt": "2026-12-08T10:15:00Z",
   "vehicle": {
-    "makeId": "7", "modelId": "485", "generationId": "7444", "modificationId": "123456",
-    "makeName": "Nissan", "modelName": "Qashqai",
-    "year": 2019, "bodyType": "suv", "color": "white",
-    "fuelType": "PETROL", "transmission": "AUTOMATIC", "drivetrain": "FWD",
-    "mileage": 85000, "mileageUnit": "km"
+    "make": "Nissan", "model": "Qashqai",
+    "generationId": "7444", "modificationId": "123456", "marketId": "eu",
+    "year": 2019, "mileage": 85000, "mileageUnit": "km",
+    "color": "white", "bodyType": "suv",
+    "fuelType": "GASOLINE", "transmission": "AUTOMATIC", "drivetrain": "FWD",
+    "condition": "USED", "engineSizeCc": 1997, "horsepower": 144, "doors": 5, "seats": 5
   },
-  "price": { "amount": 24500, "currency": "AZN", "amountAzn": 24500 },
+  "price": { "amount": 14400, "currency": "USD", "amountAzn": 24480 },
   "conditionFlags": { "hasHit": false, "painted": true, "forParts": false },
   "description": "raw text — masked by ML before storage",
   "media": [
-    { "position": 0, "kind": "IMAGE", "s3Key": "cars/12345/a1b2.jpg", "contentType": "image/jpeg", "bytes": 482113 },
-    { "position": 1, "kind": "VIDEO", "s3Key": "cars/12345/v1.mp4", "contentType": "video/mp4", "bytes": 9123456 }
+    { "position": 0, "kind": "IMAGE", "s3Key": "12345/photos/0b8f2c1e.jpg", "contentType": "image/jpeg",
+      "bytes": 482113, "width": 1600, "height": 1200, "isPrimary": true },
+    { "position": 1, "kind": "VIDEO", "s3Key": "12345/videos/5c6d7e8f.mp4", "contentType": "video/mp4",
+      "bytes": 9123456, "width": null, "height": null, "isPrimary": false }
   ]
 }
 ```
 
-Rules: `media` may be empty; `description` may be null; `sellerId` is pseudonymised by ML on intake
-(HMAC) and never stored raw.
+Rules:
+- Field names and enum values mirror the Spring `Car` / `CarMedia` entities and their Java enums
+  (`FuelType`, `Transmission`, `CarCondition`, `PriceCurrency`, `MileageUnit`, `MediaType`); a
+  contract test fails if they drift apart.
+- `make` / `model` are the names stored on the listing; catalog ids (`generationId`,
+  `modificationId`, `marketId`) are optional because older listings do not have them.
+- `media` may be empty; `description` may be null; `amountAzn` is null when no rate was available.
+- `s3Key` is a key in our own bucket, never a URL (the schema rejects schemes, hosts, leading `/` and `..`).
+- `sellerId` is pseudonymised by ML on intake (HMAC) and never stored raw.
+- Contact name, phone, e-mail, VIN and location are **not** part of the event.
 
 #### `moderation.decided` v1
 
@@ -81,10 +92,11 @@ One event per pipeline stage (`RULES`, `SAFETY`, `POLICY`, `TRUST_GATE`), mirror
 {
   "carId": 12345, "revision": 3, "moderationEventId": 555,
   "stage": "POLICY", "provider": "gemini", "decision": "REJECT",
-  "confidence": 0.91, "reasonCodes": ["NOT_A_CAR"]
+  "confidence": 0.91, "reasonCodes": ["NOT_A_CAR"], "decidedAt": "2026-12-08T10:15:04Z"
 }
 ```
 
+`decision` ∈ `APPROVE`, `REJECT`, `REVIEW`, `FAILED`; `provider` and `confidence` may be null.
 `raw_json` and `message` are **not** sent (may contain PII and are not needed).
 
 #### `admin.decided` v1
@@ -92,9 +104,12 @@ One event per pipeline stage (`RULES`, `SAFETY`, `POLICY`, `TRUST_GATE`), mirror
 ```json
 {
   "carId": 12345, "revision": 3, "moderationEventId": 777,
-  "decision": "APPROVE", "reasonCodes": [], "adminKey": "hmac…", "decidedAt": "2026-12-08T11:00:00Z"
+  "adminUserId": 2, "decision": "APPROVE", "reasonCodes": [], "decidedAt": "2026-12-08T11:00:00Z"
 }
 ```
+
+`decision` ∈ `APPROVE`, `REJECT`. `adminUserId` is pseudonymised by ML on intake with the same HMAC
+key as sellers, so the key lives in one place only. The admin's free-text rejection reason is not sent.
 
 #### `listing.erased` v1 / `user.erased` v1
 
@@ -103,7 +118,15 @@ One event per pipeline stage (`RULES`, `SAFETY`, `POLICY`, `TRUST_GATE`), mirror
 { "userId": 987, "erasedAt": "2026-12-09T08:00:00Z", "reason": "ACCOUNT_DELETED" }
 ```
 
-`reason` ∈ `OWNER_DELETED`, `ADMIN_DELETED`, `DRAFT_EXPIRED`, `ACCOUNT_DELETED`, `LEGAL_REQUEST`.
+`listing.erased.reason` ∈ `OWNER_DELETED`, `ADMIN_DELETED`, `DRAFT_EXPIRED`, `LEGAL_REQUEST`.
+`user.erased.reason` ∈ `ACCOUNT_DELETED`, `ADMIN_DELETED`, `LEGAL_REQUEST`.
+
+### 1.5 Schema files and examples
+
+All schemas, valid and invalid examples, and the closed-object / no-URL / enum-parity rules are in
+[contracts/ml-events/README.md](../../contracts/ml-events/README.md). The envelope schema
+(`envelope.v1.schema.json`) uses camelCase names for the outbox columns
+(`event_type` → `eventType`, …); the consumer maps the row to it before validating.
 
 ## 2. Internal HTTP API
 

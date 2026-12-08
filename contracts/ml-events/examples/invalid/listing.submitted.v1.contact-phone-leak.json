@@ -1,0 +1,22 @@
+{
+  "carId": 1,
+  "revision": 1,
+  "sellerId": 1,
+  "sellerType": "PRIVATE",
+  "submittedAt": "2026-12-08T10:15:00Z",
+  "contactPhone": "+994501234567",
+  "vehicle": {
+    "make": "Kia",
+    "model": "Rio",
+    "year": 2015,
+    "mileage": 120000,
+    "mileageUnit": "km",
+    "color": "black",
+    "fuelType": "GASOLINE",
+    "transmission": "AUTOMATIC"
+  },
+  "price": { "amount": 12000, "currency": "AZN", "amountAzn": 12000 },
+  "conditionFlags": { "hasHit": false, "painted": false, "forParts": false },
+  "description": null,
+  "media": []
+}

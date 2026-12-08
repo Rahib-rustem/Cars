@@ -1,0 +1,8 @@
+{
+  "id": "not-a-uuid",
+  "eventType": "listing.erased",
+  "schemaVersion": 1,
+  "aggregateId": 12345,
+  "occurredAt": "2026-12-09T08:00:00Z",
+  "payload": {}
+}

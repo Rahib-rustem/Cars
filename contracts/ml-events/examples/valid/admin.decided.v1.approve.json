@@ -1,0 +1,9 @@
+{
+  "carId": 12345,
+  "revision": 3,
+  "moderationEventId": 777,
+  "adminUserId": 2,
+  "decision": "APPROVE",
+  "reasonCodes": [],
+  "decidedAt": "2026-12-08T11:00:00Z"
+}

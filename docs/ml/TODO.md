@@ -45,7 +45,7 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 
 | Id | Task | Acceptance criteria | Deps | Size | Status |
 |---|---|---|---|---|---|
-| ML-INT-01 | `contracts/ml-events/` JSON Schemas v1 + examples for all 5 event types | Schemas validate examples; reviewed by backend owner | — | S | ⬜ |
+| ML-INT-01 | `contracts/ml-events/` JSON Schemas v1 + examples for all 5 event types | Schemas validate examples; reviewed by backend owner | — | S | 🔄 6 schemas, 9 valid + 13 invalid examples and contract tests done; awaiting backend-owner review |
 | ML-INT-02 | Spring: Flyway `ml_outbox_events`, `MlOutboxPublisher`, feature flag | Unit + JUnit contract test vs schemas; flag default off | INT-01 | M | ⬜ |
 | ML-INT-03 | Spring: publish from moderation stages, admin decisions, deletions (listing, draft expiry, account) in same TX | Integration test: rollback of moderation TX ⇒ no event; every path emits | INT-02 | M | ⬜ |
 | ML-INT-04 | Spring: revision counter per listing submission | Resubmit increments; covered by test | INT-02 | S | ⬜ |
