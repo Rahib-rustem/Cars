@@ -13,7 +13,16 @@ before code is written; once code exists, the documents must match it (a mismatc
    from a listing's photos, videos and text.
 2. **Image-first listing creation** (future): the seller uploads photos first; make, model, generation,
    colour, body type and year range are autofilled. **Current priority: training the models.**
-3. **Price suggestion** and **description drafting** (later phase).
+3. **Know cars as well as our catalogue does**: recognise the vehicle (is it really a vehicle, which
+   side/angle/part is shown, make → model → generation incl. restyling, colour, body type) and check it
+   against the catalogue ([VISION_PIPELINE](VISION_PIPELINE.md), [CATALOG](CATALOG.md)).
+4. **Understand descriptions**: contact evasion, abuse, fraud, what the text says about the car and
+   whether it contradicts the form or the photos ([TEXT_PIPELINE](TEXT_PIPELINE.md)).
+5. **Natural-language search**: turn a typed wish into the existing search filters ([SEARCH](SEARCH.md)).
+6. **Price suggestion** and **description drafting** (later phase).
+
+All of it is **observation and learning first**: ML never changes the existing listing, moderation or
+search flow ([ADR-0009](adr/0009-observer-only-integration.md)); every new ML feature is additive and flagged.
 
 ## Key decisions
 
@@ -27,12 +36,18 @@ before code is written; once code exists, the documents must match it (a mismatc
 | 6 | ML data lives in a dedicated Postgres **`ml` schema** and dedicated R2 prefixes | [ADR-0006](adr/0006-data-ownership.md) |
 | 7 | Object detection first, then one shared backbone with small task heads | [ADR-0007](adr/0007-detection-first-shared-backbone.md) |
 | 8 | Future listing form starts with photo upload and autofills fields from them | [ADR-0008](adr/0008-image-first-listing-form.md) |
+| 9 | ML is an **observer only**; the existing process never changes; outbox failures are isolated | [ADR-0009](adr/0009-observer-only-integration.md) |
+| 10 | The vehicle **catalogue is the label space** and a knowledge source for every model | [ADR-0010](adr/0010-catalogue-as-label-space.md) |
+| 11 | **Natural-language search** with own models producing existing search filters (never SQL) | [ADR-0011](adr/0011-natural-language-search.md) |
 
 ## Documents (reading order)
 
 | File | Contents |
 |---|---|
 | [VISION_PIPELINE.md](VISION_PIPELINE.md) | What we train on photos: detection, view, make/model/generation, colour, quality; data sources; training order; future image-first form |
+| [CATALOG.md](CATALOG.md) | How the vehicle catalogue becomes labels, constraints and vocabulary; versioning and remaps |
+| [TEXT_PIPELINE.md](TEXT_PIPELINE.md) | What we learn from descriptions: moderation, entities, condition claims, consistency |
+| [SEARCH.md](SEARCH.md) | Natural-language search: parsing to filters, models, learning loop, gates |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Components, end-to-end flows, boundaries, integration points |
 | [DATA_MODEL.md](DATA_MODEL.md) | The `ml` schema: every table, column, index, invariant; label sources; data lifecycle |
 | [SERVICE_STRUCTURE.md](SERVICE_STRUCTURE.md) | Folder layout, code layers, dependency rules, coding standards |

@@ -6,7 +6,7 @@
 
 ## Summary
 
-115 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 105. This file is updated in the same
+141 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 131. This file is updated in the same
 commit as the code that covers a case.
 
 ## ING — Event intake
@@ -39,6 +39,38 @@ These cases are Spring tests (JUnit) written with ML-INT-02/03.
 | OBS-03 | Payload cannot be serialised or fails the schema | Event skipped and logged; caller unaffected (publisher never throws) | Spring unit | 📝 |
 | OBS-04 | Moderation transaction rolls back for its own reasons | No outbox row (no event for something that did not happen) | Spring integration | 📝 |
 | OBS-05 | ML service down for hours | Spring unaffected; rows accumulate; ML catches up in order | E | 📝 |
+
+## CAT — Catalogue in ML
+
+| Id | Case | Expected behaviour | Test | Status |
+|---|---|---|---|---|
+| CAT-01 | Catalogue unchanged between syncs | Same content hash; no new version | I | 📝 |
+| CAT-02 | Two makes/models merged by the catalogue check | `catalog_remaps` (`merged`); labels follow the new id on dataset rebuild | I | 📝 |
+| CAT-03 | Node deleted without successor | Its labels become `needs_review`; never silently dropped | I | 📝 |
+| CAT-04 | Catalogue views unavailable (migration not yet deployed) | Sync skipped with alert; intake continues with names only | I | 📝 |
+| CAT-05 | Name variants: case, diacritics, `Mercedes Benz` / `Mercedes-Benz`, Cyrillic | Resolved to one make id (`exact`) | U (hypothesis) | 📝 |
+| CAT-06 | Colloquial alias ("Mers", "Kamri", "Prado") | Resolved via `catalog_aliases` (`alias`) | U | 📝 |
+| CAT-07 | Unknown or ambiguous name | `unresolved`; no identity label from the seller | U | 📝 |
+| CAT-08 | Year outside the generation's years, or doors/seats/fuel not in any modification | Constraint violation recorded; seller label down-weighted | U | 📝 |
+| CAT-09 | Predicted model not under predicted make | Impossible by masking; test asserts hierarchy | U | 📝 |
+| CAT-10 | Make still under catalogue verification | Fine-grained heads not trained for it; make-level head allowed | U | 📝 |
+
+## SRCH — Natural-language search
+
+| Id | Case | Expected behaviour | Test | Status |
+|---|---|---|---|---|
+| SRCH-01 | "40 min", "40k", "40 000", "$30k", "30 min dollar" | Correct amount and currency | U (hypothesis) | 📝 |
+| SRCH-02 | "2015-dən", "2015-2018 arası", "2018-ə qədər", "от 2015" | Correct year range | U | 📝 |
+| SRCH-03 | Contradictory range ("2020-dən 2015-ə qədər") | Range swapped or dropped with a visible chip; never zero results silently | U | 📝 |
+| SRCH-04 | Mileage in miles, price in EUR | Converted the same way as the filter form | U | 📝 |
+| SRCH-05 | Typos and transliteration ("tayota prada", "мерс") | Resolved via spelling model + aliases | U, M | 📝 |
+| SRCH-06 | Mixed languages in one query | Parsed; language tag `mixed` | U | 📝 |
+| SRCH-07 | Low-confidence slot | Slot omitted, word kept in `unparsed` | U | 📝 |
+| SRCH-08 | Parser timeout or error | Falls back to keyword search; user sees results | I, E | 📝 |
+| SRCH-09 | Injection-looking input (`' OR 1=1`, `<script>`) | Treated as text; only schema-valid filters reach Spring | U, C | 📝 |
+| SRCH-10 | Phone number or abuse in a query | Masked before logging; no filter produced from it | U | 📝 |
+| SRCH-11 | Empty or one-word query ("BMW") | Make filter only; same result as the form | U | 📝 |
+| SRCH-12 | Vague wish only ("ailə üçün maşın") | Attribute template applied as removable chips | U, M | 📝 |
 
 ## MED — Media handling
 
@@ -74,6 +106,10 @@ These cases are Spring tests (JUnit) written with ML-INT-02/03.
 | TXT-06 | Emojis, zero-width chars, homoglyphs (Cyrillic `а` vs Latin `a`) used to evade | Normalised (NFKC + confusables) before inference | U | 📝 |
 | TXT-07 | Same text across many listings | `text_hash` equal; flagged as duplicate text | U | 📝 |
 | TXT-08 | Profanity inside a legitimate word (Scunthorpe problem) | Not flagged (golden-set examples) | M | 📝 |
+| TXT-09 | Phone spelled out or split ("sıfır əlli bir iki üç…", "050 ... 12 / 34") | `text.contact_evasion = obfuscated` | M | 📝 |
+| TXT-10 | Form says "not hit / not painted", text says "arxa qapı rənglənib" | `text.consistency` reports the contradiction with the span; no auto-reject | U, M | 📝 |
+| TXT-11 | Text mentions a different make/model than the form (e.g. "Camry" vs form "Corolla") | Contradiction reported; ids resolved via catalogue | U | 📝 |
+| TXT-12 | Text names a generation code or restyling ("E39", "restaylinq", "dorestaylinq") | Mapped to the catalogue generation; mismatch with form year reported | U | 📝 |
 
 ## LBL — Labels
 

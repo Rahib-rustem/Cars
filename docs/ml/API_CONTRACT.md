@@ -45,7 +45,7 @@ Both sides validate against these files in tests ([TESTING §4](TESTING.md#4-con
 #### `listing.submitted` v1
 
 Emitted when a listing enters moderation (create or edit-resubmit), in the same transaction behind a
-savepoint: a publish failure never affects moderation ([ADR-0002](adr/0002-outbox-integration.md)).
+savepoint: a publish failure never affects moderation ([ADR-0009](adr/0009-observer-only-integration.md)).
 
 ```json
 {

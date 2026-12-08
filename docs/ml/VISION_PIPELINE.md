@@ -7,8 +7,9 @@
 The vision pipeline turns listing photos into structured facts:
 
 1. **Is this really a vehicle, and what exactly is in the photo?** (object detection)
-2. **Which part of the vehicle is shown?** (view: front, rear, interior, dashboard …)
-3. **Which vehicle is it?** (make → model → generation → year range, body type)
+2. **Which part of the vehicle is shown, and how was the photo taken?** (view: front, rear, sides, the four
+   corners, interior, dashboard, lights, wheels …; framing: whole vehicle, partial, close-up)
+3. **Which vehicle is it?** (make → model → generation incl. restyling → year range, body type — always as catalogue ids, [CATALOG](CATALOG.md))
 4. **What does it look like?** (exterior colour, later interior colour)
 5. **Is the photo acceptable?** (quality, screenshots, watermarks, text/phone numbers in the image, plates)
 
@@ -109,6 +110,14 @@ Notes:
 - Classes: `ok`, `blurry`, `too_dark`, `screenshot`, `photo_of_screen`, `collage`, `watermark_other_site`, `stock_or_render`.
 - S0 metrics handle blur/exposure without ML; the model covers the rest.
 
+### 3.6a `image.framing` — how the photo was taken
+
+- Classes: `full_vehicle`, `partial_vehicle` (vehicle cut by the frame), `closeup`, `multiple_vehicles`.
+- Plus two light attributes from the same head: `setting` (`outdoor`, `indoor_showroom`, `indoor_other`)
+  and `light` (`day`, `night_or_dark`).
+- Derived from the detection box (position, size, truncation) + a small head; used for cover choice,
+  seller photo advice and to weight images in `listing.identity` (full exterior views count most).
+
 ### 3.7 `image.ocr` (later)
 
 - Text recognition on `text_region` and `instrument_cluster` crops: phone numbers in images (rule evasion),
@@ -145,6 +154,7 @@ Cost on CPU per image (target): detector ~60 ms + backbone ×2 (image + crop) ~8
 |---|---|---|
 | Our listings (photos + seller choices) | all tasks | Main source; volume is currently low |
 | Admin decisions | moderation labels | Automatic |
+| Catalogue generation/modification photos (own data, [CATALOG §4](CATALOG.md#4-catalogue-knowledge-as-training-signal)) | make/model/generation reference images, restyling pairs | Only from verified catalogue versions |
 | Annotators (Label Studio) | view, quality, golden sets, boxes | Time cost |
 | Partner dealers' photo archives | make/model/colour/view | Only with written consent and a licence to use for training |
 | Own photography (team at dealerships/markets) | view, make/model | Consent of the owner; plates blurred |

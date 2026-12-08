@@ -86,7 +86,9 @@ The raw payload is not stored here (duplication and PII); the snapshot tables ar
 | `seller_type` | enum | no | `PRIVATE`, `DEALER` |
 | `submitted_at` | `timestamptz` | no | |
 | `make_id`, `model_id`, `generation_id`, `modification_id` | `text` | yes | Catalogue ids (seller's choice) |
-| `make_name`, `model_name` | `text` | yes | For models not in the catalogue |
+| `make_name`, `model_name` | `text` | yes | Names as sent by Spring |
+| `catalogue_version` | `char(64)` | yes | Catalogue version used to resolve ids ([CATALOG](CATALOG.md)) |
+| `resolution` | enum | no | `exact`, `alias`, `unresolved` — unresolved names give no identity label |
 | `year` | `smallint` | yes | |
 | `body_type`, `color`, `fuel_type`, `transmission`, `drivetrain` | `text` | yes | |
 | `mileage_km` | `int` | yes | Miles converted to km |
@@ -168,12 +170,22 @@ Near-duplicate lookup by Hamming distance: `bit_count(phash # $1) <= 6` (with a 
 | `image.make` | MEDIA (crop) | catalogue `make_id` + `other` | trained |
 | `image.model` | MEDIA (crop) | catalogue `model_id` (masked by make) + `other` | trained |
 | `image.generation` | MEDIA (crop) | catalogue `generation_id` (masked by model) | trained |
+| `image.framing` | MEDIA | `full_vehicle`, `partial_vehicle`, `closeup`, `multiple_vehicles` + `setting`, `light` | trained |
 | `image.ocr` | MEDIA (box) | recognised text + type (`phone`, `odometer`, `other`) | later |
 | `image.damage`, `image.interior_color` | MEDIA | — | later |
 | `video.*` | MEDIA (VIDEO) | aggregate of frame results for each image task | with image tasks |
 | `text.topic` | SNAPSHOT | `vehicle_ad`, `off_topic` | trained |
 | `text.toxicity` | SNAPSHOT | `ok`, `insult`, `sexual`, `violence`, `hate` (multi-label) | trained |
 | `text.fraud` | SNAPSHOT | `ok`, `suspicious` | later |
+| `text.contact_evasion` | SNAPSHOT | `none`, `phone`, `messenger`, `link`, `obfuscated` | trained ([TEXT_PIPELINE](TEXT_PIPELINE.md)) |
+| `text.entities` | SNAPSHOT | spans → catalogue ids / values (make, model, generation code, year, engine, mileage, price, colour, option, damage part) | trained |
+| `text.condition_claims` | SNAPSHOT | multi-label claims (accident-free, painted/replaced parts, customs, owners, service) | trained |
+| `text.options` | SNAPSHOT | catalogue `EXTRA` ids | trained |
+| `text.consistency` | SNAPSHOT | contradictions with form/photos + reason | aggregate |
+| `text.quality` | SNAPSHOT | `informative`, `too_short`, `copy_paste_template`, `keyword_spam` | trained |
+| `search.slots` | QUERY | filter slots → existing search parameters ([SEARCH](SEARCH.md)) | trained |
+| `search.attributes` | QUERY | vague wishes (`ECONOMICAL`, `FAMILY`, …) → curated filter templates | trained |
+| `search.embedding` | QUERY / SNAPSHOT | vector for semantic re-ranking | trained |
 | `listing.identity` | SNAPSHOT | aggregated make/model/generation + confidence | aggregate |
 | `listing.color`, `listing.photo_coverage`, `listing.same_vehicle`, `listing.seller_mismatch` | SNAPSHOT | see [VISION_PIPELINE §2](VISION_PIPELINE.md#listing-level-aggregation-per-snapshot) | aggregate |
 | `listing.moderation` | SNAPSHOT | `approve`, `reject`, `review` + reason codes | aggregate |

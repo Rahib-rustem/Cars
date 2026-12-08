@@ -19,11 +19,12 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | **M2 Training platform** | Labelling, dataset versions, embeddings store, reproducible training and evaluation | A dummy head trains end-to-end from a frozen dataset and registers in the registry |
 | **M3 Vision models** | Detection, view, body type, colour, quality, plates, make → model → generation ([VISION_PIPELINE §6](VISION_PIPELINE.md#6-training-order)) | Each model passes offline gates and runs in SHADOW |
 | **M4 Shadow in production + measurement** | All vision models run on every new listing; accuracy dashboard | Product owner reads agreement/confusion per task |
-| **M5 Text moderation** | `text.topic`, `text.toxicity` in shadow | Same as M4 for text |
+| **M5 Text understanding** | Moderation (`topic`, `toxicity`, `contact_evasion`) and understanding (`entities`, `condition_claims`, `options`, `consistency`) in shadow ([TEXT_PIPELINE](TEXT_PIPELINE.md)) | Same as M4 for text |
 | **M6 Assist → Auto → LLM gate** | ML hints for admins, then auto-decisions, then per-check LLM decision | Gates in [MODEL_LIFECYCLE §5](MODEL_LIFECYCLE.md#5-release-stages) |
 | **M7 Upload-time checks** | Phase-2 synchronous checks on upload | p95 ≤ 500 ms, fail-open |
 | **M8 Image-first listing form** | Photos first, autofill on web and mobile | ADR-0008 gates; A/B result reviewed |
 | **M9 Price & description** | Separate specs approved and delivered | Per spec |
+| **M10 Natural-language search** | Typed wishes → existing search filters, chips, learning loop ([SEARCH](SEARCH.md)) | Gates in SEARCH §6; flagged rollout |
 
 ## M0 — Foundation
 
@@ -58,6 +59,10 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | ML-MED-02 | Video frame extraction (ffmpeg, sampling policy, timeouts) | MED-12…MED-15 green | MED-01 | M | ⬜ |
 | ML-ERA-01 | Erasure use cases + R2 ref-count deletion + erasure_log | ERA-01…ERA-05 green; lag metric | ING-02, MED-01 | M | ⬜ |
 | ML-ERA-02 | Daily reconciliation: erase ML data of listings/users that no longer exist in Spring (covers lost erasure events) | ERA-07 green | ERA-01 | S | ⬜ |
+| ML-CAT-01 | Spring: additive read-only `ml_catalog_*` views + grant to the ml role ([ADR-0010](adr/0010-catalogue-as-label-space.md)) | Views return the full catalogue; no change to tables or verify/sync code; existing tests green | — | S | ⬜ |
+| ML-CAT-02 | ML catalogue sync: `catalog_versions`, `catalog_nodes`, `catalog_remaps` (hash-based versions) | CAT-01…CAT-04 green | CAT-01, DATA-01 | M | ⬜ |
+| ML-CAT-03 | Name → id resolution + `catalog_aliases` (normalisation, transliteration) on intake | CAT-05…CAT-07 green | CAT-02, ING-02 | M | ⬜ |
+| ML-CAT-04 | Catalogue constraints library (hierarchy, years, modification specs, doors from body name) | CAT-08…CAT-09 green | CAT-02 | M | ⬜ |
 | ML-OPS-01 | Enable outbox flag in prod; 7-day soak | Exit criteria of M1 met | all above | S | ⬜ |
 | ML-OPS-04 | Legal: ToS/privacy update for ML use of listing content; retention of models trained on erased data | Written sign-off; ToS updated on site | — | M | ⬜ |
 
@@ -122,6 +127,10 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | ML-TXT-01 | Golden sets for `text.topic`, `text.toxicity` (az/ru/en) | Frozen; κ ≥ 0.8 | LAB-03 | L | ⬜ |
 | ML-TXT-02 | XLM-R fine-tune, ONNX export (int8 quantised), register SHADOW | Offline gates; TXT-08 green | TXT-01, TRN-01 | L | ⬜ |
 | ML-TXT-03 | Include text in decision policy v2 | Policy tests updated | TXT-02 | S | ⬜ |
+| ML-TXT-04 | `text.contact_evasion` (spelled-out numbers, messengers, obfuscation) | Golden set F1 ≥ 0.95; TXT-09 green | DATA-02 | M | ⬜ |
+| ML-TXT-05 | `text.entities` with catalogue gazetteer (token classification) | Entity F1 ≥ 0.90 (az/ru); ids resolved via CAT-03 | CAT-03, LAB-03 | L | ⬜ |
+| ML-TXT-06 | `text.condition_claims`, `text.options` | Golden set targets agreed (D-09) | TXT-05 | L | ⬜ |
+| ML-TXT-07 | `text.consistency` (text ↔ form ↔ photos) | TXT-10, TXT-11 green; never rejects alone | TXT-06, VIS-10 | M | ⬜ |
 
 ## M6 — Assist, Auto, LLM gate
 
@@ -149,6 +158,17 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 Separate specifications first: `docs/ml/specs/price.md`, `docs/ml/specs/description.md` (goal, flow,
 data, cost, test set, acceptance threshold, failure modes).
 
+## M10 — Natural-language search
+
+| Id | Task | Acceptance criteria | Deps | Size | Status |
+|---|---|---|---|---|---|
+| ML-SRCH-01 | Spec + `contracts/ml-search/` filter schema mirroring the existing search parameters | Approved; schema contract test vs `CarSpecification.filter` params | CAT-03 | M | ⬜ |
+| ML-SRCH-02 | Rule layer: numbers, ranges, currency, units, years (az/ru/en) | SRCH-01…SRCH-06 green (hypothesis) | SRCH-01 | M | ⬜ |
+| ML-SRCH-03 | Synthetic query set from catalogue templates + golden set of real queries | Frozen per language | CAT-02 | M | ⬜ |
+| ML-SRCH-04 | `search.slots` + `search.attributes` models, ONNX | Gates in [SEARCH §6](SEARCH.md#6-quality-gates) | SRCH-03, TXT-05 | L | ⬜ |
+| ML-SRCH-05 | Spring endpoint + UI chips behind a flag; fallback to keyword search | SRCH-07…SRCH-10 green; existing search unchanged | SRCH-04 | L | ⬜ |
+| ML-SRCH-06 | Learning loop: chip edits, clicks → labels (no user id, rotating session pseudonym) | Raw logs purged after 90 days (test); k ≥ 5 rule for kept examples; privacy policy updated | SRCH-05 | M | ⬜ |
+
 ## Open decisions (owner: product)
 
 | Id | Decision | Needed by |
@@ -161,3 +181,7 @@ data, cost, test set, acceptance threshold, failure modes).
 | D-06 | ToS/legal (ML-OPS-04) | before training on prod data |
 | D-07 | Approach partner dealers for photo archives under consent (ML-DATA-09) | M2 |
 | D-08 | Accuracy targets per autofill field (e.g. make ≥ 95 % precision when filled) | M3 |
+| D-09 | Targets for `text.condition_claims` / `text.options` and how contradictions are shown to admins | M5 |
+| D-10 | ✅ Decided 2026-12-08: every query (precise or vague) → one structured filter object (e.g. `{brand, model, year, transmission, color, max_price}`), mapped to the search API; templates in [SEARCH §4](SEARCH.md#4-models) | M10 |
+| D-11 | ✅ Decided 2026-12-08: catalogue photos are our own data and may be used for training, from verified catalogue versions only (check finishes in days) | M3 |
+| D-12 | ✅ Decided 2026-12-08 (best practice): no user link, 24 h session pseudonym, raw logs 90 days, k ≥ 5 or reviewed for longer, aggregates kept; privacy-policy wording still to write | M10 |

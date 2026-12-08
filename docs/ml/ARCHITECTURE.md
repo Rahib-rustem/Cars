@@ -102,7 +102,7 @@ Rules:
 - The outbox write is one INSERT in the moderation transaction, isolated by a savepoint: if the
   moderation rolls back, the event goes with it; if the INSERT fails, only the savepoint rolls back,
   the failure is logged and counted, and moderation commits exactly as it would without ML
-  ([ADR-0002](adr/0002-outbox-integration.md)). There is no network call.
+  ([ADR-0009](adr/0009-observer-only-integration.md)). There is no network call.
 - With `app.ml.outbox.enabled=false` (default) the publisher does nothing at all.
 - If ML is down, events accumulate in the outbox and are processed in order when it returns.
 
