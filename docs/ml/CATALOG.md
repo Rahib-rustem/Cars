@@ -72,6 +72,7 @@ as a list (e.g. "generation X photos look like generation Y") for a human decisi
 
 ## 6. What is not allowed
 
-- Training on data scraped from other marketplaces (including turbo.az) — never.
+- Using third-party photos outside the rules of [ADR-0014](adr/0014-bootstrap-image-data.md) (training
+  only, private, provenance-tagged, never published).
 - Writing to catalogue tables or calling the catalogue verify/sync code from ML.
 - Storing or fetching external image URLs.

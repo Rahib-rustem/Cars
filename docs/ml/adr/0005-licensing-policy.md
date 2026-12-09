@@ -1,6 +1,6 @@
 # ADR-0005 — Open, commercially usable code and weights only
 
-- Status: Accepted
+- Status: Accepted · dataset rule for training photos superseded by [ADR-0014](0014-bootstrap-image-data.md)
 - Date: 2026-12-08
 
 ## Context

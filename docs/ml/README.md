@@ -41,6 +41,7 @@ search flow ([ADR-0009](adr/0009-observer-only-integration.md)); every new ML fe
 | 11 | **Natural-language search** with own models producing existing search filters (never SQL) | [ADR-0011](adr/0011-natural-language-search.md) |
 | 12 | **Release by capability**: each product use goes live on its own as soon as its gates pass | [ADR-0012](adr/0012-capability-level-release.md) |
 | 13 | **Faces and plates never shown**: blurred in training data and on published photos | [ADR-0013](adr/0013-face-and-plate-blurring.md) |
+| 14 | **Bootstrap photos for training only**: never stored (embeddings only), provenance-tagged, source mark never learnt | [ADR-0014](adr/0014-bootstrap-image-data.md) |
 
 ## Documents (reading order)
 
@@ -80,4 +81,5 @@ search flow ([ADR-0009](adr/0009-observer-only-integration.md)); every new ML fe
 - ML never modifies a listing or its status. Only Spring applies decisions (and in phase 1 none are applied).
 - ML is never exposed to the public internet and never responds to end users directly.
 - ML never calls an LLM. Gemini/OpenAI calls stay in Spring.
-- ML never ingests data scraped from turbo.az or any other third-party site.
+- ML never shows, publishes or serves third-party photos. Local-market bootstrap photos are used for
+  training only, under the rules of [ADR-0014](adr/0014-bootstrap-image-data.md).

@@ -84,6 +84,11 @@ goes to production as soon as its own gates pass, independently of the rest.
 | ML-TRN-03 | Training hosts: Mac (MPS) profile + Runpod profile (`Dockerfile.train`), data pulled from R2 and wiped after run | Same config gives same metrics (± tolerance) on both | TRN-01 | M | ⬜ |
 | ML-DATA-07 | Plate/face blurring of every dataset copy ([ADR-0013](adr/0013-face-and-plate-blurring.md), D-05) | No unblurred plate/face in dataset prefix (sampled audit); VIS-17 green | VIS-01 | S | ⬜ |
 | ML-DATA-09 | Extra data sources under written consent; intake tool + licence record. Partner-dealer archives postponed (D-07); alternatives to be assessed | Consent template approved; first batch ingested with provenance | OPS-04 | M | ⏸ postponed (D-07) |
+| ML-BOOT-01 | Spec [specs/bootstrap-data.md](specs/bootstrap-data.md): ordered target list (most listed first, then all), phases A–D, rate limits, provenance fields ([ADR-0014](adr/0014-bootstrap-image-data.md)) | Approved by product owner | — | S | 🔄 approved; discovery request (§11) pending |
+| ML-BOOT-02 | Bootstrap collector job in `ml/` via the existing catalogue API (catalogue verify/sync code untouched): rate-limited, resumable, in-memory only (fetch → crop → mask → 4–6 augmented embeddings → discard), dedup sha256, `source = bootstrap`, no image or external URL stored | BOOT-01…BOOT-04, BOOT-07 green | BOOT-01, VIS-01, VIS-03 | L | ⬜ |
+| ML-BOOT-03 | Weak labels: source attributes → catalogue ids via aliases (ADR-0010); unresolved kept unlabeled | Mapping report; BOOT-05 green | BOOT-02, CAT-03 | M | ⬜ |
+| ML-BOOT-04 | Source-mark handling: mark-region detector/template, in-memory masking inside crops, random erasing; on-demand re-fetch for labelling (shown, not stored) | BOOT-06, BOOT-11 green | BOOT-02 | M | ⬜ |
+| ML-BOOT-05 | Release gates for bootstrap-trained models: mark invariance < 1 %, source probe ≤ 0.55, own-photo golden set; bootstrap share per model version | BOOT-08…BOOT-10 green; gates enforced in registry | BOOT-04, TRN-02 | M | ⬜ |
 
 ## M3 — Vision models
 
@@ -197,3 +202,4 @@ data, cost, test set, acceptance threshold, failure modes).
 | D-10 | ✅ Decided 2026-12-08: every query (precise or vague) → one structured filter object (e.g. `{brand, model, year, transmission, color, max_price}`), mapped to the search API; templates in [SEARCH §4](SEARCH.md#4-models) | M10 |
 | D-11 | ✅ Decided 2026-12-08: catalogue photos are our own data and may be used for training, from verified catalogue versions only (check finishes in days) | M3 |
 | D-12 | ✅ Decided 2026-12-08 (best practice): no user link, 24 h session pseudonym, raw logs 90 days, k ≥ 5 or reviewed for longer, aggregates kept; privacy-policy wording still to write | M10 |
+| D-13 | ✅ Decided 2026-12-09: local-market photos via the catalogue API may be used **for training only** (never published, **no image stored in DB/R2/disk — embeddings and labels only**, provenance-tagged, source mark never learnt); legal risk explained and accepted ([ADR-0014](adr/0014-bootstrap-image-data.md)) | M2 |

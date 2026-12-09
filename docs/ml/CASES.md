@@ -6,7 +6,7 @@
 
 ## Summary
 
-154 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 144. This file is updated in the same
+165 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 155. This file is updated in the same
 commit as the code that covers a case.
 
 ## ING — Event intake
@@ -88,6 +88,22 @@ These cases are Spring tests (JUnit) written with ML-INT-02/03.
 | CAP-08 | Listing or account erased | Original and blurred variant both deleted | I | 📝 |
 | CAP-09 | Plate detector misses a plate in shadow | Counted against recall gate; capability not promoted while recall < target | U | 📝 |
 | CAP-10 | Text says "no accidents, original paint"; a photo is classified `damage_closeup` | Admin sees a contradiction badge with the quote and the photo; no automatic decision (D-09) | U, E | 📝 |
+
+## BOOT — Bootstrap image data (ADR-0014)
+
+| Id | Case | Expected behaviour | Test | Status |
+|---|---|---|---|---|
+| BOOT-01 | Collector interrupted mid-run | Resumes from the last completed item; no duplicates | I | 📝 |
+| BOOT-02 | Source connection stalls (idle keep-alive) | Per-request timeout; retried with backoff; run continues | I | 📝 |
+| BOOT-03 | Same photo appears in two source listings | Embedded once (sha256); both label sets kept | U | 📝 |
+| BOOT-04 | Any stored row or log line contains an external URL | Rejected before write; only our own path stored | U | 📝 |
+| BOOT-05 | Source model name not in our catalogue | Left unlabeled for make/model; still usable for view; reported | U | 📝 |
+| BOOT-06 | Source mark inside the vehicle crop | Masked in memory before embedding; both masked and unmasked embeddings kept for the invariance gate | U | 📝 |
+| BOOT-07 | After a collector run | No image bytes in DB, R2, local disk, temp dirs or logs (scan test); only embeddings + labels | I | 📝 |
+| BOOT-08 | Model changes prediction when mark region is masked on > 1 % of sample | Release gate fails | U | 📝 |
+| BOOT-09 | Source probe on embeddings reaches balanced accuracy > 0.55 | Release gate fails | U | 📝 |
+| BOOT-10 | Model passes on bootstrap test set but fails own-photo golden set | Not released | U | 📝 |
+| BOOT-11 | Annotator opens a bootstrap example that the source has removed | Shown as unavailable; example keeps its labels or is dropped; nothing stored | U | 📝 |
 
 ## MED — Media handling
 

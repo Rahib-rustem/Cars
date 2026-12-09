@@ -171,7 +171,7 @@ Cost on CPU per image (target): detector ~60 ms + backbone ×2 (image + crop) ~8
 | Partner dealers' photo archives | make/model/colour/view | Only with written consent and a licence to use for training |
 | Own photography (team at dealerships/markets) | view, make/model | Consent of the owner; plates blurred |
 | Public datasets | only those with commercial licences | Stanford Cars, CompCars, VMMRdb are research/non-commercial → **not used** |
-| Third-party marketplaces (e.g. turbo.az) | — | **Never** |
+| Local-market bootstrap photos via the catalogue API ([ADR-0014](adr/0014-bootstrap-image-data.md)) | view, make/model/generation, colour, body type — local fleet | Training only; **no image stored anywhere** — processed in memory, only embeddings + labels kept; `source = bootstrap`; crop + mark masking; never published |
 
 The bottleneck is data volume, not compute. The plan therefore starts with tasks that need little
 data (view, colour, body type, make) and adds model/generation as listings accumulate.

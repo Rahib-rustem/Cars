@@ -99,5 +99,5 @@ model suite: triggered by changes in training/, runtime/, imaging/, or a new mod
 ## 9. Test data rules
 
 - No real user data in git, ever. Fixtures are synthetic or licence-clean (sources listed in `tests/fixtures/LICENSES.md`).
-- No images scraped from third-party sites.
+- No third-party images in git or anywhere else (bootstrap photos are never stored, ADR-0014).
 - Tests that need production-like data run against anonymised staging snapshots, not prod.
