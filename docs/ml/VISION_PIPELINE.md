@@ -40,7 +40,7 @@ image
  │        heads on the crop embedding (exterior views only): image.make, image.model,
  │                                         image.generation, image.color, image.body_type
  │
- └─ S4  Post-processing: plate blurring for dataset copies, OCR on text_region boxes (image.ocr)
+ └─ S4  Post-processing: plate/face blurring (dataset copies; published photos via ADR-0013), OCR on text_region boxes (image.ocr)
 ```
 
 ### Listing-level aggregation (per snapshot)
@@ -64,6 +64,8 @@ image
   `car`, `truck`, `bus`, `motorcycle`, `person` without any training.
 - Later fine-tune adds `licence_plate`, `text_region` (phone numbers written on paper or the car),
   `logo_watermark` — requires ~1 000–2 000 images with drawn boxes.
+- `face`: pretrained face detector (permissive licence) for privacy blurring
+  ([ADR-0013](adr/0013-face-and-plate-blurring.md)).
 - **Not used:** Ultralytics YOLO (AGPL-3.0, see [ADR-0005](adr/0005-licensing-policy.md)).
 
 ### 3.2 `image.view` — which part of the vehicle (first model we train)
@@ -117,6 +119,16 @@ Notes:
   and `light` (`day`, `night_or_dark`).
 - Derived from the detection box (position, size, truncation) + a small head; used for cover choice,
   seller photo advice and to weight images in `listing.identity` (full exterior views count most).
+
+### 3.6b Product uses of view and framing (released per capability, [ADR-0012](adr/0012-capability-level-release.md))
+
+- **`cover.auto_replace`**: when the seller's cover (thumbnail) photo is not a good exterior view
+  (e.g. `trunk`, `rear`, `interior`, `closeup`, `not_vehicle`), the system uses the best
+  `front`/`front_left`/`front_right` `full_vehicle` photo of the same listing instead. Never replaces with
+  a photo of another listing; if no good front view exists, the seller's cover stays. Goes live only
+  when the classes it uses pass their gates; until then it runs in shadow and is measured against the
+  cover sellers and admins actually choose.
+- Seller photo advice ("add a front photo") in the listing form, later (M8).
 
 ### 3.7 `image.ocr` (later)
 

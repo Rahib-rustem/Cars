@@ -6,7 +6,7 @@
 
 ## Summary
 
-141 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 131. This file is updated in the same
+154 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 144. This file is updated in the same
 commit as the code that covers a case.
 
 ## ING — Event intake
@@ -71,6 +71,23 @@ These cases are Spring tests (JUnit) written with ML-INT-02/03.
 | SRCH-10 | Phone number or abuse in a query | Masked before logging; no filter produced from it | U | 📝 |
 | SRCH-11 | Empty or one-word query ("BMW") | Make filter only; same result as the form | U | 📝 |
 | SRCH-12 | Vague wish only ("ailə üçün maşın") | Attribute template applied as removable chips | U, M | 📝 |
+
+## CAP — Capability release and product uses
+
+| Id | Case | Expected behaviour | Test | Status |
+|---|---|---|---|---|
+| CAP-01 | Capability uses classes {`front`, `rear`}; model predicts `roof_sunroof` with high confidence | Capability ignores the prediction; it stays in shadow logs only | U | 📝 |
+| CAP-02 | Capability flag off, model version promoted | No product effect; behaviour identical to today (ADR-0009) | U, E | 📝 |
+| CAP-03 | Kill switch `ML_DECISIONS_ENABLED=false` while two capabilities are `AUTO` | Both stop within 60 s without restart | I | 📝 |
+| CAP-04 | Model version rolled back | Every capability using it moves to the previous version; others untouched | U | 📝 |
+| CAP-05 | Cover is a `trunk` photo; listing has a `front_left` `full_vehicle` photo | Cover replaced by that photo; seller can switch it back and the override is kept | U, E | 📝 |
+| CAP-05a | Cover is `rear`; no front view in the listing | Cover unchanged | U | 📝 |
+| CAP-05b | Best front view is `partial_vehicle` or low quality | Not used as cover; seller's cover stays | U | 📝 |
+| CAP-06 | Upload rejected by an ML check | User sees only the generic "file does not meet our standards" message; reason logged for admins (D-03) | E | 📝 |
+| CAP-07 | Photo with a plate and a passer-by's face is uploaded | Public variant and every thumbnail are blurred; original only in private storage; listing shows the photo only after the blurred variant exists | I, E | 📝 |
+| CAP-08 | Listing or account erased | Original and blurred variant both deleted | I | 📝 |
+| CAP-09 | Plate detector misses a plate in shadow | Counted against recall gate; capability not promoted while recall < target | U | 📝 |
+| CAP-10 | Text says "no accidents, original paint"; a photo is classified `damage_closeup` | Admin sees a contradiction badge with the quote and the photo; no automatic decision (D-09) | U, E | 📝 |
 
 ## MED — Media handling
 
@@ -196,7 +213,7 @@ These cases are Spring tests (JUnit) written with ML-INT-02/03.
 | VIS-14 | Photos of two different cars in one listing | `listing.same_vehicle` flags the outlier images | U, M | 📝 |
 | VIS-15 | Same photo used by another seller | `listing.duplicate_photos` fraud signal | I | 📝 |
 | VIS-16 | Phone number written on paper inside the car / on the windscreen | `text_region` + OCR → `phone` → rule-evasion reason | M | 📝 |
-| VIS-17 | Licence plate visible | Plate box found; dataset copy blurred if ML-DATA-07 says so | M | 📝 |
+| VIS-17 | Licence plate visible | Plate box found; dataset copy always blurred; public photo blurred once `privacy.blur_published` is live (ADR-0013) | M | 📝 |
 | VIS-18 | Toy car, scale model, 3D render | `other_vehicle` / `stock_or_render`; not treated as a real listing photo | M | 📝 |
 | VIS-19 | Motorcycle, truck, bus listing | Detection class matches category; not "not a vehicle" | U | 📝 |
 | VIS-20 | Very small car in a wide landscape shot | Crop upscaled within limits; low confidence → abstain | M | 📝 |

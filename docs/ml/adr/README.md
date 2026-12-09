@@ -16,3 +16,5 @@ it is superseded by a new ADR that links back to it.
 | [0009](0009-observer-only-integration.md) | ML is integrated as an observer only (supersedes ADR-0002 failure semantics) | Accepted |
 | [0010](0010-catalogue-as-label-space.md) | The vehicle catalogue is the label space and the knowledge base | Proposed |
 | [0011](0011-natural-language-search.md) | Natural-language search with own models | Proposed |
+| [0012](0012-capability-level-release.md) | Release by capability, not all at once | Accepted |
+| [0013](0013-face-and-plate-blurring.md) | Blur faces and licence plates (training data and published photos) | Accepted |

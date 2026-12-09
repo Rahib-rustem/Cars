@@ -10,6 +10,10 @@
 foundation and data capture; moderation measurement and decisions follow. The image-first listing
 form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-image-first-listing-form.md)).
 
+**Release by capability** ([ADR-0012](adr/0012-capability-level-release.md)): milestones describe
+when work is built, not when it goes live. Any single capability (for example `cover.auto_replace`)
+goes to production as soon as its own gates pass, independently of the rest.
+
 ## Milestones
 
 | Milestone | Outcome | Exit criteria |
@@ -64,7 +68,7 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | ML-CAT-03 | Name → id resolution + `catalog_aliases` (normalisation, transliteration) on intake | CAT-05…CAT-07 green | CAT-02, ING-02 | M | ⬜ |
 | ML-CAT-04 | Catalogue constraints library (hierarchy, years, modification specs, doors from body name) | CAT-08…CAT-09 green | CAT-02 | M | ⬜ |
 | ML-OPS-01 | Enable outbox flag in prod; 7-day soak | Exit criteria of M1 met | all above | S | ⬜ |
-| ML-OPS-04 | Legal: ToS/privacy update for ML use of listing content; retention of models trained on erased data | Written sign-off; ToS updated on site | — | M | ⬜ |
+| ML-OPS-04 | Legal: ToS/privacy clause for ML use of listing content, added when the first capability goes live (D-06); legal check on pre-launch training on listing content; retention of models trained on erased data | Written sign-off; ToS updated on site at first launch | — | M | ⬜ |
 
 ## M2 — Training platform
 
@@ -78,8 +82,8 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | ML-TRN-01 | Training pipeline: YAML config, MLflow tracking, embedding cache, head training, evaluation, ONNX export, registration | Reproducible run from config + dataset id | DSET-01, DATA-08 | L | ⬜ |
 | ML-TRN-02 | Model quality test suite ([TESTING §6](TESTING.md#6-model-quality-tests)) incl. flip/left-right invariance rules | Runs in CI on model change | TRN-01 | M | ⬜ |
 | ML-TRN-03 | Training hosts: Mac (MPS) profile + Runpod profile (`Dockerfile.train`), data pulled from R2 and wiped after run | Same config gives same metrics (± tolerance) on both | TRN-01 | M | ⬜ |
-| ML-DATA-07 | Plate/face blurring policy for dataset copies (ADR) | Decision recorded and implemented if yes | — | S | ⬜ |
-| ML-DATA-09 | Extra data sources: partner-dealer archives and own photography under written consent; intake tool + licence record | Consent template approved; first batch ingested with provenance | OPS-04 | M | ⬜ |
+| ML-DATA-07 | Plate/face blurring of every dataset copy ([ADR-0013](adr/0013-face-and-plate-blurring.md), D-05) | No unblurred plate/face in dataset prefix (sampled audit); VIS-17 green | VIS-01 | S | ⬜ |
+| ML-DATA-09 | Extra data sources under written consent; intake tool + licence record. Partner-dealer archives postponed (D-07); alternatives to be assessed | Consent template approved; first batch ingested with provenance | OPS-04 | M | ⏸ postponed (D-07) |
 
 ## M3 — Vision models
 
@@ -96,6 +100,8 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | ML-VIS-09 | `image.model`, `image.generation` heads, per make as data allows | Same as VIS-08 per released make | VIS-08 | L | ⬜ |
 | ML-VIS-10 | Listing-level aggregation: identity vote, colour vote, coverage, same-vehicle, seller-mismatch, cover suggestion | Unit tests for every rule; VIS cases green | VIS-04…08 | M | ⬜ |
 | ML-VIS-11 | Backbone fine-tune (ConvNeXt/EVA) when probe plateaus | Beats probe on golden sets; MAJOR version bump plan | VIS-09 | L | ⬜ |
+| ML-VIS-12 | `face` detector (pretrained, permissive licence) to ONNX | Face recall ≥ 0.95 on golden set; licence recorded | VIS-01 | S | ⬜ |
+| ML-VIS-13 | Abstention analysis: reason buckets, weekly coverage report, feeds active learning (D-08) | Report per class; top buckets drive next annotation batch | MOD-07, LAB-02 | M | ⬜ |
 
 ## M4 — Shadow in production and measurement
 
@@ -107,6 +113,9 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | ML-MOD-06 | Inference use case per snapshot (images, crops, video aggregation) | INF-01, INF-11, INF-13, MED-17 green | MOD-04, MED-02 | M | ⬜ |
 | ML-MOD-07 | Decision policy v1 (domain) → `ml_decisions` (SHADOW) + reason-code mapping to Spring | INF-04, INF-05, INF-07, INF-12 green; mapping filled in [API_CONTRACT §3](API_CONTRACT.md#3-reason-code-mapping) | MOD-06, VIS-10 | M | ⬜ |
 | ML-MOD-09 | Register released vision models as SHADOW in prod | Every new listing has predictions (E2E) | MOD-05…07 | S | ⬜ |
+| ML-CAP-01 | Capability table (capability → task, classes, threshold, stage, flag) in registry + decision policy ([ADR-0012](adr/0012-capability-level-release.md)) | CAP-01…CAP-04 green | MOD-05, MOD-07 | M | ⬜ |
+| ML-CAP-02 | `cover.auto_replace` in shadow: compare with the cover sellers/admins keep | Gate report per used class | CAP-01, VIS-04 | S | ⬜ |
+| ML-PRIV-01 | `privacy.blur_published` in shadow: plate/face detection on every upload, measured recall | Gate report (plate ≥ 0.98, face ≥ 0.95, false blur ≤ 2 %) | VIS-07, VIS-12 | M | ⬜ |
 
 ### Measurement
 
@@ -129,7 +138,7 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | ML-TXT-03 | Include text in decision policy v2 | Policy tests updated | TXT-02 | S | ⬜ |
 | ML-TXT-04 | `text.contact_evasion` (spelled-out numbers, messengers, obfuscation) | Golden set F1 ≥ 0.95; TXT-09 green | DATA-02 | M | ⬜ |
 | ML-TXT-05 | `text.entities` with catalogue gazetteer (token classification) | Entity F1 ≥ 0.90 (az/ru); ids resolved via CAT-03 | CAT-03, LAB-03 | L | ⬜ |
-| ML-TXT-06 | `text.condition_claims`, `text.options` | Golden set targets agreed (D-09) | TXT-05 | L | ⬜ |
+| ML-TXT-06 | `text.condition_claims`, `text.options` | Golden set: claim precision ≥ 0.90 shown to admins, recall reported (D-09) | TXT-05 | L | ⬜ |
 | ML-TXT-07 | `text.consistency` (text ↔ form ↔ photos) | TXT-10, TXT-11 green; never rejects alone | TXT-06, VIS-10 | M | ⬜ |
 
 ## M6 — Assist, Auto, LLM gate
@@ -142,7 +151,10 @@ form (M8) is built only when the models pass its gates ([ADR-0008](adr/0008-imag
 | ML-AUT-02 | Staging environment (ML-OPS-06) | Separate env with anonymised data | — | L | ⬜ |
 | ML-AUT-03 | Promote first task to AUTO | Gate report; admin queue volume tracked | AUT-01, AUT-02 | S | ⬜ |
 | ML-LLM-01 | LLM gate report per check ([ADR-0004](adr/0004-shadow-mode-and-llm-gate.md)) | Product owner decision recorded | AUT-03 | M | ⬜ |
-| ML-UPL-01 | M7: Phase 2 upload-time check (`/check/media`) | API-04 green; p95 ≤ 500 ms in load test | AUT-03 | L | ⬜ |
+| ML-UPL-01 | M7: Phase 2 upload-time check (`/check/media`); user sees only a generic message (D-03) | API-04, CAP-06 green; p95 ≤ 500 ms in load test | AUT-03 | L | ⬜ |
+| ML-CAP-03 | Spring + UI: `cover.auto_replace` behind its own flag (default off), seller can override | CAP-05 green; existing cover logic unchanged when flag off | CAP-02 | M | ⬜ |
+| ML-PRIV-02 | Media: blurred public derivative, private original, thumbnails from derivative, backfill job; flag default off | CAP-07, CAP-08 green; no unblurred public URL (test) | PRIV-01 | L | ⬜ |
+| ML-AST-03 | Admin UI: contradiction badge (text claim ↔ photo/form) with evidence side by side (D-09) | Reviewed in browser; never blocks or rejects alone | TXT-07, AST-01 | M | ⬜ |
 
 ## M8 — Image-first listing form
 
@@ -173,15 +185,15 @@ data, cost, test set, acceptance threshold, failure modes).
 
 | Id | Decision | Needed by |
 |---|---|---|
-| D-01 | Confirm promotion gate numbers ([MODEL_LIFECYCLE §5](MODEL_LIFECYCLE.md#5-release-stages)) | M6 |
-| D-02 | Which error is worse: wrongly rejecting a real seller or wrongly publishing bad content (sets thresholds) | M2 |
-| D-03 | Show upload-time rejection reasons to users? | M8 |
-| D-04 | Who annotates (admins vs contractors) and how much time per week | M4 |
-| D-05 | Blur plates/faces (ML-DATA-07) | M4 |
-| D-06 | ToS/legal (ML-OPS-04) | before training on prod data |
-| D-07 | Approach partner dealers for photo archives under consent (ML-DATA-09) | M2 |
-| D-08 | Accuracy targets per autofill field (e.g. make ≥ 95 % precision when filled) | M3 |
-| D-09 | Targets for `text.condition_claims` / `text.options` and how contradictions are shown to admins | M5 |
+| D-01 | ✅ Decided 2026-12-09: release **per capability**, part by part, as soon as each one is ideal; gate numbers stay proposed defaults and are set per capability in its approval ([ADR-0012](adr/0012-capability-level-release.md), [MODEL_LIFECYCLE §5.2](MODEL_LIFECYCLE.md#52-what-ready-for-production-means-for-one-capability)) | M6 |
+| D-02 | ✅ Decided 2026-12-09: wrongly rejecting a real seller is worse → thresholds favour approval; uncertain cases go to admin, never auto-reject | M2 |
+| D-03 | ✅ Decided 2026-12-09: user sees only a generic message (e.g. "The uploaded file does not meet our standards"), never the ML reason | M7 |
+| D-04 | Who annotates and how much time per week — still open. Proposal: model pre-labels, admins confirm with one click; image views first (needed by `cover.auto_replace`) | M2 |
+| D-05 | ✅ Decided 2026-12-09: faces and plates are never shown — blurred in training data and automatically on published photos ([ADR-0013](adr/0013-face-and-plate-blurring.md)) | M2 |
+| D-06 | ✅ Decided 2026-12-09: ToS clause added when the first capability goes live for users, not earlier. Open point: legal check on training with listing content before that ([OPERATIONS §6](OPERATIONS.md#6-privacy)) | first launch |
+| D-07 | ✅ Decided 2026-12-09: no partner-dealer archives for now; alternatives later (ML-DATA-09 postponed) | — |
+| D-08 | ✅ Decided 2026-12-09: autofill precision ≥ 95 % when filled, otherwise leave empty; plus a continuous abstention analysis to raise coverage (ML-VIS-13, [MODEL_LIFECYCLE §6](MODEL_LIFECYCLE.md#6-monitoring-after-release)) | M3 |
+| D-09 | ✅ Decided 2026-12-09 (proposal accepted): contradictions shown to admins as a warning badge with evidence (text quote ↔ photo/form) side by side; claim precision ≥ 0.90 before showing; never rejects alone (ML-AST-03) | M5 |
 | D-10 | ✅ Decided 2026-12-08: every query (precise or vague) → one structured filter object (e.g. `{brand, model, year, transmission, color, max_price}`), mapped to the search API; templates in [SEARCH §4](SEARCH.md#4-models) | M10 |
 | D-11 | ✅ Decided 2026-12-08: catalogue photos are our own data and may be used for training, from verified catalogue versions only (check finishes in days) | M3 |
 | D-12 | ✅ Decided 2026-12-08 (best practice): no user link, 24 h session pseudonym, raw logs 90 days, k ≥ 5 or reviewed for longer, aggregates kept; privacy-policy wording still to write | M10 |

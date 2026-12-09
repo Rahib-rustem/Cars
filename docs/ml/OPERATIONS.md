@@ -80,11 +80,13 @@ Alert channel: Telegram admin bot (existing notification path), to be wired in M
 ## 6. Privacy
 
 - **Legal basis and Terms of Service** must cover using listing content to improve moderation and
-  features before phase 0 goes live in production ([TODO ML-OPS-04](TODO.md)). Until then, capture can
-  run but data must not be used for training.
+  features. Product decision D-06: the ToS clause is added when the first ML capability goes live for
+  users, not earlier ([TODO ML-OPS-04](TODO.md)). Open point for legal review: whether listing content
+  may be used for training before that clause exists. Until confirmed, capture can run but training uses
+  only our own catalogue data (D-11) and data covered by consent.
 - Erasure within 24 h of deletion events ([DATA_MODEL §5](DATA_MODEL.md#5-data-lifecycle-and-retention)).
-- Licence plates and faces in photos: kept in phase 1; blurring before dataset storage is an open decision
-  (ML-DATA-07).
+- Licence plates and faces: blurred in every dataset copy and, once capability `privacy.blur_published`
+  is live, on public photos ([ADR-0013](adr/0013-face-and-plate-blurring.md), D-05).
 - Data never leaves our infrastructure except to the training host (Mac / Runpod), which receives only
   dataset copies and deletes its working copy after a run.
 

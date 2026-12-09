@@ -90,14 +90,40 @@ Thresholds per class are chosen on the VAL split (not golden) to hit the harm-re
 | `AUTO` | ML auto-rejects (and later auto-approves) above thresholds; low-confidence → admin | ≥ 30 days in ASSIST; false-reject rate vs admin ≤ 1 %; harm recall ≥ 0.98; zero critical incidents |
 | LLM off | Gemini no longer called for that check | See [ADR-0004](adr/0004-shadow-mode-and-llm-gate.md) |
 
-All numbers are defaults to be confirmed by the product owner; they are configuration, not code.
-Every promotion is recorded (who, when, metrics snapshot) and requires explicit human approval.
+All numbers are proposed defaults, set per capability in its approval (D-01); they are configuration,
+not code. Every promotion is recorded (who, when, metrics snapshot) and requires explicit
+human approval.
+
+### 5.1 Release by capability ([ADR-0012](adr/0012-capability-level-release.md))
+
+Stages apply to a **capability** (one product use of a task, limited to the classes it needs), not to
+the whole task. Example: `cover.auto_replace` may go `AUTO` using only `front`/`rear` classes of
+`image.view` while the other 23 classes stay in shadow. Each capability has its own golden set, gate
+report, flag (default off) and kill switch.
+
+### 5.2 What "ready for production" means for one capability
+
+1. **Data**: minimum verified examples per used class ([§2](#minimum-data-before-training-a-task)),
+   a frozen golden set never used for training.
+2. **Offline gates** ([§4](#4-evaluation-offline-gates--trained)) on the used classes, including the
+   per-class precision target of the capability.
+3. **Shadow in production**: ≥ 14 days and ≥ 1 000 real cases; the capability's decision is compared
+   with what actually happened (admin decision, seller's own choice).
+4. **Product integration** behind a flag in Spring/UI, with fallback to today's behaviour.
+5. **Rollback tested**: kill switch flips the capability off without restart.
+6. **Human approval** with the gate report attached.
 
 ## 6. Monitoring after release
 
 - Prediction distribution drift (PSI per class, weekly) and input drift (image size, brightness, language mix).
 - Rolling agreement with admin decisions; alert when it drops > 5 pp below the release baseline.
 - Weekly audit sample reviewed in Label Studio.
+- **Abstention analysis** (D-08): every case where a model abstained (confidence below threshold) is
+  logged with a reason bucket (`bad_angle`, `partial_vehicle`, `low_light`, `rare_class`,
+  `catalogue_gap`, `confusable_twin`, `other`). Weekly report: coverage (share of cases where the
+  model answers at the target precision) per class and the top abstention buckets. The largest buckets
+  drive the next annotation batch (active learning) and data collection, so coverage grows release by
+  release while precision stays at target.
 
 ## 7. Rollback
 

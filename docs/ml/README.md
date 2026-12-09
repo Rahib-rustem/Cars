@@ -39,6 +39,8 @@ search flow ([ADR-0009](adr/0009-observer-only-integration.md)); every new ML fe
 | 9 | ML is an **observer only**; the existing process never changes; outbox failures are isolated | [ADR-0009](adr/0009-observer-only-integration.md) |
 | 10 | The vehicle **catalogue is the label space** and a knowledge source for every model | [ADR-0010](adr/0010-catalogue-as-label-space.md) |
 | 11 | **Natural-language search** with own models producing existing search filters (never SQL) | [ADR-0011](adr/0011-natural-language-search.md) |
+| 12 | **Release by capability**: each product use goes live on its own as soon as its gates pass | [ADR-0012](adr/0012-capability-level-release.md) |
+| 13 | **Faces and plates never shown**: blurred in training data and on published photos | [ADR-0013](adr/0013-face-and-plate-blurring.md) |
 
 ## Documents (reading order)
 
