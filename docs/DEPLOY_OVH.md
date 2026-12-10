@@ -1,6 +1,7 @@
 # AWS-dən çıxış — Mərhələ 2: Bir serverdə hosting (OVHcloud VPS)
 
-> Status: **fayllar hazırdır, server hələ alınmayıb.** AWS (EB, RDS, Amplify, S3) işləməyə davam edir.
+> Status: **avtoline.az bu quruluşdan (Docker Compose + Caddy) cavab verir** (2026-12-10 yoxlanılıb). `main`-ə push-dan sonra
+> Amplify və ya JAR yükləmək lazım deyil: «Avtomatik deploy» bölməsinə baxın.
 > Media saxlama üçün əvvəlcə [`MIGRATION_R2.md`](./MIGRATION_R2.md) — R2 bu quruluşun bir hissəsidir.
 > SMS hələlik AWS SNS-də qalır (yalnız SNS açarları lazımdır).
 
@@ -43,6 +44,7 @@
 | `deploy/.env.example` | Bütün env dəyişənləri — serverdə `deploy/.env` olaraq doldurulur |
 | `deploy/setup-server.sh` | Yeni Ubuntu serverin bir dəfəlik qurulumu |
 | `deploy/backup.sh` | Gündəlik baza backup-ı → R2 |
+| `deploy/auto-deploy.sh` | `main`-ə push → avtomatik yeni versiya, alınmasa əvvəlkinə qayıdış |
 
 ## Addımlar
 
@@ -99,11 +101,50 @@ elan yaratma + foto/video, admin panel, bildirişlər (WebSocket).
 
 | Nə | Əmr |
 |---|---|
-| Yeni versiya | `git pull && docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build` |
+| Yeni versiya | `main`-ə push (aşağıda «Avtomatik deploy») |
+| Yeni versiya, əl ilə (avtomatik deploy qurulmayıbsa) | `git pull && docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build` |
 | Loglar | `docker compose -f deploy/docker-compose.yml logs -f backend` |
 | Vəziyyət | `docker compose -f deploy/docker-compose.yml ps` |
 | Əl ilə backup | `deploy/backup.sh` |
 | Backup-dan bərpa | `pg_restore --clean --if-exists --no-owner` (yuxarıdakı kimi) |
+
+## Avtomatik deploy
+
+**Əvvəl:** push yalnız GitHub-a gedirdi, serverdə `git pull` + `up -d --build` əl ilə işlədilirdi.
+**İndi:** server hər 2 dəqiqədən bir `origin/main`-ə baxır və yeni commit-i özü qaldırır. Serverə kənardan
+qoşulan yoxdur, GitHub-da server açarı saxlanmır.
+
+Bir dəfəlik qurulum (serverdə, root):
+```bash
+cd /opt/avtoline && git pull --ff-only && bash deploy/auto-deploy.sh --install
+```
+Qurulumdan sonrakı ilk yoxlama `main`-in son halını qaldırır.
+
+Ardıcıllıq: baza backup-ı → işləyən image-lərin saxlanması → build (sayt işləyir) → yeni konteynerlər →
+health check + ana səhifə və `/api/cities` yoxlaması. Konteynerlər dəyişəndə sayt qısa müddət cavab verməyə bilər.
+
+| Hal | Nə baş verir |
+|---|---|
+| Build alınmır | Sayta toxunulmur, əvvəlki versiya işləyir |
+| Yeni versiya açılmır və ya cavab vermir | Əvvəlki image-lər və kod qaytarılır |
+| Backup alınmır, disk dolur (< 8 GB), serverdə fayl əl ilə dəyişdirilib, `main` tarixçəsi dəyişib | Deploy başlamır |
+| GitHub cavab vermir | 2 dəqiqə sonra yenidən yoxlayır |
+| Yalnız sənəd, ML, mobil və ya skript dəyişib | Kod yenilənir, sayt yenidən başlamır |
+
+Uğursuz commit bir dəfə bildirilir və yeni commit gələnə qədər təkrar edilmir.
+**Geri qayıdış bazanı qaytarmır:** köhnə sütunu silən miqrasiyadan sonra köhnə versiya işləməyə bilər, onda
+`/var/backups/avtoline`-dakı deploydan əvvəlki backup lazımdır.
+
+| Nə | Əmr |
+|---|---|
+| Vəziyyət | `deploy/auto-deploy.sh --status` |
+| Log | `tail -f /var/log/avtoline-deploy.log` |
+| Dayandırmaq / davam | `deploy/auto-deploy.sh --pause` / `--resume` |
+| Uğursuz commit-i təkrar | `deploy/auto-deploy.sh --retry` |
+
+Bildirişlər autoheal ilə eyni Telegram botuna gedir. Testlər: `deploy/tests/auto-deploy.test.sh` (CI-da işləyir).
+Server GitHub testlərini gözləmir: qoruma push öncəsi yoxlamalardır (`.husky/pre-push`). Yeni worktree-də
+`npm ci` işlədilməyibsə, bu yoxlamalar səssizcə ötürülür.
 
 ## Sıradan çıxma və monitorinq
 
