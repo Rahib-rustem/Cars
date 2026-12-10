@@ -126,14 +126,23 @@ column could hold them (only the two 32-byte hash columns are binary).
 
 ## 9. Politeness and robustness
 
-- **Rate**: one global budget of 1 request per second (listing pages and photos together), shared by
-  all workers; run in a nightly window (01:00–07:00 Baku time).
-- **Never in parallel with catalogue verification**: the job checks the catalogue jobs' lock and waits.
-- **Timeouts**: connect 10 s; idle read 30 s (the known stalled-connection pattern); total per request
-  60 s; retry with backoff (10 s, 30 s, 90 s), then skip the item.
-- **Stop conditions**: HTTP 403/429 or 5 consecutive failures → stop the run and alert; no retries
-  that increase the load.
-- **Resume**: progress is the set of `source_ref_hash` already processed; a restart continues from there.
+Revised 2026-12-10 after reading the catalogue scripts' experience with the same source: 2 s spacing
+ended in 411 × HTTP 403 (2026-10-19), and ~3–4 k requests in a morning caused a soft block. The
+original "1 request per second" of this spec would have blocked us and the catalogue checks (same IP).
+
+- **One shared budget**: every request takes a slot from the throttle file the catalogue scripts use
+  (`~/.cache/avtoline/source-throttle.json`, same state format and rules as
+  `scripts/fetch-external-autocatalog.py`). Default pace: 6 s + random 0–4 s between requests
+  (~8 s average), at most 450 requests per hour — for all processes together, catalogue checks included.
+- **Breaker**: the first 403/429/503 opens a shared cool-down (1 h; 12 h for a repeat within 24 h) for
+  everyone and stops the run; no retries on a refusal.
+- **Timeouts**: idle read 20 s and total deadline 30 s per request (stalled connections are a known
+  pattern); timeouts and other 5xx are retried twice (10 s, 30 s), then the item is skipped.
+- **Window**: around the clock by default (D-14, 2026-12-10; before: 01:00–07:00 Baku time).
+  `ML_BOOTSTRAP_WINDOW_START` / `_END` narrow it (equal values = all day); `--ignore-window` only for an
+  approved manual run. The pace and the hourly cap do not change.
+- **Resume**: progress is saved per page; refs already stored are skipped as seen (BOOT-01).
+- **Logging**: no addresses in logs, errors or the DB; only make/model ids and counts.
 
 ## 10. Quality checks per run
 
@@ -166,15 +175,20 @@ photos per listing are higher than assumed, so the per-listing cap is raised to 
 
 ## 12. Effort and cost
 
-- Throughput: 1 req/s in a 6-hour window ≈ 21 k requests per night (photos + listing pages).
-  Phase A (~80 k photos + ~350 listing pages) ≈ 4 nights; each further 100 k photos ≈ 5 nights. CPU embedding ≈ 6 variants
-  × ~25 ms ≈ 0.2 s per photo, within the window.
+- Throughput is set by the shared budget, not by CPU: 450 requests/hour at most, shared with the
+  catalogue checks (each photo = 1 request; listing pages add < 1 %).
+  - Night window only (6 h): ≤ 2 700 photos per night → phase A (~80 k photos) ≈ 30 nights.
+  - Around the clock (chosen, D-14): ≤ 10 800 photos per day → phase A ≈ 8 days (less while catalogue checks run).
+- CPU per photo ≈ 0.5 s (detector ~210 ms + 6 embeddings), far below the ~8 s request spacing.
 - Storage: vectors are stored as `halfvec` (float16, 1 KB each): ~6 KB per photo → ~480 MB for phase A,
   ~6 GB per million photos. Disk usage is alerted at 70 % of the DB volume; above that, `jitter` and
   `erase` variants are dropped first (re-creatable on a re-fetch).
+- Known limitation until ML-VIS-07 / ML-VIS-12 exist: faces and plates are not yet blurred before
+  embedding (no pixels are stored either way; ADR-0013 blurring is applied once the detectors exist,
+  and embeddings made before that are re-computed or excluded from training).
 
 ## 13. Product-owner answers (2026-12-09)
 
 1. Start with the most listed models, then cover all of them; the more photos processed, the better.
-2. Nightly window 01:00–07:00 Baku time: accepted.
+2. Nightly window 01:00–07:00 Baku time: accepted; replaced on 2026-12-10 by around the clock (D-14).
 3. Phase A first (top 50 models), then extend: accepted.

@@ -3,8 +3,10 @@
 Every setting uses the ``ML_`` prefix. The process refuses to start on missing or invalid values.
 """
 
+from datetime import time
 from enum import StrEnum
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Self
 
 from pydantic import Field, SecretStr, model_validator
@@ -98,3 +100,46 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     """Process-wide settings, read once."""
     return Settings()
+
+
+class BootstrapSettings(BaseSettings):
+    """Bootstrap collector (ADR-0014, specs/bootstrap-data.md). Only read by its entrypoint.
+
+    The source address and the reference key are secrets of the environment: never in code,
+    the database or logs.
+    """
+
+    model_config = SettingsConfigDict(
+        env_prefix="ML_BOOTSTRAP_",
+        env_file=None,
+        extra="ignore",
+        frozen=True,
+    )
+
+    source_base_url: SecretStr
+    ref_key: SecretStr  # HMAC key for source references (spec section 7)
+    # One request budget shared with every process that talks to the source (catalogue checks):
+    # same file and protocol as scripts/fetch-external-autocatalog.py.
+    throttle_file: Path = Path.home() / ".cache" / "avtoline" / "source-throttle.json"
+    min_interval_s: float = Field(default=6.0, ge=1.0)
+    jitter_s: float = Field(default=4.0, ge=0.0)
+    hourly_cap: int = Field(default=450, ge=1, le=3600)
+    # Start == end: around the clock (D-14); the hourly cap above still applies.
+    window_start: time = time(0, 0)
+    window_end: time = time(0, 0)
+    timezone: str = "Asia/Baku"
+    catalog_json: Path | None = None
+    models_dir: Path = Path("artifacts/models")
+    cards_dir: Path = Path("models/cards")
+    threads: int = Field(default=4, ge=1, le=32)
+    listings_per_model: int = Field(default=150, ge=1)
+
+    @model_validator(mode="after")
+    def _validate(self) -> Self:
+        if len(self.ref_key.get_secret_value()) < MIN_TOKEN_LENGTH:
+            msg = f"ML_BOOTSTRAP_REF_KEY must be at least {MIN_TOKEN_LENGTH} characters"
+            raise ValueError(msg)
+        if not self.source_base_url.get_secret_value().startswith("https://"):
+            msg = "ML_BOOTSTRAP_SOURCE_BASE_URL must be an https:// address"
+            raise ValueError(msg)
+        return self
