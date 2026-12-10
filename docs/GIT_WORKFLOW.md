@@ -4,7 +4,7 @@
 
 | Branch | Məqsəd | Canlı mühit |
 |---|---|---|
-| `main` | Prod-a bağlıdır | AWS Elastic Beanstalk (yeganə mövcud mühit) |
+| `main` | Prod-a bağlıdır | Öz serverimiz (`docs/DEPLOY_OVH.md`); avtomatik deploy qurulandan sonra hər push canlı sayta gedir |
 | `dev` | İnteqrasiya branch-ı — bir neçə feature-ı `main`-a köçürmədən əvvəl birləşdirmək üçün | **Hələ yoxdur** — sadəcə git-də integration branch-ıdır, ayrıca deploy olunmuş server yoxdur (gələcəkdə əlavə oluna bilər) |
 | feature/`codex-*` və s. | Konkret bir iş üçün lokal/işçi branch | — |
 

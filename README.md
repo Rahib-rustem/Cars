@@ -32,7 +32,7 @@ Production hosts: `avtoline.az` (public), `avtoline.az/api` (API), `admin.avtoli
 | **Database** | PostgreSQL 16 (AWS RDS) | Relational data — 34 tables, see `docs/DATABASE.md` |
 | **File Storage** | AWS S3 + CloudFront | Images and videos |
 | **Auth** | JWT (Spring Security), phone OTP + Telegram OTP (buyers), email/password (dealers/admin) | Stateless authentication |
-| **Deployment** | AWS Elastic Beanstalk (backend), AWS Amplify (public) | Hosting |
+| **Deployment** | One server, Docker Compose, automatic deploy from `main` (`docs/DEPLOY_OVH.md`) | Hosting |
 | **DB Migrations** | Flyway | Version-controlled schema |
 | **API Docs** | SpringDoc (Swagger UI) + generated OpenAPI client for mobile | API documentation & codegen |
 

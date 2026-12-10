@@ -296,6 +296,15 @@ jobs:
         working-directory: apps/mobile
         run: flutter build ios --simulator --debug --flavor dev --target lib/main_dev.dart
 
+  deploy-script:
+    name: Auto-deploy script
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck -S warning deploy/auto-deploy.sh
+      - run: bash deploy/tests/auto-deploy.test.sh
+
   secret-scan:
     name: Secret scan
     runs-on: ubuntu-latest

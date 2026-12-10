@@ -71,7 +71,7 @@ HEAL_LINE="* * * * * $REPO_DIR/deploy/autoheal.sh >> /var/log/avtoline-autoheal.
 # "|| true": on a fresh server there is no crontab yet, and grep on empty input exits 1
 ( { crontab -l 2>/dev/null | grep -v -e 'deploy/backup.sh' -e 'deploy/autoheal.sh' ; } || true ; echo "$BACKUP_LINE" ; echo "$HEAL_LINE" ) | crontab -
 
-# keep the two cron logs small
+# keep the cron logs small
 cat > /etc/logrotate.d/avtoline <<'ROT'
 /var/log/avtoline-*.log {
   weekly
@@ -85,4 +85,5 @@ ROT
 echo
 echo "Done. Next: fill $REPO_DIR/deploy/.env, put the Cloudflare origin cert in $REPO_DIR/deploy/certs/,"
 echo "then: docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build"
+echo "When the site answers: bash deploy/auto-deploy.sh --install   (every push to main then goes live)"
 echo "Note: Docker publishes 80/443 itself; ufw does not filter published container ports."
