@@ -14,6 +14,11 @@ ALTER ROLE ml WITH LOGIN PASSWORD :'ml_password' NOSUPERUSER NOCREATEDB NOCREATE
 ALTER ROLE ml SET search_path = ml;
 ALTER ROLE ml SET statement_timeout = '30s';
 
+-- pgvector for the embeddings store (ML-DATA-08, ADR-0014). Not a trusted extension, so the owner
+-- creates it once. Requires the pgvector-enabled image (ml/docker/postgres/Dockerfile); on an image
+-- without pgvector this line fails on purpose.
+CREATE EXTENSION IF NOT EXISTS vector SCHEMA public;
+
 -- The ML role owns its own schema and nothing else.
 CREATE SCHEMA IF NOT EXISTS ml AUTHORIZATION ml;
 ALTER SCHEMA ml OWNER TO ml;

@@ -200,9 +200,17 @@ Interior, detail and document views are **not violations** — they are legitima
 (`x1,y1,x2,y2` normalised 0–1), `score`, `is_primary` bool, `crop_asset_id` FK → `media_assets` (derived JPEG, optional).
 Unique `(detection_prediction_id, box)`; at most one `is_primary` per `(asset_id, detection_prediction_id)`.
 
-`media_embeddings`: `subject_id` (asset or crop), `backbone_version` text, `vector` `vector(512)` (pgvector),
+`media_embeddings`: `subject_id` (asset or crop), `backbone_version` text, `vector` `halfvec(512)` (pgvector, float16),
 `created_at`. PK `(subject_id, backbone_version)`. HNSW index for similarity search (duplicates, same-vehicle,
 active learning). A backbone change produces a new `backbone_version`; old rows are dropped after migration.
+
+### 3.7b Bootstrap training data (`bootstrap_photos`, `bootstrap_photo_refs`, `bootstrap_embeddings`)
+
+Local-market photos processed in memory only ([ADR-0014](adr/0014-bootstrap-image-data.md)). Columns
+and constraints: [specs/bootstrap-data.md §7](specs/bootstrap-data.md#7-what-is-stored-ml-schema-migration-0002).
+No pixels, files or URLs; vectors are `halfvec(512)` (float16). Requires pgvector, created once by the DB
+owner in `ml/sql/create_ml_role.sql`; the Postgres image is `postgres:16-alpine` + pgvector built from
+`ml/docker/postgres/Dockerfile` (same base as production, so the data directory stays compatible).
 
 ### 3.8 `labels` — multi-source labels
 

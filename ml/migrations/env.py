@@ -56,20 +56,24 @@ def _configure(connection: Connection) -> None:
 
 def run_migrations_online() -> None:
     engine = build_engine(settings)
-    with engine.connect() as connection:
-        # The version table lives in `ml`, so the schema must exist before Alembic reads it.
-        # In production ml/sql/create_ml_role.sql creates it and the `ml` role has no database-level
-        # CREATE right — even `CREATE SCHEMA IF NOT EXISTS` would be refused, so check first.
-        exists = connection.execute(
-            text("SELECT 1 FROM pg_namespace WHERE nspname = :s"), {"s": SCHEMA}
-        ).scalar()
-        if exists is None:
-            connection.execute(text(f'CREATE SCHEMA "{SCHEMA}"'))
-        connection.commit()
-        _configure(connection)
-        with context.begin_transaction():
-            context.run_migrations()
-    engine.dispose()
+    try:
+        with engine.connect() as connection:
+            # The version table lives in `ml`, so the schema must exist before Alembic reads it.
+            # In production ml/sql/create_ml_role.sql creates it and the `ml` role has no
+            # database-level CREATE right — even `CREATE SCHEMA IF NOT EXISTS` would be refused,
+            # so check first.
+            exists = connection.execute(
+                text("SELECT 1 FROM pg_namespace WHERE nspname = :s"), {"s": SCHEMA}
+            ).scalar()
+            if exists is None:
+                connection.execute(text(f'CREATE SCHEMA "{SCHEMA}"'))
+            connection.commit()
+            _configure(connection)
+            with context.begin_transaction():
+                context.run_migrations()
+    finally:
+        # Also on a failed migration: no connection may outlive the run.
+        engine.dispose()
 
 
 if context.is_offline_mode():

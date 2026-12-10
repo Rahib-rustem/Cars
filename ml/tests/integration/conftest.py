@@ -11,22 +11,31 @@ if sys.platform == "darwin":
     # keeps Ryuk enabled.
     os.environ.setdefault("TESTCONTAINERS_RYUK_DISABLED", "true")
 
+from pathlib import Path
+
 import pytest
 from pydantic import SecretStr
 from sqlalchemy import create_engine, text
 from testcontainers.community.postgres import PostgresContainer
 from testcontainers.community.redis import RedisContainer
+from testcontainers.core.image import DockerImage
 
 from avtoline_ml.config import Settings
 from tests.conftest import make_settings
 
-PG_IMAGE = "postgres:16-alpine"  # same major version as production (deploy/docker-compose.yml)
+# postgres:16-alpine (same base as production) + pgvector, built from ml/docker/postgres.
+PG_DOCKERFILE_DIR = Path(__file__).resolve().parents[2] / "docker" / "postgres"
+PG_IMAGE_TAG = "avtoline-ml-postgres:test"
 REDIS_IMAGE = "redis:7-alpine"
 
 
 @pytest.fixture(scope="session")
 def postgres() -> Iterator[PostgresContainer]:
-    with PostgresContainer(PG_IMAGE, username="owner", password="owner", dbname="postgres") as pg:
+    # clean_up=False keeps the built image cached between runs (rebuilt on Dockerfile change).
+    with (
+        DockerImage(path=str(PG_DOCKERFILE_DIR), tag=PG_IMAGE_TAG, clean_up=False) as image,
+        PostgresContainer(str(image), username="owner", password="owner", dbname="postgres") as pg,
+    ):
         yield pg
 
 
@@ -45,6 +54,14 @@ def db_settings(postgres: PostgresContainer) -> Iterator[Settings]:
     )
     with admin.connect() as conn:
         conn.execute(text(f'CREATE DATABASE "{name}"'))
+    # What the DB owner does once per environment (sql/create_ml_role.sql).
+    owner_db = create_engine(
+        postgres.get_connection_url(driver="psycopg").rsplit("/", 1)[0] + f"/{name}",
+        isolation_level="AUTOCOMMIT",
+    )
+    with owner_db.connect() as conn:
+        conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector SCHEMA public"))
+    owner_db.dispose()
     yield make_settings(
         db_host=postgres.get_container_host_ip(),
         db_port=int(postgres.get_exposed_port(5432)),

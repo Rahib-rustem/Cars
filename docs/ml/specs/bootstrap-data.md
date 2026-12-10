@@ -51,12 +51,12 @@ No total cap: more processed photos are better. Order and balance are controlled
 
 | Phase | Models | Listings per model-generation | Purpose |
 |---|---|---|---|
-| A | top 50 by listing count | ≤ 150 (newest first) | ~30 k photos; enough for `image.view`; validates the pipeline end to end |
+| A | top 50 by listing count | ≤ 150 (newest first) | ~80 k photos (≈ 11 per listing); enough for `image.view`; validates the pipeline end to end |
 | B | models covering 90 % of listings | ≤ 300 | make/model/generation for the core market |
 | C | every model with listings | all available | long tail; rare models reach ≥ 50 examples where the source has them |
 | D (continuous) | all | new listings since the last run | keeps the data current |
 
-- Photos per listing: all, ≤ 12 (different views of the same car — needed for `image.view`).
+- Photos per listing: all, ≤ 20 (different views of the same car — needed for `image.view`).
 - Balance is handled at training time (class weights / sampling), not by dropping data.
 - Each phase starts only after the previous phase's quality checks (§10) pass.
 
@@ -79,27 +79,36 @@ listing page ──► for each photo:
 - No temp files: decoding works from `BytesIO`; the container has no writable volume for this job.
 - Memory bound: at most 8 photos in flight per worker.
 
-## 7. What is stored (`ml` schema)
+## 7. What is stored (`ml` schema, migration `0002`)
 
-`bootstrap_examples` — one row per photo:
+Three tables; the same photo found in two listings is stored once with two references (BOOT-03).
+
+`bootstrap_photos` — one row per distinct photo:
 
 | Column | Notes |
 |---|---|
 | `id` | UUID |
-| `source` | always `bootstrap` |
-| `source_ref_hash` | HMAC-SHA256 of the source listing id + photo index (resume and dedup; not reversible without the key) |
-| `sha256` | of the photo bytes (dedup) |
-| `width`, `height` | |
-| `vehicle_box`, `mark_box` | normalised coordinates |
-| `make_id`, `model_id`, `generation_id`, `year`, `body_type`, `color`, `fuel`, `transmission` | our catalogue ids; null when unmapped |
-| `view_label`, `view_label_source` | `zero_shot` / `model` / `human` |
-| `catalogue_version` | version used for mapping |
-| `fetched_at`, `pipeline_version` | |
+| `source` | always `bootstrap` (check constraint) |
+| `sha256` | of the photo bytes, 32 bytes, unique (dedup) |
+| `width`, `height` | > 0 |
+| `vehicle_box`, `mark_box` | 4 normalised coordinates, nullable |
+| `view_label`, `view_label_source` | `zero_shot` / `model` / `human`; both set or both null |
+| `pipeline_version`, `fetched_at` | |
 
-`bootstrap_embeddings` — one row per variant: `example_id`, `variant`
-(`base`/`masked`/`flip`/`jitter`/`erase`/`full_frame`), `model_id` (backbone), `vector` (pgvector 512).
+`bootstrap_photo_refs` — one row per occurrence of a photo in a source listing:
 
-Never stored: pixels, thumbnails, URLs, listing text, prices, seller data.
+| Column | Notes |
+|---|---|
+| `source_ref_hash` | PK; HMAC-SHA256 of source listing id + photo index (resume; not reversible without the key) |
+| `photo_id` | FK → `bootstrap_photos`, cascade delete |
+| `make_id`, `model_id`, `generation_id`, `year`, `body_type`, `color`, `fuel`, `transmission` | our catalogue ids (text, as in Spring); null when unmapped |
+| `catalogue_version`, `fetched_at` | |
+
+`bootstrap_embeddings` — PK `(photo_id, variant, backbone)`: `variant`
+(`base`/`masked`/`flip`/`jitter`/`erase`/`full_frame`), `backbone`, `vector` `halfvec(512)`, cascade delete.
+
+Never stored: pixels, thumbnails, URLs, listing text, prices, seller data. A schema test fails if any
+column could hold them (only the two 32-byte hash columns are binary).
 
 ## 8. Labels
 
@@ -136,14 +145,27 @@ Never stored: pixels, thumbnails, URLs, listing text, prices, seller data.
 
 ## 11. Discovery results
 
-_To be filled after the single discovery request (photo field names, photos per listing, image sizes)._
+One request on 2026-12-09 (make Toyota, model Prius, page 1), processed in memory, nothing stored:
+
+| Item | Result |
+|---|---|
+| Status | 200, JSON |
+| Top-level fields | `ads_count` (total for the filter), `ads` (page), `vips`, `favorite_filter_id` |
+| Listings per page | 24 |
+| Photo fields | `photos` — list of image addresses (strings); `photo` — single cover |
+| Photos per listing | 3–18 on the sample (median ≈ 11) |
+| Label fields used | `make`, `model`, `year`, `category` (body), `color`, `fuel_type`, `gear`, `transmission` |
+| Fields present but never read or kept | `contact`, `description`, `price*`, `region`, `uri`, `id` (only hashed, §7) and all others |
+
+Consequences: `ads_count` gives model-level counts for the target list (§4) without extra crawling;
+photos per listing are higher than assumed, so the per-listing cap is raised to 20 (§5).
 
 ## 12. Effort and cost
 
 - Throughput: 1 req/s in a 6-hour window ≈ 21 k requests per night (photos + listing pages).
-  Phase A (~30 k photos) ≈ 2 nights; each further 100 k photos ≈ 5 nights. CPU embedding ≈ 6 variants
+  Phase A (~80 k photos + ~350 listing pages) ≈ 4 nights; each further 100 k photos ≈ 5 nights. CPU embedding ≈ 6 variants
   × ~25 ms ≈ 0.2 s per photo, within the window.
-- Storage: vectors are stored as `halfvec` (float16, 1 KB each): ~6 KB per photo → ~180 MB for phase A,
+- Storage: vectors are stored as `halfvec` (float16, 1 KB each): ~6 KB per photo → ~480 MB for phase A,
   ~6 GB per million photos. Disk usage is alerted at 70 % of the DB volume; above that, `jitter` and
   `erase` variants are dropped first (re-creatable on a re-fetch).
 
