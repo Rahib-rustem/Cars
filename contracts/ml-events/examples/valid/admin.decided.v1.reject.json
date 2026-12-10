@@ -1,0 +1,9 @@
+{
+  "carId": 12345,
+  "revision": 2,
+  "moderationEventId": 640,
+  "adminUserId": 2,
+  "decision": "REJECT",
+  "reasonCodes": ["FAKE_PHOTOS"],
+  "decidedAt": "2026-12-07T16:30:00Z"
+}

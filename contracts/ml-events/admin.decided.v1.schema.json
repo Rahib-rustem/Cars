@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:avtoline:ml-events:admin.decided:v1",
+  "title": "admin.decided v1",
+  "description": "An admin approved or rejected a listing (ai_moderation_events row with stage ADMIN). The admin's free-text rejection reason is never sent. adminUserId is pseudonymised by ML on intake, like sellerId.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "carId",
+    "revision",
+    "moderationEventId",
+    "adminUserId",
+    "decision",
+    "reasonCodes",
+    "decidedAt"
+  ],
+  "properties": {
+    "carId": { "type": "integer", "minimum": 1 },
+    "revision": { "type": "integer", "minimum": 1 },
+    "moderationEventId": { "type": "integer", "minimum": 1 },
+    "adminUserId": { "type": "integer", "minimum": 1 },
+    "decision": { "type": "string", "enum": ["APPROVE", "REJECT"] },
+    "reasonCodes": {
+      "description": "Machine reason codes picked by the admin; empty when none were picked.",
+      "type": "array",
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 64 }
+    },
+    "decidedAt": { "type": "string", "format": "date-time" }
+  }
+}

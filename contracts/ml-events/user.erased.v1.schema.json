@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:avtoline:ml-events:user.erased:v1",
+  "title": "user.erased v1",
+  "description": "A user account was deleted. ML removes all data of every listing whose seller pseudonym matches this user.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["userId", "erasedAt", "reason"],
+  "properties": {
+    "userId": { "type": "integer", "minimum": 1 },
+    "erasedAt": { "type": "string", "format": "date-time" },
+    "reason": {
+      "type": "string",
+      "enum": ["ACCOUNT_DELETED", "ADMIN_DELETED", "LEGAL_REQUEST"]
+    }
+  }
+}

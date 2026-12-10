@@ -217,3 +217,34 @@ Bu suallar cavablanandan sonra hər istiqamət üçün ayrıca spesifikasiya yaz
 - test dəsti;
 - qəbul həddi;
 - uğursuzluq halları.
+
+## 8. Texnologiya yığını (qərar: AI/ML işləri Python ilə aparılır)
+
+Mövcud Spring Boot backend qalır. AI/ML işləri ayrıca Python servisində aparılır. Backend bu servisi
+HTTP ilə çağırır.
+
+| Sahə | Texnologiya |
+|---|---|
+| Dil və mühit | Python 3.12, `uv` (paket və mühit idarəsi), `ruff` (lint və format), `mypy`, `pytest` |
+| API servisi | FastAPI + Uvicorn, Pydantic v2 |
+| Baza | Postgres (mövcud), SQLAlchemy 2 + Alembic (yalnız ML cədvəlləri), `psycopg` |
+| Növbə və fon işləri | Redis (mövcud) + Celery və ya RQ: ağır yoxlamalar və video kadrları |
+| Fayllar | R2, `boto3` ilə: `ml-dataset/` və `ml-models/` prefiksləri |
+| Şəkil və video | Pillow, OpenCV, ffmpeg |
+| Öyrətmə | PyTorch, `timm` (şəkil), Hugging Face `transformers` və `datasets` (mətn), `open_clip` |
+| Cədvəl modelləri | scikit-learn, LightGBM (qiymət) |
+| İşlətmə | ONNX Runtime, CPU-da; GPU lazım olsa sonra əlavə olunur |
+| Təcrübə və model qeydiyyatı | MLflow (öz serverimizdə) |
+| Etiketləmə | Label Studio (öz serverimizdə): admin etiketləri yoxlayır |
+| Monitorinq | Prometheus metrikaları + strukturlaşdırılmış loglar; dəqiqlik paneli admin panelində |
+| Deploy | Docker, mövcud `deploy/docker-compose.yml`-a yeni `ml` servisi |
+| Öyrətmə üçün GPU | Bulud GPU, saatlıq ödənişlə (RunPod, Lambda və ya Vast) |
+
+### Başlanğıc ardıcıllığı
+1. Data yığılması: hər elanın şəkli, mətni, satıcı seçimləri, Gemini qərarı və admin qərarı.
+2. Python `ml` servisinin skeleti: FastAPI, sağlamlıq yoxlaması, R2 və Postgres bağlantısı, Docker.
+3. Kölgə rejimi: backend hər elanı həm Gemini-yə, həm `ml` servisinə göndərir. `ml` cavabı yalnız loglanır.
+4. Birinci model: şəkil "maşındırmı" (CLIP) və 18+ (açıq NSFW təsnifatçısı).
+5. Dəqiqlik paneli: öz model ilə Gemini və admin qərarlarının müqayisəsi.
+
+> Texnologiya yığını və tam layihə sənədləri: [`docs/ml/`](../ml/README.md) (ingiliscə). Bu bölmə oradakı qərarlarla əvəz olunub.

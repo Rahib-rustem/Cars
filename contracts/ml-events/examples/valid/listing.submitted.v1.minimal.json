@@ -1,0 +1,21 @@
+{
+  "carId": 1,
+  "revision": 1,
+  "sellerId": 1,
+  "sellerType": "DEALER",
+  "submittedAt": "2026-12-08T10:15:00.123+04:00",
+  "vehicle": {
+    "make": "LADA",
+    "model": "2107",
+    "year": 1990,
+    "mileage": 0,
+    "mileageUnit": "mi",
+    "color": "red",
+    "fuelType": "LPG",
+    "transmission": "MANUAL"
+  },
+  "price": { "amount": 0.01, "currency": "AZN", "amountAzn": null },
+  "conditionFlags": { "hasHit": true, "painted": false, "forParts": true },
+  "description": null,
+  "media": []
+}

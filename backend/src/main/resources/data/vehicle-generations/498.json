@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "60358",
-                  "optionName": "",
+                  "optionName": "2.0 l / 52 a.g.",
                   "modelId": "7457",
                   "modelName": "2000",
                   "generationId": "32",
@@ -46,10 +46,25 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/3a47f12151997c276a48.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d82eb718bf73a8240901.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d82eb718bf73a8240901.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1939,
+                    1940,
+                    1941,
+                    1942
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1939,
+            1940,
+            1941,
+            1942
           ]
         }
       ]

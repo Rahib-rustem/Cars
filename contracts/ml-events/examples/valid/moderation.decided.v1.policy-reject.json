@@ -1,0 +1,11 @@
+{
+  "carId": 12345,
+  "revision": 3,
+  "moderationEventId": 555,
+  "stage": "POLICY",
+  "provider": "gemini",
+  "decision": "REJECT",
+  "confidence": 0.91,
+  "reasonCodes": ["NOT_A_CAR", "CONTACT_IN_MEDIA"],
+  "decidedAt": "2026-12-08T10:15:04Z"
+}

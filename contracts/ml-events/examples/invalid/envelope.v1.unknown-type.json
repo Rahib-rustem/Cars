@@ -1,0 +1,8 @@
+{
+  "id": "0193a5b2-7c4e-7d10-9a3b-1f2e3d4c5b6a",
+  "eventType": "listing.updated",
+  "schemaVersion": 1,
+  "aggregateId": 12345,
+  "occurredAt": "2026-12-09T08:00:00Z",
+  "payload": {}
+}

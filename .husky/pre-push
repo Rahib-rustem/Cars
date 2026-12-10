@@ -11,4 +11,18 @@ echo "── pre-push: backend tests ──────────────�
 # Own clean build dir: never reuse classes an IDE may be rewriting in backend/target.
 mvn -f backend/pom.xml -q -Dcars.build.dir=target-verify clean test || exit 1
 
+echo "── pre-push: ML service ────────────────────────"
+# Fast checks only (no Docker); integration tests run in CI (.github/workflows/ml.yml).
+if command -v uv >/dev/null 2>&1; then
+  (cd ml \
+    && uv sync --frozen -q \
+    && uv run ruff check . -q \
+    && uv run ruff format --check . -q \
+    && uv run mypy \
+    && uv run lint-imports >/dev/null \
+    && uv run pytest -m "not integration" -q -p no:cacheprovider) || exit 1
+else
+  echo "uv not installed — ML checks skipped locally (CI still runs them)"
+fi
+
 echo "── pre-push: all checks passed ─────────────────"

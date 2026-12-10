@@ -1,0 +1,11 @@
+{
+  "carId": 12345,
+  "revision": 3,
+  "moderationEventId": 557,
+  "stage": "ADMIN",
+  "provider": "admin",
+  "decision": "APPROVE",
+  "confidence": null,
+  "reasonCodes": [],
+  "decidedAt": "2026-12-08T10:15:04Z"
+}

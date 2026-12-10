@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:avtoline:ml-events:listing.erased:v1",
+  "title": "listing.erased v1",
+  "description": "A listing was deleted. ML removes every snapshot, label, prediction and dataset copy for it. Erasure wins over every other event for the same listing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["carId", "erasedAt", "reason"],
+  "properties": {
+    "carId": { "type": "integer", "minimum": 1 },
+    "erasedAt": { "type": "string", "format": "date-time" },
+    "reason": {
+      "type": "string",
+      "enum": ["OWNER_DELETED", "ADMIN_DELETED", "DRAFT_EXPIRED", "LEGAL_REQUEST"]
+    }
+  }
+}

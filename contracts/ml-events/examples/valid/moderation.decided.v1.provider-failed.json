@@ -1,0 +1,11 @@
+{
+  "carId": 12345,
+  "revision": 3,
+  "moderationEventId": 556,
+  "stage": "SAFETY",
+  "provider": null,
+  "decision": "FAILED",
+  "confidence": null,
+  "reasonCodes": [],
+  "decidedAt": "2026-12-08T10:15:05Z"
+}
