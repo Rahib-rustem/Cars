@@ -4,7 +4,7 @@
   "makeId": "408",
   "makeName": "Bugatti",
   "fetchedAt": "2026-07-17T13:39:17.342219+00:00",
-  "modelCount": 11,
+  "modelCount": 12,
   "models": [
     {
       "modelId": "4612",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "38554",
-                  "optionName": "W16.4",
+                  "optionName": "8.0 l / 1 825 a.g.",
                   "modelId": "4612",
                   "modelName": "Bolide",
                   "generationId": "4046",
@@ -42,14 +42,25 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1825,
+                  "powerHp": 825,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/ffaff1a05cb4293756c1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d788260c7a5e0b79bf4f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d788260c7a5e0b79bf4f.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021
           ]
         },
         {
@@ -68,7 +79,7 @@
               "modifications": [
                 {
                   "id": "1956",
-                  "optionName": "W16.4",
+                  "optionName": "8.0 l / 1 600 a.g.",
                   "modelId": "4612",
                   "modelName": "Bolide",
                   "generationId": "32",
@@ -84,14 +95,29 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1600,
+                  "powerHp": 600,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/11557091977136c47bc0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/54aea7f73851ff24a843.jpg"
+                  "thumbnailUrl": "catalog/thumbs/54aea7f73851ff24a843.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025
           ]
         }
       ]
@@ -116,7 +142,7 @@
               "modifications": [
                 {
                   "id": "7103",
-                  "optionName": "",
+                  "optionName": "8.0 l / 1 600 a.g.",
                   "modelId": "4611",
                   "modelName": "Centodieci",
                   "generationId": "32",
@@ -132,14 +158,23 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1600,
+                  "powerHp": 600,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/8d2ea0b73de0b1490c1c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/96853d09a3e400855cd5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/96853d09a3e400855cd5.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2022
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022
           ]
         }
       ]
@@ -164,7 +199,7 @@
               "modifications": [
                 {
                   "id": "7166",
-                  "optionName": "Sport",
+                  "optionName": "8.0 l / 1 496 a.g.",
                   "modelId": "4608",
                   "modelName": "Chiron",
                   "generationId": "32",
@@ -180,14 +215,37 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1496,
+                  "powerHp": 496,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/cf1898b901368c62cbc8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e86a1aa99d2a7d6de48d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e86a1aa99d2a7d6de48d.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
           ]
         }
       ]
@@ -212,7 +270,7 @@
               "modifications": [
                 {
                   "id": "7169",
-                  "optionName": "",
+                  "optionName": "8.0 l / 1 500 a.g.",
                   "modelId": "4609",
                   "modelName": "Divo",
                   "generationId": "32",
@@ -228,14 +286,25 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1500,
+                  "powerHp": 500,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/e2fb1e67fcce854aea66.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3bcf90f0aed22fb188b2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3bcf90f0aed22fb188b2.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021
           ]
         }
       ]
@@ -260,7 +329,7 @@
               "modifications": [
                 {
                   "id": "13665",
-                  "optionName": "",
+                  "optionName": "3.5 l / 561 a.g.",
                   "modelId": "4614",
                   "modelName": "EB 110",
                   "generationId": "32",
@@ -280,10 +349,60 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/0e2131ecc21b784f5fc5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9864c2c23558a5773597.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9864c2c23558a5773597.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
+                },
+                {
+                  "id": "13666",
+                  "optionName": "3.5 l / 603 a.g.",
+                  "modelId": "4614",
+                  "modelName": "EB 110",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7c388a79d3757339922d.jpg",
+                  "thumbnailUrl": "catalog/photos/7c388a79d3757339922d.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 603
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1991,
+            1992,
+            1993,
+            1994,
+            1995
           ]
         }
       ]
@@ -308,7 +427,7 @@
               "modifications": [
                 {
                   "id": "66877",
-                  "optionName": "",
+                  "optionName": "6.0 l / 461 a.g.",
                   "modelId": "7377",
                   "modelName": "EB 112",
                   "generationId": "32",
@@ -328,10 +447,29 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/cb03981d3a400595b607.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4ce3c379a3f63e8e173c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4ce3c379a3f63e8e173c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998
           ]
         }
       ]
@@ -356,7 +494,7 @@
               "modifications": [
                 {
                   "id": "7170",
-                  "optionName": "W16.4",
+                  "optionName": "8.0 l / 1 500 a.g.",
                   "modelId": "4610",
                   "modelName": "La Voiture Noire",
                   "generationId": "32",
@@ -372,14 +510,27 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1500,
+                  "powerHp": 500,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/be9fd8e23ae02c15aa4c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/28569fd5fc3879949231.jpg"
+                  "thumbnailUrl": "catalog/thumbs/28569fd5fc3879949231.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021
           ]
         }
       ]
@@ -391,7 +542,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/e8d1faa67386e360eb0d.jpg",
@@ -404,7 +555,7 @@
               "modifications": [
                 {
                   "id": "80730",
-                  "optionName": "",
+                  "optionName": "8.0 l / 1 600 a.g.",
                   "modelId": "4613",
                   "modelName": "Mistral",
                   "generationId": "32",
@@ -420,14 +571,27 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1600,
+                  "powerHp": 600,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/e8d1faa67386e360eb0d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0d3531e81dbaac0bfe23.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0d3531e81dbaac0bfe23.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -439,7 +603,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/88eb9ba6c90d8c0c694e.jpg",
@@ -452,7 +616,7 @@
               "modifications": [
                 {
                   "id": "78514",
-                  "optionName": "",
+                  "optionName": "8.3 l / 24.8 kWh / 1 800 a.g.",
                   "modelId": "8122",
                   "modelName": "Tourbillon",
                   "generationId": "32",
@@ -468,14 +632,28 @@
                   "transmissionName": "Avtomat (AT)",
                   "engineCapacityLiters": 8.3,
                   "engineVolumeCc": 8300,
-                  "powerHp": 1800,
+                  "powerHp": 800,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/88eb9ba6c90d8c0c694e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d964108765ca0c2c3c2d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d964108765ca0c2c3c2d.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "batteryCapacity": 24.8,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -548,7 +726,7 @@
               "modifications": [
                 {
                   "id": "7171",
-                  "optionName": "Grand Sport",
+                  "optionName": "8.0 l / 1 001 a.g.",
                   "modelId": "4607",
                   "modelName": "Veyron",
                   "generationId": "32",
@@ -564,11 +742,26 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1001,
+                  "powerHp": 1,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/89405ce142bbf0f37dbd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/479d4bce079337cc2a96.jpg"
+                  "thumbnailUrl": "catalog/thumbs/479d4bce079337cc2a96.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ]
                 }
               ]
             },
@@ -579,7 +772,7 @@
               "modifications": [
                 {
                   "id": "7172",
-                  "optionName": "Grand Sport",
+                  "optionName": "8.0 l / 1 001 a.g.",
                   "modelId": "4607",
                   "modelName": "Veyron",
                   "generationId": "32",
@@ -595,14 +788,41 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1001,
+                  "powerHp": 1,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/b88e49dbcdc0a75383a5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ecd601886a2cac3097e0.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ecd601886a2cac3097e0.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012
           ]
         },
         {
@@ -621,7 +841,7 @@
               "modifications": [
                 {
                   "id": "7173",
-                  "optionName": "Super Sport",
+                  "optionName": "8.0 l / 1 200 a.g.",
                   "modelId": "4607",
                   "modelName": "Veyron",
                   "generationId": "44",
@@ -637,11 +857,21 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1200,
+                  "powerHp": 200,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/d367944d5997fa505828.jpg",
-                  "thumbnailUrl": "catalog/thumbs/48811f26dd8cf6e93d09.jpg"
+                  "thumbnailUrl": "catalog/thumbs/48811f26dd8cf6e93d09.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
                 }
               ]
             },
@@ -652,7 +882,7 @@
               "modifications": [
                 {
                   "id": "7174",
-                  "optionName": "Grand Sport Vitesse",
+                  "optionName": "8.0 l / 1 200 a.g.",
                   "modelId": "4607",
                   "modelName": "Veyron",
                   "generationId": "44",
@@ -668,14 +898,31 @@
                   "transmissionName": "Avtomat (Robot)",
                   "engineCapacityLiters": 8.0,
                   "engineVolumeCc": 7993,
-                  "powerHp": 1200,
+                  "powerHp": 200,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/af7ac4c81e43b704cd36.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c5e79844f35653ffd6f3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c5e79844f35653ffd6f3.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
           ]
         }
       ]

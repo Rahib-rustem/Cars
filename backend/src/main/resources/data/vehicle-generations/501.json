@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2010 – i.z.",
+          "yearsLabel": "2010 – 2026",
           "yearFrom": 2010,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/e49e1f2fa719b490f125.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "13662",
-                  "optionName": "",
+                  "optionName": "6.4 l / 470 a.g.",
                   "modelId": "7464",
                   "modelName": "Geneva",
                   "generationId": "32",
@@ -46,10 +46,51 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/e49e1f2fa719b490f125.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8eabc6e1ed3672d75690.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8eabc6e1ed3672d75690.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

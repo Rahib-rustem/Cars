@@ -122,7 +122,7 @@
               "modifications": [
                 {
                   "id": "57094",
-                  "optionName": "",
+                  "optionName": "62.0 kWh / 50 a.g.",
                   "modelId": "7044",
                   "modelName": "E5",
                   "generationId": "32",
@@ -142,10 +142,22 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/bb323e588ac08f8d31c9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d32c2d4afaa002649044.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d32c2d4afaa002649044.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 62.0,
+                  "offeredYears": [
+                    2019,
+                    2020
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020
           ]
         }
       ]
@@ -170,7 +182,7 @@
               "modifications": [
                 {
                   "id": "14320",
-                  "optionName": "",
+                  "optionName": "1.5 l / 102 a.g.",
                   "modelId": "7045",
                   "modelName": "FRV (BS2)",
                   "generationId": "32",
@@ -190,10 +202,63 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/3ecfb2afed140defdb32.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a5793ce22176ff423585.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a5793ce22176ff423585.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ]
+                },
+                {
+                  "id": "14321",
+                  "optionName": "1.6 l / 107 a.g.",
+                  "modelId": "7045",
+                  "modelName": "FRV (BS2)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bfb4473ee72522faf00d.jpg",
+                  "thumbnailUrl": "catalog/photos/bfb4473ee72522faf00d.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 107
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013
           ]
         }
       ]
@@ -218,7 +283,7 @@
               "modifications": [
                 {
                   "id": "7949",
-                  "optionName": "",
+                  "optionName": "1.5 l / 105 a.g.",
                   "modelId": "1917",
                   "modelName": "H 230",
                   "generationId": "32",
@@ -238,7 +303,18 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/834fac526482712581de.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4f5d17c290c0d7c35c39.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4f5d17c290c0d7c35c39.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
                 }
               ]
             },
@@ -249,7 +325,7 @@
               "modifications": [
                 {
                   "id": "13602",
-                  "optionName": "",
+                  "optionName": "1.5 l / 105 a.g.",
                   "modelId": "1917",
                   "modelName": "H 230",
                   "generationId": "32",
@@ -269,10 +345,63 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4dbb89cf9a9fecd8b38d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/15260a56468c4c6f35ec.jpg"
+                  "thumbnailUrl": "catalog/thumbs/15260a56468c4c6f35ec.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "4942",
+                  "optionName": "1.5 l / 105 a.g.",
+                  "modelId": "1917",
+                  "modelName": "H 230",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/bdecbfc5174bd77ab206.jpg",
+                  "thumbnailUrl": "catalog/photos/bdecbfc5174bd77ab206.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 105
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017
           ]
         }
       ]
@@ -297,7 +426,7 @@
               "modifications": [
                 {
                   "id": "80663",
-                  "optionName": "",
+                  "optionName": "1.5 l / 105 a.g.",
                   "modelId": "1916",
                   "modelName": "H 320",
                   "generationId": "32",
@@ -317,10 +446,72 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/303bb9fc31c8b7301304.jpg",
-                  "thumbnailUrl": "catalog/thumbs/27a2de9b59e3da3321fe.jpg"
+                  "thumbnailUrl": "catalog/thumbs/27a2de9b59e3da3321fe.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "83063",
+                  "optionName": "1.5 l / 105 a.g.",
+                  "modelId": "1916",
+                  "modelName": "H 320",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/d32875460d68604b0400.jpg",
+                  "thumbnailUrl": "catalog/photos/d32875460d68604b0400.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 105
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -345,7 +536,7 @@
               "modifications": [
                 {
                   "id": "80665",
-                  "optionName": "",
+                  "optionName": "1.5 l / 105 a.g.",
                   "modelId": "3203",
                   "modelName": "H 330",
                   "generationId": "32",
@@ -365,10 +556,60 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/e6f24bf19683f8dca8f4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c2657adaf92fd674deec.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c2657adaf92fd674deec.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "80666",
+                  "optionName": "1.5 l / 105 a.g.",
+                  "modelId": "3203",
+                  "modelName": "H 330",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/592939d4bbf802e991e5.jpg",
+                  "thumbnailUrl": "catalog/photos/592939d4bbf802e991e5.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 105
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017
           ]
         }
       ]
@@ -393,7 +634,7 @@
               "modifications": [
                 {
                   "id": "4944",
-                  "optionName": "",
+                  "optionName": "1.6 l / 110 a.g.",
                   "modelId": "1852",
                   "modelName": "H 530",
                   "generationId": "32",
@@ -413,10 +654,63 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/819fa8670c2ee03c4cd5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e240f3ecbd6da8684f8c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e240f3ecbd6da8684f8c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ]
+                },
+                {
+                  "id": "4945",
+                  "optionName": "1.6 l / 110 a.g.",
+                  "modelId": "1852",
+                  "modelName": "H 530",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6edb2a516347e0dfdaf3.jpg",
+                  "thumbnailUrl": "catalog/photos/6edb2a516347e0dfdaf3.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 110
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
           ]
         },
         {
@@ -435,7 +729,7 @@
               "modifications": [
                 {
                   "id": "4946",
-                  "optionName": "",
+                  "optionName": "1.5 l / 110 a.g.",
                   "modelId": "1852",
                   "modelName": "H 530",
                   "generationId": "44",
@@ -455,10 +749,126 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/13ccd42856bc24a83d40.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5a64c813e776c0390b68.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5a64c813e776c0390b68.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "4947",
+                  "optionName": "1.5 l / 110 a.g.",
+                  "modelId": "1852",
+                  "modelName": "H 530",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2af75b001442ae2c4dfe.jpg",
+                  "thumbnailUrl": "catalog/photos/2af75b001442ae2c4dfe.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 110
+                },
+                {
+                  "id": "4991",
+                  "optionName": "1.6 l / 118 a.g.",
+                  "modelId": "1852",
+                  "modelName": "H 530",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2af75b001442ae2c4dfe.jpg",
+                  "thumbnailUrl": "catalog/photos/2af75b001442ae2c4dfe.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 118
+                },
+                {
+                  "id": "4992",
+                  "optionName": "1.6 l / 118 a.g.",
+                  "modelId": "1852",
+                  "modelName": "H 530",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2af75b001442ae2c4dfe.jpg",
+                  "thumbnailUrl": "catalog/photos/2af75b001442ae2c4dfe.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 118
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -483,7 +893,7 @@
               "modifications": [
                 {
                   "id": "60365",
-                  "optionName": "",
+                  "optionName": "1.5 l / 112 a.g.",
                   "modelId": "7046",
                   "modelName": "H3",
                   "generationId": "32",
@@ -503,10 +913,111 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/d59b02d5a0f5b03c97d7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/65b2eb5abe1d3ca05478.jpg"
+                  "thumbnailUrl": "catalog/thumbs/65b2eb5abe1d3ca05478.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "60364",
+                  "optionName": "1.5 l / 112 a.g.",
+                  "modelId": "7046",
+                  "modelName": "H3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93996f8b70c96bbab245.jpg",
+                  "thumbnailUrl": "catalog/photos/93996f8b70c96bbab245.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 112
+                },
+                {
+                  "id": "56908",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "7046",
+                  "modelName": "H3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93996f8b70c96bbab245.jpg",
+                  "thumbnailUrl": "catalog/photos/93996f8b70c96bbab245.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
+                },
+                {
+                  "id": "56909",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "7046",
+                  "modelName": "H3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93996f8b70c96bbab245.jpg",
+                  "thumbnailUrl": "catalog/photos/93996f8b70c96bbab245.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017
           ]
         }
       ]
@@ -531,7 +1042,7 @@
               "modifications": [
                 {
                   "id": "60368",
-                  "optionName": "",
+                  "optionName": "2.0 l / 129 a.g.",
                   "modelId": "1139",
                   "modelName": "M1 (BS6)",
                   "generationId": "32",
@@ -551,10 +1062,131 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/3dd45bbd7474b49affdd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/43e067af2a63dad76686.jpg"
+                  "thumbnailUrl": "catalog/thumbs/43e067af2a63dad76686.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ]
+                },
+                {
+                  "id": "60367",
+                  "optionName": "2.0 l / 129 a.g.",
+                  "modelId": "1139",
+                  "modelName": "M1 (BS6)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7d9362f3d05f1b41ddcf.jpg",
+                  "thumbnailUrl": "catalog/photos/7d9362f3d05f1b41ddcf.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 129
+                },
+                {
+                  "id": "60369",
+                  "optionName": "2.4 l / 136 a.g.",
+                  "modelId": "1139",
+                  "modelName": "M1 (BS6)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7d9362f3d05f1b41ddcf.jpg",
+                  "thumbnailUrl": "catalog/photos/7d9362f3d05f1b41ddcf.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 136
+                },
+                {
+                  "id": "60370",
+                  "optionName": "2.4 l / 136 a.g.",
+                  "modelId": "1139",
+                  "modelName": "M1 (BS6)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7d9362f3d05f1b41ddcf.jpg",
+                  "thumbnailUrl": "catalog/photos/7d9362f3d05f1b41ddcf.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 136
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009
           ]
         },
         {
@@ -573,7 +1205,7 @@
               "modifications": [
                 {
                   "id": "60372",
-                  "optionName": "",
+                  "optionName": "1.8 l / 170 a.g.",
                   "modelId": "1139",
                   "modelName": "M1 (BS6)",
                   "generationId": "44",
@@ -593,10 +1225,89 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/042f75169ea6f9bed2ce.jpg",
-                  "thumbnailUrl": "catalog/thumbs/77ea26cfc218ee5d8df5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/77ea26cfc218ee5d8df5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ]
+                },
+                {
+                  "id": "60371",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "1139",
+                  "modelName": "M1 (BS6)",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/697132e14bbeed2e7b0c.jpg",
+                  "thumbnailUrl": "catalog/photos/697132e14bbeed2e7b0c.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
+                },
+                {
+                  "id": "59806",
+                  "optionName": "2.0 l / 145 a.g.",
+                  "modelId": "1139",
+                  "modelName": "M1 (BS6)",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/697132e14bbeed2e7b0c.jpg",
+                  "thumbnailUrl": "catalog/photos/697132e14bbeed2e7b0c.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 145
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2009,
+            2010,
+            2011,
+            2012
           ]
         }
       ]
@@ -621,7 +1332,7 @@
               "modifications": [
                 {
                   "id": "56804",
-                  "optionName": "",
+                  "optionName": "1.6 l / 100 a.g.",
                   "modelId": "2171",
                   "modelName": "M2 (BS4)",
                   "generationId": "32",
@@ -641,7 +1352,256 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/59934153b33290b70e94.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b8f83baf7a6e5a989ee0.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b8f83baf7a6e5a989ee0.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ]
+                },
+                {
+                  "id": "60146",
+                  "optionName": "1.6 l / 100 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "thumbnailUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 100
+                },
+                {
+                  "id": "60359",
+                  "optionName": "1.8 l / 136 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "thumbnailUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 136
+                },
+                {
+                  "id": "60375",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "thumbnailUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
+                },
+                {
+                  "id": "60377",
+                  "optionName": "2.0 l / 130 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "thumbnailUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 130
+                },
+                {
+                  "id": "60373",
+                  "optionName": "1.8 l / 136 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "thumbnailUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 136
+                },
+                {
+                  "id": "60374",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "thumbnailUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
+                },
+                {
+                  "id": "60376",
+                  "optionName": "2.0 l / 130 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "thumbnailUrl": "catalog/photos/7ddc4269fb404a8817f4.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 130
                 }
               ]
             },
@@ -652,7 +1612,7 @@
               "modifications": [
                 {
                   "id": "60382",
-                  "optionName": "",
+                  "optionName": "1.6 l / 100 a.g.",
                   "modelId": "2171",
                   "modelName": "M2 (BS4)",
                   "generationId": "32",
@@ -672,10 +1632,267 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/11e22779f852d7ca679b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5919eda6b01f32ebf58d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5919eda6b01f32ebf58d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ]
+                },
+                {
+                  "id": "60383",
+                  "optionName": "1.6 l / 100 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "thumbnailUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 100
+                },
+                {
+                  "id": "60384",
+                  "optionName": "1.8 l / 136 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "thumbnailUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 136
+                },
+                {
+                  "id": "60387",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "thumbnailUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
+                },
+                {
+                  "id": "60389",
+                  "optionName": "2.0 l / 130 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "thumbnailUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 130
+                },
+                {
+                  "id": "60385",
+                  "optionName": "1.8 l / 136 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "thumbnailUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 136
+                },
+                {
+                  "id": "60388",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "thumbnailUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
+                },
+                {
+                  "id": "60390",
+                  "optionName": "2.0 l / 130 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "thumbnailUrl": "catalog/photos/8eb13ad35867f1f56760.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 130
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
           ]
         },
         {
@@ -694,7 +1911,7 @@
               "modifications": [
                 {
                   "id": "56806",
-                  "optionName": "",
+                  "optionName": "1.6 l / 100 a.g.",
                   "modelId": "2171",
                   "modelName": "M2 (BS4)",
                   "generationId": "44",
@@ -714,10 +1931,147 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/fe6d71deaab3dc42b49f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5fdd8a5b2aa71ea25a55.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5fdd8a5b2aa71ea25a55.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012
+                  ]
+                },
+                {
+                  "id": "60379",
+                  "optionName": "1.8 l / 136 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1ac7ece0e12ed1cc3488.jpg",
+                  "thumbnailUrl": "catalog/photos/1ac7ece0e12ed1cc3488.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 136
+                },
+                {
+                  "id": "60380",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1ac7ece0e12ed1cc3488.jpg",
+                  "thumbnailUrl": "catalog/photos/1ac7ece0e12ed1cc3488.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
+                },
+                {
+                  "id": "60378",
+                  "optionName": "1.8 l / 136 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1ac7ece0e12ed1cc3488.jpg",
+                  "thumbnailUrl": "catalog/photos/1ac7ece0e12ed1cc3488.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 136
+                },
+                {
+                  "id": "60381",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "2171",
+                  "modelName": "M2 (BS4)",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1ac7ece0e12ed1cc3488.jpg",
+                  "thumbnailUrl": "catalog/photos/1ac7ece0e12ed1cc3488.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2010,
+            2011,
+            2012
           ]
         }
       ]
@@ -742,7 +2096,7 @@
               "modifications": [
                 {
                   "id": "60392",
-                  "optionName": "",
+                  "optionName": "1.8 l / 136 a.g.",
                   "modelId": "2170",
                   "modelName": "M3 (BC3)",
                   "generationId": "32",
@@ -762,10 +2116,93 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/4006d34020fea096b0ff.jpg",
-                  "thumbnailUrl": "catalog/thumbs/57688e5daff0692c255e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/57688e5daff0692c255e.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ]
+                },
+                {
+                  "id": "60394",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "2170",
+                  "modelName": "M3 (BC3)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ca19cd910c0246848472.jpg",
+                  "thumbnailUrl": "catalog/photos/ca19cd910c0246848472.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
+                },
+                {
+                  "id": "60393",
+                  "optionName": "1.8 l / 170 a.g.",
+                  "modelId": "2170",
+                  "modelName": "M3 (BC3)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ca19cd910c0246848472.jpg",
+                  "thumbnailUrl": "catalog/photos/ca19cd910c0246848472.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 170
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2007,
+            2008,
+            2009,
+            2010,
+            2011
           ]
         }
       ]
@@ -790,7 +2227,7 @@
               "modifications": [
                 {
                   "id": "60395",
-                  "optionName": "",
+                  "optionName": "1.5 l / 112 a.g.",
                   "modelId": "3616",
                   "modelName": "V3",
                   "generationId": "32",
@@ -810,10 +2247,116 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7b5a4f652bc16412e77e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6295c15a2b37cca6362f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6295c15a2b37cca6362f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "60398",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "3616",
+                  "modelName": "V3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2e8aa84588bc613f6d35.jpg",
+                  "thumbnailUrl": "catalog/photos/2e8aa84588bc613f6d35.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
+                },
+                {
+                  "id": "60396",
+                  "optionName": "1.5 l / 112 a.g.",
+                  "modelId": "3616",
+                  "modelName": "V3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2e8aa84588bc613f6d35.jpg",
+                  "thumbnailUrl": "catalog/photos/2e8aa84588bc613f6d35.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 112
+                },
+                {
+                  "id": "60397",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "3616",
+                  "modelName": "V3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2e8aa84588bc613f6d35.jpg",
+                  "thumbnailUrl": "catalog/photos/2e8aa84588bc613f6d35.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017
           ]
         },
         {
@@ -832,7 +2375,7 @@
               "modifications": [
                 {
                   "id": "60399",
-                  "optionName": "",
+                  "optionName": "1.5 l / 107 a.g.",
                   "modelId": "3616",
                   "modelName": "V3",
                   "generationId": "44",
@@ -852,10 +2395,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ce1dfbafa7c8a843da6a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2c0042bac7293b9942e3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2c0042bac7293b9942e3.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "60400",
+                  "optionName": "1.5 l / 107 a.g.",
+                  "modelId": "3616",
+                  "modelName": "V3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0b7f70f305523167bf30.jpg",
+                  "thumbnailUrl": "catalog/photos/0b7f70f305523167bf30.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 107
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -880,7 +2470,7 @@
               "modifications": [
                 {
                   "id": "60402",
-                  "optionName": "",
+                  "optionName": "1.6 l / 110 a.g.",
                   "modelId": "1853",
                   "modelName": "V5",
                   "generationId": "32",
@@ -900,10 +2490,313 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/579a95377f608620fbd9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/47498ed8f49dc8f92205.jpg"
+                  "thumbnailUrl": "catalog/thumbs/47498ed8f49dc8f92205.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "60401",
+                  "optionName": "1.6 l / 110 a.g.",
+                  "modelId": "1853",
+                  "modelName": "V5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b843c62b77830c19fe58.jpg",
+                  "thumbnailUrl": "catalog/photos/b843c62b77830c19fe58.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 110
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2017 – 2020",
+          "photoUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+          "thumbnailUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "60406",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "1853",
+                  "modelName": "V5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "thumbnailUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
+                },
+                {
+                  "id": "60404",
+                  "optionName": "1.5 l / 143 a.g.",
+                  "modelId": "1853",
+                  "modelName": "V5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "thumbnailUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 143
+                },
+                {
+                  "id": "60405",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "1853",
+                  "modelName": "V5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "thumbnailUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
+                },
+                {
+                  "id": "60409",
+                  "optionName": "1.6 l / 118 a.g.",
+                  "modelId": "1853",
+                  "modelName": "V5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "thumbnailUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 118
+                },
+                {
+                  "id": "60403",
+                  "optionName": "1.5 l / 143 a.g.",
+                  "modelId": "1853",
+                  "modelName": "V5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "thumbnailUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 143
+                },
+                {
+                  "id": "60407",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "1853",
+                  "modelName": "V5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "thumbnailUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
+                },
+                {
+                  "id": "60408",
+                  "optionName": "1.6 l / 118 a.g.",
+                  "modelId": "1853",
+                  "modelName": "V5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "thumbnailUrl": "catalog/photos/8872e23dfd20b3805cbc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 118
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2017,
+          "yearTo": 2020,
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -928,7 +2821,7 @@
               "modifications": [
                 {
                   "id": "56810",
-                  "optionName": "",
+                  "optionName": "1.5 l / 150 a.g.",
                   "modelId": "7047",
                   "modelName": "V6",
                   "generationId": "32",
@@ -948,10 +2841,51 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1c0144fc1cf68c1eff2f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e21de011e59ad99e3117.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e21de011e59ad99e3117.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018
+                  ]
+                },
+                {
+                  "id": "38154",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "7047",
+                  "modelName": "V6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1b2ddbcb774eddbf6311.jpg",
+                  "thumbnailUrl": "catalog/photos/1b2ddbcb774eddbf6311.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018
           ]
         }
       ]
@@ -976,7 +2910,7 @@
               "modifications": [
                 {
                   "id": "56811",
-                  "optionName": "",
+                  "optionName": "1.6 l / 204 a.g.",
                   "modelId": "3617",
                   "modelName": "V7",
                   "generationId": "32",
@@ -996,10 +2930,87 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d8949f73986ca129224a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2bc608c426dcf93f720d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2bc608c426dcf93f720d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "7101",
+                  "optionName": "1.6 l / 204 a.g.",
+                  "modelId": "3617",
+                  "modelName": "V7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/54bed715dbfa0f39aa29.jpg",
+                  "thumbnailUrl": "catalog/photos/54bed715dbfa0f39aa29.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 204
+                },
+                {
+                  "id": "7102",
+                  "optionName": "1.8 l / 231 a.g.",
+                  "modelId": "3617",
+                  "modelName": "V7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/54bed715dbfa0f39aa29.jpg",
+                  "thumbnailUrl": "catalog/photos/54bed715dbfa0f39aa29.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 231
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019
           ]
         }
       ]

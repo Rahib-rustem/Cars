@@ -74,7 +74,7 @@
               "modifications": [
                 {
                   "id": "83143",
-                  "optionName": "",
+                  "optionName": "1.2 l / 98 a.g.",
                   "modelId": "9065",
                   "modelName": "Taurustar",
                   "generationId": "32",
@@ -94,10 +94,30 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d4fe9bf86a698c0faea7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/193cfd5b0610466c96e9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/193cfd5b0610466c96e9.jpg",
+                  "seatsOptions": [
+                    5,
+                    8
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
           ]
         }
       ]

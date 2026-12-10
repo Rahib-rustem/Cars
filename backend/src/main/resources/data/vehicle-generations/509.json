@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "10540",
-                  "optionName": "61.3 kWh",
+                  "optionName": "61.3 kWh / 160 a.g.",
                   "modelId": "7477",
                   "modelName": "M-NV",
                   "generationId": "32",
@@ -46,16 +46,30 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f8ea0b316ae6a13c616a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8e004838ee199a60146c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8e004838ee199a60146c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 61.3,
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/42a9fa540069da57d2a8.jpg",
@@ -68,7 +82,7 @@
               "modifications": [
                 {
                   "id": "71326",
-                  "optionName": "60 kWh Shangcheng Edition",
+                  "optionName": "60.0 kWh / 218 a.g.",
                   "modelId": "7477",
                   "modelName": "M-NV",
                   "generationId": "44",
@@ -88,10 +102,26 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/42a9fa540069da57d2a8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/442a0cb519bc58cb6131.jpg"
+                  "thumbnailUrl": "catalog/thumbs/442a0cb519bc58cb6131.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 60.0,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -116,7 +146,7 @@
               "modifications": [
                 {
                   "id": "10592",
-                  "optionName": "53.6 kWh",
+                  "optionName": "53.6 kWh / 160 a.g.",
                   "modelId": "7478",
                   "modelName": "X-NV",
                   "generationId": "32",
@@ -136,10 +166,24 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b48d6b56afe54812701f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fdeff389270a7a60a64e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/fdeff389270a7a60a64e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 53.6,
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021
           ]
         }
       ]
