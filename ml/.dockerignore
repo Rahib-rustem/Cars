@@ -14,3 +14,4 @@ scripts
 sql
 .env
 .env.*
+artifacts

@@ -27,7 +27,8 @@ ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     ML_ENVIRONMENT=production \
-    ML_LOG_FORMAT=json
+    ML_LOG_FORMAT=json \
+    ORT_DISABLE_TELEMETRY=1
 USER ml
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=4 \

@@ -94,7 +94,8 @@ goes to production as soon as its own gates pass, independently of the rest.
 
 | Id | Task | Acceptance criteria | Deps | Size | Status |
 |---|---|---|---|---|---|
-| ML-VIS-01 | `image.detection`: export RT-DETR/D-FINE (COCO) to ONNX; primary-vehicle selection + crops | Parity test; licence recorded; crop selection unit-tested (VIS cases) | FND-01 | M | ⬜ |
+| ML-VIS-01 | `image.detection`: RT-DETRv2-R18 (COCO, Apache-2.0, pinned revision) exported to ONNX (`training/pipelines/export_detector.py`); runtime adapter with sha256 check; primary-vehicle selection + crops | Parity on matched detections (217 on QA photos: match 100 %, score diff < 1e-5); preprocessing identical to the checkpoint's processor; model card `ml/models/cards/`; VIS-01/19/20 green | FND-01 | M | ✅ 2026-12-10 |
+| ML-VIS-01b | Detector latency for upload-time use: int8 quantisation and/or 512 input, parity + accuracy re-checked | p95 ≤ 150 ms on the production CPU (measured 2026-12-10: p50 ≈ 210 ms at 4 threads on a dev Mac, fp32 640) | VIS-01 | S | ⬜ |
 | ML-VIS-02 | `image.nsfw`, `image.violence`: pretrained classifiers to ONNX | Parity; golden set v0 gates | FND-01 | S | ⬜ |
 | ML-VIS-03 | Shared backbone (OpenCLIP ViT-B/32) ONNX + embedding job for all assets/crops | Embeddings stored; latency budget met | VIS-01, DATA-08 | M | ⬜ |
 | ML-VIS-04 | `image.view`: CLIP zero-shot pre-labels → verification → linear-probe head | Golden set: macro-F1 target agreed (default ≥ 0.90); left/right flip test green | VIS-03, LAB-02 | L | ⬜ |

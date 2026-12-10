@@ -6,7 +6,7 @@
 
 ## Summary
 
-165 cases: ✅ 10 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12) · 📝 155. This file is updated in the same
+165 cases: ✅ 13 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12; M3: VIS-01, VIS-19, VIS-20) · 📝 152. This file is updated in the same
 commit as the code that covers a case.
 
 ## ING — Event intake
@@ -213,7 +213,7 @@ These cases are Spring tests (JUnit) written with ML-INT-02/03.
 
 | Id | Case | Expected behaviour | Test | Status |
 |---|---|---|---|---|
-| VIS-01 | Several cars in one photo (parking lot, showroom) | Primary = largest central box; others ignored for identity; `same_vehicle` unaffected | U | 📝 |
+| VIS-01 | Several cars in one photo (parking lot, showroom) | Primary = largest central box; others ignored for identity; `same_vehicle` unaffected | U |✅ |
 | VIS-02 | Car only partially visible (cropped by frame) | Detection kept; identity confidence lower → may abstain | M | 📝 |
 | VIS-03 | Car on a poster/billboard/screen in the background | Not primary if a real car is central; `photo_of_screen` when it is the subject | M | 📝 |
 | VIS-04 | Reflection of the car in a window | Single primary vehicle; no duplicate identity votes | M | 📝 |
@@ -231,8 +231,8 @@ These cases are Spring tests (JUnit) written with ML-INT-02/03.
 | VIS-16 | Phone number written on paper inside the car / on the windscreen | `text_region` + OCR → `phone` → rule-evasion reason | M | 📝 |
 | VIS-17 | Licence plate visible | Plate box found; dataset copy always blurred; public photo blurred once `privacy.blur_published` is live (ADR-0013) | M | 📝 |
 | VIS-18 | Toy car, scale model, 3D render | `other_vehicle` / `stock_or_render`; not treated as a real listing photo | M | 📝 |
-| VIS-19 | Motorcycle, truck, bus listing | Detection class matches category; not "not a vehicle" | U | 📝 |
-| VIS-20 | Very small car in a wide landscape shot | Crop upscaled within limits; low confidence → abstain | M | 📝 |
+| VIS-19 | Motorcycle, truck, bus listing | Detection class matches category; not "not a vehicle" | U |✅ |
+| VIS-20 | Very small car in a wide landscape shot | Crop upscaled within limits; low confidence → abstain | M |✅ |
 
 ## API — Internal API
 

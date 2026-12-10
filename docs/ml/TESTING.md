@@ -20,7 +20,7 @@
 | Property-based | `tests/unit` (`hypothesis`) | masking, splitting, label precedence, hashing | none | every commit |
 | Integration | `tests/integration` | repositories, outbox poller, R2 adapter, ffmpeg, ONNX runtime, Celery tasks | Testcontainers: Postgres 16, Redis 7, MinIO | CI on every PR |
 | Contract | `tests/contract` | event JSON Schemas, OpenAPI snapshot | none | every commit; Spring side too |
-| Model quality | `tests/model` | golden-set gates, invariance, parity, latency | model artefacts from R2 (cached) | on model/preprocess change, nightly |
+| Model quality | `tests/model` (marker `model`; skipped when the artefact is absent) | golden-set gates, invariance, parity, latency | model artefacts from R2 (cached); locally `ml/artifacts/` | on model/preprocess change, nightly |
 | End-to-end | `tests/e2e` | outbox row → prediction → stats endpoint | docker-compose stack | CI on main, before deploy |
 | Migration | `tests/integration/migrations` | Alembic upgrade from empty, upgrade/downgrade per revision, model ↔ schema drift | Postgres | CI on every PR |
 | Load | `scripts/load` (Locust) | API latency, worker throughput | staging | before phase changes |

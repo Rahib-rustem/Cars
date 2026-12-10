@@ -8,6 +8,9 @@ license = "LicenseRef-Proprietary"
 dependencies = [
     "alembic>=1.20.1",
     "fastapi>=0.165.2",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "pillow>=13.0.0",
     "prometheus-client>=0.26.0",
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
@@ -24,12 +27,20 @@ dev = [
     "import-linter>=2.17",
     "jsonschema[format-nongpl]>=4.26.0",
     "mypy>=2.4.1",
+    "onnx>=1.23.2",
     "pip-licenses>=6.0.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
     "testcontainers[postgres,redis]>=4.15.0",
     "types-jsonschema>=4.26.0.20261006",
+]
+train = [
+    "onnx>=1.23.2",
+    "onnxscript>=0.7.2",
+    "safetensors>=0.8.0",
+    "torch>=2.15.0",
+    "transformers>=5.27.0",
 ]
 
 [build-system]
@@ -69,7 +80,7 @@ plugins = ["pydantic.mypy"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-module = ["testcontainers.*"]
+module = ["testcontainers.*", "onnxruntime.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
@@ -77,6 +88,7 @@ testpaths = ["tests"]
 addopts = ["-ra", "--strict-markers", "--strict-config"]
 markers = [
   "integration: needs Docker (Testcontainers)",
+  "model: needs a real exported model under artifacts/ (skipped when absent)",
 ]
 filterwarnings = ["error", "ignore::DeprecationWarning:testcontainers.*"]
 
@@ -104,6 +116,7 @@ forbidden_modules = [
   "avtoline_ml.application", "avtoline_ml.infrastructure", "avtoline_ml.api",
   "avtoline_ml.entrypoints", "avtoline_ml.config",
   "sqlalchemy", "fastapi", "pydantic", "redis", "psycopg", "structlog", "prometheus_client",
+  "numpy", "PIL", "onnxruntime", "torch",
 ]
 
 [[tool.importlinter.contracts]]
@@ -114,6 +127,12 @@ forbidden_modules = [
   "avtoline_ml.infrastructure", "avtoline_ml.api", "avtoline_ml.entrypoints",
   "sqlalchemy", "fastapi", "redis", "psycopg",
 ]
+
+[[tool.importlinter.contracts]]
+name = "runtime code never depends on training libraries"
+type = "forbidden"
+source_modules = ["avtoline_ml"]
+forbidden_modules = ["torch", "transformers", "onnxscript"]
 
 [[tool.importlinter.contracts]]
 name = "infrastructure never imports delivery"

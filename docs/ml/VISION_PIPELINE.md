@@ -159,6 +159,10 @@ Training approach in steps:
 3. **Distillation/quantisation**: int8 ONNX for CPU serving, parity-tested.
 
 Cost on CPU per image (target): detector ~60 ms + backbone ×2 (image + crop) ~80 ms + heads < 5 ms.
+Measured 2026-12-10 (RT-DETRv2-R18, fp32, 640 input, dev Mac): detector p50 ≈ 210 ms at 4 threads —
+fine for nightly bootstrap; upload-time use waits for ML-VIS-01b (int8 / smaller input).
+Note: on interior photos the COCO detector boxes the whole frame as a vehicle (often the wrong class);
+interior vs exterior is decided by `image.view`, and the listing's vehicle category only from exterior photos.
 
 ## 5. Training data — where it comes from
 
