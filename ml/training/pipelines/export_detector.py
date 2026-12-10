@@ -25,12 +25,11 @@ import torch
 import transformers
 from onnxscript import BOOL, INT64
 from onnxscript import opset18 as op
-from PIL import Image
 from transformers import RTDetrImageProcessor, RTDetrV2ForObjectDetection
 
 from avtoline_ml.domain.vision.detection import Detection
-from avtoline_ml.infrastructure.imaging.decode import decode_image
 from avtoline_ml.infrastructure.runtime.onnx_detector import file_sha256, postprocess, preprocess
+from training.pipelines._common import load_images, synthetic_images
 
 ML_ROOT = Path(__file__).resolve().parents[2]
 
@@ -92,27 +91,6 @@ def _match(reference: list[Detection], candidate: list[Detection]) -> tuple[int,
     return len(confident), matched, worst
 
 
-def _load_images(directory: Path | None) -> list[Image.Image]:
-    """Optional own photos (e.g. a local folder of our listing photos) for a real-content check."""
-    if directory is None:
-        return []
-    paths = sorted(p for p in directory.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
-    return [decode_image(p.read_bytes()) for p in paths]
-
-
-def _synthetic_images(seed: int = 7) -> list[Image.Image]:
-    """Licence-free inputs: noise and simple shapes of different sizes/aspect ratios."""
-    rng = np.random.default_rng(seed)
-    images = [
-        Image.fromarray(rng.integers(0, 256, (h, w, 3), dtype=np.uint8))
-        for h, w in ((480, 640), (720, 1280), (1000, 750))
-    ]
-    horizontal = np.tile(np.linspace(0, 255, 800, dtype=np.uint8), (600, 1))
-    vertical = np.tile(np.linspace(255, 0, 600, dtype=np.uint8)[:, np.newaxis], (1, 800))
-    images.append(Image.fromarray(np.stack([horizontal, vertical, horizontal], axis=-1)))
-    return images
-
-
 def export(out_dir: Path, card_dir: Path, images_dir: Path | None = None) -> dict[str, object]:
     torch.manual_seed(0)
     model = RTDetrV2ForObjectDetection.from_pretrained(REPO, revision=REVISION).eval()
@@ -136,10 +114,10 @@ def export(out_dir: Path, card_dir: Path, images_dir: Path | None = None) -> dic
     )
 
     session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
-    own = _load_images(images_dir)
+    own = load_images(images_dir)
     max_pre_diff = worst_score = 0.0
     confident = matched = post_mismatch = 0
-    for image in _synthetic_images() + own:
+    for image in synthetic_images() + own:
         ours = preprocess(image, INPUT_SIZE)
         theirs = processor(images=image, return_tensors="np")["pixel_values"].astype(np.float32)
         max_pre_diff = max(max_pre_diff, float(np.abs(ours - theirs).max()))
@@ -171,7 +149,7 @@ def export(out_dir: Path, card_dir: Path, images_dir: Path | None = None) -> dic
 
     match_rate = matched / confident if confident else 1.0
     checks: dict[str, float | int] = {
-        "images_synthetic": len(_synthetic_images()),
+        "images_synthetic": len(synthetic_images()),
         "images_local": len(own),
         "confident_detections": confident,
         "match_rate": match_rate,

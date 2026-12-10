@@ -6,26 +6,29 @@ corrupted file never runs. Pre/post-processing matches the exporting checkpoint
 top-k over queries x classes), which the parity test checks against PyTorch.
 """
 
-import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-import numpy.typing as npt
-import onnxruntime as ort
 from PIL import Image
 
 from avtoline_ml.domain.vision.detection import Box, Detection
+from avtoline_ml.infrastructure.runtime.session import (
+    FloatArray,
+    ModelIntegrityError,
+    file_sha256,
+    load_verified_session,
+)
 
-FloatArray = npt.NDArray[np.float32]
-
-# Nothing leaves our infrastructure: ONNX Runtime's usage telemetry is switched off at import.
-ort.disable_telemetry_events()
-
-
-class ModelIntegrityError(RuntimeError):
-    """The model file does not match its model card."""
+__all__ = [
+    "DetectorCard",
+    "ModelIntegrityError",
+    "OnnxDetector",
+    "file_sha256",
+    "postprocess",
+    "preprocess",
+]
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,14 +51,6 @@ class DetectorCard:
             input_size=int(raw["input"]["size"]),
             labels=tuple(raw["labels"]),
         )
-
-
-def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def preprocess(image: Image.Image, size: int) -> FloatArray:
@@ -101,17 +96,7 @@ class OnnxDetector:
     """Loads a verified detector and runs it on single images."""
 
     def __init__(self, model_path: Path, card: DetectorCard, *, threads: int = 2) -> None:
-        actual = file_sha256(model_path)
-        if actual != card.sha256:
-            msg = f"{model_path.name}: sha256 {actual} does not match model card {card.sha256}"
-            raise ModelIntegrityError(msg)
-        options = ort.SessionOptions()
-        options.intra_op_num_threads = threads
-        options.inter_op_num_threads = 1
-        options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-        self._session = ort.InferenceSession(
-            str(model_path), sess_options=options, providers=["CPUExecutionProvider"]
-        )
+        self._session = load_verified_session(model_path, card.sha256, threads=threads)
         self._card = card
 
     @property

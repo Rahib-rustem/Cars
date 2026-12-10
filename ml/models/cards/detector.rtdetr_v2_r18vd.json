@@ -8,7 +8,7 @@
   },
   "artifact": {
     "file": "detector.rtdetr_v2_r18vd.onnx",
-    "sha256": "cc8b50a4c446490e09c2ee82fd35fc0be50761fdfa9403c4227c995b0ec2e7f0",
+    "sha256": "415e83f71ca0b9cd8a261b0eb1b9e7af5e81ab75a1ea06fc6be5aecb61c1efdf",
     "bytes": 83483822,
     "opset": 18
   },
@@ -119,5 +119,5 @@
     "onnxruntime": "1.32.0",
     "python": "3.12.16"
   },
-  "exported_at": "2026-12-10T05:50:24+00:00"
+  "exported_at": "2026-12-10T06:14:17+00:00"
 }

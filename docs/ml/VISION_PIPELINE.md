@@ -159,6 +159,9 @@ Training approach in steps:
 3. **Distillation/quantisation**: int8 ONNX for CPU serving, parity-tested.
 
 Cost on CPU per image (target): detector ~60 ms + backbone ×2 (image + crop) ~80 ms + heads < 5 ms.
+Backbone measured 2026-12-10 (CLIP ViT-B/32 LAION-2B, fp32, ONNX, 4 threads, dev Mac): ≈ 47 ms per
+image. Full frames use the checkpoint's centre crop; vehicle crops are padded to a square instead, so a
+wide car keeps its front and rear. The two modes are not interchangeable for a head.
 Measured 2026-12-10 (RT-DETRv2-R18, fp32, 640 input, dev Mac): detector p50 ≈ 210 ms at 4 threads —
 fine for nightly bootstrap; upload-time use waits for ML-VIS-01b (int8 / smaller input).
 Note: on interior photos the COCO detector boxes the whole frame as a vehicle (often the wrong class);

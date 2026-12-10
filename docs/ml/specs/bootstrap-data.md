@@ -72,11 +72,15 @@ listing page ──► for each photo:
                   ├─ build 5 variants of the vehicle crop:
                   │    1 base crop  2 masked crop (mark region grey)  3 horizontal flip (left/right labels swapped)
                   │    4 crop jitter  5 random erasing
-                  ├─ embed each variant (OpenCLIP ViT-B/32, ONNX) + full-frame embedding for image.view
+                  ├─ embed each variant (OpenCLIP ViT-B/32, ONNX; crop variants in `pad` mode)
+                  ├─ full-frame embedding for image.view (`center_crop` mode)
                   └─ write embeddings + labels → discard bytes (buffer zeroed, never written to disk)
 ```
 
 - No temp files: decoding works from `BytesIO`; the container has no writable volume for this job.
+- Encoder modes are not interchangeable (cosine ≈ 0.65 between modes for the same photo): crop
+  variants always use `pad`, `full_frame` always uses `center_crop`, and heads are trained and served
+  with the same mode.
 - Memory bound: at most 8 photos in flight per worker.
 
 ## 7. What is stored (`ml` schema, migration `0002`)

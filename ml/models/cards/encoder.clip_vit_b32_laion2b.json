@@ -1,0 +1,53 @@
+{
+  "name": "encoder.clip_vit_b32_laion2b",
+  "task": "image.embedding",
+  "source": {
+    "repo": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+    "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+    "license": "MIT"
+  },
+  "artifact": {
+    "file": "encoder.clip_vit_b32_laion2b.onnx",
+    "sha256": "f8d6ca141365abf3ec2dadd3576a6c415ad90bca1d097a1d56ae1ba3b97fb99c",
+    "bytes": 352912865,
+    "opset": 18
+  },
+  "input": {
+    "name": "pixel_values",
+    "size": 224,
+    "mean": [
+      0.48145466,
+      0.4578275,
+      0.40821073
+    ],
+    "std": [
+      0.26862954,
+      0.26130258,
+      0.27577711
+    ],
+    "layout": "NCHW",
+    "batch": "dynamic (1-64)",
+    "modes": {
+      "center_crop": "resize shortest side (bicubic) + centre crop; full frames",
+      "pad": "pad to square with mean colour + resize (bicubic); vehicle crops"
+    }
+  },
+  "output": {
+    "name": "image_embeds",
+    "dim": 512,
+    "normalise": "L2 in runtime"
+  },
+  "parity": {
+    "images_synthetic": 4,
+    "images_local": 25,
+    "min_cosine_torch_vs_onnx": 0.9999998807907104,
+    "max_preprocess_diff_vs_processor": 0.0
+  },
+  "exported_with": {
+    "torch": "2.15.0",
+    "transformers": "5.27.0",
+    "onnxruntime": "1.32.0",
+    "python": "3.12.16"
+  },
+  "exported_at": "2026-12-10T06:11:11+00:00"
+}
