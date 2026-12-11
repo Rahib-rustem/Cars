@@ -67,7 +67,7 @@ listing page ──► for each photo:
                   fetch bytes (in RAM, size cap 8 MB)
                   ├─ decode + sha256 (dedup; skip if seen)
                   ├─ detect vehicle (image.detection) → primary vehicle box
-                  ├─ detect source-mark box (template/detector, ML-BOOT-04)
+                  ├─ locate both source marks (fixed pixels, §11); other photo format → photo skipped
                   ├─ blur faces/plates (ADR-0013)
                   ├─ build 5 variants of the vehicle crop:
                   │    1 base crop  2 masked crop (mark region grey)  3 horizontal flip (left/right labels swapped)
@@ -81,6 +81,11 @@ listing page ──► for each photo:
 - Encoder modes are not interchangeable (cosine ≈ 0.65 between modes for the same photo): crop
   variants always use `pad`, `full_frame` always uses `center_crop`, and heads are trained and served
   with the same mode.
+- Source marks: both are painted over with a flat colour on the full frame **before** anything is cut
+  from it, so `masked`, `flip`, `jitter`, `erase` and `full_frame` can never show them. `base` is the
+  only variant with the mark; it exists for the invariance gate (§10) and is never trained on.
+- The flat patch is itself always in the same place. Own photos get the same patch at training time,
+  and the source probe (§10) decides whether that is enough (ML-BOOT-05).
 - Memory bound: at most 8 photos in flight per worker.
 
 ## 7. What is stored (`ml` schema, migration `0002`)
@@ -95,7 +100,8 @@ Three tables; the same photo found in two listings is stored once with two refer
 | `source` | always `bootstrap` (check constraint) |
 | `sha256` | of the photo bytes, 32 bytes, unique (dedup) |
 | `width`, `height` | > 0 |
-| `vehicle_box`, `mark_box` | 4 normalised coordinates, nullable |
+| `vehicle_box` | 4 normalised coordinates, nullable |
+| `mark_boxes` | 4 coordinates per source mark, two marks (migration `0004`; before: one `mark_box`) |
 | `view_label`, `view_label_source` | `zero_shot` / `model` / `human`; both set or both null |
 | `pipeline_version`, `fetched_at` | |
 
@@ -134,6 +140,21 @@ original "1 request per second" of this spec would have blocked us and the catal
   (`~/.cache/avtoline/source-throttle.json`, same state format and rules as
   `scripts/fetch-external-autocatalog.py`). Default pace: 6 s + random 0–4 s between requests
   (~8 s average), at most 450 requests per hour — for all processes together, catalogue checks included.
+- **Catalogue checks come first** (2026-12-10). Our own limits are waited for inside the collector and
+  never written to the shared file: after our request the next caller waits the checks' pace
+  (`source-pace.json`), and when the hour's total reaches our cap the collector steps back until the
+  hour ends. Before, both went into the shared slot and held the checks up. Simulated with both real
+  throttles (checks at 950/h; requests per hour):
+
+  | Collector | Checks | Collector requests |
+  |---|---|---|
+  | off | 950 | 0 |
+  | before, cap 450 | 225 (−76 %) | 225 |
+  | now, cap 450 (default) | 822 (−14 %) | 128 |
+  | now, cap 200 | 893 (−6 %) | 57 |
+  | now, cap 100 | 922 (−3 %) | 29 |
+
+  `ML_BOOTSTRAP_HOURLY_CAP` sets the cap. Without running checks the collector gets the full cap.
 - **Breaker**: the first 403/429/503 opens a shared cool-down (1 h; 12 h for a repeat within 24 h) for
   everyone and stops the run; no retries on a refusal.
 - **Timeouts**: idle read 20 s and total deadline 30 s per request (stalled connections are a known
@@ -173,12 +194,28 @@ One request on 2026-12-09 (make Toyota, model Prius, page 1), processed in memor
 Consequences: `ads_count` gives model-level counts for the target list (§4) without extra crawling;
 photos per listing are higher than assumed, so the per-listing cap is raised to 20 (§5).
 
+### Source marks (2026-12-10)
+
+Measured without any request, on 762 source photos already on the development machine (47 sizes):
+averaging the high-pass signal cancels the scenes and leaves what is drawn on every photo.
+
+| Mark | Size | Position |
+|---|---|---|
+| Centre | 252 × 46 px | from the image centre: x −126…126, y −22…24 |
+| Corner | 94 × 20 px | from the bottom right corner: x −99…−5, y −31…−11 |
+
+The offsets are identical in every size, so no detector is needed (`source_marks`, 4 px margin).
+Outside the masked boxes no trace is left (≤ 4.7 × background noise; inside up to 36 ×). Known format:
+photos scaled to fit 1024 × 768 (or 768 × 1024). Any other size is skipped and counted as failed,
+never embedded unmasked.
+
 ## 12. Effort and cost
 
 - Throughput is set by the shared budget, not by CPU: 450 requests/hour at most, shared with the
   catalogue checks (each photo = 1 request; listing pages add < 1 %).
   - Night window only (6 h): ≤ 2 700 photos per night → phase A (~80 k photos) ≈ 30 nights.
-  - Around the clock (chosen, D-14): ≤ 10 800 photos per day → phase A ≈ 8 days (less while catalogue checks run).
+  - Around the clock (chosen, D-14): ≤ 10 800 photos per day → phase A ≈ 8 days. While the
+    catalogue checks run: ~128 photos per hour (§9) → phase A ≈ 26 days.
 - CPU per photo ≈ 0.5 s (detector ~210 ms + 6 embeddings), far below the ~8 s request spacing.
 - Storage: vectors are stored as `halfvec` (float16, 1 KB each): ~6 KB per photo → ~480 MB for phase A,
   ~6 GB per million photos. Disk usage is alerted at 70 % of the DB volume; above that, `jitter` and

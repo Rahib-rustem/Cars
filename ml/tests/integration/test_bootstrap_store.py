@@ -1,4 +1,4 @@
-"""Postgres bootstrap store against real Postgres + pgvector (migrations 0002/0003)."""
+"""Postgres bootstrap store against real Postgres + pgvector (migrations 0002-0004)."""
 
 from collections.abc import Iterator
 
@@ -38,7 +38,7 @@ def photo(sha: bytes, variants: tuple[str, ...] = ("base", "full_frame")) -> Pro
         width=1280,
         height=960,
         vehicle_box=Box(0.1, 0.2, 0.9, 0.8),
-        mark_box=None,
+        mark_boxes=(Box(0.4, 0.4, 0.6, 0.5), Box(0.9, 0.9, 1.0, 1.0)),
         embeddings={v: tuple([0.01] * 512) for v in variants},
     )
 
