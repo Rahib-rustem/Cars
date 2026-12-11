@@ -79,6 +79,78 @@ def test_throttle__hourly_cap_moves_to_next_hour(tmp_path: Path) -> None:
     assert clock.now >= start + 3600
 
 
+def _queue_state(now: float, **extra: float) -> dict[str, float]:
+    return {"next": now + 2, "hourStart": now - 600, "hourCount": 100, **extra}
+
+
+def test_throttle__spent_cap_leaves_the_catalogue_checks_alone(tmp_path: Path) -> None:
+    """Before: reaching OUR cap moved the shared slot to the next hour, so the checks waited too."""
+    clock = Clock()
+    path = tmp_path / "throttle.json"
+    busy = _queue_state(clock.now, hourCount=PACE.hourly_cap)
+    path.write_text(json.dumps(busy))
+    seen: list[dict[str, float]] = []
+
+    def sleep(seconds: float) -> None:
+        seen.append(json.loads(path.read_text()))
+        clock.sleep(seconds)
+
+    SharedThrottle(path, PACE, clock=clock, sleep=sleep, rng=random.Random(1)).acquire()  # noqa: S311
+    assert seen[0] == busy  # untouched while we wait for the hour to end
+    assert clock.slept[0] == pytest.approx(3000)
+    assert json.loads(path.read_text())["hourCount"] == 1
+
+
+def test_throttle__cap_spent_again_while_waiting__waits_again(tmp_path: Path) -> None:
+    clock = Clock()
+    path = tmp_path / "throttle.json"
+    path.write_text(json.dumps(_queue_state(clock.now, hourCount=PACE.hourly_cap)))
+
+    def sleep(seconds: float) -> None:
+        clock.sleep(seconds)
+        if len(clock.slept) == 1:  # the checks started a new hour and filled it first
+            path.write_text(
+                json.dumps(_queue_state(clock.now, hourStart=clock.now, hourCount=PACE.hourly_cap))
+            )
+
+    SharedThrottle(path, PACE, clock=clock, sleep=sleep, rng=random.Random(1)).acquire()  # noqa: S311
+    assert clock.slept[:2] == [pytest.approx(3000), pytest.approx(3600)]
+
+
+def test_throttle__cool_down_opened_while_waiting_stops_us(tmp_path: Path) -> None:
+    clock = Clock()
+    path = tmp_path / "throttle.json"
+    path.write_text(json.dumps(_queue_state(clock.now, hourCount=PACE.hourly_cap)))
+
+    def sleep(seconds: float) -> None:
+        clock.sleep(seconds)
+        path.write_text(json.dumps({"cooldownUntil": clock.now + 60, "lastBlock": {"code": 403}}))
+
+    with pytest.raises(SourceBlockedError, match="403"):
+        SharedThrottle(path, PACE, clock=clock, sleep=sleep).acquire()
+
+
+def test_throttle__our_slow_spacing_is_ours_only(tmp_path: Path) -> None:
+    """The checks wait their own 2.2-5.2 s after our request; we wait our 6-10 s."""
+    clock = Clock()
+    (tmp_path / "source-pace.json").write_text('{"minIntervalS": 2.2, "jitterS": 3.0}')
+    t = throttle(tmp_path, clock)
+    t.acquire()
+    first = clock.now
+    shared_next = json.loads((tmp_path / "throttle.json").read_text())["next"]
+    assert 2.2 <= shared_next - first <= 5.2
+    t.acquire()
+    assert 6.0 <= clock.now - first <= 10.0
+
+
+@pytest.mark.parametrize("content", ["", "not json", "[]", '{"minIntervalS": null}'])
+def test_throttle__unreadable_pace_file__own_pace(tmp_path: Path, content: str) -> None:
+    clock = Clock()
+    (tmp_path / "source-pace.json").write_text(content)
+    throttle(tmp_path, clock).acquire()
+    assert 6.0 <= json.loads((tmp_path / "throttle.json").read_text())["next"] - clock.now <= 10.0
+
+
 def test_throttle__cool_down_written_by_anyone_stops_us(tmp_path: Path) -> None:
     clock = Clock()
     (tmp_path / "throttle.json").write_text(

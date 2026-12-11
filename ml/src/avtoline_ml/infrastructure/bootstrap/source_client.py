@@ -4,6 +4,7 @@ Politeness is not optional:
 - every request takes a slot from ONE budget shared with every process that talks to the source
   (catalogue checks included): same throttle file, same state format and rules as
   ``scripts/fetch-external-autocatalog.py`` (spacing + jitter, hourly cap, shared cool-down);
+- the catalogue checks come first: our own, slower limits never move their next slot;
 - the first 403/429/503 opens the shared breaker (1 h cool-down, 12 h for a repeat within 24 h) and
   stops the run; there are no retries on a refusal;
 - each request has an idle timeout and a total deadline (stalled connections are a known pattern).
@@ -28,6 +29,9 @@ from avtoline_ml.domain.bootstrap.model import ListingPage, SourceListing
 BLOCK_STATUSES = frozenset({403, 429, 503})
 FIRST_BLOCK_COOLDOWN_S = 3600.0
 REPEAT_BLOCK_COOLDOWN_S = 12 * 3600.0
+HOUR_S = 3600.0
+PACE_FILE = "source-pace.json"  # written for the catalogue checks; read only here
+MIN_SHARED_GAP_S = 1.0
 MAX_PHOTO_BYTES = 8 * 1024 * 1024
 MAX_PAGE_BYTES = 4 * 1024 * 1024
 USER_AGENT = "CarsAzCatalog/1.0"  # the identity the backend and catalogue scripts already use
@@ -61,6 +65,7 @@ class SharedThrottle:
         self._clock = clock
         self._sleep = sleep
         self._rng = rng or random.Random()  # noqa: S311 — request jitter, not security
+        self._own_next = 0.0
 
     def _update(self, fn: Callable[[dict[str, Any], float], Any]) -> Any:
         self._path.parent.mkdir(parents=True, exist_ok=True)
@@ -77,34 +82,54 @@ class SharedThrottle:
             fh.write(json.dumps(state))
             return result
 
+    def _shared_gap(self) -> float:
+        """Seconds the next caller, whoever it is, waits after our request: the pace the catalogue
+        checks run at (``source-pace.json`` next to the state file), ours when there is none."""
+        low, jitter = self._pace.min_interval_s, self._pace.jitter_s
+        try:
+            live = json.loads(self._path.with_name(PACE_FILE).read_text(encoding="utf-8"))
+            low, jitter = float(live["minIntervalS"]), float(live["jitterS"])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        return max(low, MIN_SHARED_GAP_S) + self._rng.uniform(0, max(jitter, 0.0))
+
     def acquire(self) -> None:
-        """Reserve the next slot and wait for it; raises while a cool-down is running."""
+        """Wait for a request slot; raises while a cool-down is running.
+
+        The catalogue checks use the same budget and come first. So everything that is only our
+        own limit (our slower spacing, our lower hourly cap) is waited for here, without reserving:
+        writing it into the shared state would make the checks wait for it too.
+        """
         pace = self._pace
 
-        def reserve(state: dict[str, Any], now: float) -> float:
+        def reserve(state: dict[str, Any], now: float) -> tuple[bool, float]:
             cooldown = float(state.get("cooldownUntil", 0.0))
             if cooldown > now:
                 code = state.get("lastBlock", {}).get("code")
                 msg = f"source cool-down after HTTP {code} for another {int(cooldown - now)} s"
                 raise SourceBlockedError(msg)
             start = max(now, float(state.get("next", 0.0)))
+            hour_end = float(state.get("hourStart", 0.0)) + HOUR_S
+            if start < hour_end and int(state.get("hourCount", 0)) >= pace.hourly_cap:
+                return False, hour_end - now  # the state stays as it was
             day = time.strftime("%Y-%m-%d", time.localtime(start))
             if state.get("day") != day:
                 state["day"], state["dayCount"] = day, 0
-            hour_start = float(state.get("hourStart", 0.0))
-            if start - hour_start >= 3600:  # noqa: PLR2004
-                state["hourStart"], state["hourCount"] = start, 0
-            elif int(state.get("hourCount", 0)) >= pace.hourly_cap:
-                start = hour_start + 3600
+            if start >= hour_end:
                 state["hourStart"], state["hourCount"] = start, 0
             state["dayCount"] = int(state.get("dayCount", 0)) + 1
             state["hourCount"] = int(state.get("hourCount", 0)) + 1
-            state["next"] = start + pace.min_interval_s + self._rng.uniform(0, pace.jitter_s)
-            return start - now
+            state["next"] = start + self._shared_gap()
+            return True, start - now
 
-        delay = float(self._update(reserve))
-        if delay > 0:
-            self._sleep(delay)
+        if (own := self._own_next - self._clock()) > 0:
+            self._sleep(own)
+        granted = False
+        while not granted:
+            granted, delay = self._update(reserve)
+            if delay > 0:
+                self._sleep(delay)
+        self._own_next = self._clock() + pace.min_interval_s + self._rng.uniform(0, pace.jitter_s)
 
     def report_block(self, code: int) -> float:
         """Open the shared breaker; returns the cool-down end (epoch seconds)."""

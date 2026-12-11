@@ -67,7 +67,7 @@ class FakeProcessor:
         if url in self.bad:
             raise PhotoRejectedError("not an image")
         sha = b"S" * 32 if url in self.same else url.encode().ljust(32, b".")[:32]
-        return ProcessedPhoto(sha, 10, 10, None, None, {"full_frame": (1.0, 0.0)})
+        return ProcessedPhoto(sha, 10, 10, None, (), {"full_frame": (1.0, 0.0)})
 
 
 @dataclass

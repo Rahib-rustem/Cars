@@ -3,11 +3,12 @@
 import pytest
 
 from avtoline_ml.domain.bootstrap.model import (
+    VARIANTS_CROP,
     SourceListing,
     Target,
     plan_variants,
-    relative_to,
     select_targets,
+    source_marks,
     source_ref_hash,
     variants_for,
 )
@@ -66,22 +67,33 @@ def test_plan_variants__deterministic_per_photo_and_inside_the_image() -> None:
     assert a.erase.width == pytest.approx(0.2)
 
 
-def test_relative_to__maps_into_crop_coordinates_or_none() -> None:
-    crop = Box(0.5, 0.5, 1.0, 1.0)
-    mark = Box(0.75, 0.75, 1.0, 1.0)
-    inner = relative_to(mark, crop)
-    assert inner is not None
-    assert (inner.x1, inner.y1, inner.x2, inner.y2) == pytest.approx((0.5, 0.5, 1.0, 1.0))
-    assert relative_to(Box(0.0, 0.0, 0.2, 0.2), crop) is None
-
-
-def test_variants_for__depends_on_vehicle_and_mark() -> None:
-    assert variants_for(has_vehicle=False, has_mark=True) == ("full_frame",)
-    assert variants_for(has_vehicle=True, has_mark=False) == (
-        "base",
-        "flip",
-        "jitter",
-        "erase",
-        "full_frame",
+def _px(box: Box, width: int, height: int) -> tuple[int, int, int, int]:
+    return (
+        round(box.x1 * width),
+        round(box.y1 * height),
+        round(box.x2 * width),
+        round(box.y2 * height),
     )
-    assert "masked" in variants_for(has_vehicle=True, has_mark=True)
+
+
+@pytest.mark.parametrize(
+    ("width", "height"),
+    [(1024, 768), (1024, 683), (1024, 461), (1024, 1024), (576, 768), (353, 768), (768, 1024)],
+)
+def test_source_marks__fixed_pixels_from_centre_and_corner(width: int, height: int) -> None:
+    """BOOT-06: measured mark (252 x 46 centre, 94 x 20 corner) plus a 4 px margin on every side."""
+    marks = source_marks(width, height)
+    assert marks is not None
+    cx, cy = width // 2, height // 2
+    assert _px(marks[0], width, height) == (cx - 130, cy - 26, cx + 130, cy + 28)
+    assert _px(marks[1], width, height) == (width - 103, height - 35, width - 1, height - 7)
+
+
+@pytest.mark.parametrize(("width", "height"), [(660, 496), (4032, 3024), (800, 600), (2020, 646)])
+def test_source_marks__unknown_format_is_not_guessed(width: int, height: int) -> None:
+    assert source_marks(width, height) is None
+
+
+def test_variants_for__crop_variants_need_a_vehicle() -> None:
+    assert variants_for(has_vehicle=False) == ("full_frame",)
+    assert variants_for(has_vehicle=True) == (*VARIANTS_CROP, "full_frame")

@@ -40,7 +40,7 @@ class PostgresBootstrapStore:
             photo_id = conn.execute(
                 text(
                     "INSERT INTO ml.bootstrap_photos "
-                    "(sha256, width, height, vehicle_box, mark_box, pipeline_version) "
+                    "(sha256, width, height, vehicle_box, mark_boxes, pipeline_version) "
                     "VALUES (:sha, :w, :h, :vb, :mb, :pv) "
                     "ON CONFLICT (sha256) DO NOTHING RETURNING id"
                 ),
@@ -49,7 +49,7 @@ class PostgresBootstrapStore:
                     "w": photo.width,
                     "h": photo.height,
                     "vb": _box(photo.vehicle_box),
-                    "mb": _box(photo.mark_box),
+                    "mb": [c for box in photo.mark_boxes for c in _box(box) or ()],
                     "pv": self._pipeline,
                 },
             ).scalar()
