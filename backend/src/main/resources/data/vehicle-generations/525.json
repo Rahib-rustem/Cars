@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "64499",
-                  "optionName": "",
+                  "optionName": "2.0 l / 130 a.g.",
                   "modelId": "7524",
                   "modelName": "SS",
                   "generationId": "32",
@@ -46,10 +46,51 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/f0f2cad2161843625856.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1e9b167afa93fb088b4c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1e9b167afa93fb088b4c.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1982,
+                    1983,
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998
           ]
         }
       ]

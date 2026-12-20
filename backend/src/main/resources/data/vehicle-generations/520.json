@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "63775",
-                  "optionName": "",
+                  "optionName": "3.9 l / 114 a.g.",
                   "modelId": "7507",
                   "modelName": "Custom",
                   "generationId": "45",
@@ -46,10 +46,57 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/3ddc33e09dc4a26615ac.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8172809783479607806a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8172809783479607806a.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1949,
+                    1950,
+                    1951,
+                    1952
+                  ]
+                },
+                {
+                  "id": "63776",
+                  "optionName": "4.1 l / 118 a.g.",
+                  "modelId": "7507",
+                  "modelName": "Custom",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1949,
+                    1950,
+                    1951,
+                    1952
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8c2598eb590e197798dc.jpg",
+                  "thumbnailUrl": "catalog/photos/8c2598eb590e197798dc.jpg",
+                  "engineCapacityLiters": 4.1,
+                  "engineVolumeCc": 4100,
+                  "powerHp": 118
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1949,
+            1950,
+            1951,
+            1952
           ]
         }
       ]
@@ -74,7 +121,7 @@
               "modifications": [
                 {
                   "id": "18033",
-                  "optionName": "",
+                  "optionName": "4.5 l / 160 a.g.",
                   "modelId": "7508",
                   "modelName": "Firedome",
                   "generationId": "32",
@@ -94,7 +141,56 @@
                   "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/461877c128d3da29528e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e7e3f8bb678079775076.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e7e3f8bb678079775076.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959
+                  ]
+                },
+                {
+                  "id": "18032",
+                  "optionName": "4.5 l / 160 a.g.",
+                  "modelId": "7508",
+                  "modelName": "Firedome",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/471cb1b29d5a04af636d.jpg",
+                  "thumbnailUrl": "catalog/photos/471cb1b29d5a04af636d.jpg",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4500,
+                  "powerHp": 160
                 }
               ]
             },
@@ -105,7 +201,7 @@
               "modifications": [
                 {
                   "id": "63777",
-                  "optionName": "",
+                  "optionName": "4.5 l / 160 a.g.",
                   "modelId": "7508",
                   "modelName": "Firedome",
                   "generationId": "32",
@@ -125,10 +221,69 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/8e86c205e71e4d2ab2f5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2f80ac9e56b498117ac3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2f80ac9e56b498117ac3.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959
+                  ]
+                },
+                {
+                  "id": "63778",
+                  "optionName": "4.5 l / 160 a.g.",
+                  "modelId": "7508",
+                  "modelName": "Firedome",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1952,
+                    1953,
+                    1954,
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/11f757cb02b4b57ce800.jpg",
+                  "thumbnailUrl": "catalog/photos/11f757cb02b4b57ce800.jpg",
+                  "engineCapacityLiters": 4.5,
+                  "engineVolumeCc": 4500,
+                  "powerHp": 160
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1952,
+            1953,
+            1954,
+            1955,
+            1956,
+            1957,
+            1958,
+            1959
           ]
         }
       ]
@@ -153,7 +308,7 @@
               "modifications": [
                 {
                   "id": "55400",
-                  "optionName": "",
+                  "optionName": "5.3 l / 243 a.g.",
                   "modelId": "7509",
                   "modelName": "Fireflite",
                   "generationId": "32",
@@ -173,7 +328,120 @@
                   "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/7f7e16dfefd72fd451a2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/eab7fad58a323f621c97.jpg"
+                  "thumbnailUrl": "catalog/thumbs/eab7fad58a323f621c97.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ]
+                },
+                {
+                  "id": "54812",
+                  "optionName": "5.4 l / 234 a.g.",
+                  "modelId": "7509",
+                  "modelName": "Fireflite",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ecc385bf603b9e1a7e83.jpg",
+                  "thumbnailUrl": "catalog/photos/ecc385bf603b9e1a7e83.jpg",
+                  "engineCapacityLiters": 5.4,
+                  "engineVolumeCc": 5400,
+                  "powerHp": 234
+                },
+                {
+                  "id": "56977",
+                  "optionName": "5.6 l / 273 a.g.",
+                  "modelId": "7509",
+                  "modelName": "Fireflite",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ecc385bf603b9e1a7e83.jpg",
+                  "thumbnailUrl": "catalog/photos/ecc385bf603b9e1a7e83.jpg",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5600,
+                  "powerHp": 273
+                },
+                {
+                  "id": "54856",
+                  "optionName": "5.6 l / 299 a.g.",
+                  "modelId": "7509",
+                  "modelName": "Fireflite",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ecc385bf603b9e1a7e83.jpg",
+                  "thumbnailUrl": "catalog/photos/ecc385bf603b9e1a7e83.jpg",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5600,
+                  "powerHp": 299
                 }
               ]
             },
@@ -184,7 +452,7 @@
               "modifications": [
                 {
                   "id": "18034",
-                  "optionName": "",
+                  "optionName": "5.3 l / 243 a.g.",
                   "modelId": "7509",
                   "modelName": "Fireflite",
                   "generationId": "32",
@@ -204,7 +472,120 @@
                   "seats": 5,
                   "doors": 2,
                   "photoUrl": "catalog/photos/d4131f56223878b017b2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7eec03ab8a914b419151.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7eec03ab8a914b419151.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ]
+                },
+                {
+                  "id": "18035",
+                  "optionName": "5.4 l / 234 a.g.",
+                  "modelId": "7509",
+                  "modelName": "Fireflite",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e3135a9ad845caf3d959.jpg",
+                  "thumbnailUrl": "catalog/photos/e3135a9ad845caf3d959.jpg",
+                  "engineCapacityLiters": 5.4,
+                  "engineVolumeCc": 5400,
+                  "powerHp": 234
+                },
+                {
+                  "id": "18031",
+                  "optionName": "5.6 l / 273 a.g.",
+                  "modelId": "7509",
+                  "modelName": "Fireflite",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e3135a9ad845caf3d959.jpg",
+                  "thumbnailUrl": "catalog/photos/e3135a9ad845caf3d959.jpg",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5600,
+                  "powerHp": 273
+                },
+                {
+                  "id": "18036",
+                  "optionName": "5.6 l / 299 a.g.",
+                  "modelId": "7509",
+                  "modelName": "Fireflite",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e3135a9ad845caf3d959.jpg",
+                  "thumbnailUrl": "catalog/photos/e3135a9ad845caf3d959.jpg",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5600,
+                  "powerHp": 299
                 }
               ]
             },
@@ -215,7 +596,7 @@
               "modifications": [
                 {
                   "id": "63779",
-                  "optionName": "",
+                  "optionName": "5.3 l / 243 a.g.",
                   "modelId": "7509",
                   "modelName": "Fireflite",
                   "generationId": "32",
@@ -235,10 +616,131 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/49041cebebf7733b4e36.jpg",
-                  "thumbnailUrl": "catalog/thumbs/62a2fed878ef0e3f8215.jpg"
+                  "thumbnailUrl": "catalog/thumbs/62a2fed878ef0e3f8215.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ]
+                },
+                {
+                  "id": "63780",
+                  "optionName": "5.4 l / 234 a.g.",
+                  "modelId": "7509",
+                  "modelName": "Fireflite",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/22cb663c26ef3471773c.jpg",
+                  "thumbnailUrl": "catalog/photos/22cb663c26ef3471773c.jpg",
+                  "engineCapacityLiters": 5.4,
+                  "engineVolumeCc": 5400,
+                  "powerHp": 234
+                },
+                {
+                  "id": "54997",
+                  "optionName": "5.6 l / 273 a.g.",
+                  "modelId": "7509",
+                  "modelName": "Fireflite",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/22cb663c26ef3471773c.jpg",
+                  "thumbnailUrl": "catalog/photos/22cb663c26ef3471773c.jpg",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5600,
+                  "powerHp": 273
+                },
+                {
+                  "id": "55382",
+                  "optionName": "5.6 l / 299 a.g.",
+                  "modelId": "7509",
+                  "modelName": "Fireflite",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1955,
+                    1956,
+                    1957,
+                    1958,
+                    1959,
+                    1960
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/22cb663c26ef3471773c.jpg",
+                  "thumbnailUrl": "catalog/photos/22cb663c26ef3471773c.jpg",
+                  "engineCapacityLiters": 5.6,
+                  "engineVolumeCc": 5600,
+                  "powerHp": 299
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1955,
+            1956,
+            1957,
+            1958,
+            1959,
+            1960
           ]
         }
       ]

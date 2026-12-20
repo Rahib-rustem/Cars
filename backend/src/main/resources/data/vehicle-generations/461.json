@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/8dd921b7dcd7b47859ae.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "80752",
-                  "optionName": "",
+                  "optionName": "73.0 kWh / 184 a.g.",
                   "modelId": "4907",
                   "modelName": "007",
                   "generationId": "32",
@@ -46,10 +46,66 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8dd921b7dcd7b47859ae.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1e18cb25ee35d07ca509.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1e18cb25ee35d07ca509.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 73.0,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80751",
+                  "optionName": "93.0 kWh / 204 a.g.",
+                  "modelId": "4907",
+                  "modelName": "007",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e0597b554cf6ab73aa38.jpg",
+                  "thumbnailUrl": "catalog/photos/e0597b554cf6ab73aa38.jpg",
+                  "batteryCapacity": 93.0,
+                  "powerHp": 204
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -61,7 +117,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/35603d8b30a409adb8fb.jpg",
@@ -74,7 +130,7 @@
               "modifications": [
                 {
                   "id": "79063",
-                  "optionName": "",
+                  "optionName": "63.0 kWh / 184 a.g.",
                   "modelId": "7931",
                   "modelName": "A06",
                   "generationId": "32",
@@ -94,10 +150,92 @@
                   "seats": 5,
                   "doors": null,
                   "photoUrl": "catalog/photos/35603d8b30a409adb8fb.jpg",
-                  "thumbnailUrl": "catalog/thumbs/62977382413641d6f10f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/62977382413641d6f10f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 63.0,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79065",
+                  "optionName": "71.0 kWh / 462 a.g.",
+                  "modelId": "7931",
+                  "modelName": "A06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/29beb6e8f318dff8089f.jpg",
+                  "thumbnailUrl": "catalog/photos/29beb6e8f318dff8089f.jpg",
+                  "batteryCapacity": 71.0,
+                  "powerHp": 462
+                },
+                {
+                  "id": "79064",
+                  "optionName": "71.0 kWh / 218 a.g.",
+                  "modelId": "7931",
+                  "modelName": "A06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/29beb6e8f318dff8089f.jpg",
+                  "thumbnailUrl": "catalog/photos/29beb6e8f318dff8089f.jpg",
+                  "batteryCapacity": 71.0,
+                  "powerHp": 218
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -109,7 +247,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/4ac2c02fac659cb073b1.jpg",
@@ -122,7 +260,7 @@
               "modifications": [
                 {
                   "id": "79066",
-                  "optionName": "",
+                  "optionName": "60.0 kWh / 214 a.g.",
                   "modelId": "7932",
                   "modelName": "A06 Plus",
                   "generationId": "32",
@@ -142,10 +280,24 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4ac2c02fac659cb073b1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/324cf1f172244a7d403f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/324cf1f172244a7d403f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 60.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -157,7 +309,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/ebc3859a54587e40bc49.jpg",
@@ -170,7 +322,7 @@
               "modifications": [
                 {
                   "id": "79068",
-                  "optionName": "",
+                  "optionName": "114.19 kWh / 275 a.g.",
                   "modelId": "7933",
                   "modelName": "V09",
                   "generationId": "32",
@@ -190,10 +342,57 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ebc3859a54587e40bc49.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5bf8232320b5b6ed0355.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5bf8232320b5b6ed0355.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "batteryCapacity": 114.19,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79067",
+                  "optionName": "95.16 kWh / 275 a.g.",
+                  "modelId": "7933",
+                  "modelName": "V09",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8eef3c3fb3a8d6d5fd63.jpg",
+                  "thumbnailUrl": "catalog/photos/8eef3c3fb3a8d6d5fd63.jpg",
+                  "batteryCapacity": 95.16,
+                  "powerHp": 275
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -205,7 +404,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1622a02a24b691b40b5f.jpg",
@@ -218,7 +417,7 @@
               "modifications": [
                 {
                   "id": "80749",
-                  "optionName": "",
+                  "optionName": "63.98 kWh / 184 a.g.",
                   "modelId": "4908",
                   "modelName": "Z03",
                   "generationId": "32",
@@ -238,10 +437,63 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1622a02a24b691b40b5f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5098f3fe21d54c3bfc5a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5098f3fe21d54c3bfc5a.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 63.98,
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80750",
+                  "optionName": "61.13 kWh / 218 a.g.",
+                  "modelId": "4908",
+                  "modelName": "Z03",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a120cac8b5e576cb51a3.jpg",
+                  "thumbnailUrl": "catalog/photos/a120cac8b5e576cb51a3.jpg",
+                  "batteryCapacity": 61.13,
+                  "powerHp": 218
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

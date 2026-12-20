@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/9162ed88148ebb25ca63.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "72505",
-                  "optionName": "1.5 MT Comfort",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "4339",
                   "modelName": "E5",
                   "generationId": "32",
@@ -46,10 +46,63 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/9162ed88148ebb25ca63.jpg",
-                  "thumbnailUrl": "catalog/thumbs/975fdbf62e977384730c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/975fdbf62e977384730c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72504",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "4339",
+                  "modelName": "E5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6abc8535d0cda5125a95.jpg",
+                  "thumbnailUrl": "catalog/photos/6abc8535d0cda5125a95.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -74,7 +127,7 @@
               "modifications": [
                 {
                   "id": "72507",
-                  "optionName": "1.5 MT 2WD Smart",
+                  "optionName": "1.5 l / 116 a.g.",
                   "modelId": "4341",
                   "modelName": "X3",
                   "generationId": "32",
@@ -94,16 +147,69 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4392c562bba3a2bdcee2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e4bd25666115a6c4293b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e4bd25666115a6c4293b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ]
+                },
+                {
+                  "id": "72506",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4341",
+                  "modelName": "X3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/cce18e67a1b0f9ba8aac.jpg",
+                  "thumbnailUrl": "catalog/photos/cce18e67a1b0f9ba8aac.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/ff8ceee50526b1c2d83c.jpg",
@@ -116,7 +222,7 @@
               "modifications": [
                 {
                   "id": "72511",
-                  "optionName": "1.5 MT 2WD Comfort",
+                  "optionName": "1.5 l / 113 a.g.",
                   "modelId": "4341",
                   "modelName": "X3",
                   "generationId": "45",
@@ -136,10 +242,136 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ff8ceee50526b1c2d83c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7ac04dc6b222f16fbd35.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7ac04dc6b222f16fbd35.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72510",
+                  "optionName": "1.5 l / 113 a.g.",
+                  "modelId": "4341",
+                  "modelName": "X3",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9fb197ca81b7b755de78.jpg",
+                  "thumbnailUrl": "catalog/photos/9fb197ca81b7b755de78.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 113
+                },
+                {
+                  "id": "72508",
+                  "optionName": "1.5 l / 116 a.g.",
+                  "modelId": "4341",
+                  "modelName": "X3",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9fb197ca81b7b755de78.jpg",
+                  "thumbnailUrl": "catalog/photos/9fb197ca81b7b755de78.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 116
+                },
+                {
+                  "id": "72509",
+                  "optionName": "1.5 l / 116 a.g.",
+                  "modelId": "4341",
+                  "modelName": "X3",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9fb197ca81b7b755de78.jpg",
+                  "thumbnailUrl": "catalog/photos/9fb197ca81b7b755de78.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 116
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -151,7 +383,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/fcfd201caa21741571f0.jpg",
@@ -164,7 +396,7 @@
               "modifications": [
                 {
                   "id": "72514",
-                  "optionName": "1.5 MT 2WD Cool",
+                  "optionName": "1.5 l / 116 a.g.",
                   "modelId": "4340",
                   "modelName": "X3 Pro",
                   "generationId": "32",
@@ -184,10 +416,158 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fcfd201caa21741571f0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/72e922d2f215d9949a67.jpg"
+                  "thumbnailUrl": "catalog/thumbs/72e922d2f215d9949a67.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72513",
+                  "optionName": "1.5 l / 116 a.g.",
+                  "modelId": "4340",
+                  "modelName": "X3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1b5848d8d62ef8f55304.jpg",
+                  "thumbnailUrl": "catalog/photos/1b5848d8d62ef8f55304.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 116
+                },
+                {
+                  "id": "72516",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "4340",
+                  "modelName": "X3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1b5848d8d62ef8f55304.jpg",
+                  "thumbnailUrl": "catalog/photos/1b5848d8d62ef8f55304.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
+                },
+                {
+                  "id": "72512",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4340",
+                  "modelName": "X3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1b5848d8d62ef8f55304.jpg",
+                  "thumbnailUrl": "catalog/photos/1b5848d8d62ef8f55304.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "72515",
+                  "optionName": "53.6 kWh / 163 a.g.",
+                  "modelId": "4340",
+                  "modelName": "X3 Pro",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1b5848d8d62ef8f55304.jpg",
+                  "thumbnailUrl": "catalog/photos/1b5848d8d62ef8f55304.jpg",
+                  "batteryCapacity": 53.6,
+                  "powerHp": 163
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -199,7 +579,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/d81bca7526ceb150cdf9.jpg",
@@ -212,7 +592,7 @@
               "modifications": [
                 {
                   "id": "75523",
-                  "optionName": "",
+                  "optionName": "1.6 l / 186 a.g.",
                   "modelId": "5211",
                   "modelName": "X7",
                   "generationId": "32",
@@ -232,10 +612,194 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d81bca7526ceb150cdf9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e9b28c5eac6b5a18e84c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e9b28c5eac6b5a18e84c.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72519",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "5211",
+                  "modelName": "X7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "thumbnailUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
+                },
+                {
+                  "id": "72520",
+                  "optionName": "2.0 l / 254 a.g.",
+                  "modelId": "5211",
+                  "modelName": "X7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "thumbnailUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 254
+                },
+                {
+                  "id": "72518",
+                  "optionName": "1.5 l / 27.2 kWh / 355 a.g.",
+                  "modelId": "5211",
+                  "modelName": "X7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "thumbnailUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 27.2,
+                  "powerHp": 355
+                },
+                {
+                  "id": "72517",
+                  "optionName": "1.5 l / 18.7 kWh / 204 a.g.",
+                  "modelId": "5211",
+                  "modelName": "X7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "thumbnailUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 18.7,
+                  "powerHp": 204
+                },
+                {
+                  "id": "83979",
+                  "optionName": "1.5 l / 27.2 kWh / 355 a.g.",
+                  "modelId": "5211",
+                  "modelName": "X7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "thumbnailUrl": "catalog/photos/e8679526d768ea3cc1c5.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 27.2,
+                  "powerHp": 355
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/04da82383faa394bb296.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "83487",
-                  "optionName": "",
+                  "optionName": "62.36 kWh / 218 a.g.",
                   "modelId": "9155",
                   "modelName": "06",
                   "generationId": "32",
@@ -46,10 +46,22 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/04da82383faa394bb296.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cc263ba9b7f86b78853b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cc263ba9b7f86b78853b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 62.36,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]

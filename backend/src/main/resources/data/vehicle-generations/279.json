@@ -4,7 +4,7 @@
   "makeId": "279",
   "makeName": "Derways",
   "fetchedAt": "2026-07-12T16:26:10.961866+00:00",
-  "modelCount": 6,
+  "modelCount": 7,
   "models": [
     {
       "modelId": "7333",
@@ -122,7 +122,7 @@
               "modifications": [
                 {
                   "id": "63766",
-                  "optionName": "",
+                  "optionName": "2.4 l / 130 a.g.",
                   "modelId": "3363",
                   "modelName": "Cowboy",
                   "generationId": "32",
@@ -142,10 +142,116 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/46c6889e08928b724135.jpg",
-                  "thumbnailUrl": "catalog/thumbs/dbea520e64238e525413.jpg"
+                  "thumbnailUrl": "catalog/thumbs/dbea520e64238e525413.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006
+                  ]
+                },
+                {
+                  "id": "63767",
+                  "optionName": "2.7 l / 143 a.g.",
+                  "modelId": "3363",
+                  "modelName": "Cowboy",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/85d55adf269a9da29b16.jpg",
+                  "thumbnailUrl": "catalog/photos/85d55adf269a9da29b16.jpg",
+                  "engineCapacityLiters": 2.7,
+                  "engineVolumeCc": 2700,
+                  "powerHp": 143
+                },
+                {
+                  "id": "63768",
+                  "optionName": "3.0 l / 160 a.g.",
+                  "modelId": "3363",
+                  "modelName": "Cowboy",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/85d55adf269a9da29b16.jpg",
+                  "thumbnailUrl": "catalog/photos/85d55adf269a9da29b16.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 160
+                },
+                {
+                  "id": "63765",
+                  "optionName": "2.0 l / 90 a.g.",
+                  "modelId": "3363",
+                  "modelName": "Cowboy",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/85d55adf269a9da29b16.jpg",
+                  "thumbnailUrl": "catalog/photos/85d55adf269a9da29b16.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 90
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2004,
+            2005,
+            2006
           ]
         }
       ]
@@ -170,7 +276,7 @@
               "modifications": [
                 {
                   "id": "63769",
-                  "optionName": "",
+                  "optionName": "3.0 l / 160 a.g.",
                   "modelId": "7335",
                   "modelName": "Land Crown",
                   "generationId": "32",
@@ -190,10 +296,51 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9426c7e111cac02043ec.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c2a548cf129683e50261.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c2a548cf129683e50261.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007
+                  ]
+                },
+                {
+                  "id": "63770",
+                  "optionName": "3.0 l / 160 a.g.",
+                  "modelId": "7335",
+                  "modelName": "Land Crown",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/fcd01d74bf6621336654.jpg",
+                  "thumbnailUrl": "catalog/photos/fcd01d74bf6621336654.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 160
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2006,
+            2007
           ]
         }
       ]

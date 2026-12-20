@@ -98,7 +98,7 @@
               "modifications": [
                 {
                   "id": "63122",
-                  "optionName": "",
+                  "optionName": "2.4 l / 125 a.g.",
                   "modelId": "2161",
                   "modelName": "Shuttle",
                   "generationId": "32",
@@ -118,10 +118,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cfbaadeea3cd095af4d5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8eb83152064721342320.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8eb83152064721342320.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008
+                  ]
+                },
+                {
+                  "id": "63123",
+                  "optionName": "2.4 l / 125 a.g.",
+                  "modelId": "2161",
+                  "modelName": "Shuttle",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2005,
+                    2006,
+                    2007,
+                    2008
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/7ceaa6fb153b459dcc99.jpg",
+                  "thumbnailUrl": "catalog/photos/7ceaa6fb153b459dcc99.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 125
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2005,
+            2006,
+            2007,
+            2008
           ]
         }
       ]
@@ -146,7 +193,7 @@
               "modifications": [
                 {
                   "id": "63120",
-                  "optionName": "",
+                  "optionName": "2.2 l / 105 a.g.",
                   "modelId": "3028",
                   "modelName": "Smoothing",
                   "generationId": "32",
@@ -166,10 +213,51 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/6b55fb6c9f8428f5d933.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5cadf3bbb75acce3385e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5cadf3bbb75acce3385e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007
+                  ]
+                },
+                {
+                  "id": "63121",
+                  "optionName": "2.4 l / 125 a.g.",
+                  "modelId": "3028",
+                  "modelName": "Smoothing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e64985a353dabd3a69d8.jpg",
+                  "thumbnailUrl": "catalog/photos/e64985a353dabd3a69d8.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 125
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2006,
+            2007
           ]
         }
       ]

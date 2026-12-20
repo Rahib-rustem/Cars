@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2017 – i.z.",
+          "yearsLabel": "2017 – 2026",
           "yearFrom": 2017,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/771ef73f7dd3b27d7357.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "63682",
-                  "optionName": "",
+                  "optionName": "2.3 l / 400 a.g.",
                   "modelId": "7499",
                   "modelName": "Stradale",
                   "generationId": "32",
@@ -46,10 +46,75 @@
                   "seats": 2,
                   "doors": null,
                   "photoUrl": "catalog/photos/771ef73f7dd3b27d7357.jpg",
-                  "thumbnailUrl": "catalog/thumbs/75d19f950a140c98b990.jpg"
+                  "thumbnailUrl": "catalog/thumbs/75d19f950a140c98b990.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "7234",
+                  "optionName": "2.3 l / 400 a.g.",
+                  "modelId": "7499",
+                  "modelName": "Stradale",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "73",
+                  "categoryName": "Spidster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1cdd610cde0b77819ee6.jpg",
+                  "thumbnailUrl": "catalog/photos/1cdd610cde0b77819ee6.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 400
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

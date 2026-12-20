@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "78549",
-                  "optionName": "",
+                  "optionName": "15.2 kWh / 34 a.g.",
                   "modelId": "8167",
                   "modelName": "EK01",
                   "generationId": "32",
@@ -46,10 +46,57 @@
                   "seats": 4,
                   "doors": 3,
                   "photoUrl": "catalog/photos/42aaec03869db1bc54f0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/5ac487306d7bb189d81e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/5ac487306d7bb189d81e.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 15.2,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ]
+                },
+                {
+                  "id": "78550",
+                  "optionName": "15.2 kWh / 41 a.g.",
+                  "modelId": "8167",
+                  "modelName": "EK01",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/0c98260fbf6afb113c4f.jpg",
+                  "thumbnailUrl": "catalog/photos/0c98260fbf6afb113c4f.jpg",
+                  "batteryCapacity": 15.2,
+                  "powerHp": 41
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023
           ]
         }
       ]

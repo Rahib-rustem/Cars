@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "38160",
-                  "optionName": "2.0 TFSI 4Drive DSG",
+                  "optionName": "2.0 l / 296 a.g.",
                   "modelId": "5139",
                   "modelName": "Ateca",
                   "generationId": "32",
@@ -46,16 +46,29 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2a40136d41e7ca9da6db.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0ee7cd52bdc89331e1e2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0ee7cd52bdc89331e1e2.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1df3184d216f910f9813.jpg",
@@ -68,7 +81,7 @@
               "modifications": [
                 {
                   "id": "70770",
-                  "optionName": "",
+                  "optionName": "1.5 l / 150 a.g.",
                   "modelId": "5139",
                   "modelName": "Ateca",
                   "generationId": "44",
@@ -88,10 +101,101 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1df3184d216f910f9813.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4415da1c58d87702654c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4415da1c58d87702654c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "70769",
+                  "optionName": "2.0 l / 190 a.g.",
+                  "modelId": "5139",
+                  "modelName": "Ateca",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9b9c3b476ec50d7d6691.jpg",
+                  "thumbnailUrl": "catalog/photos/9b9c3b476ec50d7d6691.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 190
+                },
+                {
+                  "id": "38161",
+                  "optionName": "2.0 l / 296 a.g.",
+                  "modelId": "5139",
+                  "modelName": "Ateca",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9b9c3b476ec50d7d6691.jpg",
+                  "thumbnailUrl": "catalog/photos/9b9c3b476ec50d7d6691.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 296
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -103,7 +207,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/84c728b20dc756910139.jpg",
@@ -116,7 +220,7 @@
               "modifications": [
                 {
                   "id": "14339",
-                  "optionName": "110kW",
+                  "optionName": "45.0 kWh / 147 a.g.",
                   "modelId": "5138",
                   "modelName": "Born",
                   "generationId": "32",
@@ -136,10 +240,63 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/84c728b20dc756910139.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0eff31690e7b6d983bd6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0eff31690e7b6d983bd6.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 45.0,
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "14335",
+                  "optionName": "58.0 kWh / 201 a.g.",
+                  "modelId": "5138",
+                  "modelName": "Born",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/d58c715308c5c9d88d11.jpg",
+                  "thumbnailUrl": "catalog/photos/d58c715308c5c9d88d11.jpg",
+                  "batteryCapacity": 58.0,
+                  "powerHp": 201
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -151,7 +308,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/18577137c93862dd4b52.jpg",
@@ -164,7 +321,7 @@
               "modifications": [
                 {
                   "id": "1329",
-                  "optionName": "1.5 TSI 150",
+                  "optionName": "1.5 l / 150 a.g.",
                   "modelId": "5136",
                   "modelName": "Formentor",
                   "generationId": "32",
@@ -184,11 +341,23 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/18577137c93862dd4b52.jpg",
-                  "thumbnailUrl": "catalog/thumbs/86fb8b4665720141b658.jpg"
+                  "thumbnailUrl": "catalog/thumbs/86fb8b4665720141b658.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "16466",
-                  "optionName": "2.0 TDI EVO 150 MAN",
+                  "optionName": "2.0 l / 150 a.g.",
                   "modelId": "5136",
                   "modelName": "Formentor",
                   "generationId": "32",
@@ -208,11 +377,23 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/18577137c93862dd4b52.jpg",
-                  "thumbnailUrl": "catalog/thumbs/86fb8b4665720141b658.jpg"
+                  "thumbnailUrl": "catalog/thumbs/86fb8b4665720141b658.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "1328",
-                  "optionName": "1.4 e-Hybrid 204",
+                  "optionName": "1.4 l / 12.8 kWh / 148 a.g.",
                   "modelId": "5136",
                   "modelName": "Formentor",
                   "generationId": "32",
@@ -232,11 +413,24 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/18577137c93862dd4b52.jpg",
-                  "thumbnailUrl": "catalog/thumbs/86fb8b4665720141b658.jpg"
+                  "thumbnailUrl": "catalog/thumbs/86fb8b4665720141b658.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 12.8,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "1330",
-                  "optionName": "2.0 TDI EVO 150 DSG",
+                  "optionName": "2.0 l / 150 a.g.",
                   "modelId": "5136",
                   "modelName": "Formentor",
                   "generationId": "32",
@@ -256,16 +450,177 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/18577137c93862dd4b52.jpg",
-                  "thumbnailUrl": "catalog/thumbs/86fb8b4665720141b658.jpg"
+                  "thumbnailUrl": "catalog/thumbs/86fb8b4665720141b658.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "1331",
+                  "optionName": "2.0 l / 187 a.g.",
+                  "modelId": "5136",
+                  "modelName": "Formentor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f0be6b513423a47dc12a.jpg",
+                  "thumbnailUrl": "catalog/photos/f0be6b513423a47dc12a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 187
+                },
+                {
+                  "id": "1332",
+                  "optionName": "2.0 l / 306 a.g.",
+                  "modelId": "5136",
+                  "modelName": "Formentor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f0be6b513423a47dc12a.jpg",
+                  "thumbnailUrl": "catalog/photos/f0be6b513423a47dc12a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 306
+                },
+                {
+                  "id": "1333",
+                  "optionName": "2.5 l / 385 a.g.",
+                  "modelId": "5136",
+                  "modelName": "Formentor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f0be6b513423a47dc12a.jpg",
+                  "thumbnailUrl": "catalog/photos/f0be6b513423a47dc12a.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 385
+                },
+                {
+                  "id": "1327",
+                  "optionName": "2.5 l / 242 a.g.",
+                  "modelId": "5136",
+                  "modelName": "Formentor",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f0be6b513423a47dc12a.jpg",
+                  "thumbnailUrl": "catalog/photos/f0be6b513423a47dc12a.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 242
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/0b0302388446d28042b4.jpg",
@@ -278,7 +633,7 @@
               "modifications": [
                 {
                   "id": "79273",
-                  "optionName": "",
+                  "optionName": "1.5 l / 150 a.g.",
                   "modelId": "5136",
                   "modelName": "Formentor",
                   "generationId": "44",
@@ -298,11 +653,19 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0b0302388446d28042b4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7ba0b1992eed5c5aa517.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7ba0b1992eed5c5aa517.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "79276",
-                  "optionName": "",
+                  "optionName": "2.0 l / 150 a.g.",
                   "modelId": "5136",
                   "modelName": "Formentor",
                   "generationId": "44",
@@ -322,11 +685,19 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0b0302388446d28042b4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7ba0b1992eed5c5aa517.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7ba0b1992eed5c5aa517.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "79275",
-                  "optionName": "",
+                  "optionName": "1.5 l / 25.8 kWh / 204 a.g.",
                   "modelId": "5136",
                   "modelName": "Formentor",
                   "generationId": "44",
@@ -346,10 +717,118 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0b0302388446d28042b4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7ba0b1992eed5c5aa517.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7ba0b1992eed5c5aa517.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 25.8,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "78518",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "5136",
+                  "modelName": "Formentor",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f250ae7ef05ae916ee49.jpg",
+                  "thumbnailUrl": "catalog/photos/f250ae7ef05ae916ee49.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
+                },
+                {
+                  "id": "79274",
+                  "optionName": "2.0 l / 333 a.g.",
+                  "modelId": "5136",
+                  "modelName": "Formentor",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f250ae7ef05ae916ee49.jpg",
+                  "thumbnailUrl": "catalog/photos/f250ae7ef05ae916ee49.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 333
+                },
+                {
+                  "id": "78519",
+                  "optionName": "1.5 l / 25.8 kWh / 272 a.g.",
+                  "modelId": "5136",
+                  "modelName": "Formentor",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f250ae7ef05ae916ee49.jpg",
+                  "thumbnailUrl": "catalog/photos/f250ae7ef05ae916ee49.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 25.8,
+                  "powerHp": 272
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -361,7 +840,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/307e8c37fe72609328a9.jpg",
@@ -374,7 +853,7 @@
               "modifications": [
                 {
                   "id": "14689",
-                  "optionName": "2.0 TSI EVO",
+                  "optionName": "2.0 l / 245 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "32",
@@ -394,11 +873,23 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/307e8c37fe72609328a9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/83e4b6bd41d81fe8710f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/83e4b6bd41d81fe8710f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "7957",
-                  "optionName": "e-Hybrid",
+                  "optionName": "1.4 l / 12.8 kWh / 201 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "32",
@@ -418,7 +909,91 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/307e8c37fe72609328a9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/83e4b6bd41d81fe8710f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/83e4b6bd41d81fe8710f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 12.8,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "7959",
+                  "optionName": "2.0 l / 300 a.g.",
+                  "modelId": "5196",
+                  "modelName": "Leon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/61fa95dfb4e7de0bf1a5.jpg",
+                  "thumbnailUrl": "catalog/photos/61fa95dfb4e7de0bf1a5.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 300
+                },
+                {
+                  "id": "7958",
+                  "optionName": "1.4 l / 12.8 kWh / 241 a.g.",
+                  "modelId": "5196",
+                  "modelName": "Leon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/61fa95dfb4e7de0bf1a5.jpg",
+                  "thumbnailUrl": "catalog/photos/61fa95dfb4e7de0bf1a5.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "batteryCapacity": 12.8,
+                  "powerHp": 241
                 }
               ]
             },
@@ -429,7 +1004,7 @@
               "modifications": [
                 {
                   "id": "7219",
-                  "optionName": "Sportstourer 2.0 TSI EVO",
+                  "optionName": "2.0 l / 245 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "32",
@@ -449,11 +1024,23 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2cece73fd6b8f566953e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/17463a801bc7fb3e2f30.jpg"
+                  "thumbnailUrl": "catalog/thumbs/17463a801bc7fb3e2f30.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "38163",
-                  "optionName": "Sportstourer e-Hybrid",
+                  "optionName": "1.4 l / 12.8 kWh / 201 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "32",
@@ -473,16 +1060,144 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2cece73fd6b8f566953e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/17463a801bc7fb3e2f30.jpg"
+                  "thumbnailUrl": "catalog/thumbs/17463a801bc7fb3e2f30.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 12.8,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "7220",
+                  "optionName": "2.0 l / 300 a.g.",
+                  "modelId": "5196",
+                  "modelName": "Leon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/80b3510928904e061c6e.jpg",
+                  "thumbnailUrl": "catalog/photos/80b3510928904e061c6e.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 300
+                },
+                {
+                  "id": "7221",
+                  "optionName": "2.0 l / 310 a.g.",
+                  "modelId": "5196",
+                  "modelName": "Leon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/80b3510928904e061c6e.jpg",
+                  "thumbnailUrl": "catalog/photos/80b3510928904e061c6e.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 310
+                },
+                {
+                  "id": "7218",
+                  "optionName": "1.4 l / 12.8 kWh / 241 a.g.",
+                  "modelId": "5196",
+                  "modelName": "Leon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/80b3510928904e061c6e.jpg",
+                  "thumbnailUrl": "catalog/photos/80b3510928904e061c6e.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "batteryCapacity": 12.8,
+                  "powerHp": 241
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/f3a697225ea0a790d18c.jpg",
@@ -495,7 +1210,7 @@
               "modifications": [
                 {
                   "id": "78520",
-                  "optionName": "",
+                  "optionName": "1.5 l / 150 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "44",
@@ -515,11 +1230,19 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f3a697225ea0a790d18c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a655008d3bcdd78c4be8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a655008d3bcdd78c4be8.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "79695",
-                  "optionName": "",
+                  "optionName": "2.0 l / 150 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "44",
@@ -539,11 +1262,19 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f3a697225ea0a790d18c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a655008d3bcdd78c4be8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a655008d3bcdd78c4be8.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "79696",
-                  "optionName": "",
+                  "optionName": "1.5 l / 25.8 kWh / 272 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "44",
@@ -563,7 +1294,16 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f3a697225ea0a790d18c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a655008d3bcdd78c4be8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a655008d3bcdd78c4be8.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 25.8,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             },
@@ -574,7 +1314,7 @@
               "modifications": [
                 {
                   "id": "78521",
-                  "optionName": "",
+                  "optionName": "1.5 l / 150 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "44",
@@ -594,11 +1334,19 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/83c3acd222f96459ffaf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/27ffcf86818c7650d099.jpg"
+                  "thumbnailUrl": "catalog/thumbs/27ffcf86818c7650d099.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "79694",
-                  "optionName": "",
+                  "optionName": "2.0 l / 150 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "44",
@@ -618,11 +1366,19 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/83c3acd222f96459ffaf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/27ffcf86818c7650d099.jpg"
+                  "thumbnailUrl": "catalog/thumbs/27ffcf86818c7650d099.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "79693",
-                  "optionName": "",
+                  "optionName": "1.5 l / 25.8 kWh / 272 a.g.",
                   "modelId": "5196",
                   "modelName": "Leon",
                   "generationId": "44",
@@ -642,10 +1398,24 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/83c3acd222f96459ffaf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/27ffcf86818c7650d099.jpg"
+                  "thumbnailUrl": "catalog/thumbs/27ffcf86818c7650d099.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 25.8,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -657,7 +1427,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/317158c562ab0aacfc1c.jpg",
@@ -670,7 +1440,7 @@
               "modifications": [
                 {
                   "id": "79125",
-                  "optionName": "",
+                  "optionName": "82.0 kWh / 286 a.g.",
                   "modelId": "5137",
                   "modelName": "Tavascan",
                   "generationId": "32",
@@ -690,10 +1460,92 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/317158c562ab0aacfc1c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/33290b7b3002fc5d6439.jpg"
+                  "thumbnailUrl": "catalog/thumbs/33290b7b3002fc5d6439.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 82.0,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79124",
+                  "optionName": "82.0 kWh / 340 a.g.",
+                  "modelId": "5137",
+                  "modelName": "Tavascan",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/38fa8970fbec7a9086d1.jpg",
+                  "thumbnailUrl": "catalog/photos/38fa8970fbec7a9086d1.jpg",
+                  "batteryCapacity": 82.0,
+                  "powerHp": 340
+                },
+                {
+                  "id": "79123",
+                  "optionName": "82.0 kWh / 340 a.g.",
+                  "modelId": "5137",
+                  "modelName": "Tavascan",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/38fa8970fbec7a9086d1.jpg",
+                  "thumbnailUrl": "catalog/photos/38fa8970fbec7a9086d1.jpg",
+                  "batteryCapacity": 82.0,
+                  "powerHp": 340
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -705,7 +1557,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1a1fdc0083d9de2b5f3b.jpg",
@@ -718,7 +1570,7 @@
               "modifications": [
                 {
                   "id": "81338",
-                  "optionName": "",
+                  "optionName": "1.5 l / 150 a.g.",
                   "modelId": "8779",
                   "modelName": "Terramar",
                   "generationId": "32",
@@ -738,10 +1590,85 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1a1fdc0083d9de2b5f3b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7782daa61119c93b43be.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7782daa61119c93b43be.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81340",
+                  "optionName": "2.0 l / 265 a.g.",
+                  "modelId": "8779",
+                  "modelName": "Terramar",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/5df4a8f3e3b9fdbba899.jpg",
+                  "thumbnailUrl": "catalog/photos/5df4a8f3e3b9fdbba899.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 265
+                },
+                {
+                  "id": "81339",
+                  "optionName": "1.5 l / 272 a.g.",
+                  "modelId": "8779",
+                  "modelName": "Terramar",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/5df4a8f3e3b9fdbba899.jpg",
+                  "thumbnailUrl": "catalog/photos/5df4a8f3e3b9fdbba899.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 272
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]

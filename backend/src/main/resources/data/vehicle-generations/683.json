@@ -74,7 +74,7 @@
               "modifications": [
                 {
                   "id": "75526",
-                  "optionName": "",
+                  "optionName": "2.0 l / 190 a.g.",
                   "modelId": "8074",
                   "modelName": "K150",
                   "generationId": "32",
@@ -94,10 +94,345 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/0662bb08785d0d395741.jpg",
-                  "thumbnailUrl": "catalog/thumbs/01c08b3926f126b0076e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/01c08b3926f126b0076e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "75534",
+                  "optionName": "1.9 l / 150 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 1.9,
+                  "engineVolumeCc": 1900,
+                  "powerHp": 150
+                },
+                {
+                  "id": "75535",
+                  "optionName": "2.8 l / 109 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 109
+                },
+                {
+                  "id": "75532",
+                  "optionName": "1.9 l / 150 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 1.9,
+                  "engineVolumeCc": 1900,
+                  "powerHp": 150
+                },
+                {
+                  "id": "75533",
+                  "optionName": "2.8 l / 109 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 109
+                },
+                {
+                  "id": "75529",
+                  "optionName": "2.0 l / 190 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 190
+                },
+                {
+                  "id": "75530",
+                  "optionName": "2.4 l / 131 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 131
+                },
+                {
+                  "id": "75531",
+                  "optionName": "2.4 l / 143 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 143
+                },
+                {
+                  "id": "75527",
+                  "optionName": "2.4 l / 131 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 131
+                },
+                {
+                  "id": "75528",
+                  "optionName": "2.4 l / 143 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 143
+                },
+                {
+                  "id": "75525",
+                  "optionName": "2.0 l / 190 a.g.",
+                  "modelId": "8074",
+                  "modelName": "K150",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "6",
+                  "categoryName": "Pikap, ikiqat kabin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "thumbnailUrl": "catalog/photos/5293ecec81ed70050228.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 190
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2014,
+            2015,
+            2016,
+            2017
           ]
         }
       ]

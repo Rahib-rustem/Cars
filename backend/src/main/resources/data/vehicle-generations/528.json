@@ -4,7 +4,7 @@
   "makeId": "528",
   "makeName": "Exeed",
   "fetchedAt": "2026-07-12T16:26:22.149973+00:00",
-  "modelCount": 8,
+  "modelCount": 9,
   "models": [
     {
       "modelId": "8165",
@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/84e744cc1795af3fde59.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "78538",
-                  "optionName": "",
+                  "optionName": "82.0 kWh / 480 a.g.",
                   "modelId": "8165",
                   "modelName": "Exlantix ES",
                   "generationId": "32",
@@ -46,10 +46,24 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/84e744cc1795af3fde59.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c105f4ece717b0bc8fc2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c105f4ece717b0bc8fc2.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 82.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -74,7 +88,7 @@
               "modifications": [
                 {
                   "id": "18071",
-                  "optionName": "TCI",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "7533",
                   "modelName": "LX",
                   "generationId": "32",
@@ -94,16 +108,95 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/29465589ee9ba28b96d6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a6bc73e55f8d84685de5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a6bc73e55f8d84685de5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "18072",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "7533",
+                  "modelName": "LX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/fd9bc6785a88b630e634.jpg",
+                  "thumbnailUrl": "catalog/photos/fd9bc6785a88b630e634.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "7240",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "7533",
+                  "modelName": "LX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/fd9bc6785a88b630e634.jpg",
+                  "thumbnailUrl": "catalog/photos/fd9bc6785a88b630e634.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/86580bab49367effd8c7.jpg",
@@ -116,7 +209,7 @@
               "modifications": [
                 {
                   "id": "71574",
-                  "optionName": "1.5 CVT Luxury",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "7533",
                   "modelName": "LX",
                   "generationId": "44",
@@ -136,16 +229,172 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/86580bab49367effd8c7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9811a9088b4780778cae.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9811a9088b4780778cae.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "71575",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "7533",
+                  "modelName": "LX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0a8a39a8aa3eeefc1a9b.jpg",
+                  "thumbnailUrl": "catalog/photos/0a8a39a8aa3eeefc1a9b.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "71578",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "7533",
+                  "modelName": "LX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0a8a39a8aa3eeefc1a9b.jpg",
+                  "thumbnailUrl": "catalog/photos/0a8a39a8aa3eeefc1a9b.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
+                },
+                {
+                  "id": "71577",
+                  "optionName": "1.6 l / 150 a.g.",
+                  "modelId": "7533",
+                  "modelName": "LX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0a8a39a8aa3eeefc1a9b.jpg",
+                  "thumbnailUrl": "catalog/photos/0a8a39a8aa3eeefc1a9b.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 150
+                },
+                {
+                  "id": "71576",
+                  "optionName": "1.5 l / 19.27 kWh / 326 a.g.",
+                  "modelId": "7533",
+                  "modelName": "LX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0a8a39a8aa3eeefc1a9b.jpg",
+                  "thumbnailUrl": "catalog/photos/0a8a39a8aa3eeefc1a9b.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 19.27,
+                  "powerHp": 326
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "241",
           "name": "I Restaylinq 2",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/c3f682aa3704be3e62f5.jpg",
@@ -158,7 +407,7 @@
               "modifications": [
                 {
                   "id": "78533",
-                  "optionName": "",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "7533",
                   "modelName": "LX",
                   "generationId": "241",
@@ -178,10 +427,89 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c3f682aa3704be3e62f5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/154d0b4d05f36a60673e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/154d0b4d05f36a60673e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "71579",
+                  "optionName": "1.6 l / 150 a.g.",
+                  "modelId": "7533",
+                  "modelName": "LX",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8aa2a1b6d5fce1cfac13.jpg",
+                  "thumbnailUrl": "catalog/photos/8aa2a1b6d5fce1cfac13.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 150
+                },
+                {
+                  "id": "75102",
+                  "optionName": "1.6 l / 150 a.g.",
+                  "modelId": "7533",
+                  "modelName": "LX",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8aa2a1b6d5fce1cfac13.jpg",
+                  "thumbnailUrl": "catalog/photos/8aa2a1b6d5fce1cfac13.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -193,7 +521,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/0a9439dbf10a7bf9bbe9.jpg",
@@ -206,7 +534,7 @@
               "modifications": [
                 {
                   "id": "80177",
-                  "optionName": "",
+                  "optionName": "2.0 l / 197 a.g.",
                   "modelId": "7534",
                   "modelName": "RX",
                   "generationId": "32",
@@ -226,10 +554,193 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0a9439dbf10a7bf9bbe9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/323cb70340472c403b3b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/323cb70340472c403b3b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "78535",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "7534",
+                  "modelName": "RX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "thumbnailUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249
+                },
+                {
+                  "id": "81402",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7534",
+                  "modelName": "RX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "thumbnailUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                },
+                {
+                  "id": "71580",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "7534",
+                  "modelName": "RX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "thumbnailUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249
+                },
+                {
+                  "id": "81403",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7534",
+                  "modelName": "RX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "thumbnailUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                },
+                {
+                  "id": "81404",
+                  "optionName": "1.5 l / 35.4 kWh / 305 a.g.",
+                  "modelId": "7534",
+                  "modelName": "RX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "thumbnailUrl": "catalog/photos/219b2d78b9574eb387a6.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 35.4,
+                  "powerHp": 305
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -241,7 +752,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/d17ca93d41df5e5e41ba.jpg",
@@ -254,7 +765,7 @@
               "modifications": [
                 {
                   "id": "81406",
-                  "optionName": "",
+                  "optionName": "60.7 kWh / 252 a.g.",
                   "modelId": "8789",
                   "modelName": "Sterra ES",
                   "generationId": "32",
@@ -274,10 +785,274 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/d17ca93d41df5e5e41ba.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f24630875f5372494905.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f24630875f5372494905.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 60.7,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81407",
+                  "optionName": "66.4 kWh / 252 a.g.",
+                  "modelId": "8789",
+                  "modelName": "Sterra ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "thumbnailUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "batteryCapacity": 66.4,
+                  "powerHp": 252
+                },
+                {
+                  "id": "81410",
+                  "optionName": "100.0 kWh / 313 a.g.",
+                  "modelId": "8789",
+                  "modelName": "Sterra ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "thumbnailUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 313
+                },
+                {
+                  "id": "81409",
+                  "optionName": "97.7 kWh / 313 a.g.",
+                  "modelId": "8789",
+                  "modelName": "Sterra ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "thumbnailUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "batteryCapacity": 97.7,
+                  "powerHp": 313
+                },
+                {
+                  "id": "81411",
+                  "optionName": "77.0 kWh / 313 a.g.",
+                  "modelId": "8789",
+                  "modelName": "Sterra ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "thumbnailUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "batteryCapacity": 77.0,
+                  "powerHp": 313
+                },
+                {
+                  "id": "81408",
+                  "optionName": "79.9 kWh / 313 a.g.",
+                  "modelId": "8789",
+                  "modelName": "Sterra ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "thumbnailUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "batteryCapacity": 79.9,
+                  "powerHp": 313
+                },
+                {
+                  "id": "81414",
+                  "optionName": "79.9 kWh / 480 a.g.",
+                  "modelId": "8789",
+                  "modelName": "Sterra ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "thumbnailUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "batteryCapacity": 79.9,
+                  "powerHp": 480
+                },
+                {
+                  "id": "81413",
+                  "optionName": "77.0 kWh / 480 a.g.",
+                  "modelId": "8789",
+                  "modelName": "Sterra ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "thumbnailUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "batteryCapacity": 77.0,
+                  "powerHp": 480
+                },
+                {
+                  "id": "81412",
+                  "optionName": "100.0 kWh / 480 a.g.",
+                  "modelId": "8789",
+                  "modelName": "Sterra ES",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "thumbnailUrl": "catalog/photos/93fc5cd6004630bd6bf9.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 480
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -289,7 +1064,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/8f09ba8093372e636a03.jpg",
@@ -302,7 +1077,7 @@
               "modifications": [
                 {
                   "id": "75107",
-                  "optionName": "Electric Pro",
+                  "optionName": "77.0 kWh / 313 a.g.",
                   "modelId": "8042",
                   "modelName": "Sterra ET",
                   "generationId": "32",
@@ -322,10 +1097,148 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8f09ba8093372e636a03.jpg",
-                  "thumbnailUrl": "catalog/thumbs/844a2a46dc62dabe5881.jpg"
+                  "thumbnailUrl": "catalog/thumbs/844a2a46dc62dabe5881.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 77.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "75105",
+                  "optionName": "1.5 l / 32.0 kWh / 265 a.g.",
+                  "modelId": "8042",
+                  "modelName": "Sterra ET",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/42defb118b432efeef8e.jpg",
+                  "thumbnailUrl": "catalog/photos/42defb118b432efeef8e.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 32.0,
+                  "powerHp": 265
+                },
+                {
+                  "id": "79698",
+                  "optionName": "1.5 l / 43.0 kWh / 469 a.g.",
+                  "modelId": "8042",
+                  "modelName": "Sterra ET",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/42defb118b432efeef8e.jpg",
+                  "thumbnailUrl": "catalog/photos/42defb118b432efeef8e.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 43.0,
+                  "powerHp": 469
+                },
+                {
+                  "id": "75108",
+                  "optionName": "77.0 kWh / 480 a.g.",
+                  "modelId": "8042",
+                  "modelName": "Sterra ET",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/42defb118b432efeef8e.jpg",
+                  "thumbnailUrl": "catalog/photos/42defb118b432efeef8e.jpg",
+                  "batteryCapacity": 77.0,
+                  "powerHp": 480
+                },
+                {
+                  "id": "75109",
+                  "optionName": "100.0 kWh / 562 a.g.",
+                  "modelId": "8042",
+                  "modelName": "Sterra ET",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/42defb118b432efeef8e.jpg",
+                  "thumbnailUrl": "catalog/photos/42defb118b432efeef8e.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 562
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -350,7 +1263,7 @@
               "modifications": [
                 {
                   "id": "7212",
-                  "optionName": "",
+                  "optionName": "1.6 l / 186 a.g.",
                   "modelId": "7535",
                   "modelName": "TXL",
                   "generationId": "32",
@@ -370,10 +1283,629 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/80b140a662e58f287ebe.jpg",
-                  "thumbnailUrl": "catalog/thumbs/647750e9952cda1ea759.jpg"
+                  "thumbnailUrl": "catalog/thumbs/647750e9952cda1ea759.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ]
+                },
+                {
+                  "id": "7241",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f527e1b4c2e41c1b7ae8.jpg",
+                  "thumbnailUrl": "catalog/photos/f527e1b4c2e41c1b7ae8.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
+                },
+                {
+                  "id": "1974",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f527e1b4c2e41c1b7ae8.jpg",
+                  "thumbnailUrl": "catalog/photos/f527e1b4c2e41c1b7ae8.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2021 – 2026",
+          "photoUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+          "thumbnailUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "81397",
+                  "optionName": "1.6 l / 186 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "thumbnailUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 186
+                },
+                {
+                  "id": "7242",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "thumbnailUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
+                },
+                {
+                  "id": "81393",
+                  "optionName": "1.6 l / 201 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "thumbnailUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 201
+                },
+                {
+                  "id": "81395",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "thumbnailUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249
+                },
+                {
+                  "id": "1975",
+                  "optionName": "1.6 l / 186 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "thumbnailUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 186
+                },
+                {
+                  "id": "7243",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "thumbnailUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
+                },
+                {
+                  "id": "81394",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "thumbnailUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249
+                },
+                {
+                  "id": "81396",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "thumbnailUrl": "catalog/photos/8ed31329b9241a93d941.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2021,
+          "yearTo": 2026,
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "241",
+          "name": "I Restaylinq 2",
+          "yearsLabel": "2023 – 2026",
+          "photoUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+          "thumbnailUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "76287",
+                  "optionName": "2.0 l / 197 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "thumbnailUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 197
+                },
+                {
+                  "id": "79336",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "thumbnailUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249
+                },
+                {
+                  "id": "79334",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "thumbnailUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                },
+                {
+                  "id": "76288",
+                  "optionName": "1.6 l / 194 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "thumbnailUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 194
+                },
+                {
+                  "id": "79337",
+                  "optionName": "1.6 l / 201 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "thumbnailUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 201
+                },
+                {
+                  "id": "79335",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "thumbnailUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249
+                },
+                {
+                  "id": "79333",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7535",
+                  "modelName": "TXL",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "thumbnailUrl": "catalog/photos/ff1583ff13027778be85.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -398,7 +1930,7 @@
               "modifications": [
                 {
                   "id": "10653",
-                  "optionName": "",
+                  "optionName": "1.6 l / 197 a.g.",
                   "modelId": "7536",
                   "modelName": "VX",
                   "generationId": "32",
@@ -418,10 +1950,57 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a445a86734cb01d1cd11.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a03a4ba2a308de0e295f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a03a4ba2a308de0e295f.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "10655",
+                  "optionName": "2.0 l / 260 a.g.",
+                  "modelId": "7536",
+                  "modelName": "VX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/81656c6d54e276fa3aa7.jpg",
+                  "thumbnailUrl": "catalog/photos/81656c6d54e276fa3aa7.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 260
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024
           ]
         },
         {
@@ -440,7 +2019,7 @@
               "modifications": [
                 {
                   "id": "79697",
-                  "optionName": "",
+                  "optionName": "2.0 l / 249 a.g.",
                   "modelId": "7536",
                   "modelName": "VX",
                   "generationId": "44",
@@ -460,16 +2039,206 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/501175eb59ea9aa9684d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1ef287c98cc494554f2d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1ef287c98cc494554f2d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023
+                  ]
+                },
+                {
+                  "id": "71581",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7536",
+                  "modelName": "VX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9207531a68af4eb00435.jpg",
+                  "thumbnailUrl": "catalog/photos/9207531a68af4eb00435.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                },
+                {
+                  "id": "71582",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7536",
+                  "modelName": "VX",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9207531a68af4eb00435.jpg",
+                  "thumbnailUrl": "catalog/photos/9207531a68af4eb00435.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023
+          ]
+        },
+        {
+          "id": "241",
+          "name": "I Restaylinq 2",
+          "yearsLabel": "2023 – 2026",
+          "photoUrl": "catalog/photos/c94e51b6fce27f7e9a38.jpg",
+          "thumbnailUrl": "catalog/photos/c94e51b6fce27f7e9a38.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "78586",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "7536",
+                  "modelName": "VX",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c94e51b6fce27f7e9a38.jpg",
+                  "thumbnailUrl": "catalog/photos/c94e51b6fce27f7e9a38.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249
+                },
+                {
+                  "id": "71583",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7536",
+                  "modelName": "VX",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c94e51b6fce27f7e9a38.jpg",
+                  "thumbnailUrl": "catalog/photos/c94e51b6fce27f7e9a38.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                },
+                {
+                  "id": "71584",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7536",
+                  "modelName": "VX",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c94e51b6fce27f7e9a38.jpg",
+                  "thumbnailUrl": "catalog/photos/c94e51b6fce27f7e9a38.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2023,
+          "yearTo": 2026,
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "292",
           "name": "I Restaylinq 3",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/fc8e7f7da8352dacb981.jpg",
@@ -482,7 +2251,7 @@
               "modifications": [
                 {
                   "id": "81405",
-                  "optionName": "",
+                  "optionName": "1.5 l / 34.46 kWh / 619 a.g.",
                   "modelId": "7536",
                   "modelName": "VX",
                   "generationId": "292",
@@ -502,10 +2271,22 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fc8e7f7da8352dacb981.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0119fa6482a3907d3b72.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0119fa6482a3907d3b72.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 34.46,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -517,7 +2298,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/2734979b9ed140bffb9c.jpg",
@@ -530,7 +2311,7 @@
               "modifications": [
                 {
                   "id": "81399",
-                  "optionName": "",
+                  "optionName": "2.0 l / 249 a.g.",
                   "modelId": "7537",
                   "modelName": "Yaoguang",
                   "generationId": "32",
@@ -550,10 +2331,284 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2734979b9ed140bffb9c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8528ce5418971a4c9e96.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8528ce5418971a4c9e96.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81400",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "7537",
+                  "modelName": "Yaoguang",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "thumbnailUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249
+                },
+                {
+                  "id": "71587",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7537",
+                  "modelName": "Yaoguang",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "thumbnailUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                },
+                {
+                  "id": "81401",
+                  "optionName": "2.0 l / 249 a.g.",
+                  "modelId": "7537",
+                  "modelName": "Yaoguang",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "thumbnailUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 249
+                },
+                {
+                  "id": "71586",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7537",
+                  "modelName": "Yaoguang",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "thumbnailUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                },
+                {
+                  "id": "71585",
+                  "optionName": "2.0 l / 261 a.g.",
+                  "modelId": "7537",
+                  "modelName": "Yaoguang",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "thumbnailUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 261
+                },
+                {
+                  "id": "75110",
+                  "optionName": "1.5 l / 34.46 kWh / 367 a.g.",
+                  "modelId": "7537",
+                  "modelName": "Yaoguang",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "thumbnailUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 34.46,
+                  "powerHp": 367
+                },
+                {
+                  "id": "75112",
+                  "optionName": "1.5 l / 34.46 kWh / 605 a.g.",
+                  "modelId": "7537",
+                  "modelName": "Yaoguang",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "thumbnailUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 34.46,
+                  "powerHp": 605
+                },
+                {
+                  "id": "81398",
+                  "optionName": "1.5 l / 34.46 kWh / 619 a.g.",
+                  "modelId": "7537",
+                  "modelName": "Yaoguang",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "thumbnailUrl": "catalog/photos/4c038ec2add6e7a7efad.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 34.46,
+                  "powerHp": 619
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

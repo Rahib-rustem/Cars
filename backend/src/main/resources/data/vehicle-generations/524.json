@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "64503",
-                  "optionName": "",
+                  "optionName": "2.5 l / 113 a.g.",
                   "modelId": "7519",
                   "modelName": "Premier",
                   "generationId": "32",
@@ -46,10 +46,63 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/10199c59dc735754937d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3319aaafb8a0aa445266.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3319aaafb8a0aa445266.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ]
+                },
+                {
+                  "id": "64504",
+                  "optionName": "3.0 l / 152 a.g.",
+                  "modelId": "7519",
+                  "modelName": "Premier",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f884f3ee906f32acf64e.jpg",
+                  "thumbnailUrl": "catalog/photos/f884f3ee906f32acf64e.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 152
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992
           ]
         }
       ]
@@ -74,7 +127,7 @@
               "modifications": [
                 {
                   "id": "422",
-                  "optionName": "",
+                  "optionName": "1.5 l / 92 a.g.",
                   "modelId": "7520",
                   "modelName": "Summit",
                   "generationId": "32",
@@ -94,7 +147,48 @@
                   "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/d0527d7d88b295837952.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9ee7500fa3c93331852e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9ee7500fa3c93331852e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ]
+                },
+                {
+                  "id": "423",
+                  "optionName": "1.5 l / 92 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/b299389c4670902fee94.jpg",
+                  "thumbnailUrl": "catalog/photos/b299389c4670902fee94.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 92
                 }
               ]
             },
@@ -105,7 +199,7 @@
               "modifications": [
                 {
                   "id": "64505",
-                  "optionName": "",
+                  "optionName": "1.5 l / 81 a.g.",
                   "modelId": "7520",
                   "modelName": "Summit",
                   "generationId": "32",
@@ -125,10 +219,185 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/616fd8b4baf102f32eab.jpg",
-                  "thumbnailUrl": "catalog/thumbs/02829481d0bf3a7c0654.jpg"
+                  "thumbnailUrl": "catalog/thumbs/02829481d0bf3a7c0654.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ]
+                },
+                {
+                  "id": "64506",
+                  "optionName": "1.5 l / 81 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "thumbnailUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 81
+                },
+                {
+                  "id": "64507",
+                  "optionName": "1.5 l / 92 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "thumbnailUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 92
+                },
+                {
+                  "id": "64472",
+                  "optionName": "1.8 l / 116 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "thumbnailUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 116
+                },
+                {
+                  "id": "64508",
+                  "optionName": "1.5 l / 92 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "thumbnailUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 92
+                },
+                {
+                  "id": "64510",
+                  "optionName": "1.8 l / 116 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "thumbnailUrl": "catalog/photos/2d8f3257244b952dd27f.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 116
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1989,
+            1990,
+            1991,
+            1992
           ]
         },
         {
@@ -147,7 +416,7 @@
               "modifications": [
                 {
                   "id": "66540",
-                  "optionName": "",
+                  "optionName": "1.8 l / 116 a.g.",
                   "modelId": "7520",
                   "modelName": "Summit",
                   "generationId": "45",
@@ -167,7 +436,176 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/2a2430a36e6b3a25d254.jpg",
-                  "thumbnailUrl": "catalog/thumbs/54b21b3c3c6ed3a5c260.jpg"
+                  "thumbnailUrl": "catalog/thumbs/54b21b3c3c6ed3a5c260.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ]
+                },
+                {
+                  "id": "66542",
+                  "optionName": "2.4 l / 118 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "thumbnailUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 118
+                },
+                {
+                  "id": "66539",
+                  "optionName": "1.8 l / 116 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "thumbnailUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 116
+                },
+                {
+                  "id": "66541",
+                  "optionName": "2.4 l / 118 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "thumbnailUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 118
+                },
+                {
+                  "id": "20485",
+                  "optionName": "2.4 l / 136 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "thumbnailUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 136
+                },
+                {
+                  "id": "66543",
+                  "optionName": "2.4 l / 136 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "thumbnailUrl": "catalog/photos/d52ec7cbea0c488896e4.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 136
                 }
               ]
             },
@@ -178,7 +616,7 @@
               "modifications": [
                 {
                   "id": "64514",
-                  "optionName": "",
+                  "optionName": "1.5 l / 92 a.g.",
                   "modelId": "7520",
                   "modelName": "Summit",
                   "generationId": "45",
@@ -198,7 +636,112 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/51374673267438222564.jpg",
-                  "thumbnailUrl": "catalog/thumbs/de1225ddc2702b1d3563.jpg"
+                  "thumbnailUrl": "catalog/thumbs/de1225ddc2702b1d3563.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ]
+                },
+                {
+                  "id": "64517",
+                  "optionName": "1.8 l / 116 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/012d5fa2c68683f2cccd.jpg",
+                  "thumbnailUrl": "catalog/photos/012d5fa2c68683f2cccd.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 116
+                },
+                {
+                  "id": "64513",
+                  "optionName": "1.5 l / 92 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/012d5fa2c68683f2cccd.jpg",
+                  "thumbnailUrl": "catalog/photos/012d5fa2c68683f2cccd.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 92
+                },
+                {
+                  "id": "64518",
+                  "optionName": "1.8 l / 116 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/012d5fa2c68683f2cccd.jpg",
+                  "thumbnailUrl": "catalog/photos/012d5fa2c68683f2cccd.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 116
                 }
               ]
             },
@@ -209,7 +752,7 @@
               "modifications": [
                 {
                   "id": "64511",
-                  "optionName": "",
+                  "optionName": "1.5 l / 81 a.g.",
                   "modelId": "7520",
                   "modelName": "Summit",
                   "generationId": "45",
@@ -229,10 +772,185 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/7cf642a0a6204424bb43.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8cd96f702ccdf5620619.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8cd96f702ccdf5620619.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ]
+                },
+                {
+                  "id": "64516",
+                  "optionName": "1.5 l / 92 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "thumbnailUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 92
+                },
+                {
+                  "id": "64521",
+                  "optionName": "1.8 l / 116 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "thumbnailUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 116
+                },
+                {
+                  "id": "64512",
+                  "optionName": "1.5 l / 81 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "thumbnailUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 81
+                },
+                {
+                  "id": "64515",
+                  "optionName": "1.5 l / 92 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "thumbnailUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 92
+                },
+                {
+                  "id": "64519",
+                  "optionName": "1.8 l / 116 a.g.",
+                  "modelId": "7520",
+                  "modelName": "Summit",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1993,
+                    1994,
+                    1995,
+                    1996
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "thumbnailUrl": "catalog/photos/ca893b2e8d055a5309e4.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 116
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1993,
+            1994,
+            1995,
+            1996
           ]
         }
       ]
@@ -257,7 +975,7 @@
               "modifications": [
                 {
                   "id": "64537",
-                  "optionName": "",
+                  "optionName": "1.8 l / 93 a.g.",
                   "modelId": "7521",
                   "modelName": "Talon",
                   "generationId": "32",
@@ -277,10 +995,267 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/d9d9e6ed1be53e6ce2ce.jpg",
-                  "thumbnailUrl": "catalog/thumbs/928b8ce7710567c67a00.jpg"
+                  "thumbnailUrl": "catalog/thumbs/928b8ce7710567c67a00.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ]
+                },
+                {
+                  "id": "64535",
+                  "optionName": "1.8 l / 93 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "thumbnailUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 93
+                },
+                {
+                  "id": "64522",
+                  "optionName": "2.0 l / 135 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "thumbnailUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 135
+                },
+                {
+                  "id": "64527",
+                  "optionName": "2.0 l / 180 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "thumbnailUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 180
+                },
+                {
+                  "id": "64523",
+                  "optionName": "2.0 l / 135 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "thumbnailUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 135
+                },
+                {
+                  "id": "64528",
+                  "optionName": "2.0 l / 190 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "thumbnailUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 190
+                },
+                {
+                  "id": "64526",
+                  "optionName": "2.0 l / 180 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "thumbnailUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 180
+                },
+                {
+                  "id": "64530",
+                  "optionName": "2.0 l / 195 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "thumbnailUrl": "catalog/photos/2052932cf05105aa5f6b.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 195
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994
           ]
         },
         {
@@ -299,7 +1274,7 @@
               "modifications": [
                 {
                   "id": "64525",
-                  "optionName": "",
+                  "optionName": "2.0 l / 140 a.g.",
                   "modelId": "7521",
                   "modelName": "Talon",
                   "generationId": "45",
@@ -319,10 +1294,199 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/44a8fb96f2f0d802ec42.jpg",
-                  "thumbnailUrl": "catalog/thumbs/80565ffaa34481a261f4.jpg"
+                  "thumbnailUrl": "catalog/thumbs/80565ffaa34481a261f4.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ]
+                },
+                {
+                  "id": "64524",
+                  "optionName": "2.0 l / 140 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "thumbnailUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 140
+                },
+                {
+                  "id": "64531",
+                  "optionName": "2.0 l / 205 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "thumbnailUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 205
+                },
+                {
+                  "id": "64534",
+                  "optionName": "2.0 l / 210 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "thumbnailUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 210
+                },
+                {
+                  "id": "64532",
+                  "optionName": "2.0 l / 205 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "thumbnailUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 205
+                },
+                {
+                  "id": "64533",
+                  "optionName": "2.0 l / 210 a.g.",
+                  "modelId": "7521",
+                  "modelName": "Talon",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "thumbnailUrl": "catalog/photos/489716861b90a421fcf2.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 210
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999
           ]
         }
       ]
@@ -347,7 +1511,7 @@
               "modifications": [
                 {
                   "id": "64538",
-                  "optionName": "",
+                  "optionName": "3.3 l / 161 a.g.",
                   "modelId": "7522",
                   "modelName": "Vision",
                   "generationId": "32",
@@ -367,10 +1531,63 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/b60a9217fe9f31b3d0c0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d8764f9781790e4c910e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d8764f9781790e4c910e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ]
+                },
+                {
+                  "id": "64539",
+                  "optionName": "3.5 l / 218 a.g.",
+                  "modelId": "7522",
+                  "modelName": "Vision",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/8611a69ceb0413e8caa3.jpg",
+                  "thumbnailUrl": "catalog/photos/8611a69ceb0413e8caa3.jpg",
+                  "engineCapacityLiters": 3.5,
+                  "engineVolumeCc": 3500,
+                  "powerHp": 218
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997
           ]
         }
       ]
@@ -395,7 +1612,7 @@
               "modifications": [
                 {
                   "id": "20481",
-                  "optionName": "",
+                  "optionName": "2.0 l / 101 a.g.",
                   "modelId": "7523",
                   "modelName": "Vista",
                   "generationId": "32",
@@ -415,10 +1632,126 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d83658e0f1a7d69631fe.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9c3f2d0e2a694571bf04.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9c3f2d0e2a694571bf04.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ]
+                },
+                {
+                  "id": "20486",
+                  "optionName": "2.0 l / 101 a.g.",
+                  "modelId": "7523",
+                  "modelName": "Vista",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/85117ee14b65671b6131.jpg",
+                  "thumbnailUrl": "catalog/photos/85117ee14b65671b6131.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 101
+                },
+                {
+                  "id": "66544",
+                  "optionName": "2.0 l / 101 a.g.",
+                  "modelId": "7523",
+                  "modelName": "Vista",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/85117ee14b65671b6131.jpg",
+                  "thumbnailUrl": "catalog/photos/85117ee14b65671b6131.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 101
+                },
+                {
+                  "id": "20480",
+                  "optionName": "2.0 l / 101 a.g.",
+                  "modelId": "7523",
+                  "modelName": "Vista",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "65",
+                  "categoryName": "Kompakt-Van",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/85117ee14b65671b6131.jpg",
+                  "thumbnailUrl": "catalog/photos/85117ee14b65671b6131.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 101
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1988,
+            1989,
+            1990,
+            1991,
+            1992
           ]
         }
       ]

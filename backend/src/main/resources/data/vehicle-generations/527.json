@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "68577",
-                  "optionName": "",
+                  "optionName": "5.0 l / 157 a.g.",
                   "modelId": "7531",
                   "modelName": "Series IV",
                   "generationId": "32",
@@ -46,7 +46,52 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/b5428dae5afe101a5a6f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/445284a1b2e80b3429c4.jpg"
+                  "thumbnailUrl": "catalog/thumbs/445284a1b2e80b3429c4.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984,
+                    1985
+                  ]
+                },
+                {
+                  "id": "68578",
+                  "optionName": "5.0 l / 198 a.g.",
+                  "modelId": "7531",
+                  "modelName": "Series IV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "62",
+                  "categoryName": "Fayton",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984,
+                    1985
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fc372f8d84d5bfa28817.jpg",
+                  "thumbnailUrl": "catalog/photos/fc372f8d84d5bfa28817.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 198
                 }
               ]
             },
@@ -57,7 +102,7 @@
               "modifications": [
                 {
                   "id": "64540",
-                  "optionName": "",
+                  "optionName": "5.0 l / 157 a.g.",
                   "modelId": "7531",
                   "modelName": "Series IV",
                   "generationId": "32",
@@ -77,10 +122,63 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/c138fa74c117e023e066.jpg",
-                  "thumbnailUrl": "catalog/thumbs/957f23a02f3632e43f7c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/957f23a02f3632e43f7c.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984,
+                    1985
+                  ]
+                },
+                {
+                  "id": "64542",
+                  "optionName": "5.0 l / 198 a.g.",
+                  "modelId": "7531",
+                  "modelName": "Series IV",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1980,
+                    1981,
+                    1982,
+                    1983,
+                    1984,
+                    1985
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/df38ffa3ca9d2b665175.jpg",
+                  "thumbnailUrl": "catalog/photos/df38ffa3ca9d2b665175.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 198
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985
           ]
         }
       ]
@@ -105,7 +203,7 @@
               "modifications": [
                 {
                   "id": "68579",
-                  "optionName": "",
+                  "optionName": "5.0 l / 157 a.g.",
                   "modelId": "7532",
                   "modelName": "Series V",
                   "generationId": "32",
@@ -125,7 +223,107 @@
                   "seats": 4,
                   "doors": 2,
                   "photoUrl": "catalog/photos/64642902d2de66d1a8e5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0e20dde7f4cac1260d4d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0e20dde7f4cac1260d4d.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ]
+                },
+                {
+                  "id": "68580",
+                  "optionName": "5.0 l / 183 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "62",
+                  "categoryName": "Fayton",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c4ca752a298776bee8ee.jpg",
+                  "thumbnailUrl": "catalog/photos/c4ca752a298776bee8ee.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 183
+                },
+                {
+                  "id": "68581",
+                  "optionName": "5.0 l / 198 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "62",
+                  "categoryName": "Fayton",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c4ca752a298776bee8ee.jpg",
+                  "thumbnailUrl": "catalog/photos/c4ca752a298776bee8ee.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 198
                 }
               ]
             },
@@ -136,7 +334,7 @@
               "modifications": [
                 {
                   "id": "64543",
-                  "optionName": "",
+                  "optionName": "5.0 l / 157 a.g.",
                   "modelId": "7532",
                   "modelName": "Series V",
                   "generationId": "32",
@@ -156,7 +354,312 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/89df4e473f8f1a2c456c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bd96e439c218f5aa95c4.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bd96e439c218f5aa95c4.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ]
+                },
+                {
+                  "id": "64545",
+                  "optionName": "5.0 l / 183 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "thumbnailUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 183
+                },
+                {
+                  "id": "64547",
+                  "optionName": "5.0 l / 198 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "thumbnailUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 198
+                },
+                {
+                  "id": "64549",
+                  "optionName": "5.0 l / 203 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "thumbnailUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 203
+                },
+                {
+                  "id": "64550",
+                  "optionName": "5.0 l / 233 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "thumbnailUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 233
+                },
+                {
+                  "id": "64551",
+                  "optionName": "5.7 l / 248 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "thumbnailUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "engineCapacityLiters": 5.7,
+                  "engineVolumeCc": 5700,
+                  "powerHp": 248
+                },
+                {
+                  "id": "64552",
+                  "optionName": "5.7 l / 304 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "thumbnailUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "engineCapacityLiters": 5.7,
+                  "engineVolumeCc": 5700,
+                  "powerHp": 304
+                },
+                {
+                  "id": "64553",
+                  "optionName": "7.4 l / 233 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "thumbnailUrl": "catalog/photos/01fb070da19ef4fb0dab.jpg",
+                  "engineCapacityLiters": 7.4,
+                  "engineVolumeCc": 7400,
+                  "powerHp": 233
                 }
               ]
             },
@@ -167,7 +670,7 @@
               "modifications": [
                 {
                   "id": "64544",
-                  "optionName": "",
+                  "optionName": "5.0 l / 157 a.g.",
                   "modelId": "7532",
                   "modelName": "Series V",
                   "generationId": "32",
@@ -187,10 +690,125 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/e33abedb9d681d645e78.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f28fed02cc0ecee58caf.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f28fed02cc0ecee58caf.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ]
+                },
+                {
+                  "id": "64546",
+                  "optionName": "5.0 l / 183 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0e249a711b8bdb266482.jpg",
+                  "thumbnailUrl": "catalog/photos/0e249a711b8bdb266482.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 183
+                },
+                {
+                  "id": "64548",
+                  "optionName": "5.0 l / 198 a.g.",
+                  "modelId": "7532",
+                  "modelName": "Series V",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/0e249a711b8bdb266482.jpg",
+                  "thumbnailUrl": "catalog/photos/0e249a711b8bdb266482.jpg",
+                  "engineCapacityLiters": 5.0,
+                  "engineVolumeCc": 5000,
+                  "powerHp": 198
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997
           ]
         }
       ]

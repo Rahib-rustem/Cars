@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "63759",
-                  "optionName": "",
+                  "optionName": "2.9 l / 132 a.g.",
                   "modelId": "7506",
                   "modelName": "DMC-12",
                   "generationId": "32",
@@ -41,15 +41,116 @@
                   "transmissionId": "1",
                   "transmissionName": "Mexaniki (MT)",
                   "engineCapacityLiters": 2.9,
-                  "engineVolumeCc": 2849,
+                  "engineVolumeCc": 2900,
                   "powerHp": 132,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/22c7d2f7ba596737fc8d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/033a5430816d728b8e47.jpg"
+                  "thumbnailUrl": "catalog/thumbs/033a5430816d728b8e47.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1981,
+                    1982
+                  ]
+                },
+                {
+                  "id": "63761",
+                  "optionName": "2.9 l / 150 a.g.",
+                  "modelId": "7506",
+                  "modelName": "DMC-12",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1981,
+                    1982
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c7d9276f6a73b8df01e2.jpg",
+                  "thumbnailUrl": "catalog/photos/c7d9276f6a73b8df01e2.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 150
+                },
+                {
+                  "id": "63758",
+                  "optionName": "2.9 l / 132 a.g.",
+                  "modelId": "7506",
+                  "modelName": "DMC-12",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1981,
+                    1982
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c7d9276f6a73b8df01e2.jpg",
+                  "thumbnailUrl": "catalog/photos/c7d9276f6a73b8df01e2.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 132
+                },
+                {
+                  "id": "63760",
+                  "optionName": "2.9 l / 150 a.g.",
+                  "modelId": "7506",
+                  "modelName": "DMC-12",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1981,
+                    1982
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c7d9276f6a73b8df01e2.jpg",
+                  "thumbnailUrl": "catalog/photos/c7d9276f6a73b8df01e2.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1981,
+            1982
           ]
         }
       ]

@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "15829",
-                  "optionName": "",
+                  "optionName": "1.3 l / 93 a.g.",
                   "modelId": "7347",
                   "modelName": "2",
                   "generationId": "32",
@@ -46,10 +46,101 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9c74d876c53138515cdb.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1e186268003bd12da2ad.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1e186268003bd12da2ad.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "15830",
+                  "optionName": "1.5 l / 105 a.g.",
+                  "modelId": "7347",
+                  "modelName": "2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f254051630fb0f606b66.jpg",
+                  "thumbnailUrl": "catalog/photos/f254051630fb0f606b66.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 105
+                },
+                {
+                  "id": "15831",
+                  "optionName": "1.5 l / 105 a.g.",
+                  "modelId": "7347",
+                  "modelName": "2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f254051630fb0f606b66.jpg",
+                  "thumbnailUrl": "catalog/photos/f254051630fb0f606b66.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 105
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
           ]
         }
       ]
@@ -74,7 +165,7 @@
               "modifications": [
                 {
                   "id": "15832",
-                  "optionName": "",
+                  "optionName": "1.8 l / 112 a.g.",
                   "modelId": "4150",
                   "modelName": "3",
                   "generationId": "32",
@@ -94,7 +185,48 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4b1bb264593d8d7f8e62.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b6452b638084546bac39.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b6452b638084546bac39.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ]
+                },
+                {
+                  "id": "15833",
+                  "optionName": "1.8 l / 112 a.g.",
+                  "modelId": "4150",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f7026b2e9f3b82b83fc0.jpg",
+                  "thumbnailUrl": "catalog/photos/f7026b2e9f3b82b83fc0.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 112
                 }
               ]
             },
@@ -105,7 +237,7 @@
               "modifications": [
                 {
                   "id": "29253",
-                  "optionName": "",
+                  "optionName": "1.8 l / 112 a.g.",
                   "modelId": "4150",
                   "modelName": "3",
                   "generationId": "32",
@@ -125,10 +257,57 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/ef2dbbe9b2eafb5ff68e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b72323b835b536ff9527.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b72323b835b536ff9527.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ]
+                },
+                {
+                  "id": "29257",
+                  "optionName": "1.8 l / 112 a.g.",
+                  "modelId": "4150",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c322a5b4b7d9dc5d35df.jpg",
+                  "thumbnailUrl": "catalog/photos/c322a5b4b7d9dc5d35df.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 112
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2010,
+            2011,
+            2012,
+            2013
           ]
         }
       ]
@@ -153,7 +332,7 @@
               "modifications": [
                 {
                   "id": "72043",
-                  "optionName": "1.2T PHEV DCT Elite",
+                  "optionName": "1.2 l / 17.7 kWh / 243 a.g.",
                   "modelId": "4155",
                   "modelName": "6P",
                   "generationId": "32",
@@ -173,10 +352,22 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/eb3941e0ae8e33d38d77.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c81cde5cf1a83dc2d6ae.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c81cde5cf1a83dc2d6ae.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 17.7,
+                  "offeredYears": [
+                    2021,
+                    2022
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022
           ]
         }
       ]
@@ -201,7 +392,7 @@
               "modifications": [
                 {
                   "id": "23189",
-                  "optionName": "",
+                  "optionName": "2.0 l / 136 a.g.",
                   "modelId": "4151",
                   "modelName": "7",
                   "generationId": "32",
@@ -221,10 +412,121 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/93e2d9109be5c8815a2f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a6aa194a10feec345a05.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a6aa194a10feec345a05.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ]
+                },
+                {
+                  "id": "23034",
+                  "optionName": "2.0 l / 136 a.g.",
+                  "modelId": "4151",
+                  "modelName": "7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a2f7bb356739023056f3.jpg",
+                  "thumbnailUrl": "catalog/photos/a2f7bb356739023056f3.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 136
+                },
+                {
+                  "id": "20992",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "4151",
+                  "modelName": "7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a2f7bb356739023056f3.jpg",
+                  "thumbnailUrl": "catalog/photos/a2f7bb356739023056f3.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150
+                },
+                {
+                  "id": "20991",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "4151",
+                  "modelName": "7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a2f7bb356739023056f3.jpg",
+                  "thumbnailUrl": "catalog/photos/a2f7bb356739023056f3.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015,
+            2016
           ]
         }
       ]
@@ -236,7 +538,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/f0000211ceb1876f743e.jpg",
@@ -249,7 +551,7 @@
               "modifications": [
                 {
                   "id": "72044",
-                  "optionName": "1.5T AT Comfort",
+                  "optionName": "1.5 l / 165 a.g.",
                   "modelId": "4156",
                   "modelName": "7X",
                   "generationId": "32",
@@ -269,10 +571,100 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f0000211ceb1876f743e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9f2094d0166dd5888ce4.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9f2094d0166dd5888ce4.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72046",
+                  "optionName": "71.4 kWh / 204 a.g.",
+                  "modelId": "4156",
+                  "modelName": "7X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/20b4f1b820c42ab2469f.jpg",
+                  "thumbnailUrl": "catalog/photos/20b4f1b820c42ab2469f.jpg",
+                  "batteryCapacity": 71.4,
+                  "powerHp": 204
+                },
+                {
+                  "id": "72045",
+                  "optionName": "1.6 l / 195 a.g.",
+                  "modelId": "4156",
+                  "modelName": "7X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/20b4f1b820c42ab2469f.jpg",
+                  "thumbnailUrl": "catalog/photos/20b4f1b820c42ab2469f.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 195
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -284,7 +676,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2019 – i.z.",
+          "yearsLabel": "2019 – 2026",
           "yearFrom": 2019,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/a53bc5d6474cf445b327.jpg",
@@ -297,7 +689,7 @@
               "modifications": [
                 {
                   "id": "40212",
-                  "optionName": "",
+                  "optionName": "1.6 l / 195 a.g.",
                   "modelId": "4154",
                   "modelName": "8S",
                   "generationId": "32",
@@ -317,10 +709,69 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a53bc5d6474cf445b327.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fe40994eafc54399f70f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/fe40994eafc54399f70f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "38858",
+                  "optionName": "1.6 l / 195 a.g.",
+                  "modelId": "4154",
+                  "modelName": "8S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/7fb3a9ef9c00ce8fc0a6.jpg",
+                  "thumbnailUrl": "catalog/photos/7fb3a9ef9c00ce8fc0a6.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 195
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -345,7 +796,7 @@
               "modifications": [
                 {
                   "id": "75428",
-                  "optionName": "",
+                  "optionName": "26.6 kWh / 84 a.g.",
                   "modelId": "4157",
                   "modelName": "E3",
                   "generationId": "32",
@@ -365,10 +816,20 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/8bc358c0853b69069ca1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e339d4b10c710709e99f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e339d4b10c710709e99f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 26.6,
+                  "offeredYears": [
+                    2016
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016
           ]
         },
         {
@@ -387,7 +848,7 @@
               "modifications": [
                 {
                   "id": "75429",
-                  "optionName": "",
+                  "optionName": "46.6 kWh / 95 a.g.",
                   "modelId": "4157",
                   "modelName": "E3",
                   "generationId": "44",
@@ -407,10 +868,24 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/71705c99ecbb031685a3.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ed5c67a196552d72e5c3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ed5c67a196552d72e5c3.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 46.6,
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019
           ]
         }
       ]
@@ -435,7 +910,7 @@
               "modifications": [
                 {
                   "id": "20993",
-                  "optionName": "",
+                  "optionName": "1.6 l / 96 a.g.",
                   "modelId": "7348",
                   "modelName": "Family",
                   "generationId": "32",
@@ -455,10 +930,66 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/b108cc4e94e8d089613e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7df2980cea334a0475fe.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7df2980cea334a0475fe.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ]
+                },
+                {
+                  "id": "20995",
+                  "optionName": "1.6 l / 96 a.g.",
+                  "modelId": "7348",
+                  "modelName": "Family",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/14b7eab9d713596912ab.jpg",
+                  "thumbnailUrl": "catalog/photos/14b7eab9d713596912ab.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 96
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006
           ]
         },
         {
@@ -477,7 +1008,7 @@
               "modifications": [
                 {
                   "id": "29258",
-                  "optionName": "",
+                  "optionName": "1.6 l / 96 a.g.",
                   "modelId": "7348",
                   "modelName": "Family",
                   "generationId": "45",
@@ -497,10 +1028,60 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/fadceaf4351a31470304.jpg",
-                  "thumbnailUrl": "catalog/thumbs/53f53f18eeb6024fe9b1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/53f53f18eeb6024fe9b1.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ]
+                },
+                {
+                  "id": "29259",
+                  "optionName": "1.6 l / 96 a.g.",
+                  "modelId": "7348",
+                  "modelName": "Family",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3447f7574e263548a781.jpg",
+                  "thumbnailUrl": "catalog/photos/3447f7574e263548a781.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 96
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
           ]
         },
         {
@@ -519,7 +1100,7 @@
               "modifications": [
                 {
                   "id": "29261",
-                  "optionName": "",
+                  "optionName": "1.6 l / 96 a.g.",
                   "modelId": "7348",
                   "modelName": "Family",
                   "generationId": "46",
@@ -539,10 +1120,54 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/8d976584b56036c538d9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/056022a5269f4f825a94.jpg"
+                  "thumbnailUrl": "catalog/thumbs/056022a5269f4f825a94.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012
+                  ]
+                },
+                {
+                  "id": "29260",
+                  "optionName": "1.6 l / 96 a.g.",
+                  "modelId": "7348",
+                  "modelName": "Family",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/be69500a973bca4d99cd.jpg",
+                  "thumbnailUrl": "catalog/photos/be69500a973bca4d99cd.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 96
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2010,
+            2011,
+            2012
           ]
         }
       ]
@@ -567,7 +1192,7 @@
               "modifications": [
                 {
                   "id": "80707",
-                  "optionName": "",
+                  "optionName": "1.6 l / 125 a.g.",
                   "modelId": "4158",
                   "modelName": "Family F5",
                   "generationId": "32",
@@ -587,10 +1212,51 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/f6d61fe635a59ac04827.jpg",
-                  "thumbnailUrl": "catalog/thumbs/104393b2e986f907783c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/104393b2e986f907783c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "80708",
+                  "optionName": "1.6 l / 125 a.g.",
+                  "modelId": "4158",
+                  "modelName": "Family F5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/368efbe6992c8645f74a.jpg",
+                  "thumbnailUrl": "catalog/photos/368efbe6992c8645f74a.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 125
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019
           ]
         }
       ]
@@ -615,7 +1281,7 @@
               "modifications": [
                 {
                   "id": "10192",
-                  "optionName": "",
+                  "optionName": "1.5 l / 165 a.g.",
                   "modelId": "7349",
                   "modelName": "Family F7",
                   "generationId": "32",
@@ -635,10 +1301,51 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/daa725f6057d181954ac.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9562113c1b47690c597d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9562113c1b47690c597d.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018
+                  ]
+                },
+                {
+                  "id": "10191",
+                  "optionName": "1.5 l / 165 a.g.",
+                  "modelId": "7349",
+                  "modelName": "Family F7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/96a1fe6144d5fa7197d7.jpg",
+                  "thumbnailUrl": "catalog/photos/96a1fe6144d5fa7197d7.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 165
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018
           ]
         }
       ]
@@ -663,7 +1370,7 @@
               "modifications": [
                 {
                   "id": "23660",
-                  "optionName": "",
+                  "optionName": "1.8 l / 122 a.g.",
                   "modelId": "7350",
                   "modelName": "Freema",
                   "generationId": "32",
@@ -683,10 +1390,60 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7d87b08ffc7cfd455784.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7963675d9f61265a7b6b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7963675d9f61265a7b6b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ]
+                },
+                {
+                  "id": "23661",
+                  "optionName": "1.8 l / 122 a.g.",
+                  "modelId": "7350",
+                  "modelName": "Freema",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d32b8699b76285e24659.jpg",
+                  "thumbnailUrl": "catalog/photos/d32b8699b76285e24659.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 122
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010
           ]
         },
         {
@@ -705,7 +1462,7 @@
               "modifications": [
                 {
                   "id": "68086",
-                  "optionName": "",
+                  "optionName": "1.6 l / 120 a.g.",
                   "modelId": "7350",
                   "modelName": "Freema",
                   "generationId": "45",
@@ -725,10 +1482,105 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a330b675c709741a3079.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f0ccd75f5e462e46f0ec.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f0ccd75f5e462e46f0ec.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "68088",
+                  "optionName": "1.8 l / 122 a.g.",
+                  "modelId": "7350",
+                  "modelName": "Freema",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4aa6282f1ad75f245879.jpg",
+                  "thumbnailUrl": "catalog/photos/4aa6282f1ad75f245879.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 122
+                },
+                {
+                  "id": "68087",
+                  "optionName": "1.8 l / 122 a.g.",
+                  "modelId": "7350",
+                  "modelName": "Freema",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/4aa6282f1ad75f245879.jpg",
+                  "thumbnailUrl": "catalog/photos/4aa6282f1ad75f245879.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 122
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017
           ]
         }
       ]
@@ -753,7 +1605,7 @@
               "modifications": [
                 {
                   "id": "20997",
-                  "optionName": "",
+                  "optionName": "1.5 l / 105 a.g.",
                   "modelId": "4152",
                   "modelName": "M3",
                   "generationId": "32",
@@ -773,10 +1625,89 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1a78e54ce13f077b3078.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b7855c46bc38abecf45f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b7855c46bc38abecf45f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "20998",
+                  "optionName": "1.5 l / 112 a.g.",
+                  "modelId": "4152",
+                  "modelName": "M3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c410fb7fbbc399aa63a4.jpg",
+                  "thumbnailUrl": "catalog/photos/c410fb7fbbc399aa63a4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 112
+                },
+                {
+                  "id": "20999",
+                  "optionName": "1.5 l / 112 a.g.",
+                  "modelId": "4152",
+                  "modelName": "M3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/c410fb7fbbc399aa63a4.jpg",
+                  "thumbnailUrl": "catalog/photos/c410fb7fbbc399aa63a4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 112
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2014,
+            2015,
+            2016,
+            2017
           ]
         }
       ]
@@ -801,7 +1732,7 @@
               "modifications": [
                 {
                   "id": "21000",
-                  "optionName": "",
+                  "optionName": "1.5 l / 163 a.g.",
                   "modelId": "4153",
                   "modelName": "S5",
                   "generationId": "32",
@@ -821,10 +1752,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/91b15b0d1a852bd67aac.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b088021de107146895db.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b088021de107146895db.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "21002",
+                  "optionName": "1.6 l / 122 a.g.",
+                  "modelId": "4153",
+                  "modelName": "S5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/056fe3ecc70695f63941.jpg",
+                  "thumbnailUrl": "catalog/photos/056fe3ecc70695f63941.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 122
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2014,
+            2015,
+            2016,
+            2017
           ]
         },
         {
@@ -843,7 +1821,7 @@
               "modifications": [
                 {
                   "id": "76810",
-                  "optionName": "",
+                  "optionName": "1.5 l / 163 a.g.",
                   "modelId": "4153",
                   "modelName": "S5",
                   "generationId": "45",
@@ -863,10 +1841,81 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/3e3321919c327f493ca2.jpg",
-                  "thumbnailUrl": "catalog/thumbs/24c5f5dbe832459b5b2d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/24c5f5dbe832459b5b2d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "76811",
+                  "optionName": "1.6 l / 122 a.g.",
+                  "modelId": "4153",
+                  "modelName": "S5",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c5addc2d62018eb172b2.jpg",
+                  "thumbnailUrl": "catalog/photos/c5addc2d62018eb172b2.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 122
+                },
+                {
+                  "id": "76812",
+                  "optionName": "1.5 l / 163 a.g.",
+                  "modelId": "4153",
+                  "modelName": "S5",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c5addc2d62018eb172b2.jpg",
+                  "thumbnailUrl": "catalog/photos/c5addc2d62018eb172b2.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 163
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019
           ]
         }
       ]
@@ -891,7 +1940,7 @@
               "modifications": [
                 {
                   "id": "80709",
-                  "optionName": "",
+                  "optionName": "1.6 l / 122 a.g.",
                   "modelId": "4159",
                   "modelName": "S5 Young",
                   "generationId": "32",
@@ -911,10 +1960,51 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a70a0884c2ff0b6b7304.jpg",
-                  "thumbnailUrl": "catalog/thumbs/03e21e9a36921a07d930.jpg"
+                  "thumbnailUrl": "catalog/thumbs/03e21e9a36921a07d930.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018
+                  ]
+                },
+                {
+                  "id": "80710",
+                  "optionName": "1.6 l / 122 a.g.",
+                  "modelId": "4159",
+                  "modelName": "S5 Young",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/aaab2ce659adac80deff.jpg",
+                  "thumbnailUrl": "catalog/photos/aaab2ce659adac80deff.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 122
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018
           ]
         }
       ]
@@ -939,7 +2029,7 @@
               "modifications": [
                 {
                   "id": "80711",
-                  "optionName": "",
+                  "optionName": "1.8 l / 188 a.g.",
                   "modelId": "4160",
                   "modelName": "S7",
                   "generationId": "32",
@@ -959,10 +2049,60 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b5e00e038f1dc3ee3e5c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/78fea5e51bb9b7c8f1b6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/78fea5e51bb9b7c8f1b6.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "80712",
+                  "optionName": "1.8 l / 188 a.g.",
+                  "modelId": "4160",
+                  "modelName": "S7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/861ac6da8b7648b2574f.jpg",
+                  "thumbnailUrl": "catalog/photos/861ac6da8b7648b2574f.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 188
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017
           ]
         }
       ]

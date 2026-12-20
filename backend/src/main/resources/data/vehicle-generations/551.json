@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "57041",
-                  "optionName": "",
+                  "optionName": "2.9 l / 84 a.g.",
                   "modelId": "7602",
                   "modelName": "2317",
                   "generationId": "32",
@@ -46,10 +46,54 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/768561003758c445007e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ad24ff963976c9325dc4.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ad24ff963976c9325dc4.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001
+                  ]
+                },
+                {
+                  "id": "7744",
+                  "optionName": "2.9 l / 84 a.g.",
+                  "modelId": "7602",
+                  "modelName": "2317",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "71",
+                  "categoryName": "Pikap, tək kabin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b6c15a4f5e1296fedd1.jpg",
+                  "thumbnailUrl": "catalog/photos/5b6c15a4f5e1296fedd1.jpg",
+                  "engineCapacityLiters": 2.9,
+                  "engineVolumeCc": 2900,
+                  "powerHp": 84
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1999,
+            2000,
+            2001
           ]
         }
       ]

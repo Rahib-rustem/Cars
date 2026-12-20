@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/5e29bc42ae1360cf6c3d.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "79088",
-                  "optionName": "",
+                  "optionName": "65.69 kWh / 184 a.g.",
                   "modelId": "5202",
                   "modelName": "03",
                   "generationId": "32",
@@ -46,10 +46,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/5e29bc42ae1360cf6c3d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2b722e4416df03d5c43d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2b722e4416df03d5c43d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 65.69,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79089",
+                  "optionName": "65.69 kWh / 279 a.g.",
+                  "modelId": "5202",
+                  "modelName": "03",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/fadddb01e682ff3bb1b3.jpg",
+                  "thumbnailUrl": "catalog/photos/fadddb01e682ff3bb1b3.jpg",
+                  "batteryCapacity": 65.69,
+                  "powerHp": 279
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -61,7 +108,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/cbcece07e2424c25aa18.jpg",
@@ -74,7 +121,7 @@
               "modifications": [
                 {
                   "id": "83731",
-                  "optionName": "47.28 kWh 301 Youth",
+                  "optionName": "47.3 kWh / 136 a.g.",
                   "modelId": "8520",
                   "modelName": "V23",
                   "generationId": "32",
@@ -94,10 +141,114 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cbcece07e2424c25aa18.jpg",
-                  "thumbnailUrl": "catalog/thumbs/098f98553a1e1454cea1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/098f98553a1e1454cea1.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 47.3,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83733",
+                  "optionName": "59.9 kWh / 251 a.g.",
+                  "modelId": "8520",
+                  "modelName": "V23",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2466344b4c604d11a49e.jpg",
+                  "thumbnailUrl": "catalog/photos/2466344b4c604d11a49e.jpg",
+                  "batteryCapacity": 59.9,
+                  "powerHp": 251
+                },
+                {
+                  "id": "83732",
+                  "optionName": "81.8 kWh / 211 a.g.",
+                  "modelId": "8520",
+                  "modelName": "V23",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2466344b4c604d11a49e.jpg",
+                  "thumbnailUrl": "catalog/photos/2466344b4c604d11a49e.jpg",
+                  "batteryCapacity": 81.8,
+                  "powerHp": 211
+                },
+                {
+                  "id": "83734",
+                  "optionName": "80.2 kWh / 455 a.g.",
+                  "modelId": "8520",
+                  "modelName": "V23",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2466344b4c604d11a49e.jpg",
+                  "thumbnailUrl": "catalog/photos/2466344b4c604d11a49e.jpg",
+                  "batteryCapacity": 80.2,
+                  "powerHp": 455
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]

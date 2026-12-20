@@ -4,7 +4,7 @@
   "makeId": "471",
   "makeName": "Denza",
   "fetchedAt": "2026-07-12T16:26:10.381039+00:00",
-  "modelCount": 8,
+  "modelCount": 10,
   "models": [
     {
       "modelId": "5098",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "75055",
-                  "optionName": "",
+                  "optionName": "62.0 kWh / 117 a.g.",
                   "modelId": "5098",
                   "modelName": "500",
                   "generationId": "32",
@@ -46,10 +46,60 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/368bcb728525ce6f0bde.jpg",
-                  "thumbnailUrl": "catalog/thumbs/91464713e0cd1fb572aa.jpg"
+                  "thumbnailUrl": "catalog/thumbs/91464713e0cd1fb572aa.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 62.0,
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ]
+                },
+                {
+                  "id": "75056",
+                  "optionName": "62.0 kWh / 184 a.g.",
+                  "modelId": "5098",
+                  "modelName": "500",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/467d30e27fbe8f2e5b3b.jpg",
+                  "thumbnailUrl": "catalog/photos/467d30e27fbe8f2e5b3b.jpg",
+                  "batteryCapacity": 62.0,
+                  "powerHp": 184
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2014,
+            2015,
+            2016,
+            2017,
+            2018
           ]
         },
         {
@@ -68,7 +118,7 @@
               "modifications": [
                 {
                   "id": "71489",
-                  "optionName": "",
+                  "optionName": "70.0 kWh / 117 a.g.",
                   "modelId": "5098",
                   "modelName": "500",
                   "generationId": "44",
@@ -88,10 +138,51 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/9ee9ebeecbf5eb91c715.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e4d603e1e22f341001fa.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e4d603e1e22f341001fa.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 70.0,
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "71490",
+                  "optionName": "70.0 kWh / 184 a.g.",
+                  "modelId": "5098",
+                  "modelName": "500",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1086e15054aabafa06ec.jpg",
+                  "thumbnailUrl": "catalog/photos/1086e15054aabafa06ec.jpg",
+                  "batteryCapacity": 70.0,
+                  "powerHp": 184
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019
           ]
         }
       ]
@@ -103,7 +194,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/28ab25ecf2aa7ecd60bb.jpg",
@@ -116,7 +207,7 @@
               "modifications": [
                 {
                   "id": "71494",
-                  "optionName": "103.4 kWh EV 620 Premium",
+                  "optionName": "103.4 kWh / 313 a.g.",
                   "modelId": "5094",
                   "modelName": "D9",
                   "generationId": "32",
@@ -136,10 +227,230 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/28ab25ecf2aa7ecd60bb.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0be732123274930e2a07.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0be732123274930e2a07.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "batteryCapacity": 103.4,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80910",
+                  "optionName": "1.5 l / 40.0 kWh / 272 a.g.",
+                  "modelId": "5094",
+                  "modelName": "D9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "thumbnailUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 40.0,
+                  "powerHp": 272
+                },
+                {
+                  "id": "80909",
+                  "optionName": "1.5 l / 20.39 kWh / 301 a.g.",
+                  "modelId": "5094",
+                  "modelName": "D9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "thumbnailUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 20.39,
+                  "powerHp": 301
+                },
+                {
+                  "id": "71492",
+                  "optionName": "1.5 l / 40.06 kWh / 345 a.g.",
+                  "modelId": "5094",
+                  "modelName": "D9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "thumbnailUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 40.06,
+                  "powerHp": 345
+                },
+                {
+                  "id": "71491",
+                  "optionName": "1.5 l / 40.0 kWh / 333 a.g.",
+                  "modelId": "5094",
+                  "modelName": "D9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "thumbnailUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 40.0,
+                  "powerHp": 333
+                },
+                {
+                  "id": "80908",
+                  "optionName": "1.5 l / 40.06 kWh / 407 a.g.",
+                  "modelId": "5094",
+                  "modelName": "D9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "thumbnailUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 40.06,
+                  "powerHp": 407
+                },
+                {
+                  "id": "71493",
+                  "optionName": "103.4 kWh / 374 a.g.",
+                  "modelId": "5094",
+                  "modelName": "D9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "thumbnailUrl": "catalog/photos/fe214e5a4b83238cfede.jpg",
+                  "batteryCapacity": 103.4,
+                  "powerHp": 374
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -164,7 +475,7 @@
               "modifications": [
                 {
                   "id": "71498",
-                  "optionName": "91.3 kWh Long Life",
+                  "optionName": "91.3 kWh / 313 a.g.",
                   "modelId": "5095",
                   "modelName": "N7",
                   "generationId": "32",
@@ -184,16 +495,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8f955e424f85042c1404.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8ae0d32057caca783ee3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8ae0d32057caca783ee3.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 91.3,
+                  "offeredYears": [
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "71497",
+                  "optionName": "91.3 kWh / 530 a.g.",
+                  "modelId": "5095",
+                  "modelName": "N7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6f57e98b8e45e573df24.jpg",
+                  "thumbnailUrl": "catalog/photos/6f57e98b8e45e573df24.jpg",
+                  "batteryCapacity": 91.3,
+                  "powerHp": 530
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/a9218de9e7df1607e23b.jpg",
@@ -206,7 +558,7 @@
               "modifications": [
                 {
                   "id": "81357",
-                  "optionName": "",
+                  "optionName": "71.8 kWh / 231 a.g.",
                   "modelId": "5095",
                   "modelName": "N7",
                   "generationId": "44",
@@ -226,10 +578,84 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a9218de9e7df1607e23b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/232d6c3df839ed149c00.jpg"
+                  "thumbnailUrl": "catalog/thumbs/232d6c3df839ed149c00.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 71.8,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81355",
+                  "optionName": "91.3 kWh / 313 a.g.",
+                  "modelId": "5095",
+                  "modelName": "N7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ba7c419f6bbe76640767.jpg",
+                  "thumbnailUrl": "catalog/photos/ba7c419f6bbe76640767.jpg",
+                  "batteryCapacity": 91.3,
+                  "powerHp": 313
+                },
+                {
+                  "id": "81356",
+                  "optionName": "91.3 kWh / 530 a.g.",
+                  "modelId": "5095",
+                  "modelName": "N7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ba7c419f6bbe76640767.jpg",
+                  "thumbnailUrl": "catalog/photos/ba7c419f6bbe76640767.jpg",
+                  "batteryCapacity": 91.3,
+                  "powerHp": 530
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -241,7 +667,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/c07a7a2cd1ab60271621.jpg",
@@ -254,7 +680,7 @@
               "modifications": [
                 {
                   "id": "83234",
-                  "optionName": "",
+                  "optionName": "2.0 l / 46.9 kWh / 762 a.g.",
                   "modelId": "9094",
                   "modelName": "N8L",
                   "generationId": "32",
@@ -274,10 +700,22 @@
                   "seats": 6,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c07a7a2cd1ab60271621.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bb82ef373e7f698ee3b4.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bb82ef373e7f698ee3b4.jpg",
+                  "seatsOptions": [
+                    6
+                  ],
+                  "batteryCapacity": 46.9,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -289,7 +727,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/a244753ae1c54274f180.jpg",
@@ -302,7 +740,7 @@
               "modifications": [
                 {
                   "id": "82853",
-                  "optionName": "",
+                  "optionName": "2.0 l / 46.99 kWh / 925 a.g.",
                   "modelId": "8316",
                   "modelName": "N9",
                   "generationId": "32",
@@ -322,10 +760,56 @@
                   "seats": 6,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a244753ae1c54274f180.jpg",
-                  "thumbnailUrl": "catalog/thumbs/05ee32fc426e88863d24.jpg"
+                  "thumbnailUrl": "catalog/thumbs/05ee32fc426e88863d24.jpg",
+                  "seatsOptions": [
+                    6
+                  ],
+                  "batteryCapacity": 46.99,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80197",
+                  "optionName": "2.0 l / 46.99 kWh / 1 118 a.g.",
+                  "modelId": "8316",
+                  "modelName": "N9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 6,
+                  "seatsOptions": [
+                    6
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/742b1254c0ca04edad63.jpg",
+                  "thumbnailUrl": "catalog/photos/742b1254c0ca04edad63.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "batteryCapacity": 46.99,
+                  "powerHp": 118
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -350,7 +834,7 @@
               "modifications": [
                 {
                   "id": "71500",
-                  "optionName": "82.8 kWh Classic",
+                  "optionName": "82.8 kWh / 245 a.g.",
                   "modelId": "5099",
                   "modelName": "X",
                   "generationId": "32",
@@ -370,10 +854,56 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ed12dc1885edbee89d19.jpg",
-                  "thumbnailUrl": "catalog/thumbs/be9bf3c5b899dfeae8c8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/be9bf3c5b899dfeae8c8.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "batteryCapacity": 82.8,
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ]
+                },
+                {
+                  "id": "71499",
+                  "optionName": "2.0 l / 20.0 kWh / 192 a.g.",
+                  "modelId": "5099",
+                  "modelName": "X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e88f217e1b289f412888.jpg",
+                  "thumbnailUrl": "catalog/photos/e88f217e1b289f412888.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "batteryCapacity": 20.0,
+                  "powerHp": 192
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021
           ]
         }
       ]
@@ -385,7 +915,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/e112c1a75521baf596cd.jpg",
@@ -398,7 +928,7 @@
               "modifications": [
                 {
                   "id": "80989",
-                  "optionName": "",
+                  "optionName": "100.0 kWh / 966 a.g.",
                   "modelId": "8673",
                   "modelName": "Z9",
                   "generationId": "32",
@@ -418,10 +948,56 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/e112c1a75521baf596cd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/425a7a34fd80b24e3292.jpg"
+                  "thumbnailUrl": "catalog/thumbs/425a7a34fd80b24e3292.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 100.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80990",
+                  "optionName": "2.0 l / 38.5 kWh / 870 a.g.",
+                  "modelId": "8673",
+                  "modelName": "Z9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6dcc73a45c31e8f7310d.jpg",
+                  "thumbnailUrl": "catalog/photos/6dcc73a45c31e8f7310d.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "batteryCapacity": 38.5,
+                  "powerHp": 870
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -433,7 +1009,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/9ae5b3a40c3014a13d83.jpg",
@@ -446,7 +1022,7 @@
               "modifications": [
                 {
                   "id": "79090",
-                  "optionName": "",
+                  "optionName": "100.1 kWh / 966 a.g.",
                   "modelId": "7988",
                   "modelName": "Z9 GT",
                   "generationId": "32",
@@ -466,10 +1042,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9ae5b3a40c3014a13d83.jpg",
-                  "thumbnailUrl": "catalog/thumbs/08da947a81ca9309a96d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/08da947a81ca9309a96d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 100.1,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79091",
+                  "optionName": "38.5 kWh / 870 a.g.",
+                  "modelId": "7988",
+                  "modelName": "Z9 GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/68eb21b597e3094309bc.jpg",
+                  "thumbnailUrl": "catalog/photos/68eb21b597e3094309bc.jpg",
+                  "batteryCapacity": 38.5,
+                  "powerHp": 870
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]

@@ -74,7 +74,7 @@
               "modifications": [
                 {
                   "id": "55608",
-                  "optionName": "",
+                  "optionName": "2.0 l / 215 a.g.",
                   "modelId": "7515",
                   "modelName": "D8 Cosworth",
                   "generationId": "32",
@@ -94,10 +94,27 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/74fec2f879b8ff60118a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a3568a508036c767f987.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a3568a508036c767f987.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1994,
+            1995,
+            1996,
+            1997,
+            1998
           ]
         }
       ]
@@ -122,7 +139,7 @@
               "modifications": [
                 {
                   "id": "18041",
-                  "optionName": "",
+                  "optionName": "1.8 l / 180 a.g.",
                   "modelId": "7516",
                   "modelName": "D8 GT",
                   "generationId": "32",
@@ -142,10 +159,97 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/cd4594c8f56c29bef356.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e2e4cbaabcb357eebefc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e2e4cbaabcb357eebefc.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ]
+                },
+                {
+                  "id": "18042",
+                  "optionName": "1.8 l / 210 a.g.",
+                  "modelId": "7516",
+                  "modelName": "D8 GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a9c6b379da88a4c0b720.jpg",
+                  "thumbnailUrl": "catalog/photos/a9c6b379da88a4c0b720.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 210
+                },
+                {
+                  "id": "18043",
+                  "optionName": "1.8 l / 270 a.g.",
+                  "modelId": "7516",
+                  "modelName": "D8 GT",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a9c6b379da88a4c0b720.jpg",
+                  "thumbnailUrl": "catalog/photos/a9c6b379da88a4c0b720.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 270
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012
           ]
         }
       ]
@@ -170,7 +274,7 @@
               "modifications": [
                 {
                   "id": "55609",
-                  "optionName": "",
+                  "optionName": "2.5 l / 340 a.g.",
                   "modelId": "7517",
                   "modelName": "D8 GTO",
                   "generationId": "32",
@@ -190,10 +294,75 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/68fdc429d415e7b2c38c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2019d1723513f3a8aed3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2019d1723513f3a8aed3.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "55610",
+                  "optionName": "2.5 l / 380 a.g.",
+                  "modelId": "7517",
+                  "modelName": "D8 GTO",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9b14dcd237276fdebb67.jpg",
+                  "thumbnailUrl": "catalog/photos/9b14dcd237276fdebb67.jpg",
+                  "engineCapacityLiters": 2.5,
+                  "engineVolumeCc": 2500,
+                  "powerHp": 380
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         }
       ]
@@ -253,7 +422,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/84e2aba5e069168284e0.jpg",
@@ -266,7 +435,7 @@
               "modifications": [
                 {
                   "id": "81390",
-                  "optionName": "",
+                  "optionName": "2.5 l / 500 a.g.",
                   "modelId": "8786",
                   "modelName": "F22",
                   "generationId": "32",
@@ -286,10 +455,27 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/84e2aba5e069168284e0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6b5348121cc7e663a992.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6b5348121cc7e663a992.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

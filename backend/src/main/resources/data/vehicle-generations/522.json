@@ -4,7 +4,7 @@
   "makeId": "522",
   "makeName": "Doninvest",
   "fetchedAt": "2026-07-12T16:26:15.297254+00:00",
-  "modelCount": 2,
+  "modelCount": 3,
   "models": [
     {
       "modelId": "7511",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "27635",
-                  "optionName": "",
+                  "optionName": "1.6 l / 106 a.g.",
                   "modelId": "7511",
                   "modelName": "Assol",
                   "generationId": "32",
@@ -46,7 +46,50 @@
                   "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/9a4f18d5d7ca86a5145a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7f1a7e2efce08f6723e8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7f1a7e2efce08f6723e8.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ]
+                },
+                {
+                  "id": "409",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "7511",
+                  "modelName": "Assol",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/bf2f1257056837fd3ac4.jpg",
+                  "thumbnailUrl": "catalog/photos/bf2f1257056837fd3ac4.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
                 }
               ]
             },
@@ -57,7 +100,7 @@
               "modifications": [
                 {
                   "id": "15153",
-                  "optionName": "",
+                  "optionName": "1.5 l / 86 a.g.",
                   "modelId": "7511",
                   "modelName": "Assol",
                   "generationId": "32",
@@ -77,7 +120,116 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9d86fa95fe213772e4af.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ddfb204df989c84a4fea.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ddfb204df989c84a4fea.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ]
+                },
+                {
+                  "id": "15150",
+                  "optionName": "1.5 l / 86 a.g.",
+                  "modelId": "7511",
+                  "modelName": "Assol",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1f9c6bb27e52c02e6551.jpg",
+                  "thumbnailUrl": "catalog/photos/1f9c6bb27e52c02e6551.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 86
+                },
+                {
+                  "id": "14300",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "7511",
+                  "modelName": "Assol",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1f9c6bb27e52c02e6551.jpg",
+                  "thumbnailUrl": "catalog/photos/1f9c6bb27e52c02e6551.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
+                },
+                {
+                  "id": "15154",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "7511",
+                  "modelName": "Assol",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1f9c6bb27e52c02e6551.jpg",
+                  "thumbnailUrl": "catalog/photos/1f9c6bb27e52c02e6551.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
                 }
               ]
             },
@@ -88,7 +240,7 @@
               "modifications": [
                 {
                   "id": "64475",
-                  "optionName": "",
+                  "optionName": "1.5 l / 86 a.g.",
                   "modelId": "7511",
                   "modelName": "Assol",
                   "generationId": "32",
@@ -108,10 +260,126 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/acfe2fbccaabc9e06385.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d30a9c3098ce6f33e362.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d30a9c3098ce6f33e362.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ]
+                },
+                {
+                  "id": "64477",
+                  "optionName": "1.5 l / 86 a.g.",
+                  "modelId": "7511",
+                  "modelName": "Assol",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b52944155b420f5b777.jpg",
+                  "thumbnailUrl": "catalog/photos/5b52944155b420f5b777.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 86
+                },
+                {
+                  "id": "64479",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "7511",
+                  "modelName": "Assol",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b52944155b420f5b777.jpg",
+                  "thumbnailUrl": "catalog/photos/5b52944155b420f5b777.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
+                },
+                {
+                  "id": "64478",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "7511",
+                  "modelName": "Assol",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b52944155b420f5b777.jpg",
+                  "thumbnailUrl": "catalog/photos/5b52944155b420f5b777.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1998,
+            1999,
+            2000,
+            2001,
+            2002
           ]
         }
       ]
@@ -136,7 +404,7 @@
               "modifications": [
                 {
                   "id": "33176",
-                  "optionName": "",
+                  "optionName": "1.6 l / 106 a.g.",
                   "modelId": "7513",
                   "modelName": "Orion",
                   "generationId": "32",
@@ -156,10 +424,198 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/00b0e8955b5d48497caa.jpg",
-                  "thumbnailUrl": "catalog/thumbs/92e41268bd331a288670.jpg"
+                  "thumbnailUrl": "catalog/thumbs/92e41268bd331a288670.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ]
+                },
+                {
+                  "id": "64484",
+                  "optionName": "2.0 l / 133 a.g.",
+                  "modelId": "7513",
+                  "modelName": "Orion",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/aa7c1d7ed971fc1c56de.jpg",
+                  "thumbnailUrl": "catalog/photos/aa7c1d7ed971fc1c56de.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 133
+                },
+                {
+                  "id": "33175",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "7513",
+                  "modelName": "Orion",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/aa7c1d7ed971fc1c56de.jpg",
+                  "thumbnailUrl": "catalog/photos/aa7c1d7ed971fc1c56de.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
+                },
+                {
+                  "id": "64483",
+                  "optionName": "2.0 l / 133 a.g.",
+                  "modelId": "7513",
+                  "modelName": "Orion",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/aa7c1d7ed971fc1c56de.jpg",
+                  "thumbnailUrl": "catalog/photos/aa7c1d7ed971fc1c56de.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 133
+                }
+              ]
+            },
+            {
+              "id": "1",
+              "name": "Sedan",
+              "modifications": [
+                {
+                  "id": "64476",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "7513",
+                  "modelName": "Orion",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d351716edfde8729f1cc.jpg",
+                  "thumbnailUrl": "catalog/photos/d351716edfde8729f1cc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
+                },
+                {
+                  "id": "64482",
+                  "optionName": "1.6 l / 106 a.g.",
+                  "modelId": "7513",
+                  "modelName": "Orion",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/d351716edfde8729f1cc.jpg",
+                  "thumbnailUrl": "catalog/photos/d351716edfde8729f1cc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 106
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1998,
+            1999,
+            2000,
+            2001,
+            2002
           ]
         }
       ]
