@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "63044",
-                  "optionName": "",
+                  "optionName": "6.0 l / 520 a.g.",
                   "modelId": "7479",
                   "modelName": "V16t",
                   "generationId": "32",
@@ -46,10 +46,27 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/0efbf3151e553b356f31.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b5be450f75ecf7396b1c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b5be450f75ecf7396b1c.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1991,
+            1992,
+            1993,
+            1994,
+            1995
           ]
         }
       ]

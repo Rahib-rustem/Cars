@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/da6192b5da2dda6b3e96.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "72543",
-                  "optionName": "1.6 MT Luxury Short Base",
+                  "optionName": "1.6 l / 121 a.g.",
                   "modelId": "7612",
                   "modelName": "F3",
                   "generationId": "32",
@@ -46,10 +46,29 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/da6192b5da2dda6b3e96.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7ed1eff4180d54eabd5a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7ed1eff4180d54eabd5a.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

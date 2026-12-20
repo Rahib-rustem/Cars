@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "72119",
-                  "optionName": "97 kWh Chuangyuan Edition 6-seats",
+                  "optionName": "97.0 kWh / 299 a.g.",
                   "modelId": "5054",
                   "modelName": "X",
                   "generationId": "32",
@@ -46,10 +46,61 @@
                   "seats": 6,
                   "doors": 5,
                   "photoUrl": "catalog/photos/451f99a06a20ed4215cd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c3240ea8ee14796224e0.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c3240ea8ee14796224e0.jpg",
+                  "seatsOptions": [
+                    6
+                  ],
+                  "batteryCapacity": 97.0,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "72118",
+                  "optionName": "97.0 kWh / 598 a.g.",
+                  "modelId": "5054",
+                  "modelName": "X",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4,
+                    6
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c40ff97458f7222c74e0.jpg",
+                  "thumbnailUrl": "catalog/photos/c40ff97458f7222c74e0.jpg",
+                  "batteryCapacity": 97.0,
+                  "powerHp": 598
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
           ]
         }
       ]
@@ -74,7 +125,7 @@
               "modifications": [
                 {
                   "id": "72121",
-                  "optionName": "115 kWh 810km Long Range",
+                  "optionName": "76.6 kWh / 336 a.g.",
                   "modelId": "5055",
                   "modelName": "Y",
                   "generationId": "32",
@@ -94,10 +145,51 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fa52624eb78e4a549976.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bb559ea2b0cdaa5a72c9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bb559ea2b0cdaa5a72c9.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 76.6,
+                  "offeredYears": [
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "72120",
+                  "optionName": "115.0 kWh / 505 a.g.",
+                  "modelId": "5055",
+                  "modelName": "Y",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/96f88ce6e44f34aa00a2.jpg",
+                  "thumbnailUrl": "catalog/photos/96f88ce6e44f34aa00a2.jpg",
+                  "batteryCapacity": 115.0,
+                  "powerHp": 505
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024
           ]
         }
       ]
@@ -122,7 +214,7 @@
               "modifications": [
                 {
                   "id": "72122",
-                  "optionName": "120 kWh 4 Seat Edition",
+                  "optionName": "120.0 kWh / 672 a.g.",
                   "modelId": "5056",
                   "modelName": "Z",
                   "generationId": "32",
@@ -142,10 +234,25 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/830b719ed524932e121b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/19349c418043944533e2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/19349c418043944533e2.jpg",
+                  "seatsOptions": [
+                    4,
+                    5
+                  ],
+                  "batteryCapacity": 120.0,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024
           ]
         }
       ]

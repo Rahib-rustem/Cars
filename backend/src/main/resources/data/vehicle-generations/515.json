@@ -4,7 +4,7 @@
   "makeId": "515",
   "makeName": "DW Hower",
   "fetchedAt": "2026-07-12T16:26:17.394534+00:00",
-  "modelCount": 1,
+  "modelCount": 2,
   "models": [
     {
       "modelId": "7490",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "18022",
-                  "optionName": "",
+                  "optionName": "2.0 l / 149 a.g.",
                   "modelId": "7490",
                   "modelName": "H5",
                   "generationId": "32",
@@ -46,10 +46,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/37f0250edea7a7bbe673.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4b2664871ed4f27b20be.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4b2664871ed4f27b20be.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "64502",
+                  "optionName": "2.0 l / 149 a.g.",
+                  "modelId": "7490",
+                  "modelName": "H5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1639e8eff6607f3f50bb.jpg",
+                  "thumbnailUrl": "catalog/photos/1639e8eff6607f3f50bb.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 149
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019
           ]
         }
       ]

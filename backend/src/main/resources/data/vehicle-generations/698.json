@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/a82ad2128208189835c7.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "80231",
-                  "optionName": "",
+                  "optionName": "4.4 l / 617 a.g.",
                   "modelId": "8318",
                   "modelName": "T.33",
                   "generationId": "32",
@@ -46,10 +46,27 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/a82ad2128208189835c7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/defa20bb67b26aad08e3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/defa20bb67b26aad08e3.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/2307afa30538d8dd28cf.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "83247",
-                  "optionName": "",
+                  "optionName": "10.8 kWh / 10 a.g.",
                   "modelId": "9099",
                   "modelName": "M2",
                   "generationId": "32",
@@ -46,10 +46,22 @@
                   "seats": 2,
                   "doors": 3,
                   "photoUrl": "catalog/photos/2307afa30538d8dd28cf.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8d94f806c4ef525e6c76.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8d94f806c4ef525e6c76.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "batteryCapacity": 10.8,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]

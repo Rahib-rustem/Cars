@@ -15,7 +15,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/9475f5109d3a16e3eab8.jpg",
@@ -28,7 +28,7 @@
               "modifications": [
                 {
                   "id": "72474",
-                  "optionName": "1.5T MT Comfort Plus",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "4786",
                   "modelName": "Dashing",
                   "generationId": "32",
@@ -48,11 +48,21 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9475f5109d3a16e3eab8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "72476",
-                  "optionName": "1.5T i-DM DHT Lightning 01",
+                  "optionName": "1.5 l / 19.27 kWh / 156 a.g.",
                   "modelId": "4786",
                   "modelName": "Dashing",
                   "generationId": "32",
@@ -72,11 +82,22 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9475f5109d3a16e3eab8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 19.27,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "75522",
-                  "optionName": "",
+                  "optionName": "1.5 l / 19.27 kWh / 326 a.g.",
                   "modelId": "4786",
                   "modelName": "Dashing",
                   "generationId": "32",
@@ -96,10 +117,193 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9475f5109d3a16e3eab8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/dc8432d678a562629c8f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 19.27,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72472",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "4786",
+                  "modelName": "Dashing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "thumbnailUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
+                },
+                {
+                  "id": "72473",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4786",
+                  "modelName": "Dashing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "thumbnailUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "72478",
+                  "optionName": "1.6 l / 190 a.g.",
+                  "modelId": "4786",
+                  "modelName": "Dashing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "thumbnailUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 190
+                },
+                {
+                  "id": "72477",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "4786",
+                  "modelName": "Dashing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "thumbnailUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
+                },
+                {
+                  "id": "72475",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4786",
+                  "modelName": "Dashing",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "thumbnailUrl": "catalog/photos/eb505f6df29dfaea98bc.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -111,7 +315,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/4090c5986ee52f765e16.jpg",
@@ -124,7 +328,7 @@
               "modifications": [
                 {
                   "id": "82427",
-                  "optionName": "",
+                  "optionName": "1.5 l / 34.13 kWh / 751 a.g.",
                   "modelId": "8970",
                   "modelName": "G700",
                   "generationId": "32",
@@ -139,15 +343,60 @@
                   "transmissionId": "38",
                   "transmissionName": "Avtomat (DHT)",
                   "engineCapacityLiters": 1.5,
-                  "engineVolumeCc": 2000,
+                  "engineVolumeCc": 1500,
                   "powerHp": 751,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4090c5986ee52f765e16.jpg",
-                  "thumbnailUrl": "catalog/thumbs/dbce1ad128e35bf1e44a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/dbce1ad128e35bf1e44a.jpg",
+                  "seatsOptions": [
+                    5,
+                    6
+                  ],
+                  "batteryCapacity": 34.13,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "82428",
+                  "optionName": "2.0 l / 34.13 kWh / 751 a.g.",
+                  "modelId": "8970",
+                  "modelName": "G700",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "38",
+                  "transmissionName": "Avtomat (DHT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    6
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c3670fc48880423170be.jpg",
+                  "thumbnailUrl": "catalog/photos/c3670fc48880423170be.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "batteryCapacity": 34.13,
+                  "powerHp": 751
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -172,7 +421,7 @@
               "modifications": [
                 {
                   "id": "78571",
-                  "optionName": "",
+                  "optionName": "1.5 l / 19.43 kWh / 427 a.g.",
                   "modelId": "8169",
                   "modelName": "Shanhai L9",
                   "generationId": "32",
@@ -192,10 +441,25 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/77cb9fc2b5eadb32b20b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2c6d042376ac58ae45d1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2c6d042376ac58ae45d1.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "batteryCapacity": 19.43,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025
           ]
         }
       ]
@@ -212,6 +476,33 @@
           "yearTo": 2026,
           "photoUrl": "catalog/photos/faf82714c73dbb68d3ed.jpg",
           "thumbnailUrl": "catalog/thumbs/e557bc929aa0c021b01d.jpg",
+          "offeredYears": [
+            2025,
+            2026
+          ],
+          "sharedModifications": [
+            {
+              "id": "79807",
+              "offeredYears": [
+                2025,
+                2026
+              ]
+            },
+            {
+              "id": "79808",
+              "offeredYears": [
+                2025,
+                2026
+              ]
+            },
+            {
+              "id": "81512",
+              "offeredYears": [
+                2025,
+                2026
+              ]
+            }
+          ],
           "categories": [
             {
               "id": "21",
@@ -220,7 +511,7 @@
               "modifications": [
                 {
                   "id": "83954",
-                  "optionName": "",
+                  "optionName": "2.0 l / 245 a.g.",
                   "modelId": "8287",
                   "modelName": "T1",
                   "generationId": "32",
@@ -240,11 +531,66 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/faf82714c73dbb68d3ed.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e557bc929aa0c021b01d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e557bc929aa0c021b01d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 },
                 {
+                  "id": "83955",
+                  "optionName": "2.0 l / 254 a.g.",
+                  "modelId": "8287",
+                  "modelName": "T1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/896fbf7a6f2aa43275a8.jpg",
+                  "thumbnailUrl": "catalog/photos/896fbf7a6f2aa43275a8.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 254
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2024 – 2026",
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/faf82714c73dbb68d3ed.jpg",
+          "thumbnailUrl": "catalog/thumbs/e557bc929aa0c021b01d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": "catalog/icons/2d06b4d0c19e9723f43b.png",
+              "modifications": [
+                {
                   "id": "79808",
-                  "optionName": "",
+                  "optionName": "1.5 l / 43.2 kWh / 375 a.g.",
                   "modelId": "8287",
                   "modelName": "T1",
                   "generationId": "32",
@@ -264,10 +610,79 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/3f76626167ae6e6c2da5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f4d3be3740d1ad2b7344.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f4d3be3740d1ad2b7344.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 43.2,
+                  "offeredYears": [
+                    2024
+                  ]
+                },
+                {
+                  "id": "81512",
+                  "optionName": "1.5 l / 181 a.g.",
+                  "modelId": "8287",
+                  "modelName": "T1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/896fbf7a6f2aa43275a8.jpg",
+                  "thumbnailUrl": "catalog/photos/896fbf7a6f2aa43275a8.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 181
+                },
+                {
+                  "id": "79807",
+                  "optionName": "1.5 l / 27.0 kWh / 590 a.g.",
+                  "modelId": "8287",
+                  "modelName": "T1",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/896fbf7a6f2aa43275a8.jpg",
+                  "thumbnailUrl": "catalog/photos/896fbf7a6f2aa43275a8.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 27.0,
+                  "powerHp": 590
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024
           ]
         }
       ]
@@ -279,7 +694,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/3f1f3c020530aac770a7.jpg",
@@ -292,7 +707,7 @@
               "modifications": [
                 {
                   "id": "83604",
-                  "optionName": "",
+                  "optionName": "1.5 l / 184 a.g.",
                   "modelId": "5200",
                   "modelName": "T2",
                   "generationId": "32",
@@ -312,10 +727,92 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/3f1f3c020530aac770a7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/56be0e163246d187ce6f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/56be0e163246d187ce6f.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80960",
+                  "optionName": "2.0 l / 254 a.g.",
+                  "modelId": "5200",
+                  "modelName": "T2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/5fac4a315267b8d13e62.jpg",
+                  "thumbnailUrl": "catalog/photos/5fac4a315267b8d13e62.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 254
+                },
+                {
+                  "id": "80961",
+                  "optionName": "2.0 l / 254 a.g.",
+                  "modelId": "5200",
+                  "modelName": "T2",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/5fac4a315267b8d13e62.jpg",
+                  "thumbnailUrl": "catalog/photos/5fac4a315267b8d13e62.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 254
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -327,7 +824,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1a78653b3dff2096785d.jpg",
@@ -340,7 +837,7 @@
               "modifications": [
                 {
                   "id": "79270",
-                  "optionName": "",
+                  "optionName": "1.5 l / 113 a.g.",
                   "modelId": "8232",
                   "modelName": "X50",
                   "generationId": "32",
@@ -360,10 +857,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1a78653b3dff2096785d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c4b1d65e3a9fb5c0798f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c4b1d65e3a9fb5c0798f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79271",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "8232",
+                  "modelName": "X50",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c1b54feee527e3883499.jpg",
+                  "thumbnailUrl": "catalog/photos/c1b54feee527e3883499.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -388,7 +929,7 @@
               "modifications": [
                 {
                   "id": "55901",
-                  "optionName": "",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "4182",
                   "modelName": "X70",
                   "generationId": "32",
@@ -408,16 +949,71 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2e97a486312f357f1c96.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ef21f516ca7739848085.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ef21f516ca7739848085.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ]
+                },
+                {
+                  "id": "24883",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "4182",
+                  "modelName": "X70",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/d0a84a63a66fdf110e47.jpg",
+                  "thumbnailUrl": "catalog/photos/d0a84a63a66fdf110e47.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2019 – i.z.",
+          "yearsLabel": "2019 – 2026",
           "yearFrom": 2019,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/fad47bf71536a3323c10.jpg",
@@ -430,7 +1026,7 @@
               "modifications": [
                 {
                   "id": "79018",
-                  "optionName": "",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "4182",
                   "modelName": "X70",
                   "generationId": "44",
@@ -450,10 +1046,145 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fad47bf71536a3323c10.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b40d0c8fc5afa13c3bbc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b40d0c8fc5afa13c3bbc.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "77103",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4182",
+                  "modelName": "X70",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/83172fb0f30f0e3c9df3.jpg",
+                  "thumbnailUrl": "catalog/photos/83172fb0f30f0e3c9df3.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "77106",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "4182",
+                  "modelName": "X70",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/83172fb0f30f0e3c9df3.jpg",
+                  "thumbnailUrl": "catalog/photos/83172fb0f30f0e3c9df3.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
+                },
+                {
+                  "id": "77104",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4182",
+                  "modelName": "X70",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/83172fb0f30f0e3c9df3.jpg",
+                  "thumbnailUrl": "catalog/photos/83172fb0f30f0e3c9df3.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -478,7 +1209,7 @@
               "modifications": [
                 {
                   "id": "80715",
-                  "optionName": "",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "4185",
                   "modelName": "X70 Coupe",
                   "generationId": "32",
@@ -498,10 +1229,85 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1d18fa5b2c817aa65709.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0b4fdcf060584c9746c9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0b4fdcf060584c9746c9.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "80716",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4185",
+                  "modelName": "X70 Coupe",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/556128e597913a2bfd7e.jpg",
+                  "thumbnailUrl": "catalog/photos/556128e597913a2bfd7e.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "80717",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "4185",
+                  "modelName": "X70 Coupe",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/556128e597913a2bfd7e.jpg",
+                  "thumbnailUrl": "catalog/photos/556128e597913a2bfd7e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022
           ]
         }
       ]
@@ -526,7 +1332,7 @@
               "modifications": [
                 {
                   "id": "24884",
-                  "optionName": "",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "4183",
                   "modelName": "X70 PLUS",
                   "generationId": "32",
@@ -543,19 +1349,102 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1498,
                   "powerHp": 156,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a71a867791a9e565e04b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/439b5ba71eebd9c767ba.jpg"
+                  "thumbnailUrl": "catalog/thumbs/439b5ba71eebd9c767ba.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "8154",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4183",
+                  "modelName": "X70 PLUS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ad4f9cc8886f282bd2d6.jpg",
+                  "thumbnailUrl": "catalog/photos/ad4f9cc8886f282bd2d6.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "82941",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "4183",
+                  "modelName": "X70 PLUS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ad4f9cc8886f282bd2d6.jpg",
+                  "thumbnailUrl": "catalog/photos/ad4f9cc8886f282bd2d6.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/4b8e74994a386afa8d51.jpg",
@@ -568,7 +1457,7 @@
               "modifications": [
                 {
                   "id": "77109",
-                  "optionName": "Comfort",
+                  "optionName": "1.6 l / 190 a.g.",
                   "modelId": "4183",
                   "modelName": "X70 PLUS",
                   "generationId": "44",
@@ -588,16 +1477,31 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4b8e74994a386afa8d51.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2cf04fdbffa95d429f8f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2cf04fdbffa95d429f8f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "241",
           "name": "I Restaylinq 2",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/215b63565792dc640420.jpg",
@@ -610,7 +1514,7 @@
               "modifications": [
                 {
                   "id": "79804",
-                  "optionName": "",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "4183",
                   "modelName": "X70 PLUS",
                   "generationId": "241",
@@ -630,10 +1534,85 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/215b63565792dc640420.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1d367d9e05692572e188.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1d367d9e05692572e188.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79805",
+                  "optionName": "1.5 l / 184 a.g.",
+                  "modelId": "4183",
+                  "modelName": "X70 PLUS",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ad08b2ddc907cc9842a4.jpg",
+                  "thumbnailUrl": "catalog/photos/ad08b2ddc907cc9842a4.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 184
+                },
+                {
+                  "id": "81514",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "4183",
+                  "modelName": "X70 PLUS",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ad08b2ddc907cc9842a4.jpg",
+                  "thumbnailUrl": "catalog/photos/ad08b2ddc907cc9842a4.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -645,7 +1624,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2019 – i.z.",
+          "yearsLabel": "2019 – 2026",
           "yearFrom": 2019,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/6f4a16c6c3e216244162.jpg",
@@ -658,7 +1637,7 @@
               "modifications": [
                 {
                   "id": "80713",
-                  "optionName": "",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "4184",
                   "modelName": "X70M",
                   "generationId": "32",
@@ -678,10 +1657,69 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6f4a16c6c3e216244162.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d7d4fe5e85488149ef3a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d7d4fe5e85488149ef3a.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80714",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4184",
+                  "modelName": "X70M",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/57232ae33c6d3ffd638e.jpg",
+                  "thumbnailUrl": "catalog/photos/57232ae33c6d3ffd638e.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -706,7 +1744,7 @@
               "modifications": [
                 {
                   "id": "24885",
-                  "optionName": "",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "4186",
                   "modelName": "X70S",
                   "generationId": "32",
@@ -726,10 +1764,122 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/92e1fa6a7dd369e1048d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cb4cd281a580c0961309.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cb4cd281a580c0961309.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "55907",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4186",
+                  "modelName": "X70S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/cfdb2c6e532cbdce3368.jpg",
+                  "thumbnailUrl": "catalog/photos/cfdb2c6e532cbdce3368.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "24886",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "4186",
+                  "modelName": "X70S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/cfdb2c6e532cbdce3368.jpg",
+                  "thumbnailUrl": "catalog/photos/cfdb2c6e532cbdce3368.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
+                },
+                {
+                  "id": "8155",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4186",
+                  "modelName": "X70S",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/cfdb2c6e532cbdce3368.jpg",
+                  "thumbnailUrl": "catalog/photos/cfdb2c6e532cbdce3368.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022
           ]
         }
       ]
@@ -754,7 +1904,7 @@
               "modifications": [
                 {
                   "id": "72484",
-                  "optionName": "1.5 MT Shadow Chang",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "4180",
                   "modelName": "X90",
                   "generationId": "32",
@@ -774,10 +1924,141 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/16a686cb2e2373dc6e9a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ef6ca97cd69df4774e84.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ef6ca97cd69df4774e84.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "72485",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4180",
+                  "modelName": "X90",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/88688f60ced049623f7c.jpg",
+                  "thumbnailUrl": "catalog/photos/88688f60ced049623f7c.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "72483",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4180",
+                  "modelName": "X90",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/88688f60ced049623f7c.jpg",
+                  "thumbnailUrl": "catalog/photos/88688f60ced049623f7c.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "72486",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "4180",
+                  "modelName": "X90",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/88688f60ced049623f7c.jpg",
+                  "thumbnailUrl": "catalog/photos/88688f60ced049623f7c.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
+                },
+                {
+                  "id": "72482",
+                  "optionName": "1.5 l / 147 a.g.",
+                  "modelId": "4180",
+                  "modelName": "X90",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/88688f60ced049623f7c.jpg",
+                  "thumbnailUrl": "catalog/photos/88688f60ced049623f7c.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 147
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020
           ]
         },
         {
@@ -796,7 +2077,7 @@
               "modifications": [
                 {
                   "id": "72488",
-                  "optionName": "1.5 MT Shadow Chang",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "4180",
                   "modelName": "X90",
                   "generationId": "44",
@@ -816,10 +2097,85 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/77f97afff6de4028cc6c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a4e5690a968c0d848f3c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a4e5690a968c0d848f3c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "72487",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4180",
+                  "modelName": "X90",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c80d04794917cb2517b7.jpg",
+                  "thumbnailUrl": "catalog/photos/c80d04794917cb2517b7.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "72489",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "4180",
+                  "modelName": "X90",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/c80d04794917cb2517b7.jpg",
+                  "thumbnailUrl": "catalog/photos/c80d04794917cb2517b7.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022
           ]
         }
       ]
@@ -831,7 +2187,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/5f48ddd7d68a840b8a3b.jpg",
@@ -844,7 +2200,7 @@
               "modifications": [
                 {
                   "id": "72490",
-                  "optionName": "1.5 MT Bungalow",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "4181",
                   "modelName": "X90 PLUS",
                   "generationId": "32",
@@ -864,10 +2220,166 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/5f48ddd7d68a840b8a3b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d9151d0cfe78fa7d6891.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d9151d0cfe78fa7d6891.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72491",
+                  "optionName": "1.6 l / 190 a.g.",
+                  "modelId": "4181",
+                  "modelName": "X90 PLUS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bdf0532afcc280b4090a.jpg",
+                  "thumbnailUrl": "catalog/photos/bdf0532afcc280b4090a.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 190
+                },
+                {
+                  "id": "72492",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "4181",
+                  "modelName": "X90 PLUS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bdf0532afcc280b4090a.jpg",
+                  "thumbnailUrl": "catalog/photos/bdf0532afcc280b4090a.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
+                },
+                {
+                  "id": "72493",
+                  "optionName": "2.0 l / 244 a.g.",
+                  "modelId": "4181",
+                  "modelName": "X90 PLUS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bdf0532afcc280b4090a.jpg",
+                  "thumbnailUrl": "catalog/photos/bdf0532afcc280b4090a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 244
+                },
+                {
+                  "id": "72494",
+                  "optionName": "2.0 l / 254 a.g.",
+                  "modelId": "4181",
+                  "modelName": "X90 PLUS",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bdf0532afcc280b4090a.jpg",
+                  "thumbnailUrl": "catalog/photos/bdf0532afcc280b4090a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 254
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -892,7 +2404,7 @@
               "modifications": [
                 {
                   "id": "24887",
-                  "optionName": "",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "4179",
                   "modelName": "X95",
                   "generationId": "32",
@@ -909,13 +2421,104 @@
                   "engineCapacityLiters": 1.5,
                   "engineVolumeCc": 1498,
                   "powerHp": 156,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7d57387d51953ab3ada3.jpg",
-                  "thumbnailUrl": "catalog/thumbs/54eeff5e5b61fa23a0ec.jpg"
+                  "thumbnailUrl": "catalog/thumbs/54eeff5e5b61fa23a0ec.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025
+                  ]
+                },
+                {
+                  "id": "8156",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "4179",
+                  "modelName": "X95",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8e223985aa6c429f8f92.jpg",
+                  "thumbnailUrl": "catalog/photos/8e223985aa6c429f8f92.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "8157",
+                  "optionName": "1.6 l / 197 a.g.",
+                  "modelId": "4179",
+                  "modelName": "X95",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/8e223985aa6c429f8f92.jpg",
+                  "thumbnailUrl": "catalog/photos/8e223985aa6c429f8f92.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025
           ]
         }
       ]
@@ -1053,10 +2656,25 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8e41e10aa8f2cba34c27.jpg",
-                  "thumbnailUrl": "catalog/photos/8e41e10aa8f2cba34c27.jpg"
+                  "thumbnailUrl": "catalog/photos/8e41e10aa8f2cba34c27.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "batteryCapacity": 19.43,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -1100,7 +2718,18 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg",
-                  "thumbnailUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg"
+                  "thumbnailUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "batteryCapacity": 26.7,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "80959",
@@ -1123,10 +2752,27 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg",
-                  "thumbnailUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg"
+                  "thumbnailUrl": "catalog/photos/19de0c1d5a7ae9b54ac1.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "batteryCapacity": 43.2,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

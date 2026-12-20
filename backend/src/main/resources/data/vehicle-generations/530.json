@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "64587",
-                  "optionName": "",
+                  "optionName": "2.0 l / 20.1 kWh / 260 a.g.",
                   "modelId": "7539",
                   "modelName": "Karma",
                   "generationId": "32",
@@ -46,10 +46,26 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/c396314453b53f6fd514.jpg",
-                  "thumbnailUrl": "catalog/thumbs/88180215a0a50fe5c2a9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/88180215a0a50fe5c2a9.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 20.1,
+                  "offeredYears": [
+                    2009,
+                    2010,
+                    2011,
+                    2012
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2009,
+            2010,
+            2011,
+            2012
           ]
         }
       ]
@@ -74,7 +90,7 @@
               "modifications": [
                 {
                   "id": "56077",
-                  "optionName": "",
+                  "optionName": "73.0 kWh / 275 a.g.",
                   "modelId": "7540",
                   "modelName": "Ocean",
                   "generationId": "32",
@@ -94,10 +110,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/8a4edcb202af0c081e76.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7dbf13d3ab4715cf6849.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7dbf13d3ab4715cf6849.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 73.0,
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "56076",
+                  "optionName": "113.0 kWh / 468 a.g.",
+                  "modelId": "7540",
+                  "modelName": "Ocean",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/de1b112ba32bbc63a1f9.jpg",
+                  "thumbnailUrl": "catalog/photos/de1b112ba32bbc63a1f9.jpg",
+                  "batteryCapacity": 113.0,
+                  "powerHp": 468
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024
           ]
         }
       ]

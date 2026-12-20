@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 
 from avtoline_ml.domain.vision.detection import Box
 
+# "base" is the only variant that still shows the source mark: it exists for the invariance gate
+# (spec section 10) and is never trained on.
 VARIANTS_CROP: tuple[str, ...] = ("base", "masked", "flip", "jitter", "erase")
 VARIANT_FULL_FRAME = "full_frame"
 
@@ -114,22 +116,43 @@ def plan_variants(
     return VariantPlan(base=crop, jitter=moved, erase=Box(ex, ey, ex + erase, ey + erase))
 
 
-def relative_to(inner: Box, outer: Box) -> Box | None:
-    """``inner`` (image coordinates) relative to ``outer``; ``None`` if they do not overlap."""
-    if outer.width <= 0 or outer.height <= 0:
-        return None
-    x1 = (max(inner.x1, outer.x1) - outer.x1) / outer.width
-    y1 = (max(inner.y1, outer.y1) - outer.y1) / outer.height
-    x2 = (min(inner.x2, outer.x2) - outer.x1) / outer.width
-    y2 = (min(inner.y2, outer.y2) - outer.y1) / outer.height
-    if x2 <= x1 or y2 <= y1:
-        return None
-    return Box.clamped(x1, y1, x2, y2)
+# The source draws two marks of a fixed pixel size: in the centre and in the bottom right corner.
+# Measured on 762 photos in 47 sizes (2026-12-10, spec section 11): same offsets in every size.
+SOURCE_LONG_SIDE, SOURCE_SHORT_SIDE = 1024, 768
+MARK_MARGIN_PX = 4
+_CENTRE_MARK = (-126, -22, 126, 24)  # x1, y1, x2, y2 from the image centre
+_CORNER_MARK = (-99, -31, -5, -11)  # … from the bottom right corner
 
 
-def variants_for(has_vehicle: bool, has_mark: bool) -> Sequence[str]:
-    """Variants produced for a photo: crop variants need a vehicle; "masked" needs a mark."""
-    if not has_vehicle:
-        return (VARIANT_FULL_FRAME,)
-    crop = [v for v in VARIANTS_CROP if v != "masked" or has_mark]
-    return (*crop, VARIANT_FULL_FRAME)
+def source_marks(width: int, height: int) -> tuple[Box, Box] | None:
+    """Boxes of both source marks; ``None`` when the photo does not have the source's format.
+
+    The source scales every photo to fit 1024 x 768 (a few to 768 x 1024). In any other size the
+    marks could be somewhere else, so the caller must not use the photo.
+    """
+    fits = (
+        (width == SOURCE_LONG_SIDE and height <= SOURCE_LONG_SIDE)
+        or (height == SOURCE_SHORT_SIDE and width <= SOURCE_LONG_SIDE)
+        or (height == SOURCE_LONG_SIDE and width <= SOURCE_SHORT_SIDE)
+    )
+    if not fits:
+        return None
+
+    def box(origin: tuple[int, int], mark: tuple[int, int, int, int]) -> Box:
+        (ox, oy), m = origin, MARK_MARGIN_PX
+        return Box.clamped(
+            (ox + mark[0] - m) / width,
+            (oy + mark[1] - m) / height,
+            (ox + mark[2] + m) / width,
+            (oy + mark[3] + m) / height,
+        )
+
+    return (
+        box((width // 2, height // 2), _CENTRE_MARK),
+        box((width, height), _CORNER_MARK),
+    )
+
+
+def variants_for(*, has_vehicle: bool) -> Sequence[str]:
+    """Variants produced for a photo: the crop variants need a vehicle."""
+    return (*VARIANTS_CROP, VARIANT_FULL_FRAME) if has_vehicle else (VARIANT_FULL_FRAME,)

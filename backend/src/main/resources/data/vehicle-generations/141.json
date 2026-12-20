@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2007 – i.z.",
+          "yearsLabel": "2007 – 2026",
           "yearFrom": 2007,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/3061109494c91a3ae73e.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "75524",
-                  "optionName": "",
+                  "optionName": "2.5 l / 500 a.g.",
                   "modelId": "7180",
                   "modelName": "X-Bow",
                   "generationId": "32",
@@ -46,7 +46,32 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/3061109494c91a3ae73e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/47782814def2852283fd.jpg"
+                  "thumbnailUrl": "catalog/thumbs/47782814def2852283fd.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             },
@@ -57,7 +82,7 @@
               "modifications": [
                 {
                   "id": "64733",
-                  "optionName": "",
+                  "optionName": "2.0 l / 240 a.g.",
                   "modelId": "7180",
                   "modelName": "X-Bow",
                   "generationId": "32",
@@ -77,10 +102,57 @@
                   "seats": 2,
                   "doors": null,
                   "photoUrl": "catalog/photos/52656f8d3d9fbe25d6c7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ad05338224e5b38b40a1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ad05338224e5b38b40a1.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

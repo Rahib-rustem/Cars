@@ -6,7 +6,7 @@
 
 ## Summary
 
-165 cases: ✅ 18 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12; M3: VIS-01, VIS-19, VIS-20; M2: BOOT-01…04, BOOT-07) · 📝 147. This file is updated in the same
+165 cases: ✅ 19 (M0: API-01, API-02, API-05, API-06, ERA-06; M1: API-08…API-12; M3: VIS-01, VIS-19, VIS-20; M2: BOOT-01…04, BOOT-06, BOOT-07) · 📝 146. This file is updated in the same
 commit as the code that covers a case.
 
 ## ING — Event intake
@@ -98,7 +98,7 @@ These cases are Spring tests (JUnit) written with ML-INT-02/03.
 | BOOT-03 | Same photo appears in two source listings | Embedded once (sha256); both label sets kept | U | ✅ |
 | BOOT-04 | Any stored row or log line contains an external URL | Rejected before write; only our own path stored | U | ✅ |
 | BOOT-05 | Source model name not in our catalogue | Left unlabeled for make/model; still usable for view; reported | U | 📝 |
-| BOOT-06 | Source mark inside the vehicle crop | Masked in memory before embedding; both masked and unmasked embeddings kept for the invariance gate | U | 📝 |
+| BOOT-06 | Source mark inside the vehicle crop | Masked in memory before embedding; both masked and unmasked embeddings kept for the invariance gate | U | ✅ |
 | BOOT-07 | After a collector run | No image bytes in DB, R2, local disk, temp dirs or logs (scan test); only embeddings + labels | I | ✅ |
 | BOOT-08 | Model changes prediction when mark region is masked on > 1 % of sample | Release gate fails | U | 📝 |
 | BOOT-09 | Source probe on embeddings reaches balanced accuracy > 0.55 | Release gate fails | U | 📝 |

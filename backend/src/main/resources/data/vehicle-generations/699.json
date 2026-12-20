@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "80242",
-                  "optionName": "",
+                  "optionName": "2 038 a.g.",
                   "modelId": "8320",
                   "modelName": "XP-1",
                   "generationId": "32",
@@ -42,14 +42,27 @@
                   "transmissionName": "Avtomat (AT)",
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
-                  "powerHp": 2038,
+                  "powerHp": 38,
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/f54fecfd4752289f5783.jpg",
-                  "thumbnailUrl": "catalog/thumbs/acf1fcaf4854041ff9a8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/acf1fcaf4854041ff9a8.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024
           ]
         }
       ]

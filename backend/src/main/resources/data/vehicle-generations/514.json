@@ -18,46 +18,179 @@
           "yearTo": 2019,
           "photoUrl": "catalog/photos/998168be36126beef0d1.jpg",
           "thumbnailUrl": "catalog/thumbs/d44143bbca1bb0166fd2.jpg",
-          "categories": [
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019
+          ],
+          "sharedModifications": [
             {
-              "id": "63",
-              "name": "Hetçbek, 3 qapı",
-              "icon": "catalog/icons/e550db26c8d5d9817494.png",
-              "modifications": [
-                {
-                  "id": "415",
-                  "optionName": "",
-                  "modelId": "7483",
-                  "modelName": "3",
-                  "generationId": "32",
-                  "generationName": "I",
-                  "categoryId": "63",
-                  "categoryName": "Hetçbek, 3 qapı",
-                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
-                  "fuelTypeId": "1",
-                  "fuelTypeName": "Benzin",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "1",
-                  "transmissionName": "Mexaniki (MT)",
-                  "engineCapacityLiters": 1.2,
-                  "engineVolumeCc": 1199,
-                  "powerHp": 82,
-                  "seats": 5,
-                  "doors": 3,
-                  "photoUrl": "catalog/photos/d2138e945a6a093aacea.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ac30f37326f456297ece.jpg"
-                }
+              "id": "412",
+              "offeredYears": [
+                2016
               ]
             },
+            {
+              "id": "413",
+              "offeredYears": [
+                2016
+              ]
+            },
+            {
+              "id": "414",
+              "offeredYears": [
+                2016
+              ]
+            },
+            {
+              "id": "415",
+              "offeredYears": [
+                2016
+              ]
+            },
+            {
+              "id": "416",
+              "offeredYears": [
+                2016
+              ]
+            },
+            {
+              "id": "417",
+              "offeredYears": [
+                2016
+              ]
+            },
+            {
+              "id": "418",
+              "offeredYears": [
+                2016
+              ]
+            },
+            {
+              "id": "419",
+              "offeredYears": [
+                2016
+              ]
+            },
+            {
+              "id": "420",
+              "offeredYears": [
+                2016
+              ]
+            },
+            {
+              "id": "421",
+              "offeredYears": [
+                2016
+              ]
+            }
+          ],
+          "categories": [
             {
               "id": "11",
               "name": "Kabriolet",
               "icon": "catalog/icons/6c7e96177c4f8ce99287.png",
               "modifications": [
                 {
+                  "id": "64485",
+                  "optionName": "1.2 l / 110 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "thumbnailUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 110
+                },
+                {
+                  "id": "64486",
+                  "optionName": "1.2 l / 110 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "thumbnailUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 110
+                },
+                {
+                  "id": "64487",
+                  "optionName": "1.2 l / 130 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "thumbnailUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 130
+                },
+                {
                   "id": "64488",
-                  "optionName": "",
+                  "optionName": "1.2 l / 82 a.g.",
                   "modelId": "7483",
                   "modelName": "3",
                   "generationId": "32",
@@ -77,10 +210,553 @@
                   "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/998168be36126beef0d1.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d44143bbca1bb0166fd2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d44143bbca1bb0166fd2.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "64489",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "thumbnailUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "64490",
+                  "optionName": "1.6 l / 165 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "thumbnailUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 165
+                },
+                {
+                  "id": "64491",
+                  "optionName": "1.6 l / 99 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "thumbnailUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 99
+                },
+                {
+                  "id": "7239",
+                  "optionName": "1.2 l / 82 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "thumbnailUrl": "catalog/photos/812771a311bb49b47139.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 82
+                }
+              ]
+            },
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
+              "modifications": [
+                {
+                  "id": "7714",
+                  "optionName": "1.2 l / 82 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 82
                 }
               ]
             }
+          ]
+        },
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2010 – 2016",
+          "yearFrom": 2010,
+          "yearTo": 2016,
+          "photoUrl": "catalog/photos/998168be36126beef0d1.jpg",
+          "thumbnailUrl": "catalog/thumbs/d44143bbca1bb0166fd2.jpg",
+          "categories": [
+            {
+              "id": "63",
+              "name": "Hetçbek, 3 qapı",
+              "icon": "catalog/icons/e550db26c8d5d9817494.png",
+              "modifications": [
+                {
+                  "id": "415",
+                  "optionName": "1.2 l / 82 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "categoryIcon": "catalog/icons/e550db26c8d5d9817494.png",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1199,
+                  "powerHp": 82,
+                  "seats": 5,
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/d2138e945a6a093aacea.jpg",
+                  "thumbnailUrl": "catalog/thumbs/ac30f37326f456297ece.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ]
+                },
+                {
+                  "id": "412",
+                  "optionName": "1.2 l / 110 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 110
+                },
+                {
+                  "id": "414",
+                  "optionName": "1.2 l / 130 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 130
+                },
+                {
+                  "id": "417",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "419",
+                  "optionName": "1.6 l / 150 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 150
+                },
+                {
+                  "id": "420",
+                  "optionName": "1.6 l / 165 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 165
+                },
+                {
+                  "id": "413",
+                  "optionName": "1.2 l / 110 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 110
+                },
+                {
+                  "id": "416",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "421",
+                  "optionName": "1.6 l / 99 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 99
+                },
+                {
+                  "id": "418",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "thumbnailUrl": "catalog/photos/76166925995b1ff32239.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                }
+              ]
+            }
+          ],
+          "offeredYears": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
           ]
         },
         {
@@ -99,7 +775,7 @@
               "modifications": [
                 {
                   "id": "76467",
-                  "optionName": "",
+                  "optionName": "1.2 l / 82 a.g.",
                   "modelId": "7483",
                   "modelName": "3",
                   "generationId": "44",
@@ -119,7 +795,240 @@
                   "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/38c5fadbebaa1390d2a0.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b7a7d408b3d3a00eee99.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b7a7d408b3d3a00eee99.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "76462",
+                  "optionName": "1.6 l / 99 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "thumbnailUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 99
+                },
+                {
+                  "id": "76466",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "thumbnailUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "76463",
+                  "optionName": "1.2 l / 110 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "thumbnailUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 110
+                },
+                {
+                  "id": "76469",
+                  "optionName": "1.2 l / 110 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "thumbnailUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 110
+                },
+                {
+                  "id": "76464",
+                  "optionName": "1.2 l / 130 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "thumbnailUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 130
+                },
+                {
+                  "id": "76465",
+                  "optionName": "1.6 l / 165 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "thumbnailUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 165
+                },
+                {
+                  "id": "76460",
+                  "optionName": "1.2 l / 82 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "63",
+                  "categoryName": "Hetçbek, 3 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": 3,
+                  "photoUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "thumbnailUrl": "catalog/photos/96887dfdac230a62171b.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 82
                 }
               ]
             },
@@ -130,7 +1039,7 @@
               "modifications": [
                 {
                   "id": "76471",
-                  "optionName": "",
+                  "optionName": "1.2 l / 82 a.g.",
                   "modelId": "7483",
                   "modelName": "3",
                   "generationId": "44",
@@ -150,10 +1059,217 @@
                   "seats": 5,
                   "doors": 3,
                   "photoUrl": "catalog/photos/2351eb48b5c4cf6c8af7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/df1ef86ef51c7f2057b9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/df1ef86ef51c7f2057b9.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ]
+                },
+                {
+                  "id": "76473",
+                  "optionName": "1.2 l / 110 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "thumbnailUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 110
+                },
+                {
+                  "id": "76472",
+                  "optionName": "1.2 l / 130 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "thumbnailUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 130
+                },
+                {
+                  "id": "76476",
+                  "optionName": "1.6 l / 165 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "thumbnailUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 165
+                },
+                {
+                  "id": "76475",
+                  "optionName": "1.2 l / 110 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "thumbnailUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 110
+                },
+                {
+                  "id": "76470",
+                  "optionName": "1.6 l / 99 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "thumbnailUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 99
+                },
+                {
+                  "id": "76474",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7483",
+                  "modelName": "3",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "11",
+                  "categoryName": "Kabriolet",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "thumbnailUrl": "catalog/photos/1710370c2003d72c1a2e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019
           ]
         }
       ]
@@ -178,7 +1294,7 @@
               "modifications": [
                 {
                   "id": "55614",
-                  "optionName": "",
+                  "optionName": "1.2 l / 100 a.g.",
                   "modelId": "7484",
                   "modelName": "3 Crossback",
                   "generationId": "32",
@@ -198,16 +1314,197 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/78dbc6d7c6a33a93b9b7.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2e785d01a4bebdc134dc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2e785d01a4bebdc134dc.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "64496",
+                  "optionName": "1.2 l / 130 a.g.",
+                  "modelId": "7484",
+                  "modelName": "3 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "thumbnailUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 130
+                },
+                {
+                  "id": "64497",
+                  "optionName": "1.2 l / 155 a.g.",
+                  "modelId": "7484",
+                  "modelName": "3 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "thumbnailUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "engineCapacityLiters": 1.2,
+                  "engineVolumeCc": 1200,
+                  "powerHp": 155
+                },
+                {
+                  "id": "64498",
+                  "optionName": "1.5 l / 102 a.g.",
+                  "modelId": "7484",
+                  "modelName": "3 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "thumbnailUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 102
+                },
+                {
+                  "id": "64500",
+                  "optionName": "1.5 l / 130 a.g.",
+                  "modelId": "7484",
+                  "modelName": "3 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "thumbnailUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 130
+                },
+                {
+                  "id": "21445",
+                  "optionName": "50.0 kWh / 136 a.g.",
+                  "modelId": "7484",
+                  "modelName": "3 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "thumbnailUrl": "catalog/photos/802acb6a280cc368585d.jpg",
+                  "batteryCapacity": 50.0,
+                  "powerHp": 136
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/60ab09c83ef6ba541184.jpg",
@@ -220,7 +1517,7 @@
               "modifications": [
                 {
                   "id": "70691",
-                  "optionName": "PureTech",
+                  "optionName": "1.2 l / 130 a.g.",
                   "modelId": "7484",
                   "modelName": "3 Crossback",
                   "generationId": "44",
@@ -240,10 +1537,88 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/60ab09c83ef6ba541184.jpg",
-                  "thumbnailUrl": "catalog/thumbs/113339b3564828fe8828.jpg"
+                  "thumbnailUrl": "catalog/thumbs/113339b3564828fe8828.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "70692",
+                  "optionName": "54.0 kWh / 154 a.g.",
+                  "modelId": "7484",
+                  "modelName": "3 Crossback",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b38e957af5e3e067dd0a.jpg",
+                  "thumbnailUrl": "catalog/photos/b38e957af5e3e067dd0a.jpg",
+                  "batteryCapacity": 54.0,
+                  "powerHp": 154
+                },
+                {
+                  "id": "70690",
+                  "optionName": "1.5 l / 130 a.g.",
+                  "modelId": "7484",
+                  "modelName": "3 Crossback",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b38e957af5e3e067dd0a.jpg",
+                  "thumbnailUrl": "catalog/photos/b38e957af5e3e067dd0a.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 130
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -268,7 +1643,7 @@
               "modifications": [
                 {
                   "id": "15155",
-                  "optionName": "",
+                  "optionName": "1.6 l / 120 a.g.",
                   "modelId": "7485",
                   "modelName": "4",
                   "generationId": "32",
@@ -288,10 +1663,251 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e14ea4bf48fff8e0b144.jpg",
-                  "thumbnailUrl": "catalog/thumbs/441125eb81555de81336.jpg"
+                  "thumbnailUrl": "catalog/thumbs/441125eb81555de81336.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015
+                  ]
+                },
+                {
+                  "id": "15160",
+                  "optionName": "1.6 l / 200 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "thumbnailUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 200
+                },
+                {
+                  "id": "15158",
+                  "optionName": "1.6 l / 150 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "thumbnailUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 150
+                },
+                {
+                  "id": "15159",
+                  "optionName": "1.6 l / 165 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "thumbnailUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 165
+                },
+                {
+                  "id": "15156",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "thumbnailUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "15161",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "thumbnailUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150
+                },
+                {
+                  "id": "15157",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "thumbnailUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "15162",
+                  "optionName": "2.0 l / 160 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "thumbnailUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 160
+                },
+                {
+                  "id": "15163",
+                  "optionName": "2.0 l / 180 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "thumbnailUrl": "catalog/photos/6ebc824c932ad9d7cd26.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 180
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015
           ]
         },
         {
@@ -310,7 +1926,7 @@
               "modifications": [
                 {
                   "id": "14301",
-                  "optionName": "",
+                  "optionName": "1.2 l / 130 a.g.",
                   "modelId": "7485",
                   "modelName": "4",
                   "generationId": "44",
@@ -330,16 +1946,319 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/bcfe2c68bdfea8303b3f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8f768583eec09ac4b986.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8f768583eec09ac4b986.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ]
+                },
+                {
+                  "id": "15165",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "thumbnailUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "15173",
+                  "optionName": "2.0 l / 180 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "thumbnailUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 180
+                },
+                {
+                  "id": "15174",
+                  "optionName": "2.0 l / 181 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "thumbnailUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 181
+                },
+                {
+                  "id": "15164",
+                  "optionName": "1.6 l / 120 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "thumbnailUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 120
+                },
+                {
+                  "id": "15172",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "thumbnailUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150
+                },
+                {
+                  "id": "15166",
+                  "optionName": "1.6 l / 150 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "thumbnailUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 150
+                },
+                {
+                  "id": "15167",
+                  "optionName": "1.6 l / 160 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "thumbnailUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 160
+                },
+                {
+                  "id": "15168",
+                  "optionName": "1.6 l / 165 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "thumbnailUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 165
+                },
+                {
+                  "id": "15170",
+                  "optionName": "1.6 l / 210 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "thumbnailUrl": "catalog/photos/a6d23d174046fe9d096e.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 210
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017,
+            2018
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/4f3021131d204806dc48.jpg",
@@ -352,7 +2271,7 @@
               "modifications": [
                 {
                   "id": "76479",
-                  "optionName": "",
+                  "optionName": "1.2 l / 130 a.g.",
                   "modelId": "7485",
                   "modelName": "4",
                   "generationId": "45",
@@ -372,10 +2291,166 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4f3021131d204806dc48.jpg",
-                  "thumbnailUrl": "catalog/thumbs/84a6fb8b2bed6c879acb.jpg"
+                  "thumbnailUrl": "catalog/thumbs/84a6fb8b2bed6c879acb.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "76480",
+                  "optionName": "1.6 l / 12.0 kWh / 225 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/53c2770b340e9c1c2965.jpg",
+                  "thumbnailUrl": "catalog/photos/53c2770b340e9c1c2965.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "batteryCapacity": 12.0,
+                  "powerHp": 225
+                },
+                {
+                  "id": "76481",
+                  "optionName": "1.6 l / 181 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/53c2770b340e9c1c2965.jpg",
+                  "thumbnailUrl": "catalog/photos/53c2770b340e9c1c2965.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 181
+                },
+                {
+                  "id": "76478",
+                  "optionName": "1.6 l / 224 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/53c2770b340e9c1c2965.jpg",
+                  "thumbnailUrl": "catalog/photos/53c2770b340e9c1c2965.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 224
+                },
+                {
+                  "id": "76477",
+                  "optionName": "1.5 l / 130 a.g.",
+                  "modelId": "7485",
+                  "modelName": "4",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/53c2770b340e9c1c2965.jpg",
+                  "thumbnailUrl": "catalog/photos/53c2770b340e9c1c2965.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 130
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -400,7 +2475,7 @@
               "modifications": [
                 {
                   "id": "15176",
-                  "optionName": "",
+                  "optionName": "1.6 l / 150 a.g.",
                   "modelId": "7486",
                   "modelName": "5",
                   "generationId": "32",
@@ -420,10 +2495,154 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/afc2d5616ac6f144f86a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/18c3187f9bf0c044c908.jpg"
+                  "thumbnailUrl": "catalog/thumbs/18c3187f9bf0c044c908.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ]
+                },
+                {
+                  "id": "15171",
+                  "optionName": "2.0 l / 160 a.g.",
+                  "modelId": "7486",
+                  "modelName": "5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2ec1039ff2bccdd47e5a.jpg",
+                  "thumbnailUrl": "catalog/photos/2ec1039ff2bccdd47e5a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 160
+                },
+                {
+                  "id": "15175",
+                  "optionName": "1.6 l / 115 a.g.",
+                  "modelId": "7486",
+                  "modelName": "5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2ec1039ff2bccdd47e5a.jpg",
+                  "thumbnailUrl": "catalog/photos/2ec1039ff2bccdd47e5a.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 115
+                },
+                {
+                  "id": "15177",
+                  "optionName": "1.6 l / 200 a.g.",
+                  "modelId": "7486",
+                  "modelName": "5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2ec1039ff2bccdd47e5a.jpg",
+                  "thumbnailUrl": "catalog/photos/2ec1039ff2bccdd47e5a.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 200
+                },
+                {
+                  "id": "15179",
+                  "optionName": "2.0 l / 1.1 kWh / 200 a.g.",
+                  "modelId": "7486",
+                  "modelName": "5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/2ec1039ff2bccdd47e5a.jpg",
+                  "thumbnailUrl": "catalog/photos/2ec1039ff2bccdd47e5a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "batteryCapacity": 1.1,
+                  "powerHp": 200
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017,
+            2018
           ]
         }
       ]
@@ -448,7 +2667,7 @@
               "modifications": [
                 {
                   "id": "33179",
-                  "optionName": "",
+                  "optionName": "1.2 l / 130 a.g.",
                   "modelId": "7487",
                   "modelName": "7 Crossback",
                   "generationId": "32",
@@ -468,16 +2687,240 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c4872bb93550abb28955.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8173a7755134478bbdb8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8173a7755134478bbdb8.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "33182",
+                  "optionName": "1.6 l / 181 a.g.",
+                  "modelId": "7487",
+                  "modelName": "7 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "thumbnailUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 181
+                },
+                {
+                  "id": "18019",
+                  "optionName": "1.6 l / 225 a.g.",
+                  "modelId": "7487",
+                  "modelName": "7 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "thumbnailUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 225
+                },
+                {
+                  "id": "18018",
+                  "optionName": "1.5 l / 130 a.g.",
+                  "modelId": "7487",
+                  "modelName": "7 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "thumbnailUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 130
+                },
+                {
+                  "id": "33181",
+                  "optionName": "1.5 l / 130 a.g.",
+                  "modelId": "7487",
+                  "modelName": "7 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "thumbnailUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 130
+                },
+                {
+                  "id": "18020",
+                  "optionName": "2.0 l / 177 a.g.",
+                  "modelId": "7487",
+                  "modelName": "7 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "thumbnailUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 177
+                },
+                {
+                  "id": "33183",
+                  "optionName": "1.6 l / 13.2 kWh / 200 a.g.",
+                  "modelId": "7487",
+                  "modelName": "7 Crossback",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "thumbnailUrl": "catalog/photos/e170769d198fac793b0a.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "batteryCapacity": 13.2,
+                  "powerHp": 200
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/ddbe0f2b4e37a2309c11.jpg",
@@ -490,7 +2933,7 @@
               "modifications": [
                 {
                   "id": "76491",
-                  "optionName": "Opera",
+                  "optionName": "1.5 l / 131 a.g.",
                   "modelId": "7487",
                   "modelName": "7 Crossback",
                   "generationId": "44",
@@ -510,10 +2953,129 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ddbe0f2b4e37a2309c11.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4aa7dc9e065c55af73e0.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4aa7dc9e065c55af73e0.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "76488",
+                  "optionName": "1.6 l / 14.0 kWh / 296 a.g.",
+                  "modelId": "7487",
+                  "modelName": "7 Crossback",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1a2322ff26274c7392dc.jpg",
+                  "thumbnailUrl": "catalog/photos/1a2322ff26274c7392dc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "batteryCapacity": 14.0,
+                  "powerHp": 296
+                },
+                {
+                  "id": "76482",
+                  "optionName": "1.6 l / 14.0 kWh / 355 a.g.",
+                  "modelId": "7487",
+                  "modelName": "7 Crossback",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1a2322ff26274c7392dc.jpg",
+                  "thumbnailUrl": "catalog/photos/1a2322ff26274c7392dc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "batteryCapacity": 14.0,
+                  "powerHp": 355
+                },
+                {
+                  "id": "76492",
+                  "optionName": "1.6 l / 14.0 kWh / 225 a.g.",
+                  "modelId": "7487",
+                  "modelName": "7 Crossback",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1a2322ff26274c7392dc.jpg",
+                  "thumbnailUrl": "catalog/photos/1a2322ff26274c7392dc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "batteryCapacity": 14.0,
+                  "powerHp": 225
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -525,7 +3087,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/7ecc74f07e1e01772586.jpg",
@@ -538,7 +3100,7 @@
               "modifications": [
                 {
                   "id": "64495",
-                  "optionName": "1.6 PureTech",
+                  "optionName": "1.6 l / 222 a.g.",
                   "modelId": "7488",
                   "modelName": "9",
                   "generationId": "32",
@@ -558,10 +3120,139 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/7ecc74f07e1e01772586.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9621dbeed3a49112a5da.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9621dbeed3a49112a5da.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "64492",
+                  "optionName": "1.6 l / 11.9 kWh / 225 a.g.",
+                  "modelId": "7488",
+                  "modelName": "9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/aaed425a7758a97a6643.jpg",
+                  "thumbnailUrl": "catalog/photos/aaed425a7758a97a6643.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "batteryCapacity": 11.9,
+                  "powerHp": 225
+                },
+                {
+                  "id": "80913",
+                  "optionName": "1.6 l / 15.6 kWh / 250 a.g.",
+                  "modelId": "7488",
+                  "modelName": "9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/aaed425a7758a97a6643.jpg",
+                  "thumbnailUrl": "catalog/photos/aaed425a7758a97a6643.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "batteryCapacity": 15.6,
+                  "powerHp": 250
+                },
+                {
+                  "id": "64494",
+                  "optionName": "1.6 l / 11.9 kWh / 360 a.g.",
+                  "modelId": "7488",
+                  "modelName": "9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/aaed425a7758a97a6643.jpg",
+                  "thumbnailUrl": "catalog/photos/aaed425a7758a97a6643.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "batteryCapacity": 11.9,
+                  "powerHp": 360
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -573,7 +3264,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/892350c57aef7078626b.jpg",
@@ -586,7 +3277,7 @@
               "modifications": [
                 {
                   "id": "83228",
-                  "optionName": "",
+                  "optionName": "1.2 l / 145 a.g.",
                   "modelId": "9092",
                   "modelName": "No4",
                   "generationId": "32",
@@ -606,10 +3297,81 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/892350c57aef7078626b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cdc934ff4ba9bda72a5f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cdc934ff4ba9bda72a5f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83229",
+                  "optionName": "1.6 l / 17.2 kWh / 225 a.g.",
+                  "modelId": "9092",
+                  "modelName": "No4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bf82b56a66b94123da15.jpg",
+                  "thumbnailUrl": "catalog/photos/bf82b56a66b94123da15.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "batteryCapacity": 17.2,
+                  "powerHp": 225
+                },
+                {
+                  "id": "83227",
+                  "optionName": "61.0 kWh / 213 a.g.",
+                  "modelId": "9092",
+                  "modelName": "No4",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/bf82b56a66b94123da15.jpg",
+                  "thumbnailUrl": "catalog/photos/bf82b56a66b94123da15.jpg",
+                  "batteryCapacity": 61.0,
+                  "powerHp": 213
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -621,7 +3383,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/9cadaa3f33be473cb485.jpg",
@@ -634,7 +3396,7 @@
               "modifications": [
                 {
                   "id": "81358",
-                  "optionName": "",
+                  "optionName": "74.0 kWh / 260 a.g.",
                   "modelId": "8780",
                   "modelName": "No8",
                   "generationId": "32",
@@ -654,10 +3416,80 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9cadaa3f33be473cb485.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8622f9892cdafb416e2f.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8622f9892cdafb416e2f.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 74.0,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "81359",
+                  "optionName": "97.2 kWh / 280 a.g.",
+                  "modelId": "8780",
+                  "modelName": "No8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/24e83599a5e1a542271b.jpg",
+                  "thumbnailUrl": "catalog/photos/24e83599a5e1a542271b.jpg",
+                  "batteryCapacity": 97.2,
+                  "powerHp": 280
+                },
+                {
+                  "id": "81360",
+                  "optionName": "97.2 kWh / 375 a.g.",
+                  "modelId": "8780",
+                  "modelName": "No8",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/24e83599a5e1a542271b.jpg",
+                  "thumbnailUrl": "catalog/photos/24e83599a5e1a542271b.jpg",
+                  "batteryCapacity": 97.2,
+                  "powerHp": 375
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]

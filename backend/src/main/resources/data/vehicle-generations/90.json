@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "424",
-                  "optionName": "",
+                  "optionName": "33.0 kWh / 109 a.g.",
                   "modelId": "7042",
                   "modelName": "Kama-1",
                   "generationId": "6312",
@@ -46,10 +46,20 @@
                   "seats": 4,
                   "doors": 3,
                   "photoUrl": "catalog/photos/cfd86ee57315800b6a70.jpg",
-                  "thumbnailUrl": "catalog/thumbs/23a7b7f4b9cb39f474a7.jpg"
+                  "thumbnailUrl": "catalog/thumbs/23a7b7f4b9cb39f474a7.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 33.0,
+                  "offeredYears": [
+                    2021
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021
           ]
         }
       ]

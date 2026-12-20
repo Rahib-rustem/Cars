@@ -34,7 +34,7 @@ class ProcessedPhoto:
     width: int
     height: int
     vehicle_box: Box | None
-    mark_box: Box | None
+    mark_boxes: Sequence[Box]
     embeddings: Mapping[str, Sequence[float]]  # variant → vector
 
 

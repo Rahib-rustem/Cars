@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/a2a1c033217c0749caad.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "80790",
-                  "optionName": "",
+                  "optionName": "31.15 kWh / 49 a.g.",
                   "modelId": "8073",
                   "modelName": "EV3",
                   "generationId": "32",
@@ -46,10 +46,88 @@
                   "seats": 4,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a2a1c033217c0749caad.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ef60c6e2c87985dbcd74.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ef60c6e2c87985dbcd74.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 31.15,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80791",
+                  "optionName": "31.15 kWh / 55 a.g.",
+                  "modelId": "8073",
+                  "modelName": "EV3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1fd8c2f2137ec15d9d1b.jpg",
+                  "thumbnailUrl": "catalog/photos/1fd8c2f2137ec15d9d1b.jpg",
+                  "batteryCapacity": 31.15,
+                  "powerHp": 55
+                },
+                {
+                  "id": "80792",
+                  "optionName": "30.24 kWh / 68 a.g.",
+                  "modelId": "8073",
+                  "modelName": "EV3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1fd8c2f2137ec15d9d1b.jpg",
+                  "thumbnailUrl": "catalog/photos/1fd8c2f2137ec15d9d1b.jpg",
+                  "batteryCapacity": 30.24,
+                  "powerHp": 68
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

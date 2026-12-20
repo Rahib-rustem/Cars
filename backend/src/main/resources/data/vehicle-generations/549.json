@@ -4,7 +4,7 @@
   "makeId": "549",
   "makeName": "JAECOO",
   "fetchedAt": "2026-07-12T16:27:03.016887+00:00",
-  "modelCount": 3,
+  "modelCount": 4,
   "models": [
     {
       "modelId": "8321",
@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/7fc15bea541a3e5d7263.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "80264",
-                  "optionName": "",
+                  "optionName": "1.6 l / 150 a.g.",
                   "modelId": "8321",
                   "modelName": "J5",
                   "generationId": "32",
@@ -46,10 +46,23 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/7fc15bea541a3e5d7263.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9e9857f9592bd5220395.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9e9857f9592bd5220395.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -61,7 +74,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/be766b7ecbcffb2e3a8c.jpg",
@@ -74,7 +87,7 @@
               "modifications": [
                 {
                   "id": "82957",
-                  "optionName": "1.5 CVT",
+                  "optionName": "1.5 l / 147 a.g.",
                   "modelId": "9039",
                   "modelName": "J7",
                   "generationId": "32",
@@ -89,15 +102,158 @@
                   "transmissionId": "4",
                   "transmissionName": "Avtomat (Variator)",
                   "engineCapacityLiters": 1.5,
-                  "engineVolumeCc": 1598,
+                  "engineVolumeCc": 1500,
                   "powerHp": 147,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/be766b7ecbcffb2e3a8c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/06ec4dbececbf14a6ecc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/06ec4dbececbf14a6ecc.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79803",
+                  "optionName": "1.6 l / 150 a.g.",
+                  "modelId": "9039",
+                  "modelName": "J7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/12f8ef0bf3118397dacc.jpg",
+                  "thumbnailUrl": "catalog/photos/12f8ef0bf3118397dacc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 150
+                },
+                {
+                  "id": "72433",
+                  "optionName": "1.6 l / 186 a.g.",
+                  "modelId": "9039",
+                  "modelName": "J7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/12f8ef0bf3118397dacc.jpg",
+                  "thumbnailUrl": "catalog/photos/12f8ef0bf3118397dacc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 186
+                },
+                {
+                  "id": "79802",
+                  "optionName": "1.6 l / 150 a.g.",
+                  "modelId": "9039",
+                  "modelName": "J7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/12f8ef0bf3118397dacc.jpg",
+                  "thumbnailUrl": "catalog/photos/12f8ef0bf3118397dacc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 150
+                },
+                {
+                  "id": "72434",
+                  "optionName": "1.6 l / 186 a.g.",
+                  "modelId": "9039",
+                  "modelName": "J7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/12f8ef0bf3118397dacc.jpg",
+                  "thumbnailUrl": "catalog/photos/12f8ef0bf3118397dacc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 186
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -109,7 +265,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/768531879ba929927ea9.jpg",
@@ -122,7 +278,7 @@
               "modifications": [
                 {
                   "id": "82960",
-                  "optionName": "",
+                  "optionName": "1.5 l / 18.3 kWh / 390 a.g.",
                   "modelId": "9216",
                   "modelName": "J7 SHS",
                   "generationId": "32",
@@ -142,10 +298,22 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/768531879ba929927ea9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/94d77140d77f7ae278c3.jpg"
+                  "thumbnailUrl": "catalog/thumbs/94d77140d77f7ae278c3.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 18.3,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -189,7 +357,17 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
-                  "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg"
+                  "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
+                  "seatsOptions": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "82998",
@@ -212,7 +390,18 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
-                  "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg"
+                  "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
+                  "seatsOptions": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "batteryCapacity": 34.5,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "id": "83727",
@@ -235,10 +424,26 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
-                  "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg"
+                  "thumbnailUrl": "catalog/photos/e3c02ef956da22f62f3e.jpg",
+                  "seatsOptions": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "batteryCapacity": 19.4,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]

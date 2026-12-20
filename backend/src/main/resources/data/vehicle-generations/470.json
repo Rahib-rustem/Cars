@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2019 – i.z.",
+          "yearsLabel": "2019 – 2026",
           "yearFrom": 2019,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1f92da48c8004ee24e55.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "72496",
-                  "optionName": "1.5 MT Argessive",
+                  "optionName": "1.5 l / 112 a.g.",
                   "modelId": "5064",
                   "modelName": "VA3",
                   "generationId": "32",
@@ -46,10 +46,69 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1f92da48c8004ee24e55.jpg",
-                  "thumbnailUrl": "catalog/thumbs/4ecaac82758700586879.jpg"
+                  "thumbnailUrl": "catalog/thumbs/4ecaac82758700586879.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72495",
+                  "optionName": "1.5 l / 112 a.g.",
+                  "modelId": "5064",
+                  "modelName": "VA3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/37b67b06daa440f2887d.jpg",
+                  "thumbnailUrl": "catalog/photos/37b67b06daa440f2887d.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 112
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -74,7 +133,7 @@
               "modifications": [
                 {
                   "id": "72498",
-                  "optionName": "1.4 TSI 280 MT Enjoy",
+                  "optionName": "1.4 l / 150 a.g.",
                   "modelId": "5065",
                   "modelName": "VS5",
                   "generationId": "32",
@@ -94,16 +153,69 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/37a0ace1477ac0afe79e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bebdbad61176bfb327ad.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bebdbad61176bfb327ad.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "72497",
+                  "optionName": "1.4 l / 150 a.g.",
+                  "modelId": "5065",
+                  "modelName": "VS5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a18031d3906b102c33a9.jpg",
+                  "thumbnailUrl": "catalog/photos/a18031d3906b102c33a9.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
           ]
         },
         {
           "id": "241",
           "name": "I Restaylinq 2",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/94783fe69b2342f1b735.jpg",
@@ -116,7 +228,7 @@
               "modifications": [
                 {
                   "id": "77113",
-                  "optionName": "Enjoy",
+                  "optionName": "1.4 l / 150 a.g.",
                   "modelId": "5065",
                   "modelName": "VS5",
                   "generationId": "241",
@@ -136,10 +248,54 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/94783fe69b2342f1b735.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a0095c8889774a98a754.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a0095c8889774a98a754.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "77112",
+                  "optionName": "1.4 l / 150 a.g.",
+                  "modelId": "5065",
+                  "modelName": "VS5",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/d4ae5c9bf841ae5fc29b.jpg",
+                  "thumbnailUrl": "catalog/photos/d4ae5c9bf841ae5fc29b.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -151,7 +307,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2019 – i.z.",
+          "yearsLabel": "2019 – 2026",
           "yearFrom": 2019,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/01d81226423eea676c21.jpg",
@@ -164,7 +320,7 @@
               "modifications": [
                 {
                   "id": "72500",
-                  "optionName": "1.4 TSI 280 MT Progressive",
+                  "optionName": "1.4 l / 150 a.g.",
                   "modelId": "5066",
                   "modelName": "VS7",
                   "generationId": "32",
@@ -184,16 +340,75 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/01d81226423eea676c21.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8c32597f806f70414140.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8c32597f806f70414140.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72499",
+                  "optionName": "1.4 l / 150 a.g.",
+                  "modelId": "5066",
+                  "modelName": "VS7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a788be8d5aa5c5604a35.jpg",
+                  "thumbnailUrl": "catalog/photos/a788be8d5aa5c5604a35.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/894ddc6ac19ded005ac6.jpg",
@@ -206,7 +421,7 @@
               "modifications": [
                 {
                   "id": "79810",
-                  "optionName": "",
+                  "optionName": "1.4 l / 150 a.g.",
                   "modelId": "5066",
                   "modelName": "VS7",
                   "generationId": "44",
@@ -226,10 +441,144 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/894ddc6ac19ded005ac6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f619875d310a7c33c521.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f619875d310a7c33c521.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79809",
+                  "optionName": "1.4 l / 150 a.g.",
+                  "modelId": "5066",
+                  "modelName": "VS7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0932215a4f81fec537ce.jpg",
+                  "thumbnailUrl": "catalog/photos/0932215a4f81fec537ce.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "241",
+          "name": "I Restaylinq 2",
+          "yearsLabel": "2024 – 2026",
+          "photoUrl": "catalog/photos/939ff0f341d585e58146.jpg",
+          "thumbnailUrl": "catalog/photos/939ff0f341d585e58146.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "77120",
+                  "optionName": "1.4 l / 150 a.g.",
+                  "modelId": "5066",
+                  "modelName": "VS7",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/939ff0f341d585e58146.jpg",
+                  "thumbnailUrl": "catalog/photos/939ff0f341d585e58146.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 150
+                },
+                {
+                  "id": "77118",
+                  "optionName": "1.4 l / 150 a.g.",
+                  "modelId": "5066",
+                  "modelName": "VS7",
+                  "generationId": "241",
+                  "generationName": "I Restaylinq 2",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/939ff0f341d585e58146.jpg",
+                  "thumbnailUrl": "catalog/photos/939ff0f341d585e58146.jpg",
+                  "engineCapacityLiters": 1.4,
+                  "engineVolumeCc": 1400,
+                  "powerHp": 150
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2024,
+          "yearTo": 2026,
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
