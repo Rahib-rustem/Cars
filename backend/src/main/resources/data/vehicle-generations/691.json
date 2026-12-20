@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "79160",
-                  "optionName": "",
+                  "optionName": "400.0 kWh / 272 a.g.",
                   "modelId": "8225",
                   "modelName": "Robo-01",
                   "generationId": "32",
@@ -46,10 +46,51 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cf7b6efa499fbad0df58.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ec9d503bf51899bef885.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ec9d503bf51899bef885.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 400.0,
+                  "offeredYears": [
+                    2024,
+                    2025
+                  ]
+                },
+                {
+                  "id": "79162",
+                  "optionName": "100.0 kWh / 544 a.g.",
+                  "modelId": "8225",
+                  "modelName": "Robo-01",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/d219de2c22f4eb9d9e2b.jpg",
+                  "thumbnailUrl": "catalog/photos/d219de2c22f4eb9d9e2b.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 544
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025
           ]
         }
       ]

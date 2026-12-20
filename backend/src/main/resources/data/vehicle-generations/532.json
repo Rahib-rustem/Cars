@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "10810",
-                  "optionName": "",
+                  "optionName": "3.0 l / 160 a.g.",
                   "modelId": "7547",
                   "modelName": "6500 (Land King)",
                   "generationId": "32",
@@ -46,10 +46,48 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0d1b2e2f588f6900de6d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/30c6adb32fd331ed7703.jpg"
+                  "thumbnailUrl": "catalog/thumbs/30c6adb32fd331ed7703.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2005
+                  ]
+                },
+                {
+                  "id": "10806",
+                  "optionName": "3.2 l / 136 a.g.",
+                  "modelId": "7547",
+                  "modelName": "6500 (Land King)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/3d46e62b2791624332d2.jpg",
+                  "thumbnailUrl": "catalog/photos/3d46e62b2791624332d2.jpg",
+                  "engineCapacityLiters": 3.2,
+                  "engineVolumeCc": 3200,
+                  "powerHp": 136
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2005
           ]
         }
       ]

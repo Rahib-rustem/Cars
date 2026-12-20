@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "68304",
-                  "optionName": "",
+                  "optionName": "2.2 l / 103 a.g.",
                   "modelId": "7198",
                   "modelName": "Haise",
                   "generationId": "32",
@@ -46,10 +46,117 @@
                   "seats": 8,
                   "doors": 4,
                   "photoUrl": "catalog/photos/aaf96934fb3438f38965.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d1afdb6f16eb16c97ec6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d1afdb6f16eb16c97ec6.jpg",
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ]
+                },
+                {
+                  "id": "68305",
+                  "optionName": "2.4 l / 122 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2e2bf457726c307a2bd8.jpg",
+                  "thumbnailUrl": "catalog/photos/2e2bf457726c307a2bd8.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 122
+                },
+                {
+                  "id": "68306",
+                  "optionName": "2.8 l / 95 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2e2bf457726c307a2bd8.jpg",
+                  "thumbnailUrl": "catalog/photos/2e2bf457726c307a2bd8.jpg",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 95
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001
           ]
         },
         {
@@ -68,7 +175,7 @@
               "modifications": [
                 {
                   "id": "68307",
-                  "optionName": "",
+                  "optionName": "2.2 l / 103 a.g.",
                   "modelId": "7198",
                   "modelName": "Haise",
                   "generationId": "45",
@@ -88,10 +195,105 @@
                   "seats": 8,
                   "doors": 4,
                   "photoUrl": "catalog/photos/ef4db0d0b835a9444738.jpg",
-                  "thumbnailUrl": "catalog/thumbs/fedc7ce223c8e02bc5dc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/fedc7ce223c8e02bc5dc.jpg",
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ]
+                },
+                {
+                  "id": "68308",
+                  "optionName": "2.4 l / 122 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a99e2a397f00c1771185.jpg",
+                  "thumbnailUrl": "catalog/photos/a99e2a397f00c1771185.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 122
+                },
+                {
+                  "id": "63859",
+                  "optionName": "2.8 l / 95 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a99e2a397f00c1771185.jpg",
+                  "thumbnailUrl": "catalog/photos/a99e2a397f00c1771185.jpg",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 95
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006
           ]
         },
         {
@@ -110,7 +312,7 @@
               "modifications": [
                 {
                   "id": "68310",
-                  "optionName": "",
+                  "optionName": "2.2 l / 103 a.g.",
                   "modelId": "7198",
                   "modelName": "Haise",
                   "generationId": "17",
@@ -130,10 +332,97 @@
                   "seats": 8,
                   "doors": 4,
                   "photoUrl": "catalog/photos/38512985df22909eac94.jpg",
-                  "thumbnailUrl": "catalog/thumbs/15e3a489aa2abf02fee0.jpg"
+                  "thumbnailUrl": "catalog/thumbs/15e3a489aa2abf02fee0.jpg",
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ]
+                },
+                {
+                  "id": "68311",
+                  "optionName": "2.4 l / 122 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/76c80e7ce68a0d98f3ec.jpg",
+                  "thumbnailUrl": "catalog/photos/76c80e7ce68a0d98f3ec.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 122
+                },
+                {
+                  "id": "68312",
+                  "optionName": "2.8 l / 95 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "17",
+                  "generationName": "III",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/76c80e7ce68a0d98f3ec.jpg",
+                  "thumbnailUrl": "catalog/photos/76c80e7ce68a0d98f3ec.jpg",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 95
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006
           ]
         },
         {
@@ -152,7 +441,7 @@
               "modifications": [
                 {
                   "id": "68314",
-                  "optionName": "",
+                  "optionName": "2.2 l / 103 a.g.",
                   "modelId": "7198",
                   "modelName": "Haise",
                   "generationId": "18",
@@ -172,16 +461,127 @@
                   "seats": 8,
                   "doors": 4,
                   "photoUrl": "catalog/photos/0d489be7073dcd60eeb3.jpg",
-                  "thumbnailUrl": "catalog/thumbs/176bcaf49f317e8494b8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/176bcaf49f317e8494b8.jpg",
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ]
+                },
+                {
+                  "id": "68315",
+                  "optionName": "2.4 l / 122 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b701e39e7a52d35b7f8b.jpg",
+                  "thumbnailUrl": "catalog/photos/b701e39e7a52d35b7f8b.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 122
+                },
+                {
+                  "id": "68316",
+                  "optionName": "2.8 l / 95 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "18",
+                  "generationName": "IV",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2002,
+                    2003,
+                    2004,
+                    2005,
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b701e39e7a52d35b7f8b.jpg",
+                  "thumbnailUrl": "catalog/photos/b701e39e7a52d35b7f8b.jpg",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 95
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013
           ]
         },
         {
           "id": "19",
           "name": "V",
-          "yearsLabel": "2006 – i.z.",
+          "yearsLabel": "2006 – 2026",
           "yearFrom": 2006,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/4d1f1534fddbe498dadd.jpg",
@@ -194,7 +594,7 @@
               "modifications": [
                 {
                   "id": "68317",
-                  "optionName": "",
+                  "optionName": "2.2 l / 103 a.g.",
                   "modelId": "7198",
                   "modelName": "Haise",
                   "generationId": "19",
@@ -214,16 +614,163 @@
                   "seats": 8,
                   "doors": 4,
                   "photoUrl": "catalog/photos/4d1f1534fddbe498dadd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/19859481652688e97ef8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/19859481652688e97ef8.jpg",
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "68318",
+                  "optionName": "2.4 l / 122 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "19",
+                  "generationName": "V",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/79218f94e9bd332a2947.jpg",
+                  "thumbnailUrl": "catalog/photos/79218f94e9bd332a2947.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 122
+                },
+                {
+                  "id": "68319",
+                  "optionName": "2.8 l / 95 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "19",
+                  "generationName": "V",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2006,
+                    2007,
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/79218f94e9bd332a2947.jpg",
+                  "thumbnailUrl": "catalog/photos/79218f94e9bd332a2947.jpg",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 95
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "20",
           "name": "VI",
-          "yearsLabel": "2008 – i.z.",
+          "yearsLabel": "2008 – 2026",
           "yearFrom": 2008,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1a7bd051a2c5188c6ebe.jpg",
@@ -236,7 +783,7 @@
               "modifications": [
                 {
                   "id": "68321",
-                  "optionName": "",
+                  "optionName": "2.2 l / 103 a.g.",
                   "modelId": "7198",
                   "modelName": "Haise",
                   "generationId": "20",
@@ -256,10 +803,149 @@
                   "seats": 8,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1a7bd051a2c5188c6ebe.jpg",
-                  "thumbnailUrl": "catalog/thumbs/d2424ef6a85b223316f6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/d2424ef6a85b223316f6.jpg",
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "68322",
+                  "optionName": "2.4 l / 122 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "20",
+                  "generationName": "VI",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b5a5480b5adbb339fa9.jpg",
+                  "thumbnailUrl": "catalog/photos/5b5a5480b5adbb339fa9.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 122
+                },
+                {
+                  "id": "24039",
+                  "optionName": "2.8 l / 95 a.g.",
+                  "modelId": "7198",
+                  "modelName": "Haise",
+                  "generationId": "20",
+                  "generationName": "VI",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 8,
+                  "seatsOptions": [
+                    8
+                  ],
+                  "offeredYears": [
+                    2008,
+                    2009,
+                    2010,
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/5b5a5480b5adbb339fa9.jpg",
+                  "thumbnailUrl": "catalog/photos/5b5a5480b5adbb339fa9.jpg",
+                  "engineCapacityLiters": 2.8,
+                  "engineVolumeCc": 2800,
+                  "powerHp": 95
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -271,7 +957,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2013 – i.z.",
+          "yearsLabel": "2013 – 2026",
           "yearFrom": 2013,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/5d8f78b56b123d2c1798.jpg",
@@ -284,7 +970,7 @@
               "modifications": [
                 {
                   "id": "72501",
-                  "optionName": "1.3 MT Comfort",
+                  "optionName": "1.3 l / 86 a.g.",
                   "modelId": "7199",
                   "modelName": "Haixing X30",
                   "generationId": "32",
@@ -304,10 +990,129 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/5d8f78b56b123d2c1798.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6bc3f08db442a6796136.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6bc3f08db442a6796136.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72503",
+                  "optionName": "1.5 l / 102 a.g.",
+                  "modelId": "7199",
+                  "modelName": "Haixing X30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/39a177db95ddb1fe6611.jpg",
+                  "thumbnailUrl": "catalog/photos/39a177db95ddb1fe6611.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 102
+                },
+                {
+                  "id": "72502",
+                  "optionName": "1.5 l / 109 a.g.",
+                  "modelId": "7199",
+                  "modelName": "Haixing X30",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/39a177db95ddb1fe6611.jpg",
+                  "thumbnailUrl": "catalog/photos/39a177db95ddb1fe6611.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 109
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -332,7 +1137,7 @@
               "modifications": [
                 {
                   "id": "80668",
-                  "optionName": "",
+                  "optionName": "2.0 l / 122 a.g.",
                   "modelId": "1918",
                   "modelName": "S50",
                   "generationId": "32",
@@ -352,10 +1157,57 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/e27a4ae0ad43bce3d615.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a5b7bcb65c954588155d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a5b7bcb65c954588155d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ]
+                },
+                {
+                  "id": "80669",
+                  "optionName": "2.4 l / 143 a.g.",
+                  "modelId": "1918",
+                  "modelName": "S50",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/0fa89e3f52f3c1bf219d.jpg",
+                  "thumbnailUrl": "catalog/photos/0fa89e3f52f3c1bf219d.jpg",
+                  "engineCapacityLiters": 2.4,
+                  "engineVolumeCc": 2400,
+                  "powerHp": 143
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2011,
+            2012,
+            2013,
+            2014
           ]
         }
       ]

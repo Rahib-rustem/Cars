@@ -6,7 +6,7 @@
   "fetchedAt": "2026-10-16T07:53:48.434645+00:00",
   "fetchStatus": "ok",
   "note": "Full autocatalog tree with modification discovery.",
-  "modelCount": 9,
+  "modelCount": 11,
   "models": [
     {
       "modelId": "7969",
@@ -15,7 +15,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/11fec042661d9177bd28.jpg",
@@ -28,7 +28,7 @@
               "modifications": [
                 {
                   "id": "81532",
-                  "optionName": "",
+                  "optionName": "75.0 kWh / 294 a.g.",
                   "modelId": "7969",
                   "modelName": "L6",
                   "generationId": "32",
@@ -46,12 +46,86 @@
                   "engineVolumeCc": null,
                   "powerHp": 294,
                   "seats": 5,
-                  "doors": 4,
+                  "doors": 5,
                   "photoUrl": "catalog/photos/11fec042661d9177bd28.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e57fe4af47fe1532b020.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e57fe4af47fe1532b020.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 75.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79087",
+                  "optionName": "100.0 kWh / 408 a.g.",
+                  "modelId": "7969",
+                  "modelName": "L6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/808e856867da0ac26d54.jpg",
+                  "thumbnailUrl": "catalog/photos/808e856867da0ac26d54.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 408
+                },
+                {
+                  "id": "81533",
+                  "optionName": "100.0 kWh / 787 a.g.",
+                  "modelId": "7969",
+                  "modelName": "L6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/808e856867da0ac26d54.jpg",
+                  "thumbnailUrl": "catalog/photos/808e856867da0ac26d54.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 787
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -63,7 +137,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/2459b9b8330a2f644a0e.jpg",
@@ -76,7 +150,7 @@
               "modifications": [
                 {
                   "id": "72285",
-                  "optionName": "90 kWh Elite",
+                  "optionName": "90.0 kWh / 340 a.g.",
                   "modelId": "4844",
                   "modelName": "L7",
                   "generationId": "32",
@@ -96,10 +170,92 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/2459b9b8330a2f644a0e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/697f71917007c599b900.jpg"
+                  "thumbnailUrl": "catalog/thumbs/697f71917007c599b900.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 90.0,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72284",
+                  "optionName": "90.0 kWh / 578 a.g.",
+                  "modelId": "4844",
+                  "modelName": "L7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6347b01f39e655303ff0.jpg",
+                  "thumbnailUrl": "catalog/photos/6347b01f39e655303ff0.jpg",
+                  "batteryCapacity": 90.0,
+                  "powerHp": 578
+                },
+                {
+                  "id": "72286",
+                  "optionName": "90.0 kWh / 605 a.g.",
+                  "modelId": "4844",
+                  "modelName": "L7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/6347b01f39e655303ff0.jpg",
+                  "thumbnailUrl": "catalog/photos/6347b01f39e655303ff0.jpg",
+                  "batteryCapacity": 90.0,
+                  "powerHp": 605
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -124,7 +280,7 @@
               "modifications": [
                 {
                   "id": "80741",
-                  "optionName": "",
+                  "optionName": "71.0 kWh / 314 a.g.",
                   "modelId": "5152",
                   "modelName": "LS6",
                   "generationId": "32",
@@ -144,16 +300,115 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1b74f4fa57af49fdac07.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a8ba1222b14e478b1aa5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a8ba1222b14e478b1aa5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 71.0,
+                  "offeredYears": [
+                    2023,
+                    2024
+                  ]
+                },
+                {
+                  "id": "80742",
+                  "optionName": "90.0 kWh / 340 a.g.",
+                  "modelId": "5152",
+                  "modelName": "LS6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/94bbf33974497bb3459d.jpg",
+                  "thumbnailUrl": "catalog/photos/94bbf33974497bb3459d.jpg",
+                  "batteryCapacity": 90.0,
+                  "powerHp": 340
+                },
+                {
+                  "id": "80743",
+                  "optionName": "100.0 kWh / 515 a.g.",
+                  "modelId": "5152",
+                  "modelName": "LS6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/94bbf33974497bb3459d.jpg",
+                  "thumbnailUrl": "catalog/photos/94bbf33974497bb3459d.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 515
+                },
+                {
+                  "id": "80744",
+                  "optionName": "100.0 kWh / 787 a.g.",
+                  "modelId": "5152",
+                  "modelName": "LS6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/94bbf33974497bb3459d.jpg",
+                  "thumbnailUrl": "catalog/photos/94bbf33974497bb3459d.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 787
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/f792c8f80e557d042756.jpg",
@@ -166,7 +421,7 @@
               "modifications": [
                 {
                   "id": "80745",
-                  "optionName": "",
+                  "optionName": "75.0 kWh / 294 a.g.",
                   "modelId": "5152",
                   "modelName": "LS6",
                   "generationId": "45",
@@ -186,16 +441,120 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/f792c8f80e557d042756.jpg",
-                  "thumbnailUrl": "catalog/thumbs/985af16f3c79b8bd0dbc.jpg"
+                  "thumbnailUrl": "catalog/thumbs/985af16f3c79b8bd0dbc.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 75.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80746",
+                  "optionName": "83.0 kWh / 337 a.g.",
+                  "modelId": "5152",
+                  "modelName": "LS6",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4caeeabc708faa24f946.jpg",
+                  "thumbnailUrl": "catalog/photos/4caeeabc708faa24f946.jpg",
+                  "batteryCapacity": 83.0,
+                  "powerHp": 337
+                },
+                {
+                  "id": "80747",
+                  "optionName": "100.0 kWh / 408 a.g.",
+                  "modelId": "5152",
+                  "modelName": "LS6",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4caeeabc708faa24f946.jpg",
+                  "thumbnailUrl": "catalog/photos/4caeeabc708faa24f946.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 408
+                },
+                {
+                  "id": "80748",
+                  "optionName": "100.0 kWh / 787 a.g.",
+                  "modelId": "5152",
+                  "modelName": "LS6",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/4caeeabc708faa24f946.jpg",
+                  "thumbnailUrl": "catalog/photos/4caeeabc708faa24f946.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 787
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "46",
           "name": "II Restaylinq",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/cbd5b9886f69e08b9b33.jpg",
@@ -208,7 +567,7 @@
               "modifications": [
                 {
                   "id": "83788",
-                  "optionName": "76 kWh",
+                  "optionName": "76.0 kWh / 333 a.g.",
                   "modelId": "5152",
                   "modelName": "LS6",
                   "generationId": "46",
@@ -228,10 +587,80 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/cbd5b9886f69e08b9b33.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1601cc1d019d1309aad5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1601cc1d019d1309aad5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 76.0,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83789",
+                  "optionName": "103.0 kWh / 408 a.g.",
+                  "modelId": "5152",
+                  "modelName": "LS6",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b11fc84fbb482df86273.jpg",
+                  "thumbnailUrl": "catalog/photos/b11fc84fbb482df86273.jpg",
+                  "batteryCapacity": 103.0,
+                  "powerHp": 408
+                },
+                {
+                  "id": "83790",
+                  "optionName": "103.0 kWh / 680 a.g.",
+                  "modelId": "5152",
+                  "modelName": "LS6",
+                  "generationId": "46",
+                  "generationName": "II Restaylinq",
+                  "categoryId": "72",
+                  "categoryName": "SUV Kupe",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b11fc84fbb482df86273.jpg",
+                  "thumbnailUrl": "catalog/photos/b11fc84fbb482df86273.jpg",
+                  "batteryCapacity": 103.0,
+                  "powerHp": 680
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -243,7 +672,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/61a468ca625095be8fab.jpg",
@@ -256,7 +685,7 @@
               "modifications": [
                 {
                   "id": "72287",
-                  "optionName": "100 kWh Lux",
+                  "optionName": "77.0 kWh / 340 a.g.",
                   "modelId": "4845",
                   "modelName": "LS7",
                   "generationId": "32",
@@ -276,10 +705,88 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/61a468ca625095be8fab.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cd731d14008d64d38a24.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cd731d14008d64d38a24.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 77.0,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83050",
+                  "optionName": "90.0 kWh / 578 a.g.",
+                  "modelId": "4845",
+                  "modelName": "LS7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1814c86e753e49e88814.jpg",
+                  "thumbnailUrl": "catalog/photos/1814c86e753e49e88814.jpg",
+                  "batteryCapacity": 90.0,
+                  "powerHp": 578
+                },
+                {
+                  "id": "72288",
+                  "optionName": "100.0 kWh / 578 a.g.",
+                  "modelId": "4845",
+                  "modelName": "LS7",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1814c86e753e49e88814.jpg",
+                  "thumbnailUrl": "catalog/photos/1814c86e753e49e88814.jpg",
+                  "batteryCapacity": 100.0,
+                  "powerHp": 578
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -291,7 +798,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2026 – i.z.",
+          "yearsLabel": "2026 – 2026",
           "yearFrom": 2026,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/d98e5f51ee1bef699aeb.jpg",
@@ -304,7 +811,7 @@
               "modifications": [
                 {
                   "id": "83906",
-                  "optionName": "52 Max+",
+                  "optionName": "1.5 l / 52.0 kWh / 313 a.g.",
                   "modelId": "9531",
                   "modelName": "LS8 EREV Max+",
                   "generationId": "32",
@@ -324,10 +831,52 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/d98e5f51ee1bef699aeb.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1fbcebf2a70c826afb13.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1fbcebf2a70c826afb13.jpg",
+                  "seatsOptions": [
+                    5,
+                    6
+                  ],
+                  "batteryCapacity": 52.0,
+                  "offeredYears": [
+                    2026
+                  ]
+                },
+                {
+                  "id": "83784",
+                  "optionName": "1.5 l / 52.0 kWh / 313 a.g.",
+                  "modelId": "9531",
+                  "modelName": "LS8 EREV Max+",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    6
+                  ],
+                  "offeredYears": [
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e556760d9ff2ed86ced8.jpg",
+                  "thumbnailUrl": "catalog/photos/e556760d9ff2ed86ced8.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 52.0,
+                  "powerHp": 313
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2026
           ]
         }
       ]
@@ -339,7 +888,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1f1fa850069051b00ddd.jpg",
@@ -352,7 +901,7 @@
               "modifications": [
                 {
                   "id": "83608",
-                  "optionName": "52 kWh",
+                  "optionName": "1.5 l / 52.0 kWh / 517 a.g.",
                   "modelId": "9537",
                   "modelName": "LS9 EREV 52 Ultra",
                   "generationId": "32",
@@ -372,10 +921,22 @@
                   "seats": 6,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1f1fa850069051b00ddd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/01ee07333b01e9c541a6.jpg"
+                  "thumbnailUrl": "catalog/thumbs/01ee07333b01e9c541a6.jpg",
+                  "seatsOptions": [
+                    6
+                  ],
+                  "batteryCapacity": 52.0,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -560,6 +1121,152 @@
                 }
               ]
             }
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9532",
+      "modelName": "LS8 EREV Ultra",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2026 – 2026",
+          "photoUrl": "catalog/photos/da0014ec1e5e93785024.jpg",
+          "thumbnailUrl": "catalog/photos/da0014ec1e5e93785024.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "83905",
+                  "optionName": "1.5 l / 66.0 kWh / 530 a.g.",
+                  "modelId": "9532",
+                  "modelName": "LS8 EREV Ultra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    6
+                  ],
+                  "offeredYears": [
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/da0014ec1e5e93785024.jpg",
+                  "thumbnailUrl": "catalog/photos/da0014ec1e5e93785024.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 66.0,
+                  "powerHp": 530
+                },
+                {
+                  "id": "83785",
+                  "optionName": "1.5 l / 66.0 kWh / 530 a.g.",
+                  "modelId": "9532",
+                  "modelName": "LS8 EREV Ultra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    6
+                  ],
+                  "offeredYears": [
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/da0014ec1e5e93785024.jpg",
+                  "thumbnailUrl": "catalog/photos/da0014ec1e5e93785024.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 66.0,
+                  "powerHp": 530
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2026,
+          "yearTo": 2026,
+          "offeredYears": [
+            2026
+          ]
+        }
+      ]
+    },
+    {
+      "modelId": "9538",
+      "modelName": "LS9 EREV 66 Ultra",
+      "generations": [
+        {
+          "id": "32",
+          "name": "I",
+          "yearsLabel": "2025 – 2026",
+          "photoUrl": "catalog/photos/29582ca1d48464d6016d.jpg",
+          "thumbnailUrl": "catalog/photos/29582ca1d48464d6016d.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "modifications": [
+                {
+                  "id": "83774",
+                  "optionName": "1.5 l / 66.0 kWh / 530 a.g.",
+                  "modelId": "9538",
+                  "modelName": "LS9 EREV 66 Ultra",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 6,
+                  "seatsOptions": [
+                    6
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/29582ca1d48464d6016d.jpg",
+                  "thumbnailUrl": "catalog/photos/29582ca1d48464d6016d.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 66.0,
+                  "powerHp": 530
+                }
+              ]
+            }
+          ],
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]

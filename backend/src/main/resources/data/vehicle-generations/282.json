@@ -4,7 +4,7 @@
   "makeId": "282",
   "makeName": "Khazar",
   "fetchedAt": "2026-07-12T16:27:14.715412+00:00",
-  "modelCount": 3,
+  "modelCount": 4,
   "models": [
     {
       "modelId": "4846",
@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/b9f7861a4cc38873581c.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "24822",
-                  "optionName": "",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "4846",
                   "modelName": "CC",
                   "generationId": "32",
@@ -46,10 +46,31 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/b9f7861a4cc38873581c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6839dc024ff3f3c9e364.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6839dc024ff3f3c9e364.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -61,7 +82,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2017 – i.z.",
+          "yearsLabel": "2017 – 2026",
           "yearFrom": 2017,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/cf86f282a699032f1461.jpg",
@@ -74,7 +95,7 @@
               "modifications": [
                 {
                   "id": "24891",
-                  "optionName": "",
+                  "optionName": "1.6 l / 114 a.g.",
                   "modelId": "3599",
                   "modelName": "LX",
                   "generationId": "32",
@@ -94,10 +115,75 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/cf86f282a699032f1461.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1fe6316b863d8c8c05a2.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1fe6316b863d8c8c05a2.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80953",
+                  "optionName": "1.7 l / 113 a.g.",
+                  "modelId": "3599",
+                  "modelName": "LX",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/880d4fdcc84c6543660c.jpg",
+                  "thumbnailUrl": "catalog/photos/880d4fdcc84c6543660c.jpg",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 113
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -109,7 +195,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2018 – i.z.",
+          "yearsLabel": "2018 – 2026",
           "yearFrom": 2018,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/8c9a4155951562da3754.jpg",
@@ -122,7 +208,7 @@
               "modifications": [
                 {
                   "id": "24893",
-                  "optionName": "",
+                  "optionName": "1.6 l / 113 a.g.",
                   "modelId": "3417",
                   "modelName": "SD",
                   "generationId": "32",
@@ -142,10 +228,72 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/8c9a4155951562da3754.jpg",
-                  "thumbnailUrl": "catalog/thumbs/436b343afa149f01ab1a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/436b343afa149f01ab1a.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "80954",
+                  "optionName": "1.7 l / 113 a.g.",
+                  "modelId": "3417",
+                  "modelName": "SD",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/7ffc2eea3aa2f4f624c4.jpg",
+                  "thumbnailUrl": "catalog/photos/7ffc2eea3aa2f4f624c4.jpg",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 113
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

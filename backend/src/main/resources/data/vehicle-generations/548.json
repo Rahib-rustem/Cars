@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "23731",
-                  "optionName": "",
+                  "optionName": "6.0 l / 408 a.g.",
                   "modelId": "7596",
                   "modelName": "Commendatore 112i",
                   "generationId": "32",
@@ -46,10 +46,19 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/6d62a64fbef0cab4f14f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/63aab0b967a913a2dbdb.jpg"
+                  "thumbnailUrl": "catalog/thumbs/63aab0b967a913a2dbdb.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1993
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1993
           ]
         }
       ]
@@ -74,7 +83,7 @@
               "modifications": [
                 {
                   "id": "23733",
-                  "optionName": "",
+                  "optionName": "5.0 l / 231 a.g.",
                   "modelId": "7597",
                   "modelName": "Imperator 108i",
                   "generationId": "32",
@@ -94,10 +103,151 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/91f2c64fbdcd1df7cd55.jpg",
-                  "thumbnailUrl": "catalog/thumbs/407f6ce3cc76338d812e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/407f6ce3cc76338d812e.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ]
+                },
+                {
+                  "id": "23734",
+                  "optionName": "5.5 l / 300 a.g.",
+                  "modelId": "7597",
+                  "modelName": "Imperator 108i",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/663d4a11e4fc96caf53e.jpg",
+                  "thumbnailUrl": "catalog/photos/663d4a11e4fc96caf53e.jpg",
+                  "engineCapacityLiters": 5.5,
+                  "engineVolumeCc": 5500,
+                  "powerHp": 300
+                },
+                {
+                  "id": "23721",
+                  "optionName": "5.5 l / 388 a.g.",
+                  "modelId": "7597",
+                  "modelName": "Imperator 108i",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/663d4a11e4fc96caf53e.jpg",
+                  "thumbnailUrl": "catalog/photos/663d4a11e4fc96caf53e.jpg",
+                  "engineCapacityLiters": 5.5,
+                  "engineVolumeCc": 5500,
+                  "powerHp": 388
+                },
+                {
+                  "id": "23735",
+                  "optionName": "6.0 l / 408 a.g.",
+                  "modelId": "7597",
+                  "modelName": "Imperator 108i",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "3",
+                  "categoryName": "Kupe",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/663d4a11e4fc96caf53e.jpg",
+                  "thumbnailUrl": "catalog/photos/663d4a11e4fc96caf53e.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 408
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993
           ]
         }
       ]
@@ -122,7 +272,7 @@
               "modifications": [
                 {
                   "id": "23738",
-                  "optionName": "",
+                  "optionName": "1.8 l / 136 a.g.",
                   "modelId": "7598",
                   "modelName": "Spyder",
                   "generationId": "32",
@@ -142,10 +292,156 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/83da350ddd5b228fa815.jpg",
-                  "thumbnailUrl": "catalog/thumbs/137eaf2a9423d9a28599.jpg"
+                  "thumbnailUrl": "catalog/thumbs/137eaf2a9423d9a28599.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1983,
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ]
+                },
+                {
+                  "id": "23739",
+                  "optionName": "2.3 l / 136 a.g.",
+                  "modelId": "7598",
+                  "modelName": "Spyder",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1983,
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a0d9eede92539d90b444.jpg",
+                  "thumbnailUrl": "catalog/photos/a0d9eede92539d90b444.jpg",
+                  "engineCapacityLiters": 2.3,
+                  "engineVolumeCc": 2300,
+                  "powerHp": 136
+                },
+                {
+                  "id": "23740",
+                  "optionName": "3.0 l / 180 a.g.",
+                  "modelId": "7598",
+                  "modelName": "Spyder",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1983,
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a0d9eede92539d90b444.jpg",
+                  "thumbnailUrl": "catalog/photos/a0d9eede92539d90b444.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 180
+                },
+                {
+                  "id": "23741",
+                  "optionName": "3.0 l / 235 a.g.",
+                  "modelId": "7598",
+                  "modelName": "Spyder",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "8",
+                  "categoryName": "Rodster",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1983,
+                    1984,
+                    1985,
+                    1986,
+                    1987,
+                    1988,
+                    1989,
+                    1990,
+                    1991,
+                    1992,
+                    1993
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/a0d9eede92539d90b444.jpg",
+                  "thumbnailUrl": "catalog/photos/a0d9eede92539d90b444.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 235
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993
           ]
         }
       ]

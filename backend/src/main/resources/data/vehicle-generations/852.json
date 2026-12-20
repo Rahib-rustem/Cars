@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "81337",
-                  "optionName": "",
+                  "optionName": "1.5 l / 116 a.g.",
                   "modelId": "8778",
                   "modelName": "Showjet",
                   "generationId": "32",
@@ -41,15 +41,59 @@
                   "transmissionId": "1",
                   "transmissionName": "Mexaniki (MT)",
                   "engineCapacityLiters": 1.5,
-                  "engineVolumeCc": 77,
+                  "engineVolumeCc": 1500,
                   "powerHp": 116,
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/22b4c24eabaffefcd32e.jpg",
-                  "thumbnailUrl": "catalog/thumbs/61efdd51f3d23a66cfa9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/61efdd51f3d23a66cfa9.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "81336",
+                  "optionName": "1.5 l / 116 a.g.",
+                  "modelId": "8778",
+                  "modelName": "Showjet",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9f07fb92cae482602506.jpg",
+                  "thumbnailUrl": "catalog/photos/9f07fb92cae482602506.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 116
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022
           ]
         }
       ]

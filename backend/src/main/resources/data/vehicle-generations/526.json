@@ -4,7 +4,7 @@
   "makeId": "526",
   "makeName": "Evolute",
   "fetchedAt": "2026-07-12T16:26:20.148081+00:00",
-  "modelCount": 4,
+  "modelCount": 6,
   "models": [
     {
       "modelId": "7526",
@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/6c65050798e410459710.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "71569",
-                  "optionName": "53 kWh",
+                  "optionName": "53.0 kWh / 163 a.g.",
                   "modelId": "7526",
                   "modelName": "i-Joy",
                   "generationId": "32",
@@ -46,16 +46,34 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6c65050798e410459710.jpg",
-                  "thumbnailUrl": "catalog/thumbs/882a11cfd11cbb027f3b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/882a11cfd11cbb027f3b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 53.0,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1df2d9d2215fcbadacd3.jpg",
@@ -68,7 +86,7 @@
               "modifications": [
                 {
                   "id": "83245",
-                  "optionName": "",
+                  "optionName": "51.87 kWh / 163 a.g.",
                   "modelId": "7526",
                   "modelName": "i-Joy",
                   "generationId": "44",
@@ -88,10 +106,22 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1df2d9d2215fcbadacd3.jpg",
-                  "thumbnailUrl": "catalog/thumbs/7bfdfa3222063fba6856.jpg"
+                  "thumbnailUrl": "catalog/thumbs/7bfdfa3222063fba6856.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 51.87,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -103,7 +133,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/edd48bfba781b5c1289c.jpg",
@@ -116,7 +146,7 @@
               "modifications": [
                 {
                   "id": "71570",
-                  "optionName": "53 kWh",
+                  "optionName": "53.0 kWh / 163 a.g.",
                   "modelId": "7527",
                   "modelName": "i-Pro",
                   "generationId": "32",
@@ -136,10 +166,28 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/edd48bfba781b5c1289c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e0346392144f721a7612.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e0346392144f721a7612.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 53.0,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -151,7 +199,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/fcb06e513d31a925c6f5.jpg",
@@ -164,7 +212,7 @@
               "modifications": [
                 {
                   "id": "71571",
-                  "optionName": "86 kWh",
+                  "optionName": "85.9 kWh / 204 a.g.",
                   "modelId": "7528",
                   "modelName": "i-Sky",
                   "generationId": "32",
@@ -184,10 +232,26 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/fcb06e513d31a925c6f5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cbd8d83d18d5a4034d15.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cbd8d83d18d5a4034d15.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 85.9,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -199,7 +263,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/fab6dd6bdc489b539758.jpg",
@@ -212,7 +276,7 @@
               "modifications": [
                 {
                   "id": "71573",
-                  "optionName": "67.5 kWh",
+                  "optionName": "67.5 kWh / 122 a.g.",
                   "modelId": "7530",
                   "modelName": "i-Van",
                   "generationId": "32",
@@ -232,10 +296,28 @@
                   "seats": 7,
                   "doors": 4,
                   "photoUrl": "catalog/photos/fab6dd6bdc489b539758.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c6db92af5141e1653cb7.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c6db92af5141e1653cb7.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "batteryCapacity": 67.5,
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -292,47 +374,6 @@
       "modelName": "i-Space",
       "generations": [
         {
-          "id": "44",
-          "name": "I Restaylinq",
-          "yearsLabel": "2025 – 2026",
-          "yearFrom": 2025,
-          "yearTo": 2026,
-          "photoUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
-          "thumbnailUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
-          "categories": [
-            {
-              "id": "21",
-              "name": "Offroader / SUV, 5 qapı",
-              "icon": null,
-              "modifications": [
-                {
-                  "id": "83246",
-                  "optionName": "1.5 l / 25.1 kWh / 218 a.g.",
-                  "modelId": "7529",
-                  "modelName": "i-Space",
-                  "generationId": "44",
-                  "generationName": "I Restaylinq",
-                  "categoryId": "21",
-                  "categoryName": "Offroader / SUV, 5 qapı",
-                  "fuelTypeId": "6",
-                  "fuelTypeName": "Plug-in Hibrid",
-                  "gearId": "2",
-                  "gearName": "Ön",
-                  "transmissionId": "4",
-                  "transmissionName": "Avtomat (Variator)",
-                  "engineCapacityLiters": 1.5,
-                  "engineVolumeCc": 1500,
-                  "powerHp": 218,
-                  "seats": 5,
-                  "doors": 5,
-                  "photoUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
-                  "thumbnailUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "32",
           "name": "I",
           "yearsLabel": "2023 – 2026",
@@ -367,10 +408,80 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/458f24b8950527519e72.jpg",
-                  "thumbnailUrl": "catalog/photos/458f24b8950527519e72.jpg"
+                  "thumbnailUrl": "catalog/photos/458f24b8950527519e72.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "batteryCapacity": 17.52,
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
+          ]
+        },
+        {
+          "id": "44",
+          "name": "I Restaylinq",
+          "yearsLabel": "2025 – 2026",
+          "yearFrom": 2025,
+          "yearTo": 2026,
+          "photoUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
+          "thumbnailUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
+          "categories": [
+            {
+              "id": "21",
+              "name": "Offroader / SUV, 5 qapı",
+              "icon": null,
+              "modifications": [
+                {
+                  "id": "83246",
+                  "optionName": "1.5 l / 25.1 kWh / 218 a.g.",
+                  "modelId": "7529",
+                  "modelName": "i-Space",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 218,
+                  "seats": 5,
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
+                  "thumbnailUrl": "catalog/photos/6b1ec56b74300e58b70a.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "batteryCapacity": 25.1,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                }
+              ]
+            }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]

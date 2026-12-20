@@ -76,7 +76,7 @@
               "modifications": [
                 {
                   "id": "15467",
-                  "optionName": "",
+                  "optionName": "1.6 l / 73 a.g.",
                   "modelId": "553",
                   "modelName": "2126 Oda",
                   "generationId": "32",
@@ -96,11 +96,32 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/12c38b9890bc10760a05.jpg",
-                  "thumbnailUrl": "catalog/thumbs/deb84722d516e112f053.jpg"
+                  "thumbnailUrl": "catalog/thumbs/deb84722d516e112f053.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ]
                 },
                 {
                   "id": "15471",
-                  "optionName": "",
+                  "optionName": "1.8 l / 64 a.g.",
                   "modelId": "553",
                   "modelName": "2126 Oda",
                   "generationId": "32",
@@ -120,10 +141,269 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/12c38b9890bc10760a05.jpg",
-                  "thumbnailUrl": "catalog/thumbs/deb84722d516e112f053.jpg"
+                  "thumbnailUrl": "catalog/thumbs/deb84722d516e112f053.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ]
+                },
+                {
+                  "id": "15468",
+                  "optionName": "1.6 l / 73 a.g.",
+                  "modelId": "553",
+                  "modelName": "2126 Oda",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "thumbnailUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 73
+                },
+                {
+                  "id": "15469",
+                  "optionName": "1.7 l / 85 a.g.",
+                  "modelId": "553",
+                  "modelName": "2126 Oda",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "thumbnailUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 85
+                },
+                {
+                  "id": "7738",
+                  "optionName": "1.8 l / 85 a.g.",
+                  "modelId": "553",
+                  "modelName": "2126 Oda",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "thumbnailUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 85
+                },
+                {
+                  "id": "15470",
+                  "optionName": "1.7 l / 85 a.g.",
+                  "modelId": "553",
+                  "modelName": "2126 Oda",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "thumbnailUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 85
+                },
+                {
+                  "id": "15472",
+                  "optionName": "1.8 l / 85 a.g.",
+                  "modelId": "553",
+                  "modelName": "2126 Oda",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "2",
+                  "categoryName": "Hetçbek, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    1990,
+                    1991,
+                    1992,
+                    1993,
+                    1994,
+                    1995,
+                    1996,
+                    1997,
+                    1998,
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "thumbnailUrl": "catalog/photos/a0b6d6a17419b1b85f73.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 85
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
           ]
         }
       ]
@@ -148,7 +428,7 @@
               "modifications": [
                 {
                   "id": "57042",
-                  "optionName": "",
+                  "optionName": "1.6 l / 74 a.g.",
                   "modelId": "2497",
                   "modelName": "21261 \"Fabula\"",
                   "generationId": "32",
@@ -168,10 +448,171 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ae9621fa06d5a8f53e79.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e3c9dd4e769ded88b540.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e3c9dd4e769ded88b540.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005
+                  ]
+                },
+                {
+                  "id": "65481",
+                  "optionName": "1.7 l / 85 a.g.",
+                  "modelId": "2497",
+                  "modelName": "21261 \"Fabula\"",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "thumbnailUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 85
+                },
+                {
+                  "id": "65482",
+                  "optionName": "1.8 l / 99 a.g.",
+                  "modelId": "2497",
+                  "modelName": "21261 \"Fabula\"",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "thumbnailUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 99
+                },
+                {
+                  "id": "65479",
+                  "optionName": "1.6 l / 74 a.g.",
+                  "modelId": "2497",
+                  "modelName": "21261 \"Fabula\"",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "thumbnailUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "engineCapacityLiters": 1.6,
+                  "engineVolumeCc": 1600,
+                  "powerHp": 74
+                },
+                {
+                  "id": "65480",
+                  "optionName": "1.7 l / 85 a.g.",
+                  "modelId": "2497",
+                  "modelName": "21261 \"Fabula\"",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "thumbnailUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 85
+                },
+                {
+                  "id": "57118",
+                  "optionName": "1.8 l / 99 a.g.",
+                  "modelId": "2497",
+                  "modelName": "21261 \"Fabula\"",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "4",
+                  "categoryName": "Universal, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2004,
+                    2005
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "thumbnailUrl": "catalog/photos/e23fcbff5e294ddabcdc.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 99
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2004,
+            2005
           ]
         }
       ]
@@ -390,7 +831,7 @@
               "modifications": [
                 {
                   "id": "65471",
-                  "optionName": "27175",
+                  "optionName": "1.6 l / 74 a.g.",
                   "modelId": "554",
                   "modelName": "2717",
                   "generationId": "32",
@@ -410,7 +851,54 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/7eb8351ec1c01f1f31cd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b611e2e0d2cdeb195263.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b611e2e0d2cdeb195263.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ]
+                },
+                {
+                  "id": "65472",
+                  "optionName": "1.7 l / 85 a.g.",
+                  "modelId": "554",
+                  "modelName": "2717",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "14",
+                  "categoryName": "Furqon",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/9e971073143a74d640b8.jpg",
+                  "thumbnailUrl": "catalog/photos/9e971073143a74d640b8.jpg",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 85
                 }
               ]
             },
@@ -421,7 +909,7 @@
               "modifications": [
                 {
                   "id": "65470",
-                  "optionName": "27171",
+                  "optionName": "1.6 l / 73 a.g.",
                   "modelId": "554",
                   "modelName": "2717",
                   "generationId": "32",
@@ -441,10 +929,66 @@
                   "seats": 2,
                   "doors": 2,
                   "photoUrl": "catalog/photos/9e9c6f0308b0d07871d5.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a61fbfcc21f76b9c4800.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a61fbfcc21f76b9c4800.jpg",
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ]
+                },
+                {
+                  "id": "65473",
+                  "optionName": "1.7 l / 85 a.g.",
+                  "modelId": "554",
+                  "modelName": "2717",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "71",
+                  "categoryName": "Pikap, tək kabin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 2,
+                  "seatsOptions": [
+                    2
+                  ],
+                  "offeredYears": [
+                    1999,
+                    2000,
+                    2001,
+                    2002,
+                    2003,
+                    2004,
+                    2005
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e0d0cb5f34022387d7e0.jpg",
+                  "thumbnailUrl": "catalog/photos/e0d0cb5f34022387d7e0.jpg",
+                  "engineCapacityLiters": 1.7,
+                  "engineVolumeCc": 1700,
+                  "powerHp": 85
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005
           ]
         }
       ]

@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2014 – i.z.",
+          "yearsLabel": "2014 – 2026",
           "yearFrom": 2014,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/78d6cc38c7b6a0803e9c.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "72109",
-                  "optionName": "1.5 MT Honor",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "7557",
                   "modelName": "A25",
                   "generationId": "32",
@@ -46,10 +46,124 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/78d6cc38c7b6a0803e9c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e681216dd2c1830154c1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e681216dd2c1830154c1.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72108",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "7557",
+                  "modelName": "A25",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/682d3e800e39491689b0.jpg",
+                  "thumbnailUrl": "catalog/photos/682d3e800e39491689b0.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
+                },
+                {
+                  "id": "72110",
+                  "optionName": "49.9 kWh / 107 a.g.",
+                  "modelId": "7557",
+                  "modelName": "A25",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/682d3e800e39491689b0.jpg",
+                  "thumbnailUrl": "catalog/photos/682d3e800e39491689b0.jpg",
+                  "batteryCapacity": 49.9,
+                  "powerHp": 107
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -74,7 +188,7 @@
               "modifications": [
                 {
                   "id": "21022",
-                  "optionName": "",
+                  "optionName": "2.0 l / 136 a.g.",
                   "modelId": "7558",
                   "modelName": "B21",
                   "generationId": "32",
@@ -94,10 +208,60 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/6e6bc1e0ecf298e492de.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6c83e113fbb70e6ea52b.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6c83e113fbb70e6ea52b.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "21023",
+                  "optionName": "2.0 l / 136 a.g.",
+                  "modelId": "7558",
+                  "modelName": "B21",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/ad0f524723d0487af2d5.jpg",
+                  "thumbnailUrl": "catalog/photos/ad0f524723d0487af2d5.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 136
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015,
+            2016,
+            2017
           ]
         }
       ]
@@ -122,7 +286,7 @@
               "modifications": [
                 {
                   "id": "21025",
-                  "optionName": "",
+                  "optionName": "1.8 l / 149 a.g.",
                   "modelId": "7559",
                   "modelName": "Boliger",
                   "generationId": "32",
@@ -142,10 +306,303 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2f073875143b90702216.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e4f962db774b3585b91c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e4f962db774b3585b91c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "29371",
+                  "optionName": "1.8 l / 160 a.g.",
+                  "modelId": "7559",
+                  "modelName": "Boliger",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "thumbnailUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 160
+                },
+                {
+                  "id": "32552",
+                  "optionName": "1.8 l / 149 a.g.",
+                  "modelId": "7559",
+                  "modelName": "Boliger",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "thumbnailUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 149
+                },
+                {
+                  "id": "29372",
+                  "optionName": "1.8 l / 160 a.g.",
+                  "modelId": "7559",
+                  "modelName": "Boliger",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "thumbnailUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 160
+                },
+                {
+                  "id": "33509",
+                  "optionName": "1.8 l / 160 a.g.",
+                  "modelId": "7559",
+                  "modelName": "Boliger",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "thumbnailUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 160
+                },
+                {
+                  "id": "29453",
+                  "optionName": "2.0 l / 126 a.g.",
+                  "modelId": "7559",
+                  "modelName": "Boliger",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "thumbnailUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 126
+                },
+                {
+                  "id": "33698",
+                  "optionName": "2.0 l / 126 a.g.",
+                  "modelId": "7559",
+                  "modelName": "Boliger",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "thumbnailUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 126
+                },
+                {
+                  "id": "29452",
+                  "optionName": "2.0 l / 126 a.g.",
+                  "modelId": "7559",
+                  "modelName": "Boliger",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2011,
+                    2012,
+                    2013,
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "thumbnailUrl": "catalog/photos/05d2a73b86b0150e9b05.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 126
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -157,7 +614,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2015 – i.z.",
+          "yearsLabel": "2015 – 2026",
           "yearFrom": 2015,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/9d7c9388e47c8d5d0ffa.jpg",
@@ -170,7 +627,7 @@
               "modifications": [
                 {
                   "id": "72117",
-                  "optionName": "34.8 kWh Элита",
+                  "optionName": "39.2 kWh / 107 a.g.",
                   "modelId": "7564",
                   "modelName": "iEV230",
                   "generationId": "32",
@@ -190,10 +647,42 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/9d7c9388e47c8d5d0ffa.jpg",
-                  "thumbnailUrl": "catalog/thumbs/cc612b3fbf5cb8f7c5f5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/cc612b3fbf5cb8f7c5f5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 39.2,
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -218,7 +707,7 @@
               "modifications": [
                 {
                   "id": "21019",
-                  "optionName": "",
+                  "optionName": "1.5 l / 145 a.g.",
                   "modelId": "7560",
                   "modelName": "Laville",
                   "generationId": "32",
@@ -238,10 +727,152 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/6bbb883e911042e94317.jpg",
-                  "thumbnailUrl": "catalog/thumbs/8759064d68d03ba27dd9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/8759064d68d03ba27dd9.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ]
+                },
+                {
+                  "id": "21021",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "7560",
+                  "modelName": "Laville",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/304214bb264028f57dba.jpg",
+                  "thumbnailUrl": "catalog/photos/304214bb264028f57dba.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150
+                },
+                {
+                  "id": "21020",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "7560",
+                  "modelName": "Laville",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/304214bb264028f57dba.jpg",
+                  "thumbnailUrl": "catalog/photos/304214bb264028f57dba.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150
+                },
+                {
+                  "id": "29370",
+                  "optionName": "1.5 l / 145 a.g.",
+                  "modelId": "7560",
+                  "modelName": "Laville",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/304214bb264028f57dba.jpg",
+                  "thumbnailUrl": "catalog/photos/304214bb264028f57dba.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 145
+                },
+                {
+                  "id": "75431",
+                  "optionName": "49.9 kWh / 109 a.g.",
+                  "modelId": "7560",
+                  "modelName": "Laville",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/304214bb264028f57dba.jpg",
+                  "thumbnailUrl": "catalog/photos/304214bb264028f57dba.jpg",
+                  "batteryCapacity": 49.9,
+                  "powerHp": 109
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020
           ]
         }
       ]
@@ -266,7 +897,7 @@
               "modifications": [
                 {
                   "id": "72112",
-                  "optionName": "1.5 MT Comfort",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "7561",
                   "modelName": "Shengdafei",
                   "generationId": "32",
@@ -286,10 +917,89 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/0b3a49edd239edfcfa5b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/3b83664ab6c71e6149ec.jpg"
+                  "thumbnailUrl": "catalog/thumbs/3b83664ab6c71e6149ec.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ]
+                },
+                {
+                  "id": "72113",
+                  "optionName": "2.0 l / 150 a.g.",
+                  "modelId": "7561",
+                  "modelName": "Shengdafei",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "2",
+                  "fuelTypeName": "Dizel",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "1",
+                  "transmissionName": "Mexaniki (MT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ab5fbefc36bf25a07f39.jpg",
+                  "thumbnailUrl": "catalog/photos/ab5fbefc36bf25a07f39.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 150
+                },
+                {
+                  "id": "72111",
+                  "optionName": "1.5 l / 156 a.g.",
+                  "modelId": "7561",
+                  "modelName": "Shengdafei",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/ab5fbefc36bf25a07f39.jpg",
+                  "thumbnailUrl": "catalog/photos/ab5fbefc36bf25a07f39.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 156
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2014,
+            2015,
+            2016,
+            2017
           ]
         }
       ]
@@ -301,7 +1011,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2017 – i.z.",
+          "yearsLabel": "2017 – 2026",
           "yearFrom": 2017,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/baffb2035c37b69a7e94.jpg",
@@ -314,7 +1024,7 @@
               "modifications": [
                 {
                   "id": "72115",
-                  "optionName": "1.5 MT Bronze",
+                  "optionName": "1.5 l / 150 a.g.",
                   "modelId": "7562",
                   "modelName": "Shengdafei 5",
                   "generationId": "32",
@@ -334,10 +1044,75 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/baffb2035c37b69a7e94.jpg",
-                  "thumbnailUrl": "catalog/thumbs/9596fa7d07e7e266d6df.jpg"
+                  "thumbnailUrl": "catalog/thumbs/9596fa7d07e7e266d6df.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72114",
+                  "optionName": "1.5 l / 150 a.g.",
+                  "modelId": "7562",
+                  "modelName": "Shengdafei 5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/34f93f727f52aeb4121f.jpg",
+                  "thumbnailUrl": "catalog/photos/34f93f727f52aeb4121f.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -349,7 +1124,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2015 – i.z.",
+          "yearsLabel": "2015 – 2026",
           "yearFrom": 2015,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/a7a0d19b8d8415e31043.jpg",
@@ -362,7 +1137,7 @@
               "modifications": [
                 {
                   "id": "72116",
-                  "optionName": "49.9 kWh Honor",
+                  "optionName": "49.9 kWh / 107 a.g.",
                   "modelId": "7563",
                   "modelName": "XEV260",
                   "generationId": "32",
@@ -382,10 +1157,42 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/a7a0d19b8d8415e31043.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1780070d0156e1ef6589.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1780070d0156e1ef6589.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 49.9,
+                  "offeredYears": [
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

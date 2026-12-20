@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/c6ac6fa6c87bc359b43a.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "52317",
-                  "optionName": "FF 91",
+                  "optionName": "130.0 kWh / 1 065 a.g.",
                   "modelId": "7538",
                   "modelName": "Future FF 91",
                   "generationId": "32",
@@ -42,14 +42,34 @@
                   "transmissionName": "Avtomat (Reduktor)",
                   "engineCapacityLiters": null,
                   "engineVolumeCc": null,
-                  "powerHp": 1065,
+                  "powerHp": 65,
                   "seats": 4,
                   "doors": 5,
                   "photoUrl": "catalog/photos/c6ac6fa6c87bc359b43a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/a1bf1ead033a8564c21a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/a1bf1ead033a8564c21a.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 130.0,
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]

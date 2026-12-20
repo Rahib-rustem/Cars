@@ -13,7 +13,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/4271d7ef9dfb88a55c4f.jpg",
@@ -26,7 +26,7 @@
               "modifications": [
                 {
                   "id": "8257",
-                  "optionName": "",
+                  "optionName": "84.0 kWh / 429 a.g.",
                   "modelId": "4239",
                   "modelName": "E-HS9",
                   "generationId": "32",
@@ -46,10 +46,69 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/4271d7ef9dfb88a55c4f.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1ab24f92ea9d5faa783a.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1ab24f92ea9d5faa783a.jpg",
+                  "seatsOptions": [
+                    5,
+                    6,
+                    7
+                  ],
+                  "batteryCapacity": 84.0,
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "8258",
+                  "optionName": "99.0 kWh / 543 a.g.",
+                  "modelId": "4239",
+                  "modelName": "E-HS9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/9d141363bb4dbe363993.jpg",
+                  "thumbnailUrl": "catalog/photos/9d141363bb4dbe363993.jpg",
+                  "batteryCapacity": 99.0,
+                  "powerHp": 543
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -61,7 +120,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2021 – i.z.",
+          "yearsLabel": "2021 – 2026",
           "yearFrom": 2021,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/d1e6b983b793c98d6711.jpg",
@@ -74,7 +133,7 @@
               "modifications": [
                 {
                   "id": "41885",
-                  "optionName": "54 kWh",
+                  "optionName": "54.0 kWh / 134 a.g.",
                   "modelId": "7351",
                   "modelName": "E-QM5",
                   "generationId": "32",
@@ -94,16 +153,36 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/d1e6b983b793c98d6711.jpg",
-                  "thumbnailUrl": "catalog/thumbs/78ed24e692060e90b8f1.jpg"
+                  "thumbnailUrl": "catalog/thumbs/78ed24e692060e90b8f1.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 54.0,
+                  "offeredYears": [
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/d202faea40f8062d9a7c.jpg",
@@ -116,7 +195,7 @@
               "modifications": [
                 {
                   "id": "83501",
-                  "optionName": "",
+                  "optionName": "72.0 kWh / 150 a.g.",
                   "modelId": "7351",
                   "modelName": "E-QM5",
                   "generationId": "44",
@@ -136,7 +215,15 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/d202faea40f8062d9a7c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/02873119c0c793c902bd.jpg"
+                  "thumbnailUrl": "catalog/thumbs/02873119c0c793c902bd.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 72.0,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "categoryIcon": "catalog/icons/b433fa4dc9cd4ecbdaaf.png",
@@ -154,16 +241,57 @@
                   "id": "83502",
                   "modelId": "7351",
                   "modelName": "E-QM5",
-                  "optionName": "",
+                  "optionName": "60.0 kWh / 150 a.g.",
                   "photoUrl": "catalog/photos/d202faea40f8062d9a7c.jpg",
                   "powerHp": 150,
                   "seats": 4,
                   "thumbnailUrl": "catalog/thumbs/02873119c0c793c902bd.jpg",
                   "transmissionId": "6",
-                  "transmissionName": "Avtomat (Reduktor)"
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 60.0,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83503",
+                  "optionName": "56.0 kWh / 150 a.g.",
+                  "modelId": "7351",
+                  "modelName": "E-QM5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/454d7c2c6cfef46b3584.jpg",
+                  "thumbnailUrl": "catalog/photos/454d7c2c6cfef46b3584.jpg",
+                  "batteryCapacity": 56.0,
+                  "powerHp": 150
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -188,7 +316,7 @@
               "modifications": [
                 {
                   "id": "72241",
-                  "optionName": "1.5T AMT Flag Joy",
+                  "optionName": "1.5 l / 166 a.g.",
                   "modelId": "4234",
                   "modelName": "H5",
                   "generationId": "32",
@@ -208,16 +336,66 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/2b99bf1973dc55f1cab6.jpg",
-                  "thumbnailUrl": "catalog/thumbs/b3764787ec07026f403e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/b3764787ec07026f403e.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "72242",
+                  "optionName": "1.8 l / 197 a.g.",
+                  "modelId": "4234",
+                  "modelName": "H5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/b9e3743c5220e5a59f24.jpg",
+                  "thumbnailUrl": "catalog/photos/b9e3743c5220e5a59f24.jpg",
+                  "engineCapacityLiters": 1.8,
+                  "engineVolumeCc": 1800,
+                  "powerHp": 197
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/0580bc5362b1fcc268bd.jpg",
@@ -230,7 +408,7 @@
               "modifications": [
                 {
                   "id": "72243",
-                  "optionName": "1.5 AMT Joy",
+                  "optionName": "1.5 l / 169 a.g.",
                   "modelId": "4234",
                   "modelName": "H5",
                   "generationId": "45",
@@ -250,10 +428,127 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/0580bc5362b1fcc268bd.jpg",
-                  "thumbnailUrl": "catalog/thumbs/feb09cc50bf7de946097.jpg"
+                  "thumbnailUrl": "catalog/thumbs/feb09cc50bf7de946097.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72245",
+                  "optionName": "2.0 l / 221 a.g.",
+                  "modelId": "4234",
+                  "modelName": "H5",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3ed7eec2f3bc754a6d10.jpg",
+                  "thumbnailUrl": "catalog/photos/3ed7eec2f3bc754a6d10.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 221
+                },
+                {
+                  "id": "72246",
+                  "optionName": "2.0 l / 224 a.g.",
+                  "modelId": "4234",
+                  "modelName": "H5",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3ed7eec2f3bc754a6d10.jpg",
+                  "thumbnailUrl": "catalog/photos/3ed7eec2f3bc754a6d10.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 224
+                },
+                {
+                  "id": "72244",
+                  "optionName": "1.5 l / 1.3 kWh / 190 a.g.",
+                  "modelId": "4234",
+                  "modelName": "H5",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/3ed7eec2f3bc754a6d10.jpg",
+                  "thumbnailUrl": "catalog/photos/3ed7eec2f3bc754a6d10.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 1.3,
+                  "powerHp": 190
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -265,7 +560,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/1b81fe5eb901568c41e4.jpg",
@@ -278,7 +573,7 @@
               "modifications": [
                 {
                   "id": "83504",
-                  "optionName": "",
+                  "optionName": "2.0 l / 224 a.g.",
                   "modelId": "9160",
                   "modelName": "H6",
                   "generationId": "32",
@@ -298,10 +593,89 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/1b81fe5eb901568c41e4.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1e6d48f33751068ced6d.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1e6d48f33751068ced6d.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83506",
+                  "optionName": "2.0 l / 245 a.g.",
+                  "modelId": "9160",
+                  "modelName": "H6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fc86cbcc6e833926b5ac.jpg",
+                  "thumbnailUrl": "catalog/photos/fc86cbcc6e833926b5ac.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 245
+                },
+                {
+                  "id": "83505",
+                  "optionName": "2.0 l / 252 a.g.",
+                  "modelId": "9160",
+                  "modelName": "H6",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "28",
+                  "categoryName": "Liftbek",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/fc86cbcc6e833926b5ac.jpg",
+                  "thumbnailUrl": "catalog/photos/fc86cbcc6e833926b5ac.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 252
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -326,7 +700,7 @@
               "modifications": [
                 {
                   "id": "22377",
-                  "optionName": "",
+                  "optionName": "1.8 l / 188 a.g.",
                   "modelId": "4235",
                   "modelName": "H7",
                   "generationId": "32",
@@ -346,10 +720,89 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/d72d081cb16c63388c8a.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0d5534c8c816f5d525e5.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0d5534c8c816f5d525e5.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ]
+                },
+                {
+                  "id": "22378",
+                  "optionName": "2.0 l / 204 a.g.",
+                  "modelId": "4235",
+                  "modelName": "H7",
+                  "generationId": "32",
+                  "generationName": "I (C131)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e9cfc44a19beb6b8934a.jpg",
+                  "thumbnailUrl": "catalog/photos/e9cfc44a19beb6b8934a.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 204
+                },
+                {
+                  "id": "22379",
+                  "optionName": "3.0 l / 231 a.g.",
+                  "modelId": "4235",
+                  "modelName": "H7",
+                  "generationId": "32",
+                  "generationName": "I (C131)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2013,
+                    2014,
+                    2015,
+                    2016
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/e9cfc44a19beb6b8934a.jpg",
+                  "thumbnailUrl": "catalog/photos/e9cfc44a19beb6b8934a.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 231
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2013,
+            2014,
+            2015,
+            2016
           ]
         },
         {
@@ -368,7 +821,7 @@
               "modifications": [
                 {
                   "id": "22381",
-                  "optionName": "",
+                  "optionName": "2.0 l / 204 a.g.",
                   "modelId": "4235",
                   "modelName": "H7",
                   "generationId": "44",
@@ -388,7 +841,18 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/8fdd6b4db6bd4d108437.jpg",
-                  "thumbnailUrl": "catalog/thumbs/c97c8b60d6b95be2846c.jpg"
+                  "thumbnailUrl": "catalog/thumbs/c97c8b60d6b95be2846c.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ]
                 }
               ]
             },
@@ -399,7 +863,7 @@
               "modifications": [
                 {
                   "id": "22380",
-                  "optionName": "",
+                  "optionName": "1.8 l / 188 a.g.",
                   "modelId": "4235",
                   "modelName": "H7",
                   "generationId": "44",
@@ -419,10 +883,166 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/1a5a313c53e42a4b8224.jpg",
-                  "thumbnailUrl": "catalog/thumbs/48e2505835b5ae5fd215.jpg"
+                  "thumbnailUrl": "catalog/thumbs/48e2505835b5ae5fd215.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ]
+                },
+                {
+                  "id": "22382",
+                  "optionName": "2.0 l / 204 a.g.",
+                  "modelId": "4235",
+                  "modelName": "H7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (C131)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2b344ca5a06463448d87.jpg",
+                  "thumbnailUrl": "catalog/photos/2b344ca5a06463448d87.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 204
+                },
+                {
+                  "id": "22383",
+                  "optionName": "3.0 l / 231 a.g.",
+                  "modelId": "4235",
+                  "modelName": "H7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (C131)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2b344ca5a06463448d87.jpg",
+                  "thumbnailUrl": "catalog/photos/2b344ca5a06463448d87.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 231
+                },
+                {
+                  "id": "2116",
+                  "optionName": "3.0 l / 231 a.g.",
+                  "modelId": "4235",
+                  "modelName": "H7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (C131)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2b344ca5a06463448d87.jpg",
+                  "thumbnailUrl": "catalog/photos/2b344ca5a06463448d87.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 231
+                },
+                {
+                  "id": "52032",
+                  "optionName": "2.0 l / 12.8 kWh / 195 a.g.",
+                  "modelId": "4235",
+                  "modelName": "H7",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq (C131)",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/2b344ca5a06463448d87.jpg",
+                  "thumbnailUrl": "catalog/photos/2b344ca5a06463448d87.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "batteryCapacity": 12.8,
+                  "powerHp": 195
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021
           ]
         }
       ]
@@ -434,7 +1054,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2020 – i.z.",
+          "yearsLabel": "2020 – 2026",
           "yearFrom": 2020,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/713938935ee61a001c4d.jpg",
@@ -447,7 +1067,7 @@
               "modifications": [
                 {
                   "id": "83507",
-                  "optionName": "",
+                  "optionName": "3.0 l / 283 a.g.",
                   "modelId": "4236",
                   "modelName": "H9",
                   "generationId": "32",
@@ -467,7 +1087,19 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/fc11a87b9167167a8cd9.jpg",
-                  "thumbnailUrl": "catalog/thumbs/025f9af166c791443c87.jpg"
+                  "thumbnailUrl": "catalog/thumbs/025f9af166c791443c87.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             },
@@ -478,7 +1110,7 @@
               "modifications": [
                 {
                   "id": "83652",
-                  "optionName": "",
+                  "optionName": "2.0 l / 252 a.g.",
                   "modelId": "4236",
                   "modelName": "H9",
                   "generationId": "32",
@@ -498,16 +1130,72 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/713938935ee61a001c4d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/537352748d9d8cac2290.jpg"
+                  "thumbnailUrl": "catalog/thumbs/537352748d9d8cac2290.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "8125",
+                  "optionName": "3.0 l / 283 a.g.",
+                  "modelId": "4236",
+                  "modelName": "H9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/eaf21b776baa1e7a0a91.jpg",
+                  "thumbnailUrl": "catalog/photos/eaf21b776baa1e7a0a91.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 283
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/13e0f38181de8923ce03.jpg",
@@ -520,7 +1208,7 @@
               "modifications": [
                 {
                   "id": "83508",
-                  "optionName": "",
+                  "optionName": "2.0 l / 245 a.g.",
                   "modelId": "4236",
                   "modelName": "H9",
                   "generationId": "44",
@@ -540,10 +1228,85 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/13e0f38181de8923ce03.jpg",
-                  "thumbnailUrl": "catalog/thumbs/eee2003073735b35c082.jpg"
+                  "thumbnailUrl": "catalog/thumbs/eee2003073735b35c082.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83509",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "4236",
+                  "modelName": "H9",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/67f1afb0640cdd92dc58.jpg",
+                  "thumbnailUrl": "catalog/photos/67f1afb0640cdd92dc58.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326
+                },
+                {
+                  "id": "83510",
+                  "optionName": "3.0 l / 326 a.g.",
+                  "modelId": "4236",
+                  "modelName": "H9",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/67f1afb0640cdd92dc58.jpg",
+                  "thumbnailUrl": "catalog/photos/67f1afb0640cdd92dc58.jpg",
+                  "engineCapacityLiters": 3.0,
+                  "engineVolumeCc": 3000,
+                  "powerHp": 326
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -555,7 +1318,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/45a2630aec915f12ae2b.jpg",
@@ -568,7 +1331,7 @@
               "modifications": [
                 {
                   "id": "83511",
-                  "optionName": "",
+                  "optionName": "2.0 l / 245 a.g.",
                   "modelId": "7352",
                   "modelName": "HQ9",
                   "generationId": "32",
@@ -588,10 +1351,94 @@
                   "seats": 7,
                   "doors": 5,
                   "photoUrl": "catalog/photos/45a2630aec915f12ae2b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/2dc789fab65a5b866f95.jpg"
+                  "thumbnailUrl": "catalog/thumbs/2dc789fab65a5b866f95.jpg",
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "72247",
+                  "optionName": "2.0 l / 252 a.g.",
+                  "modelId": "7352",
+                  "modelName": "HQ9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/388ea6cc2f1b4c0f66d5.jpg",
+                  "thumbnailUrl": "catalog/photos/388ea6cc2f1b4c0f66d5.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 252
+                },
+                {
+                  "id": "83512",
+                  "optionName": "2.0 l / 20.1 kWh / 408 a.g.",
+                  "modelId": "7352",
+                  "modelName": "HQ9",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "5",
+                  "categoryName": "Minivan",
+                  "fuelTypeId": "6",
+                  "fuelTypeName": "Plug-in Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "4",
+                  "transmissionName": "Avtomat (Variator)",
+                  "seats": 7,
+                  "seatsOptions": [
+                    7
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/388ea6cc2f1b4c0f66d5.jpg",
+                  "thumbnailUrl": "catalog/photos/388ea6cc2f1b4c0f66d5.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "batteryCapacity": 20.1,
+                  "powerHp": 408
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -603,7 +1450,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/65d2cd36acc0958cd78d.jpg",
@@ -616,7 +1463,7 @@
               "modifications": [
                 {
                   "id": "79780",
-                  "optionName": "",
+                  "optionName": "1.5 l / 156 a.g.",
                   "modelId": "8281",
                   "modelName": "HS3",
                   "generationId": "32",
@@ -636,10 +1483,186 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/65d2cd36acc0958cd78d.jpg",
-                  "thumbnailUrl": "catalog/thumbs/ae6ce20295a5224f8341.jpg"
+                  "thumbnailUrl": "catalog/thumbs/ae6ce20295a5224f8341.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79776",
+                  "optionName": "2.0 l / 245 a.g.",
+                  "modelId": "8281",
+                  "modelName": "HS3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "thumbnailUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 245
+                },
+                {
+                  "id": "79778",
+                  "optionName": "2.0 l / 252 a.g.",
+                  "modelId": "8281",
+                  "modelName": "HS3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "thumbnailUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 252
+                },
+                {
+                  "id": "79777",
+                  "optionName": "1.5 l / 169 a.g.",
+                  "modelId": "8281",
+                  "modelName": "HS3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "3",
+                  "transmissionName": "Avtomat (Robot)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "thumbnailUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "powerHp": 169
+                },
+                {
+                  "id": "79779",
+                  "optionName": "2.0 l / 252 a.g.",
+                  "modelId": "8281",
+                  "modelName": "HS3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "thumbnailUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 252
+                },
+                {
+                  "id": "79781",
+                  "optionName": "1.5 l / 18.4 kWh / 169 a.g.",
+                  "modelId": "8281",
+                  "modelName": "HS3",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "thumbnailUrl": "catalog/photos/b3edca18ab5a8ebbea92.jpg",
+                  "engineCapacityLiters": 1.5,
+                  "engineVolumeCc": 1500,
+                  "batteryCapacity": 18.4,
+                  "powerHp": 169
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -651,7 +1674,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2019 – i.z.",
+          "yearsLabel": "2019 – 2026",
           "yearFrom": 2019,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/9d7af4d8fc07adda9863.jpg",
@@ -664,7 +1687,7 @@
               "modifications": [
                 {
                   "id": "22384",
-                  "optionName": "",
+                  "optionName": "2.0 l / 224 a.g.",
                   "modelId": "4237",
                   "modelName": "HS5",
                   "generationId": "32",
@@ -684,16 +1707,75 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/9d7af4d8fc07adda9863.jpg",
-                  "thumbnailUrl": "catalog/thumbs/0cc8b57ff5c7d7e2f166.jpg"
+                  "thumbnailUrl": "catalog/thumbs/0cc8b57ff5c7d7e2f166.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "52036",
+                  "optionName": "2.0 l / 224 a.g.",
+                  "modelId": "4237",
+                  "modelName": "HS5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/f20767e823beb7468ed5.jpg",
+                  "thumbnailUrl": "catalog/photos/f20767e823beb7468ed5.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 224
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         },
         {
           "id": "44",
           "name": "I Restaylinq",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/ca2477d0d8337a7b648b.jpg",
@@ -706,7 +1788,7 @@
               "modifications": [
                 {
                   "id": "76887",
-                  "optionName": "Qixiang Pro",
+                  "optionName": "2.0 l / 245 a.g.",
                   "modelId": "4237",
                   "modelName": "HS5",
                   "generationId": "44",
@@ -726,10 +1808,121 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/ca2477d0d8337a7b648b.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bbacc78955111077b887.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bbacc78955111077b887.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "76884",
+                  "optionName": "2.0 l / 252 a.g.",
+                  "modelId": "4237",
+                  "modelName": "HS5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "2",
+                  "gearName": "Ön",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1769750921c9f0394198.jpg",
+                  "thumbnailUrl": "catalog/photos/1769750921c9f0394198.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 252
+                },
+                {
+                  "id": "76885",
+                  "optionName": "2.0 l / 245 a.g.",
+                  "modelId": "4237",
+                  "modelName": "HS5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1769750921c9f0394198.jpg",
+                  "thumbnailUrl": "catalog/photos/1769750921c9f0394198.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 245
+                },
+                {
+                  "id": "76891",
+                  "optionName": "2.0 l / 252 a.g.",
+                  "modelId": "4237",
+                  "modelName": "HS5",
+                  "generationId": "44",
+                  "generationName": "I Restaylinq",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/1769750921c9f0394198.jpg",
+                  "thumbnailUrl": "catalog/photos/1769750921c9f0394198.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 252
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -754,7 +1947,7 @@
               "modifications": [
                 {
                   "id": "22385",
-                  "optionName": "",
+                  "optionName": "3.0 l / 337 a.g.",
                   "modelId": "4238",
                   "modelName": "HS7",
                   "generationId": "32",
@@ -771,19 +1964,40 @@
                   "engineCapacityLiters": 3.0,
                   "engineVolumeCc": 2951,
                   "powerHp": 337,
-                  "seats": null,
+                  "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/2ba533816751ddfc0c53.jpg",
-                  "thumbnailUrl": "catalog/thumbs/44e77d96c2972bb245f9.jpg"
+                  "thumbnailUrl": "catalog/thumbs/44e77d96c2972bb245f9.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022,
+                    2023,
+                    2024
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/b44abee021ce2b8da3d3.jpg",
@@ -796,7 +2010,7 @@
               "modifications": [
                 {
                   "id": "76900",
-                  "optionName": "Qi Yue Edition (5 seats)",
+                  "optionName": "2.0 l / 252 a.g.",
                   "modelId": "4238",
                   "modelName": "HS7",
                   "generationId": "45",
@@ -816,10 +2030,93 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b44abee021ce2b8da3d3.jpg",
-                  "thumbnailUrl": "catalog/thumbs/bea3db31f3654046702e.jpg"
+                  "thumbnailUrl": "catalog/thumbs/bea3db31f3654046702e.jpg",
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "79515",
+                  "optionName": "2.0 l / 20.1 kWh / 487 a.g.",
+                  "modelId": "4238",
+                  "modelName": "HS7",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/fed3ba5f7be00cabef68.jpg",
+                  "thumbnailUrl": "catalog/photos/fed3ba5f7be00cabef68.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "batteryCapacity": 20.1,
+                  "powerHp": 487
+                },
+                {
+                  "id": "76904",
+                  "optionName": "2.0 l / 252 a.g.",
+                  "modelId": "4238",
+                  "modelName": "HS7",
+                  "generationId": "45",
+                  "generationName": "II",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5,
+                    7
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/fed3ba5f7be00cabef68.jpg",
+                  "thumbnailUrl": "catalog/photos/fed3ba5f7be00cabef68.jpg",
+                  "engineCapacityLiters": 2.0,
+                  "engineVolumeCc": 2000,
+                  "powerHp": 252
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -831,7 +2128,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2024 – i.z.",
+          "yearsLabel": "2024 – 2026",
           "yearFrom": 2024,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/8442848398e231e59c48.jpg",
@@ -844,7 +2141,7 @@
               "modifications": [
                 {
                   "id": "83513",
-                  "optionName": "",
+                  "optionName": "3.0 l / 2.0 kWh / 381 a.g.",
                   "modelId": "9161",
                   "modelName": "L1 (Guoya)",
                   "generationId": "32",
@@ -864,10 +2161,56 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/8442848398e231e59c48.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6d6111b08a1170e92a96.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6d6111b08a1170e92a96.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "batteryCapacity": 2.0,
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83514",
+                  "optionName": "4.0 l / 2.0 kWh / 476 a.g.",
+                  "modelId": "9161",
+                  "modelName": "L1 (Guoya)",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "5",
+                  "fuelTypeName": "Hibrid",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 4,
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2024,
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/02390a47daf964acac2b.jpg",
+                  "thumbnailUrl": "catalog/photos/02390a47daf964acac2b.jpg",
+                  "engineCapacityLiters": 4.0,
+                  "engineVolumeCc": 4000,
+                  "batteryCapacity": 2.0,
+                  "powerHp": 476
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -892,7 +2235,7 @@
               "modifications": [
                 {
                   "id": "79782",
-                  "optionName": "",
+                  "optionName": "4.0 l / 381 a.g.",
                   "modelId": "8282",
                   "modelName": "L5",
                   "generationId": "32",
@@ -912,16 +2255,78 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/6e6675d53520ec5c4893.jpg",
-                  "thumbnailUrl": "catalog/thumbs/6d809a58c1fba2ed7d54.jpg"
+                  "thumbnailUrl": "catalog/thumbs/6d809a58c1fba2ed7d54.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ]
+                },
+                {
+                  "id": "79783",
+                  "optionName": "6.0 l / 408 a.g.",
+                  "modelId": "8282",
+                  "modelName": "L5",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "66",
+                  "categoryName": "Limuzin",
+                  "fuelTypeId": "1",
+                  "fuelTypeName": "Benzin",
+                  "gearId": "3",
+                  "gearName": "Tam",
+                  "transmissionId": "2",
+                  "transmissionName": "Avtomat (AT)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2014,
+                    2015,
+                    2016,
+                    2017,
+                    2018,
+                    2019,
+                    2020,
+                    2021,
+                    2022
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/235c4077ba3ecf380c92.jpg",
+                  "thumbnailUrl": "catalog/photos/235c4077ba3ecf380c92.jpg",
+                  "engineCapacityLiters": 6.0,
+                  "engineVolumeCc": 6000,
+                  "powerHp": 408
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
           ]
         },
         {
           "id": "45",
           "name": "II",
-          "yearsLabel": "2023 – i.z.",
+          "yearsLabel": "2023 – 2026",
           "yearFrom": 2023,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/3099241991ddf74246e8.jpg",
@@ -934,7 +2339,7 @@
               "modifications": [
                 {
                   "id": "79784",
-                  "optionName": "",
+                  "optionName": "4.0 l / 388 a.g.",
                   "modelId": "8282",
                   "modelName": "L5",
                   "generationId": "45",
@@ -954,10 +2359,25 @@
                   "seats": 4,
                   "doors": 4,
                   "photoUrl": "catalog/photos/3099241991ddf74246e8.jpg",
-                  "thumbnailUrl": "catalog/thumbs/f8e85e98a48a63dd96d8.jpg"
+                  "thumbnailUrl": "catalog/thumbs/f8e85e98a48a63dd96d8.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -969,7 +2389,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2022 – i.z.",
+          "yearsLabel": "2022 – 2026",
           "yearFrom": 2022,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/3799a7f02fb7ad51d28c.jpg",
@@ -982,7 +2402,7 @@
               "modifications": [
                 {
                   "id": "72248",
-                  "optionName": "4.0 AT",
+                  "optionName": "4.0 l / 360 a.g.",
                   "modelId": "7353",
                   "modelName": "LS7",
                   "generationId": "32",
@@ -1002,10 +2422,27 @@
                   "seats": 4,
                   "doors": 5,
                   "photoUrl": "catalog/photos/3799a7f02fb7ad51d28c.jpg",
-                  "thumbnailUrl": "catalog/thumbs/1060563ae4d4b86f3a55.jpg"
+                  "thumbnailUrl": "catalog/thumbs/1060563ae4d4b86f3a55.jpg",
+                  "seatsOptions": [
+                    4
+                  ],
+                  "offeredYears": [
+                    2022,
+                    2023,
+                    2024,
+                    2025,
+                    2026
+                  ]
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2022,
+            2023,
+            2024,
+            2025,
+            2026
           ]
         }
       ]
@@ -1017,7 +2454,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/aefa62b820c11b85ab61.jpg",
@@ -1030,7 +2467,7 @@
               "modifications": [
                 {
                   "id": "83516",
-                  "optionName": "",
+                  "optionName": "85.0 kWh / 286 a.g.",
                   "modelId": "9162",
                   "modelName": "Tiangong 05",
                   "generationId": "32",
@@ -1050,10 +2487,51 @@
                   "seats": 5,
                   "doors": 4,
                   "photoUrl": "catalog/photos/aefa62b820c11b85ab61.jpg",
-                  "thumbnailUrl": "catalog/thumbs/e62f08bc6ea1695a5816.jpg"
+                  "thumbnailUrl": "catalog/thumbs/e62f08bc6ea1695a5816.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 85.0,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83515",
+                  "optionName": "62.0 kWh / 286 a.g.",
+                  "modelId": "9162",
+                  "modelName": "Tiangong 05",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "1",
+                  "categoryName": "Sedan",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": null,
+                  "photoUrl": "catalog/photos/f6b5421ee38d9c3632b3.jpg",
+                  "thumbnailUrl": "catalog/photos/f6b5421ee38d9c3632b3.jpg",
+                  "batteryCapacity": 62.0,
+                  "powerHp": 286
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
@@ -1065,7 +2543,7 @@
         {
           "id": "32",
           "name": "I",
-          "yearsLabel": "2025 – i.z.",
+          "yearsLabel": "2025 – 2026",
           "yearFrom": 2025,
           "yearTo": 2026,
           "photoUrl": "catalog/photos/b85018c9e7c2de61a6df.jpg",
@@ -1078,7 +2556,7 @@
               "modifications": [
                 {
                   "id": "83518",
-                  "optionName": "",
+                  "optionName": "85.0 kWh / 286 a.g.",
                   "modelId": "9163",
                   "modelName": "Tiangong 06",
                   "generationId": "32",
@@ -1098,7 +2576,15 @@
                   "seats": 5,
                   "doors": 5,
                   "photoUrl": "catalog/photos/b85018c9e7c2de61a6df.jpg",
-                  "thumbnailUrl": "catalog/thumbs/32f50e94d0226f1eecbf.jpg"
+                  "thumbnailUrl": "catalog/thumbs/32f50e94d0226f1eecbf.jpg",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 85.0,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
                 },
                 {
                   "categoryIcon": "catalog/icons/2d06b4d0c19e9723f43b.png",
@@ -1116,16 +2602,57 @@
                   "id": "83517",
                   "modelId": "9163",
                   "modelName": "Tiangong 06",
-                  "optionName": "",
+                  "optionName": "62.0 kWh / 286 a.g.",
                   "photoUrl": "catalog/photos/b85018c9e7c2de61a6df.jpg",
                   "powerHp": 286,
                   "seats": 5,
                   "thumbnailUrl": "catalog/thumbs/32f50e94d0226f1eecbf.jpg",
                   "transmissionId": "6",
-                  "transmissionName": "Avtomat (Reduktor)"
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seatsOptions": [
+                    5
+                  ],
+                  "batteryCapacity": 62.0,
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ]
+                },
+                {
+                  "id": "83519",
+                  "optionName": "85.0 kWh / 560 a.g.",
+                  "modelId": "9163",
+                  "modelName": "Tiangong 06",
+                  "generationId": "32",
+                  "generationName": "I",
+                  "categoryId": "21",
+                  "categoryName": "Offroader / SUV, 5 qapı",
+                  "fuelTypeId": "4",
+                  "fuelTypeName": "Elektro",
+                  "gearId": "1",
+                  "gearName": "Arxa",
+                  "transmissionId": "6",
+                  "transmissionName": "Avtomat (Reduktor)",
+                  "seats": 5,
+                  "seatsOptions": [
+                    5
+                  ],
+                  "offeredYears": [
+                    2025,
+                    2026
+                  ],
+                  "doors": 5,
+                  "photoUrl": "catalog/photos/09d816e71cf7cbcd1d77.jpg",
+                  "thumbnailUrl": "catalog/photos/09d816e71cf7cbcd1d77.jpg",
+                  "batteryCapacity": 85.0,
+                  "powerHp": 560
                 }
               ]
             }
+          ],
+          "offeredYears": [
+            2025,
+            2026
           ]
         }
       ]
