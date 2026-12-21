@@ -109,6 +109,14 @@ push apps/public/page.tsx; push docs/x.md
 run
 check "deploys" 'called " up "'
 
+# More names than a pipe holds (64 KB): a check that stops reading early fails here every time.
+setup "release with thousands of site files"
+mkdir -p "$T/dev/backend/catalog"
+for i in $(seq 3000); do echo "$i" > "$T/dev/backend/catalog/a-long-file-name-for-the-vehicle-catalog-$i.json"; done
+push backend/app
+run
+check "deploys" 'called " up " && [[ $(st deployed) == $(tip) ]]'
+
 setup "site file moved into docs"
 mkdir -p "$T/dev/docs"
 git -C "$T/dev" mv backend/app docs/app
@@ -172,6 +180,12 @@ setup "disk is full"
 push backend/app
 FREE=999999999999 run
 check "no build" '! called " build " && grep -q "disk is free" "$T/out"'
+check "the build cache was cleared first, nothing else" 'called "docker builder prune -af" && ! called "image prune" && ! called "volume"'
+
+setup "enough disk"
+push backend/app
+run
+check "the whole build cache is not cleared" '! called "builder prune -af"'
 
 setup "file edited by hand on the server"
 push backend/app
