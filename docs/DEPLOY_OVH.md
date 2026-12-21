@@ -127,11 +127,15 @@ health check + ana səhifə və `/api/cities` yoxlaması. Konteynerlər dəyiş�
 |---|---|
 | Build alınmır | Sayta toxunulmur, əvvəlki versiya işləyir |
 | Yeni versiya açılmır və ya cavab vermir | Əvvəlki image-lər və kod qaytarılır |
-| Backup alınmır, disk dolur (< 8 GB), serverdə fayl əl ilə dəyişdirilib, `main` tarixçəsi dəyişib | Deploy başlamır |
+| Diskdə 8 GB-dan az yer var | Əvvəl Docker build keşi təmizlənir (image və bazaya toxunulmur). Yenə azdırsa, deploy başlamır |
+| Backup alınmır, serverdə fayl əl ilə dəyişdirilib, `main` tarixçəsi dəyişib | Deploy başlamır |
 | GitHub cavab vermir | 2 dəqiqə sonra yenidən yoxlayır |
 | Yalnız sənəd, ML, mobil və ya skript dəyişib | Kod yenilənir, sayt yenidən başlamır |
 
 Uğursuz commit bir dəfə bildirilir və yeni commit gələnə qədər təkrar edilmir.
+**Düzəliş (2026-12-20):** əvvəl çox fayllı push bəzən «heç nə dəyişməyib» sayılırdı və sayt yenilənmirdi
+(`pipefail` + `grep -q`; 7bff64ff belə ötürüldü). İndi siyahı tam oxunur, testi var.
+
 **Geri qayıdış bazanı qaytarmır:** köhnə sütunu silən miqrasiyadan sonra köhnə versiya işləməyə bilər, onda
 `/var/backups/avtoline`-dakı deploydan əvvəlki backup lazımdır.
 

@@ -41,6 +41,7 @@ notify() {
   fi
 }
 state() { cat "$STATE_DIR/$1" 2>/dev/null || true; }
+free_kb() { df -Pk "$REPO_DIR" | awk 'NR==2 {print $4}'; }
 git_() { git -C "$REPO_DIR" "$@"; }
 compose() { docker compose -f "$REPO_DIR/deploy/docker-compose.yml" --env-file "$ENV_FILE" "$@"; }
 start() { compose up -d --no-build --wait --wait-timeout "$WAIT_S"; }
@@ -90,7 +91,7 @@ fail() {
 }
 
 deploy() {
-  local new old short free running
+  local new old short free running files
   if ! git_ fetch -q origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"; then
     log "git fetch failed, next check in 2 minutes"
     return 1
@@ -106,15 +107,24 @@ deploy() {
   git_ merge-base --is-ancestor "$old" "$new" || fail "$new" "the server has commits that are not in origin/$BRANCH"
 
   # Compared with what is RUNNING, not with HEAD: HEAD may have been pulled without a build.
+  # No `| grep -q` here: it quits at the first match, the writer dies of SIGPIPE, and pipefail turns
+  # "found" into "not found". A release of 84 files was skipped that way (2026-12-20).
   if [[ -n "$running" ]] && git_ cat-file -e "$running^{commit}" 2>/dev/null \
-    && ! git_ diff --no-renames --name-only "$running" "$new" | grep -vE "$NOT_DEPLOYED" | grep -q .; then
+    && files="$(git_ diff --no-renames --name-only "$running" "$new")" \
+    && [[ -z "$(grep -vE "$NOT_DEPLOYED" <<< "$files")" ]]; then
     git_ merge -q --ff-only "$new" || fail "$new" "git merge"
     echo "$new" > "$STATE_DIR/deployed"
     log "$short: nothing the site runs changed, no restart"
     return 0
   fi
 
-  free="$(df -Pk "$REPO_DIR" | awk 'NR==2 {print $4}')"
+  free="$(free_kb)"
+  if (( free < MIN_FREE_KB )); then
+    # Only the build cache: it is made again by the next build. Images and volumes are not touched.
+    log "only $((free / 1000000)) GB of disk is free, clearing the Docker build cache"
+    docker builder prune -af >/dev/null || true
+    free="$(free_kb)"
+  fi
   (( free >= MIN_FREE_KB )) || fail "$new" "only $((free / 1000000)) GB of disk is free"
 
   notify "deploy $short started: $(git_ log -1 --format=%s "$new")"
